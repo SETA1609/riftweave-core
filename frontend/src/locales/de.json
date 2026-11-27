@@ -257,5 +257,8 @@
     "hp": "HP",
     "sp": "SP",
     "mp": "MP"
+  },
+  "screen": {
+    "leave_unsaved": "Das Charakterformular hat Änderungen, aus denen noch kein Charakter erstellt wurde. Trotzdem verlassen?"
   }
 }
