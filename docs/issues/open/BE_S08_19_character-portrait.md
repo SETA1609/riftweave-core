@@ -1,5 +1,5 @@
 #### BE_S08_19_character-portrait A portrait on the character file (backend)
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: —
 - Modified: 2026-11-29
