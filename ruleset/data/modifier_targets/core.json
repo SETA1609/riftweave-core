@@ -27,7 +27,7 @@
     {"key": "checks", "label": "Checks", "kind": "number", "description": "Points on every check the actor makes.", "pending": true},
     {"key": "can_circle_cut", "label": "Can Circle Cut", "kind": "flag", "description": "The actor may take the circle_cut action with a two-handed weapon: all AP, one strike at every foe in reach (docs/core/combat.md#attacks-by-loadout)."},
     {"key": "crafted_quality", "label": "Crafted Quality", "kind": "number", "description": "Quality grades added to what the actor crafts.", "pending": true},
-    {"key": "creation_perks", "label": "Creation Perks", "kind": "number", "description": "Extra perks taken at character creation.", "pending": true},
+    {"key": "starting_perks", "label": "Starting Perks", "kind": "number", "description": "Normal perks taken at character creation, each one whose prerequisites the character meets (GD_S25_02).", "pending": true},
     {"key": "crit_damage", "label": "Crit Damage", "kind": "number", "description": "Multiplier on crit damage: 1.25 is 25% more, 0.5 is half.", "pending": true},
     {"key": "crit_window", "label": "Crit Window", "kind": "number", "description": "Points added to the actor's crit window (resolution/core.json), on every check.", "pending": true},
     {"key": "damage_below_half_hp", "label": "Damage Below Half HP", "kind": "number", "description": "Multiplier on damage below half hp: 1.25 is 25% more, 0.5 is half.", "pending": true},

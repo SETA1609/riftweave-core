@@ -54,11 +54,16 @@ def race_parts(race, races):
     return modifiers, traits
 
 
+# The creation numbers `rules` returns, as the contract's result names them (backend/contract/creation.json);
+# sexes and starting_perks join them with the flow's steps (BE_S25_03).
+RULES_CREATION_FIELDS = ("attribute_start", "attribute_min", "attribute_points", "attribute_max", "creation_perks_max")
+
+
 def run_rules(vector):  # noqa: ARG001  (every runner takes the vector)
     progression = load_data("progression/core.json")["progression"]
     races = _rows("races/core.json", "races")
     features = _rows("features/core.json", "features")
-    creation = dict(progression["creation"], tag_skills=progression["tag_skills"])
+    creation = dict({key: progression["creation"][key] for key in RULES_CREATION_FIELDS}, tag_skills=progression["tag_skills"])
     race_rows = []
     for race in playable_races(races):
         modifiers, traits = race_parts(race, races)
