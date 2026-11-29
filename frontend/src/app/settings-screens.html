@@ -6,6 +6,16 @@
       <button type="button" class="btn btn-outline" (click)="exportSettings()">{{ 'settings.export' | t }}</button>
       <label class="btn btn-outline">{{ 'settings.import' | t }} <input type="file" accept=".json,application/json" (change)="importSettings($event)" /></label>
     </rw-card>
+    <rw-card [title]="'settings.storage' | t">
+      <div data-storage>
+        @if (storage.persisted() !== null) {
+          <p>{{ (storage.persisted() ? 'settings.storage_persistent' : 'settings.storage_best_effort') | t }}</p>
+        }
+        @if (storage.usage(); as usage) {
+          <p>{{ 'settings.storage_usage' | t: { used: megabytes(usage.usage), quota: megabytes(usage.quota) } }}</p>
+        }
+      </div>
+    </rw-card>
   }
   @case ('modules') {
     <rw-card [title]="'menu.modules' | t">

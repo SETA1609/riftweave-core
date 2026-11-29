@@ -3,5 +3,9 @@
   "players_see_only_known": "Players see only the monsters they know",
   "export": "Export settings",
   "import": "Import settings",
+  "storage": "Storage",
+  "storage_persistent": "Storage is persistent: the browser keeps your saves and characters.",
+  "storage_best_effort": "Storage is best effort: the browser may clear your saves and characters when space runs low. Export what you want to keep.",
+  "storage_usage": "Used: {{used}} of {{quota}}.",
   "imported": "Settings imported."
 }

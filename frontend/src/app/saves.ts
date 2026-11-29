@@ -4,6 +4,7 @@
 // it is small, and it blocks the page.
 import { InjectionToken, Service, inject, signal } from '@angular/core';
 import { API, type Session } from './api';
+import { StorageStatus, openDatabase, withMemory, type OpenOptions } from './storage';
 
 /** One saved game: the session and what the list shows of it. Dates are ISO strings. */
 export interface SaveRecord {
@@ -63,23 +64,34 @@ function request<T>(call: IDBRequest<T>): Promise<T> {
   });
 }
 
+/** The saves' database and the version this build opens it at. */
+export const SAVES_DATABASE = { name: 'riftweave', version: 1 } as const;
+const SAVES = 'saves';
+
+/** Take the saves' database from the version it had to the newest, one case per step. */
+export function upgradeSaves(database: IDBDatabase, oldVersion: number): void {
+  for (let version = oldVersion; version < SAVES_DATABASE.version; version++) {
+    switch (version) {
+      case 0:
+        database.createObjectStore(SAVES, { keyPath: 'id' });
+        break;
+    }
+  }
+}
+
 /** The saves in IndexedDB, database `riftweave`, store `saves`, keyed by `id`. */
-export function indexedDbStore(name = 'riftweave'): SaveStore {
+export function indexedDbStore(name: string = SAVES_DATABASE.name, options: OpenOptions = {}): SaveStore {
   let opened: Promise<IDBDatabase> | null = null;
   const database = (): Promise<IDBDatabase> => {
-    opened ??= new Promise((resolve, reject) => {
-      const open = indexedDB.open(name, 1);
-      open.onupgradeneeded = () => open.result.createObjectStore('saves', { keyPath: 'id' });
-      open.onsuccess = () => resolve(open.result);
-      open.onerror = () => reject(open.error);
-    });
+    opened ??= openDatabase(options.factory ?? indexedDB, name, SAVES_DATABASE.version, upgradeSaves, options.status ?? new StorageStatus());
     return opened;
   };
-  const store = async (mode: IDBTransactionMode): Promise<IDBObjectStore> => (await database()).transaction('saves', mode).objectStore('saves');
+  const store = async (mode: IDBTransactionMode): Promise<IDBObjectStore> => (await database()).transaction(SAVES, mode).objectStore(SAVES);
   const done = (objects: IDBObjectStore): Promise<void> =>
     new Promise((resolve, reject) => {
       objects.transaction.oncomplete = () => resolve();
       objects.transaction.onerror = () => reject(objects.transaction.error);
+      objects.transaction.onabort = () => reject(objects.transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
     });
   return {
     async all() {
@@ -109,7 +121,13 @@ export function memoryStore(): SaveStore & { records: Map<string, SaveRecord> } 
   };
 }
 
-export const SAVE_STORE = new InjectionToken<SaveStore>('riftweave saves', { providedIn: 'root', factory: () => indexedDbStore() });
+export const SAVE_STORE = new InjectionToken<SaveStore>('riftweave saves', {
+  providedIn: 'root',
+  factory: () => {
+    const status = inject(StorageStatus);
+    return withMemory(indexedDbStore(SAVES_DATABASE.name, { status }), (record: SaveRecord) => record.id, status);
+  },
+});
 
 function isSession(value: unknown): value is Session {
   const session = value as Record<string, unknown> | null;
@@ -125,8 +143,9 @@ export class Saves {
   readonly list = signal<SaveRecord[]>([]);
   /** The save in play: a reload resumes it. */
   readonly current = signal<SaveRecord | null>(null);
+  private readonly storage = inject(StorageStatus);
   /** Whether the browser agreed to keep this site's storage; null before it is asked. */
-  readonly persisted = signal<boolean | null>(null);
+  readonly persisted = this.storage.persisted;
 
   /** Read the saves and resume the latest. */
   async load(): Promise<void> {
@@ -211,16 +230,9 @@ export class Saves {
     return this.begin(opened.name, which === 'replayed' ? opened.replayed : opened.saved);
   }
 
-  /** Ask the browser to keep this site's storage (a browser may clear it otherwise). */
-  async persist(): Promise<void> {
-    if (this.persisted() !== null) {
-      return;
-    }
-    try {
-      this.persisted.set((await navigator.storage?.persist?.()) ?? false);
-    } catch {
-      this.persisted.set(false);
-    }
+  /** Ask the browser to keep this site's storage (a browser may clear it otherwise), once. */
+  persist(): Promise<void> {
+    return this.storage.persist();
   }
 
   private async write(record: SaveRecord): Promise<void> {

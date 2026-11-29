@@ -1,5 +1,10 @@
 {
   "starting": "Starting the rules engine…",
   "failed": "The rules engine did not start: {{reason}}",
+  "storage_updated": "Riftweave was updated in another tab: reload this page to keep saving.",
+  "storage_blocked": "Riftweave is waiting for another tab: close the other tabs with Riftweave open to finish the update.",
+  "storage_quota": "The browser storage is full, so your last change is kept only until this page closes. Export your characters and saves now, then free some space.",
+  "storage_unavailable": "This browser does not keep data for Riftweave here (a private window can do that), so your changes last only until this page closes. Export what you want to keep.",
+  "storage_aborted": "Your last change could not be saved; it is kept until this page closes. Export it now, or try again.",
   "rules": "Rules {{version}}"
 }

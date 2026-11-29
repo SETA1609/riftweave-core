@@ -7,6 +7,7 @@ import { API, type StoredActor } from './api';
 import { AppContext } from './context';
 import { type FileKind, type FileModule, type RiftweaveFile, encodeFile, makeFile, missingModules, moduleAlert, parseFile, rulesWarning } from './files';
 import { MODULE_VERSIONS } from './settings-screens';
+import { StorageStatus, openDatabase, withMemory, type OpenOptions } from './storage';
 
 /** The rules this build ships (angular.json `define`). */
 declare const RIFTWEAVE_RULES_VERSION: string;
@@ -93,27 +94,37 @@ function request<T>(call: IDBRequest<T>): Promise<T> {
   });
 }
 
+/** The characters' database and the version this build opens it at. */
+export const CHARACTERS_DATABASE = { name: 'riftweave-characters', version: 1 } as const;
+const CHARACTERS = 'characters';
+
+/** Take the characters' database from the version it had to the newest, one case per step. */
+export function upgradeCharacters(database: IDBDatabase, oldVersion: number): void {
+  for (let version = oldVersion; version < CHARACTERS_DATABASE.version; version++) {
+    switch (version) {
+      case 0:
+        database.createObjectStore(CHARACTERS, { keyPath: 'character.id' });
+        break;
+    }
+  }
+}
+
 /** The characters in IndexedDB, database `riftweave-characters`, store `characters`, keyed by id.
  * A database of its own, so the saves' database (`riftweave`) needs no upgrade. */
-export function indexedDbCharacterStore(name = 'riftweave-characters'): CharacterStore {
+export function indexedDbCharacterStore(name: string = CHARACTERS_DATABASE.name, options: OpenOptions = {}): CharacterStore {
   let opened: Promise<IDBDatabase> | null = null;
   const database = (): Promise<IDBDatabase> => {
-    opened ??= new Promise((resolve, reject) => {
-      const open = indexedDB.open(name, 1);
-      open.onupgradeneeded = () => open.result.createObjectStore('characters', { keyPath: 'character.id' });
-      open.onsuccess = () => resolve(open.result);
-      open.onerror = () => reject(open.error);
-    });
+    opened ??= openDatabase(options.factory ?? indexedDB, name, CHARACTERS_DATABASE.version, upgradeCharacters, options.status ?? new StorageStatus());
     return opened;
   };
-  const store = async (mode: IDBTransactionMode): Promise<IDBObjectStore> =>
-    (await database()).transaction('characters', mode).objectStore('characters');
+  const store = async (mode: IDBTransactionMode): Promise<IDBObjectStore> => (await database()).transaction(CHARACTERS, mode).objectStore(CHARACTERS);
   const write = async (change: (objects: IDBObjectStore) => void): Promise<void> => {
     const objects = await store('readwrite');
     change(objects);
     await new Promise<void>((resolve, reject) => {
       objects.transaction.oncomplete = () => resolve();
       objects.transaction.onerror = () => reject(objects.transaction.error);
+      objects.transaction.onabort = () => reject(objects.transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
     });
   };
   return {
@@ -135,7 +146,10 @@ export function memoryCharacterStore(): CharacterStore {
 
 export const CHARACTER_STORE = new InjectionToken<CharacterStore>('riftweave characters', {
   providedIn: 'root',
-  factory: () => indexedDbCharacterStore(),
+  factory: () => {
+    const status = inject(StorageStatus);
+    return withMemory(indexedDbCharacterStore(CHARACTERS_DATABASE.name, { status }), (saved: SavedCharacter) => saved.character.id, status);
+  },
 });
 
 @Service()
@@ -143,6 +157,7 @@ export class Characters {
   private readonly store = inject(CHARACTER_STORE);
   private readonly api = inject(API);
   private readonly context = inject(AppContext, { optional: true });
+  private readonly storage = inject(StorageStatus);
 
   /** Every saved character, by name. */
   readonly list = signal<SavedCharacter[]>([]);
@@ -257,6 +272,7 @@ export class Characters {
   }
 
   private async put(saved: SavedCharacter): Promise<void> {
+    void this.storage.persist(); // once, from the first character saved (docs/theory/indexeddb.md, rule 10)
     await this.store.put(saved);
     await this.load();
   }
