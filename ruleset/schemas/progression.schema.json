@@ -43,15 +43,36 @@
         },
         "creation": {
           "type": "object",
-          "description": "The point-buy and the creation-perk cap of a new character (docs/core/progression.md#character-creation). The tag-skill count, the level-1 pool, and the skill base ratings are tag_skills, skill_points, and skill_start.",
+          "description": "The point-buy, the creation-perk cap, the starting perks, and the sexes of a new character (docs/core/progression.md#character-creation). The tag-skill count, the level-1 pool, and the skill base ratings are tag_skills, skill_points, and skill_start.",
           "properties": {
             "attribute_start": { "type": "integer", "minimum": 1, "description": "Every attribute before a point is spent." },
             "attribute_min": { "type": "integer", "minimum": 1, "description": "The lowest attribute a point-buy may set. Each point under attribute_start frees one point to spend elsewhere; a player's choice, not a rule against it." },
             "attribute_points": { "type": "integer", "minimum": 0, "description": "Points to distribute among the eight attributes." },
             "attribute_max": { "type": "integer", "minimum": 1, "description": "The highest attribute the points may reach, before racial modifiers and creation perks." },
-            "creation_perks_max": { "type": "integer", "minimum": 0, "description": "Creation perks (features of type creation) a character may take, from 0." }
+            "creation_perks_max": { "type": "integer", "minimum": 0, "description": "Creation perks (features of type creation) a character may take, from 0." },
+            "starting_perks": { "type": "integer", "minimum": 0, "description": "Normal perks (features of type perk) taken at creation, each one whose prerequisites the new character meets; a modifier on the target starting_perks raises it (GD_S25_02)." },
+            "sexes": {
+              "type": "array",
+              "minItems": 1,
+              "description": "The sexes a living character is created with; no rule reads the choice (docs/modules/character-creation.md#sex).",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                  "label": { "type": "string", "minLength": 1 }
+                },
+                "required": ["key", "label"],
+                "additionalProperties": false
+              }
+            },
+            "sexless_creature_types": {
+              "type": "array",
+              "uniqueItems": true,
+              "description": "The creature types that read sex none, shown as it: a race or monster of one is not asked.",
+              "items": { "$ref": "schema.json#/definitions/creatureTypeRef" }
+            }
           },
-          "required": ["attribute_start", "attribute_min", "attribute_points", "attribute_max", "creation_perks_max"],
+          "required": ["attribute_start", "attribute_min", "attribute_points", "attribute_max", "creation_perks_max", "starting_perks", "sexes", "sexless_creature_types"],
           "additionalProperties": false
         },
         "perks_per_level": { "type": "integer", "minimum": 0 },

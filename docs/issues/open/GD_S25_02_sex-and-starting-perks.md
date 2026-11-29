@@ -1,8 +1,8 @@
 #### GD_S25_02_sex-and-starting-perks Sex and the starting perk as creation rules
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
-- Modified: 2026-11-24
+- Modified: 2026-11-29
 - Do: Owner request, 2026-11-24: the creation flow asks for the character's sex and its perks, beside name, background, traits (creation perks), and attributes. Neither is a creation rule yet.
   - **Sex** (owner, 2026-11-24): `male` or `female`, kept on the stored actor (`sex`); there is no third choice for a living character. The options are data in progression's `creation` block (`sexes`, each a key and a label). No rule reads it: it changes no attribute, skill, or pool [A].
   - **None ("it"):** an artificial or undead being, such as a golem, an undead, or an animated object, has no sex: `none`, shown as "it". It is not a choice: the `creation` block names the creature types that read `none` (`sexless_creature_types`: `construct`, `undead`, `elemental`, `ooze`, and `plant`, owner 2026-11-24), and a race or a monster of one of them reads `none`; a monster sheet shows it too. A character template that makes the character count as one of them (a lich, a revenant) lets the player switch to `none`; it is the player's choice, never automatic, and the template's removal gives the old sex back (owner, 2026-11-24).

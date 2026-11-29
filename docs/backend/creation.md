@@ -1,6 +1,6 @@
 # Character creation
 
-Modified: 2026-11-21
+Modified: 2026-11-29
 
 Character creation is one command, `creation`, so a form in either app holds no rule
 (BE_S07_08). Its contract is [`backend/contract/creation.json`](../../backend/contract/creation.json);
@@ -38,8 +38,9 @@ The steps a check names, in order:
 | `tag_skills` | one is not defined or chosen twice; or there are not exactly `tag_skills` |
 
 The limits read the starting modifiers: a race trait or a creation perk that `add`s to
-`tag_skills` or `creation_perks` raises it, so a human picks 4 tag skills and up to 3
-creation perks. [V 2026-11-21, `creation` vectors]
+`tag_skills` or `creation_perks` raises it, so a human picks 4 tag skills (*Versatility*) and,
+like anyone, up to 2 creation perks: *Ambition* adds a starting perk instead (GD_S25_02), which
+the flow's `perks` step reads (BE_S25_03). [V 2026-11-29, `creation` vectors]
 
 ## What a check shows, and what a finish stores
 
