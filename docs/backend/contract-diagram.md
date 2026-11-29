@@ -29,6 +29,7 @@ classDiagram
         enum changed_by
         string id
         string name
+        object portrait
         integer revision
     }
     class cost {

@@ -1,6 +1,6 @@
 # Files
 
-Modified: 2026-11-21
+Modified: 2026-11-29
 
 Anything a person makes in one app can be exported as a file and imported into the other
 (APP-30). One envelope holds every kind, defined once in
@@ -96,6 +96,27 @@ A character file carries its **sync fields** in `character`, beside `data`
   importing side (`player` unless told `gm`). [A]
 - A duplicate is a new character: a new id, revision 1, the name plus " (copy)". Exporting
   changes nothing, so the revision stays.
+
+### The portrait
+
+A character may carry a **portrait** in its sync fields (BE_S08_19), so its picture travels with
+the file between a GM and a player:
+
+```json
+"portrait": { "data": "iVBORw0KGgo…", "media_type": "image/webp" }
+```
+
+- `media_type` is `image/webp`, `image/png`, or `image/jpeg`; `data` is the image in standard
+  base64, at most 256 KiB once decoded (`MaxPortraitBytes`), so a file stays small to pass by hand
+  [A]. A file with one of another type, too large, or not base64 is refused with the field named
+  (`portrait.media_type`, `portrait.data`), and nothing changes.
+- It is optional: a file without one imports as before, and no rule reads it. `derived`, the
+  sheet, and `print` leave it out.
+- A new, changed, or removed portrait is a change, so the side that makes it raises the
+  revision; at the same revision, a different portrait is `diverged`, as a different name or
+  actor is. A duplicate keeps it. [V 2026-11-29, `go test ./cmd/riftweave`]
+- Monsters have none in core: the ruleset ships no art, so a monster shows an icon for its
+  creature type (FE_S08_20).
 
 ### The sync rule
 

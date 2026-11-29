@@ -761,7 +761,7 @@ export interface components {
         attributes: {
             [key: string]: number;
         };
-        /** @description A character file's sync fields (BE_S07_03, docs/backend/files.md#the-character-list): who the character is, which revision, and who changed it last, when. */
+        /** @description A character file's sync fields (BE_S07_03, docs/backend/files.md#the-character-list): who the character is, which revision, who changed it last, when, and an optional portrait. */
         character: {
             /**
              * Format: date-time
@@ -776,6 +776,13 @@ export interface components {
             /** @description A UUID made when the character is created; it never changes. */
             id: string;
             name: string;
+            /** @description The character's picture (BE_S08_19, docs/backend/files.md#the-portrait): an image of at most 256 KiB, in base64. A new or removed portrait is a change, so the revision goes up; no rule reads it. */
+            portrait?: {
+                /** @description The image's bytes in standard base64; 349528 characters is 256 KiB. */
+                data: string;
+                /** @enum {unknown} */
+                media_type: "image/webp" | "image/png" | "image/jpeg";
+            };
             /** @description Raised by one on every change. */
             revision: number;
         };

@@ -226,7 +226,7 @@ func (library Library) Export(id string) ([]byte, error) {
 // sameContent is whether two sides hold the same character: the same name and the same actor.
 // Who changed it and when are not content.
 func sameContent(left, right Saved) bool {
-	return left.Character.Name == right.Character.Name && bytes.Equal(canonical(left.Data), canonical(right.Data))
+	return left.Character.Name == right.Character.Name && files.SamePortrait(left.Character, right.Character) && bytes.Equal(canonical(left.Data), canonical(right.Data))
 }
 
 func canonical(data json.RawMessage) []byte {
@@ -319,7 +319,7 @@ func (library Library) Duplicate(id, changedBy string) (files.Character, error) 
 	if changedBy == "" {
 		changedBy = "player"
 	}
-	var copied = files.Character{ID: library.newID(), Name: read.Character.Name + " (copy)", Revision: 1, ChangedBy: changedBy, ChangedAt: library.now()}
+	var copied = files.Character{ID: library.newID(), Name: read.Character.Name + " (copy)", Portrait: read.Character.Portrait, Revision: 1, ChangedBy: changedBy, ChangedAt: library.now()}
 	if err := library.store(copied, read.Data, read.RulesVersion, read.Modules); err != nil {
 		return files.Character{}, err
 	}
