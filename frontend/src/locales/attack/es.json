@@ -1,0 +1,19 @@
+{
+  "title": "Ataque",
+  "attacker": "Atacante",
+  "skill": "habilidad",
+  "roll_button": "tirar",
+  "defender": "Defensor",
+  "evasion": "evasión",
+  "armor_dr": "RD de armadura",
+  "shield_dr": "RD de escudo",
+  "shields": "escudos",
+  "stance": "postura",
+  "no_stance": "ninguna",
+  "damage": "Daño",
+  "damage_roll": "tirada",
+  "type": "tipo",
+  "delivery": "forma",
+  "resolve": "Resolver",
+  "result": "Resultado"
+}

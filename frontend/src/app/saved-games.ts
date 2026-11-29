@@ -12,6 +12,10 @@ declare const RIFTWEAVE_RULES_VERSION: string;
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
+import { I18n } from './i18n';
+import de from '../locales/saves/de.json';
+import en from '../locales/saves/en.json';
+import es from '../locales/saves/es.json';
 
 /** The ending of a backup file this screen opens. */
 export const FILE_SUFFIX = '.riftweave.json';
@@ -23,6 +27,10 @@ export const FILE_SUFFIX = '.riftweave.json';
   styleUrl: './saved-games.css',
 })
 export class SavedGames {
+  constructor() {
+    inject(I18n).register('saves', { en, de, es });
+  }
+
   readonly saves = inject(Saves);
   readonly fileSuffix = FILE_SUFFIX;
   private readonly context = inject(AppContext);

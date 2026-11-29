@@ -9,6 +9,10 @@ import { Card } from '../ui/card';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import { TextField } from '../ui/text-field';
+import { I18n } from '../i18n';
+import de from './locales/de.json';
+import en from './locales/en.json';
+import es from './locales/es.json';
 
 export const ENCOUNTER = { Start: 'start', TurnEnd: 'turn_end' } as const;
 export const ENCOUNTER_COMMAND = 'encounter';
@@ -65,6 +69,10 @@ function attribute(attributes: unknown, key: string): number {
   templateUrl: './encounter.html',
 })
 export class Encounter {
+  constructor() {
+    inject(I18n).register('encounter', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   readonly characters = inject(Characters);

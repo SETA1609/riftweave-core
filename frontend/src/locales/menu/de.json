@@ -1,0 +1,20 @@
+{
+  "start": "Start",
+  "characters": "Charaktere",
+  "settings": "Einstellungen",
+  "modules": "Module",
+  "network": "Netzwerk",
+  "import": "Importieren",
+  "quit": "Beenden",
+  "gm_tools": "SL-Werkzeuge",
+  "character_creation": "Charaktererschaffung",
+  "spell_creation": "Zaubererschaffung",
+  "skill_resolution": "Fertigkeitsprobe",
+  "bestiary": "Bestiarium",
+  "compendium": "Kompendium",
+  "saved_games": "Spielstände",
+  "attack": "Angriff abhandeln",
+  "encounter_tracker": "Begegnungsverwaltung",
+  "playthrough": "Durchspielen",
+  "back": "Zurück"
+}

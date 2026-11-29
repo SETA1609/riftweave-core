@@ -1,0 +1,19 @@
+{
+  "title": "Attack",
+  "attacker": "Attacker",
+  "skill": "skill",
+  "roll_button": "roll",
+  "defender": "Defender",
+  "evasion": "evasion",
+  "armor_dr": "armor DR",
+  "shield_dr": "shield DR",
+  "shields": "shields",
+  "stance": "stance",
+  "no_stance": "none",
+  "damage": "Damage",
+  "damage_roll": "roll",
+  "type": "type",
+  "delivery": "delivery",
+  "resolve": "Resolve",
+  "result": "Result"
+}

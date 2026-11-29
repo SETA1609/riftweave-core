@@ -1,0 +1,20 @@
+{
+  "start": "Start",
+  "characters": "Characters",
+  "settings": "Settings",
+  "modules": "Modules",
+  "network": "Network",
+  "import": "Import",
+  "quit": "Quit",
+  "gm_tools": "GM tools",
+  "character_creation": "Character creation",
+  "spell_creation": "Spell creation",
+  "skill_resolution": "Skill resolution",
+  "bestiary": "Bestiary",
+  "compendium": "Compendium",
+  "saved_games": "Saved games",
+  "attack": "Resolve an attack",
+  "encounter_tracker": "Encounter tracker",
+  "playthrough": "Playthrough",
+  "back": "Back"
+}

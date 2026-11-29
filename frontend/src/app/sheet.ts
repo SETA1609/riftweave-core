@@ -15,6 +15,10 @@ import { Alert } from './ui/alert';
 import { Card } from './ui/card';
 import { KeyValueList } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
+import { I18n } from './i18n';
+import de from '../locales/sheet/de.json';
+import en from '../locales/sheet/en.json';
+import es from '../locales/sheet/es.json';
 
 const KEYS = ['str', 'per', 'end', 'int', 'wil', 'agi', 'cha', 'lck'] as const;
 type Key = (typeof KEYS)[number];
@@ -26,6 +30,10 @@ type Key = (typeof KEYS)[number];
   styleUrl: './sheet.css',
 })
 export class Sheet {
+  constructor() {
+    inject(I18n).register('sheet', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   private readonly context = inject(AppContext);

@@ -1,0 +1,18 @@
+{
+  "title": "Import",
+  "note": "A character, a session, a spell, or a settings file exported by this app or by the CLI",
+  "open_file": "Open file",
+  "enable": "Enable and import",
+  "anyway": "Import anyway",
+  "failed": "{{name}}: {{reason}}; nothing changed",
+  "module_unknown": "{{name}}: module {{module}} is not in this app; nothing changed",
+  "module_missing": "module {{module}} is not enabled here ({{rows}})",
+  "no_rows": "no rows named",
+  "modules_alert": "{{list}}: enable it, or confirm the loss",
+  "rules_differ": "made with rules {{made}}; this app runs {{runs}}",
+  "without_modules": "imported without its modules: {{modules}}",
+  "settings_imported": "Imported the settings file.",
+  "character_imported": "Imported a character file as the save \"{{label}}\".",
+  "session_imported": "Imported a session file as the save \"{{label}}\".",
+  "spell_checks": "Imported a spell file: it checks."
+}

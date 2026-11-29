@@ -1,0 +1,10 @@
+{
+  "offline": "Offline: the core in the page",
+  "offline_notice": "Offline: the core in the page.",
+  "server": "Server: the HTTP API at the server URL",
+  "server_url": "Server URL",
+  "use_server": "Use this server",
+  "server_notice": "Commands now go to the server.",
+  "needs_url": "Set the server URL first.",
+  "room": "Room"
+}

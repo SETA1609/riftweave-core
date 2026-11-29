@@ -11,6 +11,9 @@ import { MODULE_IDS } from './settings-screens';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
+import de from '../locales/import/de.json';
+import en from '../locales/import/en.json';
+import es from '../locales/import/es.json';
 
 /** The CLI command that exports a file this screen opens. */
 export const EXPORT_COMMAND = 'riftweave export';
@@ -29,6 +32,10 @@ declare const RIFTWEAVE_RULES_VERSION: string;
   templateUrl: './file-import.html',
 })
 export class FileImport {
+  constructor() {
+    inject(I18n).register('import', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly context = inject(AppContext);
   private readonly saves = inject(Saves);

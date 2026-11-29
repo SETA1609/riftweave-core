@@ -8,6 +8,10 @@ import { Saves } from './saves';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
+import { I18n } from './i18n';
+import de from '../locales/playthrough/de.json';
+import en from '../locales/playthrough/en.json';
+import es from '../locales/playthrough/es.json';
 
 type Vector = { name: string; function: string; expect: Record<string, unknown> } & Record<string, unknown>;
 type Row = { name: string; input: Record<string, unknown>; result: Record<string, unknown>; matches: boolean };
@@ -19,6 +23,10 @@ type Row = { name: string; input: Record<string, unknown>; result: Record<string
   styleUrl: './playthrough.css',
 })
 export class Playthrough {
+  constructor() {
+    inject(I18n).register('playthrough', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   readonly rows = signal<Row[]>([]);

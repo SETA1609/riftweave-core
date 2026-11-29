@@ -1,0 +1,9 @@
+{
+  "title": "Tirada de habilidad",
+  "skill": "habilidad",
+  "value": "valor",
+  "modifier": "modificador del objetivo",
+  "roll_for_me": "tirar por mí",
+  "resolve": "Resolver",
+  "check": "Tirada"
+}

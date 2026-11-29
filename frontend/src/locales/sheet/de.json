@@ -1,0 +1,11 @@
+{
+  "title": "Charakterbogen",
+  "level": "Stufe",
+  "compute": "Werte berechnen",
+  "create": "Charakter erstellen",
+  "derived": "Abgeleitete Werte",
+  "stored": "Gespeicherter Akteur",
+  "export": "Charakter exportieren",
+  "print": "Drucken",
+  "print_fresh": "Frisch drucken"
+}

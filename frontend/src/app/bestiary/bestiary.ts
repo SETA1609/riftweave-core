@@ -11,6 +11,10 @@ import { KeyValueList } from '../ui/key-value-list';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import { TextField } from '../ui/text-field';
+import { I18n } from '../i18n';
+import de from './locales/de.json';
+import en from './locales/en.json';
+import es from './locales/es.json';
 
 export const BESTIARY = { Reveal: 'reveal', View: 'view' } as const;
 export const CATALOG = { List: 'list', Get: 'get' } as const;
@@ -77,6 +81,10 @@ export function playersOf(knowledge: readonly KnowledgeMark[]): string[] {
   templateUrl: './bestiary.html',
 })
 export class Bestiary {
+  constructor() {
+    inject(I18n).register('bestiary', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   readonly context = inject(AppContext);
