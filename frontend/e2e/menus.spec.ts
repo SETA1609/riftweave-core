@@ -16,7 +16,7 @@ test('the app opens on the home page, and Start opens the tools', async ({ page 
   const tools = menu(page, 'Start');
   await expect(tools.getByRole('link', { name: 'Spell creation', exact: true })).toBeVisible();
   await expect(tools.getByRole('link', { name: 'Bestiary', exact: true })).toBeVisible();
-  await expect(tools.getByText('Compendium (FE_S08_11_compendium-tables-page)')).toHaveAttribute('aria-disabled', 'true');
+  await expect(tools.getByRole('link', { name: 'Compendium', exact: true })).toBeVisible();
   await tools.getByRole('link', { name: 'GM tools' }).click();
   const gm = menu(page, 'GM tools');
   await expect(gm.getByRole('link', { name: 'Encounter tracker', exact: true })).toBeVisible();
