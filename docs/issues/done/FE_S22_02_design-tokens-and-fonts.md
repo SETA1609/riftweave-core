@@ -1,5 +1,6 @@
 #### FE_S22_02_design-tokens-and-fonts The design guide's tokens and fonts in styles.css
-- Status: review
+- Status: done
+- Merged: #505, 2026-11-29
 - Priority: medium
 - Needs: FE_S22_01_design-guide-and-issues
 - Modified: 2026-11-27
