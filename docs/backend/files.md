@@ -174,3 +174,28 @@ An import prints its report (`outcome`, `character`, `note`, `warnings`). A `ref
 both sides (`saved`, `incoming`), and `--keep` picks one. The human CLI's **Characters** screen
 does the same ([app-layout.md](app-layout.md#characters)).
 
+## The profile
+
+A single player selects one saved character as the **profile**, the current character, and play
+starts from it (BE_S25_04). [V 2026-11-29, `go test ./cmd/riftweave ./mcp`]
+
+- **What it holds:** `common.json#/definitions/profile`, `{character_id, selected_at}`: the id of a
+  character in this device's list, not a copy, so a change to the character shows in the profile.
+- **Where:** on this device, beside the character list (`<config>/riftweave/profile.json`, or
+  `RIFTWEAVE_CONFIG_DIR/profile.json`), not in the settings file, which travels between devices
+  where the id means nothing [A].
+- **It never names a missing character:** deleting the profile's character clears the profile, and
+  a profile whose character is gone by other means is cleared when it is read.
+- **Play starts from it:** `session` with `operation: start` and no `start` starts from the
+  profile's character, and fails with "no profile" when none is selected; a `start` given wins.
+
+```
+riftweave characters select <id>                             make it the profile: {profile}
+riftweave characters current                                 {profile, character}: the profile and its character's sync fields
+riftweave characters unselect                                clear it: {profile: null}
+```
+
+`characters current` with no profile, and `select` with an id the list lacks, exit 2 with the
+reason. Over MCP the same are `profile_get`, `profile_select`, and `profile_clear`
+([mcp.md](mcp.md#tools)).
+
