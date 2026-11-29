@@ -1,5 +1,6 @@
 #### FE_S08_06_bestiary-page A bestiary, and the GM decides what the players know (frontend)
-- Status: review
+- Status: done
+- Merged: #507, 2026-11-29
 - Priority: high
 - Needs: BE_S08_05_bestiary-knowledge-cli, APP-26, APP-27
 - Modified: 2026-11-27
