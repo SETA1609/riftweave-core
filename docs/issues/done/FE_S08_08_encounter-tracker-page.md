@@ -1,5 +1,6 @@
 #### FE_S08_08_encounter-tracker-page An offline encounter tracker: initiative and whose turn it is (frontend)
-- Status: review
+- Status: done
+- Merged: #504, 2026-11-29
 - Priority: medium
 - Needs: BE_S08_07_encounter-tracker-cli, FE_S07_04_character-list-page
 - Modified: 2026-11-27
