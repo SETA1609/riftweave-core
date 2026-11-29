@@ -292,7 +292,7 @@
     }
   },
   {
-    "name": "check: a human takes 4 tag skills and up to 3 creation perks",
+    "name": "check: a human takes 4 tag skills, and like anyone at most 2 creation perks: Ambition is a starting perk (GD_S25_02)",
     "operation": "check",
     "draft": {
       "name": "Brunna",
@@ -322,6 +322,10 @@
     "expect": {
       "complete": false,
       "problems": [
+        {
+          "step": "creation_perks",
+          "message": "at most 2 creation perks, 3 chosen"
+        },
         {
           "step": "tag_skills",
           "message": "4 tag skills are needed, 3 chosen"
