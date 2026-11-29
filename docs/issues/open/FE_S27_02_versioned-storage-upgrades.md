@@ -1,8 +1,8 @@
 #### FE_S27_02_versioned-storage-upgrades Versioned IndexedDB upgrades, tabs, failures, and persistent storage (frontend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
-- Modified: 2026-11-25
+- Modified: 2026-11-29
 - Do: Every later store change runs on data the page did not write, on devices that may hold any older version, so the upgrade path comes first (docs/theory/indexeddb.md#the-stores-and-what-for-what-and-why).
   - **One opener per database** (`riftweave`, `riftweave-characters`): `onupgradeneeded` is a `switch` on `oldVersion` with one case per step (0 to 1 creates today's store, unchanged), falling through to the newest. A step that moves data uses a `strict` transaction.
   - **Other tabs:** every connection closes on `versionchange` and the page says "Riftweave was updated in another tab: reload"; an open that is `blocked` says to close the other tabs.
