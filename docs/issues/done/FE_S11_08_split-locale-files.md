@@ -1,5 +1,6 @@
 #### FE_S11_08_split-locale-files One locale folder per area, so a new page adds its own words without touching shared files
-- Status: review
+- Status: done
+- Merged: #512, 2026-11-29
 - Priority: high
 - Needs: FE_S11_04_frontend-screen-strings
 - Modified: 2026-11-29
