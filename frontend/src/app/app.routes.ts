@@ -4,6 +4,7 @@
 import type { Routes } from '@angular/router';
 import { Attack } from './attack';
 import { Bestiary } from './bestiary/bestiary';
+import { Compendium } from './compendium/compendium';
 import { Encounter } from './encounter/encounter';
 import { CharacterList } from './character-list';
 import { FileImport } from './file-import';
@@ -31,6 +32,7 @@ export const routes: Routes = [
   { path: 'play/saved_games', component: SavedGames, title: 'menu.saved_games' },
   { path: 'play/attack', component: Attack, title: 'menu.attack' },
   { path: 'play/bestiary', component: Bestiary, title: 'menu.bestiary' },
+  { path: 'play/compendium', component: Compendium, title: 'menu.compendium' },
   { path: 'play/playthrough', component: Playthrough, title: 'menu.playthrough' },
   { path: 'play/encounter_tracker', component: Encounter, title: 'menu.encounter_tracker' },
   { path: '**', redirectTo: '' },

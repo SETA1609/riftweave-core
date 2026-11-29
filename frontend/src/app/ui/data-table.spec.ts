@@ -2,7 +2,7 @@
 // a choice per column of few values and a range per number column, and a row that opens.
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { DataTable, cellText, columnKind, COLUMN_KIND, filterRows, sortRows, valueAt, type Column, type TableFilter } from './data-table';
+import { DataTable, EMPTY_FILTER, cellText, columnKind, COLUMN_KIND, filterRows, sortRows, valueAt, type Column, type TableFilter } from './data-table';
 
 const COLUMNS: Column[] = [
   { field: 'label', label: 'Name' },
@@ -106,6 +106,19 @@ describe('the data table, on screen', () => {
     least.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     expect(names()).toEqual(['Longbow']);
+  });
+
+  it('starts the filter and the sort over when the columns change', () => {
+    const { fixture, names } = shown();
+    fixture.componentInstance.setChoice('weapon.skill', 'core:skill/bows');
+    fixture.componentInstance.sortBy('cost');
+    fixture.detectChanges();
+    expect(names()).toEqual(['Longbow']);
+    fixture.componentRef.setInput('columns', [{ field: 'label', label: 'Name' }]);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.filter()).toEqual(EMPTY_FILTER);
+    expect(fixture.componentInstance.sort()).toBeNull();
+    expect(names()).toEqual(['Dagger', 'Longbow', 'Club']);
   });
 
   it('opens a row on a click and on Enter', () => {
