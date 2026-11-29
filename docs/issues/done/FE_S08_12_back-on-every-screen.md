@@ -1,5 +1,6 @@
 #### FE_S08_12_back-on-every-screen A Back button on every screen
-- Status: review
+- Status: done
+- Merged: #506, 2026-11-29
 - Priority: medium
 - Needs: —
 - Modified: 2026-11-27
