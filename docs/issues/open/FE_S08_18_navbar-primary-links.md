@@ -1,0 +1,15 @@
+#### FE_S08_18_navbar-primary-links A short navbar: only the primary entries inline, the rest in the menu
+- Status: todo
+- Priority: medium
+- Needs: FE_S08_17_pinned-navbar
+- Modified: 2026-11-29
+- Do: Owner request, 2026-11-29: the navbar shows only some options, not the whole main menu. Today FE_S08_17 puts every main-menu entry of `backend/contract/menu.json` inline from 1024px (Start, Characters, Settings, Modules, Network, Import) [V 2026-11-29: frontend/src/app/ui/navbar.html].
+  - **Which entries:** a `nav` flag on the entries the navbar shows, in `menu.json` beside `apps`, so the choice is data, not a list in code: Start, Characters, and the bestiary [A]. Every other entry stays one click away on the main menu (`/`) and in the burger.
+  - **From 1024px:** only the flagged entries inline, the current one marked; a "More" button (`faEllipsis`) opens the same panel the burger opens, with every main-menu entry and GitHub.
+  - **Under 1024px:** the burger as today, listing every entry, with the flagged ones first.
+  - **Later:** FE_S22_05 reads the same flag for its tab bar, in place of "the first five".
+  - `menu.json`'s check (`app.spec.ts`, the contract test in Go) accepts the flag; the CLI ignores it.
+- Keys: `nav` in `menu.json`; `nav.more`
+- Files: ~10 (backend/contract/menu.json, the Go test that reads it, frontend/src/app/ui/navbar.ts, navbar.html, navbar.css, navbar.md, frontend/src/locales/en.json, de.json, es.json, frontend/src/app/app.spec.ts, frontend/e2e/app.spec.ts)
+- See: docs/issues/done/FE_S08_17_pinned-navbar.md, docs/issues/open/FE_S22_05_app-shell-navigation.md, docs/backend/app-layout.md
+- Done when: at 1280px the navbar shows only the flagged entries and "More", which opens every entry; at 375px the burger lists every entry with the flagged ones first; adding `"nav": true` to an entry in `menu.json` puts it in the navbar with no code change; the Vitest and Playwright specs pass.

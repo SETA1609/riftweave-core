@@ -1,0 +1,16 @@
+#### FE_S08_20_expandable-entity-card A list card that expands to show a character or a monster (frontend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S08_19_character-portrait, FE_S08_06_bestiary-page
+- Modified: 2026-11-29
+- Do: Owner request, 2026-11-29: in a list of characters or monsters, clicking one expands it in place to show its portrait, stats, and the rest.
+  - **One component, `rw-entity-card`** in `ui/` (`ng generate component ui/entity-card --flat`, sibling `entity-card.md`), used by the character list (`/characters`) and the bestiary (`/play/bestiary`).
+  - **Closed:** the portrait as a thumbnail, the name, the level, and a line of key numbers (HP, AP, initiative), each from a core response (`derived` for a character, `monster_sheet` for a monster).
+  - **Open (a click, Enter, or Space; `aria-expanded`):** the portrait at full size; attributes; HP, MP, and SP; defenses; the tagged or highest skills; and, for a monster, its tags and phase. One card is open at a time [A]. A link "Open the page" goes to the entity's own page (FE_S08_21).
+  - **The portrait:** a character's from its file (BE_S08_19), set or replaced on the card by a file the player picks, scaled to 256×256 WebP in the browser before it is stored; with none, and for every monster, a Font Awesome icon for the creature type or a silhouette for a character [A].
+  - **The bestiary's rules hold:** a field the GM has not revealed stays hidden on a player's view, as FE_S08_06 decides; the card shows only what the bestiary's `view` returns.
+  - Module blocks (the phase) show only with `wuxing` enabled (`*rwIfModule`).
+- Keys: `rw-entity-card`; locale keys for its labels in en, de, and es
+- Files: ~12 (frontend/src/app/ui/entity-card.ts, .html, .css, .md, frontend/src/app/character-list.ts, .html, frontend/src/app/bestiary/bestiary.html, bestiary.ts, frontend/src/locales/en.json, de.json, es.json, frontend/src/app/app.spec.ts, frontend/e2e/characters.spec.ts)
+- See: docs/backend/bestiary.md, docs/backend/files.md#the-character-list, docs/issues/open/FE_S25_06_character-roster-page.md
+- Done when: clicking a saved character in the list opens its card with its portrait and stats and closes the one open before; a picked image becomes its portrait and survives a reload and an export and import; a monster's card in the bestiary shows only what is revealed in a player's view; the Vitest and Playwright specs pass over both transports.

@@ -1,11 +1,11 @@
 #### FE_S22_05_app-shell-navigation A side navigation on desktop and a tab bar on mobile
 - Status: todo
 - Priority: medium
-- Needs: FE_S22_02_design-tokens-and-fonts, FE_S08_17_pinned-navbar
-- Modified: 2026-11-23
+- Needs: FE_S22_02_design-tokens-and-fonts, FE_S08_17_pinned-navbar, FE_S08_18_navbar-primary-links
+- Modified: 2026-11-29
 - Do: The app's shell as in the mockups (docs/design/README.md#layouts):
   - **From 1024px:** a side navigation on the left listing the main menu's entries from `backend/contract/menu.json` (the same tree as the CLI, docs/backend/app-layout.md), each with a Font Awesome icon and its locale label, the current one filled in the primary color.
-  - **Under 768px:** the same entries (the first five [A]) as a bottom tab bar with icons and labels, 44px targets, a 1px top keyline, and a blurred surface behind it; the page keeps room for it at the bottom.
+  - **Under 768px:** the entries marked `nav` in `menu.json` (FE_S08_18) as a bottom tab bar with icons and labels, 44px targets, a 1px top keyline, and a blurred surface behind it; the page keeps room for it at the bottom.
   - **Between:** the side navigation collapses to icons [A].
   - The top navbar of FE_S08_17 stays: the name, the language, the theme, and the GitHub link. The mockups' "engine ready", "active entity", and cache widgets are left out.
   - A shared `rw-side-nav` and `rw-tab-bar` in `ui/`, each with a sibling `.md`.

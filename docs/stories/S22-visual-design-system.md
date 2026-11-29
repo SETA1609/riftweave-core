@@ -14,7 +14,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S22_02_design-tokens-and-fonts` | FE | The design guide's tokens and fonts in styles.css | — | FE_S22_01_design-guide-and-issues |
 | `FE_S22_03_color-and-phase-badges` | FE | Badges for the nine colors and the five phases | — | FE_S22_02_design-tokens-and-fonts |
 | `FE_S22_04_roll-target-and-meters` | FE | The roll target, the resource meter, and the stepper | — | FE_S22_02_design-tokens-and-fonts |
-| `FE_S22_05_app-shell-navigation` | FE | A side navigation on desktop and a tab bar on mobile | — | FE_S22_02_design-tokens-and-fonts, FE_S08_17_pinned-navbar |
+| `FE_S22_05_app-shell-navigation` | FE | A side navigation on desktop and a tab bar on mobile | — | FE_S22_02_design-tokens-and-fonts, FE_S08_17_pinned-navbar, FE_S08_18_navbar-primary-links |
 | `FE_S22_06_character-sheet-design` | FE | The character sheet in the design guide's layout | — | FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S22_05_app-shell-navigation |
 | `FE_S22_07_spell-editor-design` | FE | The spell editor in the design guide's layout | — | FE_S09_02_spell-editor-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters |
 | `FE_S22_08_bestiary-design` | FE | The bestiary and its stat block in the design guide's layout | — | FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters |
