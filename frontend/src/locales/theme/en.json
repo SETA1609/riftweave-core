@@ -1,0 +1,9 @@
+{
+  "light": "light",
+  "dark": "dark",
+  "system": "system",
+  "switch_to": "Switch to {{mode}}",
+  "mode_light": "light mode",
+  "mode_dark": "dark mode",
+  "mode_system": "the system's mode"
+}

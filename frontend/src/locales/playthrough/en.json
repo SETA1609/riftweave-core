@@ -1,0 +1,9 @@
+{
+  "title": "Playthrough",
+  "run": "Run the playthrough",
+  "matches": "matches its vector",
+  "differs": "differs from its vector",
+  "input_and_result": "input and result",
+  "replay_matches": "The replay matches the session.",
+  "replay_differs": "The replay does not match the session."
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Import",
+  "note": "Ein Charakter, eine Sitzung, ein Zauber oder eine Einstellungsdatei, exportiert von dieser App oder der CLI",
+  "open_file": "Datei öffnen",
+  "enable": "Aktivieren und importieren",
+  "anyway": "Trotzdem importieren",
+  "failed": "{{name}}: {{reason}}; nichts wurde geändert",
+  "module_unknown": "{{name}}: das Modul {{module}} gibt es in dieser App nicht; nichts wurde geändert",
+  "module_missing": "das Modul {{module}} ist hier nicht aktiviert ({{rows}})",
+  "no_rows": "keine Zeilen genannt",
+  "modules_alert": "{{list}}: aktiviere es oder bestätige den Verlust",
+  "rules_differ": "mit den Regeln {{made}} erstellt; diese App nutzt {{runs}}",
+  "without_modules": "ohne seine Module importiert: {{modules}}",
+  "settings_imported": "Die Einstellungsdatei wurde importiert.",
+  "character_imported": "Charakterdatei als Spielstand „{{label}}“ importiert.",
+  "session_imported": "Sitzungsdatei als Spielstand „{{label}}“ importiert.",
+  "spell_checks": "Zauberdatei importiert: sie ist gültig."
+}

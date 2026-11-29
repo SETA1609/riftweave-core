@@ -1,0 +1,11 @@
+{
+  "title": "Character sheet",
+  "level": "level",
+  "compute": "Compute stats",
+  "create": "Create character",
+  "derived": "Derived stats",
+  "stored": "Stored actor",
+  "export": "Export character",
+  "print": "Print",
+  "print_fresh": "Print fresh"
+}

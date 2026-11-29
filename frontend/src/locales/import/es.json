@@ -1,0 +1,18 @@
+{
+  "title": "Importar",
+  "note": "Un personaje, una sesión, un conjuro o un archivo de ajustes exportado por esta app o por la CLI",
+  "open_file": "Abrir archivo",
+  "enable": "Activar e importar",
+  "anyway": "Importar igualmente",
+  "failed": "{{name}}: {{reason}}; no se cambió nada",
+  "module_unknown": "{{name}}: el módulo {{module}} no existe en esta app; no se cambió nada",
+  "module_missing": "el módulo {{module}} no está activado aquí ({{rows}})",
+  "no_rows": "ninguna fila nombrada",
+  "modules_alert": "{{list}}: actívalo o confirma la pérdida",
+  "rules_differ": "hecho con las reglas {{made}}; esta app usa {{runs}}",
+  "without_modules": "importado sin sus módulos: {{modules}}",
+  "settings_imported": "Se importó el archivo de ajustes.",
+  "character_imported": "Archivo de personaje importado como la partida «{{label}}».",
+  "session_imported": "Archivo de sesión importado como la partida «{{label}}».",
+  "spell_checks": "Archivo de conjuro importado: es válido."
+}

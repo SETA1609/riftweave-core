@@ -1,0 +1,20 @@
+{
+  "start": "Empezar",
+  "characters": "Personajes",
+  "settings": "Ajustes",
+  "modules": "Módulos",
+  "network": "Red",
+  "import": "Importar",
+  "quit": "Salir",
+  "gm_tools": "Herramientas del DJ",
+  "character_creation": "Creación de personaje",
+  "spell_creation": "Creación de conjuros",
+  "skill_resolution": "Tirada de habilidad",
+  "bestiary": "Bestiario",
+  "compendium": "Compendio",
+  "saved_games": "Partidas guardadas",
+  "attack": "Resolver un ataque",
+  "encounter_tracker": "Control de encuentros",
+  "playthrough": "Partida de prueba",
+  "back": "Volver"
+}

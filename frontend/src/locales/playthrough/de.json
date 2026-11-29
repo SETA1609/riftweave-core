@@ -1,0 +1,9 @@
+{
+  "title": "Durchlauf",
+  "run": "Durchlauf starten",
+  "matches": "stimmt mit seinem Vektor überein",
+  "differs": "weicht von seinem Vektor ab",
+  "input_and_result": "Eingabe und Ergebnis",
+  "replay_matches": "Die Wiederholung stimmt mit der Sitzung überein.",
+  "replay_differs": "Die Wiederholung stimmt nicht mit der Sitzung überein."
+}

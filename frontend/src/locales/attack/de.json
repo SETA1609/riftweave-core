@@ -1,0 +1,19 @@
+{
+  "title": "Angriff",
+  "attacker": "Angreifer",
+  "skill": "Fertigkeit",
+  "roll_button": "würfeln",
+  "defender": "Verteidiger",
+  "evasion": "Ausweichen",
+  "armor_dr": "Rüstungs-DR",
+  "shield_dr": "Schild-DR",
+  "shields": "Schilde",
+  "stance": "Haltung",
+  "no_stance": "keine",
+  "damage": "Schaden",
+  "damage_roll": "Wurf",
+  "type": "Art",
+  "delivery": "Wirkungsweise",
+  "resolve": "Auswerten",
+  "result": "Ergebnis"
+}

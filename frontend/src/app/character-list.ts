@@ -6,10 +6,13 @@ import { DatePipe } from '@angular/common';
 import { AUTHOR, Characters, OUTCOME, SIDE, type ImportReport, type SavedCharacter, type Side } from './characters';
 import { API } from './api';
 import { PRINT_STATE, download, printPage, sheetPrint, type PrintState } from './files';
-import type { Said } from './i18n';
+import { I18n, type Said } from './i18n';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
+import de from '../locales/characters/de.json';
+import en from '../locales/characters/en.json';
+import es from '../locales/characters/es.json';
 
 /** Words that come from the store or the core, shown as they came. */
 function asIs(text: string): Said {
@@ -38,6 +41,7 @@ export class CharacterList {
   readonly diverged = signal<{ report: ImportReport; text: string } | null>(null);
 
   constructor() {
+    inject(I18n).register('characters', { en, de, es });
     void this.characters.load().catch((failure: unknown) => this.error.set(asIs(String(failure))));
   }
 

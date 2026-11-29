@@ -10,6 +10,10 @@ import { Card } from './ui/card';
 import { KeyValueList } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
 import { TextField } from './ui/text-field';
+import { I18n } from './i18n';
+import de from '../locales/resolution/de.json';
+import en from '../locales/resolution/en.json';
+import es from '../locales/resolution/es.json';
 
 @Component({
   selector: 'rw-resolution',
@@ -18,6 +22,10 @@ import { TextField } from './ui/text-field';
   styleUrl: './resolution.css',
 })
 export class Resolution {
+  constructor() {
+    inject(I18n).register('resolution', { en, de, es });
+  }
+
   private readonly api = inject(API);
   readonly skill = signal('lockpick');
   readonly value = signal(40);

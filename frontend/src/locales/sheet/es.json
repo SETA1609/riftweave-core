@@ -1,0 +1,11 @@
+{
+  "title": "Hoja de personaje",
+  "level": "nivel",
+  "compute": "Calcular valores",
+  "create": "Crear personaje",
+  "derived": "Valores derivados",
+  "stored": "Actor guardado",
+  "export": "Exportar personaje",
+  "print": "Imprimir",
+  "print_fresh": "Imprimir nuevo"
+}

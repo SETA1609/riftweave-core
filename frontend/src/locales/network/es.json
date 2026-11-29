@@ -1,0 +1,10 @@
+{
+  "offline": "Sin conexión: el núcleo en la página",
+  "offline_notice": "Sin conexión: el núcleo en la página.",
+  "server": "Servidor: la API HTTP en la URL del servidor",
+  "server_url": "URL del servidor",
+  "use_server": "Usar este servidor",
+  "server_notice": "Las órdenes van ahora al servidor.",
+  "needs_url": "Primero indica la URL del servidor.",
+  "room": "Sala"
+}

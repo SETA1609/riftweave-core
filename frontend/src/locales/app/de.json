@@ -1,0 +1,5 @@
+{
+  "starting": "Die Regel-Engine startet…",
+  "failed": "Die Regel-Engine ist nicht gestartet: {{reason}}",
+  "rules": "Regeln {{version}}"
+}

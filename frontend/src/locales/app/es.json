@@ -1,0 +1,5 @@
+{
+  "starting": "Iniciando el motor de reglas…",
+  "failed": "El motor de reglas no se inició: {{reason}}",
+  "rules": "Reglas {{version}}"
+}

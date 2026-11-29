@@ -12,6 +12,9 @@ import { NumberField } from './ui/number-field';
 import type { Option } from './ui/select-field';
 import { SelectField } from './ui/select-field';
 import { TextField } from './ui/text-field';
+import de from '../locales/attack/de.json';
+import en from '../locales/attack/en.json';
+import es from '../locales/attack/es.json';
 
 const STEPS = ['outcome', 'target', 'margin', 'crit', 'evasion_rate', 'block_rate', 'evaded', 'blocked', 'damage', 'hp', 'counter', 'stagger_ap'] as const;
 
@@ -22,6 +25,10 @@ const STEPS = ['outcome', 'target', 'margin', 'crit', 'evasion_rate', 'block_rat
   styleUrl: './attack.css',
 })
 export class Attack {
+  constructor() {
+    inject(I18n).register('attack', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly i18n = inject(I18n);
   /** The stances by their rule keys, which stay as the data writes them; only "none" is a word of the app. */
