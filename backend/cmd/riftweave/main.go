@@ -101,7 +101,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(s
 		return importCommand(args[1:], dataFlag, stdout, stderr, getenv)
 	}
 	if args[0] == "characters" {
-		return charactersCommand(args[1:], dataFlag, stdout, stderr, getenv)
+		return charactersEntry(args[1:], dataFlag, stdout, stderr, getenv)
 	}
 	if args[0] == "play" {
 		return interactive(dataFlag, devFlag, stdin, stdout, stderr, getenv)
@@ -181,6 +181,14 @@ func serveMCP(dataFlag string, devFlag bool, stdin io.Reader, stdout, stderr io.
 	if err != nil {
 		return fail(stderr, exitRuleset, "building the tools: %v", err)
 	}
+	// The profile tools need this device's character list; without a settings directory there are none.
+	if settingsFile, err := settingsPath(getenv); err == nil {
+		if file, err := savedSettings(settingsFile); err == nil {
+			if library, err := libraryFor(checkerFor(opened.Run, directory), directory, file, getenv); err == nil {
+				server.UseProfiles(profileStore{library})
+			}
+		}
+	}
 	if err := server.Serve(stdin, stdout); err != nil {
 		return fail(stderr, exitInput, "mcp: %v", err)
 	}
@@ -236,6 +244,11 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 	if devOperation != "" {
 		if input, err = withDevOperation(input, devOperation); err != nil {
 			return fail(stderr, exitInput, "reading the input: %v", err)
+		}
+	}
+	if name == "session" {
+		if input, err = withProfileStart(input, dataFlag, getenv); err != nil {
+			return fail(stderr, exitInput, "%v", err)
 		}
 	}
 	directory, err := rulesetDirectory(dataFlag, getenv)

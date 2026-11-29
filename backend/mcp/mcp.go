@@ -41,12 +41,52 @@ type Tool struct {
 	InputSchema map[string]any `json:"inputSchema"`
 }
 
-// Server is one MCP session over a core: the tools, and the game session it holds.
+// Server is one MCP session over a core: the tools, the game session it holds, and the device's
+// profile when it has one.
 type Server struct {
-	run     Runner
-	dev     bool
-	tools   []Tool
-	session json.RawMessage
+	run      Runner
+	dev      bool
+	tools    []Tool
+	session  json.RawMessage
+	profiles Profiles
+}
+
+// Profiles is a device's profile, the current character of a single player (BE_S25_04,
+// docs/backend/files.md#the-profile). Each returns the JSON the tool returns.
+type Profiles interface {
+	Get() (json.RawMessage, error)
+	Select(id string) (json.RawMessage, error)
+	Clear() (json.RawMessage, error)
+	Actor() (json.RawMessage, error) // the profile's stored actor, for a session_start with no start
+}
+
+// The profile tools, served only with a profile store.
+const (
+	toolProfileGet    = "profile_get"
+	toolProfileSelect = "profile_select"
+	toolProfileClear  = "profile_clear"
+	toolSessionStart  = "session_start"
+)
+
+// ProfileTools are the tools UseProfiles adds.
+var ProfileTools = []string{toolProfileGet, toolProfileSelect, toolProfileClear}
+
+// UseProfiles serves the profile tools over this store, and lets session_start leave out its
+// start to begin from the profile's character.
+func (server *Server) UseProfiles(profiles Profiles) {
+	server.profiles = profiles
+	for index, tool := range server.tools {
+		if tool.Name == toolSessionStart {
+			delete(tool.InputSchema, "required")
+			tool.Description = "Start a session from a stored actor and hold it; with no start, from the profile's character."
+			server.tools[index] = tool
+		}
+	}
+	server.tools = append(server.tools,
+		Tool{toolProfileGet, "The profile: the current character's id and when it was selected, with its sync fields; null when none is selected.", object(map[string]any{})},
+		Tool{toolProfileSelect, "Make the saved character with this id the profile.", object(map[string]any{"character_id": map[string]any{"type": "string"}}, "character_id")},
+		Tool{toolProfileClear, "Clear the profile; play then asks which character.", object(map[string]any{})},
+	)
 }
 
 // New builds the tools from the contract and the ruleset's schema.json at schemaPath.
@@ -112,7 +152,7 @@ func reference(name string) map[string]any { return map[string]any{"$ref": defsP
 // sessionTools hold one game session between calls (docs/backend/mcp.md#tools).
 func sessionTools(dev bool) []Tool {
 	var tools = []Tool{
-		{"session_start", "Start a session from a stored actor and hold it.", object(map[string]any{"start": reference("stored_actor")}, "start")},
+		{toolSessionStart, "Start a session from a stored actor and hold it.", object(map[string]any{"start": reference("stored_actor")}, "start")},
 		{"session_step", "Run one step of the held session; returns the command's result and the actor after it.", object(map[string]any{"step": reference("session_step")}, "step")},
 		{"session_save", "The held session, as the session command returns it, to save as JSON.", object(map[string]any{})},
 		{"session_load", "Hold a saved session.", object(map[string]any{"session": reference("session")}, "session")},
@@ -350,8 +390,24 @@ var errNoSession = errors.New("no session is held; call session_start or session
 // call runs one tool: a command on its arguments, or a session tool on the held session.
 func (server *Server) call(name string, raw json.RawMessage, arguments map[string]json.RawMessage) ([]byte, error) {
 	switch name {
-	case "session_start":
-		output, err := server.run("session", jsonObject("operation", "start", "start", arguments["start"]))
+	case toolProfileGet:
+		return server.profiles.Get()
+	case toolProfileSelect:
+		var id string
+		_ = json.Unmarshal(arguments["character_id"], &id)
+		return server.profiles.Select(id)
+	case toolProfileClear:
+		return server.profiles.Clear()
+	case toolSessionStart:
+		var start json.RawMessage = arguments["start"]
+		if start == nil && server.profiles != nil {
+			actor, err := server.profiles.Actor()
+			if err != nil {
+				return nil, err
+			}
+			start = actor
+		}
+		output, err := server.run("session", jsonObject("operation", "start", "start", start))
 		if err != nil {
 			return output, err
 		}

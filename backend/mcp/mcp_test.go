@@ -315,7 +315,9 @@ func (fake fakeProfiles) Get() (json.RawMessage, error) {
 func (fake fakeProfiles) Select(id string) (json.RawMessage, error) {
 	return json.RawMessage(`{"profile":{"character_id":"` + id + `","selected_at":"2026-11-29T00:00:00Z"}}`), nil
 }
-func (fake fakeProfiles) Clear() (json.RawMessage, error) { return json.RawMessage(`{"profile":null}`), nil }
+func (fake fakeProfiles) Clear() (json.RawMessage, error) {
+	return json.RawMessage(`{"profile":null}`), nil
+}
 func (fake fakeProfiles) Actor() (json.RawMessage, error) { return fake.actor, nil }
 
 // TestTheProfileToolsOnlyWithAProfileStore: without one (the HTTP server's core) there is no
