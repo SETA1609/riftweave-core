@@ -1,5 +1,6 @@
 #### GD_S25_02_sex-and-starting-perks Sex and the starting perk as creation rules
-- Status: review
+- Status: done
+- Merged: #509, 2026-11-29
 - Priority: high
 - Needs: —
 - Modified: 2026-11-29
