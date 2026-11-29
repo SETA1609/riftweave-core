@@ -1,5 +1,6 @@
 #### BE_S08_19_character-portrait A portrait on the character file (backend)
-- Status: review
+- Status: done
+- Merged: #511, 2026-11-29
 - Priority: medium
 - Needs: —
 - Modified: 2026-11-29
