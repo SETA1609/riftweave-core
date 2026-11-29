@@ -1,6 +1,6 @@
 # Frontend
 
-Modified: 2026-11-27
+Modified: 2026-11-29
 
 `frontend/` is an Angular app over the core (APP-07): through the HTTP API ([api.md](api.md)), or
 through the Go core compiled to WebAssembly in the page, so it can be served as a static site with
@@ -266,10 +266,18 @@ and `e2e/app.spec.ts` over both transports]
   sets `<html lang>`. A code the app does not offer shows English.
 - **Start language:** the saved one, else the browser's (`navigator.language`, `de-DE` names `de`)
   if it is offered, else English. The choice is saved like the mode and survives a reload.
-- **Files.** One JSON file per language under `frontend/src/locales/`: `en.json` is the source,
-  then `de.json` and `es.json`. They are bundled with the app, so a static build needs no fetch. A
-  key missing from a language falls back to English. Keys are grouped by screen (`menu.*`,
-  `settings.*`, `network.*`); a menu entry's key is `menu.<key of backend/contract/menu.json>`.
+- **Files: one folder per area, one file per language** (FE_S11_08). An area is the first part of
+  a key (`bestiary.title` is the `bestiary` area), and its folder holds `en.json` (the source),
+  `de.json`, and `es.json`, each with that area's keys without the area's name. All are bundled
+  with the app, so a static build needs no fetch; a key missing from a language falls back to
+  English. A menu entry's key is `menu.<key of backend/contract/menu.json>`.
+  - **Shared areas** (`abbr`, `app`, `language`, `menu`, `modules`, `nav`, `network`, `screen`,
+    `settings`, `theme`) live in `frontend/src/locales/<area>/` and `i18n.ts` loads them.
+  - **A page's own area** lives with the page: `frontend/src/app/<page>/locales/` for a page in a
+    folder (`bestiary`, `encounter`), `frontend/src/locales/<area>/` for a screen that is one file
+    (`sheet.ts`). The page registers it in its constructor,
+    `inject(I18n).register('bestiary', { en, de, es })`, so a new page adds its folder and its
+    component, and touches no shared locale file or import list.
 - **In a template:** `{{ 'menu.back' | t }}`, or `'app.rules' | t: { version: v }` for a key with
   `{{version}}` in it. The `t` pipe (`src/app/translate-pipe.ts`) is not pure, and the language
   signal it reads re-renders the view, so a switch changes every string without a reload. In code,
@@ -287,15 +295,17 @@ and `e2e/app.spec.ts` over both transports]
   and shows as the data writes it; localizing content is its own issue. Numbers show as the core
   returns them. The settings file's rule messages are the Go CLI's words, shared with it
   ([settings.md](settings.md)). [A]
-- **Checked by tests.** `i18n.spec.ts` fails when a key of `en.json` is missing from another
-  language (or a language has a key `en.json` lacks), when a menu entry has no key, and when a
+- **Checked by tests.** `i18n.spec.ts` fails when a locale file sits at the top of
+  `src/locales/`, when a locale folder lacks a language or a language's keys differ from
+  `en.json`'s, when a file reads an area that is neither shared nor registered by its page, when a
+  menu entry has no key, and when a
   template shows a literal word or a written-out `label`, `title`, `message`, `placeholder`,
   `aria-label`, or `alt`. The game's name is the one word allowed. Every template is checked;
   `PENDING` is empty since FE_S11_04. [V 2026-11-27]
 
 **Who reviews a language** (owner decision, 2026-11-15): the owner reviews German and Spanish. Any
 contributor may add a language, or change one other than those two, in a pull request that adds
-only its locale file and its entry in `LANGUAGES`; the missing-key test checks it.
+its file in every locale folder and its entry in `LANGUAGES`; the missing-key test checks it.
 
 ## Not covered
 

@@ -1,0 +1,2 @@
+### FE_S11_08_split-locale-files One locale folder per area, so a new page adds its own words without touching shared files
+- Changed: the frontend's words are one folder per area with a file per language (`frontend/src/locales/<area>/en.json`, or `<page>/locales/` beside a page in a folder); a page registers its own area with `I18n.register`, so a new page touches no shared locale file. The keys did not change.

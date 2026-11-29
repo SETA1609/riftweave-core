@@ -1,8 +1,8 @@
 #### FE_S11_08_split-locale-files One locale folder per area, so a new page adds its own words without touching shared files
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: FE_S11_04_frontend-screen-strings
-- Modified: 2026-11-27
+- Modified: 2026-11-29
 - Do: Owner request, 2026-11-27: every page issue edits the same three files, `frontend/src/locales/en.json`, `de.json`, and `es.json`, so parallel branches conflict on them after each merge [V 2026-11-27: FE_S08_06, FE_S08_08, and FE_S08_12 each conflicted on all three after FE_S11_04 and FE_S08_17 merged]. Split them so a new page adds only files of its own.
   - **One folder per area (the top-level key, a namespace), one file per language:** `<area>/en.json`, `de.json`, and `es.json`, each holding that area's keys without the area's name (`bestiary/en.json` holds `title`, read as `bestiary.title`). The key a template uses does not change.
   - **Shared areas** (`app`, `language`, `theme`, `menu`, `nav`, `screen`, `abbr`, `settings`, `modules`, `network`) live in `frontend/src/locales/<area>/` and are loaded by `i18n.ts`; they change rarely.
