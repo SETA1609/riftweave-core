@@ -1,5 +1,6 @@
 #### FE_S27_02_versioned-storage-upgrades Versioned IndexedDB upgrades, tabs, failures, and persistent storage (frontend)
-- Status: review
+- Status: done
+- Merged: #514, 2026-11-30
 - Priority: high
 - Needs: —
 - Modified: 2026-11-29
