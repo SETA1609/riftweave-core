@@ -3,5 +3,9 @@
   "players_see_only_known": "Spieler sehen nur die Monster, die sie kennen",
   "export": "Einstellungen exportieren",
   "import": "Einstellungen importieren",
+  "storage": "Speicher",
+  "storage_persistent": "Der Speicher ist dauerhaft: Der Browser behält deine Spielstände und Charaktere.",
+  "storage_best_effort": "Der Speicher ist nach bestem Bemühen: Der Browser kann deine Spielstände und Charaktere löschen, wenn der Platz knapp wird. Exportiere, was du behalten willst.",
+  "storage_usage": "Belegt: {{used}} von {{quota}}.",
   "imported": "Einstellungen importiert."
 }

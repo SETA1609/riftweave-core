@@ -3,5 +3,9 @@
   "players_see_only_known": "Los jugadores solo ven los monstruos que conocen",
   "export": "Exportar ajustes",
   "import": "Importar ajustes",
+  "storage": "Almacenamiento",
+  "storage_persistent": "El almacenamiento es persistente: el navegador conserva tus partidas y personajes.",
+  "storage_best_effort": "El almacenamiento es de mejor esfuerzo: el navegador puede borrar tus partidas y personajes si falta espacio. Exporta lo que quieras conservar.",
+  "storage_usage": "Usado: {{used}} de {{quota}}.",
   "imported": "Ajustes importados."
 }

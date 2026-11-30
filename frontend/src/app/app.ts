@@ -8,13 +8,14 @@ import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Navbar } from './ui/navbar';
 import { ScreenHeader } from './ui/screen-header';
+import { StorageAlerts } from './ui/storage-alerts';
 
 /** The rules this build ships: the release tag in the Pages build (angular.json `define`). */
 declare const RIFTWEAVE_RULES_VERSION: string;
 
 @Component({
   selector: 'rw-root',
-  imports: [RouterOutlet, Alert, Navbar, ScreenHeader, TranslatePipe],
+  imports: [RouterOutlet, Alert, Navbar, ScreenHeader, StorageAlerts, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

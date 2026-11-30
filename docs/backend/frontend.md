@@ -98,10 +98,20 @@ A player's games live in their browser (APP-16), in two layers. [V 2026-11-16, `
 - **Autosave.** `Saves` (`src/app/saves.ts`, generated with `ng generate service saves`) writes a
   save to IndexedDB (database `riftweave`, store `saves`) when a session starts and after every
   step, and the next step runs only once the write is done. A save is `{ id, name, rules_version,
-  last_played, last_backup, session }`. The app resumes the latest save when it starts, and asks
-  the browser to keep its storage (`navigator.storage.persist()`), since a browser may clear site
-  data [U: which browsers clear it, and when, is not checked]. `localStorage` is not used for
-  saves: it is small, and it blocks the page.
+  last_played, last_backup, session }`. The app resumes the latest save when it starts.
+  `localStorage` is not used for saves: it is small, and it blocks the page.
+- **Opening, upgrades, other tabs, failures** (FE_S27_02, [storage.md](../../frontend/src/app/storage.md)):
+  both databases open through `openDatabase` at the version their file names (`SAVES_DATABASE`,
+  `CHARACTERS_DATABASE`), and the upgrade runs one `case` per step from the version the device
+  had. A connection closes when another tab opens a newer version, and the shell says to reload;
+  an open another tab blocks says to close the other tabs. A write that fails (full storage, a
+  private window, an aborted transaction) is kept in memory and said, with "export now", so the
+  page keeps working ([storage-alerts.md](../../frontend/src/app/ui/storage-alerts.md)).
+  [V 2026-11-29, `storage.spec.ts` on `fake-indexeddb`]
+- **Persistent storage.** The first save of a game or a character asks once for
+  `navigator.storage.persist()`, since a browser may clear site data otherwise [U: which browsers
+  clear it, and when, is not checked]. Settings shows whether storage is persistent and what
+  `navigator.storage.estimate()` says is used. [V 2026-11-29, `e2e/storage.spec.ts`]
 - **Characters.** The character list keeps its own database, `riftweave-characters` (store
   `characters`), so adding it needed no upgrade of the saves' database
   ([files.md](files.md#in-the-frontend)).

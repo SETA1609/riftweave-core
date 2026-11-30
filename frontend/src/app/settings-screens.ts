@@ -7,6 +7,7 @@ import factions from '../../../ruleset/modules/factions/manifest.json';
 import wuxing from '../../../ruleset/modules/wuxing/manifest.json';
 import { AppContext, THEMES } from './context';
 import { I18n } from './i18n';
+import { StorageStatus } from './storage';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
@@ -18,6 +19,11 @@ import { TextField } from './ui/text-field';
 export const MODULE_IDS: readonly string[] = [exampleModule.id, factions.id, wuxing.id].sort();
 
 /** The same modules with the versions their manifests name, for a file's `modules` (APP-30). */
+/** A size in bytes as megabytes with at most one decimal: 2.5 MB, 100 MB. */
+export function megabytes(bytes: number): string {
+  return `${Number((bytes / 1_000_000).toFixed(1))} MB`;
+}
+
 export const MODULE_VERSIONS: readonly { id: string; version: string }[] = [exampleModule, factions, wuxing]
   .map((manifest) => ({ id: manifest.id, version: manifest.version }))
   .sort((a, b) => a.id.localeCompare(b.id));
@@ -31,6 +37,13 @@ export const MODULE_VERSIONS: readonly { id: string; version: string }[] = [exam
 export class SettingsScreens {
   readonly context = inject(AppContext);
   private readonly i18n = inject(I18n);
+  /** Whether the browser keeps this site's storage, and how much it uses (FE_S27_02). */
+  readonly storage = inject(StorageStatus);
+  readonly megabytes = megabytes;
+
+  constructor() {
+    void this.storage.refresh();
+  }
   /** Which screen: settings, modules, or network; a route sets it from its data. */
   readonly section = input<'settings' | 'modules' | 'network'>('settings');
   readonly themes = computed(() => THEMES.map((theme) => ({ value: theme, label: this.i18n.translate(`theme.${theme}`) })));
