@@ -1,0 +1,12 @@
+#### PO_S24_11_file-string-constant-issues File the string constant gate and its conversion issues
+- Status: review
+- Priority: high
+- Needs: —
+- Modified: 2026-11-30
+- Do: Owner request, 2026-11-30: I still see many raw strings in Go; they should be enums.
+  - **What was found** [V 2026-11-30, a `go/ast` scan of every non-test file]: 269 string literals used as a meaning, in 83 functions in 24 packages. Each is compared with `==` or `!=`, used as a `case`, or looked up with `slices.Contains`. The frozen terminal app (`cmd/riftweave/play`, which S23 deletes) has more and is left out. OPS_S00_07 (#432) wrote the rule into AGENTS.md but converted no code, and nothing checks it, so new literals keep coming.
+  - **File** a gate that stops them growing (QA_S24_12), and one conversion issue per group of packages (BE_S24_13 to BE_S24_16), each under 20 files. Order them before the S24 refactors that rewrite the same functions: BE_S24_04 and BE_S24_05 need BE_S24_13, BE_S24_08 needs BE_S24_14, and BE_S24_06 needs BE_S24_16. The refactors then dispatch on typed constants.
+- Keys: story S24
+- Files: ~12 (the six S24 issue files, BE_S24_04, BE_S24_05, BE_S24_06, BE_S24_08, docs/stories/S24-go-refactor.md, the decision, the changelog fragment)
+- See: AGENTS.md#code-dispatch-and-string-literals, docs/theory/dispatch.md, docs/issues/done/OPS_S00_07_dispatch-and-string-constants.md
+- Done when: the issues are filed, `roadmap-order check` passes, and the story's Done when names the empty allow list.
