@@ -1,5 +1,5 @@
 #### QA_S24_12_string-literal-gate A gate on string literals used as meanings in Go
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-11-30
@@ -8,6 +8,6 @@
   - **The allow list:** `allow.txt`, one line per function today: file, function, count. A function not listed may have none; a listed one may not gain any; a line whose count fell must be lowered, and one at zero removed. The list only shrinks, and the conversion issues empty it.
   - **The check:** `TestTheBackendPassesTheLiteralGate` runs in the backend job; `go run ./tools/literals` names each literal with its file, line, and value; `-list` prints the list.
 - Keys: `backend/tools/literals`; `allow.txt`
-- Files: ~8 (backend/tools/literals/main.go, literals.md, literals_test.go, gate_test.go, allow.txt, AGENTS.md, docs/backend/README.md#checks, the decision, the changelog fragment)
+- Files: ~8 (backend/tools/literals/main.go, literals_test.go, gate_test.go, allow.txt, AGENTS.md, docs/backend/README.md#checks, the decision, the changelog fragment)
 - See: backend/tools/complexity, AGENTS.md#code-dispatch-and-string-literals
 - Done when: the tool's tests show a compare, a case, and a lookup are each found, an empty string and a message are not, and a grown or a stale line is a problem; the gate passes on the backend with today's list.
