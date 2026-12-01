@@ -1,5 +1,6 @@
 #### PO_S24_11_file-string-constant-issues File the string constant gate and its conversion issues
-- Status: review
+- Status: done
+- Merged: #521, 2026-12-01
 - Priority: high
 - Needs: —
 - Modified: 2026-11-30
