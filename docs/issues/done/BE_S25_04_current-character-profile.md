@@ -1,5 +1,6 @@
 #### BE_S25_04_current-character-profile The profile: the current character of a single player (backend)
-- Status: review
+- Status: done
+- Merged: #510, 2026-12-01
 - Priority: high
 - Needs: —
 - Modified: 2026-11-29
