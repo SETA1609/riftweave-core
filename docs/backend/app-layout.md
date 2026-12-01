@@ -1,6 +1,6 @@
 # App layout
 
-Modified: 2026-11-27
+Modified: 2026-11-29
 
 The human CLI (`riftweave play`) and the Angular app (APP-27) show the same menus, so a player
 who learns one finds their way in the other. The menu tree is one file,
@@ -29,7 +29,7 @@ Main menu
 │   ├── Spell creation                 APP-22 in the CLI
 │   ├── Skill resolution
 │   ├── Bestiary                       FE_S08_06 in the web app
-│   ├── Compendium                     FE_S08_11 in the web app
+│   ├── Compendium
 │   └── Saved games                    web only
 ├── Characters
 ├── Settings
@@ -75,7 +75,18 @@ types a filter, words found in the label or the description; Enter on a row open
 its ref, its source (core or a module), and every field of the resolved row. Esc goes back one
 step: from a row to the table, from the table to the collections, from there to Start. The
 screen sends the same input the agent CLI takes, so `riftweave catalog` gives the same rows.
-[V 2026-11-21, `compendium_test.go`] The web app's page is FE_S08_11.
+[V 2026-11-21, `compendium_test.go`]
+
+The web app's page (`/play/compendium`, FE_S08_11) shows the collections as tabs with their counts
+and the shown one as a table (`rw-data-table`): a header sorts, the filter row takes words and,
+per column, a choice or a range. A row opens beside the table as its entry, with its ref, its
+source, and every field; a ref in it to a row of a collection is a link to that row, so a perk's
+prerequisite walks the ladder. The URL holds the collection and the row
+(`#/play/compendium?collection=features&entry=low_sweep`), so a link to one row can be shared.
+With the bestiary setting `players_see_only_known` on, the monsters are the table's view: only
+what the GM revealed, and a seen monster only its name, description, and size
+([compendium.md](../../frontend/src/app/compendium/compendium.md)). [V 2026-11-29,
+`compendium.spec.ts`, and offline over WebAssembly in `e2e/compendium.spec.ts`]
 
 ## Characters
 

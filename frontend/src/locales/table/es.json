@@ -1,0 +1,9 @@
+{
+  "search": "Buscar",
+  "filter_by": "Filtrar por {{column}}",
+  "min": "{{column}} mínimo",
+  "max": "{{column}} máximo",
+  "min_short": "desde",
+  "max_short": "hasta",
+  "no_rows": "Ninguna fila coincide."
+}

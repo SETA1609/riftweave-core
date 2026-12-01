@@ -1,0 +1,39 @@
+<rw-alert [message]="error()" />
+<nav class="tabs" role="tablist" [attr.aria-label]="'compendium.collections' | t">
+  @for (one of collections(); track one.name) {
+    <a role="tab" [routerLink]="path" [queryParams]="{ collection: one.name }" [attr.aria-selected]="one.name === selected()" [class.active]="one.name === selected()">{{ one.label }} ({{ one.count }})</a>
+  }
+</nav>
+
+<div class="layout" [class.with-entry]="opened() !== null">
+  <rw-data-table [columns]="columns()" [rows]="visibleRows()" [caption]="selected()" (open)="openRow($event)" />
+
+  @if (opened(); as entry) {
+    <rw-card [title]="'compendium.entry' | t">
+      <article data-entry>
+        <h3>{{ entry.row['label'] }}</h3>
+        <p class="ref"><code>{{ entry.ref }}</code> · {{ entry.source }}</p>
+        @if (entry.row['description']) {
+          <p>{{ entry.row['description'] }}</p>
+        }
+        <dl>
+          @for (detail of details(); track detail.field) {
+            <dt>{{ detail.field }}</dt>
+            <dd>
+              @for (piece of detail.pieces; track $index) {
+                @if (piece.link; as link) {
+                  <a [routerLink]="path" [queryParams]="{ collection: link.collection, entry: link.entry }" [attr.data-ref]="piece.ref">{{ piece.text }}</a>
+                } @else {
+                  <span>{{ piece.text }}</span>
+                }
+              }
+            </dd>
+          }
+        </dl>
+        <a [routerLink]="path" [queryParams]="{ collection: selected() }">{{ 'compendium.close' | t }}</a>
+      </article>
+    </rw-card>
+  } @else if (entry()) {
+    <rw-alert kind="info" [message]="'compendium.not_found' | t" />
+  }
+</div>
