@@ -1,5 +1,6 @@
 #### QA_S24_12_string-literal-gate A gate on string literals used as meanings in Go
-- Status: review
+- Status: done
+- Merged: #522, 2026-12-01
 - Priority: high
 - Needs: —
 - Modified: 2026-11-30
