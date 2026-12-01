@@ -861,6 +861,16 @@ export interface components {
             mp: number;
             sp: number;
         };
+        /** @description The profile (BE_S25_04, docs/backend/files.md#the-profile): the current character of a single player, named by its id in this device's character list, not copied, and kept on this device beside it. */
+        profile: {
+            /** @description The selected character's id (common.json#/definitions/character). */
+            character_id: string;
+            /**
+             * Format: date-time
+             * @description When it was selected, RFC 3339 in UTC.
+             */
+            selected_at: string;
+        };
         ref: components["schemas"]["ruleset_namespacedRef"];
         /**
          * @description Core attributes (1-10 scale): Strength, Perception, Endurance, Intelligence, Willpower, Agility, Charisma, Luck

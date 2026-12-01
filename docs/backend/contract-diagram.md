@@ -81,6 +81,10 @@ classDiagram
         integer mp
         integer sp
     }
+    class profile {
+        string character_id
+        string selected_at
+    }
     class session {
         stored_actor actor
         object bestiary

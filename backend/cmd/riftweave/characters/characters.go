@@ -332,10 +332,14 @@ func (library Library) Delete(id string) error {
 	if err != nil {
 		return err
 	}
+	var selected bool = library.selects(id)
 	if err := os.Remove(path); errors.Is(err, fs.ErrNotExist) {
 		return fmt.Errorf("%s: %w", id, ErrNotFound)
 	} else if err != nil {
 		return err
+	}
+	if selected {
+		return library.Unselect() // the profile never names a deleted character (BE_S25_04)
 	}
 	return nil
 }

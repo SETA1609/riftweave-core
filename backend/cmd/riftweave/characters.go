@@ -18,7 +18,8 @@ import (
 
 const charactersUsage = `characters list | show <id> | export <id> [file] | duplicate <id> [--as gm|player] | delete <id>
 characters import <file> [--name <name>] [--as gm|player] [--keep saved|incoming] [--enable-modules | --accept-loss]
-characters party add <session file> <id> | party export <session file> <directory>`
+characters party add <session file> <id> | party export <session file> <directory>
+characters select <id> | current | unselect`
 
 // charactersDirectory is where the human CLI keeps the character list (docs/backend/files.md#the-character-list):
 // os.UserConfigDir()/riftweave/characters, or RIFTWEAVE_CONFIG_DIR/characters when set.
@@ -67,6 +68,14 @@ func flagValues(args []string, valued, switches []string) ([]string, map[string]
 		}
 	}
 	return positional, values, nil
+}
+
+// charactersEntry is `riftweave characters ...`: the profile (BE_S25_04), else the character list.
+func charactersEntry(args []string, dataFlag string, stdout, stderr io.Writer, getenv func(string) string) int {
+	if len(args) > 0 && slices.Contains(profileCommands, args[0]) {
+		return profileCommand(args, dataFlag, stdout, stderr, getenv)
+	}
+	return charactersCommand(args, dataFlag, stdout, stderr, getenv)
 }
 
 // charactersCommand is `riftweave characters ...` (BE_S07_03, docs/backend/files.md#in-the-cli-1):
@@ -165,6 +174,119 @@ func charactersCommand(args []string, dataFlag string, stdout, stderr io.Writer,
 	}
 	return exitOK
 }
+
+// profileCommands are `riftweave characters select | current | unselect` (BE_S25_04).
+var profileCommands = []string{"select", "current", "unselect"}
+
+// profileCommand selects, reads, or clears the profile.
+func profileCommand(args []string, dataFlag string, stdout, stderr io.Writer, getenv func(string) string) int {
+	checker, directory, file, _, err := fileContext(dataFlag, getenv)
+	if err != nil {
+		return fail(stderr, exitRuleset, "%v", err)
+	}
+	library, err := libraryFor(checker, directory, file, getenv)
+	if err != nil {
+		return fail(stderr, exitInput, "%v", err)
+	}
+	var name, positional = args[0], args[1:]
+	switch {
+	case name == "select" && len(positional) == 1:
+		profile, err := library.Select(positional[0])
+		if err != nil {
+			return fail(stderr, exitInput, "%v", err)
+		}
+		printJSON(stdout, profileReport{Profile: &profile})
+	case name == "current" && len(positional) == 0:
+		profile, saved, err := library.Current()
+		if err != nil {
+			return fail(stderr, exitInput, "%v", err)
+		}
+		printJSON(stdout, profileReport{Profile: &profile, Character: &saved.Character})
+	case name == "unselect" && len(positional) == 0:
+		if err := library.Unselect(); err != nil {
+			return fail(stderr, exitInput, "%v", err)
+		}
+		printJSON(stdout, profileReport{})
+	default:
+		return fail(stderr, exitInput, "usage: riftweave %s", charactersUsage)
+	}
+	return exitOK
+}
+
+// profileReport is what the profile commands and tools return: the profile, null when none is
+// selected, and the sync fields of its character.
+type profileReport struct {
+	Profile   *characters.Profile `json:"profile"`
+	Character *files.Character    `json:"character,omitempty"`
+}
+
+// profileStore is the character list's profile for the MCP server (mcp.Profiles).
+type profileStore struct{ library characters.Library }
+
+func (store profileStore) Get() (json.RawMessage, error) {
+	profile, saved, err := store.library.Current()
+	if errors.Is(err, characters.ErrNoProfile) {
+		return json.Marshal(profileReport{})
+	} else if err != nil {
+		return nil, err
+	}
+	return json.Marshal(profileReport{Profile: &profile, Character: &saved.Character})
+}
+
+func (store profileStore) Select(id string) (json.RawMessage, error) {
+	profile, err := store.library.Select(id)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(profileReport{Profile: &profile})
+}
+
+func (store profileStore) Clear() (json.RawMessage, error) {
+	if err := store.library.Unselect(); err != nil {
+		return nil, err
+	}
+	return json.Marshal(profileReport{})
+}
+
+// Actor is the stored actor of the profile's character, which a session with no start starts from.
+func (store profileStore) Actor() (json.RawMessage, error) {
+	_, saved, err := store.library.Current()
+	if err != nil {
+		return nil, err
+	}
+	return saved.Data, nil
+}
+
+// withProfileStart fills a session start that names no actor with the profile's character
+// (BE_S25_04); any other input is returned as it is.
+func withProfileStart(input []byte, dataFlag string, getenv func(string) string) ([]byte, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(input, &fields); err != nil {
+		return input, nil // the core reports bad input
+	}
+	var operation string
+	_ = json.Unmarshal(fields["operation"], &operation)
+	if _, given := fields["start"]; operation != sessionStart || given {
+		return input, nil
+	}
+	checker, directory, file, _, err := fileContext(dataFlag, getenv)
+	if err != nil {
+		return nil, err
+	}
+	library, err := libraryFor(checker, directory, file, getenv)
+	if err != nil {
+		return nil, err
+	}
+	actor, err := profileStore{library}.Actor()
+	if err != nil {
+		return nil, err
+	}
+	fields["start"] = actor
+	return json.Marshal(fields)
+}
+
+// sessionStart is the session operation that may start from the profile.
+const sessionStart = "start"
 
 // writeAll writes each file into the directory and returns the paths, sorted.
 func writeAll(directory string, contents map[string][]byte) ([]string, error) {

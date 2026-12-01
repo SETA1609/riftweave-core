@@ -1,8 +1,8 @@
 #### BE_S25_04_current-character-profile The profile: the current character of a single player (backend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
-- Modified: 2026-11-24
+- Modified: 2026-11-29
 - Do: Owner request, 2026-11-24: a single player selects a saved character as the profile, the current character, and play starts from it.
   - **The profile** names one character of the character list by its `id` (docs/backend/files.md#the-character-list); it is not a copy, so a change to the character shows in the profile. It is kept per device, beside the character list, not in the settings file, which travels between devices where the id means nothing [A].
   - **The contract:** `common.json#/definitions/profile` (`character_id`, `selected_at`), so the agent CLI and the web app keep the same shape.
