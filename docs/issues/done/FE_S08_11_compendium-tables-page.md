@@ -1,5 +1,6 @@
 #### FE_S08_11_compendium-tables-page A compendium of every table to study a build (frontend)
-- Status: review
+- Status: done
+- Merged: #513, 2026-12-01
 - Priority: high
 - Needs: BE_S08_10_compendium-catalog-cli, FE_S08_12_back-on-every-screen
 - Modified: 2026-11-29
