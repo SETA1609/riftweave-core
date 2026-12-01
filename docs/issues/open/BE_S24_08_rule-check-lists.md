@@ -1,7 +1,7 @@
 #### BE_S24_08_rule-check-lists The casting and creation checks as lists of named rules
 - Status: todo
 - Priority: medium
-- Needs: BE_S24_03_modifier-applier
+- Needs: BE_S24_03_modifier-applier, BE_S24_14_pool-and-progression-vocabularies
 - Modified: 2026-11-24
 - Do: Owner request, 2026-11-24. `casting.Run` (complexity 48) and `creation.check` (37, 164 lines) run every rule check inline.
   - **A rule list:** each check is a named function (`known`, `colorSkill`, `reagents`, `concentration` for a cast; `pointBuy`, `skillCaps`, `background`, `perks` for creation) in a slice run in order, the shape `takePerk` already has.

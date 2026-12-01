@@ -200,6 +200,7 @@ Why, with the compilers' own sources: [docs/theory/dispatch.md](docs/theory/disp
   - **Python:** module constants (`STEP_RACE = "race"`), and the tuples and dicts built from them.
   - **TypeScript:** an `as const` object with its type derived from it (`export const OUTCOME = { Added: 'added' } as const; type Outcome = (typeof OUTCOME)[keyof typeof OUTCOME]`), not an `enum` or a `const enum`; a template reads it through a component property.
   - **Stays text:** JSON field names a schema or the command contract defines (Go struct tags, result keys), messages, and words shown to a person.
+- **Go is checked:** `backend/tools/literals` fails a non-test function that compares, switches on, or looks up a non-empty string literal, unless `allow.txt` lists it; the list only shrinks (QA_S24_12, `docs/backend/README.md#checks`).
 
 ## Frontend
 

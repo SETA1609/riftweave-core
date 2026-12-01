@@ -114,6 +114,16 @@ the list when they are back under, so it only shrinks. `go test ./...` runs it, 
 base and `tools/benchdiff` fails a slowdown over the threshold (5% by default). `go run ./tools/complexity -list`
 prints every function over the limits.
 
+**The string literal gate** (QA_S24_12, story S24). A string that means something to the code is a named
+constant (AGENTS.md#code-dispatch-and-string-literals), and `tools/literals` checks it. It fails a non-test
+function that compares a value with a non-empty string literal (`==`, `!=`), uses one as a `case`, or looks one
+up with `slices.Contains` or `slices.Index`. It skips `tools/` and the frozen `cmd/riftweave/play`, which S23
+deletes, and it does not count messages, JSON tags, map keys, or a prefix in `strings.HasPrefix`.
+`tools/literals/allow.txt` lists each function that had literals on 2026-11-30 with its count. A count may not
+grow, a lower one must be written down, and a function at zero leaves the list, so it only shrinks (BE_S24_13 to
+BE_S24_16 empty it). `go test ./...` runs it; `go run ./tools/literals` names every literal with its file and
+line, and `-list` prints the list.
+
 `ruleset/scripts/test_contract.py` runs with the other tests in CI:
 
 - every contract file matches `command.schema.json`, and its `input_schema` and `result_schema` are valid JSON Schemas;

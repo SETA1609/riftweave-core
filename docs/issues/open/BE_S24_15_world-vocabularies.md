@@ -1,0 +1,18 @@
+#### BE_S24_15_world-vocabularies Named types for economy, hazards, loot, spellcraft, and the smaller packages
+- Status: todo
+- Priority: medium
+- Needs: QA_S24_12_string-literal-gate
+- Modified: 2026-11-30
+- Do: 28 uses in `internal/economy`, `hazard`, `loot`, `spellcraft`, `catalog`, `settings`, `wuxing`, and `commandsummons` [V 2026-11-30].
+  - **Types:**
+    - Economy operations: `buy`, `trade`, `convert`.
+    - Hazard operations: `detect`, `disarm`, `trigger`, `half`, `normal`.
+    - Loot kinds: `coins`, `item`.
+    - Spellcraft's ways: `craft`, `learn`, `research`, `seconds`, `area`, `recipient`.
+    - Catalog layers: `core`, `base`, `equipment`.
+    - The settings and wuxing words the packages compare.
+  - **The gate:** their lines leave `allow.txt`.
+- Keys: the types above
+- Files: ~11 (the eight packages' files, backend/tools/literals/allow.txt, the decision, the changelog fragment)
+- See: AGENTS.md#code-dispatch-and-string-literals
+- Done when: none of the eight packages' functions is in the allow list; every vector passes in Go.
