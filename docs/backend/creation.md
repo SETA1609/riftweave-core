@@ -48,7 +48,7 @@ change all three; the background's skill bonuses come before tag skills; traits 
 come before attributes because they move attributes and limits; and the starting perks come last
 because their prerequisites read the attributes and skills. A group is shown together on a wide
 screen and one step at a time on a phone [A]. `rules` `flow` lists each step's `step`, `group`,
-and `fields` (the draft fields it sets), in order, so the page holds no order of its own.
+and `fields` (the draft fields it sets), in order, so the page holds no order of its own. [V 2026-12-02, `creation` vectors `flow 1` to `flow 8`]
 
 **Step status.** `check` returns `steps`, one entry per flow step in order: `step`, `status`, and
 `messages`, the step's problems. A step is
@@ -80,7 +80,7 @@ before it, held at rank 1. An unmet prerequisite is a message that names it: `pe
 The limits read the starting modifiers: a race trait or a creation perk that `add`s to
 `tag_skills`, `creation_perks`, or `starting_perks` raises it, so a human picks 4 tag skills
 (*Versatility*), like anyone up to 2 creation perks, and 1 starting perk (*Ambition*, GD_S25_02).
-[A, until the `creation` vectors of BE_S25_03 pass]
+[V 2026-12-02, `creation` vectors in Python and Go]
 
 ## What a check shows, and what a finish stores
 
