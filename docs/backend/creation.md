@@ -38,7 +38,7 @@ The order of the steps is a rule, so it lives in the command and the page draws 
 | 3 | `race` | `origin` | `race` | it is missing, not defined, or a template |
 | 4 | `background` | `origin` | `background` | it is missing or not defined |
 | 5 | `creation_perks` | `abilities` | `creation_perks` | one is not defined, not a creation perk, or chosen twice; or there are more than `creation_perks_max` |
-| 6 | `attributes` | `abilities` | `points` | an attribute is over the maximum or under the minimum, before race or after race and perks; more points are spent than there are; or points are left |
+| 6 | `attributes` | `abilities` | `points` | an attribute is over the maximum or under the minimum before race, or under the minimum after race and perks; more points are spent than there are; or points are left |
 | 7 | `tag_skills` | `abilities` | `tag_skills` | one is not defined or chosen twice; or there are not exactly `tag_skills` |
 | 8 | `perks` | `perks` | `perks` | one is not defined, not a perk (`type: perk`), chosen twice, or its prerequisites are not met; or there are more than `starting_perks` |
 | 9 | `review` | `review` | none | never; it is the sheet, then finish |
