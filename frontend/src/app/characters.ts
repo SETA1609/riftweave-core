@@ -1,7 +1,4 @@
-// The character list in the browser (FE_S07_04, docs/backend/files.md#the-character-list): every
-// saved character with its sync fields, in IndexedDB. Importing follows the sync rule, and its
-// outcomes and notes are the Go CLI's (backend/cmd/riftweave/characters), so a file passes between
-// a player's browser and a GM's CLI and back without either side merging anything.
+// See characters.md.
 import { InjectionToken, Service, inject, signal } from '@angular/core';
 import { API, type StoredActor } from './api';
 import { AppContext } from './context';
