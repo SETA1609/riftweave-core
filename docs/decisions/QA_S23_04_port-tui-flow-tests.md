@@ -35,3 +35,4 @@ Date: 2026-12-02
 
 - **Kept when the app goes:** `core_imports_test.go` and `flows_test.go` import no `play/`, so BE_S23_05 deletes `play_test.go`, `compendium_test.go`, `print_test.go`, and `bestiary_test.go` whole, with the helpers only they use (`press`, `started`, `matchesTheAgentCLI`, `withSettings`) [A]. `TestCharmStaysOutOfTheCore` can go with Charm's last import.
 - **Open:** the web end-to-end tests ran here on Chromium against the API only; CI runs them on the WebAssembly build too [U until CI].
+- **Review (differences):** the issue expected new core vectors; none was needed, since every rule a terminal-app test checked already has a vector or a core test, named above. Two tests are new and three of the app's tests have no replacement, by design (input parsing, the roll queue, the TTY check). `go test ./...` on this branch fails only the string-literal gate, as `development` does (BE_S25_04's profile command) [V 2026-12-02].
