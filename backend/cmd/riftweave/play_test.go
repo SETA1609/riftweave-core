@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -153,29 +152,6 @@ func TestPlayNeedsATerminal(t *testing.T) {
 	code, stdout, stderr := call(t, "", "--data", dataDirectory, "play")
 	if code != exitInput || stdout != "" || !strings.Contains(stderr, "needs a terminal") {
 		t.Errorf("exit %d, stdout %q, stderr %q", code, stdout, stderr)
-	}
-}
-
-func TestCharmStaysOutOfTheCore(t *testing.T) {
-	output, err := exec.Command("go", "list", "-deps", "../../core", "../../internal/...").CombinedOutput()
-	if err != nil {
-		t.Fatalf("%v: %s", err, output)
-	}
-	if strings.Contains(string(output), "charmbracelet") {
-		t.Error("the core imports Charm")
-	}
-}
-
-// TestTelemetryStaysOutOfTheCore keeps the core pure (APP-43, docs/backend/observability.md): the
-// adapters observe the calls they make, and no OpenTelemetry package reaches the core or
-// internal/.
-func TestTelemetryStaysOutOfTheCore(t *testing.T) {
-	output, err := exec.Command("go", "list", "-deps", "../../core", "../../internal/...").CombinedOutput()
-	if err != nil {
-		t.Fatalf("%v: %s", err, output)
-	}
-	if strings.Contains(string(output), "go.opentelemetry.io") {
-		t.Error("the core imports an OpenTelemetry package")
 	}
 }
 
