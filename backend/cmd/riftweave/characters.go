@@ -61,7 +61,7 @@ func flagValues(args []string, valued, switches []string) ([]string, map[string]
 			values[argument], index = args[index+1], index+1
 		case slices.Contains(switches, argument):
 			values[argument] = "yes"
-		case len(argument) > 2 && argument[:2] == "--":
+		case len(argument) > 2 && argument[:2] == flagPrefix:
 			return nil, nil, fmt.Errorf("unknown option %s", argument)
 		default:
 			positional = append(positional, argument)
@@ -92,7 +92,7 @@ func charactersCommand(args []string, dataFlag string, stdout, stderr io.Writer,
 	if err != nil {
 		return fail(stderr, exitInput, "%v", err)
 	}
-	positional, options, err := flagValues(args[1:], []string{"--name", "--as", "--keep"}, []string{"--enable-modules", "--accept-loss"})
+	positional, options, err := flagValues(args[1:], []string{flagName, flagAs, flagKeep}, []string{flagEnableModules, flagAcceptLoss})
 	if err != nil {
 		return fail(stderr, exitInput, "%v", err)
 	}
@@ -101,19 +101,19 @@ func charactersCommand(args []string, dataFlag string, stdout, stderr io.Writer,
 	}
 	var wants = func(count int) bool { return len(positional) == count }
 	switch {
-	case args[0] == "list" && wants(0):
+	case args[0] == characterList && wants(0):
 		entries, err := library.List()
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, entries)
-	case args[0] == "show" && wants(1):
+	case args[0] == characterShow && wants(1):
 		saved, err := library.Open(positional[0])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, saved)
-	case args[0] == "export" && (wants(1) || wants(2)):
+	case args[0] == characterExport && (wants(1) || wants(2)):
 		encoded, err := library.Export(positional[0])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
@@ -125,20 +125,20 @@ func charactersCommand(args []string, dataFlag string, stdout, stderr io.Writer,
 		if err := os.WriteFile(positional[1], encoded, 0o644); err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
-	case args[0] == "duplicate" && wants(1):
+	case args[0] == characterDuplicate && wants(1):
 		copied, err := library.Duplicate(positional[0], options["--as"])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, copied)
-	case args[0] == "delete" && wants(1):
+	case args[0] == characterDelete && wants(1):
 		if err := library.Delete(positional[0]); err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, map[string]string{"deleted": positional[0]})
-	case args[0] == "import" && wants(1):
+	case args[0] == characterImport && wants(1):
 		return charactersImport(library, positional[0], options, directory, file, settingsFile, stdout, stderr)
-	case args[0] == "party" && len(positional) == 3 && positional[0] == "add":
+	case args[0] == characterParty && len(positional) == 3 && positional[0] == partyAdd:
 		session, err := os.ReadFile(positional[1])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
@@ -151,7 +151,7 @@ func charactersCommand(args []string, dataFlag string, stdout, stderr io.Writer,
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, map[string]string{"added": positional[2], "session": positional[1]})
-	case args[0] == "party" && len(positional) == 3 && positional[0] == "export":
+	case args[0] == characterParty && len(positional) == 3 && positional[0] == partyExport:
 		session, err := os.ReadFile(positional[1])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
@@ -190,19 +190,19 @@ func profileCommand(args []string, dataFlag string, stdout, stderr io.Writer, ge
 	}
 	var name, positional = args[0], args[1:]
 	switch {
-	case name == "select" && len(positional) == 1:
+	case name == profileSelect && len(positional) == 1:
 		profile, err := library.Select(positional[0])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, profileReport{Profile: &profile})
-	case name == "current" && len(positional) == 0:
+	case name == profileCurrent && len(positional) == 0:
 		profile, saved, err := library.Current()
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
 		printJSON(stdout, profileReport{Profile: &profile, Character: &saved.Character})
-	case name == "unselect" && len(positional) == 0:
+	case name == profileUnselect && len(positional) == 0:
 		if err := library.Unselect(); err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}

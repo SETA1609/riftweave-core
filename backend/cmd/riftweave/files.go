@@ -100,7 +100,7 @@ func exportCommand(args []string, dataFlag string, stdin io.Reader, stdout, stde
 // unless --enable-modules turns them on in the settings file or --accept-loss confirms the loss.
 // It prints {kind, data, warnings} for the next command.
 func importCommand(args []string, dataFlag string, stdout, stderr io.Writer, getenv func(string) string) int {
-	if len(args) < 1 || len(args) > 2 || (len(args) == 2 && args[1] != "--enable-modules" && args[1] != "--accept-loss") {
+	if len(args) < 1 || len(args) > 2 || (len(args) == 2 && args[1] != flagEnableModules && args[1] != flagAcceptLoss) {
 		return fail(stderr, exitInput, "import takes a file and optionally --enable-modules or --accept-loss")
 	}
 	content, err := os.ReadFile(args[0])
@@ -110,7 +110,7 @@ func importCommand(args []string, dataFlag string, stdout, stderr io.Writer, get
 	var kind struct {
 		Riftweave string `json:"riftweave"`
 	}
-	if json.Unmarshal(content, &kind) == nil && kind.Riftweave == "settings" {
+	if json.Unmarshal(content, &kind) == nil && kind.Riftweave == files.KindSettings {
 		return settingsCommand([]string{"import", args[0]}, stdout, stderr, getenv)
 	}
 	checker, directory, file, path, err := fileContext(dataFlag, getenv)
@@ -123,12 +123,12 @@ func importCommand(args []string, dataFlag string, stdout, stderr io.Writer, get
 	}
 	if len(read.Missing) > 0 {
 		switch {
-		case len(args) == 2 && args[1] == "--enable-modules":
+		case len(args) == 2 && args[1] == flagEnableModules:
 			if err := enableModules(read.Missing, directory, file, path); err != nil {
 				return fail(stderr, exitInput, "%s: %v; nothing changed", args[0], err)
 			}
 			read.Warnings = append(read.Warnings, "enabled in the settings file: "+files.Alert(read.Missing))
-		case len(args) == 2 && args[1] == "--accept-loss":
+		case len(args) == 2 && args[1] == flagAcceptLoss:
 			read.Warnings = append(read.Warnings, "imported without its modules: "+files.Alert(read.Missing))
 		default:
 			body, _ := json.Marshal(map[string]any{"error": fmt.Sprintf("%s: %s; nothing changed", args[0], files.Alert(read.Missing)), "missing": read.Missing})

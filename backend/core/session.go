@@ -139,7 +139,7 @@ func runSession(ruleset *data.Ruleset, input sessionInput) (sessionResult, error
 			return sessionResult{}, err
 		}
 		session.Log = append(slices.Clone(session.Log), *input.Step)
-		session.Dev = session.Dev || input.Step.Command == "dev"
+		session.Dev = session.Dev || Command(input.Step.Command) == CommandDev
 		return sessionResult{Session: session, Result: output}, nil
 	case operationReplay:
 		if input.Session == nil {
@@ -332,7 +332,7 @@ func armorDR(ruleset *data.Ruleset, actor *stored.Actor) int64 {
 }
 
 func fillCombat(ruleset *data.Ruleset, actor *stored.Actor, step *SessionStep, input map[string]any) error {
-	if step.As == "defender" {
+	if step.As == sideDefender {
 		defender := section(input, "defender")
 		setDefault(defender, "hp", actor.Resources.HitPoints)
 		setDefault(defender, "attributes", actor.Attributes)
@@ -364,7 +364,7 @@ func fillCombat(ruleset *data.Ruleset, actor *stored.Actor, step *SessionStep, i
 }
 
 func writeCombat(actor *stored.Actor, step *SessionStep, _, result map[string]any) {
-	if step.As == "defender" {
+	if step.As == sideDefender {
 		actor.Resources.HitPoints = number(result["hp"])
 	}
 }
@@ -420,9 +420,9 @@ func writeCasting(actor *stored.Actor, _ *SessionStep, _, result map[string]any)
 
 func fillProgression(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
 	switch input["operation"] {
-	case "level_up":
+	case operationLevelUp:
 		setDefault(input, "actor", map[string]any{"attributes": actor.Attributes})
-	case "spend":
+	case operationSpend:
 		key, named := input["key"].(string)
 		if !named {
 			return nil
@@ -435,7 +435,7 @@ func fillProgression(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep,
 			input["skill"] = value
 		}
 		setDefault(input, "tagged", slices.Contains(actor.Tags, key))
-	case "take_perk":
+	case operationTakePerk:
 		setDefault(input, "actor", characterOf(actor))
 		perks := map[string]any{}
 		for key, rank := range actor.Perks {
@@ -448,13 +448,13 @@ func fillProgression(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep,
 
 func writeProgression(actor *stored.Actor, _ *SessionStep, input, result map[string]any) {
 	switch input["operation"] {
-	case "level":
+	case operationLevel:
 		actor.XP, actor.Level = number(input["xp"]), number(result["level"])
-	case "level_up":
+	case operationLevelUp:
 		actor.Growth.HitPoints += number(input["hp_roll"])
 		actor.Growth.ManaPoints += number(input["mp_roll"])
 		actor.Growth.Stamina += number(input["sp_roll"])
-	case "spend":
+	case operationSpend:
 		key, named := input["key"].(string)
 		if !named || number(result["ranks"]) == 0 {
 			return
@@ -463,7 +463,7 @@ func writeProgression(actor *stored.Actor, _ *SessionStep, input, result map[str
 			actor.Skills = map[string]int64{}
 		}
 		actor.Skills[key] = number(input["skill"]) + number(result["ranks"])
-	case "take_perk":
+	case operationTakePerk:
 		if result["taken"] != true {
 			return
 		}
@@ -478,7 +478,7 @@ func writeProgression(actor *stored.Actor, _ *SessionStep, input, result map[str
 const effectRefPrefix = "core:effect/"
 
 func fillSpellcraft(_ *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
-	if input["operation"] != "learn" {
+	if input["operation"] != operationLearn {
 		return nil
 	}
 	known := make([]any, 0, len(actor.KnownEffects))
@@ -490,7 +490,7 @@ func fillSpellcraft(_ *data.Ruleset, actor *stored.Actor, _ *SessionStep, input 
 }
 
 func writeSpellcraft(actor *stored.Actor, _ *SessionStep, input, result map[string]any) {
-	if input["operation"] != "learn" {
+	if input["operation"] != operationLearn {
 		return
 	}
 	spell, _ := input["spell"].(string)
@@ -640,7 +640,7 @@ func applySessionStep(ruleset *data.Ruleset, session *Session, step SessionStep)
 
 // applyStep runs one step on a copy of the actor, so a step that fails changes nothing.
 func applyStep(ruleset *data.Ruleset, current stored.Actor, step SessionStep) (stored.Actor, json.RawMessage, error) {
-	if step.Command == "dev" {
+	if Command(step.Command) == CommandDev {
 		actor, err := copyActor(current)
 		if err != nil {
 			return stored.Actor{}, nil, err
@@ -651,7 +651,7 @@ func applyStep(ruleset *data.Ruleset, current stored.Actor, step SessionStep) (s
 		return actor, json.RawMessage(`{}`), nil
 	}
 	handler, known := commands[step.Command]
-	if !known || step.Command == "session" {
+	if !known || Command(step.Command) == CommandSession {
 		return stored.Actor{}, nil, fmt.Errorf("session step: unknown command %q", step.Command)
 	}
 	actor, err := copyActor(current)

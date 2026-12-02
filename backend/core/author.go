@@ -89,7 +89,7 @@ type authorResult struct {
 func init() { commands["author"] = bind(runAuthor) }
 
 func runAuthor(ruleset *data.Ruleset, input authorInput) (authorResult, error) {
-	if input.Kind != "spell" {
+	if input.Kind != authorKindSpell {
 		return authorResult{}, &data.NotDefinedError{Kind: "author kind", Key: input.Kind}
 	}
 	switch input.Operation {
@@ -335,7 +335,7 @@ func checkSpell(ruleset *data.Ruleset, schema *jsonschema.Schema, refs map[strin
 			continue
 		}
 		var path string = fmt.Sprintf("/effects/%d", index)
-		if !slices.Contains(effect.Channels, "spell") {
+		if !slices.Contains(effect.Channels, channelSpell) {
 			spell.Problems = append(spell.Problems, authorFinding{Check: "channel", Path: path + "/effect",
 				Message: fmt.Sprintf("%s does not list the spell channel (it has %s)", ref, strings.Join(effect.Channels, ", "))})
 		}
@@ -437,13 +437,13 @@ func exportSpells(export *authorExport, drafts []json.RawMessage, checked []auth
 	}
 	var result *authorResultExport = &authorResultExport{Shape: export.Shape, Refs: []string{}}
 	switch export.Shape {
-	case "core":
+	case exportShapeCore:
 		result.Path = "ruleset/data/spells/authored.json"
 		result.File = map[string]any{"$schema": "../../schemas/spell.schema.json", "spells": rows}
 		for _, spell := range checked {
 			result.Refs = append(result.Refs, "core:spell/"+spell.Key)
 		}
-	case "module":
+	case exportShapeModule:
 		if export.Module == "" {
 			return nil, &data.MissingInputError{Subject: "a module export", Needs: "module"}
 		}

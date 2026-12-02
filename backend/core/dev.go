@@ -21,23 +21,23 @@ func (core *Core) EnableDev() { core.rules.DevMode = true }
 
 // devOperation is the input of one dev operation, without the session.
 type devOperation struct {
-	Set       *int64 `json:"set"`
-	Add       *int64 `json:"add"`
-	Stacks    *int64 `json:"stacks"`
-	Magnitude *int64 `json:"magnitude"`
-	Remove    *int64 `json:"remove"`
-	Quantity  *int64 `json:"quantity"`
-	Operation string `json:"operation"`
-	Pool      string `json:"pool"`
-	Key       string `json:"key"`
-	Effect    string `json:"effect"`
-	Parameter string `json:"parameter"`
-	Origin    string `json:"origin"`
-	Base      string `json:"base"`
-	Spell     string `json:"spell"`
-	Material  string `json:"material"`
-	Turns     int64  `json:"turns"`
-	Clear     bool   `json:"clear"`
+	Set       *int64       `json:"set"`
+	Add       *int64       `json:"add"`
+	Stacks    *int64       `json:"stacks"`
+	Magnitude *int64       `json:"magnitude"`
+	Remove    *int64       `json:"remove"`
+	Quantity  *int64       `json:"quantity"`
+	Operation DevOperation `json:"operation"`
+	Pool      Pool         `json:"pool"`
+	Key       string       `json:"key"`
+	Effect    string       `json:"effect"`
+	Parameter string       `json:"parameter"`
+	Origin    string       `json:"origin"`
+	Base      string       `json:"base"`
+	Spell     string       `json:"spell"`
+	Material  string       `json:"material"`
+	Turns     int64        `json:"turns"`
+	Clear     bool         `json:"clear"`
 }
 
 type devInput struct {
@@ -77,7 +77,7 @@ func compactOperation(encoded []byte) json.RawMessage {
 	var fields map[string]any
 	_ = json.Unmarshal(encoded, &fields)
 	for key, value := range fields {
-		if value == nil || value == "" || value == false || (key == "turns" && value == 0.0) {
+		if value == nil || value == "" || value == false || (key == fieldTurns && value == 0.0) {
 			delete(fields, key)
 		}
 	}
@@ -95,7 +95,7 @@ func setOrAdd(operation *devOperation, current int64) (int64, error) {
 	case operation.Add != nil:
 		return current + *operation.Add, nil
 	}
-	return 0, &data.MissingInputError{Subject: "dev " + operation.Operation, Needs: "set or add"}
+	return 0, &data.MissingInputError{Subject: "dev " + string(operation.Operation), Needs: "set or add"}
 }
 
 // applyDev changes the actor by one operation. It is a session step, so a replay repeats it.
@@ -108,15 +108,15 @@ func applyDev(ruleset *data.Ruleset, target *stored.Actor, encoded json.RawMessa
 		return err
 	}
 	switch operation.Operation {
-	case "resource":
+	case DevResource:
 		return devResource(target, &operation)
-	case "xp":
+	case DevXP:
 		value, err := setOrAdd(&operation, target.XP)
 		target.XP = max(0, value)
 		return err
-	case "level":
+	case DevLevel:
 		return devLevel(ruleset, target, &operation)
-	case "attribute":
+	case DevAttribute:
 		if _, known := actor.ByKey(operation.Key); !known {
 			return &data.NotDefinedError{Kind: "attribute", Key: operation.Key}
 		}
@@ -125,7 +125,7 @@ func applyDev(ruleset *data.Ruleset, target *stored.Actor, encoded json.RawMessa
 			target.Attributes[operation.Key] = max(1, value)
 		}
 		return err
-	case "skill":
+	case DevSkill:
 		if _, known := ruleset.Skills.Get(operation.Key); !known {
 			return &data.NotDefinedError{Kind: "skill", Key: operation.Key}
 		}
@@ -137,41 +137,41 @@ func applyDev(ruleset *data.Ruleset, target *stored.Actor, encoded json.RawMessa
 			target.Skills[operation.Key] = min(100, max(0, value))
 		}
 		return err
-	case "condition":
+	case DevCondition:
 		return devCondition(ruleset, target, &operation)
-	case "effect":
+	case DevEffect:
 		return devEffect(ruleset, target, &operation)
-	case "item":
+	case DevItem:
 		return devItem(ruleset, target, &operation)
-	case "turns":
+	case DevTurns:
 		return devTurns(target, &operation)
-	case "rest":
+	case DevRest:
 		return devRest(ruleset, target, &operation)
-	case "perk":
+	case DevPerk:
 		return devPerk(ruleset, target, &operation)
-	case "learn":
+	case DevLearn:
 		return devLearn(ruleset, target, &operation)
-	case "gold":
+	case DevGold:
 		value, err := setOrAdd(&operation, target.Coins)
 		target.Coins = max(0, value)
 		return err
 	}
-	return &data.NotDefinedError{Kind: "dev operation", Key: operation.Operation}
+	return &data.NotDefinedError{Kind: "dev operation", Key: string(operation.Operation)}
 }
 
 func devResource(target *stored.Actor, operation *devOperation) error {
 	var pool *int64
 	switch operation.Pool {
-	case "hp":
+	case PoolHP:
 		pool = &target.Resources.HitPoints
-	case "mp":
+	case PoolMP:
 		pool = &target.Resources.ManaPoints
-	case "sp":
+	case PoolSP:
 		pool = &target.Resources.Stamina
-	case "ap":
+	case PoolAP:
 		pool = &target.Resources.ActionPoints
 	default:
-		return &data.NotDefinedError{Kind: "pool", Key: operation.Pool}
+		return &data.NotDefinedError{Kind: "pool", Key: string(operation.Pool)}
 	}
 	value, err := setOrAdd(operation, *pool)
 	if err == nil {
@@ -183,7 +183,7 @@ func devResource(target *stored.Actor, operation *devOperation) error {
 // devLevel sets the level and the XP total of that level, from the progression command.
 func devLevel(ruleset *data.Ruleset, target *stored.Actor, operation *devOperation) error {
 	if operation.Set == nil || operation.Add != nil {
-		return &data.MissingInputError{Subject: "dev " + operation.Operation, Needs: "set"}
+		return &data.MissingInputError{Subject: "dev " + string(operation.Operation), Needs: "set"}
 	}
 	body, _ := json.Marshal(map[string]any{"operation": "xp", "level": *operation.Set})
 	output, err := commands["progression"](ruleset, body)
@@ -200,7 +200,7 @@ func devCondition(ruleset *data.Ruleset, target *stored.Actor, operation *devOpe
 		return &data.NotDefinedError{Kind: "condition", Key: operation.Key}
 	}
 	if operation.Stacks == nil {
-		return &data.MissingInputError{Subject: "dev " + operation.Operation, Needs: "stacks"}
+		return &data.MissingInputError{Subject: "dev " + string(operation.Operation), Needs: "stacks"}
 	}
 	target.Conditions = slices.DeleteFunc(slices.Clone(target.Conditions), func(condition stored.Condition) bool {
 		return condition.Key == operation.Key
@@ -228,7 +228,7 @@ func devEffect(ruleset *data.Ruleset, target *stored.Actor, operation *devOperat
 		return &data.NotDefinedError{Kind: "origin", Key: operation.Origin}
 	}
 	if operation.Magnitude == nil {
-		return &data.MissingInputError{Subject: "dev " + operation.Operation, Needs: "magnitude"}
+		return &data.MissingInputError{Subject: "dev " + string(operation.Operation), Needs: "magnitude"}
 	}
 	var held modifier.Modifier = modifier.Modifier{
 		Target: cmpOr(operation.Parameter, key), Operation: modifier.Add, Value: float64(*operation.Magnitude),
@@ -282,12 +282,12 @@ func devItem(ruleset *data.Ruleset, target *stored.Actor, operation *devOperatio
 // devTurns advances every modifier; a turns modifier that has run its turns ends.
 func devTurns(target *stored.Actor, operation *devOperation) error {
 	if operation.Turns <= 0 {
-		return &data.MissingInputError{Subject: "dev " + operation.Operation, Needs: "turns"}
+		return &data.MissingInputError{Subject: "dev " + string(operation.Operation), Needs: "turns"}
 	}
 	var kept []stored.ActiveModifier = []stored.ActiveModifier{}
 	for _, held := range target.Modifiers {
 		held.TurnsElapsed += operation.Turns
-		if held.Modifier.Duration == "turns" && held.TurnsElapsed >= held.Modifier.Turns {
+		if held.Modifier.Duration == durationTurns && held.TurnsElapsed >= held.Modifier.Turns {
 			continue
 		}
 		kept = append(kept, held)
@@ -312,7 +312,7 @@ func devRest(ruleset *data.Ruleset, target *stored.Actor, operation *devOperatio
 // devPerk adds a rank of a perk, up to its ranks, or removes it; prerequisites are not checked.
 func devPerk(ruleset *data.Ruleset, target *stored.Actor, operation *devOperation) error {
 	feature, known := ruleset.Features.Get(operation.Key)
-	if !known || feature.Type != "perk" {
+	if !known || feature.Type != featureTypePerk {
 		return &data.NotDefinedError{Kind: "perk", Key: operation.Key}
 	}
 	if operation.Remove != nil {

@@ -47,7 +47,7 @@ func settingsCommand(args []string, stdout, stderr io.Writer, getenv func(string
 		return fail(stderr, exitInput, "no settings directory: %v", err)
 	}
 	switch {
-	case len(args) >= 1 && len(args) <= 2 && args[0] == "export":
+	case len(args) >= 1 && len(args) <= 2 && args[0] == subcommandExport:
 		file, err := savedSettings(path)
 		if err != nil {
 			return fail(stderr, exitInput, "%s: %v", path, err)
@@ -59,7 +59,7 @@ func settingsCommand(args []string, stdout, stderr io.Writer, getenv func(string
 		if err := os.WriteFile(args[1], file.Encode(), 0o644); err != nil {
 			return fail(stderr, exitInput, "%v", err)
 		}
-	case len(args) == 2 && args[0] == "import":
+	case len(args) == 2 && args[0] == subcommandImport:
 		content, err := os.ReadFile(args[1])
 		if err != nil {
 			return fail(stderr, exitInput, "%v", err)

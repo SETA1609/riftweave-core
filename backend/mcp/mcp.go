@@ -66,6 +66,26 @@ const (
 	toolProfileSelect = "profile_select"
 	toolProfileClear  = "profile_clear"
 	toolSessionStart  = "session_start"
+	toolSessionLoad   = "session_load"
+	toolSessionSave   = "session_save"
+	toolSessionStep   = "session_step"
+	toolSessionReplay = "session_replay"
+	toolSessionDev    = "session_dev"
+)
+
+// The MCP methods the server answers.
+const (
+	methodInitialize = "initialize"
+	methodPing       = "ping"
+	methodToolsList  = "tools/list"
+	methodToolsCall  = "tools/call"
+)
+
+// JSON Schema's keywords a tool's schema is rewritten by, and JSON's null.
+const (
+	keywordSchema = "$schema"
+	keywordRef    = "$ref"
+	jsonNull      = "null"
 )
 
 // ProfileTools are the tools UseProfiles adds.
@@ -97,7 +117,7 @@ func New(run Runner, schemaPath string, dev bool) (*Server, error) {
 	}
 	var server *Server = &Server{run: run, dev: dev}
 	for _, name := range core.Commands() {
-		if name == "dev" && !dev {
+		if core.Command(name) == core.CommandDev && !dev {
 			continue
 		}
 		content, err := fs.ReadFile(contract.Files, name+".json")
@@ -153,13 +173,13 @@ func reference(name string) map[string]any { return map[string]any{"$ref": defsP
 func sessionTools(dev bool) []Tool {
 	var tools = []Tool{
 		{toolSessionStart, "Start a session from a stored actor and hold it.", object(map[string]any{"start": reference("stored_actor")}, "start")},
-		{"session_step", "Run one step of the held session; returns the command's result and the actor after it.", object(map[string]any{"step": reference("session_step")}, "step")},
-		{"session_save", "The held session, as the session command returns it, to save as JSON.", object(map[string]any{})},
-		{"session_load", "Hold a saved session.", object(map[string]any{"session": reference("session")}, "session")},
-		{"session_replay", "Rebuild the held session from its start and log; matches says whether it equals the saved actor.", object(map[string]any{})},
+		{toolSessionStep, "Run one step of the held session; returns the command's result and the actor after it.", object(map[string]any{"step": reference("session_step")}, "step")},
+		{toolSessionSave, "The held session, as the session command returns it, to save as JSON.", object(map[string]any{})},
+		{toolSessionLoad, "Hold a saved session.", object(map[string]any{"session": reference("session")}, "session")},
+		{toolSessionReplay, "Rebuild the held session from its start and log; matches says whether it equals the saved actor.", object(map[string]any{})},
 	}
 	if dev {
-		tools = append(tools, Tool{"session_dev", "Run one dev operation on the held session (docs/backend/dev-mode.md); returns the actor after it.",
+		tools = append(tools, Tool{toolSessionDev, "Run one dev operation on the held session (docs/backend/dev-mode.md); returns the actor after it.",
 			map[string]any{"type": "object", "properties": map[string]any{"operation": map[string]any{"type": "string"}}, "required": []string{"operation"}}})
 	}
 	return tools
@@ -201,10 +221,10 @@ func rewrite(node any, local string) any {
 	case map[string]any:
 		var copied map[string]any = make(map[string]any, len(value))
 		for key, child := range value {
-			if key == "$schema" {
+			if key == keywordSchema {
 				continue
 			}
-			if target, isText := child.(string); isText && key == "$ref" {
+			if target, isText := child.(string); isText && key == keywordRef {
 				copied[key] = retarget(target, local)
 				continue
 			}
@@ -329,7 +349,7 @@ func (server *Server) Handle(line []byte) []byte {
 		return nil // a notification, such as notifications/initialized
 	}
 	switch message.Method {
-	case "initialize":
+	case methodInitialize:
 		var params struct {
 			ProtocolVersion string `json:"protocolVersion"`
 		}
@@ -343,11 +363,11 @@ func (server *Server) Handle(line []byte) []byte {
 			"capabilities":    map[string]any{"tools": map[string]any{}},
 			"serverInfo":      map[string]any{"name": "riftweave", "version": "0"},
 		})
-	case "ping":
+	case methodPing:
 		return answer(message.ID, map[string]any{})
-	case "tools/list":
+	case methodToolsList:
 		return answer(message.ID, map[string]any{"tools": server.tools})
-	case "tools/call":
+	case methodToolsCall:
 		var params struct {
 			Name      string          `json:"name"`
 			Arguments json.RawMessage `json:"arguments"`
@@ -355,7 +375,7 @@ func (server *Server) Handle(line []byte) []byte {
 		if err := json.Unmarshal(message.Params, &params); err != nil {
 			return failure(message.ID, invalidParams, err.Error())
 		}
-		if len(params.Arguments) == 0 || string(params.Arguments) == "null" {
+		if len(params.Arguments) == 0 || string(params.Arguments) == jsonNull {
 			params.Arguments = json.RawMessage("{}")
 		}
 		var arguments map[string]json.RawMessage
@@ -412,15 +432,15 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 			return output, err
 		}
 		return server.hold(output)
-	case "session_load":
+	case toolSessionLoad:
 		server.session = append(json.RawMessage(nil), arguments["session"]...)
 		return server.session, nil
-	case "session_save":
+	case toolSessionSave:
 		if server.session == nil {
 			return nil, errNoSession
 		}
 		return server.session, nil
-	case "session_step", "session_replay", "session_dev":
+	case toolSessionStep, toolSessionReplay, toolSessionDev:
 		if server.session == nil {
 			return nil, errNoSession
 		}
@@ -430,11 +450,11 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 	var output []byte
 	var err error
 	switch name {
-	case "session_step":
+	case toolSessionStep:
 		output, err = server.run("session", jsonObject("operation", "step", "session", server.session, "step", arguments["step"]))
-	case "session_replay":
+	case toolSessionReplay:
 		output, err = server.run("session", jsonObject("operation", "replay", "session", server.session))
-	case "session_dev":
+	case toolSessionDev:
 		var fields map[string]json.RawMessage = map[string]json.RawMessage{}
 		for key, value := range arguments {
 			fields[key] = value
@@ -455,7 +475,7 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 		return nil, err
 	}
 	server.session = result.Session
-	if name == "session_replay" {
+	if name == toolSessionReplay {
 		return output, nil
 	}
 	var actor struct {
@@ -463,7 +483,7 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 	}
 	_ = json.Unmarshal(result.Session, &actor)
 	var reply map[string]json.RawMessage = map[string]json.RawMessage{"actor": actor.Actor}
-	if name == "session_step" {
+	if name == toolSessionStep {
 		reply["result"] = result.Result
 		if result.Result == nil {
 			reply["result"] = json.RawMessage("null")

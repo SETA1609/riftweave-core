@@ -54,7 +54,7 @@ const (
 )
 
 type printInput struct {
-	Kind      string        `json:"kind"`
+	Kind      PrintKind     `json:"kind"`
 	Actor     *stored.Actor `json:"actor"`
 	State     SheetState    `json:"state"`
 	Spell     string        `json:"spell"`
@@ -94,16 +94,16 @@ func runPrint(ruleset *data.Ruleset, input printInput) (printResult, error) {
 	var sections []pageSection
 	var err error
 	switch input.Kind {
-	case "sheet":
+	case PrintSheet:
 		title, sections, err = printSheet(ruleset, input.Actor, input.State)
-	case "spell":
+	case PrintSpell:
 		title, sections, err = printSpell(ruleset, input.Spell)
-	case "monster":
+	case PrintMonster:
 		title, sections, err = printMonsterBlock(ruleset, input.Label, input.Monster)
-	case "condition":
+	case PrintCondition:
 		title, sections, err = printCondition(ruleset, input.Condition)
 	default:
-		return printResult{}, &data.NotDefinedError{Kind: "print kind", Key: input.Kind}
+		return printResult{}, &data.NotDefinedError{Kind: "print kind", Key: string(input.Kind)}
 	}
 	if err != nil {
 		return printResult{}, err

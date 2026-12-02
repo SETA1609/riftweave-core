@@ -128,6 +128,13 @@ func rulesetDirectory(dataFlag string, getenv func(string) string) (string, erro
 }
 
 // api is the handler: the core, and the documents built once at start-up.
+
+// The server's routes besides a command's (docs/backend/api.md).
+const (
+	routeOpenAPI  = "/openapi.json"
+	routeCommands = "/v1/commands"
+)
+
 type api struct {
 	core     *core.Core
 	openAPI  []byte
@@ -240,11 +247,11 @@ func (server *api) ServeHTTP(writer http.ResponseWriter, request *http.Request) 
 			body, _ := json.Marshal(map[string]string{"build": build, "rules_version": core.RulesVersion})
 			write(writer, http.StatusOK, body)
 		}
-	case path == "/openapi.json":
+	case path == routeOpenAPI:
 		if allowed(writer, request, http.MethodGet) {
 			write(writer, http.StatusOK, server.openAPI)
 		}
-	case path == "/v1/commands":
+	case path == routeCommands:
 		if allowed(writer, request, http.MethodGet) {
 			write(writer, http.StatusOK, server.commands)
 		}
