@@ -3,10 +3,12 @@
 creation rules an app draws its form from, a check of a draft step by step, and the stored
 actor a complete draft becomes.
 
-A draft holds any steps in any order: `name`, `race`, `points` (spent per attribute, negative
-when lowered under the start), `background`, `creation_perks`, and `tag_skills`. The numbers
-are progression's `creation` block and `tag_skills` (GD_S07_07); race traits and creation
-perks that `add` to `tag_skills` or `creation_perks` raise those limits.
+A draft holds any steps in any order: `name`, `sex`, `race`, `background`, `creation_perks`,
+`points` (spent per attribute, negative when lowered under the start), `tag_skills`, and `perks`
+(the starting perks). The numbers are progression's `creation` block and `tag_skills`
+(GD_S07_07); race traits and creation perks that `add` to `tag_skills`, `creation_perks`, or
+`starting_perks` raise those limits. The order of the steps is the flow (BE_S25_03): `rules`
+returns it, and `check` says which steps are done and which is next.
 """
 
 import json
@@ -14,13 +16,31 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 ABILITIES = ("str", "per", "end", "int", "wil", "agi", "cha", "lck")
-# The steps of a draft, in the order a check lists its problems.
-STEP_NAME, STEP_RACE, STEP_ATTRIBUTES = "name", "race", "attributes"
-STEP_BACKGROUND, STEP_CREATION_PERKS, STEP_TAG_SKILLS = "background", "creation_perks", "tag_skills"
-STEPS = (STEP_NAME, STEP_RACE, STEP_ATTRIBUTES, STEP_BACKGROUND, STEP_CREATION_PERKS, STEP_TAG_SKILLS)
-# The ref categories and lineage roles creation reads (core:<category>/<key>), and the feature type.
+# The steps of the flow, in order (docs/backend/creation.md#the-flow); a check lists its problems in it.
+STEP_NAME, STEP_SEX, STEP_RACE, STEP_BACKGROUND = "name", "sex", "race", "background"
+STEP_CREATION_PERKS, STEP_ATTRIBUTES, STEP_TAG_SKILLS, STEP_PERKS, STEP_REVIEW = (
+    "creation_perks", "attributes", "tag_skills", "perks", "review")
+GROUP_WHO, GROUP_ORIGIN, GROUP_ABILITIES, GROUP_PERKS, GROUP_REVIEW = "who", "origin", "abilities", "perks", "review"
+FIELD_POINTS = "points"
+# Each step's group and the draft fields it sets.
+FLOW = (
+    (STEP_NAME, GROUP_WHO, (STEP_NAME,)),
+    (STEP_SEX, GROUP_WHO, (STEP_SEX,)),
+    (STEP_RACE, GROUP_ORIGIN, (STEP_RACE,)),
+    (STEP_BACKGROUND, GROUP_ORIGIN, (STEP_BACKGROUND,)),
+    (STEP_CREATION_PERKS, GROUP_ABILITIES, (STEP_CREATION_PERKS,)),
+    (STEP_ATTRIBUTES, GROUP_ABILITIES, (FIELD_POINTS,)),
+    (STEP_TAG_SKILLS, GROUP_ABILITIES, (STEP_TAG_SKILLS,)),
+    (STEP_PERKS, GROUP_PERKS, (STEP_PERKS,)),
+    (STEP_REVIEW, GROUP_REVIEW, ()),
+)
+STEPS = tuple(step for step, _, _ in FLOW)
+STATUS_TODO, STATUS_PROBLEMS, STATUS_DONE = "todo", "problems", "done"
+# The modifier target that raises the starting perks (GD_S25_02).
+TARGET_STARTING_PERKS = "starting_perks"
+# The ref categories and lineage roles creation reads (core:<category>/<key>), and the feature types.
 RACE, BACKGROUND, FEATURE, SKILL = "race", "background", "feature", "skill"
-ROLE_TEMPLATE, ROLE_SUBRACE, TYPE_CREATION = "template", "subrace", "creation"
+ROLE_TEMPLATE, ROLE_SUBRACE, TYPE_CREATION, TYPE_PERK = "template", "subrace", "creation", "perk"
 
 
 def load_data(rel_path):
@@ -54,9 +74,9 @@ def race_parts(race, races):
     return modifiers, traits
 
 
-# The creation numbers `rules` returns, as the contract's result names them (backend/contract/creation.json);
-# sexes and starting_perks join them with the flow's steps (BE_S25_03).
-RULES_CREATION_FIELDS = ("attribute_start", "attribute_min", "attribute_points", "attribute_max", "creation_perks_max")
+# The creation numbers `rules` returns, as the contract's result names them (backend/contract/creation.json).
+RULES_CREATION_FIELDS = (
+    "attribute_start", "attribute_min", "attribute_points", "attribute_max", "creation_perks_max", "starting_perks", "sexes")
 
 
 def run_rules(vector):  # noqa: ARG001  (every runner takes the vector)
@@ -70,6 +90,7 @@ def run_rules(vector):  # noqa: ARG001  (every runner takes the vector)
         race_rows.append({"race": f"core:race/{race['key']}", "label": race["label"], "ability_modifiers": modifiers, "traits": traits})
     return {
         "creation": creation,
+        "flow": [{"step": step, "group": group, "fields": list(fields)} for step, group, fields in FLOW],
         "abilities": list(ABILITIES),
         "races": race_rows,
         "backgrounds": [
@@ -103,7 +124,7 @@ def _chosen(refs, category, kind, check, problems, step):
 
 
 def run_check(vector):
-    from kernel_reference import apply_modifiers, emit_perk, evaluate_formula, run_derived  # imports this module
+    from kernel_reference import apply_modifiers, emit_perk, evaluate_formula, run_derived, take_perk  # imports this module
 
     draft = vector.get("draft", {})
     progression = load_data("progression/core.json")["progression"]
@@ -117,6 +138,12 @@ def run_check(vector):
     if not str(draft.get(STEP_NAME, "")).strip():
         problems.append({"step": STEP_NAME, "message": "a name is needed"})
 
+    sexes = [row["key"] for row in rules["sexes"]]
+    if STEP_SEX not in draft:
+        problems.append({"step": STEP_SEX, "message": "a sex is needed"})
+    elif draft[STEP_SEX] not in sexes:
+        problems.append({"step": STEP_SEX, "message": f'sex "{draft[STEP_SEX]}" is not one of {", ".join(sexes)}'})
+
     race_modifiers, traits = {}, []
     if STEP_RACE not in draft:
         problems.append({"step": STEP_RACE, "message": "a race is needed"})
@@ -129,7 +156,7 @@ def run_check(vector):
         else:
             race_modifiers, traits = race_parts(races[key], races)
 
-    points = draft.get("points", {})
+    points = draft.get(FIELD_POINTS, {})
     for ability in points:
         if ability not in ABILITIES:
             problems.append({"step": STEP_ATTRIBUTES, "message": f'attribute "{ability}" is not one of the eight'})
@@ -184,6 +211,10 @@ def run_check(vector):
 
     stored = {ability: base[ability] + race_modifiers.get(ability, 0) for ability in ABILITIES}
     attributes = {ability: apply_modifiers(stored[ability], [m for m in modifiers if m["target"] == ability]) for ability in ABILITIES}
+    if in_range:  # race and perks may pass the maximum, but not go under the minimum
+        for ability in ABILITIES:
+            if attributes[ability] < rules["attribute_min"]:
+                problems.append({"step": STEP_ATTRIBUTES, "message": f"{ability} is {attributes[ability]} after race and perks, under the minimum of {rules['attribute_min']}"})
     bonuses = {}
     if background is not None:
         for bonus in backgrounds[background].get("skill_bonuses", []):
@@ -193,16 +224,39 @@ def run_check(vector):
         for row in skills
     }
     derived = run_derived({"actor": {"attributes": attributes, "level": progression["start_level"]}, "modifiers": modifiers})
+
+    # The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
+    most_starting = apply_modifiers(rules["starting_perks"], [m for m in modifiers if m["target"] == TARGET_STARTING_PERKS])
+    starting_perks = _chosen(draft.get(STEP_PERKS, []), FEATURE, FEATURE, lambda key: key in features, problems, STEP_PERKS)
+    for key in list(starting_perks):
+        if features[key]["type"] != TYPE_PERK:
+            problems.append({"step": STEP_PERKS, "message": f'feature "core:feature/{key}" is not a perk'})
+            starting_perks.remove(key)
+    sheet = {"attributes": attributes, "level": progression["start_level"], "skills": starting}
+    perks_held = {key: 1 for key in held}
+    for key in list(starting_perks):
+        taken = take_perk(sheet, perks_held, key)
+        if taken["taken"]:
+            perks_held[key] = 1
+        else:
+            problems.append({"step": STEP_PERKS, "message": f'perk "core:feature/{key}" is not met: {", ".join(_unmet(item) for item in taken["unmet"])}'})
+            starting_perks.remove(key)
+    if len(starting_perks) > most_starting:
+        problems.append({"step": STEP_PERKS, "message": f"at most {most_starting} starting perks, {len(starting_perks)} chosen"})
+
     problems.sort(key=lambda problem: STEPS.index(problem["step"]))
+    steps = _steps(draft, problems, nothing_to_choose={STEP_PERKS} if most_starting == 0 else set())
     return {
         "complete": not problems,
         "problems": problems,
+        "steps": steps,
+        "next": next((row["step"] for row in steps if row["status"] != STATUS_DONE), None),
         "points_left": left,
         "attributes": attributes,
         "skills": starting,
         "derived": derived,
         # What finish stores; not part of the check's result.
-        "_stored": {"attributes": stored, "held": held, "tags": tags},
+        "_stored": {"attributes": stored, "held": held + starting_perks, "tags": tags},
     }
 
 
@@ -212,6 +266,7 @@ def run_finish(vector):
         return {"error": "the draft is not complete: " + "; ".join(problem["message"] for problem in checked["problems"])}
     stored, derived = checked["_stored"], checked["derived"]
     actor = {
+        "sex": vector["draft"][STEP_SEX],
         "attributes": stored["attributes"],
         "level": load_data("progression/core.json")["progression"]["start_level"],
         "xp": 0,
@@ -229,6 +284,37 @@ def run_finish(vector):
         "equipped": {},
     }
     return {"name": vector["draft"][STEP_NAME].strip(), "actor": actor}
+
+
+def _steps(draft, problems, nothing_to_choose):
+    """Each flow step's status (docs/backend/creation.md#the-flow): todo while the draft has none of its
+    fields, problems when it has one and a problem, done otherwise; review is done once every step is."""
+    rows = []
+    for step, _, fields in FLOW:
+        messages = [problem["message"] for problem in problems if problem["step"] == step]
+        if step == STEP_REVIEW:
+            status = STATUS_DONE if all(row["status"] == STATUS_DONE for row in rows) else STATUS_TODO
+        elif not any(field in draft for field in fields) and step not in nothing_to_choose:
+            status = STATUS_TODO
+        else:
+            status = STATUS_PROBLEMS if messages else STATUS_DONE
+        rows.append({"step": step, "status": status, "messages": messages})
+    return rows
+
+
+# How each kind of unmet prerequisite reads in a message, by its `needs` (progression take_perk).
+UNMET_TEXT = {
+    "rank": lambda item: f"at most rank {item['max']}",
+    "level": lambda item: f"level {item['min']} (has {item['has']})",
+    "attribute": lambda item: f"{item['key']} {item['min']} (has {item['has']})",
+    "skill": lambda item: f"{' or '.join(item['keys'])} {item['min']} (has {item['has']})",
+    "perk": lambda item: f"perk {item['key']}" + (f" rank {item['min']} (has {item['has']})" if "min" in item else ""),
+    "not_excluded": lambda item: f"excluded by {item['key']}",
+}
+
+
+def _unmet(item):
+    return UNMET_TEXT[item["needs"]](item)
 
 
 def _checked(vector):

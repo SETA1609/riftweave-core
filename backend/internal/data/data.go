@@ -235,6 +235,12 @@ type Skill struct {
 }
 
 // Progression is progression/core.json.
+// Sex is one sex a living character is created with: a key and a label (GD_S25_02).
+type Sex struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+}
+
 type Progression struct {
 	StartLevel        int64           `json:"start_level"`
 	MaximumLevel      int64           `json:"max_level"`
@@ -256,6 +262,10 @@ type Progression struct {
 		AttributePoints  int64 `json:"attribute_points"`
 		AttributeMaximum int64 `json:"attribute_max"`
 		CreationPerksMax int64 `json:"creation_perks_max"`
+		// StartingPerks is how many normal perks a new character takes, before modifiers (GD_S25_02).
+		StartingPerks int64 `json:"starting_perks"`
+		// Sexes are the sexes a living character is created with, each a key and a label.
+		Sexes []Sex `json:"sexes"`
 	} `json:"creation"`
 	PerksPerLevel int64 `json:"perks_per_level"`
 	// TagSkills is how many tag skills a new character picks, before race traits and perks.

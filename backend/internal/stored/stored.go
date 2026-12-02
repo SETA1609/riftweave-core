@@ -53,6 +53,9 @@ type ItemInstance struct {
 
 // Actor is the stored actor.
 type Actor struct {
+	// Sex is male or female, or none for a sexless creature type (GD_S25_02); left out in files
+	// made before BE_S25_03.
+	Sex        string           `json:"sex,omitempty"`
 	Attributes map[string]int64 `json:"attributes"`
 	Level      int64            `json:"level"`
 	XP         int64            `json:"xp"`
