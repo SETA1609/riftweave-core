@@ -124,5 +124,6 @@ creature type (a tag), a level range, and words, sorted by level; a feature and 
 by a type or a color and sort. `go-benchmarks.yml` runs it in Go and through the WebAssembly build.
 A column index (per filterable field a typed slice in row order, per sort key the rows' order) is
 built only if a list is slower than a page needs, which is one frame, 16 ms, for the whole call
-[A]; the numbers and the outcome are in
-[the decision](../decisions/BE_S27_05_catalog-column-index.md).
+[A]. None is: the slowest list, the features filtered by type and words, takes 0.14 ms in Go and
+0.54 ms in WebAssembly, so the catalog keeps its rows as maps and has no column index [V 2026-12-02,
+the numbers in [the decision](../decisions/BE_S27_05_catalog-column-index.md)].
