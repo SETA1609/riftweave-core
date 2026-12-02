@@ -162,8 +162,8 @@ sex, race, background, level, revision, `changed_at`, with indexes on `name_lowe
 `level`, `changed_at`, and `[race, level]`), the one-record `profile`, and `drafts`. Saving,
 importing, or deleting a character writes `characters` and `character_summaries` in one
 transaction, and deleting the profile's character clears `profile` in it; a filter or a sort is an
-index query with a count, and a full actor is read only when one is opened. [A, until
-`characters.spec.ts` covers it]
+index query with a count, and a full actor is read only when one is opened. [V 2026-12-02,
+`characters.spec.ts` on `fake-indexeddb`]
 
 ### In the CLI
 
