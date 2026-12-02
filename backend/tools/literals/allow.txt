@@ -24,11 +24,9 @@ internal/consume/consume.go pointer 2
 internal/consume/consume.go state.add 1
 internal/consume/consume.go state.use 5
 internal/data/data.go Feature.EmitAt 2
-internal/data/data.go Load 3
 internal/data/data.go Loadout.HoldsTwoWeapons 4
 internal/data/data.go Situation.RangeModifiers 1
 internal/data/data.go rulesetLoader.loadHazards 1
-internal/data/data.go rulesetLoader.loadItems 6
 internal/data/data.go rulesetLoader.loadModule 1
 internal/derived/derived.go RunActions 2
 internal/derived/derived.go RunMonsterSheet 1

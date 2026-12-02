@@ -47,6 +47,9 @@ func TestEveryTableFileIsReadByLoad(t *testing.T) {
 		t.Fatal("no table files")
 	}
 	for _, entry := range tableFiles {
+		if entry.file == "" { // a step that reads several files
+			continue
+		}
 		var files fstest.MapFS = copyOfTheRuleset(t)
 		delete(files, entry.file)
 		if _, err := Load(files); err == nil || !strings.Contains(err.Error(), entry.file) {
