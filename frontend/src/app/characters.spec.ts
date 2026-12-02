@@ -2,7 +2,7 @@
 // rule and its words are the Go CLI's (backend/cmd/riftweave/characters), and a character file the
 // page exports is the fixture the Go tests import, byte for byte.
 import { TestBed } from '@angular/core/testing';
-import { IDBDatabase, IDBFactory, IDBObjectStore } from 'fake-indexeddb';
+import { IDBDatabase, IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import synced from '../../../ruleset/tests/fixtures/files/character-synced.riftweave.json';
 import plain from '../../../ruleset/tests/fixtures/files/character.riftweave.json';
@@ -132,8 +132,8 @@ const RACES = ['core:race/human', 'core:race/hill_dwarf', 'core:race/green_elf']
 function storesOpened(): { names: string[]; stop: () => void } {
   const names: string[] = [];
   const original = IDBDatabase.prototype.transaction;
-  const spy = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(function (this: IDBDatabase, stores: string | string[], ...rest: unknown[]) {
-    names.push(...(typeof stores === 'string' ? [stores] : stores));
+  const spy = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(function (this: IDBDatabase, stores: string | Iterable<string>, ...rest: unknown[]) {
+    names.push(...(typeof stores === 'string' ? [stores] : [...stores]));
     return (original as (...args: unknown[]) => IDBTransaction).call(this, stores, ...rest);
   });
   return { names, stop: () => spy.mockRestore() };
@@ -162,11 +162,15 @@ describe('the summary store (FE_S27_04)', () => {
   let store: CharacterStore;
 
   beforeEach(() => {
+    vi.stubGlobal('IDBKeyRange', IDBKeyRange); // a browser has it; the spec's environment does not
     factory = new IDBFactory();
     store = indexedDbCharacterStore(CHARACTERS_DATABASE.name, { factory: factory as never, status: TestBed.inject(StorageStatus) });
   });
 
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it('saves 500 characters and filters by race and a level range through the index, reading no full actor', async () => {
     const saved = Array.from({ length: 500 }, (_, index) => made(index, RACES[index % 3], 1 + (index % 30)));

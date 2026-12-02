@@ -75,15 +75,16 @@ export interface OpenOptions {
   readonly status?: OpenStatus;
 }
 
-/** One upgrade step's work: the database and the version it starts from. */
-export type Upgrade = (database: IDBDatabase, oldVersion: number) => void;
+/** One upgrade step's work: the database, the version it starts from, and the upgrade's own
+ * transaction, through which a step reads and moves records. */
+export type Upgrade = (database: IDBDatabase, oldVersion: number, transaction: IDBTransaction) => void;
 
 /** Open a database at its version, running its upgrade, closing on another tab's newer version,
  * and saying when another tab blocks the open. */
 export function openDatabase(factory: IDBFactory, name: string, version: number, upgrade: Upgrade, status: OpenStatus): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const open = factory.open(name, version);
-    open.onupgradeneeded = (event) => upgrade(open.result, event.oldVersion);
+    open.onupgradeneeded = (event) => upgrade(open.result, event.oldVersion, open.transaction as IDBTransaction);
     open.onblocked = () => status.blocked.set(true);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
