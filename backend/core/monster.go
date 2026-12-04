@@ -1,0 +1,261 @@
+package core
+
+import (
+	"encoding/json"
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/santhosh-tekuri/jsonschema/v6"
+
+	"github.com/SETA1609/riftweave-core/backend/internal/bestiary"
+	"github.com/SETA1609/riftweave-core/backend/internal/data"
+	"github.com/SETA1609/riftweave-core/backend/internal/monster"
+	"github.com/SETA1609/riftweave-core/backend/internal/stored"
+)
+
+// A GM's own monsters and NPCs (docs/backend/print.md#custom-monsters-and-npcs, BE_S09_07).
+
+const (
+	monsterSchemaFile = "monster.schema.json"
+	// customMonsterRef is how the bestiary names a GM's own monster, before its key.
+	customMonsterRef = "custom:monster/"
+	unarmedSkill     = "unarmed"
+	evasionSkill     = "evasion"
+	npcTitle         = "NPCs"
+)
+
+// The reference categories whose rows are equipment, not an indexed collection.
+var equipmentCategories = []string{"weapon", "armor"}
+
+// The slots an NPC attacks from.
+var handSlots = []string{"main_hand", "off_hand"}
+
+type monsterProblemsError struct {
+	key      string
+	problems []string
+}
+
+func (refused *monsterProblemsError) Error() string {
+	return fmt.Sprintf("monster %q has problems: %s", refused.key, strings.Join(refused.problems, "; "))
+}
+
+// customMonster composes a written monster row and checks it as validate.py checks a monster:
+// its references, its base and templates, the schema, and the maximum level.
+func customMonster(ruleset *data.Ruleset, written json.RawMessage) (map[string]any, error) {
+	var row map[string]any
+	if err := json.Unmarshal(written, &row); err != nil {
+		return nil, &monsterProblemsError{problems: []string{"the row is not a JSON object"}}
+	}
+	key, _ := row["key"].(string)
+	var problems []string
+	var refs map[string]bool = refIndex(ruleset)
+	var indexed []string = slices.Collect(mapValues(collectionCategories))
+	walkStrings(row, "", func(path, value string) {
+		match := coreRef.FindStringSubmatch(value)
+		if match == nil {
+			return
+		}
+		_, item := ruleset.Items[value]
+		var equipment bool = slices.Contains(equipmentCategories, match[1])
+		if (equipment && !item) || (slices.Contains(indexed, match[1]) && !refs[value]) {
+			problems = append(problems, fmt.Sprintf("%s: %s names no row", strings.TrimPrefix(path, "/"), value))
+		}
+	})
+	composed, refusals := monster.Compose(ruleset.Files, row)
+	problems = append(problems, refusals...)
+	if len(refusals) == 0 {
+		invalid, err := schemaProblems(ruleset, composed)
+		if err != nil {
+			return nil, err
+		}
+		problems = append(problems, invalid...)
+		if level, _ := composed["level"].(float64); int64(level) > ruleset.Progression.MaximumLevel {
+			problems = append(problems, fmt.Sprintf("level %v is over the maximum level %d", level, ruleset.Progression.MaximumLevel))
+		}
+	}
+	if len(problems) > 0 {
+		return nil, &monsterProblemsError{key: key, problems: problems}
+	}
+	return composed, nil
+}
+
+// schemaProblems are the composed row against monster.schema.json's flat monster.
+func schemaProblems(ruleset *data.Ruleset, composed map[string]any) ([]string, error) {
+	schema, err := ruleSchema(ruleset, monsterSchemaFile)
+	if err != nil {
+		return nil, err
+	}
+	encoded, err := json.Marshal(map[string]any{"monsters": []any{composed}})
+	if err != nil {
+		return nil, err
+	}
+	wrapper, err := jsonschema.UnmarshalJSON(strings.NewReader(string(encoded)))
+	if err != nil {
+		return nil, err
+	}
+	var invalid *jsonschema.ValidationError
+	failure := schema.Validate(wrapper)
+	if failure == nil {
+		return nil, nil
+	}
+	if !asValidationError(failure, &invalid) {
+		return []string{failure.Error()}, nil
+	}
+	var problems []string
+	for _, leaf := range leaves(invalid) {
+		// A composed row is the flat branch of the oneOf; the based branch's errors are noise.
+		if strings.Contains(leaf.SchemaURL, "#/definitions/monsterWithBase") {
+			continue
+		}
+		var problem string = strings.TrimPrefix("/"+strings.Join(leaf.InstanceLocation, "/"), "/monsters/0") + ": " + leaf.ErrorKind.LocalizedString(englishMessages)
+		if !slices.Contains(problems, problem) {
+			problems = append(problems, problem)
+		}
+	}
+	return problems, nil
+}
+
+// printedMonster is a composed custom row as the stat block reads it.
+type printedMonster struct {
+	printMonster
+	Label   string   `json:"label"`
+	Spells  []string `json:"spells"`
+	Effects []any    `json:"effects"`
+}
+
+func printCustomMonster(ruleset *data.Ruleset, label string, written json.RawMessage) (string, []pageSection, error) {
+	composed, err := customMonster(ruleset, written)
+	if err != nil {
+		return "", nil, err
+	}
+	encoded, err := json.Marshal(composed)
+	if err != nil {
+		return "", nil, err
+	}
+	var row printedMonster
+	if err := json.Unmarshal(encoded, &row); err != nil {
+		return "", nil, err
+	}
+	title, sections, err := printMonsterBlock(ruleset, cmpOr(label, row.Label), &row.printMonster)
+	if err != nil {
+		return "", nil, err
+	}
+	var powers []string
+	for _, effect := range row.Effects {
+		line, _ := json.Marshal(effect)
+		powers = append(powers, string(line))
+	}
+	for _, section := range []pageSection{{Heading: "Innate effects", Notes: powers}, {Heading: "Spells", Notes: row.Spells}} {
+		if len(section.Notes) > 0 {
+			sections = append(sections, section)
+		}
+	}
+	return title, sections, nil
+}
+
+type printNPC struct {
+	Label string        `json:"label"`
+	Actor *stored.Actor `json:"actor"`
+}
+
+// printNPCs lays each NPC out as a short stat block, so several fit on a page.
+func printNPCs(ruleset *data.Ruleset, npcs []printNPC) (string, []pageSection, error) {
+	if len(npcs) == 0 {
+		return "", nil, &data.MissingInputError{Subject: "print npc", Needs: "npcs"}
+	}
+	var sections []pageSection
+	for _, npc := range npcs {
+		section, err := npcBlock(ruleset, npc)
+		if err != nil {
+			return "", nil, err
+		}
+		sections = append(sections, section)
+	}
+	return npcTitle, sections, nil
+}
+
+func npcBlock(ruleset *data.Ruleset, npc printNPC) (pageSection, error) {
+	var none pageSection
+	if npc.Actor == nil {
+		return none, &data.MissingInputError{Subject: "print npc", Needs: "actor"}
+	}
+	var actor *stored.Actor = npc.Actor
+	modifiers := actorModifiers(ruleset, actor)
+	stats, err := run(ruleset, "derived", map[string]any{"actor": characterOf(actor), "modifiers": modifiers})
+	if err != nil {
+		return none, err
+	}
+	target := func(skill string) (any, error) {
+		value, err := readSkillValue(ruleset, actor, skill)
+		if err != nil {
+			return nil, err
+		}
+		result, err := run(ruleset, "modifiers", map[string]any{"value": value, "target": skill, "modifiers": modifiers})
+		if err != nil {
+			return nil, err
+		}
+		return result["value"], nil
+	}
+	var rows []row = attributeRows(actor.Attributes)
+	for _, stat := range []string{"hp", "mp", "ap"} {
+		rows = append(rows, row{Label: strings.ToUpper(stat), Attribute: "stat", Name: stat, Value: stats[stat]})
+	}
+	evasion, err := target(evasionSkill)
+	if err != nil {
+		return none, err
+	}
+	rows = append(rows, row{Label: evasionSkill, Attribute: "stat", Name: evasionSkill, Value: evasion})
+	for _, key := range sortedKeys(actor.Skills) {
+		value, err := target(key)
+		if err != nil {
+			return none, err
+		}
+		rows = append(rows, row{Label: key, Attribute: "target", Name: key, Value: value})
+	}
+	var armed bool
+	for _, slot := range handSlots {
+		held, worn := actor.Equipped[slot]
+		if !worn {
+			continue
+		}
+		for _, carried := range actor.Inventory {
+			item, known := ruleset.Items[carried.Base]
+			if carried.ID != held || !known || item.WeaponSkill == "" {
+				continue
+			}
+			value, err := target(item.WeaponSkill)
+			if err != nil {
+				return none, err
+			}
+			rows = append(rows, row{Label: item.Label + " (to-hit with " + item.WeaponSkill + ")", Attribute: "to-hit", Name: carried.Base, Value: value})
+			armed = true
+		}
+	}
+	if !armed {
+		value, err := target(unarmedSkill)
+		if err != nil {
+			return none, err
+		}
+		rows = append(rows, row{Label: "unarmed (to-hit)", Attribute: "to-hit", Name: unarmedSkill, Value: value})
+	}
+	var spells []string = slices.Sorted(slices.Values(actor.Spells))
+	return pageSection{Heading: fmt.Sprintf("%s, level %d", cmpOr(npc.Label, "NPC"), actor.Level), Rows: rows, Notes: spells}, nil
+}
+
+// runBestiary is the bestiary command with the GM's own monsters composed and checked first.
+func runBestiary(ruleset *data.Ruleset, input bestiary.Input) (bestiary.Output, error) {
+	for _, written := range input.Custom {
+		composed, err := customMonster(ruleset, written)
+		if err != nil {
+			return bestiary.Output{}, err
+		}
+		key, _ := composed["key"].(string)
+		var ref string = customMonsterRef + key
+		if slices.ContainsFunc(input.Own, func(other bestiary.Own) bool { return other.Ref == ref }) {
+			return bestiary.Output{}, &monsterProblemsError{key: key, problems: []string{"two custom monsters have this key"}}
+		}
+		input.Own = append(input.Own, bestiary.Own{Ref: ref, Row: composed})
+	}
+	return bestiary.Run(ruleset, input)
+}

@@ -4,6 +4,9 @@
 package bestiary
 
 import (
+	"encoding/json"
+	"slices"
+
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/catalog"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
@@ -73,6 +76,16 @@ type Input struct {
 	Check               *Check    `json:"check"`
 	Monsters            []string  `json:"monsters"`
 	PlayersSeeOnlyKnown bool      `json:"players_see_only_known"`
+	// Custom are the GM's own monster rows, as written; the caller composes and checks them into
+	// Own (BE_S09_07).
+	Custom []json.RawMessage `json:"custom"`
+	Own    []Own             `json:"-"`
+}
+
+// Own is one of the GM's own monsters, composed, under its ref.
+type Own struct {
+	Ref string
+	Row map[string]any
 }
 
 // Entry is one monster as the viewer sees it.
@@ -131,8 +144,13 @@ func marked(knowledge []Mark, monster string, level Level, player string) []Mark
 	return append(marks, mark)
 }
 
-// row is the monster's resolved row, through the catalog.
-func row(ruleset *data.Ruleset, ref string) (map[string]any, error) {
+// row is the monster's resolved row: one of the GM's own, else through the catalog.
+func row(ruleset *data.Ruleset, own []Own, ref string) (map[string]any, error) {
+	for _, custom := range own {
+		if custom.Ref == ref {
+			return custom.Row, nil
+		}
+	}
 	output, err := catalog.Run(ruleset, catalog.Input{Operation: catalog.OperationGet, Collection: monstersCollection, Ref: ref})
 	if err != nil {
 		return nil, err
@@ -141,7 +159,7 @@ func row(ruleset *data.Ruleset, ref string) (map[string]any, error) {
 }
 
 func reveal(ruleset *data.Ruleset, input Input) (Output, error) {
-	if _, err := row(ruleset, input.Monster); err != nil {
+	if _, err := row(ruleset, input.Own, input.Monster); err != nil {
 		return Output{}, err
 	}
 	var knowledge []Mark = append([]Mark{}, input.Knowledge...)
@@ -183,8 +201,15 @@ func view(ruleset *data.Ruleset, input Input) (Output, error) {
 		return Output{}, &data.MissingInputError{Subject: "a view", Needs: "monsters"}
 	}
 	var entries []Entry = []Entry{}
-	for _, ref := range input.Monsters {
-		monster, err := row(ruleset, ref)
+	var refs []string = slices.Clone(input.Monsters)
+	// The GM's own monsters are listed after the ones asked for.
+	for _, custom := range input.Own {
+		if !slices.Contains(refs, custom.Ref) {
+			refs = append(refs, custom.Ref)
+		}
+	}
+	for _, ref := range refs {
+		monster, err := row(ruleset, input.Own, ref)
 		if err != nil {
 			return Output{}, err
 		}

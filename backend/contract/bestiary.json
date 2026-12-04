@@ -64,6 +64,11 @@
         },
         "description": "With view: the monsters to show, in order (a catalog list's refs)."
       },
+      "custom": {
+        "type": "array",
+        "items": { "type": "object" },
+        "description": "The GM's own monster rows, composed and checked first (BE_S09_07); each is custom:monster/<key>, listed after the monsters of a view."
+      },
       "players_see_only_known": {
         "type": "boolean",
         "description": "With view: the settings box. Off (default), every entry shows in full."

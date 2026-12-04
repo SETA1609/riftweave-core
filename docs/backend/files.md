@@ -1,6 +1,6 @@
 # Files
 
-Modified: 2026-11-29
+Modified: 2026-12-04
 
 Anything a person makes in one app can be exported as a file and imported into the other
 (APP-30). One envelope holds every kind, defined once in
@@ -20,6 +20,7 @@ Anything a person makes in one app can be exported as a file and imported into t
 | `character` | a stored actor (`common.json#/definitions/stored_actor`), with its sync fields in `character` | character creation; the [character list](#the-character-list) |
 | `session` | a session (`common.json#/definitions/session`), the save of APP-16 | a saved game |
 | `spell` | a spell row as `spells/core.json` holds it, which the `author` command accepts (APP-10) | spell creation (APP-22) |
+| `monster` | a monster row as `monsters/core.json` holds it, which `print` composes and checks ([print.md](print.md#custom-monsters-and-npcs), BE_S09_07) | a GM, by hand until the editor (BE_S20_03) |
 
 The **settings** file keeps its own format, which already names its kind (`"riftweave":
 "settings"`, [settings.md](settings.md)); an import that finds it hands it to the settings
@@ -45,7 +46,7 @@ next command as it is. [A]
 ## In the CLI
 
 ```
-riftweave export <character|session|spell> [file]          the data from the file or stdin, in the envelope, on stdout
+riftweave export <character|session|spell|monster> [file]  the data from the file or stdin, in the envelope, on stdout
 riftweave import <file>                                       check it, then print {"kind", "data", "warnings"}
 riftweave import <file> --enable-modules                      enable the missing modules in the settings file, then import
 riftweave import <file> --accept-loss                         import without the missing modules
@@ -64,6 +65,9 @@ panel's session. Adding ` --accept-loss` to the path goes on past a missing modu
 - **Export**: **Export character** on character creation, and **Export file** for each saved game, both stamped with the rules the session runs and the enabled modules at their manifests' versions. The backup download stays the session JSON itself (APP-16).
 
 [V 2026-11-18, `files.spec.ts` and the end-to-end specs, run in CI]
+
+The web app does not import a `monster` file yet; it refuses it as an unknown kind until the
+custom monster page (`FE_S09_08`). [A]
 
 ## Fixtures
 
