@@ -1,5 +1,5 @@
 #### FE_S28_02_play-sheet-rest-consume Rest and use items on the character in play
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-12-04
