@@ -1,8 +1,8 @@
 #### BE_S24_16_command-and-cli-names Named constants for command names, operations, MCP methods, and CLI words
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: QA_S24_12_string-literal-gate
-- Modified: 2026-11-30
+- Modified: 2026-12-02
 - Do: 108 uses in `core`, `mcp`, `cmd/riftweave` (with `characters` and `files`), and `cmd/riftweave-server` [V 2026-11-30].
   - **Types:**
     - `core.Command`, a named string type for the command names the code compares: `session_step`, `session_replay`, `session_dev`, `session_start`, `dev`, `export`, `import`, `print`, and the rest.

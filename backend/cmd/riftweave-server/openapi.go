@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
+	"github.com/SETA1609/riftweave-core/backend/core"
 )
 
 // The OpenAPI document is built from backend/contract/ at start-up, never written by hand
@@ -28,6 +29,12 @@ type commandFile struct {
 }
 
 // commandFiles reads every served command's contract file, sorted by name.
+// JSON Schema's keywords the contract's schemas are rewritten by.
+const (
+	keywordSchema = "$schema"
+	keywordRef    = "$ref"
+)
+
 func commandFiles() ([]commandFile, error) {
 	var files []commandFile
 	for _, name := range servedCommands() {
@@ -51,10 +58,10 @@ func rewrite(node any, local string) (any, error) {
 	case map[string]any:
 		var copied map[string]any = make(map[string]any, len(value))
 		for key, child := range value {
-			if key == "$schema" {
+			if key == keywordSchema {
 				continue
 			}
-			if reference, isText := child.(string); isText && key == "$ref" {
+			if reference, isText := child.(string); isText && key == keywordRef {
 				target, err := retarget(reference, local)
 				if err != nil {
 					return nil, err
@@ -183,7 +190,7 @@ func buildOpenAPI(schemaPath string) ([]byte, error) {
 		var operation map[string]any = post(file.Name, file.Summary, input, result)
 		operation["post"].(map[string]any)["description"] = "The rules are in " + file.Documentation + "."
 		paths["/v1/commands/"+file.Name] = operation
-		if file.Name == "session" {
+		if core.Command(file.Name) == core.CommandSession {
 			sessionResult = result
 		}
 	}
