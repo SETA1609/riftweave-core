@@ -63,7 +63,7 @@ static Pages build reloads any page and works offline with no server-side fallba
 | Route | Shows |
 | --- | --- |
 | `/` | the home page: Start, Characters (APP-33), Settings, Modules, Network |
-| `/play` | the tools: GM tools, Character creation, Spell creation, Skill resolution, Bestiary (APP-29), Compendium (FE_S08_11), Saved games |
+| `/play` | the tools: GM tools, Character creation, Quick sheet, Spell creation, Skill resolution, Bestiary (APP-29), Compendium (FE_S08_11), Saved games |
 | `/play/gm_tools` | Resolve an attack, Encounter tracker (APP-34), Playthrough |
 | `/play/<tool>` | the tool's screen below |
 | `/settings`, `/modules`, `/network` | the settings file of APP-25, one screen each |
@@ -76,7 +76,8 @@ card with its issue id. An entry whose issue is pending only in the CLI (`issue_
 | Screen | Calls | Shows |
 | --- | --- | --- |
 | Skill resolution | `resolution` with the skill and its value, LCK, one target modifier, and the roll | the target, success, margin, and tags |
-| Character sheet | `derived` on the attributes and level; `POST /v1/sessions` to create the character; `print` for Print and Print fresh ([print.md](print.md#printing-a-character)) | every derived stat, the stored actor of the new session, and its printed sheet in a new tab |
+| Character creation (FE_S25_05) | `creation` `rules`, `check`, and `finish`; `catalog` ([creation.md](../../frontend/src/app/creation/creation.md)) | the flow's steps, the draft's sheet, and the saved character |
+| Quick sheet | `derived` on the attributes and level; `POST /v1/sessions` to create the character; `print` for Print and Print fresh ([print.md](print.md#printing-a-character)) | every derived stat, the stored actor of the new session, and its printed sheet in a new tab |
 | Attack resolver | `combat` with the attacker (skill, roll, LCK), the defender (evasion, armor DR, a carried shield's DR and the shields skill, HP, and a dodge or block stance), the delivery, and the damage roll | each step of the result: the target, the margin, crit, the evasion and block bands, evaded or blocked, the damage after DR, and HP after (M3-27) |
 | Character (the play sheet, FE_S28_02) | for the game in play: a `derived` step that is not saved, for the maxima; `catalog list consumables`; `rest`, `consume`, `conditions`, `casting`, and `spellcraft` as saved session steps; `progression read_skill` for a spell's skill; `print` for a condition card ([play-sheet.md](../../frontend/src/app/play-sheet/play-sheet.md)) | HP, MP, SP, and AP against their maxima, the held conditions, the equipped items, and each step's result |
 | Attack panels, under the attack resolver (FE_S28_05) | `attack_sequence`, `ammunition recover`, and `actions` ([attack-panels.md](../../frontend/src/app/attack-panels/attack-panels.md)) | every strike with its rolls, the rounds recovered, and the AP pool and cost |

@@ -10,7 +10,7 @@ function cell(page: Page, card: string, key: string) {
 }
 
 test('the sheet computes stats and creates a character', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByLabel('str', { exact: true }).fill('7');
   await page.getByRole('button', { name: 'Compute stats' }).click();
   await expect(cell(page, 'Derived stats', 'hp')).toHaveText(/^\d+$/);
@@ -103,7 +103,7 @@ test('a playthrough is saved as it runs, and a reload resumes it', async ({ page
 
 /** Create a character, then download its backup; returns the file's JSON. */
 async function backup(page: Page): Promise<Record<string, unknown>> {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
   await page.goto('/#/play/saved_games');
@@ -147,7 +147,7 @@ test('an edited backup is flagged, and one from other rules says so', async ({ p
 });
 
 test('a dev build puts rw in the console (APP-48)', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await expect(page.getByRole('button', { name: 'Create character' })).toBeVisible();
   // The console module loads after bootstrap, by a dynamic import.
   await page.waitForFunction(() => 'rw' in globalThis);
@@ -179,7 +179,7 @@ test('Import opens a character file, and stops on a module this browser does not
 });
 
 test('character creation exports a file in the one layout both apps write (APP-30)', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
   const downloading = page.waitForEvent('download');
@@ -215,7 +215,7 @@ test('the spell editor loads fire_bolt, flags a broken ref as you type, and down
 
 test('switching the language changes the play and character screens without a reload (FE_S11_04)', async ({ page }) => {
   const screens: [string, string, string][] = [
-    ['/#/play/character_creation', 'Compute stats', 'Werte berechnen'],
+    ['/#/play/quick_sheet', 'Compute stats', 'Werte berechnen'],
     ['/#/play/skill_resolution', 'roll for me', 'für mich würfeln'],
     ['/#/play/attack', 'Defender', 'Verteidiger'],
     ['/#/play/saved_games', 'Download a backup to keep a game safe', 'Lade eine Sicherung herunter'],
@@ -237,7 +237,7 @@ test('switching the language changes the play and character screens without a re
 
 test('the navbar stays on top while a long screen scrolls (FE_S08_17)', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 600 });
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   const navbar = page.locator('rw-navbar');
   await expect(navbar).toBeVisible();
   // Make the screen longer than the window, then scroll to its end.

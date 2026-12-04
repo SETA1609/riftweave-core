@@ -121,6 +121,7 @@ export function createApi(over: Transport | string) {
     encounter: (input: EncounterInput) => post('/v1/commands/encounter', input),
     /** A printable page from the data (APP-11): its title and self-contained HTML. */
     print: (input: PrintInput) => post('/v1/commands/print', input),
+    creation: (input: Input<'/v1/commands/creation'>) => post('/v1/commands/creation', input),
 
     /** A command whose screen builds its input from the contract's names; the core checks it. */
     command: async (name: string, input: Record<string, unknown>): Promise<Record<string, unknown>> => (await transport.post(`/v1/commands/${name}`, input)) as Record<string, unknown>,

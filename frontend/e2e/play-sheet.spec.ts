@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 const REPLAY = 'http://127.0.0.1:8080/v1/sessions/replay';
 
 async function createCharacter(page: Page) {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
   await page.goto('/#/play/character');
