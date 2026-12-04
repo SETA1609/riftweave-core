@@ -1,5 +1,6 @@
 #### BE_S24_07_table-driven-data-loader A table-driven ruleset loader
-- Status: review
+- Status: done
+- Merged: #526, 2026-12-04
 - Priority: medium
 - Needs: QA_S24_02_go-benchmarks-and-complexity-gate
 - Modified: 2026-12-02
