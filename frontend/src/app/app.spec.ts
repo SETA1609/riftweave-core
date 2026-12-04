@@ -26,13 +26,13 @@ import { SelectField } from './ui/select-field';
 import { Sheet } from './sheet';
 import { Spells } from './spells';
 import { SAVE_STORE, Saves, memoryStore } from './saves';
-import { sheetPrint } from './files';
+import { pages, sheetPrint } from './files';
 import { Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { installDevConsole } from './dev-console';
 import { TextField } from './ui/text-field';
 import { ThemeToggle } from './ui/theme-toggle';
-import { Navbar, REPOSITORY_URL } from './ui/navbar';
+import { Navbar, REPOSITORY_URL, navViews } from './ui/navbar';
 
 function render<T>(host: new () => T) {
   const fixture = TestBed.createComponent(host);
@@ -481,75 +481,115 @@ describe('the dev console (APP-48)', () => {
   });
 });
 
-describe('the navbar (FE_S08_17)', () => {
+describe('the navbar (FE_S08_17, FE_S08_23)', () => {
+  const printed: unknown[] = [];
+
   function navbar() {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }] });
+    printed.length = 0;
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }, { provide: API, useValue: { print: async (input: unknown) => (printed.push(input), { html: '<p></p>' }) } }] });
     const fixture = TestBed.createComponent(Navbar);
     fixture.detectChanges();
     return { fixture, element: fixture.nativeElement as HTMLElement };
   }
 
-  it('hold the brand home, the rules version, the main menu, the language, the theme, the burger, and GitHub', () => {
+  async function playing(name: string) {
+    const saves = TestBed.inject(Saves);
+    saves.current.set(await saves.begin(name, { rules_version: 'test', ruleset: {}, start: {}, log: [], actor: { level: 1 } } as never));
+  }
+
+  function opened() {
+    const rendered = navbar();
+    rendered.element.querySelector<HTMLButtonElement>('button.burger')!.click();
+    rendered.fixture.detectChanges();
+    return rendered;
+  }
+
+  const hrefs = (element: Element, selector: string) => Array.from(element.querySelectorAll(selector)).map((link) => link.getAttribute('href'));
+
+  it('hold the brand home, the language, the theme, GitHub, and one menu button, with no inline links', () => {
     const { element } = navbar();
     expect(element.querySelector('h1 a')!.getAttribute('href')).toBe('/');
     expect(element.querySelector('.brand .tile svg')).not.toBeNull();
-    expect(element.querySelector('.version')!.textContent).toContain('Rules');
-    expect(Array.from(element.querySelectorAll('.links a')).map((link) => [link.textContent!.trim(), link.getAttribute('href')])).toEqual([
-      ['Start', '/play'], ['Characters', '/characters'], ['Settings', '/settings'], ['Modules', '/modules'], ['Network', '/network'], ['Import', '/import'],
-    ]);
+    expect(element.querySelector('.links')).toBeNull();
     const controls = element.querySelector('.controls')!;
     expect(controls.querySelector('rw-language-select')).not.toBeNull();
     expect(controls.querySelector('rw-theme-toggle')).not.toBeNull();
-    expect(controls.querySelector('button.burger')).not.toBeNull();
+    expect(controls.querySelectorAll('button.burger').length).toBe(1);
     const github = controls.querySelector<HTMLAnchorElement>('a.github')!;
     expect([github.href, github.target, github.rel, github.getAttribute('aria-label')]).toEqual([REPOSITORY_URL, '_blank', 'noopener', 'Riftweave on GitHub (opens in a new tab)']);
   });
 
-  it('show the game in play by its save, and nothing without one', async () => {
+  it('show the game in play as a pill, and nothing without one', async () => {
     const { fixture, element } = navbar();
-    expect(element.querySelector('.character')).toBeNull();
-    const saves = TestBed.inject(Saves);
-    saves.current.set(await saves.begin('Mara', { rules_version: 'test', ruleset: {}, start: {}, log: [], actor: {} } as never));
+    expect(element.querySelector('.pill')).toBeNull();
+    await playing('Mara');
     fixture.detectChanges();
-    expect(element.querySelector('.character')!.textContent).toContain('Mara');
+    expect(element.querySelector('.pill')!.textContent).toContain('Mara');
   });
 
-  it('open the main menu and GitHub from the burger, and close it on Escape, which goes no further, and on a click outside', () => {
+  it('open a panel with the flagged views, the rest of the main menu, the rules, and Import, and no GitHub', () => {
+    const { element } = opened();
+    const panel = element.querySelector('#rw-navbar-menu')!;
+    expect(hrefs(panel, '.views a')).toEqual(['/play/character_creation', '/play/spell_creation', '/play/bestiary']);
+    expect(panel.querySelectorAll('.views a svg').length).toBe(3);
+    expect(hrefs(panel, '.others a')).toEqual(['/play', '/characters', '/settings', '/modules', '/network']);
+    expect(hrefs(panel, '.session a')).toEqual(['/import']);
+    expect(panel.querySelector('.rules')!.textContent).toContain('Rules');
+    expect(panel.querySelector(`a[href="${REPOSITORY_URL}"]`)).toBeNull();
+  });
+
+  it('take the views from the entries flagged nav, so a new flag needs no code', () => {
+    const entries = [{ key: 'compendium', parent: 'start', label: 'Compendium', nav: true }, { key: 'attack', parent: 'gm_tools', label: 'Attack' }];
+    expect(navViews(entries).map((view) => view.key)).toEqual(['compendium']);
+    expect(navViews(entries)[0].icon).toBeDefined();
+  });
+
+  it('print the game in play, and offer no print without one', async () => {
+    const page = vi.spyOn(pages, 'print').mockImplementation(() => undefined);
+    const { fixture, element } = opened();
+    const print = () => element.querySelector<HTMLButtonElement>('.session button.print')!;
+    expect(print().disabled).toBe(true);
+    await playing('Mara');
+    fixture.detectChanges();
+    expect(element.querySelector('.views a')!.textContent).toContain('Mara');
+    await fixture.componentInstance.print();
+    expect(printed).toEqual([sheetPrint({ level: 1 } as never, 'current')]);
+    expect(page).toHaveBeenCalledWith('<p></p>');
+    page.mockRestore();
+  });
+
+  it('close the panel on Escape, which goes no further, on a click outside, and on a followed link', () => {
     const { fixture, element } = navbar();
     const burger = element.querySelector<HTMLButtonElement>('button.burger')!;
     expect([burger.getAttribute('aria-expanded'), burger.getAttribute('aria-controls')]).toEqual(['false', 'rw-navbar-menu']);
-    expect(element.querySelector('#rw-navbar-menu')).toBeNull();
-    burger.click();
-    fixture.detectChanges();
-    expect(burger.getAttribute('aria-expanded')).toBe('true');
-    const menu = element.querySelector('#rw-navbar-menu')!;
-    expect(Array.from(menu.querySelectorAll('a')).map((link) => link.textContent!.trim())).toEqual(['Start', 'Characters', 'Settings', 'Modules', 'Network', 'Import', 'GitHub']);
+    const open = () => {
+      burger.click();
+      fixture.detectChanges();
+      expect(element.querySelector('#rw-navbar-menu')).not.toBeNull();
+    };
+    const closed = () => {
+      fixture.detectChanges();
+      expect(element.querySelector('#rw-navbar-menu')).toBeNull();
+      expect(burger.getAttribute('aria-expanded')).toBe('false');
+    };
 
+    open();
     const reachedDocument = vi.fn();
     document.addEventListener('keydown', reachedDocument);
     burger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    fixture.detectChanges();
-    expect(burger.getAttribute('aria-expanded')).toBe('false');
+    closed();
     expect(reachedDocument).not.toHaveBeenCalled();
     // Closed, Escape is free to go on (to the screen header's Back).
     burger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(reachedDocument).toHaveBeenCalledTimes(1);
     document.removeEventListener('keydown', reachedDocument);
 
-    burger.click();
-    fixture.detectChanges();
+    open();
     document.body.click();
-    fixture.detectChanges();
-    expect(element.querySelector('#rw-navbar-menu')).toBeNull();
-  });
-
-  it('close the menu when one of its links is followed', () => {
-    const { fixture, element } = navbar();
-    element.querySelector<HTMLButtonElement>('button.burger')!.click();
-    fixture.detectChanges();
-    element.querySelector<HTMLAnchorElement>('#rw-navbar-menu a')!.click();
-    fixture.detectChanges();
-    expect(element.querySelector('#rw-navbar-menu')).toBeNull();
+    closed();
+    open();
+    element.querySelector<HTMLAnchorElement>('#rw-navbar-menu .others a')!.click();
+    closed();
   });
 });
 
