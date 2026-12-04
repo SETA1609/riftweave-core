@@ -1,5 +1,6 @@
 #### BE_S25_03_creation-flow-steps The creation command leads a draft step by step (backend)
-- Status: review
+- Status: done
+- Merged: #527, 2026-12-04
 - Priority: high
 - Needs: GD_S25_02_sex-and-starting-perks
 - Modified: 2026-12-02
