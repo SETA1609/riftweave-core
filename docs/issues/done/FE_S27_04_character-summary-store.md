@@ -1,5 +1,6 @@
 #### FE_S27_04_character-summary-store The roster's summary store and its indexes (frontend)
-- Status: review
+- Status: done
+- Merged: #529, 2026-12-04
 - Priority: high
 - Needs: FE_S27_02_versioned-storage-upgrades
 - Modified: 2026-12-02
