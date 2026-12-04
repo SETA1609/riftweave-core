@@ -17,5 +17,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S28_05_attack-sequences-ammunition-actions` | FE | Attack sequences, ammunition, and the AP budget | — | FE_S22_02_design-tokens-and-fonts |
 | `FE_S28_06_stances-overwatch-party-support` | FE | Stances, overwatch, summon orders, sharing, and the phase cycle | — | FE_S22_02_design-tokens-and-fonts |
 | `FE_S28_07_gm-hazards-loot-economy` | FE | Hazards, loot, and trade for the GM | — | FE_S22_02_design-tokens-and-fonts |
+| `PO_S28_08_close-landed-parity-issues` | PO | Close the parity issues that landed through one pull request | — | FE_S28_07_gm-hazards-loot-economy |
 
 **Done when:** every issue above is done, and each command named in them can be run from the web app over both transports.

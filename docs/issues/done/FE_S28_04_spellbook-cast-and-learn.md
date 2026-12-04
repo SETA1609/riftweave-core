@@ -1,5 +1,6 @@
 #### FE_S28_04_spellbook-cast-and-learn Cast, learn, craft, and research spells
-- Status: review
+- Status: done
+- Merged: #538, 2026-12-04
 - Priority: medium
 - Needs: FE_S28_02_play-sheet-rest-consume
 - Modified: 2026-12-04
