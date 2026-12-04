@@ -796,11 +796,15 @@ export interface components {
             background?: components["schemas"]["ref"];
             creation_perks?: components["schemas"]["ref"][];
             name?: string;
+            /** @description The starting perks (BE_S25_03): normal perks whose prerequisites the draft meets, up to starting_perks. */
+            perks?: components["schemas"]["ref"][];
             /** @description Points spent per attribute key; negative when one is lowered under the start, which frees points. */
             points?: {
                 [key: string]: number;
             };
             race?: components["schemas"]["ref"];
+            /** @description A key of progression's creation.sexes (GD_S25_02). */
+            sex?: string;
             tag_skills?: components["schemas"]["ref"][];
         };
         d100: number;
@@ -1123,6 +1127,11 @@ export interface components {
                 mp: number;
                 sp: number;
             };
+            /**
+             * @description The character's sex (GD_S25_02): male or female from creation.sexes, or none for a sexless creature type; left out in files made before BE_S25_03.
+             * @enum {string}
+             */
+            sex?: "male" | "female" | "none";
             skills: components["schemas"]["skills"];
             /** @description Known spells, by spell key. */
             spells?: components["schemas"]["key"][];
@@ -2651,13 +2660,18 @@ export interface operations {
                         }[];
                         /** @description With check: every step is filled and legal. */
                         complete?: boolean;
-                        /** @description With rules: progression's creation numbers and tag_skills, before race traits and perks. */
+                        /** @description With rules: progression's creation numbers, tag_skills, starting_perks, and the sexes, before race traits and perks. */
                         creation?: {
                             attribute_max: number;
                             attribute_min: number;
                             attribute_points: number;
                             attribute_start: number;
                             creation_perks_max: number;
+                            sexes: {
+                                key: string;
+                                label: string;
+                            }[];
+                            starting_perks: number;
                             tag_skills: number;
                         };
                         creation_perks?: {
@@ -2669,14 +2683,27 @@ export interface operations {
                         derived?: {
                             [key: string]: number;
                         };
+                        /** @description With rules: the creation steps in order (docs/backend/creation.md#the-flow): each step's key, its group, and the draft fields it sets. */
+                        flow?: {
+                            fields: string[];
+                            /** @enum {string} */
+                            group: "who" | "origin" | "abilities" | "perks" | "review";
+                            /** @enum {string} */
+                            step: "name" | "sex" | "race" | "background" | "creation_perks" | "attributes" | "tag_skills" | "perks" | "review";
+                        }[];
                         /** @description With finish: the character's name. */
                         name?: string;
+                        /**
+                         * @description With check: the first step that is not done, or null once every step is.
+                         * @enum {string|null}
+                         */
+                        next?: "name" | "sex" | "race" | "background" | "creation_perks" | "attributes" | "tag_skills" | "perks" | "review" | null;
                         points_left?: number;
-                        /** @description With check: what each step still needs or gets wrong, in step order. */
+                        /** @description With check: what each step still needs or gets wrong, in flow order. */
                         problems?: {
                             message: string;
                             /** @enum {string} */
-                            step: "name" | "race" | "attributes" | "background" | "creation_perks" | "tag_skills";
+                            step: "name" | "sex" | "race" | "background" | "creation_perks" | "attributes" | "tag_skills" | "perks";
                         }[];
                         /** @description With rules: every race a player may pick, with its ability modifiers summed with its parent's and its traits. */
                         races?: {
@@ -2695,6 +2722,14 @@ export interface operations {
                         }[] | {
                             [key: string]: number;
                         };
+                        /** @description With check: every flow step in order, with its status and its problems' messages. */
+                        steps?: {
+                            messages: string[];
+                            /** @enum {string} */
+                            status: "todo" | "problems" | "done";
+                            /** @enum {string} */
+                            step: "name" | "sex" | "race" | "background" | "creation_perks" | "attributes" | "tag_skills" | "perks" | "review";
+                        }[];
                     };
                 };
             };

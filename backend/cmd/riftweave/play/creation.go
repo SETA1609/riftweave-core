@@ -40,7 +40,8 @@ type creator struct {
 	races, backgrounds []choice
 	row                int
 	name, perks, tags  string
-	race, background   int // -1 until chosen
+	sex                string // the first of the rules' sexes: the frozen screen has no sex row (BE_S25_03)
+	race, background   int    // -1 until chosen
 	points             map[string]int64
 	check              struct {
 		Problems []struct {
@@ -71,6 +72,9 @@ func (screen *creator) draft() *creation.Draft {
 	if screen.name != "" {
 		draft.Name = &screen.name
 	}
+	if screen.sex != "" {
+		draft.Sex = &screen.sex
+	}
 	if screen.race >= 0 {
 		draft.Race = &screen.races[screen.race].Ref
 	}
@@ -94,6 +98,11 @@ func (model Model) openCreator() Model {
 		return model
 	}
 	var rules struct {
+		Creation struct {
+			Sexes []struct {
+				Key string `json:"key"`
+			} `json:"sexes"`
+		} `json:"creation"`
 		Races []struct {
 			Race  string `json:"race"`
 			Label string `json:"label"`
@@ -108,6 +117,9 @@ func (model Model) openCreator() Model {
 		return model
 	}
 	var screen creator = creator{race: -1, background: -1, points: map[string]int64{}}
+	if len(rules.Creation.Sexes) > 0 {
+		screen.sex = rules.Creation.Sexes[0].Key
+	}
 	for _, race := range rules.Races {
 		screen.races = append(screen.races, choice{race.Race, race.Label})
 	}

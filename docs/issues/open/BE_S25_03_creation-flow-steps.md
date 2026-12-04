@@ -1,8 +1,8 @@
 #### BE_S25_03_creation-flow-steps The creation command leads a draft step by step (backend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: GD_S25_02_sex-and-starting-perks
-- Modified: 2026-11-24
+- Modified: 2026-12-02
 - Do: Owner request, 2026-11-24: the creation page asks one step at a time, or a few together, in an order that makes sense; the order is a rule, so it lives in the `creation` command and both the page and an agent follow it.
   - **The order** [A], each step after the ones its choices depend on: 1 **who** (name, sex); 2 **race** (its ability modifiers, its traits, and how many tag skills and traits it allows); 3 **background** (its skill bonuses, before tag skills); 4 **traits** (creation perks, which move attributes and limits); 5 **attributes** (the point buy, showing the race and traits already added); 6 **tag skills**; 7 **perks** (the starting perk, whose prerequisites read the attributes and skills); 8 **review** (the sheet, then finish).
   - **`rules` gains `flow`:** the steps in order, each with its key, its group, and the draft fields it sets, so the page draws them and holds no order of its own. A group (`who`, `origin`, `abilities`, `perks`, `review`) is shown together on a wide screen and one step at a time on a phone [A].

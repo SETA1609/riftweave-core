@@ -39,8 +39,20 @@ type Input struct {
 }
 
 // unmet is one requirement of a perk that fails.
+// Needs is the kind of prerequisite an unmet entry names.
+type Needs string
+
+const (
+	NeedsRank        Needs = "rank"
+	NeedsLevel       Needs = "level"
+	NeedsAttribute   Needs = "attribute"
+	NeedsSkill       Needs = "skill"
+	NeedsPerk        Needs = "perk"
+	NeedsNotExcluded Needs = "not_excluded"
+)
+
 type unmet struct {
-	Needs   string   `json:"needs"`
+	Needs   Needs    `json:"needs"`
 	Key     string   `json:"key,omitempty"`
 	Keys    []string `json:"keys,omitempty"`
 	Minimum *int64   `json:"min,omitempty"`
@@ -259,6 +271,16 @@ func readSkill(ruleset *data.Ruleset, sheet *actor.Actor, key string, groups map
 
 func refKey(ref string) string { return ref[strings.LastIndex(ref, "/")+1:] }
 
+// Unmet is one prerequisite a perk does not meet.
+type Unmet = unmet
+
+// TakePerk checks one perk against a sheet as a level-up does: whether it is taken, and each
+// prerequisite it does not meet. Creation checks its starting perks with it (BE_S25_03).
+func TakePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, key string) (bool, []Unmet, error) {
+	result, err := takePerk(ruleset, sheet, held, key)
+	return result.Taken, result.Unmet, err
+}
+
 // takePerk checks one perk against a sheet (docs/core/progression.md, rule 5): its rank, level,
 // attributes, skills, and perks, in that order. It takes the next rank only when none fails.
 func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, key string) (perkResult, error) {
@@ -276,7 +298,7 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 	var rank int64 = held[key]
 	var failed []unmet = []unmet{}
 	if rank >= ranks {
-		failed = append(failed, unmet{Needs: "rank", Maximum: &ranks, Has: &rank})
+		failed = append(failed, unmet{Needs: NeedsRank, Maximum: &ranks, Has: &rank})
 	}
 	var need *data.Prerequisite = &feature.Prerequisite
 	var level int64 = 1
@@ -289,7 +311,7 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		gate = feature.RankLevels[rank]
 	}
 	if gate > level {
-		failed = append(failed, unmet{Needs: "level", Minimum: &gate, Has: &level})
+		failed = append(failed, unmet{Needs: NeedsLevel, Minimum: &gate, Has: &level})
 	}
 	var abilities []string = make([]string, 0, len(need.Abilities))
 	for ability := range need.Abilities {
@@ -304,7 +326,7 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		}
 		var has int64 = sheet.Attributes.Get(parsed)
 		if has < minimum {
-			failed = append(failed, unmet{Needs: "attribute", Key: ability, Minimum: &minimum, Has: &has})
+			failed = append(failed, unmet{Needs: NeedsAttribute, Key: ability, Minimum: &minimum, Has: &has})
 		}
 	}
 	for index := range need.Skills {
@@ -321,13 +343,13 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		}
 		if best < requirement.Minimum {
 			var minimum, has int64 = requirement.Minimum, best
-			failed = append(failed, unmet{Needs: "skill", Keys: keys, Minimum: &minimum, Has: &has})
+			failed = append(failed, unmet{Needs: NeedsSkill, Keys: keys, Minimum: &minimum, Has: &has})
 		}
 	}
 	for _, requirement := range need.Perks {
 		var has int64 = held[refKey(requirement.Perk)]
 		if has < requirement.Rank {
-			var entry unmet = unmet{Needs: "perk", Key: refKey(requirement.Perk)}
+			var entry unmet = unmet{Needs: NeedsPerk, Key: refKey(requirement.Perk)}
 			if requirement.Rank > 1 {
 				var minimum int64 = requirement.Rank
 				entry.Minimum, entry.Has = &minimum, &has
@@ -345,7 +367,7 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 	}
 	sort.Strings(others)
 	for _, other := range others {
-		failed = append(failed, unmet{Needs: "not_excluded", Key: other})
+		failed = append(failed, unmet{Needs: NeedsNotExcluded, Key: other})
 	}
 	if len(failed) > 0 {
 		return perkResult{Perk: key, Rank: rank, Unmet: failed}, nil
