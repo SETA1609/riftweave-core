@@ -1,5 +1,6 @@
 #### PO_S08_22_file-navbar-redesign-issue File the navbar redesign issue
-- Status: review
+- Status: done
+- Merged: #531, 2026-12-04
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-04
