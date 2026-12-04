@@ -115,3 +115,15 @@ races, backgrounds, skills, conditions, and effects. It holds no rule; it reads 
 
 An unknown collection, operation, or ref is a 404; `list` or `get` without a collection is a 400.
 [V 2026-11-21, `catalog_test.go`, `TestTheCatalogOverHTTP`, `TestTheCatalogThroughCall`]
+
+**Speed** (BE_S27_05). `list` is the one place the core scans rows: it resolves every row once per
+ruleset, then each call walks the collection's rows, filters them on `map[string]any`, and sorts
+what is kept. `BenchmarkCatalogList` (`backend/internal/catalog/bench_test.go`) measures it the way
+the pages call it: the compendium lists a whole collection, and the bestiary filters monsters by a
+creature type (a tag), a level range, and words, sorted by level; a feature and a spell list filter
+by a type or a color and sort. `go-benchmarks.yml` runs it in Go and through the WebAssembly build.
+A column index (per filterable field a typed slice in row order, per sort key the rows' order) is
+built only if a list is slower than a page needs, which is one frame, 16 ms, for the whole call
+[A]. None is: the slowest list, the features filtered by type and words, takes 0.14 ms in Go and
+0.54 ms in WebAssembly, so the catalog keeps its rows as maps and has no column index [V 2026-12-02,
+the numbers in [the decision](../decisions/BE_S27_05_catalog-column-index.md)].

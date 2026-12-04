@@ -1,8 +1,8 @@
 #### BE_S27_05_catalog-column-index A measured column index for catalog lists (backend)
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: —
-- Modified: 2026-11-25
+- Modified: 2026-12-02
 - Do: The catalog and the bestiary filter and sort many rows by one field, the one place the core scans; there a struct of arrays pays, and nowhere else in the core (docs/theory/indexeddb.md#what-that-means-for-the-go-core-and-the-ruleset).
   - **Measure first:** `BenchmarkCatalogList` filters and sorts each collection the way the compendium and the bestiary pages do (a level range, a type, a text search, a sort), in Go and through the WebAssembly build.
   - **Then the index,** if a list is slower than the page needs: at load, per filterable field a typed slice in row order (levels as `int64`, types as small integers, lowered names), and per sort key the rows' order; a list scans one slice to row indexes and builds `map[string]any` rows only for the page it returns.
