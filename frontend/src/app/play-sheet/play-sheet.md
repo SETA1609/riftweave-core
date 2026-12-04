@@ -10,6 +10,7 @@ Modified: 2026-12-04
 - **Saving:** each `rest` and `consume` step is written to the save before the page shows its result (`Saves.record`), so a reload resumes it and a replay rebuilds the actor.
 - **A refusal** is the core's message, as it wrote it.
 - **With no game in play** the page links to character creation.
-- **Later:** conditions (FE_S28_03) and spells (FE_S28_04) add their panels here; level up and perks are FE_S08_02.
+- **Conditions** are their own panel ([conditions-panel.md](conditions-panel.md)).
+- **Later:** spells (FE_S28_04) add their panel here; level up and perks are FE_S08_02.
 
 References: [rest.md](../../../../docs/core/rest.md), [modifier.md](../../../../docs/core/modifier.md).
