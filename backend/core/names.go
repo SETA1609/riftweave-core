@@ -48,6 +48,7 @@ type PrintKind string
 const (
 	PrintSheet     PrintKind = "sheet"
 	PrintSpell     PrintKind = "spell"
+	PrintSpells    PrintKind = "spells"
 	PrintMonster   PrintKind = "monster"
 	PrintCondition PrintKind = "condition"
 )

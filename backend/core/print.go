@@ -12,7 +12,6 @@ import (
 	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
-	"github.com/SETA1609/riftweave-core/backend/internal/spellcraft"
 	"github.com/SETA1609/riftweave-core/backend/internal/stored"
 )
 
@@ -54,13 +53,14 @@ const (
 )
 
 type printInput struct {
-	Kind      PrintKind     `json:"kind"`
-	Actor     *stored.Actor `json:"actor"`
-	State     SheetState    `json:"state"`
-	Spell     string        `json:"spell"`
-	Condition string        `json:"condition"`
-	Label     string        `json:"label"`
-	Monster   *printMonster `json:"monster"`
+	Kind      PrintKind         `json:"kind"`
+	Actor     *stored.Actor     `json:"actor"`
+	State     SheetState        `json:"state"`
+	Spell     json.RawMessage   `json:"spell"`
+	Spells    []json.RawMessage `json:"spells"`
+	Condition string            `json:"condition"`
+	Label     string            `json:"label"`
+	Monster   *printMonster     `json:"monster"`
 }
 
 type printResult struct {
@@ -97,7 +97,15 @@ func runPrint(ruleset *data.Ruleset, input printInput) (printResult, error) {
 	case PrintSheet:
 		title, sections, err = printSheet(ruleset, input.Actor, input.State)
 	case PrintSpell:
-		title, sections, err = printSpell(ruleset, input.Spell)
+		if len(input.Spell) == 0 {
+			return printResult{}, &data.MissingInputError{Subject: "print spell", Needs: "spell"}
+		}
+		return printCards(ruleset, "", []json.RawMessage{input.Spell})
+	case PrintSpells:
+		if len(input.Spells) == 0 {
+			return printResult{}, &data.MissingInputError{Subject: "print spells", Needs: "spells"}
+		}
+		return printCards(ruleset, cardsTitle, input.Spells)
 	case PrintMonster:
 		title, sections, err = printMonsterBlock(ruleset, input.Label, input.Monster)
 	case PrintCondition:
@@ -252,41 +260,6 @@ func gearRows(ruleset *data.Ruleset, actor *stored.Actor) []row {
 		rows = append(rows, row{Label: label, Attribute: "item", Name: item.Base, Value: item.Quantity})
 	}
 	return rows
-}
-
-func printSpell(ruleset *data.Ruleset, key string) (string, []pageSection, error) {
-	spell, err := ruleset.Spells.Require("spell", key)
-	if err != nil {
-		return "", nil, err
-	}
-	// The mana is computed from the effects, never stored (DE_S02_05).
-	mana, err := spellcraft.SpellMana(ruleset, spell)
-	if err != nil {
-		return "", nil, err
-	}
-	rows := []row{
-		{Label: "skill", Value: spell.Color + "_magic"},
-		{Label: "level", Attribute: "stat", Name: "level", Value: spell.Level},
-		{Label: "mana", Attribute: "stat", Name: "mana", Value: mana},
-	}
-	if len(spell.Cost.Reagents) > 0 {
-		rows = append(rows, row{Label: "reagents", Value: strings.Join(spell.Cost.Reagents, ", ")})
-	}
-	if spell.Delivery != "" {
-		rows = append(rows, row{Label: "delivery", Value: spell.Delivery})
-	}
-	if spell.Concentration {
-		rows = append(rows, row{Label: "concentration", Value: "yes"})
-	}
-	if spell.Save.Attribute != "" || spell.Save.Skill != "" {
-		rows = append(rows, row{Label: "save", Value: strings.Trim(spell.Save.Attribute+" "+spell.Save.Skill, " ")})
-	}
-	var effects []string
-	for _, applied := range spell.Effects {
-		encoded, _ := json.Marshal(applied)
-		effects = append(effects, string(encoded))
-	}
-	return spell.Label, []pageSection{{Heading: spell.Description, Rows: rows}, {Heading: "Effects", Notes: effects}}, nil
 }
 
 // naturalWeaponLabels are the natural weapons' labels by key, read from the data the ruleset

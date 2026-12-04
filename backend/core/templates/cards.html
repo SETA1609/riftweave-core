@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{.Title}}</title>
+    <style>
+{{.Style}}
+    </style>
+  </head>
+  <body>
+    {{- range .Sheets}}
+    <div class="sheet">
+      {{- range .}}
+      <article class="card" data-card="{{.Key}}" data-part="{{.Part}}">
+        <h1>{{.Label}}{{if gt .Parts 1}} ({{.Part}}/{{.Parts}}){{end}}</h1>
+        <dl>
+          <dt>skill</dt><dd>{{.Skill}}</dd>
+          <dt>level</dt><dd data-stat="level">{{.Level}}</dd>
+          <dt>mana</dt><dd data-stat="mana">{{.Mana}}</dd>
+          <dt>cast threshold</dt><dd data-stat="threshold">{{.Threshold}}</dd>
+          {{- if .Delivery}}
+          <dt>delivery</dt><dd>{{.Delivery}}</dd>
+          {{- end}}
+          {{- if .Defense}}
+          <dt>defense</dt><dd>{{.Defense}}</dd>
+          {{- end}}
+          <dt>duration</dt><dd>{{.Duration}}</dd>
+          {{- if .Concentration}}
+          <dt>concentration</dt><dd>yes</dd>
+          {{- end}}
+          {{- if .Reagents}}
+          <dt>reagents</dt><dd>{{.Reagents}}</dd>
+          {{- end}}
+        </dl>
+        <ul>
+          {{- range .Effects}}
+          <li class="effect">{{.}}</li>
+          {{- end}}
+        </ul>
+      </article>
+      {{- end}}
+    </div>
+    {{- end}}
+  </body>
+</html>
