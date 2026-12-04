@@ -1,0 +1,16 @@
+<rw-card [title]="'combat_support.stance' | t">
+  <div class="row">
+    <rw-select-field [label]="'combat_support.main_hand' | t" [options]="mains" [(value)]="main" />
+    <rw-select-field [label]="'combat_support.off_hand' | t" [options]="offs" [(value)]="off" />
+    <rw-text-field [label]="'combat_support.main_skill' | t" [(value)]="skill" />
+    <rw-text-field [label]="'combat_support.perks' | t" [(value)]="perks" />
+    <rw-select-field [label]="'combat_support.active_stance' | t" [options]="activeStances" [(value)]="active" />
+    <rw-select-field [label]="'combat_support.event' | t" [options]="events" [(value)]="event" />
+    <rw-select-field [label]="'combat_support.stance_key' | t" [options]="stances" [(value)]="stance" />
+  </div>
+  <button type="button" class="btn btn-primary" (click)="send()">{{ 'combat_support.send' | t }}</button>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result(); as shown) {
+    <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+  }
+</rw-card>

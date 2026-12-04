@@ -1,0 +1,13 @@
+<rw-card [title]="'combat_support.command_summons' | t">
+  <div class="row">
+    <rw-text-field [label]="'combat_support.commander' | t" [(value)]="commander" />
+    <rw-text-field [label]="'combat_support.perk' | t" [(value)]="perk" />
+    <rw-text-field [label]="'combat_support.summons' | t" [(value)]="summons" />
+    <rw-text-field [label]="'combat_support.targets' | t" [(value)]="targets" />
+  </div>
+  <button type="button" class="btn btn-primary" (click)="send()">{{ 'combat_support.send' | t }}</button>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result(); as shown) {
+    <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+  }
+</rw-card>
