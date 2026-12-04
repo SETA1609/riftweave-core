@@ -1,5 +1,6 @@
 #### PO_S28_01_file-frontend-parity-issues File the frontend parity issues
-- Status: review
+- Status: done
+- Merged: #538, 2026-12-04
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-04

@@ -1,5 +1,6 @@
 #### FE_S28_06_stances-overwatch-party-support Stances, overwatch, summon orders, sharing, and the phase cycle
-- Status: review
+- Status: done
+- Merged: #538, 2026-12-04
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-12-04
