@@ -70,7 +70,7 @@ func fileContext(dataFlag string, getenv func(string) string) (files.Checker, st
 // stdin, checked, in the envelope with these rules and the enabled modules, on stdout.
 func exportCommand(args []string, dataFlag string, stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) int {
 	if len(args) < 1 || len(args) > 2 || !slices.Contains(files.Kinds, args[0]) {
-		return fail(stderr, exitInput, "export takes a kind (character, session, spell) and an optional input file")
+		return fail(stderr, exitInput, "export takes a kind (character, session, spell, monster) and an optional input file")
 	}
 	var data []byte
 	var err error

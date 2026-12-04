@@ -81,7 +81,7 @@ const usage = `usage: riftweave [--data <dir>] <command> [file]
        riftweave [--dev] play
        riftweave [--dev] mcp
        riftweave settings export [file] | import <file>
-       riftweave export <character|session|spell> [file]
+       riftweave export <character|session|spell|monster> [file]
        riftweave import <file> [--enable-modules | --accept-loss]
        riftweave characters <list | show | export | import | duplicate | delete | party> ...
 

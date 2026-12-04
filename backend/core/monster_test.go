@@ -34,7 +34,7 @@ func TestACustomMonsterPrintsTheNumbersTheMonsterSheetGives(t *testing.T) {
 	}{
 		// Level 8 grows a humanoid's 4s to 6; elder adds to them (docs/modules/monsters.md).
 		{gateCaptain(), 8, map[string]any{"str": 7, "end": 9, "agi": 7, "per": 7, "wil": 8},
-			[]any{map[string]any{"perk": "core:feature/catch_breath"}}, "sword", "light_weapon"},
+			[]any{map[string]any{"perk": "core:feature/catch_breath"}}, "sword", "weapon"},
 		{packLeader(), 3, map[string]any{"str": 7, "end": 5, "agi": 6, "per": 6, "wil": 2},
 			[]any{map[string]any{"perk": "core:feature/low_sweep"}, map[string]any{"perk": "core:feature/hooking_blows"}, map[string]any{"perk": "core:feature/hardened_hide"}}, "bite", "unarmed"},
 	} {
@@ -84,7 +84,7 @@ func TestAnInvalidCustomMonsterIsRefusedWithItsProblems(t *testing.T) {
 func TestAnNPCPrintsAsAShortBlock(t *testing.T) {
 	opened := open(t)
 	actor := equippedActor()
-	actor["skills"] = map[string]any{"light_weapon": 40, "red_magic": 50}
+	actor["skills"] = map[string]any{"blades": 40, "red_magic": 50}
 	actor["spells"] = []any{"fire_bolt"}
 	page := printPage(t, opened, map[string]any{"kind": "npc", "npcs": []any{
 		map[string]any{"label": "Sergeant Oda", "actor": actor}, map[string]any{"label": "Recruit", "actor": startingActor()}}})
@@ -94,7 +94,7 @@ func TestAnNPCPrintsAsAShortBlock(t *testing.T) {
 			t.Errorf("%s %d, the sheet prints %d", stat, got, want)
 		}
 	}
-	if got, want := printed(t, page, "to-hit", "core:weapon/shortsword"), printed(t, sheet, "target", "light_weapon"); got != want {
+	if got, want := printed(t, page, "to-hit", "core:weapon/shortsword"), printed(t, sheet, "target", "blades"); got != want {
 		t.Errorf("to-hit %d, the sheet's target %d", got, want)
 	}
 	printed(t, page, "stat", "evasion")
