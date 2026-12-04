@@ -11,6 +11,7 @@ Modified: 2026-12-04
 - **A refusal** is the core's message, as it wrote it.
 - **With no game in play** the page links to character creation.
 - **Conditions** are their own panel ([conditions-panel.md](conditions-panel.md)).
-- **Later:** spells (FE_S28_04) add their panel here; level up and perks are FE_S08_02.
+- **Spells** are their own panel ([spellbook.md](spellbook.md)).
+- **Later:** level up and perks are FE_S08_02.
 
 References: [rest.md](../../../../docs/core/rest.md), [modifier.md](../../../../docs/core/modifier.md).
