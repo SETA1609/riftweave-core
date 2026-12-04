@@ -1,5 +1,6 @@
 #### PO_S28_08_close-landed-parity-issues Close the parity issues that landed through one pull request
-- Status: review
+- Status: done
+- Merged: #539, 2026-12-04
 - Priority: medium
 - Needs: FE_S28_07_gm-hazards-loot-economy
 - Modified: 2026-12-04
