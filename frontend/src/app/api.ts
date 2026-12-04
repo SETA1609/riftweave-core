@@ -122,6 +122,9 @@ export function createApi(over: Transport | string) {
     /** A printable page from the data (APP-11): its title and self-contained HTML. */
     print: (input: PrintInput) => post('/v1/commands/print', input),
 
+    /** A command whose screen builds its input from the contract's names; the core checks it. */
+    command: async (name: string, input: Record<string, unknown>): Promise<Record<string, unknown>> => (await transport.post(`/v1/commands/${name}`, input)) as Record<string, unknown>,
+
     /** One skill off a sheet, written or at its start (progression's read_skill). */
     async readSkill(actor: StoredActor, key: string): Promise<number> {
       const { attributes, level, growth, skills } = actor;

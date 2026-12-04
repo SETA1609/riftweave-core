@@ -1,0 +1,26 @@
+<rw-card [title]="'combat_support.overwatch' | t">
+  <div class="row">
+    <rw-select-field [label]="'combat_support.maneuver' | t" [options]="maneuvers" [(value)]="maneuver" />
+    <rw-text-field [label]="'combat_support.perk' | t" [(value)]="perk" />
+    <rw-number-field [label]="'combat_support.rank' | t" [min]="1" [(value)]="rank" />
+    <rw-text-field [label]="'combat_support.properties' | t" [(value)]="properties" />
+    <rw-select-field [label]="'combat_support.main_hand' | t" [options]="mains" [(value)]="main" />
+    <rw-select-field [label]="'combat_support.off_hand' | t" [options]="offs" [(value)]="off" />
+    <rw-number-field [label]="'combat_support.ap' | t" [min]="0" [(value)]="ap" />
+    <rw-number-field [label]="'combat_support.rounds' | t" [min]="0" [(value)]="rounds" />
+    <rw-number-field [label]="'combat_support.foe' | t" [min]="0" [(value)]="foe" />
+    <rw-select-field [label]="'combat_support.kind' | t" [options]="kinds" [(value)]="kind" />
+    <button type="button" class="btn btn-outline" (click)="addEvent()">{{ 'combat_support.add_event' | t }}</button>
+    <button type="button" class="btn btn-outline" [disabled]="!seen().length" (click)="clear()">{{ 'combat_support.clear' | t }}</button>
+    <ul>
+      @for (one of seen(); track $index) {
+        <li>{{ one.foe }} · {{ one.kind }}</li>
+      }
+    </ul>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="send()">{{ 'combat_support.send' | t }}</button>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result(); as shown) {
+    <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+  }
+</rw-card>
