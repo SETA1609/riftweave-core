@@ -1,0 +1,14 @@
+<rw-card [title]="'play_sheet.conditions' | t">
+  <rw-alert [message]="error()" />
+  <rw-select-field [label]="'play_sheet.effect' | t" [options]="effects()" [(value)]="effect" />
+  <button type="button" class="btn btn-primary" [disabled]="busy() || !effect()" (click)="apply()">{{ 'play_sheet.apply' | t }}</button>
+  <ul class="held">
+    @for (condition of held(); track condition.key) {
+      <li [attr.data-condition]="condition.key">
+        <span class="name">{{ condition.key }} ×{{ condition.stacks }}</span>
+        <button type="button" class="btn btn-outline btn-sm" [disabled]="busy()" (click)="remove(condition.key)">{{ 'play_sheet.remove' | t }}</button>
+        <button type="button" class="btn btn-outline btn-sm" (click)="card(condition.key)">{{ 'play_sheet.print_card' | t }}</button>
+      </li>
+    }
+  </ul>
+</rw-card>

@@ -21,6 +21,7 @@
           <p class="hint">{{ 'play_sheet.no_conditions' | t }}</p>
         }
       </rw-card>
+      <rw-conditions-panel [held]="conditions()" [busy]="busy()" (act)="play($event)" />
       <rw-card [title]="'play_sheet.equipped' | t">
         <ul class="equipped">
           @for (slot of equipped(); track slot.slot) {
