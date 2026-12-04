@@ -1,0 +1,11 @@
+#### BE_S08_27_item-lookup-catalog Look up every item, crafted ones too, and filter by price (backend)
+- Status: todo
+- Priority: low
+- Needs: APP-27, BE_S08_10_compendium-catalog-cli
+- Was: split from BE_S08_03_item-lookup-craft-preview (APP-32)
+- Modified: 2026-12-04
+- Do: The item lookup is `catalog`: it already lists weapons, armor, accessories, consumables, gear, materials, and gems, resolved through their bases, and filters on a row's fields [V 2026-12-04, backend/contract/catalog.json]. Add the `crafted_items` collection, composed from its base, material, and gem with its computed phase (docs/modules/crafting.md, docs/core/composition.md), and a price in copper on every priced row, so a filter and a sort compare prices written in different coins [A].
+- Keys: `catalog` collection `crafted_items`; a row's price in copper [A]
+- Files: ~7 (backend/contract/catalog.json, backend/internal/catalog, ruleset/scripts, ruleset/tests/vectors/catalog.json, docs/backend/api.md)
+- See: backend/contract/catalog.json, docs/core/composition.md, docs/core/economy.md, docs/modules/crafting.md
+- Done when: vectors list a crafted item with its computed phase, and filter and sort priced items by copper across coins, in Python and Go; the MCP tool returns the same; the tests pass.
