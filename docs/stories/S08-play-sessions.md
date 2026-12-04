@@ -13,7 +13,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S08_01_player-session-cli` | BE | A player's own session: level up, perks, spells, and crafting (backend) | APP-31 | APP-27, APP-30 |
 | `FE_S08_02_player-session-page` | FE | A player's own session: level up, perks, spells, and crafting (frontend) | APP-31 | BE_S08_24_player-level-up-options, BE_S08_25_player-perk-list, BE_S08_26_player-spell-list, APP-27, APP-30 |
 | `BE_S08_03_item-lookup-craft-preview` | BE | Look up items, and see what a craft is expected to give (backend) | APP-32 | APP-27, BE_S08_10_compendium-catalog-cli |
-| `FE_S08_04_item-lookup-page` | FE | Look up items, and see what a craft is expected to give (frontend) | APP-32 | BE_S08_03_item-lookup-craft-preview, APP-27 |
+| `FE_S08_04_item-lookup-page` | FE | Look up items (frontend) | APP-32 | BE_S08_27_item-lookup-catalog, APP-27 |
 | `BE_S08_05_bestiary-knowledge-cli` | BE | A bestiary, and the GM decides what the players know (backend) | APP-29 | APP-26, APP-27, BE_S08_10_compendium-catalog-cli |
 | `FE_S08_06_bestiary-page` | FE | A bestiary, and the GM decides what the players know (frontend) | APP-29 | BE_S08_05_bestiary-knowledge-cli, APP-26, APP-27 |
 | `BE_S08_07_encounter-tracker-cli` | BE | An offline encounter tracker: initiative and whose turn it is (backend) | APP-34 | BE_S07_03_character-list-cli, GD_S19_09_initiative-ties |
@@ -33,6 +33,10 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S08_21_character-and-monster-pages` | FE | A page for one character and one monster (frontend) | — | FE_S08_20_expandable-entity-card |
 | `PO_S08_22_file-navbar-redesign-issue` | PO | File the navbar redesign issue | — | — |
 | `FE_S08_23_navbar-clean-menu-panel` | FE | A clean navbar: every entry in one menu panel | — | FE_S08_17_pinned-navbar |
+| `BE_S08_27_item-lookup-catalog` | BE | Look up every item, crafted ones too, and filter by price (backend) | — | APP-27, BE_S08_10_compendium-catalog-cli |
+| `BE_S08_28_craft-preview-command` | BE | See what a craft is expected to give (backend) | — | GD_S15_01_crafting-module, BE_S08_27_item-lookup-catalog |
+| `FE_S08_29_craft-preview-page` | FE | See what a craft is expected to give (frontend) | — | BE_S08_28_craft-preview-command, FE_S08_04_item-lookup-page |
+
 | `BE_S08_24_player-level-up-options` | BE | What a character can take at a level up (backend) | — | APP-27, APP-30 |
 | `BE_S08_25_player-perk-list` | BE | The perks a character holds, their ranks, and what each modifies (backend) | — | APP-27, APP-30 |
 | `BE_S08_26_player-spell-list` | BE | A character's spells with their cost, and the spells it researched (backend) | — | APP-27, APP-30 |

@@ -1,10 +1,11 @@
-#### FE_S08_04_item-lookup-page Look up items, and see what a craft is expected to give (frontend)
+#### FE_S08_04_item-lookup-page Look up items (frontend)
 - Status: todo
 - Priority: low
-- Needs: BE_S08_03_item-lookup-craft-preview, APP-27
+- Needs: BE_S08_27_item-lookup-catalog, APP-27
+- Modified: 2026-12-04
 - Was: APP-32
-- Do: Frontend half, split by role on 2026-11-18 (PO_S00_01_issue-splitting-by-role): the Angular screens of `BE_S08_03_item-lookup-craft-preview` and their UX, over the same commands and session steps, built from the shared components (docs/backend/frontend.md#conventions). The behaviour, the keys, and the rules are specified in `BE_S08_03_item-lookup-craft-preview`; this issue adds no contract or core change.
+- Do: Frontend half, split by role on 2026-11-18 (PO_S00_01_issue-splitting-by-role): a page to look up weapons, armor, accessories, consumables, gear, materials, gems, and crafted items over `catalog`, filtered by slot, material, phase, tier, and price, built from the shared components (docs/backend/frontend.md#conventions). The expected crafting view moved to `FE_S08_29` (split 2026-12-04). This issue adds no contract or core change.
 - Keys: the frontend screen and its route; no new contract keys
-- Files: to split when started (frontend/src/app/items/)
-- See: docs/issues/open/BE_S08_03_item-lookup-craft-preview.md
-- Done when: split into issues (the item lookup page, the expected crafting view), each with its own done line.
+- Files: ~10 (frontend/src/app/items/, app.routes.ts, locales, an end-to-end spec)
+- See: docs/issues/open/BE_S08_27_item-lookup-catalog.md
+- Done when: items are listed and filtered as `catalog` answers, a row opens with its resolved fields, and the Vitest and Playwright specs pass over both transports.
