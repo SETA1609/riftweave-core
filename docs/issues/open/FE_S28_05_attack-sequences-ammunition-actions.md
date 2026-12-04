@@ -1,5 +1,5 @@
 #### FE_S28_05_attack-sequences-ammunition-actions Attack sequences, ammunition, and the AP budget
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-12-04
