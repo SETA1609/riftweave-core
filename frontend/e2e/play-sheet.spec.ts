@@ -54,6 +54,23 @@ for (const width of [1280, 375]) {
   });
 }
 
+test('a condition is applied, its card opens to print, and it is removed; the session replays', async ({ page, request }) => {
+  await createCharacter(page);
+  await page.getByRole('combobox', { name: 'effect' }).selectOption('core:effect/blind');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  const held = page.locator('[data-condition="blinded"]');
+  await expect(held).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Result' })).toContainText('blinded');
+  const popup = page.waitForEvent('popup');
+  await held.getByRole('button', { name: 'Print card' }).click();
+  await expect((await popup).locator('body')).toContainText('Blinded');
+  await held.getByRole('button', { name: 'Remove' }).click();
+  await expect(held).toHaveCount(0);
+  await expect.poll(async () => (await savedSession(page)).log.map((step) => step.command)).toEqual(['conditions', 'conditions']);
+  const replayed = await (await request.post(REPLAY, { data: { session: await savedSession(page) } })).json();
+  expect(replayed.matches).toBe(true);
+});
+
 test('with no game the page points to character creation', async ({ page }) => {
   await page.goto('/#/play/character');
   await expect(page.getByRole('main').getByRole('link', { name: 'Character creation' })).toBeVisible();
