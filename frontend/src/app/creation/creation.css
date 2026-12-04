@@ -1,0 +1,10 @@
+/* The open step over the sheet on a phone; the sheet in a side column from 1024px. */
+.screen { display: grid; gap: var(--space-3); }
+.main, aside { min-width: 0; }
+aside { display: grid; gap: var(--space-3); align-content: start; }
+h3 { margin: var(--space-3) 0 var(--space-2); }
+.steppers { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.problem { color: var(--danger); margin: var(--space-1) 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.btn { min-height: 44px; }
+@media (min-width: 1024px) { .screen { grid-template-columns: 1fr 18rem; } }

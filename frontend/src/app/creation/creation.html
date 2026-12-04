@@ -1,0 +1,77 @@
+<rw-alert [message]="error()" />
+@if (finished(); as made) {
+  <rw-card [title]="'creation.saved' | t: { name: made.name }">
+    <div class="actions">
+      <button type="button" class="btn btn-primary" (click)="play()">{{ 'creation.play' | t }}</button>
+      <button type="button" class="btn btn-outline" (click)="export()">{{ 'creation.export' | t }}</button>
+      <button type="button" class="btn btn-outline" (click)="another()">{{ 'creation.another' | t }}</button>
+    </div>
+  </rw-card>
+} @else if (rules() && check()) {
+  <rw-step-progress [steps]="progress()" [open]="open()" [label]="'creation.steps' | t" (pick)="go($event)" />
+  <div class="screen">
+    <div class="main">
+      @for (key of shown(); track key) {
+        <section>
+          <h3>{{ 'creation.step_' + key | t }}</h3>
+          @switch (key) {
+            @case (step.Name) {
+              <rw-text-field [label]="'creation.name' | t" [value]="draft().name ?? ''" (valueChange)="change({ name: $event })" />
+            }
+            @case (step.Sex) {
+              <rw-choice-list [choices]="sexes()" [chosen]="draft().sex ? [draft().sex!] : []" (pick)="change({ sex: $event })" />
+            }
+            @case (step.Race) {
+              <rw-choice-list [choices]="races()" [chosen]="draft().race ? [draft().race!] : []" (pick)="change({ race: $event })" />
+            }
+            @case (step.Background) {
+              <rw-choice-list [choices]="backgrounds()" [chosen]="draft().background ? [draft().background!] : []" (pick)="change({ background: $event })" />
+            }
+            @case (step.Traits) {
+              <rw-choice-list [choices]="traits()" [chosen]="draft().creation_perks ?? []" (pick)="toggle('creation_perks', $event)" />
+            }
+            @case (step.Attributes) {
+              <p data-points-left>{{ 'creation.points_left' | t: { points: check()!.points_left } }}</p>
+              <div class="steppers">
+                @for (ability of rules()!.abilities; track ability) {
+                  <rw-point-stepper [label]="'abbr.' + ability | t" [value]="base(ability)" [canAdd]="canAdd(ability)" [canRemove]="canRemove(ability)" (add)="spend(ability, 1)" (remove)="spend(ability, -1)" />
+                }
+              </div>
+            }
+            @case (step.TagSkills) {
+              <rw-choice-list [choices]="skills()" [chosen]="draft().tag_skills ?? []" (pick)="toggle('tag_skills', $event)" />
+            }
+            @case (step.Perks) {
+              <rw-choice-list [choices]="startingPerks()" [chosen]="draft().perks ?? []" (pick)="toggle('perks', $event)" />
+            }
+            @case (step.Review) {
+              <rw-key-value-list [entries]="summary()" />
+              <button type="button" class="btn btn-primary" [disabled]="!check()!.complete" (click)="finish()">{{ 'creation.finish' | t }}</button>
+            }
+          }
+        </section>
+      }
+      @for (message of messages(); track message) {
+        <p class="problem">{{ message }}</p>
+      }
+      <div class="actions">
+        @if (first()) {
+          <button type="button" class="btn btn-outline" (click)="discard()">{{ 'creation.discard' | t }}</button>
+        } @else {
+          <button type="button" class="btn btn-outline" (click)="previous()">{{ 'creation.previous' | t }}</button>
+        }
+        @if (!shown().includes(step.Review)) {
+          <button type="button" class="btn btn-primary" [disabled]="!canNext()" (click)="next()">{{ 'creation.next' | t }}</button>
+        }
+      </div>
+    </div>
+    <aside>
+      <rw-card [title]="'creation.attributes' | t"><rw-key-value-list [entries]="check()!.attributes" /></rw-card>
+      <rw-card [title]="'creation.derived' | t"><rw-key-value-list [entries]="check()!.derived" /></rw-card>
+      <details>
+        <summary>{{ 'creation.skills' | t }}</summary>
+        <rw-key-value-list [entries]="sheetSkills()" />
+      </details>
+    </aside>
+  </div>
+}

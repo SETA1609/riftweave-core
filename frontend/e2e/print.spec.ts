@@ -33,7 +33,7 @@ test('the character list prints a wounded character as the session holds it, and
 });
 
 test('the sheet prints the character in play (FE_S09_04)', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
   const sheet = await printed(page, () => page.getByRole('button', { name: 'Print', exact: true }).click());

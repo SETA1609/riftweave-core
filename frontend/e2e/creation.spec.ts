@@ -32,16 +32,16 @@ for (const width of [1280, 375]) {
     await page.getByRole('button', { name: /^Hill Dwarf/ }).click();
     await expect(page.getByRole('button', { name: /^Hill Dwarf/ })).toHaveAttribute('aria-pressed', 'true');
     await next.click();
-    if (!wide) await next.click();
 
     await expect(heading(page, 'Traits')).toBeVisible();
     await page.getByRole('button', { name: /^Small Frame/ }).click();
     if (!wide) await next.click();
     await expect(next).toBeDisabled();
-    for (const [ability, count] of [['STR', 2], ['PER', 1], ['END', 2], ['AGI', 3], ['LCK', 2]] as const) await points(page, ability, count);
+    for (const [ability, count] of [['str', 2], ['per', 1], ['end', 2], ['agi', 3], ['lck', 2]] as const) await points(page, ability, count);
+    await expect(page.locator('[data-points-left]')).toContainText('0');
 
     await page.reload();
-    await expect(page.getByRole('button', { name: 'STR +', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'str +', exact: true })).toBeVisible();
     if (!wide) await next.click();
     for (const skill of ['Survival', 'Stealth', 'Bows']) await page.getByRole('button', { name: new RegExp(`^${skill}`) }).click();
     await next.click();
