@@ -21,5 +21,10 @@
     "while_equipped": "solange ausgerüstet",
     "while_applied": "solange angewendet",
     "permanent": "dauerhaft"
-  }
+  },
+  "conditions": "Zustände",
+  "effect": "Effekt",
+  "apply": "Anwenden",
+  "remove": "Entfernen",
+  "print_card": "Karte drucken"
 }

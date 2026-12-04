@@ -21,5 +21,10 @@
     "while_equipped": "while equipped",
     "while_applied": "while applied",
     "permanent": "permanent"
-  }
+  },
+  "conditions": "Conditions",
+  "effect": "effect",
+  "apply": "Apply",
+  "remove": "Remove",
+  "print_card": "Print card"
 }
