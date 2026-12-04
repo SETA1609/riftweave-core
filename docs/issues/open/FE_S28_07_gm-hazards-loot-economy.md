@@ -1,5 +1,5 @@
 #### FE_S28_07_gm-hazards-loot-economy Hazards, loot, and trade for the GM
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-12-04
