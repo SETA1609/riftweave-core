@@ -1,0 +1,11 @@
+#### BE_S08_24_player-level-up-options What a character can take at a level up (backend)
+- Status: todo
+- Priority: low
+- Needs: APP-27, APP-30
+- Was: split from BE_S08_01_player-session-cli (APP-31)
+- Modified: 2026-12-04
+- Do: The level-up area of the player's session. `progression` already runs `level_up`, `spend`, and `take_perk` as session steps, but no operation says what is open to a character, so a page would have to try every perk (the creation page does, FE_S25_05). Add one operation that returns the character's unspent skill points, its tag skills, and every perk with its next rank and its unmet prerequisites, as `take_perk` words them; the same answer lists a creation draft's eligible starting perks [A]. Specced in docs/core/progression.md, checked by vectors in Python and Go, and its MCP tool.
+- Keys: a `progression` operation that lists the open choices [A]
+- Files: ~8 (backend/contract/progression.json, backend/internal/progression, ruleset/scripts, ruleset/tests/vectors/progression.json, docs/core/progression.md)
+- See: backend/contract/progression.json, docs/core/progression.md, frontend/src/app/creation/creation.md
+- Done when: a vector pins the listing for a character with a met and an unmet perk, in Python and Go; the MCP tool returns the same; the tests pass.

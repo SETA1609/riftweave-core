@@ -1,0 +1,11 @@
+#### BE_S08_25_player-perk-list The perks a character holds, their ranks, and what each modifies (backend)
+- Status: todo
+- Priority: low
+- Needs: APP-27, APP-30
+- Was: split from BE_S08_01_player-session-cli (APP-31)
+- Modified: 2026-12-04
+- Do: The perks area of the player's session. A stored actor holds perk keys and ranks; the modifiers each rank emits are computed inside a session and returned by no command. Add a read that returns every held perk (race traits and creation perks too) with its label, rank, and the modifiers it emits at that rank. It changes nothing, so it is not a session step [A].
+- Keys: a read of the held perks [A]
+- Files: ~7 (a contract file, backend/core and its test, vectors, docs/core/modifier.md or progression.md)
+- See: backend/core/session.go, docs/core/modifier.md, docs/core/progression.md
+- Done when: a vector pins a character with a ranked perk and a race trait, with their modifiers, in Python and Go; the MCP tool returns the same; the tests pass.

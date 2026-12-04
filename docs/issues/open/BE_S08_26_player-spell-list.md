@@ -1,0 +1,11 @@
+#### BE_S08_26_player-spell-list A character's spells with their cost, and the spells it researched (backend)
+- Status: todo
+- Priority: low
+- Needs: APP-27, APP-30
+- Was: split from BE_S08_01_player-session-cli (APP-31)
+- Modified: 2026-12-04
+- Do: The spells area of the player's session. A session writes `spellcraft learn` to the actor but not `research` [V 2026-12-04, `writeSpellcraft` in backend/core/session.go], and no command lists a character's known spells with their mana cost and cast threshold for this caster. Write a successful research to the actor, so it replays and exports, and add a read of the known and researched spells with those numbers.
+- Keys: `spellcraft research` written by the session; a read of the spell list [A]
+- Files: ~8 (backend/core/session.go and its test, backend/contract, backend/contract/common.json for the stored actor, vectors, docs/core/spellcraft.md)
+- See: backend/core/session.go, backend/contract/spellcraft.json, backend/contract/casting.json
+- Done when: a session vector researches a spell, replays, and exports it; the list gives each spell's mana cost and threshold, equal to `casting`'s for the same caster; the tests pass in Python and Go.
