@@ -1,5 +1,6 @@
 #### BE_S27_05_catalog-column-index A measured column index for catalog lists (backend)
-- Status: review
+- Status: done
+- Merged: #528, 2026-12-04
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-02
