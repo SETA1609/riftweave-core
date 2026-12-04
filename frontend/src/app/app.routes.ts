@@ -8,6 +8,7 @@ import { Compendium } from './compendium/compendium';
 import { Encounter } from './encounter/encounter';
 import { CharacterList } from './character-list';
 import { FileImport } from './file-import';
+import { PlaySheet } from './play-sheet/play-sheet';
 import { Playthrough } from './playthrough';
 import { Resolution } from './resolution';
 import { SavedGames } from './saved-games';
@@ -27,6 +28,7 @@ export const routes: Routes = [
   { path: 'play', component: MenuGrid, data: { parent: 'start' }, title: 'menu.start' },
   { path: 'play/gm_tools', component: MenuGrid, data: { parent: 'gm_tools' }, title: 'menu.gm_tools' },
   { path: 'play/character_creation', component: Sheet, title: 'menu.character_creation', canDeactivate: [unsavedWorkGuard] },
+  { path: 'play/character', component: PlaySheet, title: 'menu.character' },
   { path: 'play/skill_resolution', component: Resolution, title: 'menu.skill_resolution' },
   { path: 'play/spell_creation', component: Spells, title: 'menu.spell_creation' },
   { path: 'play/saved_games', component: SavedGames, title: 'menu.saved_games' },

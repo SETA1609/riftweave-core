@@ -1,0 +1,25 @@
+{
+  "status": "Status",
+  "equipped": "Equipped",
+  "rest": "Rest",
+  "occasion": "occasion",
+  "meal": "meal",
+  "no_meal": "no meal",
+  "take_rest": "Take the rest",
+  "use_item": "Use an item",
+  "item": "item",
+  "seconds": "seconds that pass",
+  "use": "Use",
+  "result": "Result",
+  "no_conditions": "No conditions.",
+  "nothing_equipped": "Nothing equipped.",
+  "no_game": "No game in play yet.",
+  "duration_unknown": "stays",
+  "duration": {
+    "turns": "turns",
+    "uses": "uses",
+    "while_equipped": "while equipped",
+    "while_applied": "while applied",
+    "permanent": "permanent"
+  }
+}
