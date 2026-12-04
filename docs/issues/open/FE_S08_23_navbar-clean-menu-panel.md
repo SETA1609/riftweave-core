@@ -1,0 +1,21 @@
+#### FE_S08_23_navbar-clean-menu-panel A clean navbar: every entry in one menu panel
+- Status: todo
+- Priority: medium
+- Needs: FE_S08_17_pinned-navbar
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: a new navbar design (docs/design/mockups/navbar-*, docs/design/README.md#the-navbar). The bar holds no inline links at any width; every destination is in one menu panel.
+  - **The bar, 56px:** on the left the icon tile, the name as the link home, and from 768px the session pill; on the right the language select, the theme toggle, the GitHub icon, and the menu button. Under 768px the pill is not in the bar: it shows only in the panel the menu button opens. From 1024px a divider before the pill, a chevron on the language, the theme's name beside its icon ("Void", "Paper"), and the word "Menu" on the button. The menu button turns to a close icon, in the primary color, while the panel is open.
+  - **The pill:** the mockup's look only. No session status comes back (owner, 2026-12-04): it is today's game-in-play chip (`Saves.current`, the save's name) in the pill's shape, absent with no game, and not an on/off toggle [A].
+  - **The panel:** under 1024px a full-width drawer below the bar; from 1024px a popover about 384px wide, aligned right.
+    - **Views:** the entries flagged `nav` in `backend/contract/menu.json`: character creation (the sheet), spell creation, and the bestiary [A], each with a Font Awesome icon, its label, and a short second line; the sheet's names the character in play. The current one is marked. Two columns in the popover, one in the drawer.
+    - **Every other entry:** the rest of the main menu (Start, Characters, Settings, Modules, Network), so nothing the bar shows today is lost [A].
+    - **Session and rules:** the rules version as a badge, the game in play, a button to Import, and a button that prints the current character (FE_S09_04), disabled with none [A].
+    - **GitHub** is an icon (`faGithub`) pinned in the bar at every width, not an entry in the panel (owner, 2026-12-04); it keeps its localized label and opens in a new tab.
+  - **Closing:** a followed link, a click outside, and Escape, as today; `aria-expanded` and `aria-controls` stay. 44px targets under 1024px.
+  - **Not from the mockups:** the UI codex, "WASM v2.4", the room "Echo-4", and French and Japanese: nothing stands behind them. The languages stay en, de, es.
+  - **Phones:** unlike navbar-mobile.png, the bar has no pill under 768px (owner, 2026-12-04). At 320 to 412px nothing overlaps: the name gives up room first.
+  - Our own CSS with the design tokens; no Tailwind, Google Fonts, or Material Symbols (docs/design/README.md).
+- Keys: `rw-navbar`; `nav` in `menu.json`; `nav.*` locale keys
+- Files: ~12 (backend/contract/menu.json, the Go test that reads it, frontend/src/app/ui/navbar.ts, navbar.html, navbar.css, navbar.md, frontend/src/locales/en.json, de.json, es.json, frontend/src/app/app.spec.ts, frontend/e2e/app.spec.ts, frontend/e2e/menus.spec.ts)
+- See: docs/design/mockups/navbar-desktop.png, docs/design/mockups/navbar-menu-desktop.png, docs/design/mockups/navbar-mobile.png, docs/design/mockups/navbar-menu-mobile.png, docs/issues/done/FE_S08_17_pinned-navbar.md, frontend/src/app/ui/navbar.md
+- Done when: at 320, 375, 412, 768, 1024, and 1280px the bar is one row with no overlap or sideways scroll and no inline links; the menu button opens a drawer under 1024px and a popover from 1024px that reaches every main-menu entry, the flagged views, and Import; the GitHub icon is in the bar at every width; under 768px the game in play shows only in the open panel; adding `"nav": true` to an entry in `menu.json` puts it among the views with no code change; Escape closes it; the Vitest and Playwright specs pass over both transports.
