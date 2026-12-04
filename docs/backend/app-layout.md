@@ -23,6 +23,7 @@ Main menu
 ├── Start
 │   ├── GM tools
 │   │   ├── Resolve an attack
+│   │   ├── Stances and support    web only, FE_S28_06
 │   │   ├── Encounter tracker          APP-34
 │   │   └── Playthrough                web only
 │   ├── Character creation
