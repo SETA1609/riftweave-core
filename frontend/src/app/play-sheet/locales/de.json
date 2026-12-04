@@ -1,0 +1,25 @@
+{
+  "status": "Zustand",
+  "equipped": "Ausgerüstet",
+  "rest": "Rast",
+  "occasion": "Anlass",
+  "meal": "Mahlzeit",
+  "no_meal": "keine Mahlzeit",
+  "take_rest": "Rasten",
+  "use_item": "Gegenstand benutzen",
+  "item": "Gegenstand",
+  "seconds": "vergehende Sekunden",
+  "use": "Benutzen",
+  "result": "Ergebnis",
+  "no_conditions": "Keine Zustände.",
+  "nothing_equipped": "Nichts ausgerüstet.",
+  "no_game": "Noch kein laufendes Spiel.",
+  "duration_unknown": "bleibt",
+  "duration": {
+    "turns": "Züge",
+    "uses": "Anwendungen",
+    "while_equipped": "solange ausgerüstet",
+    "while_applied": "solange angewendet",
+    "permanent": "dauerhaft"
+  }
+}
