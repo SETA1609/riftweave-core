@@ -1,5 +1,6 @@
 #### QA_S23_04_port-tui-flow-tests Keep the terminal app's flow tests as core vectors and web end-to-end tests
-- Status: review
+- Status: done
+- Merged: #530, 2026-12-04
 - Priority: high
 - Needs: BE_S23_03_tui-flow-audit
 - Modified: 2026-12-02
