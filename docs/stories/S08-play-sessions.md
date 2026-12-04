@@ -11,7 +11,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
 | `BE_S08_01_player-session-cli` | BE | A player's own session: level up, perks, spells, and crafting (backend) | APP-31 | APP-27, APP-30 |
-| `FE_S08_02_player-session-page` | FE | A player's own session: level up, perks, spells, and crafting (frontend) | APP-31 | BE_S08_01_player-session-cli, APP-27, APP-30 |
+| `FE_S08_02_player-session-page` | FE | A player's own session: level up, perks, spells, and crafting (frontend) | APP-31 | BE_S08_24_player-level-up-options, BE_S08_25_player-perk-list, BE_S08_26_player-spell-list, APP-27, APP-30 |
 | `BE_S08_03_item-lookup-craft-preview` | BE | Look up items, and see what a craft is expected to give (backend) | APP-32 | APP-27, BE_S08_10_compendium-catalog-cli |
 | `FE_S08_04_item-lookup-page` | FE | Look up items, and see what a craft is expected to give (frontend) | APP-32 | BE_S08_03_item-lookup-craft-preview, APP-27 |
 | `BE_S08_05_bestiary-knowledge-cli` | BE | A bestiary, and the GM decides what the players know (backend) | APP-29 | APP-26, APP-27, BE_S08_10_compendium-catalog-cli |
@@ -33,6 +33,9 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S08_21_character-and-monster-pages` | FE | A page for one character and one monster (frontend) | — | FE_S08_20_expandable-entity-card |
 | `PO_S08_22_file-navbar-redesign-issue` | PO | File the navbar redesign issue | — | — |
 | `FE_S08_23_navbar-clean-menu-panel` | FE | A clean navbar: every entry in one menu panel | — | FE_S08_17_pinned-navbar |
+| `BE_S08_24_player-level-up-options` | BE | What a character can take at a level up (backend) | — | APP-27, APP-30 |
+| `BE_S08_25_player-perk-list` | BE | The perks a character holds, their ranks, and what each modifies (backend) | — | APP-27, APP-30 |
+| `BE_S08_26_player-spell-list` | BE | A character's spells with their cost, and the spells it researched (backend) | — | APP-27, APP-30 |
 
 **GitHub:** story [#265](https://github.com/SETA1609/riftweave-core/issues/265); tasks [`BE_S08_01_player-session-cli` #302](https://github.com/SETA1609/riftweave-core/issues/302), [`FE_S08_02_player-session-page` #303](https://github.com/SETA1609/riftweave-core/issues/303), [`BE_S08_03_item-lookup-craft-preview` #304](https://github.com/SETA1609/riftweave-core/issues/304), [`FE_S08_04_item-lookup-page` #305](https://github.com/SETA1609/riftweave-core/issues/305), [`BE_S08_05_bestiary-knowledge-cli` #306](https://github.com/SETA1609/riftweave-core/issues/306), [`FE_S08_06_bestiary-page` #307](https://github.com/SETA1609/riftweave-core/issues/307), [`BE_S08_07_encounter-tracker-cli` #308](https://github.com/SETA1609/riftweave-core/issues/308), [`FE_S08_08_encounter-tracker-page` #309](https://github.com/SETA1609/riftweave-core/issues/309), [`PO_S08_09_file-compendium-creation-form-issues` #310](https://github.com/SETA1609/riftweave-core/issues/310), [`BE_S08_10_compendium-catalog-cli` #311](https://github.com/SETA1609/riftweave-core/issues/311), [`FE_S08_11_compendium-tables-page` #312](https://github.com/SETA1609/riftweave-core/issues/312), [`FE_S08_12_back-on-every-screen` #313](https://github.com/SETA1609/riftweave-core/issues/313), [`PO_S08_13_file-action-menu-issues` #386](https://github.com/SETA1609/riftweave-core/issues/386), [`GD_S08_14_action-menu-rules` #387](https://github.com/SETA1609/riftweave-core/issues/387), [`BE_S08_15_action-menu-command-cli` #388](https://github.com/SETA1609/riftweave-core/issues/388), [`FE_S08_16_action-menu-page` #389](https://github.com/SETA1609/riftweave-core/issues/389).
 
