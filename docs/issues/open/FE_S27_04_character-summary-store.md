@@ -1,8 +1,8 @@
 #### FE_S27_04_character-summary-store The roster's summary store and its indexes (frontend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: FE_S27_02_versioned-storage-upgrades
-- Modified: 2026-11-25
+- Modified: 2026-12-02
 - Do: The roster (FE_S25_06) lists, filters, and sorts characters; today the list is `getAll()` on full stored actors (docs/theory/indexeddb.md#the-stores-and-what-for-what-and-why).
   - **Stores** (database `riftweave-characters`, version 2): the new `character_summaries` holds the id, name, lowercased name, sex, race, background, level, revision, and `changed_at`, with indexes on `name_lower`, `race`, `level`, `changed_at`, and `[race, level]`; the new one-record `profile` (BE_S25_04's shape) and `drafts` (one per creation draft) come in the same version, so FE_S25_05 and FE_S25_07 need no upgrade of their own.
   - **One transaction:** saving, importing, or deleting a character writes `characters` and `character_summaries` together, and deleting the profile's character clears `profile` in it.

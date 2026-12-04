@@ -156,6 +156,15 @@ CLI names it (`mira-vell-5f0c7a52.riftweave.json`). The data is checked by the c
 (`stored_actor`) and a module this browser does not load stops the import, as on the Import page.
 [V 2026-11-21, `characters.spec.ts`]
 
+The list is read from summaries, not actors (FE_S27_04, [characters.md](../../frontend/src/app/characters.md)):
+database `riftweave-characters` version 2 adds `character_summaries` (id, name, lowercased name,
+sex, race, background, level, revision, `changed_at`, with indexes on `name_lower`, `race`,
+`level`, `changed_at`, and `[race, level]`), the one-record `profile`, and `drafts`. Saving,
+importing, or deleting a character writes `characters` and `character_summaries` in one
+transaction, and deleting the profile's character clears `profile` in it; a filter or a sort is an
+index query with a count, and a full actor is read only when one is opened. [V 2026-12-02,
+`characters.spec.ts` on `fake-indexeddb`]
+
 ### In the CLI
 
 ```

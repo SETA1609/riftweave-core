@@ -115,7 +115,10 @@ A player's games live in their browser (APP-16), in two layers. [V 2026-11-16, `
   `navigator.storage.estimate()` says is used. [V 2026-11-29, `e2e/storage.spec.ts`]
 - **Characters.** The character list keeps its own database, `riftweave-characters` (store
   `characters`), so adding it needed no upgrade of the saves' database
-  ([files.md](files.md#in-the-frontend)).
+  ([files.md](files.md#in-the-frontend)). Version 2 (FE_S27_04) adds `character_summaries`, which
+  a list reads through its indexes, and the `profile` and `drafts` stores the roster and the
+  creation flow use; the upgrade builds a summary for every saved character
+  ([characters.md](../../frontend/src/app/characters.md)).
 - **Backup files.** "Download backup" writes `<name>.riftweave.json`: the session JSON itself,
   with its `rules_version` ([sessions.md](sessions.md#the-rules-version)), so the agent CLI
   replays it as it is: `jq '{operation: "replay", session: .}' mara.riftweave.json | riftweave

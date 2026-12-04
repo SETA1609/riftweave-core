@@ -1,7 +1,4 @@
-// The character list in the browser (FE_S07_04, docs/backend/files.md#the-character-list): every
-// saved character with its sync fields, in IndexedDB. Importing follows the sync rule, and its
-// outcomes and notes are the Go CLI's (backend/cmd/riftweave/characters), so a file passes between
-// a player's browser and a GM's CLI and back without either side merging anything.
+// See characters.md.
 import { InjectionToken, Service, inject, signal } from '@angular/core';
 import { API, type StoredActor } from './api';
 import { AppContext } from './context';
@@ -62,11 +59,105 @@ export interface ImportOptions {
   acceptLoss?: boolean;
 }
 
+/** What a list shows of a character (characters.md#the-database): the race, background, and sex
+ * only when the stored actor has them, so a record without one stays out of that index. */
+export interface CharacterSummary {
+  id: string;
+  name: string;
+  name_lower: string;
+  sex?: string;
+  race?: string;
+  background?: string;
+  level: number;
+  revision: number;
+  changed_at: string;
+}
+
+/** The orders a list sorts summaries in, each an index of `character_summaries`. */
+export const SUMMARY_SORT = { Name: 'name', Level: 'level', ChangedAt: 'changed_at' } as const;
+export type SummarySort = (typeof SUMMARY_SORT)[keyof typeof SUMMARY_SORT];
+
+/** A list's filters and sort (characters.md#reads). Levels are inclusive. */
+export interface SummaryQuery {
+  race?: string;
+  levels?: { min: number; max: number };
+  name?: string;
+  sort?: SummarySort;
+  limit?: number;
+}
+
+/** The summaries a query read, and how many match it. */
+export interface SummaryPage {
+  summaries: CharacterSummary[];
+  count: number;
+}
+
+/** The current character of a single player (common.json#/definitions/profile, BE_S25_04). */
+export interface Profile {
+  character_id: string;
+  selected_at: string;
+}
+
 /** Where characters live. IndexedDB in the browser; a map in the unit specs. */
 export interface CharacterStore {
   all(): Promise<SavedCharacter[]>;
+  /** One full character, read only when it is opened. */
+  get(id: string): Promise<SavedCharacter | undefined>;
   put(saved: SavedCharacter): Promise<void>;
   remove(id: string): Promise<void>;
+  summaries(query: SummaryQuery): Promise<SummaryPage>;
+  profile(): Promise<Profile | undefined>;
+}
+
+/** The parts of a stored actor a summary reads; race and background are not in it yet (characters.md). */
+interface ActorIdentity {
+  level: number;
+  sex?: string;
+  race?: string;
+  background?: string;
+}
+
+/** A saved character's summary. */
+export function summaryOf(saved: SavedCharacter): CharacterSummary {
+  const actor = saved.data as unknown as ActorIdentity;
+  const { id, name, revision, changed_at } = saved.character;
+  const summary: CharacterSummary = { id, name, name_lower: name.toLowerCase(), level: actor.level, revision, changed_at };
+  if (actor.sex !== undefined) summary.sex = actor.sex;
+  if (actor.race !== undefined) summary.race = actor.race;
+  if (actor.background !== undefined) summary.background = actor.background;
+  return summary;
+}
+
+/** What each sort compares, then the id, as an index orders equal keys by the primary key. */
+const SORT_KEY: Readonly<Record<SummarySort, (summary: CharacterSummary) => string | number>> = {
+  [SUMMARY_SORT.Name]: (summary) => summary.name_lower,
+  [SUMMARY_SORT.Level]: (summary) => summary.level,
+  [SUMMARY_SORT.ChangedAt]: (summary) => summary.changed_at,
+};
+
+function bySort(sort: SummarySort): (left: CharacterSummary, right: CharacterSummary) => number {
+  const key = SORT_KEY[sort];
+  return (left, right) => {
+    const [a, b] = [key(left), key(right)];
+    return a < b ? -1 : a > b ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+  };
+}
+
+/** Whether a query filters, so its index is picked by the filter, not the sort. */
+function filters(query: SummaryQuery): boolean {
+  return query.race !== undefined || query.levels !== undefined || query.name !== undefined;
+}
+
+/** A query answered over summaries in memory: the memory store's, and the fallback when the
+ * database cannot be read. */
+export function querySummaries(summaries: CharacterSummary[], query: SummaryQuery): SummaryPage {
+  const prefix = query.name?.toLowerCase();
+  const matching = summaries
+    .filter((summary) => query.race === undefined || summary.race === query.race)
+    .filter((summary) => query.levels === undefined || (summary.level >= query.levels.min && summary.level <= query.levels.max))
+    .filter((summary) => prefix === undefined || summary.name_lower.startsWith(prefix))
+    .sort(bySort(query.sort ?? SUMMARY_SORT.Name));
+  return { summaries: query.limit === undefined ? matching : matching.slice(0, query.limit), count: matching.length };
 }
 
 /** The name a character's file is saved and exported as: the CLI's FileName. */
@@ -95,18 +186,66 @@ function request<T>(call: IDBRequest<T>): Promise<T> {
 }
 
 /** The characters' database and the version this build opens it at. */
-export const CHARACTERS_DATABASE = { name: 'riftweave-characters', version: 1 } as const;
+export const CHARACTERS_DATABASE = { name: 'riftweave-characters', version: 2 } as const;
 const CHARACTERS = 'characters';
+const SUMMARIES = 'character_summaries';
+const PROFILE = 'profile';
+const DRAFTS = 'drafts';
+/** The one key the profile store holds its record under. */
+export const PROFILE_KEY = 'current';
+
+/** The indexes of `character_summaries`, by name, each with its key path. */
+const INDEX = { NameLower: 'name_lower', Race: 'race', Level: 'level', ChangedAt: 'changed_at', RaceLevel: 'race_level' } as const;
+const INDEX_PATH: Readonly<Record<string, string | string[]>> = {
+  [INDEX.NameLower]: 'name_lower',
+  [INDEX.Race]: 'race',
+  [INDEX.Level]: 'level',
+  [INDEX.ChangedAt]: 'changed_at',
+  [INDEX.RaceLevel]: ['race', 'level'],
+};
+/** The index each sort reads when the query has no filter. */
+const SORT_INDEX: Readonly<Record<SummarySort, string>> = {
+  [SUMMARY_SORT.Name]: INDEX.NameLower,
+  [SUMMARY_SORT.Level]: INDEX.Level,
+  [SUMMARY_SORT.ChangedAt]: INDEX.ChangedAt,
+};
 
 /** Take the characters' database from the version it had to the newest, one case per step. */
-export function upgradeCharacters(database: IDBDatabase, oldVersion: number): void {
+export function upgradeCharacters(database: IDBDatabase, oldVersion: number, transaction: IDBTransaction): void {
   for (let version = oldVersion; version < CHARACTERS_DATABASE.version; version++) {
     switch (version) {
       case 0:
         database.createObjectStore(CHARACTERS, { keyPath: 'character.id' });
         break;
+      case 1: {
+        const summaries = database.createObjectStore(SUMMARIES, { keyPath: 'id' });
+        for (const [name, path] of Object.entries(INDEX_PATH)) summaries.createIndex(name, path);
+        database.createObjectStore(PROFILE);
+        database.createObjectStore(DRAFTS, { keyPath: 'id' });
+        // Every saved character gets its summary in the upgrade's own transaction.
+        const cursor = transaction.objectStore(CHARACTERS).openCursor();
+        cursor.onsuccess = () => {
+          if (cursor.result === null) return;
+          summaries.put(summaryOf(cursor.result.value as SavedCharacter));
+          cursor.result.continue();
+        };
+        break;
+      }
     }
   }
+}
+
+/** The index a query reads and its key range (characters.md#reads). */
+function indexFor(query: SummaryQuery): { index: string; range: IDBKeyRange | undefined } {
+  const { race, levels, name } = query;
+  if (race !== undefined && levels !== undefined) return { index: INDEX.RaceLevel, range: IDBKeyRange.bound([race, levels.min], [race, levels.max]) };
+  if (race !== undefined) return { index: INDEX.Race, range: IDBKeyRange.only(race) };
+  if (levels !== undefined) return { index: INDEX.Level, range: IDBKeyRange.bound(levels.min, levels.max) };
+  if (name !== undefined) {
+    const prefix = name.toLowerCase();
+    return { index: INDEX.NameLower, range: IDBKeyRange.bound(prefix, prefix + '\uffff') };
+  }
+  return { index: SORT_INDEX[query.sort ?? SUMMARY_SORT.Name], range: undefined };
 }
 
 /** The characters in IndexedDB, database `riftweave-characters`, store `characters`, keyed by id.
@@ -117,20 +256,52 @@ export function indexedDbCharacterStore(name: string = CHARACTERS_DATABASE.name,
     opened ??= openDatabase(options.factory ?? indexedDB, name, CHARACTERS_DATABASE.version, upgradeCharacters, options.status ?? new StorageStatus());
     return opened;
   };
-  const store = async (mode: IDBTransactionMode): Promise<IDBObjectStore> => (await database()).transaction(CHARACTERS, mode).objectStore(CHARACTERS);
-  const write = async (change: (objects: IDBObjectStore) => void): Promise<void> => {
-    const objects = await store('readwrite');
-    change(objects);
-    await new Promise<void>((resolve, reject) => {
-      objects.transaction.oncomplete = () => resolve();
-      objects.transaction.onerror = () => reject(objects.transaction.error);
-      objects.transaction.onabort = () => reject(objects.transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
+  const store = async (name: string): Promise<IDBObjectStore> => (await database()).transaction(name, 'readonly').objectStore(name);
+  /** One transaction over the stores a write changes: a request that throws aborts it, so none changes. */
+  const write = async (stores: string[], change: (transaction: IDBTransaction) => void): Promise<void> => {
+    const transaction = (await database()).transaction(stores, 'readwrite');
+    const done = new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
     });
+    try {
+      change(transaction);
+    } catch (error) {
+      transaction.abort();
+      await done.catch(() => undefined);
+      throw error;
+    }
+    await done;
   };
   return {
-    all: async () => request((await store('readonly')).getAll() as IDBRequest<SavedCharacter[]>),
-    put: (saved) => write((objects) => objects.put(saved)),
-    remove: (id) => write((objects) => objects.delete(id)),
+    all: async () => request((await store(CHARACTERS)).getAll() as IDBRequest<SavedCharacter[]>),
+    get: async (id) => request((await store(CHARACTERS)).get(id) as IDBRequest<SavedCharacter | undefined>),
+    put: (saved) =>
+      write([CHARACTERS, SUMMARIES], (transaction) => {
+        transaction.objectStore(CHARACTERS).put(saved);
+        transaction.objectStore(SUMMARIES).put(summaryOf(saved));
+      }),
+    remove: (id) =>
+      write([CHARACTERS, SUMMARIES, PROFILE], (transaction) => {
+        transaction.objectStore(CHARACTERS).delete(id);
+        transaction.objectStore(SUMMARIES).delete(id);
+        const profile = transaction.objectStore(PROFILE);
+        const current = profile.get(PROFILE_KEY) as IDBRequest<Profile | undefined>;
+        current.onsuccess = () => {
+          if (current.result?.character_id === id) profile.delete(PROFILE_KEY);
+        };
+      }),
+    summaries: async (query) => {
+      const { index, range } = indexFor(query);
+      const source = (await store(SUMMARIES)).index(index);
+      const [found, count] = await Promise.all([
+        request(source.getAll(range, query.limit) as IDBRequest<CharacterSummary[]>),
+        request(source.count(range)),
+      ]);
+      return { summaries: filters(query) ? found.sort(bySort(query.sort ?? SUMMARY_SORT.Name)) : found, count };
+    },
+    profile: async () => request((await store(PROFILE)).get(PROFILE_KEY) as IDBRequest<Profile | undefined>),
   };
 }
 
@@ -139,16 +310,33 @@ export function memoryCharacterStore(): CharacterStore {
   const records = new Map<string, SavedCharacter>();
   return {
     all: async () => [...records.values()].map((saved) => structuredClone(saved)),
+    get: async (id) => (records.has(id) ? structuredClone(records.get(id)) : undefined),
     put: async (saved) => void records.set(saved.character.id, structuredClone(saved)),
     remove: async (id) => void records.delete(id),
+    summaries: async (query) => querySummaries([...records.values()].map(summaryOf), query),
+    profile: async () => undefined,
   };
 }
 
 export const CHARACTER_STORE = new InjectionToken<CharacterStore>('riftweave characters', {
   providedIn: 'root',
-  factory: () => {
+  factory: (): CharacterStore => {
     const status = inject(StorageStatus);
-    return withMemory(indexedDbCharacterStore(CHARACTERS_DATABASE.name, { status }), (saved: SavedCharacter) => saved.character.id, status);
+    const indexed = indexedDbCharacterStore(CHARACTERS_DATABASE.name, { status });
+    const memory = withMemory(indexed, (saved: SavedCharacter) => saved.character.id, status);
+    return {
+      ...indexed,
+      ...memory,
+      // A list the database cannot answer is answered from what memory holds.
+      summaries: async (query) => {
+        try {
+          return await indexed.summaries(query);
+        } catch (error) {
+          status.report(error);
+          return querySummaries((await memory.all()).map(summaryOf), query);
+        }
+      },
+    };
   },
 });
 
