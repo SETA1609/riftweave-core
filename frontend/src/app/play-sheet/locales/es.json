@@ -1,0 +1,25 @@
+{
+  "status": "Estado",
+  "equipped": "Equipado",
+  "rest": "Descanso",
+  "occasion": "ocasión",
+  "meal": "comida",
+  "no_meal": "sin comida",
+  "take_rest": "Descansar",
+  "use_item": "Usar un objeto",
+  "item": "objeto",
+  "seconds": "segundos que pasan",
+  "use": "Usar",
+  "result": "Resultado",
+  "no_conditions": "Sin condiciones.",
+  "nothing_equipped": "Nada equipado.",
+  "no_game": "Todavía no hay partida.",
+  "duration_unknown": "se mantiene",
+  "duration": {
+    "turns": "turnos",
+    "uses": "usos",
+    "while_equipped": "mientras está equipado",
+    "while_applied": "mientras se aplica",
+    "permanent": "permanente"
+  }
+}
