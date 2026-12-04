@@ -1,0 +1,12 @@
+#### FE_S28_06_stances-overwatch-party-support Stances, overwatch, summon orders, sharing, and the phase cycle
+- Status: todo
+- Priority: medium
+- Needs: FE_S22_02_design-tokens-and-fonts
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: the frontend catches up with the backend. A GM tools screen with a block each for `stance`, `overwatch`, `command_summons`, `share`, and `wuxing`; the phase block shows only with the `wuxing` module enabled.
+  - **Design:** the bestiary mockup's two-pane layout: pick a block on the left, its inputs and the core's result on the right.
+  - Components from `frontend/src/app/ui/`, the design tokens, locales in en, de, and es, and a sibling `.md`. No rule in the page: every number comes from the response. What the mockup invents is left out (docs/design/README.md).
+- Keys: the `play/combat_support` route; commands `stance`, `overwatch`, `command_summons`, `share`, `wuxing`
+- Files: ~18 (a screen × .ts/.html/.css/.md, five block components, their spec, app.routes.ts, menu.json, api.ts, locales, frontend/e2e/menus.spec.ts; split by command if it passes 20)
+- See: docs/design/mockups/bestiary.png, docs/core/combat.md, docs/core/actions.md, docs/core/commanding.md, docs/core/share.md, docs/modules/wuxing.md
+- Done when: each of the five commands is run from the page and shows its result, and the phase block is absent with the module off; the Vitest and Playwright specs pass over both transports.

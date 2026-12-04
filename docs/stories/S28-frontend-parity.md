@@ -1,0 +1,21 @@
+# S28 Frontend parity
+
+Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
+
+## S28 Frontend parity
+
+**Goal:** Every command of the contract a player or a GM uses has a screen in the web app, laid out after the [design mockups](../design/README.md). Parity also needs the open page issues of other stories: creation (S25), the roster and entity pages (S25, S08), the player session, item lookup, and action menu (S08), spell cards and custom monsters (S09, S20), templates (S20), and rooms (S10).
+
+**Issues:**
+
+| Issue | Role | Title | Was | Needs |
+| --- | --- | --- | --- | --- |
+| `PO_S28_01_file-frontend-parity-issues` | PO | File the frontend parity issues | — | — |
+| `FE_S28_02_play-sheet-rest-consume` | FE | Rest and use items on the character in play | — | FE_S22_02_design-tokens-and-fonts |
+| `FE_S28_03_conditions-panel` | FE | Conditions on the character in play, and their printed cards | — | FE_S28_02_play-sheet-rest-consume |
+| `FE_S28_04_spellbook-cast-and-learn` | FE | Cast, learn, craft, and research spells | — | FE_S28_02_play-sheet-rest-consume |
+| `FE_S28_05_attack-sequences-ammunition-actions` | FE | Attack sequences, ammunition, and the AP budget | — | FE_S22_02_design-tokens-and-fonts |
+| `FE_S28_06_stances-overwatch-party-support` | FE | Stances, overwatch, summon orders, sharing, and the phase cycle | — | FE_S22_02_design-tokens-and-fonts |
+| `FE_S28_07_gm-hazards-loot-economy` | FE | Hazards, loot, and trade for the GM | — | FE_S22_02_design-tokens-and-fonts |
+
+**Done when:** every issue above is done, and each command named in them can be run from the web app over both transports.
