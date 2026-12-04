@@ -1,5 +1,5 @@
 #### FE_S28_03_conditions-panel Conditions on the character in play, and their printed cards
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S28_02_play-sheet-rest-consume
 - Modified: 2026-12-04
