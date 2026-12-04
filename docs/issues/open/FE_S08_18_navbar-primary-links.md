@@ -1,8 +1,9 @@
 #### FE_S08_18_navbar-primary-links A short navbar: only the primary entries inline, the rest in the menu
-- Status: todo
+- Status: dropped
+- Dropped: superseded by FE_S08_23_navbar-clean-menu-panel (owner, 2026-12-04: a new navbar design with no inline links; every entry is in the menu panel).
 - Priority: medium
 - Needs: FE_S08_17_pinned-navbar
-- Modified: 2026-11-29
+- Modified: 2026-12-04
 - Do: Owner request, 2026-11-29: the navbar shows only some options, not the whole main menu. Today FE_S08_17 puts every main-menu entry of `backend/contract/menu.json` inline from 1024px (Start, Characters, Settings, Modules, Network, Import) [V 2026-11-29: frontend/src/app/ui/navbar.html].
   - **Which entries:** a `nav` flag on the entries the navbar shows, in `menu.json` beside `apps`, so the choice is data, not a list in code: Start, Characters, and the bestiary [A]. Every other entry stays one click away on the main menu (`/`) and in the burger.
   - **From 1024px:** only the flagged entries inline, the current one marked; a "More" button (`faEllipsis`) opens the same panel the burger opens, with every main-menu entry and GitHub.
