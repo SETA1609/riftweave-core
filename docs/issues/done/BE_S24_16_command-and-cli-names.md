@@ -1,5 +1,6 @@
 #### BE_S24_16_command-and-cli-names Named constants for command names, operations, MCP methods, and CLI words
-- Status: review
+- Status: done
+- Merged: #525, 2026-12-04
 - Priority: medium
 - Needs: QA_S24_12_string-literal-gate
 - Modified: 2026-12-02
