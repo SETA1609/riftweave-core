@@ -23,6 +23,10 @@ export type CombatResult = Output<'/v1/commands/combat'>;
 export type SessionStep = components['schemas']['session_step'];
 export type ResolutionInput = Input<'/v1/commands/resolution'>;
 export type ResolutionResult = Output<'/v1/commands/resolution'>;
+export type AttackSequenceInput = Input<'/v1/commands/attack_sequence'>;
+export type AttackSequenceResult = Output<'/v1/commands/attack_sequence'>;
+export type AmmunitionInput = Input<'/v1/commands/ammunition'>;
+export type ActionsInput = Input<'/v1/commands/actions'>;
 export type EncounterInput = Input<'/v1/commands/encounter'>;
 export type EncounterResult = Output<'/v1/commands/encounter'>;
 export type AuthorInput = Input<'/v1/commands/author'>;
@@ -109,6 +113,9 @@ export function createApi(over: Transport | string) {
     ready: transport.ready,
     derived,
     combat: (input: CombatInput) => post('/v1/commands/combat', input),
+    attackSequence: (input: AttackSequenceInput) => post('/v1/commands/attack_sequence', input),
+    ammunition: (input: AmmunitionInput) => post('/v1/commands/ammunition', input),
+    actions: (input: ActionsInput) => post('/v1/commands/actions', input),
     resolution: (input: ResolutionInput) => post('/v1/commands/resolution', input),
     /** Start a fight's initiative order, or end the current turn (the encounter command, BE_S08_07). */
     encounter: (input: EncounterInput) => post('/v1/commands/encounter', input),

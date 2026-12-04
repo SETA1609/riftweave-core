@@ -1,0 +1,35 @@
+<rw-card [title]="'attack_panels.sequence' | t">
+  <div class="row">
+    <rw-select-field [label]="'attack_panels.action' | t" [options]="actions" [(value)]="action" />
+    <rw-select-field [label]="'attack_panels.main_hand' | t" [options]="mains" [(value)]="main" />
+    <rw-select-field [label]="'attack_panels.off_hand' | t" [options]="offs" [(value)]="off" />
+    <rw-number-field [label]="'attack_panels.ap_left' | t" [min]="0" [(value)]="ap" />
+    <rw-number-field [label]="'attack_panels.rounds' | t" [min]="0" [(value)]="rounds" />
+  </div>
+  @for (roll of rolls(); track $index) {
+    <div class="row">
+      <rw-number-field [label]="('attack_panels.strike_attack' | t) + ' ' + ($index + 1)" [min]="1" [max]="100" [value]="roll.attack" (valueChange)="setRoll($index, 'attack', $event)" />
+      <rw-number-field [label]="('attack_panels.strike_damage' | t) + ' ' + ($index + 1)" [min]="0" [value]="roll.damage" (valueChange)="setRoll($index, 'damage', $event)" />
+      <button type="button" class="btn btn-outline" (click)="rollDice($index)">{{ 'attack_panels.roll' | t }}</button>
+    </div>
+  }
+  <div class="row">
+    <button type="button" class="btn btn-outline" (click)="addRoll()">{{ 'attack_panels.add_roll' | t }}</button>
+    <button type="button" class="btn btn-outline" [disabled]="rolls().length < 2" (click)="removeRoll()">{{ 'attack_panels.remove_roll' | t }}</button>
+    <button type="button" class="btn btn-primary" (click)="resolve()">{{ 'attack_panels.resolve' | t }}</button>
+  </div>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result(); as shown) {
+    <p data-spent>{{ 'attack_panels.spent' | t: { ap: shown.ap } }}</p>
+    <div class="scroll">
+      <table class="table">
+        <thead><tr><th scope="col">{{ 'attack_panels.hand' | t }}</th><th scope="col">{{ 'attack_panels.modifier' | t }}</th><th scope="col">{{ 'attack_panels.target' | t }}</th><th scope="col">{{ 'attack_panels.outcome' | t }}</th><th scope="col">{{ 'attack_panels.margin' | t }}</th><th scope="col">{{ 'attack_panels.damage' | t }}</th><th scope="col">{{ 'abbr.HP' | t }}</th></tr></thead>
+        <tbody>
+          @for (strike of shown.strikes; track $index) {
+            <tr data-strike><td>{{ strike.hand }}</td><td>{{ strike.attack }}</td><td>{{ strike.target }}</td><td>{{ strike.outcome }}</td><td>{{ strike.margin }}</td><td>{{ strike.damage }}</td><td>{{ strike.hp }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</rw-card>
