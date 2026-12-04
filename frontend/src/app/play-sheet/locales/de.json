@@ -26,5 +26,22 @@
   "effect": "Effekt",
   "apply": "Anwenden",
   "remove": "Entfernen",
-  "print_card": "Karte drucken"
+  "print_card": "Karte drucken",
+  "spellbook": "Zauberbuch",
+  "roll": "Würfeln",
+  "cast": "Wirken",
+  "spell": "Zauber",
+  "armor": "Rüstung",
+  "shield": "Schild",
+  "no_spells": "Noch kein Zauber bekannt.",
+  "learn": "Lernen",
+  "new_spell": "Zauber zum Lernen",
+  "research_and_craft": "Forschen und entwerfen",
+  "research": "Erforschen",
+  "research_not_saved": "Ein erforschter Effekt wird noch nicht beim Charakter gespeichert.",
+  "magnitude": "Stärke",
+  "target": "Ziel",
+  "add_effect": "Effekt hinzufügen",
+  "craft": "Zauber prüfen",
+  "clear": "Leeren"
 }

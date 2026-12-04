@@ -44,6 +44,7 @@
         <rw-number-field [label]="'play_sheet.seconds' | t" [min]="0" [(value)]="seconds" />
         <button type="button" class="btn btn-primary" [disabled]="busy() || !item()" (click)="use()">{{ 'play_sheet.use' | t }}</button>
       </rw-card>
+      <rw-spellbook [actor]="actor()" [busy]="busy()" (act)="play($event)" />
       @if (result(); as shown) {
         <rw-card [title]="'play_sheet.result' | t"><rw-key-value-list [entries]="shown" /></rw-card>
       }

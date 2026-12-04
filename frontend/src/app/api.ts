@@ -115,6 +115,12 @@ export function createApi(over: Transport | string) {
     /** A printable page from the data (APP-11): its title and self-contained HTML. */
     print: (input: PrintInput) => post('/v1/commands/print', input),
 
+    /** One skill off a sheet, written or at its start (progression's read_skill). */
+    async readSkill(actor: StoredActor, key: string): Promise<number> {
+      const { attributes, level, growth, skills } = actor;
+      return (await post('/v1/commands/progression', { operation: 'read_skill', actor: { attributes, level, growth, skills }, read: key } as never) as { value: number }).value;
+    },
+
     /** A new stored actor at level 1 from the core (stored_actor's new, BE_S23_03): its pools start full. */
     async newCharacter(attributes: Attributes, tags: string[] = []): Promise<StoredActor> {
       return (await post('/v1/commands/stored_actor', { new: { attributes, tags } })).actor;
