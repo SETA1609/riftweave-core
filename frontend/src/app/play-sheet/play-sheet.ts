@@ -11,6 +11,7 @@ import { KeyValueList } from '../ui/key-value-list';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import rules from '../../../../ruleset/data/rest/core.json';
+import { ConditionsPanel } from './conditions-panel';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -50,7 +51,7 @@ export function consumeStep(item: string, seconds: number): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, RouterLink, SelectField, TranslatePipe],
+  imports: [Alert, Card, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -137,7 +138,7 @@ export class PlaySheet {
     await this.play(consumeStep(this.item(), this.seconds()));
   }
 
-  private async play(next: SessionStep): Promise<void> {
+  async play(next: SessionStep): Promise<void> {
     const session: Session | undefined = this.save()?.session;
     if (!session || this.busy()) return;
     this.busy.set(true);

@@ -21,5 +21,10 @@
     "while_equipped": "mientras está equipado",
     "while_applied": "mientras se aplica",
     "permanent": "permanente"
-  }
+  },
+  "conditions": "Condiciones",
+  "effect": "efecto",
+  "apply": "Aplicar",
+  "remove": "Quitar",
+  "print_card": "Imprimir carta"
 }
