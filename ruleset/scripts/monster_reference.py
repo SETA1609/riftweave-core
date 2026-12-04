@@ -350,11 +350,12 @@ def custom_monster_problems(row):
     limits a monster has (the level and the skill cap), and drops a player's other limits."""
     problems = [f"reference {ref} does not resolve"
                 for ref in sorted({s for s in validate._walk_strings(row) if validate.NAMESPACED_REF.match(s) and s not in _known_refs()})]
-    data = {"monsters": [json.loads(json.dumps(row))]}
+    # The core rows stand beside it, so it may be built on a core monster (BE_S09_07).
+    data = {"monsters": _load("monsters/core.json")["monsters"] + [json.loads(json.dumps(row))]}
     errors = []
     validate._resolve_monster_bases(data, errors)
     problems += errors
-    composed = data["monsters"][0] if not errors else {**row, **(row.get("overrides") or {})}
+    composed = data["monsters"][-1] if not errors else {**row, **(row.get("overrides") or {})}
     if not errors:
         store = validate.load_store()
         uri = (validate.SCHEMA_DIR / "monster.schema.json").as_uri()

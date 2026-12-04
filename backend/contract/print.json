@@ -1,7 +1,7 @@
 {
   "$schema": "./command.schema.json",
   "name": "print",
-  "summary": "A printable page from the data: a character sheet, a spell card, a monster stat block, or a condition card.",
+  "summary": "A printable page from the data: a character sheet, a spell card, a monster stat block, NPC blocks, or a condition card.",
   "documentation": "docs/backend/print.md",
   "input_schema": {
     "type": "object",
@@ -12,6 +12,7 @@
           "sheet",
           "spell",
           "monster",
+          "npc",
           "condition"
         ]
       },
@@ -39,6 +40,24 @@
         "type": "string",
         "description": "With monster: the name printed at the top."
       },
+      "custom": {
+        "type": "object",
+        "description": "With monster, instead of monster: a row as a GM writes it (monsters/core.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems."
+      },
+      "npcs": {
+        "type": "array",
+        "minItems": 1,
+        "description": "With npc: the characters to print as short stat blocks.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": { "type": "string" },
+            "actor": { "$ref": "common.json#/definitions/stored_actor" }
+          },
+          "required": ["actor"],
+          "additionalProperties": false
+        }
+      },
       "monster": {
         "type": "object",
         "description": "With monster: a composed monster row, as monster_sheet takes it, with its attacks and resistances.",
@@ -61,6 +80,11 @@
           "size": {
             "type": "string"
           },
+          "perks": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "perk": { "type": "string" }, "rank": { "type": "integer", "minimum": 1 } }, "required": ["perk"], "additionalProperties": false }
+          },
+          "maneuvers": { "type": "array", "items": { "type": "string" } },
           "resist": {
             "type": "object",
             "additionalProperties": {
