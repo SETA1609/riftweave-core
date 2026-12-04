@@ -1,17 +1,22 @@
 # navbar.ts
 
-Modified: 2026-11-27
+Modified: 2026-12-04
 
-`rw-navbar` (FE_S08_17): the app's header as a navbar, pinned to the top of the window, laid out after the owner's Stitch mockups (docs/design/mockups/, 2026-11-23). The shell shows it above every screen.
+`rw-navbar` (FE_S08_17, redrawn by FE_S08_23): the app's header, pinned to the top of the window, laid out after the navbar mockups (docs/design/README.md#the-navbar). The shell shows it above every screen.
 
-- **Pinned:** the host is `position: sticky; top: 0`, so it stays in view while a long screen scrolls and, unlike `fixed`, takes its own room, so no content hides under it. It reaches the page's edges by a negative margin the size of the page margin (`--page-margin`, or `--space-3` before the design tokens), and pads the notch of a phone with `env(safe-area-inset-*)` (`viewport-fit=cover` in `index.html`).
-- **One row, by flex, mobile first.** The base is the smallest phone (320px); wider screens add to it:
-  - **Every size:** the brand (an icon tile, `faCube`, and the game's name as the link home, the page's `h1`), the language select in its compact form (flag and code, the flag alone under 360px), the theme toggle, and the burger. The brand takes the room that is left and gives it up first, so its name shrinks (`clamp`) before anything wraps. The controls are 44px touch targets (the `rw-navbar .controls .btn` rule in `styles.css`, since the buttons are the language select's and the theme toggle's own).
-  - **From 768px** (a tablet upright): a 64px bar, the rules version under the name, and a chip with the game in play, by its save's name (`Saves.current`), absent before a game starts.
-  - **From 1024px** (a tablet on its side, a desktop): the main menu inline, GitHub as an icon, no burger, and 36px controls. The brand never shrinks here; the playing chip gives up its label and its width first, so the menu shows whole in every language.
-- **The burger** opens the main menu, the entries of `backend/contract/menu.json` under `main` (`pathOf` from `menu-grid.ts`, the same tree the home page shows), then GitHub. Following a link closes it; so do a click outside and Escape, and while it was open Escape stops there, so it does not also go back a screen (the screen header's Esc, FE_S08_12). The button carries `aria-expanded` and `aria-controls` (`NAV_MENU_ID`).
-- **GitHub** (`REPOSITORY_URL`, `faGithub` from `@fortawesome/free-brands-svg-icons`) opens in a new tab with `rel="noopener"` and the localized `nav.github` label; in the menu it reads `nav.github_short`.
-- **Not here yet:** the side navigation and the bottom tab bar (FE_S22_05), and the profile avatar, which needs a profile (FE_S25_07). The mockups' status chip ("offline / WASM") was dropped (owner, 2026-11-27).
-- **Words** are `nav.*` locale keys (`label`, `menu`, `github`, `github_short`, `rules`, `playing`) in en, de, and es; the game's name is not translated.
+- **Pinned:** the host is `position: sticky; top: 0`, so it stays in view while a long screen scrolls and takes its own room. It reaches the page's edges by a negative margin the size of the page margin, and pads a phone's notch with `env(safe-area-inset-*)`.
+- **One 56px row, no inline links at any width:** the brand (an icon tile and the name as the link home, the page's `h1`), the game in play as a pill, the language select, the theme toggle, GitHub, and one menu button.
+  - **Under 400px** the tile gives its room to the name; under 360px the language shows only its flag.
+  - **Under 768px** the pill is not in the bar; the game in play shows in the open panel.
+  - **From 1024px** a divider before the pill, a chevron on the language, the theme's name beside its icon, the word on the menu button, and 36px controls instead of 44px.
+- **The pill** is the game in play by its save's name (`Saves.current`), absent before a game starts. It is the mockup's shape, not a session status or a switch (owner, 2026-12-04).
+- **The panel** (`NAV_MENU_ID`) is a drawer as wide as the page under 1024px and a 24rem popover from there:
+  - **Views:** the entries `menu.json` flags `"nav": true` (`navViews`), two columns in the popover. Each has an icon and a second line from `VIEW_ICONS` and `nav.view_<key>`; a newly flagged entry shows with a plain dot and no line until it gets them. The character sheet's line is the game in play.
+  - **The rest of the main menu**, but Import.
+  - **Session and rules:** the rules version, the game in play, Import, and Print, which prints the game's character as it is now (`print` kind `sheet`, FE_S09_04) and is disabled with none.
+- **Closing:** a followed link, a click outside, and Escape; while the panel was open Escape stops there, so it does not also go back a screen (FE_S08_12). The button carries `aria-expanded` and `aria-controls`.
+- **GitHub** (`REPOSITORY_URL`) is an icon pinned in the bar at every width, and opens in a new tab with `rel="noopener"`.
+- **Not from the mockups:** the UI codex, the engine version, the room, and French and Japanese: nothing stands behind them.
+- **Words** are `nav.*` locale keys in en, de, and es.
 
-References: [frontend.md#conventions](../../../../docs/backend/frontend.md#conventions), [language-select.md](language-select.md), [theme-toggle.md](theme-toggle.md), [MDN position: sticky](https://developer.mozilla.org/en-US/docs/Web/CSS/position#sticky_positioning), [MDN env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env). [U]
+References: [frontend.md#conventions](../../../../docs/backend/frontend.md#conventions), [language-select.md](language-select.md), [theme-toggle.md](theme-toggle.md). [U]

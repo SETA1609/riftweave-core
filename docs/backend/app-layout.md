@@ -13,7 +13,7 @@ with no connection, and the network only adds what a shared table needs online (
 Each entry has a `key`, the `parent` menu it sits in (`main` for the main menu), a `label`, the
 `issue` that adds it while that issue is not merged (with `issue_apps` when the issue is one
 app's half, so the other app already shows the entry), and `apps` when only one app shows it
-(`cli` or `web`): Quit is the CLI's, and Saved games and Playthrough are the browser's, which
+(`cli` or `web`), and `nav` when the web app's navbar lists it among its views (FE_S08_23): Quit is the CLI's, and Saved games and Playthrough are the browser's, which
 keeps its saves in IndexedDB (APP-27). **Back** is not in the file: the CLI adds it at the end of
 every menu but the main one, and the browser shows it in the screen header of every screen but
 the main menu (FE_S08_12).

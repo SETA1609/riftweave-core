@@ -4,5 +4,11 @@
   "github": "Riftweave auf GitHub (öffnet in einem neuen Tab)",
   "rules": "Regeln {{version}}",
   "playing": "Im Spiel",
-  "github_short": "GitHub"
+  "views": "Ansichten",
+  "session": "Sitzung und Regeln",
+  "no_game": "Kein laufendes Spiel",
+  "print": "Bogen drucken",
+  "view_character_creation": "Attribute und Werte",
+  "view_spell_creation": "Zaubereditor",
+  "view_bestiary": "Werteblöcke"
 }

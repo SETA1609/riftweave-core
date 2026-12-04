@@ -1,6 +1,6 @@
 # language-select.ts
 
-Modified: 2026-11-27
+Modified: 2026-12-04
 
 `rw-language-select` (FE_S11_01): the offered languages, each with its flag and its own name (`LANGUAGES` in `context.ts`), bound to `AppContext.locale`.
 
@@ -11,3 +11,5 @@ Modified: 2026-11-27
 - It sits in the navbar (`rw-navbar`), so every screen has it.
 
 References: [frontend.md#languages](../../../../docs/backend/frontend.md#languages), [i18n.md](../i18n.md), the [WAI-ARIA menu button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/). [U]
+
+In its compact form from 1024px a chevron follows the code (FE_S08_23).
