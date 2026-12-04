@@ -7,6 +7,7 @@
   "import": "Importieren",
   "quit": "Beenden",
   "gm_tools": "SL-Werkzeuge",
+  "character": "Charakter",
   "character_creation": "Charaktererschaffung",
   "spell_creation": "Zaubererschaffung",
   "skill_resolution": "Fertigkeitsprobe",
@@ -14,6 +15,8 @@
   "compendium": "Kompendium",
   "saved_games": "Spielstände",
   "attack": "Angriff abhandeln",
+  "gm_world": "Gefahren, Beute und Handel",
+  "combat_support": "Haltungen und Unterstützung",
   "encounter_tracker": "Begegnungsverwaltung",
   "playthrough": "Durchspielen",
   "back": "Zurück"

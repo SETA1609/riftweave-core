@@ -1,0 +1,6 @@
+/* Fields and buttons wrap on one row; a wide table scrolls inside its card. */
+:host { display: block; margin-top: var(--space-3); }
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); margin-bottom: var(--space-2); }
+.row > * { min-width: 0; max-width: 100%; }
+.scroll { overflow-x: auto; }
+.btn { min-height: 44px; }

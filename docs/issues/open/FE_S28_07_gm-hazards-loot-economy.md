@@ -1,0 +1,12 @@
+#### FE_S28_07_gm-hazards-loot-economy Hazards, loot, and trade for the GM
+- Status: review
+- Priority: medium
+- Needs: FE_S22_02_design-tokens-and-fonts
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: the frontend catches up with the backend. A GM tools screen: detect, disarm, or trigger a hazard (`hazard`), roll a loot table or a monster's loot (`loot`), and convert or price a trade (`economy`). Hazards, tables, and monsters are picked from `catalog`.
+  - **Design:** the bestiary mockup: a searchable roster on the left, the picked entry and its resolver on the right.
+  - Components from `frontend/src/app/ui/`, the design tokens, locales in en, de, and es, and a sibling `.md`. No rule in the page: every number comes from the response. What the mockup invents is left out (docs/design/README.md).
+- Keys: the `play/gm_world` route; commands `hazard`, `loot`, `economy`
+- Files: ~15 (a screen × .ts/.html/.css/.md, three block components, their spec, app.routes.ts, menu.json, api.ts, locales, frontend/e2e/menus.spec.ts)
+- See: docs/design/mockups/bestiary.png, docs/core/hazards.md, docs/core/loot.md, docs/core/economy.md
+- Done when: a hazard is triggered with a typed roll, a loot table is rolled and valued, and a bartered price is shown, all as the core returns them; the Vitest and Playwright specs pass over both transports.

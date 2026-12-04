@@ -184,7 +184,7 @@ beforeEach(() => {
 
 describe('the screens', () => {
   it('build their forms from the shared field components', () => {
-    const screens: [Type<unknown>, number][] = [[Sheet, 9], [Attack, 12]];
+    const screens: [Type<unknown>, number][] = [[Sheet, 9], [Attack, 27]];
     for (const [screen, fields] of screens) {
       const fixture = TestBed.createComponent(screen);
       fixture.detectChanges();
@@ -358,9 +358,9 @@ describe('the menus of backend/contract/menu.json', () => {
   });
 
   it('show the tools page and GM tools, with Back in the screen header (FE_S08_12)', () => {
-    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Saved games']);
+    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Character', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Saved games']);
     TestBed.resetTestingModule();
-    expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Encounter tracker', 'Playthrough']);
+    expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Hazards, loot, and trade', 'Stances and support', 'Encounter tracker', 'Playthrough']);
   });
 
   it('have a route for every entry that is not pending', () => {

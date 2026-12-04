@@ -1,0 +1,21 @@
+{
+  "hazards": "Peligros",
+  "loot": "Botín",
+  "trade": "Comercio",
+  "search": "buscar",
+  "send": "Resolver",
+  "operation": "operación",
+  "skill": "habilidad del personaje",
+  "value": "valor de habilidad",
+  "luck": "SUE",
+  "roll": "d100",
+  "damage_roll": "tirada de daño",
+  "spell": "hechizo",
+  "rolls": "tiradas",
+  "side": "lado",
+  "merchant": "mercader",
+  "quantity": "cantidad",
+  "unit": "moneda",
+  "barter": "habilidad de regateo",
+  "barter_roll": "regateo d100"
+}

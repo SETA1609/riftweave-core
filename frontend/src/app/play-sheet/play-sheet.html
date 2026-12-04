@@ -1,0 +1,55 @@
+<rw-alert [message]="error()" />
+@if (save(); as game) {
+  <rw-card [title]="game.name">
+    <ul class="pools">
+      @for (pool of pools(); track pool.key) {
+        <li [attr.data-pool]="pool.key">
+          <span class="pool-name">{{ 'abbr.' + pool.key | t }}</span>
+          <span class="pool-value">{{ pool.value }} / {{ pool.max ?? '–' }}</span>
+          <meter min="0" [max]="pool.max ?? 1" [value]="pool.value" [attr.aria-label]="'abbr.' + pool.key | t"></meter>
+        </li>
+      }
+    </ul>
+  </rw-card>
+
+  <div class="panes">
+    <div class="pane">
+      <rw-card [title]="'play_sheet.status' | t">
+        @for (condition of conditions(); track condition.key) {
+          <rw-select-field [label]="condition.key + ' ×' + condition.stacks" [options]="durationOptions()" [value]="durations()[condition.key] ?? ''" (valueChange)="setDuration(condition.key, $event)" />
+        } @empty {
+          <p class="hint">{{ 'play_sheet.no_conditions' | t }}</p>
+        }
+      </rw-card>
+      <rw-conditions-panel [held]="conditions()" [busy]="busy()" (act)="play($event)" />
+      <rw-card [title]="'play_sheet.equipped' | t">
+        <ul class="equipped">
+          @for (slot of equipped(); track slot.slot) {
+            <li><span class="hint">{{ slot.slot }}</span> {{ slot.item }}</li>
+          } @empty {
+            <li class="hint">{{ 'play_sheet.nothing_equipped' | t }}</li>
+          }
+        </ul>
+      </rw-card>
+    </div>
+
+    <div class="pane">
+      <rw-card [title]="'play_sheet.rest' | t">
+        <rw-select-field [label]="'play_sheet.occasion' | t" [options]="occasions" [(value)]="occasion" />
+        <rw-select-field [label]="'play_sheet.meal' | t" [options]="meals()" [(value)]="meal" />
+        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="rest()">{{ 'play_sheet.take_rest' | t }}</button>
+      </rw-card>
+      <rw-card [title]="'play_sheet.use_item' | t">
+        <rw-select-field [label]="'play_sheet.item' | t" [options]="items()" [(value)]="item" />
+        <rw-number-field [label]="'play_sheet.seconds' | t" [min]="0" [(value)]="seconds" />
+        <button type="button" class="btn btn-primary" [disabled]="busy() || !item()" (click)="use()">{{ 'play_sheet.use' | t }}</button>
+      </rw-card>
+      <rw-spellbook [actor]="actor()" [busy]="busy()" (act)="play($event)" />
+      @if (result(); as shown) {
+        <rw-card [title]="'play_sheet.result' | t"><rw-key-value-list [entries]="shown" /></rw-card>
+      }
+    </div>
+  </div>
+} @else {
+  <p>{{ 'play_sheet.no_game' | t }} <a routerLink="/play/character_creation">{{ 'menu.character_creation' | t }}</a></p>
+}

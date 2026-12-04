@@ -1,0 +1,6 @@
+<rw-text-field [label]="'gm_world.search' | t" [(value)]="search" />
+<ul class="roster">
+  @for (row of shown(); track row.key) {
+    <li><button type="button" class="btn" [class.btn-primary]="picked() === row.key" [class.btn-outline]="picked() !== row.key" [attr.aria-pressed]="picked() === row.key" (click)="picked.set(row.key)">{{ row.label }}</button></li>
+  }
+</ul>

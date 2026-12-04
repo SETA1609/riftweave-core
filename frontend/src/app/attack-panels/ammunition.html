@@ -1,0 +1,12 @@
+<rw-card [title]="'attack_panels.ammunition' | t">
+  <div class="row">
+    @for (kind of kinds; track kind) {
+      <rw-number-field [label]="('attack_panels.fired' | t) + ' ' + kind" [min]="0" [value]="fired()[kind] ?? 0" (valueChange)="set(kind, $event)" />
+    }
+  </div>
+  <button type="button" class="btn btn-primary" (click)="recover()">{{ 'attack_panels.recover' | t }}</button>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result()?.recovered; as recovered) {
+    <rw-key-value-list [entries]="recovered" />
+  }
+</rw-card>

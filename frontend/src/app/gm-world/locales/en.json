@@ -1,0 +1,21 @@
+{
+  "hazards": "Hazards",
+  "loot": "Loot",
+  "trade": "Trade",
+  "search": "search",
+  "send": "Resolve it",
+  "operation": "operation",
+  "skill": "actor skill",
+  "value": "skill value",
+  "luck": "LCK",
+  "roll": "d100",
+  "damage_roll": "damage roll",
+  "spell": "spell",
+  "rolls": "rolls",
+  "side": "side",
+  "merchant": "merchant",
+  "quantity": "quantity",
+  "unit": "unit",
+  "barter": "barter skill",
+  "barter_roll": "barter d100"
+}

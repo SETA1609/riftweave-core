@@ -7,6 +7,7 @@
   "import": "Importar",
   "quit": "Salir",
   "gm_tools": "Herramientas del DJ",
+  "character": "Personaje",
   "character_creation": "Creación de personaje",
   "spell_creation": "Creación de conjuros",
   "skill_resolution": "Tirada de habilidad",
@@ -14,6 +15,8 @@
   "compendium": "Compendio",
   "saved_games": "Partidas guardadas",
   "attack": "Resolver un ataque",
+  "gm_world": "Peligros, botín y comercio",
+  "combat_support": "Posturas y apoyo",
   "encounter_tracker": "Control de encuentros",
   "playthrough": "Partida de prueba",
   "back": "Volver"
