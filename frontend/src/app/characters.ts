@@ -98,6 +98,14 @@ export interface Profile {
   selected_at: string;
 }
 
+/** The one creation draft the drafts store holds (FE_S25_05). */
+export const DRAFT_ID = 'creation';
+export interface CreationDraft {
+  id: string;
+  draft: unknown;
+  open: string;
+}
+
 /** Where characters live. IndexedDB in the browser; a map in the unit specs. */
 export interface CharacterStore {
   all(): Promise<SavedCharacter[]>;
@@ -107,6 +115,9 @@ export interface CharacterStore {
   remove(id: string): Promise<void>;
   summaries(query: SummaryQuery): Promise<SummaryPage>;
   profile(): Promise<Profile | undefined>;
+  draft(): Promise<CreationDraft | undefined>;
+  /** Keep the creation draft, or drop it with undefined. */
+  saveDraft(draft: CreationDraft | undefined): Promise<void>;
 }
 
 /** The parts of a stored actor a summary reads; race and background are not in it yet (characters.md). */
@@ -302,12 +313,19 @@ export function indexedDbCharacterStore(name: string = CHARACTERS_DATABASE.name,
       return { summaries: filters(query) ? found.sort(bySort(query.sort ?? SUMMARY_SORT.Name)) : found, count };
     },
     profile: async () => request((await store(PROFILE)).get(PROFILE_KEY) as IDBRequest<Profile | undefined>),
+    draft: async () => request((await store(DRAFTS)).get(DRAFT_ID) as IDBRequest<CreationDraft | undefined>),
+    saveDraft: (draft) =>
+      write([DRAFTS], (transaction) => {
+        if (draft === undefined) transaction.objectStore(DRAFTS).delete(DRAFT_ID);
+        else transaction.objectStore(DRAFTS).put(draft);
+      }),
   };
 }
 
 /** Characters in memory, for the unit specs. */
 export function memoryCharacterStore(): CharacterStore {
   const records = new Map<string, SavedCharacter>();
+  let kept: CreationDraft | undefined;
   return {
     all: async () => [...records.values()].map((saved) => structuredClone(saved)),
     get: async (id) => (records.has(id) ? structuredClone(records.get(id)) : undefined),
@@ -315,6 +333,8 @@ export function memoryCharacterStore(): CharacterStore {
     remove: async (id) => void records.delete(id),
     summaries: async (query) => querySummaries([...records.values()].map(summaryOf), query),
     profile: async () => undefined,
+    draft: async () => structuredClone(kept),
+    saveDraft: async (draft) => void (kept = structuredClone(draft)),
   };
 }
 
@@ -432,6 +452,13 @@ export class Characters {
               note: `both sides changed revision ${saved.character.revision}; keep the saved or the incoming one` };
         }
     }
+  }
+
+  /** A character just made, saved at revision 1. */
+  async create(name: string, data: StoredActor, changedBy: Author = AUTHOR.Player): Promise<CharacterSync> {
+    const character: CharacterSync = { id: crypto.randomUUID(), name, revision: 1, changed_by: changedBy, changed_at: this.now() };
+    await this.put({ character, data, rules_version: RIFTWEAVE_RULES_VERSION, modules: this.modules() });
+    return character;
   }
 
   /** A copy under a new id, as a new character at revision 1. */

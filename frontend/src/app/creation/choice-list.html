@@ -1,0 +1,17 @@
+<ul>
+  @for (choice of choices(); track choice.key) {
+    <li>
+      <button type="button" [attr.aria-pressed]="chosen().includes(choice.key)" (click)="pick.emit(choice.key)">
+        <span class="label">{{ choice.label }}</span>
+        @if (choice.description) {
+          <span class="description">{{ choice.description }}</span>
+        }
+      </button>
+      @if (choice.collection) {
+        <a [routerLink]="compendium" [queryParams]="{ collection: choice.collection, entry: choice.entry }">{{ 'creation.more' | t }}</a>
+      }
+    </li>
+  } @empty {
+    <li class="empty">{{ 'creation.nothing' | t }}</li>
+  }
+</ul>

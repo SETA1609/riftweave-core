@@ -1,0 +1,4 @@
+<span class="label">{{ label() }}</span>
+<button type="button" class="btn btn-outline" [attr.aria-label]="label() + ' −'" [disabled]="!canRemove()" (click)="remove.emit()">−</button>
+<output>{{ value() }}</output>
+<button type="button" class="btn btn-outline" [attr.aria-label]="label() + ' +'" [disabled]="!canAdd()" (click)="add.emit()">+</button>

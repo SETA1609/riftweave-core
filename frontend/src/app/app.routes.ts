@@ -7,6 +7,7 @@ import { Bestiary } from './bestiary/bestiary';
 import { Compendium } from './compendium/compendium';
 import { Encounter } from './encounter/encounter';
 import { CharacterList } from './character-list';
+import { Creation } from './creation/creation';
 import { CombatSupport } from './combat-support/combat-support';
 import { GmWorld } from './gm-world/gm-world';
 import { FileImport } from './file-import';
@@ -29,7 +30,8 @@ export const routes: Routes = [
   { path: 'import', component: FileImport, title: 'menu.import' },
   { path: 'play', component: MenuGrid, data: { parent: 'start' }, title: 'menu.start' },
   { path: 'play/gm_tools', component: MenuGrid, data: { parent: 'gm_tools' }, title: 'menu.gm_tools' },
-  { path: 'play/character_creation', component: Sheet, title: 'menu.character_creation', canDeactivate: [unsavedWorkGuard] },
+  { path: 'play/character_creation', component: Creation, title: 'menu.character_creation' },
+  { path: 'play/quick_sheet', component: Sheet, title: 'menu.quick_sheet', canDeactivate: [unsavedWorkGuard] },
   { path: 'play/character', component: PlaySheet, title: 'menu.character' },
   { path: 'play/skill_resolution', component: Resolution, title: 'menu.skill_resolution' },
   { path: 'play/spell_creation', component: Spells, title: 'menu.spell_creation' },
