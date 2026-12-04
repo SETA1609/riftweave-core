@@ -26,6 +26,7 @@ Main menu
 │   │   ├── Encounter tracker          APP-34
 │   │   └── Playthrough                web only
 │   ├── Character creation
+│   ├── Character                      web only, FE_S28_02
 │   ├── Spell creation                 APP-22 in the CLI
 │   ├── Skill resolution
 │   ├── Bestiary                       FE_S08_06 in the web app
