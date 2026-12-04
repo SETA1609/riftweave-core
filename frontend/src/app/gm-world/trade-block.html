@@ -1,0 +1,16 @@
+<rw-card [title]="'gm_world.trade' | t">
+    <div class="row">
+      <rw-select-field [label]="'gm_world.operation' | t" [options]="operations" [(value)]="operation" />
+      <rw-select-field [label]="'gm_world.side' | t" [options]="sides" [(value)]="side" />
+      <rw-select-field [label]="'gm_world.merchant' | t" [options]="merchants" [(value)]="merchant" />
+      <rw-number-field [label]="'gm_world.quantity' | t" [min]="0" [(value)]="quantity" />
+      <rw-select-field [label]="'gm_world.unit' | t" [options]="units" [(value)]="unit" />
+      <rw-number-field [label]="'gm_world.barter' | t" [min]="0" [(value)]="barter" />
+      <rw-number-field [label]="'gm_world.barter_roll' | t" [min]="0" [(value)]="roll" />
+    </div>
+    <button type="button" class="btn btn-primary" (click)="send()">{{ 'gm_world.send' | t }}</button>
+    <rw-alert [message]="answer.error()" />
+    @if (answer.result(); as shown) {
+      <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+    }
+</rw-card>

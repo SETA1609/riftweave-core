@@ -8,6 +8,7 @@ import { Compendium } from './compendium/compendium';
 import { Encounter } from './encounter/encounter';
 import { CharacterList } from './character-list';
 import { CombatSupport } from './combat-support/combat-support';
+import { GmWorld } from './gm-world/gm-world';
 import { FileImport } from './file-import';
 import { PlaySheet } from './play-sheet/play-sheet';
 import { Playthrough } from './playthrough';
@@ -34,6 +35,7 @@ export const routes: Routes = [
   { path: 'play/spell_creation', component: Spells, title: 'menu.spell_creation' },
   { path: 'play/saved_games', component: SavedGames, title: 'menu.saved_games' },
   { path: 'play/attack', component: Attack, title: 'menu.attack' },
+  { path: 'play/gm_world', component: GmWorld, title: 'menu.gm_world' },
   { path: 'play/combat_support', component: CombatSupport, title: 'menu.combat_support' },
   { path: 'play/bestiary', component: Bestiary, title: 'menu.bestiary' },
   { path: 'play/compendium', component: Compendium, title: 'menu.compendium' },

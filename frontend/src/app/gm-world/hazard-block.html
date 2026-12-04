@@ -1,0 +1,25 @@
+<rw-card [title]="'gm_world.hazards' | t">
+  <div class="split">
+    <rw-roster [rows]="rows" [(picked)]="picked" />
+    <div class="detail">
+    @if (entry(); as row) {
+      <h3>{{ row.label }}</h3>
+      <p>{{ row.description }}</p>
+    }
+    <div class="row">
+      <rw-select-field [label]="'gm_world.operation' | t" [options]="operations" [(value)]="operation" />
+      <rw-text-field [label]="'gm_world.skill' | t" [(value)]="skill" />
+      <rw-number-field [label]="'gm_world.value' | t" [min]="0" [(value)]="value" />
+      <rw-number-field [label]="'gm_world.luck' | t" [min]="0" [(value)]="luck" />
+      <rw-number-field [label]="'gm_world.roll' | t" [min]="0" [(value)]="roll" />
+      <rw-number-field [label]="'gm_world.damage_roll' | t" [min]="0" [(value)]="damageRoll" />
+      <rw-text-field [label]="'gm_world.spell' | t" [(value)]="spell" />
+    </div>
+    <button type="button" class="btn btn-primary" (click)="send()">{{ 'gm_world.send' | t }}</button>
+    <rw-alert [message]="answer.error()" />
+    @if (answer.result(); as shown) {
+      <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+    }
+    </div>
+  </div>
+</rw-card>

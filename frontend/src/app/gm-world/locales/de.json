@@ -1,0 +1,21 @@
+{
+  "hazards": "Gefahren",
+  "loot": "Beute",
+  "trade": "Handel",
+  "search": "Suche",
+  "send": "Auswerten",
+  "operation": "Vorgang",
+  "skill": "Fertigkeit der Figur",
+  "value": "Fertigkeitswert",
+  "luck": "GLÜ",
+  "roll": "W100",
+  "damage_roll": "Schadenswurf",
+  "spell": "Zauber",
+  "rolls": "Würfe",
+  "side": "Seite",
+  "merchant": "Händler",
+  "quantity": "Menge",
+  "unit": "Münze",
+  "barter": "Feilschen-Fertigkeit",
+  "barter_roll": "Feilschen W100"
+}

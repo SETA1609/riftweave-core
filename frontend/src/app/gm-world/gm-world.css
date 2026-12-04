@@ -1,0 +1,13 @@
+/* The roster over the picked entry on a phone, beside it from a tablet up. */
+.screen { display: grid; gap: var(--space-3); }
+.split { display: grid; gap: var(--space-3); }
+.detail { min-width: 0; }
+.roster { display: flex; flex-direction: column; gap: var(--space-2); max-height: 16rem; overflow-y: auto; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.roster .btn { width: 100%; }
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); margin-bottom: var(--space-2); }
+.row > * { min-width: 0; max-width: 100%; }
+.scroll { overflow-x: auto; }
+.btn { min-height: 44px; }
+@media (min-width: 768px) {
+  .split { grid-template-columns: 14rem 1fr; align-items: start; }
+}

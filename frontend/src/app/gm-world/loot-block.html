@@ -1,0 +1,17 @@
+<rw-card [title]="'gm_world.loot' | t">
+  <div class="split">
+    <rw-roster [rows]="rows()" [(picked)]="picked" />
+    <div class="detail">
+    <p data-picked>{{ picked() }}</p>
+    <div class="row">
+      <rw-text-field [label]="'gm_world.rolls' | t" [(value)]="rolls" />
+      <rw-number-field [label]="'gm_world.luck' | t" [min]="0" [(value)]="luck" />
+    </div>
+    <button type="button" class="btn btn-primary" (click)="send()">{{ 'gm_world.send' | t }}</button>
+    <rw-alert [message]="answer.error()" />
+    @if (answer.result(); as shown) {
+      <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+    }
+    </div>
+  </div>
+</rw-card>
