@@ -12,6 +12,7 @@ import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import rules from '../../../../ruleset/data/rest/core.json';
 import { ConditionsPanel } from './conditions-panel';
+import { Spellbook } from './spellbook';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -51,7 +52,7 @@ export function consumeStep(item: string, seconds: number): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, TranslatePipe],
+  imports: [Alert, Card, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -74,7 +75,7 @@ export class PlaySheet {
   private readonly maxima = signal<Pools>({});
 
   readonly save = computed(() => this.saves.current());
-  private readonly actor = computed(() => (this.save()?.session.actor ?? null) as Actor | null);
+  readonly actor = computed(() => (this.save()?.session.actor ?? null) as Actor | null);
   readonly pools = computed(() => POOLS.map((key) => ({ key, value: this.actor()?.resources?.[key] ?? 0, max: this.maxima()[key] ?? null })));
   readonly conditions = computed(() => this.actor()?.conditions ?? []);
   readonly equipped = computed(() => {

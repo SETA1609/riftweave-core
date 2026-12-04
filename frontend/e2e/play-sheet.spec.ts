@@ -56,7 +56,7 @@ for (const width of [1280, 375]) {
 
 test('a condition is applied, its card opens to print, and it is removed; the session replays', async ({ page, request }) => {
   await createCharacter(page);
-  await page.getByRole('combobox', { name: 'effect' }).selectOption('core:effect/blind');
+  await page.getByRole('region', { name: 'Conditions' }).getByRole('combobox', { name: 'effect' }).selectOption('core:effect/blind');
   await page.getByRole('button', { name: 'Apply' }).click();
   const held = page.locator('[data-condition="blinded"]');
   await expect(held).toBeVisible();
@@ -67,6 +67,27 @@ test('a condition is applied, its card opens to print, and it is removed; the se
   await held.getByRole('button', { name: 'Remove' }).click();
   await expect(held).toHaveCount(0);
   await expect.poll(async () => (await savedSession(page)).log.map((step) => step.command)).toEqual(['conditions', 'conditions']);
+  const replayed = await (await request.post(REPLAY, { data: { session: await savedSession(page) } })).json();
+  expect(replayed.matches).toBe(true);
+});
+
+test('a spell is learned and cast with a typed roll, an effect researched; the session replays', async ({ page, request }) => {
+  await createCharacter(page);
+  const book = page.getByRole('region', { name: 'Spellbook' });
+  const result = page.getByRole('region', { name: 'Result' });
+  await book.getByRole('combobox', { name: 'spell to learn' }).selectOption('fire_bolt');
+  await book.getByRole('button', { name: 'Learn' }).click();
+  await expect(book.getByRole('button', { name: 'Cast' })).toBeVisible();
+  const mana = page.locator('[data-pool="mp"] .pool-value');
+  const before = await mana.textContent();
+  await book.getByLabel('d100').fill('5');
+  await book.getByRole('button', { name: 'Cast' }).click();
+  await expect(result).toContainText('cast');
+  await expect(mana).not.toHaveText(before!);
+  await book.getByRole('combobox', { name: 'effect' }).selectOption('core:effect/damage_frost');
+  await book.getByRole('button', { name: 'Research' }).click();
+  await expect(result).toContainText('outcome');
+  await expect.poll(async () => (await savedSession(page)).log.map((step) => step.command)).toEqual(['spellcraft', 'casting', 'spellcraft']);
   const replayed = await (await request.post(REPLAY, { data: { session: await savedSession(page) } })).json();
   expect(replayed.matches).toBe(true);
 });
