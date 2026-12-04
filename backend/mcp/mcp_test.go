@@ -346,3 +346,17 @@ func TestTheProfileToolsOnlyWithAProfileStore(t *testing.T) {
 		t.Fatalf("session_start from the profile: %v", started)
 	}
 }
+
+func TestThePrintToolRefusesAndPrintsACustomMonster(t *testing.T) {
+	served, _ := server(t, false)
+	row := map[string]any{"key": "gate_captain", "base": "core:creature_type/humanoid",
+		"overrides": map[string]any{"label": "Gate Captain", "description": "Holds the north gate.", "level": 8}}
+	page, isError := tool(t, served, "print", map[string]any{"kind": "monster", "custom": row})
+	if isError || !strings.Contains(page.(map[string]any)["html"].(string), "Gate Captain") {
+		t.Fatalf("print: %v %v", isError, page)
+	}
+	row["base"] = "core:creature_type/no_such_type"
+	if refused, isError := tool(t, served, "print", map[string]any{"kind": "monster", "custom": row}); !isError {
+		t.Errorf("a monster with problems is refused: %v", refused)
+	}
+}
