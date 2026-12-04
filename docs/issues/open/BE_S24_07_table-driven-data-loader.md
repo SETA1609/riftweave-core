@@ -1,8 +1,8 @@
 #### BE_S24_07_table-driven-data-loader A table-driven ruleset loader
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: QA_S24_02_go-benchmarks-and-complexity-gate
-- Modified: 2026-11-24
+- Modified: 2026-12-02
 - Do: Owner request, 2026-11-24. `data.Load` (200 lines) and `loadItems` (227) read each file with the same read, check, and build-table steps, three of them as copies.
   - **A generic loader:** `loadTable[Row](loader, file, key)` and a list of the files with their checks, so a new data file is one row.
   - **Hash sets for flags:** row fields that are looked up by membership (weapon properties, tags, flags) get a set beside the list at load time, so the 79 `slices.Contains` reads in the core can become a lookup where it is hot. [A]
