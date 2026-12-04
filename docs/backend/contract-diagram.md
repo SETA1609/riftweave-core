@@ -781,7 +781,7 @@ classDiagram
 
 ## print
 
-A printable page from the data: a character sheet, a spell card, a monster stat block, or a condition card.
+A printable page from the data: a character sheet, spell cards, a monster stat block, or a condition card.
 
 ```mermaid
 classDiagram
@@ -791,7 +791,8 @@ classDiagram
         enum kind
         string label
         object monster
-        key spell
+        key_or_object spell
+        List~key_or_object~ spells
         enum state
     }
     class print_result {
