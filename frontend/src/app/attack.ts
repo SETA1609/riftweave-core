@@ -12,6 +12,12 @@ import { NumberField } from './ui/number-field';
 import type { Option } from './ui/select-field';
 import { SelectField } from './ui/select-field';
 import { TextField } from './ui/text-field';
+import { Ammunition } from './attack-panels/ammunition';
+import { ApBudget } from './attack-panels/ap-budget';
+import { AttackSequence, type Base } from './attack-panels/attack-sequence';
+import panelsDe from './attack-panels/locales/de.json';
+import panelsEn from './attack-panels/locales/en.json';
+import panelsEs from './attack-panels/locales/es.json';
 import de from '../locales/attack/de.json';
 import en from '../locales/attack/en.json';
 import es from '../locales/attack/es.json';
@@ -20,13 +26,14 @@ const STEPS = ['outcome', 'target', 'margin', 'crit', 'evasion_rate', 'block_rat
 
 @Component({
   selector: 'rw-attack',
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Ammunition, ApBudget, AttackSequence, Card, KeyValueList, NumberField, SelectField, TextField, TranslatePipe],
   templateUrl: './attack.html',
   styleUrl: './attack.css',
 })
 export class Attack {
   constructor() {
     inject(I18n).register('attack', { en, de, es });
+    inject(I18n).register('attack_panels', { en: panelsEn, de: panelsDe, es: panelsEs });
   }
 
   private readonly api = inject(API);
@@ -55,6 +62,9 @@ export class Attack {
     const shown = this.result() as Record<string, unknown> | null;
     return shown ? Object.fromEntries(STEPS.filter((step) => step in shown).map((step) => [step, shown[step]])) : null;
   });
+
+  /** The resolver's fields the attack sequence panel reads. */
+  readonly base = computed<Base>(() => ({ skill: this.attackerSkill(), lck: this.luck(), damageType: this.damageType(), foe: { evasion_skill: this.evasion(), armor_dr: this.armor(), hp: this.hp() } }));
 
   rollAttack(): void {
     this.attackerRoll.set(rollD100());
