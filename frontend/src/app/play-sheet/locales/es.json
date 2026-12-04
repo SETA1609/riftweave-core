@@ -26,5 +26,22 @@
   "effect": "efecto",
   "apply": "Aplicar",
   "remove": "Quitar",
-  "print_card": "Imprimir carta"
+  "print_card": "Imprimir carta",
+  "spellbook": "Libro de hechizos",
+  "roll": "Tirar",
+  "cast": "Lanzar",
+  "spell": "hechizo",
+  "armor": "armadura",
+  "shield": "escudo",
+  "no_spells": "Aún no conoce hechizos.",
+  "learn": "Aprender",
+  "new_spell": "hechizo para aprender",
+  "research_and_craft": "Investigar y crear",
+  "research": "Investigar",
+  "research_not_saved": "Un efecto investigado aún no se guarda en el personaje.",
+  "magnitude": "magnitud",
+  "target": "objetivo",
+  "add_effect": "Añadir efecto",
+  "craft": "Comprobar el hechizo",
+  "clear": "Vaciar"
 }
