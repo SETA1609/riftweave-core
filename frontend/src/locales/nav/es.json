@@ -4,5 +4,11 @@
   "github": "Riftweave en GitHub (se abre en una pestaña nueva)",
   "rules": "Reglas {{version}}",
   "playing": "En juego",
-  "github_short": "GitHub"
+  "views": "Vistas",
+  "session": "Sesión y reglas",
+  "no_game": "Sin partida en curso",
+  "print": "Imprimir hoja",
+  "view_character_creation": "Atributos y valores",
+  "view_spell_creation": "Editor de hechizos",
+  "view_bestiary": "Bloques de criaturas"
 }

@@ -8,3 +8,5 @@
 .code { margin-left: var(--space-1); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; }
 /* The smallest phones show only the flag. */
 @media (max-width: 359.98px) { :host(.compact) .code { display: none; } }
+.chevron { display: none; margin-left: var(--space-1); font-size: 0.625rem; }
+@media (min-width: 1024px) { .chevron { display: inline; } }

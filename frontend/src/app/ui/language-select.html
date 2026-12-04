@@ -2,6 +2,7 @@
   <img class="flag" [src]="'flags/' + current().flag + '.svg'" alt="" />
   @if (compact()) {
     <span class="code">{{ current().value.toUpperCase() }}</span>
+    <fa-icon class="chevron" [icon]="chevron" />
   } @else {
     {{ current().label }}
   }

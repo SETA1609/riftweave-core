@@ -1,11 +1,13 @@
 // See language-select.md.
 import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { AppContext, LANGUAGES } from '../context';
 import { I18n } from '../i18n';
 import { TranslatePipe } from '../translate-pipe';
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [FaIconComponent, TranslatePipe],
   selector: 'rw-language-select',
   styleUrl: './language-select.css',
   templateUrl: './language-select.html',
@@ -16,6 +18,7 @@ export class LanguageSelect {
   readonly i18n = inject(I18n);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly languages = LANGUAGES;
+  readonly chevron = faChevronDown;
   readonly open = signal(false);
   /** Show the language's code (EN) instead of its name, for a narrow bar. */
   readonly compact = input(false);
