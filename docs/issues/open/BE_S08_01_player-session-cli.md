@@ -1,5 +1,5 @@
 #### BE_S08_01_player-session-cli A player's own session: level up, perks, spells, and crafting (backend)
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: APP-27, APP-30
 - Was: APP-31, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S08_02_player-session-page`
