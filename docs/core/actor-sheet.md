@@ -87,8 +87,8 @@ written. [V 2026-11-21, `monster_sheet` vectors in Python and Go]
 **The custom monster check** (`custom_monster_problems` in `monster_reference.py`) returns every
 problem of a written row at once, as a list of sentences, the way `files.Check` reports a file:
 the schema, each unknown reference, two templates in one slot, the level, and a written skill
-over the cap. An empty list is a row `monster_sheet` computes. The Go check for the editor is
-BE_S20_03. [V 2026-11-21, `test_bestiary.py`]
+over the cap. An empty list is a row `monster_sheet` computes. The Go check is `backend/core/monster.go`
+(BE_S09_07). [V 2026-11-21, `test_bestiary.py`]
 
 **Balance is a note, not a refusal.** The balance report may read a custom monster outside its
 role's band; it shows that as a note. A GM's monster is the GM's call. [A]

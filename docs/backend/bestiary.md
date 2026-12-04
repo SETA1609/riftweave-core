@@ -1,6 +1,6 @@
 # Bestiary
 
-Modified: 2026-11-27
+Modified: 2026-12-04
 
 The bestiary lists the monsters of core and the enabled modules, and the GM decides what the
 players know of each (BE_S08_05, owner request 2026-11-16). The `bestiary` command holds the
@@ -31,6 +31,14 @@ and their own; with no mark it is `unknown`.
   `get` and the stats with `monster_sheet`, as the Compendium does.
 
 [V 2026-11-23, `bestiary` vectors in Python and Go]
+
+## The GM's own monsters
+
+`custom` is a list of monster rows the GM wrote (BE_S09_07). Each is composed and checked first
+([print.md](print.md#custom-monsters-and-npcs)); one with problems refuses the call. A row is
+named `custom:monster/<key>`: a view lists it after the monsters asked for, and a reveal marks
+it as any other. The rows are the caller's to keep and to send with each call; a mark outlives
+the call, the row does not. [A] [V 2026-12-04, `go test ./core`]
 
 ## Campaign state
 
