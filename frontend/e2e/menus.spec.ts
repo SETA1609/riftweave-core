@@ -102,6 +102,18 @@ test('skill resolution resolves a check', async ({ page }) => {
   await expect(check.getByRole('row', { name: /^margin\b/ })).toContainText('17');
 });
 
+test('roll for me rolls a d100 for the check, sent as its input (QA_S23_04)', async ({ page }) => {
+  await page.goto('/#/play/skill_resolution');
+  await page.getByLabel('value', { exact: true }).fill('50');
+  await page.getByRole('button', { name: 'roll for me' }).click();
+  const rolled = Number(await page.getByLabel('d100', { exact: true }).inputValue());
+  expect(rolled).toBeGreaterThanOrEqual(1);
+  expect(rolled).toBeLessThanOrEqual(100);
+  await page.getByRole('button', { name: 'Resolve' }).click();
+  const check = page.getByRole('region', { name: 'Check' });
+  await expect(check.getByRole('row', { name: /^target\b/ })).toContainText('50');
+});
+
 test('settings, modules, and network are kept in the settings file', async ({ page }) => {
   await page.goto('/#/settings');
   await page.getByLabel('Players see only the monsters they know').check();

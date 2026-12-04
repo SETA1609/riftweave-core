@@ -1,8 +1,8 @@
 #### QA_S23_04_port-tui-flow-tests Keep the terminal app's flow tests as core vectors and web end-to-end tests
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: BE_S23_03_tui-flow-audit
-- Modified: 2026-11-23
+- Modified: 2026-12-02
 - Do: Owner decision, 2026-11-23, to retire the terminal app. Its tests (`play_test.go`, `compendium_test.go`, `print_test.go`, about 650 lines) are the only tests of whole flows: create a character, save and load it, play a turn, print. They go with it unless moved.
   - **Each test** becomes a core vector (when it checks a rule or an order of commands), a command test in `backend/cmd/riftweave/` (when it checks the agent CLI), or a web end-to-end test in `frontend/e2e/` (when it checks a person's flow) [A].
   - **The list** of tests and where each went is in the decision record.
