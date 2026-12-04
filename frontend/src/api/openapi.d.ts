@@ -485,7 +485,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * A printable page from the data: a character sheet, a spell card, a monster stat block, or a condition card.
+         * A printable page from the data: a character sheet, spell cards, a monster stat block, or a condition card.
          * @description The rules are in docs/backend/print.md.
          */
         post: operations["print"];
@@ -3552,7 +3552,7 @@ export interface operations {
                     /** @description With condition: a key in conditions/core.json. */
                     condition?: components["schemas"]["key"];
                     /** @enum {string} */
-                    kind: "sheet" | "spell" | "monster" | "condition";
+                    kind: "sheet" | "spell" | "spells" | "monster" | "condition";
                     /** @description With monster: the name printed at the top. */
                     label?: string;
                     /** @description With monster: a composed monster row, as monster_sheet takes it, with its attacks and resistances. */
@@ -3583,8 +3583,14 @@ export interface operations {
                         size?: string;
                         skills?: components["schemas"]["skills"];
                     };
-                    /** @description With spell: a key in spells/core.json. */
-                    spell?: components["schemas"]["key"];
+                    /** @description With spell: a key in spells/core.json, or a spell row, which is checked as author checks it and refused with its problems. */
+                    spell?: components["schemas"]["key"] | {
+                        [key: string]: unknown;
+                    };
+                    /** @description With spells: keys and rows, printed as one sheet of cards, nine to a page. */
+                    spells?: (components["schemas"]["key"] | {
+                        [key: string]: unknown;
+                    })[];
                     /**
                      * @description With sheet: current (the default) prints the resources left, the conditions, and the held modifiers; fresh prints full HP, mana, and stamina, with no condition or held modifier (BE_S09_03).
                      * @enum {string}
