@@ -5,5 +5,8 @@
   "switch_to": "Cambiar a {{mode}}",
   "mode_light": "modo claro",
   "mode_dark": "modo oscuro",
-  "mode_system": "el modo del sistema"
+  "mode_system": "el modo del sistema",
+  "name_light": "Papel",
+  "name_dark": "Vacío",
+  "name_system": "Sistema"
 }

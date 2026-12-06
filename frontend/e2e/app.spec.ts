@@ -249,71 +249,84 @@ test('the navbar stays on top while a long screen scrolls (FE_S08_17)', async ({
 });
 
 /** The devices the navbar is laid out for: small phones, phones, tablets both ways, and a desktop. */
-const DEVICES: { name: string; width: number; height: number; burger: boolean; version: boolean }[] = [
-  { name: 'a small phone', width: 320, height: 568, burger: true, version: false },
-  { name: 'an iPhone', width: 375, height: 812, burger: true, version: false },
-  { name: 'a Pixel', width: 412, height: 915, burger: true, version: false },
-  { name: 'an iPad, upright', width: 768, height: 1024, burger: true, version: true },
-  { name: 'an iPad, on its side', width: 1024, height: 768, burger: false, version: true },
-  { name: 'a desktop', width: 1280, height: 800, burger: false, version: true },
+const DEVICES: { name: string; width: number; height: number }[] = [
+  { name: 'a small phone', width: 320, height: 568 },
+  { name: 'an iPhone', width: 375, height: 812 },
+  { name: 'a Pixel', width: 412, height: 915 },
+  { name: 'an iPad, upright', width: 768, height: 1024 },
+  { name: 'an iPad, on its side', width: 1024, height: 768 },
+  { name: 'a desktop', width: 1280, height: 800 },
 ];
+const GITHUB = 'Riftweave on GitHub (opens in a new tab)';
 
 for (const device of DEVICES) {
-  test(`on ${device.name} (${device.width}px) the navbar fits in one row with every control in reach (FE_S08_17)`, async ({ page }) => {
+  for (const locale of ['en', 'de']) {
+    test(`on ${device.name} (${device.width}px, ${locale}) the navbar is one row with no inline links (FE_S08_23)`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('riftweave.locale', value), locale);
+      await page.setViewportSize({ width: device.width, height: device.height });
+      await page.goto('/');
+      const bar = page.locator('rw-navbar .navbar');
+      await expect(bar.getByRole('link', { name: 'Riftweave', exact: true })).toBeVisible();
+      await expect(bar.locator('rw-theme-toggle button')).toBeVisible();
+      await expect(bar.locator('a.github')).toBeVisible();
+      await expect(bar.locator('button.burger')).toBeVisible();
+      await expect(bar.locator('.links')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      const height = (await page.locator('rw-navbar').boundingBox())!.height;
+      expect(height).toBeGreaterThanOrEqual(56);
+      expect(height).toBeLessThanOrEqual(58);
+      // Every control is big enough to tap, and none overlaps the one before it or the brand.
+      let edge = (await bar.locator('.brand').boundingBox())!.x + (await bar.locator('.brand').boundingBox())!.width;
+      for (const control of await bar.locator('.controls button:visible, .controls a:visible').all()) {
+        const box = (await control.boundingBox())!;
+        expect(Math.min(box.width, box.height), (await control.getAttribute('aria-label')) ?? '').toBeGreaterThanOrEqual(device.width < 1024 ? 44 : 36);
+        expect(box.x).toBeGreaterThanOrEqual(edge - 0.5);
+        edge = box.x + box.width;
+      }
+      expect(edge).toBeLessThanOrEqual(device.width);
+      await expect(bar.locator('button.burger .word')).toBeVisible({ visible: device.width >= 1024 });
+    });
+  }
+
+  test(`on ${device.name} (${device.width}px) the menu button opens the panel, which reaches every entry (FE_S08_23)`, async ({ page }) => {
     await page.setViewportSize({ width: device.width, height: device.height });
     await page.goto('/');
-    const navbar = page.getByRole('navigation', { name: 'Main' });
-    await expect(navbar.getByRole('link', { name: 'Riftweave', exact: true })).toBeVisible();
-    await expect(navbar.getByRole('button', { name: 'Language' })).toBeVisible();
-    await expect(navbar.locator('rw-theme-toggle button')).toBeVisible();
-    // Nothing scrolls sideways, and the bar stays one row.
+    const burger = page.locator('rw-navbar button.burger');
+    await burger.click();
+    await expect(burger).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator('#rw-navbar-menu');
+    for (const name of [/Character creation/, /Spell creation/, /Bestiary/, /^Start$/, /^Characters$/, /^Settings$/, /^Modules$/, /^Network$/, /Import/]) {
+      await expect(panel.getByRole('link', { name })).toBeVisible();
+    }
+    await expect(panel.getByRole('button', { name: /Print/ })).toBeDisabled();
+    const box = (await panel.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(device.width);
+    // A drawer as wide as the page under 1024px, a popover from there.
+    if (device.width < 1024) expect(box.width).toBeGreaterThanOrEqual(device.width - 1);
+    else expect(box.width).toBeLessThanOrEqual(400);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    const height = (await page.locator('rw-navbar').boundingBox())!.height;
-    expect(height).toBeGreaterThanOrEqual(56);
-    expect(height).toBeLessThanOrEqual(80);
-    // Every control is big enough to tap.
-    for (const control of await navbar.locator('.controls button:visible, .controls a:visible').all()) {
-      const box = (await control.boundingBox())!;
-      expect(Math.min(box.width, box.height), await control.getAttribute('aria-label') ?? '').toBeGreaterThanOrEqual(device.burger ? 44 : 32);
-    }
-    await expect(navbar.locator('.version')).toBeVisible({ visible: device.version });
-    await expect(navbar.getByRole('button', { name: 'Menu' })).toBeVisible({ visible: device.burger });
-    await expect(navbar.locator('.links').getByRole('link', { name: 'Characters' })).toBeVisible({ visible: !device.burger });
-    // The whole name shows, and inline every link of the main menu shows whole, the last one too.
-    expect(await navbar.locator('.name').evaluate((name) => name.scrollWidth <= name.clientWidth)).toBe(true);
-    if (!device.burger) {
-      const list = (await navbar.locator('.links').boundingBox())!;
-      for (const link of await navbar.locator('.links a').all()) {
-        const box = (await link.boundingBox())!;
-        expect(box.x + box.width, await link.textContent() ?? '').toBeLessThanOrEqual(list.x + list.width + 0.5);
-      }
-    }
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await burger.click();
+    await panel.getByRole('link', { name: /^Characters$/ }).click();
+    await expect(page).toHaveURL(/#\/characters$/);
+    await expect(panel).toHaveCount(0);
   });
 }
 
-test('on a phone the burger opens the main menu and GitHub; a link goes there, and Escape closes it (FE_S08_17)', async ({ page }) => {
+test('the game in play is a pill in the bar from 768px, and on a phone only in the open panel (FE_S08_23)', async ({ page }) => {
+  await page.goto('/#/play/character_creation');
+  await page.getByRole('button', { name: 'Create character' }).click();
+  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
+  const pill = page.locator('rw-navbar .navbar > .pill');
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(pill).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/');
-  const navbar = page.getByRole('navigation', { name: 'Main' });
-  const burger = navbar.getByRole('button', { name: 'Menu' });
-  await burger.click();
-  await expect(burger).toHaveAttribute('aria-expanded', 'true');
-  const menu = page.locator('#rw-navbar-menu');
-  await expect(menu.getByRole('link', { name: 'Characters' })).toBeVisible();
-  const github = menu.getByRole('link', { name: 'Riftweave on GitHub (opens in a new tab)' });
-  await expect(github).toHaveAttribute('href', 'https://github.com/SETA1609/riftweave-core');
-  await expect(github).toHaveAttribute('target', '_blank');
-  await expect(github).toHaveAttribute('rel', 'noopener');
-  // The menu fits on the screen.
-  const box = (await menu.boundingBox())!;
-  expect(box.x).toBeGreaterThanOrEqual(0);
-  expect(box.x + box.width).toBeLessThanOrEqual(375);
-  await page.keyboard.press('Escape');
-  await expect(menu).toHaveCount(0);
-  await burger.click();
-  await menu.getByRole('link', { name: 'Characters' }).click();
-  await expect(page).toHaveURL(/#\/characters$/);
-  await expect(menu).toHaveCount(0);
+  await expect(pill).toBeHidden();
+  await page.locator('rw-navbar button.burger').click();
+  await expect(page.locator('#rw-navbar-menu .session .playing')).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: GITHUB })).toBeVisible();
 });
 
 test('on a small phone the language shows only its flag, and on a phone its flag and code (FE_S08_17)', async ({ page }) => {
@@ -323,30 +336,6 @@ test('on a small phone the language shows only its flag, and on a phone its flag
   await expect(language.locator('.code')).toBeHidden();
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(language.locator('.code')).toHaveText('EN');
-});
-
-test('on a desktop the main menu and GitHub show inline (FE_S08_17)', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-  const navbar = page.getByRole('navigation', { name: 'Main' });
-  await navbar.locator('.links').getByRole('link', { name: 'Settings' }).click();
-  await expect(page).toHaveURL(/#\/settings$/);
-  await expect(navbar.locator('.controls').getByRole('link', { name: 'Riftweave on GitHub (opens in a new tab)' })).toBeVisible();
-});
-
-test('in German, the longest labels, an iPad on its side still shows the whole main menu in one row (FE_S08_17)', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('riftweave.locale', 'de'));
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto('/');
-  const navbar = page.getByRole('navigation', { name: 'Hauptnavigation' });
-  await expect(navbar.locator('.links').getByRole('link', { name: 'Einstellungen' })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  const list = (await navbar.locator('.links').boundingBox())!;
-  for (const link of await navbar.locator('.links a').all()) {
-    const box = (await link.boundingBox())!;
-    expect(box.x + box.width).toBeLessThanOrEqual(list.x + list.width + 0.5);
-  }
-  expect((await page.locator('rw-navbar').boundingBox())!.height).toBeLessThanOrEqual(80);
 });
 
 test("the app renders in the design guide's colors and fonts, dark, light, and the system's (FE_S22_02)", async ({ page }) => {

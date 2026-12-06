@@ -4,11 +4,12 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { type IconDefinition, faCircleHalfStroke, faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { AppContext, type Theme } from '../context';
 import { I18n } from '../i18n';
+import { TranslatePipe } from '../translate-pipe';
 
 const ICONS: Readonly<Record<Theme, IconDefinition>> = { light: faSun, dark: faMoon, system: faCircleHalfStroke };
 
 @Component({
-  imports: [FaIconComponent],
+  imports: [FaIconComponent, TranslatePipe],
   selector: 'rw-theme-toggle',
   styleUrl: './theme-toggle.css',
   templateUrl: './theme-toggle.html',

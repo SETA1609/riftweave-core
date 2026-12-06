@@ -1,3 +1,4 @@
 <button type="button" class="btn btn-outline btn-sm" [attr.aria-label]="action()" [title]="action()" (click)="context.cycleTheme()">
   <fa-icon [icon]="icon()" />
+  <span class="mode-name">{{ 'theme.name_' + context.theme() | t }}</span>
 </button>

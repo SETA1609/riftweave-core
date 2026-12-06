@@ -1,20 +1,11 @@
 <nav class="navbar" [attr.aria-label]="'nav.label' | t">
   <div class="brand">
     <span class="tile" aria-hidden="true"><fa-icon [icon]="cube" /></span>
-    <div class="brand-text">
-      <h1 class="name"><a routerLink="/">Riftweave</a></h1>
-      <span class="version">{{ 'nav.rules' | t: { version: rulesVersion } }}</span>
-    </div>
+    <h1 class="name"><a routerLink="/">Riftweave</a></h1>
   </div>
 
-  <ul class="links">
-    @for (link of links; track link.key) {
-      <li><a [routerLink]="link.path">{{ 'menu.' + link.key | t }}</a></li>
-    }
-  </ul>
-
   @if (playing(); as name) {
-    <span class="character" [title]="name"><span class="dot" aria-hidden="true"></span><span class="label">{{ 'nav.playing' | t }}</span> <span class="who">{{ name }}</span></span>
+    <span class="pill" [title]="name"><span class="dot" aria-hidden="true"></span><span class="label">{{ 'nav.playing' | t }}</span> <span class="who">{{ name }}</span></span>
   }
 
   <div class="controls">
@@ -23,20 +14,53 @@
     <a class="btn btn-outline btn-sm github" [href]="repository" target="_blank" rel="noopener" [attr.aria-label]="'nav.github' | t" [title]="'nav.github' | t">
       <fa-icon [icon]="github" />
     </a>
-    <button type="button" class="btn btn-outline btn-sm burger" [attr.aria-label]="'nav.menu' | t" [attr.aria-expanded]="open()" [attr.aria-controls]="menuId" (click)="toggle()">
-      <fa-icon [icon]="bars" />
+    <button type="button" class="btn btn-outline btn-sm burger" [class.open]="open()" [attr.aria-label]="'nav.menu' | t" [attr.aria-expanded]="open()" [attr.aria-controls]="menuId" (click)="toggle()">
+      <fa-icon [icon]="open() ? cross : bars" />
+      <span class="word">{{ 'nav.menu' | t }}</span>
     </button>
   </div>
 
   @if (open()) {
-    <ul class="menu" [id]="menuId">
-      @for (link of links; track link.key) {
-        <li><a [routerLink]="link.path" (click)="close()">{{ 'menu.' + link.key | t }}</a></li>
-      }
-      <li class="divider" role="separator"></li>
-      <li>
-        <a [href]="repository" target="_blank" rel="noopener" [attr.aria-label]="'nav.github' | t" (click)="close()"><fa-icon [icon]="github" /> {{ 'nav.github_short' | t }}</a>
-      </li>
-    </ul>
+    <div class="menu" [id]="menuId">
+      <p class="heading">{{ 'nav.views' | t }}</p>
+      <ul class="views">
+        @for (view of views; track view.key) {
+          <li>
+            <a [routerLink]="view.path" routerLinkActive="current" ariaCurrentWhenActive="page" (click)="close()">
+              <fa-icon [icon]="view.icon" />
+              <span class="title">{{ 'menu.' + view.key | t }}</span>
+              @if (view.key === sheetEntry && playing()) {
+                <span class="line">{{ playing() }}</span>
+              } @else if (view.line) {
+                <span class="line">{{ view.line | t }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+      <ul class="others">
+        @for (link of others; track link.key) {
+          <li><a [routerLink]="link.path" (click)="close()">{{ 'menu.' + link.key | t }}</a></li>
+        }
+      </ul>
+      <section class="session">
+        <div class="session-head">
+          <p class="heading">{{ 'nav.session' | t }}</p>
+          <span class="rules">{{ 'nav.rules' | t: { version: rulesVersion } }}</span>
+        </div>
+        <p class="playing">
+          @if (playing(); as name) {
+            <span class="muted">{{ 'nav.playing' | t }}</span> {{ name }}
+          } @else {
+            <span class="muted">{{ 'nav.no_game' | t }}</span>
+          }
+        </p>
+        <div class="actions">
+          <a class="btn btn-outline" [routerLink]="importPath" (click)="close()"><fa-icon [icon]="importIcon" /> {{ 'menu.import' | t }}</a>
+          <button type="button" class="btn btn-outline print" [disabled]="!playing()" (click)="print()"><fa-icon [icon]="printIcon" /> {{ 'nav.print' | t }}</button>
+        </div>
+        <rw-alert [message]="error()" />
+      </section>
+    </div>
   }
 </nav>
