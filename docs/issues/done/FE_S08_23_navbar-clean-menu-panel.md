@@ -1,5 +1,6 @@
 #### FE_S08_23_navbar-clean-menu-panel A clean navbar: every entry in one menu panel
-- Status: review
+- Status: done
+- Merged: #540, 2026-12-06
 - Priority: medium
 - Needs: FE_S08_17_pinned-navbar
 - Modified: 2026-12-04
