@@ -1,5 +1,6 @@
 #### PO_S29_01_file-dndbeyond-parity-issues File the D&D Beyond gaps and the campaign manager as stories
-- Status: review
+- Status: done
+- Merged: #564, 2026-12-06
 - Priority: high
 - Needs: —
 - Modified: 2026-12-06
