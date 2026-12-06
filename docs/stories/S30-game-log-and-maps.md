@@ -1,0 +1,20 @@
+# S30 The game log and maps
+
+Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
+
+## S30 The game log and maps
+
+**Goal:** Every roll and step reads as a line of a game log the whole table sees, and a map with tokens, fog of war, and area templates is shared through a room (S10), as D&D Beyond's game log and Maps VTT do, while each change stays a replayable session step.
+
+**Issues:**
+
+| Issue | Role | Title | Was | Needs |
+| --- | --- | --- | --- | --- |
+| `BE_S30_01_game-log` | BE | The game log: a readable line for every roll and step (backend) | — | — |
+| `FE_S30_02_game-log-panel` | FE | The game log panel, shared with the table (frontend) | — | BE_S30_01_game-log, FE_S10_02_room-log-client |
+| `BE_S30_03_map-state` | BE | Maps: an image, tokens, fog of war, and templates as session steps (backend) | — | BE_S10_05_battle-grid-steps |
+| `FE_S30_04_map-page` | FE | The map page: tokens, fog, and templates (frontend) | — | BE_S30_03_map-state, FE_S10_06_battle-grid-page |
+
+**GitHub:** story [#559](https://github.com/SETA1609/riftweave-core/issues/559); tasks [`BE_S30_01_game-log` #555](https://github.com/SETA1609/riftweave-core/issues/555), [`FE_S30_02_game-log-panel` #556](https://github.com/SETA1609/riftweave-core/issues/556), [`BE_S30_03_map-state` #557](https://github.com/SETA1609/riftweave-core/issues/557), [`FE_S30_04_map-page` #558](https://github.com/SETA1609/riftweave-core/issues/558).
+
+**Done when:** every issue above is done, and a GM and two players in one room see each other's rolls in the log and play an encounter on a shared map.

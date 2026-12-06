@@ -1,0 +1,23 @@
+#### GD_S29_02_campaign-module-format A campaign as a module: chapters, cues, and exits
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-06
+- Do: Owner request, 2026-12-05: a campaign works like a module, so it loads, layers, validates, and travels as a file the way `factions` does.
+  - **A module with a `campaigns` collection** (`campaign.schema.json`). A campaign holds acts, each holding chapters; a chapter may hold scenes. A chapter has:
+    - `summary` and `read_aloud`, the text the GM reads;
+    - `cues`: hooks, secrets and clues, and what the players may learn, each optionally with the skill check that reveals it;
+    - `npcs`: refs and notes;
+    - `encounters`: monster refs with counts, which the encounter tracker starts;
+    - `loot` and `hazards`: refs to the existing tables;
+    - `handouts` and `maps`: assets in the module;
+    - `exits`: the chapters that can follow, each with an optional condition on campaign flags, so a campaign may branch;
+    - `milestone`: a level or XP the party should reach.
+  - **The campaign's own content** (monsters, items, NPCs) lives in the same module, namespaced, and loads only while it is enabled.
+  - **An example campaign module** of three to five chapters with one branch, so the format, the command (BE_S29_03), and the page (FE_S29_04) have data to run.
+  - **validate.py** checks every ref and every exit's target chapter, and that each chapter is reachable from the first.
+  - **Spec:** docs/modules/campaigns.md.
+- Keys: `campaigns` collection; `campaign.schema.json`; the example module
+- Files: ~10 (ruleset/schemas/campaign.schema.json, ruleset/modules/<example>/manifest.json and data, ruleset/scripts/validate.py, its test, docs/modules/campaigns.md, docs/modules/README.md, the decision, the changelog fragment)
+- See: docs/modules/README.md, ruleset/modules/factions/manifest.json
+- Done when: validate.py passes with the example module enabled; it refuses an exit to a missing chapter, an unreachable chapter, and a ref that does not resolve.

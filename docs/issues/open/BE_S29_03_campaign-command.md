@@ -1,0 +1,19 @@
+#### BE_S29_03_campaign-command The campaign command: where the table is, as session steps (backend)
+- Status: todo
+- Priority: high
+- Needs: GD_S29_02_campaign-module-format
+- Modified: 2026-12-06
+- Do: The campaign is content; where the table is in it is state, kept in the session as the encounter and the bestiary are (docs/backend/sessions.md).
+  - **`campaign` operations:**
+    - `start`: a campaign from an enabled module.
+    - `view`: the current chapter with its read-aloud text, cues, NPCs, encounters, loot, and the exits open now.
+    - `move`: to an open exit, or to any chapter with `jump`, which the log records.
+    - `flag`: set or clear a campaign flag ("prisoner_freed").
+    - `cue`: mark a cue given or a clue found.
+    - `note`: the GM's session note.
+  - **Session state:** `campaign` (the campaign ref, the current chapter, chapters visited, flags, cues marked, notes) is a `sessionStateAdapters` entry, so the campaign replays and exports with the session.
+  - **Both cores:** Python reference and Go; `campaign.json` vectors; the MCP tool from the contract.
+- Keys: the `campaign` command; the session's `campaign`
+- Files: ~12 (backend/contract/campaign.json, backend/contract/common.json, backend/internal/campaign/, backend/core/core.go, session.go and its test, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/campaign.json, docs/backend/sessions.md, docs/backend/campaigns.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
+- See: docs/modules/campaigns.md, backend/internal/encounter
+- Done when: a vector starts the example campaign, moves through an exit that a flag opens, is refused an exit whose condition fails, jumps, and marks cues; a session with those steps replays to the same campaign state.

@@ -1,0 +1,13 @@
+#### BE_S30_01_game-log The game log: a readable line for every roll and step (backend)
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-06
+- Do: D&D Beyond's game log shows every roll from a sheet, a stat block, or the map to the whole table. Here every step is in the session log, but as command input and result, which no person reads.
+  - **`session log`:** each step as a log entry with who acted, what (an attack, a check, a cast, a move in the campaign), the dice and the target, and the outcome, as words from the locale catalogs; the entries come from the steps, so the log adds no state.
+  - **Filters:** by actor, by kind, by the last n.
+  - Rooms (S10) then carry the same entries to the table.
+- Keys: the `log` operation of `session`; `common.json#/definitions/log_entry`
+- Files: ~10 (backend/contract/session.json, common.json, backend/core/session_log.go and its test, ruleset/tests/vectors/session_log.json, docs/backend/sessions.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
+- See: docs/backend/sessions.md
+- Done when: a session with an attack, a skill check, a cast, and an encounter turn gives one entry each with its roll and outcome, the same in every transport.
