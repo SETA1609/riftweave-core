@@ -22,7 +22,7 @@ function check(draft: Draft) {
   const done: Record<string, boolean> = { name: !!draft.name, sex: !!draft.sex, race: !!draft.race };
   done['review'] = done['name'] && done['sex'] && done['race'];
   const steps = FLOW.map(({ step }) => ({ step, status: done[step] ? 'done' : 'todo', messages: done[step] || step === 'review' ? [] : [`${step} is needed`] }));
-  return { complete: done['review'], problems: [], steps, next: steps.find((one) => one.status !== 'done')?.step ?? null, points_left: 10, attributes: { str: 4 }, skills: {}, derived: { hp: 20 } };
+  return { complete: done['review'], problems: [], steps, next: steps.find((one) => one.status !== 'done')?.step ?? null, points_left: 10, attributes: { str: 6 + (draft.points?.['str'] ?? 0) }, skills: {}, derived: { hp: 20 } };
 }
 
 const RULES = {
@@ -96,5 +96,24 @@ describe('the creation flow', () => {
     ask.confirm = () => true;
     await page.discard();
     expect([page.draft().name, await store.draft()]).toEqual([undefined, undefined]);
+  });
+
+  it('shows an attribute as the sheet has it, with the race and traits, while the limits read the base', async () => {
+    const page = await opened();
+    await page.spend('str', 2);
+    expect(page.base('str')).toBe(6);
+    expect(page.total('str')).toBe(8);
+  });
+
+  it('draws a tab per group on a wide screen and one per step on a phone', async () => {
+    const page = await opened();
+    page.wide.set(true);
+    expect(page.progress().map((one) => one.key)).toEqual(['name', 'race', 'review']);
+    await page.change({ name: 'Brunna' });
+    await page.change({ sex: 'female' });
+    expect(page.progress()[0].status).toBe('done');
+    expect(page.railOpen()).toBe('name');
+    page.wide.set(false);
+    expect(page.progress().map((one) => one.key)).toEqual(['name', 'sex', 'race', 'review']);
   });
 });
