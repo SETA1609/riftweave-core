@@ -3,7 +3,7 @@
     @for (step of steps(); track step.key; let number = $index) {
       <li>
         <button type="button" [attr.data-status]="step.status" [attr.aria-current]="step.key === open() ? 'step' : null" [disabled]="step.status !== status.Done && step.key !== open()" (click)="choose(step)">
-          <span class="mark" aria-hidden="true">{{ step.status === status.Done ? '✓' : step.status === status.Problems ? '!' : number + 1 }}</span>
+          <span class="mark" aria-hidden="true">{{ step.status === status.Done ? '✓' : step.status === status.Problems ? '!' : '' }} {{ number < 9 ? '0' : '' }}{{ number + 1 }}</span>
           <span class="name">{{ step.label }}</span>
         </button>
       </li>

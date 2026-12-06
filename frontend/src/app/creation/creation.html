@@ -8,7 +8,7 @@
     </div>
   </rw-card>
 } @else if (rules() && check()) {
-  <rw-step-progress [steps]="progress()" [open]="open()" [label]="'creation.steps' | t" (pick)="go($event)" />
+  <rw-step-progress [steps]="progress()" [open]="railOpen()" [label]="'creation.steps' | t" (pick)="go($event)" />
   <div class="screen">
     <div class="main">
       @for (key of shown(); track key) {
@@ -34,7 +34,7 @@
               <p data-points-left>{{ 'creation.points_left' | t: { points: check()!.points_left } }}</p>
               <div class="steppers">
                 @for (ability of rules()!.abilities; track ability) {
-                  <rw-point-stepper [label]="'abbr.' + ability | t" [value]="base(ability)" [canAdd]="canAdd(ability)" [canRemove]="canRemove(ability)" (add)="spend(ability, 1)" (remove)="spend(ability, -1)" />
+                  <rw-point-stepper [label]="'abbr.' + ability | t" [value]="total(ability)" [canAdd]="canAdd(ability)" [canRemove]="canRemove(ability)" (add)="spend(ability, 1)" (remove)="spend(ability, -1)" />
                 }
               </div>
             }

@@ -1,5 +1,10 @@
 {
   "steps": "Steps",
+  "group_who": "Identity",
+  "group_origin": "Origin",
+  "group_abilities": "Abilities",
+  "group_perks": "Starting perk",
+  "group_review": "Review",
   "step_name": "Name",
   "step_sex": "Sex",
   "step_race": "Race",

@@ -11,7 +11,7 @@ import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
 import { KeyValueList } from '../ui/key-value-list';
 import { PointStepper } from '../ui/point-stepper';
-import { StepProgress, type ProgressStep } from '../ui/step-progress';
+import { STEP_STATUS, StepProgress, type ProgressStep } from '../ui/step-progress';
 import { TextField } from '../ui/text-field';
 import { ask } from '../unsaved-work-guard';
 import { ChoiceList, type Choice } from './choice-list';
@@ -61,7 +61,18 @@ export class Creation {
   readonly shown = computed(() => shownSteps(this.rules()?.flow ?? [], this.open(), this.wide()));
   readonly messages = computed(() => this.check()?.steps.filter((one) => this.shown().includes(one.step)).flatMap((one) => one.messages) ?? []);
   readonly canNext = computed(() => !this.messages().length && stepAfter(this.rules()?.flow ?? [], this.shown(), null) !== undefined);
-  readonly progress = computed<ProgressStep[]>(() => this.check()?.steps.map((one) => ({ key: one.step, label: this.i18n.translate(`creation.step_${one.step}`), status: one.status })) ?? []);
+  /** The rail: a group's steps as one tab on a wide screen (they show on one page), every step on a phone. */
+  readonly progress = computed<ProgressStep[]>(() => {
+    const steps = this.check()?.steps ?? [];
+    if (!this.wide()) return steps.map((one) => ({ key: one.step, label: this.i18n.translate(`creation.step_${one.step}`), status: one.status }));
+    const flow = this.rules()?.flow ?? [];
+    return flow.filter((one, at) => flow.findIndex((other) => other.group === one.group) === at).map((first) => {
+      const mine = steps.filter((one) => flow.find((other) => other.step === one.step)?.group === first.group);
+      const status = mine.some((one) => one.status === STEP_STATUS.Problems) ? STEP_STATUS.Problems : mine.every((one) => one.status === STEP_STATUS.Done) ? STEP_STATUS.Done : STEP_STATUS.Todo;
+      return { key: first.step, label: this.i18n.translate(`creation.group_${first.group}`), status };
+    });
+  });
+  readonly railOpen = computed(() => (this.wide() ? this.shown()[0] : this.open()));
   readonly sexes = computed<Choice[]>(() => this.rules()?.creation.sexes ?? []);
   readonly races = computed(() => this.choices(this.rules()?.races.map((one) => ({ ref: one.race, label: one.label })), COLLECTION.Races));
   readonly backgrounds = computed(() => this.choices(this.rules()?.backgrounds.map((one) => ({ ref: one.background, label: one.label })), COLLECTION.Backgrounds));
@@ -144,6 +155,10 @@ export class Creation {
 
   base(ability: string): number {
     return (this.rules()?.creation.attribute_start ?? 0) + this.points(ability);
+  }
+
+  total(ability: string): number {
+    return this.check()?.attributes[ability] ?? this.base(ability);
   }
 
   canAdd(ability: string): boolean {

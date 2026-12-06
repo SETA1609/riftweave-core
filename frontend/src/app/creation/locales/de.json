@@ -1,5 +1,10 @@
 {
   "steps": "Schritte",
+  "group_who": "Identität",
+  "group_origin": "Herkunft",
+  "group_abilities": "Fähigkeiten",
+  "group_perks": "Startvorteil",
+  "group_review": "Überblick",
   "step_name": "Name",
   "step_sex": "Geschlecht",
   "step_race": "Volk",
