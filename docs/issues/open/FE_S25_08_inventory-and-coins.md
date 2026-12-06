@@ -1,0 +1,17 @@
+#### FE_S25_08_inventory-and-coins Inventory, equipment, and coins on the sheet (frontend)
+- Status: todo
+- Priority: high
+- Needs: FE_S25_07_current-character-profile-page
+- Modified: 2026-12-06
+- Do: D&D Beyond's sheet manages a character's equipment and money. The stored actor already holds `inventory`, `equipped`, and `coins`, but no page lets a player change them.
+  - **On the sheet of the current character:**
+    - the inventory with weight and carry capacity from `derived`;
+    - equip and unequip into the loadout slots, so the attack form uses the loadout;
+    - add an item from the compendium;
+    - drop or sell one with `economy`;
+    - coins with buy and sell.
+  - Every change is a session step when a game is in play, and a new revision of the character otherwise.
+- Keys: the sheet's inventory panel
+- Files: ~10 (frontend/src/app/play-sheet/ inventory components and specs, api.ts, locales, frontend/e2e/inventory.spec.ts, docs/backend/frontend.md)
+- See: docs/core/economy.md, backend/contract/common.json (stored_actor)
+- Done when: a Playwright spec adds a sword from the compendium, equips it and sees the attack form use it, sells a potion for coins, goes over carry capacity and sees it flagged, and finds it all after a reload.

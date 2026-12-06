@@ -1,0 +1,12 @@
+#### BE_S29_07_homebrew-author-and-module-files Homebrew items, perks, races, and backgrounds, checked and packed as a module file (backend)
+- Status: todo
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-06
+- Do: D&D Beyond lets a player create homebrew of every kind, keep a collection, and share it with a campaign. Here `author` checks spells only, and custom monsters are S20's.
+  - **`author` kinds:** `item`, `perk`, `race`, and `background`, beside `spell`, each checked as validate.py checks a core row (schema, refs, the 2NF gate, a perk's prerequisites), with the message naming the field.
+  - **A homebrew collection is a module:** `author export` packs chosen custom rows into a module file (the file envelope's new kind `module`, a manifest and its data), and importing one enables it as a module, so the table that loads it gets the same content.
+- Keys: `author` kinds; the `module` file kind
+- Files: ~12 (backend/contract/author.json, file.json, backend/core/author.go and its test, backend/cmd/riftweave/files/, ruleset/scripts/author_reference.py, ruleset/tests/vectors/author.json, docs/backend/authoring.md, docs/backend/files.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
+- See: docs/backend/authoring.md, docs/backend/files.md
+- Done when: vectors check a valid and a refused row of each new kind; a module file of two custom rows exports, imports, and loads, in Python and Go.
