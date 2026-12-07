@@ -1,5 +1,6 @@
 #### FE_S25_05_creation-flow-page Character creation as a step-by-step flow (frontend)
-- Status: review
+- Status: done
+- Merged: #541, 2026-12-07
 - Priority: high
 - Needs: BE_S25_03_creation-flow-steps, FE_S08_12_back-on-every-screen, FE_S27_04_character-summary-store
 - Modified: 2026-11-24
