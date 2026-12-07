@@ -1,0 +1,13 @@
+#### FE_S25_12_drop-stamina-from-the-web-app The web app has no stamina pool, as a table plays turns (frontend)
+- Status: todo
+- Priority: low
+- Needs: FE_S25_05_creation-flow-page
+- Modified: 2026-12-07
+- Do: Owner request, 2026-12-07: stamina (`sp`) is for real-time games; the web app does not show it. FE_S25_05 drops it from the play sheet. This issue drops the rest.
+  - **The encounter tracker** (`encounter.ts`, `encounter.html`): the `sp` column and the `sp` field of a combatant, and the `sp` it reads from `resources` and `derived`.
+  - **Any other page** that lists `sp` or "stamina" ([U] which: the bestiary sheet and the quick sheet read `derived` whole); show the pools a table plays (hp, mp, ap).
+  - The core keeps `sp` in `derived` and in a stored actor (its commands still use it); only the pages stop showing and sending it.
+- Keys: the encounter route, the bestiary, the quick sheet
+- Files: ~8 (frontend/src/app/encounter/encounter.ts, .html, its spec, frontend/src/app/bestiary/, frontend/src/locales/, docs/backend/frontend.md)
+- See: frontend/src/app/play-sheet/play-sheet.ts, docs/core/derived.md
+- Done when: no page of the web app shows or sends `sp`, and the encounter spec adds a combatant and tracks hp, mp, and ap only.
