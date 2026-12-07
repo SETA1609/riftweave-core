@@ -3,6 +3,7 @@ import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../i18n';
 import { TranslatePipe } from '../translate-pipe';
+import { SelectCard } from '../ui/select-card';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -12,7 +13,7 @@ export type Choice = { key: string; label: string; description?: string; collect
 export const COMPENDIUM = '/play/compendium';
 
 @Component({
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, SelectCard, TranslatePipe],
   selector: 'rw-choice-list',
   styleUrl: './choice-list.css',
   templateUrl: './choice-list.html',

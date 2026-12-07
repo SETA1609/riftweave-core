@@ -12,8 +12,7 @@
   <div class="screen">
     <div class="main">
       @for (key of shown(); track key) {
-        <section>
-          <h3>{{ 'creation.step_' + key | t }}</h3>
+        <rw-panel [heading]="'creation.step_' + key | t">
           @switch (key) {
             @case (step.Name) {
               <rw-text-field [label]="'creation.name' | t" [value]="draft().name ?? ''" (valueChange)="change({ name: $event })" />
@@ -49,7 +48,7 @@
               <button type="button" class="btn btn-primary" [disabled]="!check()!.complete" (click)="finish()">{{ 'creation.finish' | t }}</button>
             }
           }
-        </section>
+        </rw-panel>
       }
       @for (message of messages(); track message) {
         <p class="problem">{{ message }}</p>
@@ -66,8 +65,8 @@
       </div>
     </div>
     <aside>
-      <rw-card [title]="'creation.attributes' | t"><rw-key-value-list [entries]="check()!.attributes" /></rw-card>
-      <rw-card [title]="'creation.derived' | t"><rw-key-value-list [entries]="check()!.derived" /></rw-card>
+      <rw-panel [heading]="'creation.attributes' | t"><rw-stat-grid [entries]="attributeLabels()" /></rw-panel>
+      <rw-panel [heading]="'creation.derived' | t"><rw-stat-grid [entries]="check()!.derived" /></rw-panel>
       <details>
         <summary>{{ 'creation.skills' | t }}</summary>
         <rw-key-value-list [entries]="sheetSkills()" />

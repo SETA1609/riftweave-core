@@ -9,8 +9,10 @@ import { Saves } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
+import { Panel } from '../ui/panel';
 import { KeyValueList } from '../ui/key-value-list';
 import { PointStepper } from '../ui/point-stepper';
+import { StatGrid } from '../ui/stat-grid';
 import { STEP_STATUS, StepProgress, type ProgressStep } from '../ui/step-progress';
 import { TextField } from '../ui/text-field';
 import { ask } from '../unsaved-work-guard';
@@ -32,7 +34,7 @@ function keyOf(ref: string): string {
 }
 
 @Component({
-  imports: [Alert, Card, ChoiceList, KeyValueList, PointStepper, StepProgress, TextField, TranslatePipe],
+  imports: [Alert, Card, ChoiceList, KeyValueList, Panel, PointStepper, StatGrid, StepProgress, TextField, TranslatePipe],
   selector: 'rw-creation',
   styleUrl: './creation.css',
   templateUrl: './creation.html',
@@ -91,6 +93,7 @@ export class Creation {
       [this.i18n.translate('creation.step_perks')]: named(draft.perks ?? []),
     };
   });
+  readonly attributeLabels = computed(() => Object.fromEntries(Object.entries(this.check()?.attributes ?? {}).map(([ability, value]) => [this.i18n.translate(`abbr.${ability}`), value])));
   readonly sheetSkills = computed(() => Object.fromEntries(Object.entries(this.check()?.skills ?? {}).map(([ref, value]) => [keyOf(ref), value])));
 
   readonly ready: Promise<void>;

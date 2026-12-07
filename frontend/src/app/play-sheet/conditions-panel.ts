@@ -6,6 +6,7 @@ import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
 import { SelectField, type Option } from '../ui/select-field';
+import { ConditionNamePipe } from './condition-name';
 
 export const CONDITIONS_COMMAND = 'conditions';
 export const CONDITION_PREFIX = 'core:condition/';
@@ -39,7 +40,7 @@ export function removeStep(key: string): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, SelectField, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, SelectField, TranslatePipe],
   selector: 'rw-conditions-panel',
   styleUrl: './conditions-panel.css',
   templateUrl: './conditions-panel.html',

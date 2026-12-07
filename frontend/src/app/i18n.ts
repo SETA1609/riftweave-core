@@ -90,6 +90,11 @@ export class I18n {
     for (const [language, words] of Object.entries(bundles)) this.instance.addResourceBundle(language, NAMESPACE, { [area]: words }, true, true);
   }
 
+  /** A name from a locale key, or `fallback` when the language has none (a module's own condition). */
+  translateOr(key: string, fallback: string): string {
+    return this.instance.exists(key, { lng: this.language() }) ? this.translate(key) : fallback;
+  }
+
   translate(key: string, values: Values = {}): string {
     return this.instance.t(key, { ...values, lng: this.language() }) as string;
   }

@@ -10,17 +10,21 @@ import { Card } from '../ui/card';
 import { KeyValueList } from '../ui/key-value-list';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
+import actions from '../../../../ruleset/data/actions/core.json';
 import rules from '../../../../ruleset/data/rest/core.json';
 import { ConditionsPanel } from './conditions-panel';
 import { Spellbook } from './spellbook';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
+import { ConditionNamePipe } from './condition-name';
 
 export const COMMAND = { Derived: 'derived', Rest: 'rest', Consume: 'consume' } as const;
 export const POOLS = ['hp', 'mp', 'sp', 'ap'] as const;
 export const DURATIONS = ['turns', 'uses', 'while_equipped', 'while_applied', 'permanent'] as const;
 export const FOOD = 'food';
+const SECONDS_LEFT = 'seconds_left';
+const TURNS_LEFT = 'turns_left';
 
 type Pool = (typeof POOLS)[number];
 type Pools = Partial<Record<Pool, number>>;
@@ -47,12 +51,19 @@ export function restStep(occasion: string, durations: Readonly<Record<string, st
   return step(COMMAND.Rest, { occasion, ...(conditions.length ? { conditions } : {}), ...(meal ? { meal } : {}) });
 }
 
-export function consumeStep(item: string, seconds: number): SessionStep {
-  return step(COMMAND.Consume, { events: [{ item }, ...(seconds > 0 ? [{ advance: seconds }] : [])] });
+export function consumeStep(item: string, turns: number): SessionStep {
+  return step(COMMAND.Consume, { events: [{ item }, ...(turns > 0 ? [{ turns }] : [])] });
+}
+
+/** An answer for a table: the core counts an effect's time in seconds for real-time clients, the sheet shows it in turns. */
+export function inTurns(answer: unknown): unknown {
+  if (Array.isArray(answer)) return answer.map(inTurns);
+  if (typeof answer !== 'object' || answer === null) return answer;
+  return Object.fromEntries(Object.entries(answer).map(([key, value]) => (key === SECONDS_LEFT && typeof value === 'number' ? [TURNS_LEFT, Math.ceil(value / actions.seconds_per_turn)] : [key, inTurns(value)])));
 }
 
 @Component({
-  imports: [Alert, Card, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -66,7 +77,7 @@ export class PlaySheet {
   readonly occasion = signal(rules.rest[0].key);
   readonly meal = signal('');
   readonly item = signal('');
-  readonly seconds = signal(0);
+  readonly turns = signal(0);
   readonly durations = signal<Readonly<Record<string, string>>>({});
   readonly result = signal<Record<string, unknown> | null>(null);
   readonly error = signal('');
@@ -136,7 +147,7 @@ export class PlaySheet {
   }
 
   async use(): Promise<void> {
-    await this.play(consumeStep(this.item(), this.seconds()));
+    await this.play(consumeStep(this.item(), this.turns()));
   }
 
   async play(next: SessionStep): Promise<void> {
@@ -147,7 +158,7 @@ export class PlaySheet {
     await this.attempt(async () => {
       const answer = await this.api.step(session, next);
       await this.saves.record(answer.session);
-      this.result.set(answer.result as Record<string, unknown>);
+      this.result.set(inTurns(answer.result) as Record<string, unknown>);
     });
     this.busy.set(false);
   }
