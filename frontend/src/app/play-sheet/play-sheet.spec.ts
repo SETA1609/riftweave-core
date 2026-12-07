@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from '../api';
 import { SAVE_STORE, Saves, memoryStore } from '../saves';
-import { PlaySheet, consumeStep, restStep } from './play-sheet';
+import { PlaySheet, consumeStep, inTurns, restStep } from './play-sheet';
 
 const actor = {
   attributes: { end: 6 }, level: 1, skills: {},
@@ -21,9 +21,15 @@ describe('the steps of the play sheet', () => {
     expect(restStep('short_rest', {}, 'bread')).toEqual({ command: 'rest', input: { occasion: 'short_rest', meal: 'bread' } });
   });
 
-  it('use an item, then let the given seconds pass', () => {
+  it('use an item, then let the given turns pass', () => {
     expect(consumeStep('potion_minor_healing', 0)).toEqual({ command: 'consume', input: { events: [{ item: 'potion_minor_healing' }] } });
-    expect(consumeStep('bread', 30)).toEqual({ command: 'consume', input: { events: [{ item: 'bread' }, { advance: 30 }] } });
+    expect(consumeStep('bread', 6)).toEqual({ command: 'consume', input: { events: [{ item: 'bread' }, { turns: 6 }] } });
+  });
+});
+
+describe('turns only', () => {
+  it('shows an effect\'s time left in turns, whatever its depth', () => {
+    expect(inTurns({ ticks: [{ pool: 'hp', seconds_left: 12 }], modifiers: [{ seconds_left: 5 }], hp: 3 })).toEqual({ ticks: [{ pool: 'hp', turns_left: 3 }], modifiers: [{ turns_left: 1 }], hp: 3 });
   });
 });
 
