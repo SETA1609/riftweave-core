@@ -1,5 +1,6 @@
 #### BE_S09_05_spell-cards-print Spell cards, and custom spells printed as cards (backend)
-- Status: review
+- Status: done
+- Merged: #544, 2026-12-07
 - Priority: low
 - Needs: APP-10, BE_S09_01_spell-author-wasm, BE_S09_03_print-character-cli
 - Was: APP-40, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S09_06_spell-cards-page`
