@@ -64,7 +64,9 @@ describe('the play sheet', () => {
   it('shows each pool against the core\'s maximum, without saving the derived step', async () => {
     const { element, saves } = await opened();
     expect(element.querySelector('[data-pool="hp"]')!.textContent).toContain('20 / 59');
-    expect(element.querySelector('[data-pool="sp"]')!.textContent).toContain('3 / 57');
+    expect(element.querySelector('[data-pool="sp"]')).toBeNull();
+    expect(element.querySelector('[data-pool="mp"]')!.textContent).toContain('10 / 46');
+    expect(element.querySelector('[data-pool="hp"]')!.getAttribute('data-tone')).toBe('health');
     expect(saves.current()!.session.log).toHaveLength(0);
     expect(element.textContent).toContain('shortsword');
   });
