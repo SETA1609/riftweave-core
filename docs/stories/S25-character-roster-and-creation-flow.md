@@ -18,6 +18,9 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S25_06_character-roster-page` | FE | The character roster: saved characters tracked like the bestiary (frontend) | — | BE_S25_04_current-character-profile, FE_S27_04_character-summary-store, FE_S08_20_expandable-entity-card |
 | `FE_S25_07_current-character-profile-page` | FE | Play as the current character (frontend) | — | BE_S25_04_current-character-profile, FE_S25_06_character-roster-page |
 | `FE_S25_08_inventory-and-coins` | FE | Inventory, equipment, and coins on the sheet (frontend) | — | FE_S25_07_current-character-profile-page |
+| `FE_S25_09_adopt-creator-components` | FE | Use the creator's shared components in the bestiary, the sheet, and the roster (frontend) | — | FE_S25_05_creation-flow-page |
+| `BE_S25_10_session-derived-with-creation-perks` | BE | A session's `derived` counts a creation perk's modifiers, like the check and the stored resources (backend) | — | BE_S25_03_creation-flow-steps |
+| `FE_S25_11_turns-only-in-the-web-app` | FE | The web app shows turns, never seconds (frontend) | — | FE_S25_05_creation-flow-page |
 
 **GitHub:** story [#492](https://github.com/SETA1609/riftweave-core/issues/492); tasks [`PO_S25_01_file-character-roster-issues` #485](https://github.com/SETA1609/riftweave-core/issues/485), [`GD_S25_02_sex-and-starting-perks` #486](https://github.com/SETA1609/riftweave-core/issues/486), [`BE_S25_03_creation-flow-steps` #487](https://github.com/SETA1609/riftweave-core/issues/487), [`BE_S25_04_current-character-profile` #488](https://github.com/SETA1609/riftweave-core/issues/488), [`FE_S25_05_creation-flow-page` #489](https://github.com/SETA1609/riftweave-core/issues/489), [`FE_S25_06_character-roster-page` #490](https://github.com/SETA1609/riftweave-core/issues/490), [`FE_S25_07_current-character-profile-page` #491](https://github.com/SETA1609/riftweave-core/issues/491).
 

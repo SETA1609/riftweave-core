@@ -6,7 +6,7 @@ Modified: 2026-12-04
 
 - **The pools** are the stored actor's `resources`. Their maxima come from a `derived` step sent through the session, so the actor's perks and templates count ([sessions.md](../../../../docs/backend/sessions.md#what-the-actor-brings-to-a-step-app-13)). The session it answers with is dropped: reading a maximum is not a step of the game.
 - **Rest** is a `rest` step. The occasions and their names are the rows of `ruleset/data/rest/core.json`. A stored condition has a key and stacks but no duration, which `rest` needs to clear it, so the player says how long each held one lasts; a condition left blank is not sent and stays. The meal is a consumable of type `food`, or none.
-- **Use an item** is a `consume` step: the item, and the seconds that pass after it, as two events of one call. The session keeps no running effects between steps, so an effect over time runs for the seconds given here. [A] The step does not take the item out of the inventory, because `consume` does not.
+- **Use an item** is a `consume` step: the item, and the turns that pass after it, as two events of one call. The session keeps no running effects between steps, so an effect over time runs for the turns given here. The sheet counts turns only: a `seconds_left` in an answer is shown as `turns_left` (`ceil(seconds / seconds_per_turn)`), since seconds are for real-time clients. [A] The step does not take the item out of the inventory, because `consume` does not.
 - **Saving:** each `rest` and `consume` step is written to the save before the page shows its result (`Saves.record`), so a reload resumes it and a replay rebuilds the actor.
 - **A refusal** is the core's message, as it wrote it.
 - **With no game in play** the page links to character creation.

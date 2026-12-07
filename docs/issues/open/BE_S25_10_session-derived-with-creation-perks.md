@@ -1,0 +1,13 @@
+#### BE_S25_10_session-derived-with-creation-perks A session's `derived` counts a creation perk's modifiers, like the check and the stored resources (backend)
+- Status: todo
+- Priority: high
+- Needs: BE_S25_03_creation-flow-steps
+- Modified: 2026-12-07
+- Do: Owner report, 2026-12-07: the play sheet of a saved character shows `hp 57 / 40`: the current value is above the maximum. [V 2026-12-07, run against the dev API] A human with the creation perk `core:feature/gifted` (+1 to every attribute): `creation` `check` gives `derived` hp 83, mp 42, sp 52, and `finish` stores `resources` hp 83, mp 42, sp 52; a session started from that actor answers `derived` with hp 75, mp 34, sp 47. Without a creation perk they agree (75, 34, 47, 4).
+  - **Find the cause:** the stored actor keeps the attributes before the perks' modifiers and lists the perks, "a session emits them again" (docs/backend/creation.md#what-a-check-shows-and-what-a-finish-stores), but the session's actor has `modifiers: []` and the `derived` step does not apply the perks' modifiers. [U] which side is wrong: `derived` in a session, or `finish` storing the sheet's `derived` as `resources`.
+  - **Fix it so one rule holds:** a stored character's `resources` never pass the `derived` maximum a session reports, for a creation perk, a racial trait, and a starting perk; the check, the finish, and the session agree.
+  - Add a vector with `gifted`, and the same for a racial trait.
+- Keys: `creation`, `session`, `derived`
+- Files: ~6 (backend/internal/creation/creation.go, backend/internal/session/*.go, ruleset/tests/vectors/, docs/backend/creation.md, docs/backend/sessions.md, changes/)
+- See: docs/backend/creation.md, docs/backend/sessions.md
+- Done when: a vector finishes a draft with `gifted`, starts a session, and finds each `resources` pool at most the session's `derived` maximum, and equal to it at the start.

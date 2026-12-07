@@ -1,0 +1,14 @@
+#### FE_S25_09_adopt-creator-components Use the creator's shared components in the bestiary, the sheet, and the roster (frontend)
+- Status: todo
+- Priority: low
+- Needs: FE_S25_05_creation-flow-page
+- Modified: 2026-12-07
+- Do: Owner request, 2026-12-07: the components made for the creator are for reuse. FE_S25_05 adds `rw-panel`, `rw-stat-tile`, `rw-stat-grid`, `rw-select-card`, and restyles `rw-step-progress` and `rw-point-stepper`; this issue moves the other pages onto them.
+  - **Bestiary and play sheet:** the stat blocks that show numbers in `rw-key-value-list` (`bestiary.html`, `sheet.html`, `play-sheet.html`) use `rw-stat-grid`; `rw-key-value-list` stays for text and nested values.
+  - **Panels:** a block of a page that repeats the creator's surface (rounded, heading, padding) uses `rw-panel` instead of its own CSS.
+  - **Roster (FE_S25_06):** a character card is built on `rw-select-card` or `rw-entity-card`, whichever its issue settles; do not copy the card CSS.
+  - No new look: only the replacement; a page whose numbers are text stays as it is.
+- Keys: the shared components in `frontend/src/app/ui/`
+- Files: ~10 (frontend/src/app/bestiary/bestiary.html, frontend/src/app/sheet.html, frontend/src/app/play-sheet/play-sheet.html, their specs, docs/backend/frontend.md)
+- See: frontend/src/app/ui/stat-grid.md, frontend/src/app/ui/panel.md, frontend/src/app/ui/select-card.md
+- Done when: no page lists numbers in a `rw-key-value-list` where `rw-stat-grid` fits, and the specs of the changed pages pass.
