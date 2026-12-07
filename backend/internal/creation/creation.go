@@ -582,7 +582,7 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 	}
 
 	var storedAttributes, attributes map[string]int64 = map[string]int64{}, map[string]int64{}
-	var sheet actor.Attributes
+	var sheet, rawSheet actor.Attributes
 	for index := actor.Ability(0); index < actor.AbilityCount; index++ {
 		var key string = index.String()
 		storedAttributes[key] = base[key] + raceModifiers[key]
@@ -590,6 +590,7 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 			return Check{}, storedParts{}, err
 		}
 		sheet = sheet.With(index, attributes[key])
+		rawSheet = rawSheet.With(index, storedAttributes[key])
 	}
 	if inRange {
 		underMinimum(attributes, creation.AttributeMinimum, &problems)
@@ -609,7 +610,7 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 		skills[skill.Key] = start + bonuses[skill.Key]
 	}
 	var level int64 = ruleset.Progression.StartLevel
-	stats, err := derived.Run(ruleset, derived.Input{Actor: actor.Actor{Attributes: sheet, Level: &level}, Modifiers: modifiers})
+	stats, err := derived.Run(ruleset, derived.Input{Actor: actor.Actor{Attributes: rawSheet, Level: &level}, Modifiers: modifiers})
 	if err != nil {
 		return Check{}, storedParts{}, err
 	}
