@@ -1,17 +1,17 @@
 // The app's own text in English, German, and Spanish (FE_S11_01, docs/backend/frontend.md#languages):
-// every key of en.json is in every locale, every menu entry has a key, no template keeps a literal
-// string, and switching the language re-renders a screen without a reload.
+// one locale folder per area with the same keys in every language (FE_S11_08), every area a file
+// reads is shared or registered by its page, every menu entry has a key, no template keeps a
+// literal string, and switching the language re-renders a screen without a reload.
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import tree from '../../../backend/contract/menu.json';
-import de from '../locales/de.json';
-import en from '../locales/en.json';
-import es from '../locales/es.json';
 import { routes } from './app.routes';
 import { AppContext, LANGUAGES, startLanguage } from './context';
-import { I18n } from './i18n';
+import { FileImport } from './file-import';
+import { I18n, SHARED_AREAS } from './i18n';
 import { SettingsScreens } from './settings-screens';
+import { Sheet } from './sheet';
 import { LanguageSelect } from './ui/language-select';
 import { MenuGrid } from './ui/menu-grid';
 
@@ -23,7 +23,7 @@ function keys(tree: Tree, prefix = ''): string[] {
 }
 
 /** The screens FE_S11_04_frontend-screen-strings moves to keys; until then they keep their English. */
-const PENDING = ['attack.html', 'character-list.html', 'file-import.html', 'playthrough.html', 'resolution.html', 'saved-games.html', 'sheet.html'];
+const PENDING: string[] = [];
 /** Words a template may show as they are: the name of the game. */
 const ALLOWED = ['Riftweave'];
 /** The attributes a person reads, which must be bound to a key, not written out. */
@@ -37,7 +37,42 @@ type FileSystem = {
 };
 const NODE_FS = 'node:fs';
 const fs = (await import(/* @vite-ignore */ NODE_FS)) as FileSystem;
-const APP = `${(globalThis as unknown as { process: { cwd(): string } }).process.cwd()}/src/app`;
+const SRC = `${(globalThis as unknown as { process: { cwd(): string } }).process.cwd()}/src`;
+const APP = `${SRC}/app`;
+const LOCALES = `${SRC}/locales`;
+/** The files every locale folder holds: one per offered language. */
+const LANGUAGE_FILES = LANGUAGES.map((language) => `${language.value}.json`).sort();
+
+/** Every locale folder, by its area: `src/locales/<area>/`, and a page's own `<page>/locales/`. */
+function localeFolders(): Map<string, string> {
+  const folders = new Map<string, string>();
+  for (const entry of fs.readdirSync(LOCALES, { withFileTypes: true })) {
+    if (entry.isDirectory()) folders.set(entry.name, `${LOCALES}/${entry.name}`);
+  }
+  const walk = (directory: string): void => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const path = `${directory}/${entry.name}`;
+      if (!entry.isDirectory()) continue;
+      if (entry.name === 'locales') folders.set(directory.slice(directory.lastIndexOf('/') + 1), path);
+      else walk(path);
+    }
+  };
+  walk(APP);
+  return folders;
+}
+
+function read(path: string): Tree {
+  return JSON.parse(fs.readFileSync(path, 'utf8')) as Tree;
+}
+
+/** The app's source files, templates and code, without the specs. */
+function sources(directory = APP): string[] {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) return sources(path);
+    return /\.(html|ts)$/.test(entry.name) && !entry.name.endsWith('.spec.ts') ? [path] : [];
+  });
+}
 
 function templates(directory = APP): string[] {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -60,15 +95,42 @@ function literals(template: string): string[] {
   return [...attributes, ...text.split(/\s+/)].map((word) => word.trim()).filter((word) => /\p{L}/u.test(word) && !ALLOWED.includes(word));
 }
 
-describe('the locale files', () => {
-  const source = keys(en);
+describe('the locale files (FE_S11_08)', () => {
+  const folders = localeFolders();
+  const en = (area: string) => read(`${folders.get(area)}/en.json`);
 
-  it.each([['de', de], ['es', es]])('give %s every key of en.json, and no other', (_, locale) => {
-    expect(keys(locale).sort()).toEqual([...source].sort());
+  it('hold one area each: no file sits at the top of src/locales', () => {
+    expect(fs.readdirSync(LOCALES, { withFileTypes: true }).filter((entry) => !entry.isDirectory()).map((entry) => entry.name)).toEqual([]);
+  });
+
+  it.each([...localeFolders()].map(([area, path]) => [area, path]))('%s has a file per language with the same keys', (_, path) => {
+    expect(fs.readdirSync(path, { withFileTypes: true }).map((entry) => entry.name).sort()).toEqual(LANGUAGE_FILES);
+    const source = keys(read(`${path}/en.json`)).sort();
+    for (const file of LANGUAGE_FILES) expect(keys(read(`${path}/${file}`)).sort(), file).toEqual(source);
+  });
+
+  it('keep the shared areas in src/locales, each loaded by i18n.ts', () => {
+    expect([...SHARED_AREAS].sort()).toEqual(['abbr', 'app', 'language', 'menu', 'modules', 'nav', 'network', 'screen', 'settings', 'theme']);
+    for (const area of SHARED_AREAS) expect(folders.get(area), area).toBe(`${LOCALES}/${area}`);
+  });
+
+  it('give every area a file reads to i18n.ts, or to the page that reads it, which registers it', () => {
+    const areas = [...folders.keys()];
+    const unregistered: string[] = [];
+    for (const path of sources()) {
+      const text = fs.readFileSync(path, 'utf8');
+      const owner = path.replace(/\.html$/, '.ts');
+      for (const area of areas) {
+        if (SHARED_AREAS.includes(area) || !new RegExp(`['\`]${area}\\.[a-z_.]+['\`]`).test(text)) continue;
+        if (!fs.readFileSync(owner, 'utf8').includes(`register('${area}'`)) unregistered.push(`${path.slice(APP.length + 1)}: ${area}`);
+      }
+    }
+    expect(unregistered).toEqual([]);
   });
 
   it('name every menu entry of backend/contract/menu.json', () => {
-    const missing = tree.entries.map((entry) => `menu.${entry.key}`).filter((key) => !source.includes(key));
+    const menu = keys(en('menu'));
+    const missing = tree.entries.map((entry) => entry.key).filter((key) => !menu.includes(key));
     expect(missing).toEqual([]);
   });
 
@@ -113,6 +175,17 @@ describe('the language', () => {
     expect(i18n.translate('menu.characters')).toBe('Characters');
   });
 
+  it("adds a page's area when the page registers it, in every language", () => {
+    const i18n = TestBed.inject(I18n);
+    const context = TestBed.inject(AppContext);
+    expect(i18n.translate('probe.hello')).toBe('probe.hello');
+    i18n.register('probe', { en: { hello: 'Hello' }, de: { hello: 'Hallo' }, es: { hello: 'Hola' } });
+    expect(i18n.translate('probe.hello')).toBe('Hello');
+    context.locale.set('de');
+    expect(i18n.translate('probe.hello')).toBe('Hallo');
+    expect(i18n.translate('menu.characters')).toBe('Charaktere');
+  });
+
   it('re-renders a screen and sets <html lang> when it changes, and keeps the choice', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const fixture = TestBed.createComponent(MenuGrid);
@@ -123,7 +196,7 @@ describe('the language', () => {
     TestBed.inject(AppContext).locale.set('es');
     await fixture.whenStable();
     expect(element.textContent).toContain('Creación de personaje');
-    expect(element.textContent).toContain('Volver');
+    expect(element.textContent).toContain('Partidas guardadas');
     expect(document.documentElement.lang).toBe('es');
     expect(localStorage.getItem('riftweave.locale')).toBe('es');
   });
@@ -159,3 +232,35 @@ describe('the language', () => {
     expect(text).toContain('Diesen Server verwenden');
   });
 });
+
+describe('the play and character screens (FE_S11_04)', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('re-render their own words when the language changes, and keep the game\'s abbreviations', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const fixture = TestBed.createComponent(Sheet);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Character sheet');
+    TestBed.inject(AppContext).locale.set('de');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(element.textContent).toContain('Charakterbogen');
+    expect(element.textContent).toContain('Werte berechnen');
+    expect(Array.from(element.querySelectorAll('.form-label')).map((label) => label.textContent!.trim())).toContain('str');
+  });
+
+  it('say a message already shown in the new language', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const fixture = TestBed.createComponent(FileImport);
+    fixture.componentInstance.notice.set({ key: 'import.character_imported', values: { label: 'mara' } });
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Imported a character file as the save "mara".');
+    TestBed.inject(AppContext).locale.set('es');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(element.textContent).toContain('Archivo de personaje importado como la partida «mara».');
+  });
+});
+

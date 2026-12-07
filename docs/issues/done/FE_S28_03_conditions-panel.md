@@ -1,0 +1,13 @@
+#### FE_S28_03_conditions-panel Conditions on the character in play, and their printed cards
+- Status: done
+- Merged: #538, 2026-12-04
+- Priority: medium
+- Needs: FE_S28_02_play-sheet-rest-consume
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: the frontend catches up with the backend. A panel on the play sheet that applies and removes conditions through `conditions` session steps, shows the flags and values the core returns, and prints a condition card (`print` with `condition`).
+  - **Design:** the "active status" panel of the character sheet mockups.
+  - Components from `frontend/src/app/ui/`, the design tokens, locales in en, de, and es, and a sibling `.md`. No rule in the page: every number comes from the response. What the mockup invents is left out (docs/design/README.md).
+- Keys: commands `conditions`, `print` (condition)
+- Files: ~9 (a conditions component × .ts/.html/.css/.md, its spec, the play sheet's template, files.ts, locales, frontend/e2e/play-sheet.spec.ts)
+- See: docs/design/mockups/character-sheet-desktop.png, docs/design/mockups/character-sheet-mobile.png, docs/core/modifier.md, backend/contract/conditions.json, docs/backend/print.md
+- Done when: a condition is applied and removed on a saved character, the values shown are the core's, its card opens to print, and the replay matches; the Vitest and Playwright specs pass over both transports.

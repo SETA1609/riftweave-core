@@ -1,0 +1,6 @@
+{
+  "collections": "Collections",
+  "entry": "Entry",
+  "close": "Close the entry",
+  "not_found": "That row is not in this collection, or the table was not shown it."
+}

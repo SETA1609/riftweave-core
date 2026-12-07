@@ -29,6 +29,7 @@ classDiagram
         enum changed_by
         string id
         string name
+        object portrait
         integer revision
     }
     class cost {
@@ -39,8 +40,10 @@ classDiagram
         ref background
         List~ref~ creation_perks
         string name
+        List~ref~ perks
         object points
         ref race
+        string sex
         List~ref~ tag_skills
     }
     class encounter {
@@ -80,6 +83,10 @@ classDiagram
         integer mp
         integer sp
     }
+    class profile {
+        string character_id
+        string selected_at
+    }
     class session {
         stored_actor actor
         object bestiary
@@ -111,6 +118,7 @@ classDiagram
         List~object~ modifiers
         object perks
         object resources
+        enum sex
         skills skills
         List~key~ spells
         List~key~ tags
@@ -503,11 +511,14 @@ classDiagram
         object creation
         List~object~ creation_perks
         object derived
+        List~object~ flow
         string name
+        enum next
         integer points_left
         List~object~ problems
         List~object~ races
         List~object~_or_object skills
+        List~object~ steps
     }
     class creation_draft
     class stored_actor

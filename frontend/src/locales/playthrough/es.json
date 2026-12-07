@@ -1,0 +1,9 @@
+{
+  "title": "Recorrido",
+  "run": "Ejecutar el recorrido",
+  "matches": "coincide con su vector",
+  "differs": "difiere de su vector",
+  "input_and_result": "entrada y resultado",
+  "replay_matches": "La repetición coincide con la sesión.",
+  "replay_differs": "La repetición no coincide con la sesión."
+}

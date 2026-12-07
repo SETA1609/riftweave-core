@@ -1,0 +1,19 @@
+#### BE_S24_16_command-and-cli-names Named constants for command names, operations, MCP methods, and CLI words
+- Status: done
+- Merged: #525, 2026-12-04
+- Priority: medium
+- Needs: QA_S24_12_string-literal-gate
+- Modified: 2026-12-02
+- Do: 108 uses in `core`, `mcp`, `cmd/riftweave` (with `characters` and `files`), and `cmd/riftweave-server` [V 2026-11-30].
+  - **Types:**
+    - `core.Command`, a named string type for the command names the code compares: `session_step`, `session_replay`, `session_dev`, `session_start`, `dev`, `export`, `import`, `print`, and the rest.
+    - The session and print operations.
+    - The MCP protocol methods (`initialize`, `ping`, `tools/list`, `tools/call`).
+    - The agent CLI's subcommands and flags (`--data`, `--dev`, `--enable-modules`, `help`).
+    - The file kinds: `character`, `session`, `settings`, `party`, `saved`, `sheet`, `monster`, `spell`.
+  - **Before BE_S24_06:** the dispatch tables of BE_S24_06 are then keyed by these constants.
+  - **The gate:** their lines leave `allow.txt`, and it is empty.
+- Keys: `core.Command` and the constants above
+- Files: ~16 (core/session.go, dev.go, print.go, author.go, a names file in core, mcp/mcp.go, cmd/riftweave/main.go, characters.go, files.go, settings.go, characters/characters.go, files/files.go, cmd/riftweave-server/main.go, openapi.go, backend/tools/literals/allow.txt, the decision, the changelog fragment)
+- See: AGENTS.md#code-dispatch-and-string-literals
+- Done when: the allow list is empty, so no non-test function outside the frozen terminal app compares, switches on, or looks up a string literal; every Go test passes.

@@ -10,31 +10,48 @@ import { MODULE_VERSIONS } from './settings-screens';
 
 /** The rules this build ships (angular.json `define`). */
 declare const RIFTWEAVE_RULES_VERSION: string;
+import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
 import { KeyValueList } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
+import { I18n } from './i18n';
+import de from '../locales/sheet/de.json';
+import en from '../locales/sheet/en.json';
+import es from '../locales/sheet/es.json';
 
 const KEYS = ['str', 'per', 'end', 'int', 'wil', 'agi', 'cha', 'lck'] as const;
 type Key = (typeof KEYS)[number];
 
 @Component({
   selector: 'rw-sheet',
-  imports: [JsonPipe, Alert, Card, KeyValueList, NumberField],
+  imports: [JsonPipe, Alert, Card, KeyValueList, NumberField, TranslatePipe],
   templateUrl: './sheet.html',
   styleUrl: './sheet.css',
 })
 export class Sheet {
+  constructor() {
+    inject(I18n).register('sheet', { en, de, es });
+  }
+
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   private readonly context = inject(AppContext);
   readonly keys = KEYS;
   readonly attributes = signal<Attributes>({ str: 6, per: 5, end: 6, int: 5, wil: 4, agi: 5, cha: 4, lck: 5 });
   readonly level = signal(1);
+  /** The form as it was when the page opened or a character was last created from it. */
+  private readonly kept = signal(JSON.stringify([this.attributes(), this.level()]));
+  /** Whether the form holds edits no character was created from (unsaved-work-guard.ts). */
+  readonly unsaved = computed(() => JSON.stringify([this.attributes(), this.level()]) !== this.kept());
   readonly stats = signal<Record<string, unknown> | null>(null);
   /** The game in play: the one just created, or the save a reload resumed. */
   readonly session = computed(() => this.saves.current()?.session ?? null);
   readonly error = signal('');
+
+  hasUnsavedWork(): boolean {
+    return this.unsaved();
+  }
 
   set(key: Key, value: number): void {
     this.attributes.update((current) => ({ ...current, [key]: value }));
@@ -48,6 +65,7 @@ export class Sheet {
     await this.run(async () => {
       const session = await this.api.startSession(await this.api.newCharacter(this.attributes()));
       await this.saves.begin(`Character ${new Date().toLocaleString()}`, session);
+      this.kept.set(JSON.stringify([this.attributes(), this.level()]));
     });
   }
 

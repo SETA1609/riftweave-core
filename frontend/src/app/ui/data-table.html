@@ -1,0 +1,49 @@
+<div class="filters">
+  <input type="search" class="form-control" data-filter="text" [attr.aria-label]="'table.search' | t" [placeholder]="'table.search' | t" [value]="filter().text" (input)="setText($any($event.target).value)" />
+</div>
+<div class="scroll">
+  <table class="table" [attr.aria-label]="caption() || null">
+    <thead>
+      <tr>
+        @for (column of columns(); track column.field) {
+          <th scope="col" [attr.aria-sort]="ariaSort(column.field)">
+            <button type="button" class="sort" (click)="sortBy(column.field)">{{ column.label }}</button>
+          </th>
+        }
+      </tr>
+      <tr class="filter-row">
+        @for (column of columns(); track column.field) {
+          <td>
+            @switch (kinds().get(column.field)) {
+              @case (kind.Choice) {
+                <select class="form-select" [attr.data-filter]="column.field" [attr.aria-label]="'table.filter_by' | t: { column: column.label }" (change)="setChoice(column.field, $any($event.target).value)">
+                  <option value=""></option>
+                  @for (choice of choices().get(column.field); track choice) {
+                    <option [value]="choice">{{ cellText(choice) }}</option>
+                  }
+                </select>
+              }
+              @case (kind.Number) {
+                <span class="range">
+                  <input type="number" class="form-control" [attr.data-filter-min]="column.field" [attr.aria-label]="'table.min' | t: { column: column.label }" [placeholder]="'table.min_short' | t" (input)="setBound('min', column.field, $any($event.target).value)" />
+                  <input type="number" class="form-control" [attr.data-filter-max]="column.field" [attr.aria-label]="'table.max' | t: { column: column.label }" [placeholder]="'table.max_short' | t" (input)="setBound('max', column.field, $any($event.target).value)" />
+                </span>
+              }
+            }
+          </td>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of shown(); track $index) {
+        <tr tabindex="0" (click)="open.emit(row)" (keydown)="key($event, row)">
+          @for (column of columns(); track column.field) {
+            <td>{{ cellText(valueAt(row, column.field)) }}</td>
+          }
+        </tr>
+      } @empty {
+        <tr class="empty"><td [attr.colspan]="columns().length">{{ 'table.no_rows' | t }}</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

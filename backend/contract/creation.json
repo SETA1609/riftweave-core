@@ -28,7 +28,7 @@
     "properties": {
       "creation": {
         "type": "object",
-        "description": "With rules: progression's creation numbers and tag_skills, before race traits and perks.",
+        "description": "With rules: progression's creation numbers, tag_skills, starting_perks, and the sexes, before race traits and perks.",
         "properties": {
           "attribute_start": {
             "type": "integer"
@@ -47,6 +47,28 @@
           },
           "tag_skills": {
             "type": "integer"
+          },
+          "starting_perks": {
+            "type": "integer"
+          },
+          "sexes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "label"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -55,9 +77,56 @@
           "attribute_points",
           "attribute_max",
           "creation_perks_max",
-          "tag_skills"
+          "tag_skills",
+          "starting_perks",
+          "sexes"
         ],
         "additionalProperties": false
+      },
+      "flow": {
+        "type": "array",
+        "description": "With rules: the creation steps in order (docs/backend/creation.md#the-flow): each step's key, its group, and the draft fields it sets.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "enum": [
+                "name",
+                "sex",
+                "race",
+                "background",
+                "creation_perks",
+                "attributes",
+                "tag_skills",
+                "perks",
+                "review"
+              ]
+            },
+            "group": {
+              "type": "string",
+              "enum": [
+                "who",
+                "origin",
+                "abilities",
+                "perks",
+                "review"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "step",
+            "group",
+            "fields"
+          ],
+          "additionalProperties": false
+        }
       },
       "abilities": {
         "type": "array",
@@ -216,11 +285,13 @@
               "type": "string",
               "enum": [
                 "name",
+                "sex",
                 "race",
-                "attributes",
                 "background",
                 "creation_perks",
-                "tag_skills"
+                "attributes",
+                "tag_skills",
+                "perks"
               ]
             },
             "message": {
@@ -233,7 +304,69 @@
           ],
           "additionalProperties": false
         },
-        "description": "With check: what each step still needs or gets wrong, in step order."
+        "description": "With check: what each step still needs or gets wrong, in flow order."
+      },
+      "steps": {
+        "type": "array",
+        "description": "With check: every flow step in order, with its status and its problems' messages.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "enum": [
+                "name",
+                "sex",
+                "race",
+                "background",
+                "creation_perks",
+                "attributes",
+                "tag_skills",
+                "perks",
+                "review"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "todo",
+                "problems",
+                "done"
+              ]
+            },
+            "messages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "step",
+            "status",
+            "messages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "name",
+          "sex",
+          "race",
+          "background",
+          "creation_perks",
+          "attributes",
+          "tag_skills",
+          "perks",
+          "review",
+          null
+        ],
+        "description": "With check: the first step that is not done, or null once every step is."
       },
       "points_left": {
         "type": "integer",

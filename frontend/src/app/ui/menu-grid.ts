@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../translate-pipe';
 import tree from '../../../../backend/contract/menu.json';
 
-export type MenuEntry = { readonly key: string; readonly parent: string; readonly label: string; readonly issue?: string; readonly apps?: readonly string[]; readonly issue_apps?: readonly string[] };
+export type MenuEntry = { readonly key: string; readonly parent: string; readonly label: string; readonly issue?: string; readonly apps?: readonly string[]; readonly nav?: boolean; readonly issue_apps?: readonly string[] };
 
 /** The entries this app shows: the CLI-only ones (Quit) are left out, and an issue pending only in
  * the CLI (`issue_apps` without web) does not hold an entry back here, as the CLI reads it. */
@@ -40,5 +40,4 @@ export class MenuGrid {
   readonly title = computed(() => titleOf(this.parent()));
   /** The menu's name as a locale key; the main menu is the game's name, which is not translated. */
   readonly titleKey = computed(() => (this.parent() === 'main' ? titleOf('main') : `menu.${this.parent()}`));
-  readonly back = computed(() => (this.parent() === 'main' ? null : pathOf(MENU.find((entry) => entry.key === this.parent())?.parent ?? 'main')));
 }

@@ -1,6 +1,6 @@
 # Character Creation
 
-Modified: 2026-11-21
+Modified: 2026-11-29
 
 **Status:** Core (reference procedure)
 
@@ -25,13 +25,13 @@ In the apps, steps 1 to 5 and the sheet of steps 6 and 8 are one command, `creat
 
 ## The sequence at a glance
 
-1. [Choose a race](#1-choose-a-race) → ability modifiers, element, speed, size, traits
+1. [Choose a race](#1-choose-a-race) and [sex](#sex) → ability modifiers, element, speed, size, traits; male or female
 2. [Assign attributes](#2-assign-attributes) → 8 attributes, 1–10
 3. [Choose a background](#3-choose-a-background) → prior life, training, starting skill bonuses + gear + spells
 4. [Choose creation perks](#4-choose-creation-perks-optional) → creation-only perks, with tradeoffs
 5. [Pick 3 tag skills](#5-pick-3-tag-skills)
 6. [Compute starting skills & spend the level-1 pool](#6-starting-skills--the-level-1-pool)
-7. [Take starting perks](#7-starting-perks) → usually none at level 1
+7. [Take starting perks](#7-starting-perks) → `starting_perks`, 0 unless a trait raises it (a human's *Ambition*: 1)
 8. [Derive statistics](#8-derive-statistics) → HP, mana, carry, crit, initiative
 9. [Learn spells & take equipment](#9-spells--equipment)
 10. [Record your element](#10-record-your-element)
@@ -59,8 +59,23 @@ Record from the resolved race:
 - **`phase`** — your **element / foundation**. This is your Wuxing affinity for elemental interactions (see `magic.md`) and becomes the reference for phase synergy on future breakthroughs (see `advancement.md` § Phase → Growth Affinity and the success formula).
 - **`speed`**, **`size`**.
 - **`traits`** — e.g. an elf's *Darkvision* / *Fey Ancestry*, a catman's *Retractable
-  Claws*. (Human's *Versatility* grants **+1 tag skill** in step 4, and *Ambition*
-  gives the **option of +1 perk** in step 6.)
+  Claws*. (Human's *Versatility* grants **+1 tag skill** in step 5, and *Ambition*
+  gives the **option of one starting perk** in step 7.)
+
+### Sex
+
+Choose the character's **sex**: **male** or **female**, the two `creation.sexes` of
+[`progression/core.json`](../../ruleset/data/progression/core.json), each a key and a label. There is no
+third choice for a living character (owner, 2026-11-24). It is kept on the stored actor (`sex`),
+and **no rule reads it**: it changes no attribute, skill, or pool [A].
+
+**None ("it").** An artificial or undead being (a golem, an undead, an animated object) has no
+sex: `none`, shown as "it". It is not a choice. `creation.sexless_creature_types` names the
+creature types that read `none` (`construct`, `undead`, `elemental`, `ooze`, and `plant`, owner
+2026-11-24); a race or a monster of one of them reads `none`, and so does its monster sheet, and
+the step is not asked. A character template that makes the character count as one of them (a lich,
+a revenant) lets the player switch to `none`: the player's choice, never automatic, and removing
+the template gives the old sex back (owner, 2026-11-24).
 
 ---
 
@@ -189,11 +204,16 @@ by `prerequisite` (`level` / `abilities` / `skills` / `perks`). Every normal lev
 **one perk**. A 1st-level character normally has **none** — their skill prerequisites
 (e.g. *Pyromancer* needs `red_magic ≥ 50`) are out of reach at creation anyway.
 
-Exception: **Humans** *may* take **one perk at creation** (their *Ambition* racial feature) —
-it is an option, not a requirement. Any perk whose prerequisites they already meet
-qualifies; at level 1 that means an ability-only perk such as *Hardened Hide* (`end ≥ 5`)
-or *Ever Watchful* (`per ≥ 6`). A human who has no perk worth taking yet may decline and save
-it for later.
+**Starting perks** are normal perks (`type: "perk"`) taken at creation, up to
+`creation.starting_perks`: **0** by default. A modifier on the target `starting_perks` raises it.
+Each must be a perk whose prerequisites the new character already meets, after race,
+attributes, background, creation perks, and tag skills, checked as a level-up perk is.
+
+**Humans** may take **one** (their *Ambition* racial feature adds 1 to `starting_perks`); it is
+an option, not a requirement. At level 1 that means an ability-only perk such as *Hardened Hide*
+(`end ≥ 5`) or *Ever Watchful* (`per ≥ 6`). A human who has no perk worth taking yet may decline
+and save it for later. *Ambition* does **not** raise the creation-perk cap: a human takes up to
+`creation_perks_max` (2) trade-off traits like anyone else (GD_S25_02) [A, the owner confirms].
 
 Note: creation perks (step 3) and level-up perks come from the **same table** —
 they differ only in *when* you may take them (`type: "creation"` is creation-only and
@@ -302,19 +322,19 @@ A "deliberate cultivator" often prioritizes LCK and a clear phase identity at cr
 
 ## Another quick example — "Lira", a human scout (level 1)
 
-1. **Race** — human: phase **any** (player choice; here water), speed 30, medium; no ability modifiers; traits *Versatility* (+1 tag skill) and *Ambition* (option for +1 creation perk).
+1. **Race** — human: phase **any** (player choice; here water), speed 30, medium; no ability modifiers; traits *Versatility* (+1 tag skill) and *Ambition* (one starting perk). Sex: female.
 2. **Attributes** — start all at 4; distribute +10 as per +3, agi +3, lck +2, int +1, end +1. Final: **STR 4 · PER 7 · END 5 · INT 5 · WIL 4 · AGI 7 · CHA 4 · LCK 6**.
 3. **Background** — `scout`. Adds Survival +12, Stealth +10, Bows +8; starts with shortbow, leather armor, dagger, and some rations. Perfect thematic fit for a human scout.
-4. **Creation perks** — via *Ambition*, takes *Fast Shot* (ranged 20% faster, but no aimed shots). (Chosen in step 4; recorded here for the sheet.)
+4. **Creation perks** — takes *Fast Shot* (ranged 20% faster, but no aimed shots), one of the two any character may take. (Chosen in step 4; recorded here for the sheet.)
 5. **Tag skills** — `bows`, `stealth`, `survival`, `investigation` (the extra from Versatility).
 6. **Skills** — bases: bows 19, stealth 19, survival 19, investigation 15. Apply background: bows 19+8=**27**, stealth 19+10=**29**, survival 19+12=**31**. Level-1 pool `5 + 5×2 + random(0…6)` → roll 3 = **18 points**.
    Spend on tagged (1:1): bows +3 → 30, stealth +3 → 32, survival +3 → 34, investigation +3 → 18. (She already has a very strong wilderness base from the background.)
-7. **Perks** — *Fast Shot* (the creation perk taken via human Ambition). No normal level-up perk yet.
+7. **Perks** — via *Ambition*, one starting perk: *Ever Watchful* (`per ≥ 6`; she has PER 7). No level-up perk yet.
 8. **Derived** — HP 15+5×8+4=59; Mana 5×8+2=42; Action Points pool (max 10, carry, typical start ~4); Carry 25+4×10=65; Crit 1+6=7%; Initiative 7.
 9. **Spells / gear** — no magic tagged. Background already supplied shortbow + leather armor + dagger. Starting wealth 100 gp. Adds basic kit, 20–30 arrows, thieves' tools or a few potions, and keeps the rest for roleplay or future breakthroughs.
 10. **Element** — **water** (player choice): good synergy with flow/adaptability themes. **Advancement outlook**: LCK 6 + chosen water phase positions Lira well for mana/recovery or magic-school breakthroughs later (water favors WIL/INT/Mana and magic skills). Her four tag skills (thanks to Versatility) give her unusually broad 1:1 efficiency. The *Fast Shot* tradeoff is permanent, so she will lean into burst ranged play rather than precision sniping. The scout background gives her an excellent head start on the exact skills (now including the split bows skill) she will want to push further with both normal points and future breakthroughs.
 
-These examples show the 2:1 vs 1:1 spending, tag skill efficiency, creation perk option for humans (including ability-gated perks via Ambition), the recommended 100 gp + kit baseline, and how starting choices (especially backgrounds) set up both immediate competence and the long-term breakthrough system. You can (and should) play with the attribute spreads, background, creation perks, and gear choices to fit the concept and your intended cultivation path.
+These examples show the 2:1 vs 1:1 spending, tag skill efficiency, the starting perk for humans (an ability-gated perk via Ambition), the recommended 100 gp + kit baseline, and how starting choices (especially backgrounds) set up both immediate competence and the long-term breakthrough system. You can (and should) play with the attribute spreads, background, creation perks, and gear choices to fit the concept and your intended cultivation path.
 
 ## Two characters from level 1 to 10
 

@@ -1,0 +1,176 @@
+// See play-sheet.md.
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { API, type Session, type SessionStep } from '../api';
+import { I18n } from '../i18n';
+import { Saves } from '../saves';
+import { TranslatePipe } from '../translate-pipe';
+import { Alert } from '../ui/alert';
+import { POOL_TONE, PoolBar, type PoolTone } from '../ui/pool-bar';
+import { Card } from '../ui/card';
+import { KeyValueList } from '../ui/key-value-list';
+import { NumberField } from '../ui/number-field';
+import { SelectField, type Option } from '../ui/select-field';
+import actions from '../../../../ruleset/data/actions/core.json';
+import rules from '../../../../ruleset/data/rest/core.json';
+import { ConditionsPanel } from './conditions-panel';
+import { Spellbook } from './spellbook';
+import de from './locales/de.json';
+import en from './locales/en.json';
+import es from './locales/es.json';
+import { ConditionNamePipe } from './condition-name';
+
+export const COMMAND = { Derived: 'derived', Rest: 'rest', Consume: 'consume' } as const;
+export const POOLS = ['hp', 'mp', 'ap'] as const;
+export const POOL_TONES: Record<(typeof POOLS)[number], PoolTone> = { hp: POOL_TONE.Health, mp: POOL_TONE.Mana, ap: POOL_TONE.Action };
+export const DURATIONS = ['turns', 'uses', 'while_equipped', 'while_applied', 'permanent'] as const;
+export const FOOD = 'food';
+const SECONDS_LEFT = 'seconds_left';
+const TURNS_LEFT = 'turns_left';
+
+type Pool = (typeof POOLS)[number];
+type Pools = Partial<Record<Pool, number>>;
+type Item = { key: string; label: string; type: string };
+type Actor = {
+  attributes: unknown;
+  level: number;
+  resources?: Pools;
+  conditions?: readonly { key: string; stacks: number }[];
+  equipped?: Record<string, number>;
+  inventory?: readonly { id: number; base: string }[];
+};
+
+function keyOfRef(ref: string): string {
+  return ref.slice(ref.lastIndexOf('/') + 1);
+}
+
+function step(command: string, input: Record<string, unknown>): SessionStep {
+  return { command, input: input as SessionStep['input'] };
+}
+
+export function restStep(occasion: string, durations: Readonly<Record<string, string>>, meal: string): SessionStep {
+  const conditions = Object.entries(durations).filter(([, duration]) => duration).map(([key, duration]) => ({ key, duration }));
+  return step(COMMAND.Rest, { occasion, ...(conditions.length ? { conditions } : {}), ...(meal ? { meal } : {}) });
+}
+
+export function consumeStep(item: string, turns: number): SessionStep {
+  return step(COMMAND.Consume, { events: [{ item }, ...(turns > 0 ? [{ turns }] : [])] });
+}
+
+/** An answer for a table: the core counts an effect's time in seconds for real-time clients, the sheet shows it in turns. */
+export function inTurns(answer: unknown): unknown {
+  if (Array.isArray(answer)) return answer.map(inTurns);
+  if (typeof answer !== 'object' || answer === null) return answer;
+  return Object.fromEntries(Object.entries(answer).map(([key, value]) => (key === SECONDS_LEFT && typeof value === 'number' ? [TURNS_LEFT, Math.ceil(value / actions.seconds_per_turn)] : [key, inTurns(value)])));
+}
+
+@Component({
+  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  selector: 'rw-play-sheet',
+  styleUrl: './play-sheet.css',
+  templateUrl: './play-sheet.html',
+})
+export class PlaySheet {
+  private readonly api = inject(API);
+  private readonly saves = inject(Saves);
+  private readonly i18n = inject(I18n);
+
+  readonly occasions: readonly Option[] = rules.rest.map((row) => ({ value: row.key, label: row.label }));
+  readonly occasion = signal(rules.rest[0].key);
+  readonly meal = signal('');
+  readonly item = signal('');
+  readonly turns = signal(0);
+  readonly durations = signal<Readonly<Record<string, string>>>({});
+  readonly result = signal<Record<string, unknown> | null>(null);
+  readonly error = signal('');
+  readonly busy = signal(false);
+  private readonly rows = signal<readonly Item[]>([]);
+  private readonly maxima = signal<Pools>({});
+
+  readonly save = computed(() => this.saves.current());
+  readonly actor = computed(() => (this.save()?.session.actor ?? null) as Actor | null);
+  readonly pools = computed(() => POOLS.map((key) => ({ key, value: this.actor()?.resources?.[key] ?? 0, max: this.maxima()[key] ?? null, tone: POOL_TONES[key] })));
+  readonly conditions = computed(() => this.actor()?.conditions ?? []);
+  readonly equipped = computed(() => {
+    const actor = this.actor();
+    const held = new Map((actor?.inventory ?? []).map((instance) => [instance.id, keyOfRef(instance.base)]));
+    return Object.entries(actor?.equipped ?? {}).map(([slot, id]) => ({ slot, item: held.get(id) ?? String(id) }));
+  });
+  readonly items = computed<readonly Option[]>(() => this.rows().map((row) => ({ value: row.key, label: row.label })));
+  readonly meals = computed<readonly Option[]>(() => [
+    { value: '', label: this.i18n.translate('play_sheet.no_meal') },
+    ...this.rows().filter((row) => row.type === FOOD).map((row) => ({ value: row.key, label: row.label })),
+  ]);
+  readonly durationOptions = computed<readonly Option[]>(() => [
+    { value: '', label: this.i18n.translate('play_sheet.duration_unknown') },
+    ...DURATIONS.map((duration) => ({ value: duration, label: this.i18n.translate(`play_sheet.duration.${duration}`) })),
+  ]);
+
+  readonly ready: Promise<void>;
+
+  constructor() {
+    this.i18n.register('play_sheet', { en, de, es });
+    this.ready = this.start();
+    effect(() => {
+      const id = this.save()?.id;
+      untracked(() => {
+        if (id) void this.readMaxima();
+      });
+    });
+  }
+
+  private async start(): Promise<void> {
+    await this.attempt(async () => {
+      const listed = await this.api.catalog({ operation: 'list', collection: 'consumables' } as never);
+      const rows = (listed.rows ?? []).map((entry) => {
+        const row = entry.row as { label?: string; type?: string };
+        return { key: keyOfRef(entry.ref), label: row.label ?? keyOfRef(entry.ref), type: row.type ?? '' };
+      });
+      this.rows.set(rows);
+      this.item.set(rows[0]?.key ?? '');
+    });
+    await this.readMaxima();
+  }
+
+  private async readMaxima(): Promise<void> {
+    const session = this.save()?.session;
+    if (!session) return;
+    await this.attempt(async () => this.maxima.set((await this.api.step(session, step(COMMAND.Derived, {}))).result as Pools));
+  }
+
+  setDuration(key: string, duration: string): void {
+    this.durations.update((all) => ({ ...all, [key]: duration }));
+  }
+
+  async rest(): Promise<void> {
+    const held = new Set(this.conditions().map((condition) => condition.key));
+    const durations = Object.fromEntries(Object.entries(this.durations()).filter(([key]) => held.has(key)));
+    await this.play(restStep(this.occasion(), durations, this.meal()));
+  }
+
+  async use(): Promise<void> {
+    await this.play(consumeStep(this.item(), this.turns()));
+  }
+
+  async play(next: SessionStep): Promise<void> {
+    const session: Session | undefined = this.save()?.session;
+    if (!session || this.busy()) return;
+    this.busy.set(true);
+    this.result.set(null);
+    await this.attempt(async () => {
+      const answer = await this.api.step(session, next);
+      await this.saves.record(answer.session);
+      this.result.set(inTurns(answer.result) as Record<string, unknown>);
+    });
+    this.busy.set(false);
+  }
+
+  private async attempt(run: () => Promise<void>): Promise<void> {
+    this.error.set('');
+    try {
+      await run();
+    } catch (failure) {
+      this.error.set(String(failure));
+    }
+  }
+}

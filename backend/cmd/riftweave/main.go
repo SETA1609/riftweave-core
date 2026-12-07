@@ -30,6 +30,50 @@ const (
 	exitRuleset = 3
 )
 
+// The agent CLI's subcommands (docs/backend/cli.md), as its arguments name them.
+const (
+	subcommandHelp       = "help"
+	subcommandList       = "list"
+	subcommandDescribe   = "describe"
+	subcommandSettings   = "settings"
+	subcommandExport     = "export"
+	subcommandImport     = "import"
+	subcommandCharacters = "characters"
+	subcommandPlay       = "play"
+	subcommandMCP        = "mcp"
+)
+
+// Its flags, and the file argument that reads the input from stdin.
+const (
+	flagData          = "--data"
+	flagDev           = "--dev"
+	flagHelp          = "--help"
+	flagHelpShort     = "-h"
+	flagEnableModules = "--enable-modules"
+	flagAcceptLoss    = "--accept-loss"
+	flagName          = "--name"
+	flagAs            = "--as"
+	flagKeep          = "--keep"
+	flagPrefix        = "--"
+	stdinArgument     = "-"
+)
+
+// The words after `characters`, `characters party`, and `profile`.
+const (
+	characterList      = "list"
+	characterShow      = "show"
+	characterExport    = "export"
+	characterDuplicate = "duplicate"
+	characterDelete    = "delete"
+	characterImport    = "import"
+	characterParty     = "party"
+	partyAdd           = "add"
+	partyExport        = "export"
+	profileSelect      = "select"
+	profileCurrent     = "current"
+	profileUnselect    = "unselect"
+)
+
 const usage = `usage: riftweave [--data <dir>] <command> [file]
        riftweave --dev dev [<operation>] [file]
        riftweave list
@@ -63,9 +107,9 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(s
 	for len(args) > 0 {
 		if strings.HasPrefix(args[0], "--data=") {
 			dataFlag, args = strings.TrimPrefix(args[0], "--data="), args[1:]
-		} else if len(args) > 1 && args[0] == "--data" {
+		} else if len(args) > 1 && args[0] == flagData {
 			dataFlag, args = args[1], args[2:]
-		} else if args[0] == "--dev" {
+		} else if args[0] == flagDev {
 			devFlag, args = true, args[1:]
 		} else {
 			break
@@ -75,12 +119,12 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(s
 		return fail(stderr, exitInput, "no command; run `riftweave help`")
 	}
 	switch args[0] {
-	case "help", "-h", "--help":
+	case subcommandHelp, flagHelpShort, flagHelp:
 		fmt.Fprint(stdout, usage)
 		return exitOK
-	case "list":
+	case subcommandList:
 		return list(stdout, stderr)
-	case "describe":
+	case subcommandDescribe:
 		if len(args) != 2 {
 			return fail(stderr, exitInput, "describe takes one command")
 		}
@@ -90,30 +134,25 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(s
 		}
 		_, _ = stdout.Write(content)
 		return exitOK
-	}
-	if args[0] == "settings" {
+	case subcommandSettings:
 		return settingsCommand(args[1:], stdout, stderr, getenv)
-	}
-	if args[0] == "export" {
+	case subcommandExport:
 		return exportCommand(args[1:], dataFlag, stdin, stdout, stderr, getenv)
-	}
-	if args[0] == "import" {
+	case subcommandImport:
 		return importCommand(args[1:], dataFlag, stdout, stderr, getenv)
-	}
-	if args[0] == "characters" {
-		return charactersCommand(args[1:], dataFlag, stdout, stderr, getenv)
-	}
-	if args[0] == "play" {
+	case subcommandCharacters:
+		return charactersEntry(args[1:], dataFlag, stdout, stderr, getenv)
+	case subcommandPlay:
 		return interactive(dataFlag, devFlag, stdin, stdout, stderr, getenv)
-	}
-	if args[0] == "mcp" {
+	case subcommandMCP:
 		return serveMCP(dataFlag, devFlag, stdin, stdout, stderr, getenv)
 	}
 	return command(args, dataFlag, devFlag, stdin, stdout, stderr, getenv)
 }
 
 // devOperations are the names `riftweave dev <operation>` takes (docs/backend/dev-mode.md).
-var devOperations = []string{"resource", "xp", "level", "attribute", "skill", "condition", "effect", "item", "turns"}
+var devOperations = []string{string(core.DevResource), string(core.DevXP), string(core.DevLevel), string(core.DevAttribute), string(core.DevSkill),
+	string(core.DevCondition), string(core.DevEffect), string(core.DevItem), string(core.DevTurns)}
 
 // withDevOperation puts the operation named on the command line into the JSON input.
 func withDevOperation(input []byte, operation string) ([]byte, error) {
@@ -181,6 +220,14 @@ func serveMCP(dataFlag string, devFlag bool, stdin io.Reader, stdout, stderr io.
 	if err != nil {
 		return fail(stderr, exitRuleset, "building the tools: %v", err)
 	}
+	// The profile tools need this device's character list; without a settings directory there are none.
+	if settingsFile, err := settingsPath(getenv); err == nil {
+		if file, err := savedSettings(settingsFile); err == nil {
+			if library, err := libraryFor(checkerFor(opened.Run, directory), directory, file, getenv); err == nil {
+				server.UseProfiles(profileStore{library})
+			}
+		}
+	}
 	if err := server.Serve(stdin, stdout); err != nil {
 		return fail(stderr, exitInput, "mcp: %v", err)
 	}
@@ -217,7 +264,7 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 		return fail(stderr, exitInput, "unknown command %q", name)
 	}
 	var devOperation string
-	if name == "dev" && len(args) > 1 && slices.Contains(devOperations, args[1]) {
+	if core.Command(name) == core.CommandDev && len(args) > 1 && slices.Contains(devOperations, args[1]) {
 		devOperation, args = args[1], append([]string{name}, args[2:]...)
 	}
 	if len(args) > 2 {
@@ -225,7 +272,7 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 	}
 	var input []byte
 	var err error
-	if len(args) == 2 && args[1] != "-" {
+	if len(args) == 2 && args[1] != stdinArgument {
 		input, err = os.ReadFile(args[1])
 	} else {
 		input, err = io.ReadAll(stdin)
@@ -236,6 +283,11 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 	if devOperation != "" {
 		if input, err = withDevOperation(input, devOperation); err != nil {
 			return fail(stderr, exitInput, "reading the input: %v", err)
+		}
+	}
+	if core.Command(name) == core.CommandSession {
+		if input, err = withProfileStart(input, dataFlag, getenv); err != nil {
+			return fail(stderr, exitInput, "%v", err)
 		}
 	}
 	directory, err := rulesetDirectory(dataFlag, getenv)

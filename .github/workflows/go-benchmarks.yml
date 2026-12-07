@@ -37,9 +37,22 @@ jobs:
       - name: Run the benchmarks on both
         run: |
           for side in base head; do
-            (cd "$side/backend" && go test -run '^$' -bench . -benchtime 2s -count 3 ./core/ ./internal/data/) | tee "$side.txt"
+            (cd "$side/backend" && go test -run '^$' -bench . -benchtime 2s -count 3 ./core/ ./internal/data/ ./internal/catalog/) | tee "$side.txt"
+          done
+
+      # The catalog's lists as the page runs them, in the WebAssembly build (BE_S27_05). env -i keeps
+      # the environment under the size go_js_wasm_exec passes to node.
+      - name: Run the catalog benchmark through WebAssembly on both
+        run: |
+          for side in base head; do
+            (cd "$side/backend" && env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
+              go test -exec "$(go env GOROOT)/lib/wasm/go_js_wasm_exec" -run '^$' -bench BenchmarkCatalogList -benchtime 2s -count 3 ./internal/catalog/) | tee "$side-wasm.txt"
           done
 
       - name: Compare
         working-directory: head/backend
         run: go run ./tools/benchdiff -threshold "${{ inputs.threshold }}" ../../base.txt ../../head.txt
+
+      - name: Compare the WebAssembly build
+        working-directory: head/backend
+        run: go run ./tools/benchdiff -threshold "${{ inputs.threshold }}" ../../base-wasm.txt ../../head-wasm.txt

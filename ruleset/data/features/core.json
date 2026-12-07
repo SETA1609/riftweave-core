@@ -5123,7 +5123,7 @@
       "type": "racial_trait",
       "modifiers": [
         {
-          "target": "creation_perks",
+          "target": "starting_perks",
           "operation": "add",
           "value": 1,
           "source": "feature:human_ambition",

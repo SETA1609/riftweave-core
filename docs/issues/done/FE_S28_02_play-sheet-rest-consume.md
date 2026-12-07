@@ -1,0 +1,13 @@
+#### FE_S28_02_play-sheet-rest-consume Rest and use items on the character in play
+- Status: done
+- Merged: #538, 2026-12-04
+- Priority: medium
+- Needs: FE_S22_02_design-tokens-and-fonts
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: the frontend catches up with the backend. A screen for the character in play at `play/character` [A], which FE_S08_02_player-session-page later fills with level up and perks. It runs `rest` and `consume` as session steps, so each change is saved and replays.
+  - **Design:** the character sheet mockups: the header with the HP, MP, and SP meters and AP, the status panel, and the equipped list; one column at 360px.
+  - Components from `frontend/src/app/ui/`, the design tokens, locales in en, de, and es, and a sibling `.md`. No rule in the page: every number comes from the response. What the mockup invents is left out (docs/design/README.md).
+- Keys: the `play/character` route; commands `rest`, `consume`
+- Files: ~14 (a play-sheet component × .ts/.html/.css/.md, its spec, app.routes.ts, api.ts, menu.json, the play-sheet locales, frontend/e2e/play-sheet.spec.ts, docs/backend/frontend.md)
+- See: docs/design/mockups/character-sheet-desktop.png, docs/design/mockups/character-sheet-mobile.png, docs/core/rest.md, backend/contract/rest.json, backend/contract/consume.json
+- Done when: at 1280px and 375px a saved character takes a rest and uses an item, the pools change to the core's values, a refusal shows the core's reason, and after a reload the replay matches; the Vitest and Playwright specs pass over both transports.

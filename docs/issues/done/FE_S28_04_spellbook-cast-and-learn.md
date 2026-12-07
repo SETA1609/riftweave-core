@@ -1,0 +1,13 @@
+#### FE_S28_04_spellbook-cast-and-learn Cast, learn, craft, and research spells
+- Status: done
+- Merged: #538, 2026-12-04
+- Priority: medium
+- Needs: FE_S28_02_play-sheet-rest-consume
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: the frontend catches up with the backend. A spellbook on the play sheet: cast a known spell (`casting`) and craft, learn, or research (`spellcraft`), each as a session step, with every roll an input.
+  - **Design:** the spellbook panel of the character sheet mockups, and the live cost card of the spell editor mockup for crafting.
+  - Components from `frontend/src/app/ui/`, the design tokens, locales in en, de, and es, and a sibling `.md`. No rule in the page: every number comes from the response. What the mockup invents is left out (docs/design/README.md).
+- Keys: commands `casting`, `spellcraft`
+- Files: ~12 (a spellbook component × .ts/.html/.css/.md, its spec, the play sheet's template, api.ts, locales, frontend/e2e/play-sheet.spec.ts)
+- See: docs/design/mockups/character-sheet-desktop.png, docs/design/mockups/character-sheet-mobile.png, docs/design/mockups/spell-editor.png, docs/core/casting.md, backend/contract/casting.json, backend/contract/spellcraft.json
+- Done when: a spell is cast with a typed roll and its cost leaves the pools, an effect is researched and a spell learned, and the replay matches; the Vitest and Playwright specs pass over both transports.

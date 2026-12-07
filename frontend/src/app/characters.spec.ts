@@ -2,12 +2,26 @@
 // rule and its words are the Go CLI's (backend/cmd/riftweave/characters), and a character file the
 // page exports is the fixture the Go tests import, byte for byte.
 import { TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { IDBDatabase, IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import synced from '../../../ruleset/tests/fixtures/files/character-synced.riftweave.json';
 import plain from '../../../ruleset/tests/fixtures/files/character.riftweave.json';
 import session from '../../../ruleset/tests/fixtures/files/session.riftweave.json';
 import { API } from './api';
-import { CHARACTER_STORE, Characters, characterFileName, memoryCharacterStore } from './characters';
+import {
+  CHARACTERS_DATABASE,
+  CHARACTER_STORE,
+  Characters,
+  PROFILE_KEY,
+  SUMMARY_SORT,
+  characterFileName,
+  indexedDbCharacterStore,
+  memoryCharacterStore,
+  summaryOf,
+  type CharacterStore,
+  type SavedCharacter,
+} from './characters';
+import { StorageStatus } from './storage';
 import { encodeFile, type RiftweaveFile } from './files';
 
 const text = (value: unknown): string => encodeFile(value as RiftweaveFile);
@@ -98,5 +112,142 @@ describe('the character list', () => {
   it('names a file as the CLI does: the name in lowercase words and the start of the id', () => {
     expect(characterFileName({ ...synced.character, changed_by: 'player' })).toBe('mira-vell-5f0c7a52.riftweave.json');
     expect(characterFileName({ ...synced.character, changed_by: 'player', name: '???' })).toBe('character-5f0c7a52.riftweave.json');
+  });
+});
+
+/** A saved character with a race and a level, as the stored actor will hold them (characters.md#reads). */
+function made(index: number, race: string, level: number): SavedCharacter {
+  const id = `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`;
+  return {
+    character: { id, name: `Hero ${index}`, revision: 1, changed_by: 'player', changed_at: `2026-11-${String(1 + (index % 28)).padStart(2, '0')}T10:00:00Z` },
+    data: { attributes: {}, level, race, background: 'core:background/scout', sex: 'female' } as never,
+    rules_version: '1.0.0',
+    modules: [],
+  };
+}
+
+const RACES = ['core:race/human', 'core:race/hill_dwarf', 'core:race/green_elf'];
+
+/** Every object store a database transaction is opened on, while the spy runs. */
+function storesOpened(): { names: string[]; stop: () => void } {
+  const names: string[] = [];
+  const original = IDBDatabase.prototype.transaction;
+  const spy = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(function (this: IDBDatabase, stores: string | Iterable<string>, ...rest: unknown[]) {
+    names.push(...(typeof stores === 'string' ? [stores] : [...stores]));
+    return (original as (...args: unknown[]) => IDBTransaction).call(this, stores, ...rest);
+  });
+  return { names, stop: () => spy.mockRestore() };
+}
+
+/** Open a database at a version with a plain upgrade, run a change in one transaction, and close it. */
+function withDatabase(factory: IDBFactory, version: number, upgrade: (database: IDBDatabase) => void, stores: string[], change: (transaction: IDBTransaction) => void): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const open = factory.open(CHARACTERS_DATABASE.name, version);
+    open.onupgradeneeded = () => upgrade(open.result as IDBDatabase);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const transaction = open.result.transaction(stores, 'readwrite');
+      change(transaction);
+      transaction.oncomplete = () => {
+        open.result.close();
+        resolve();
+      };
+      transaction.onerror = () => reject(transaction.error);
+    };
+  });
+}
+
+describe('the summary store (FE_S27_04)', () => {
+  let factory: IDBFactory;
+  let store: CharacterStore;
+
+  beforeEach(() => {
+    vi.stubGlobal('IDBKeyRange', IDBKeyRange); // a browser has it; the spec's environment does not
+    factory = new IDBFactory();
+    store = indexedDbCharacterStore(CHARACTERS_DATABASE.name, { factory: factory as never, status: TestBed.inject(StorageStatus) });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('saves 500 characters and filters by race and a level range through the index, reading no full actor', async () => {
+    const saved = Array.from({ length: 500 }, (_, index) => made(index, RACES[index % 3], 1 + (index % 30)));
+    for (const character of saved) await store.put(character);
+    const opened = storesOpened();
+    const page = await store.summaries({ race: 'core:race/human', levels: { min: 5, max: 10 }, sort: SUMMARY_SORT.Level });
+    opened.stop();
+    const expected = saved.filter((_, index) => index % 3 === 0).map(summaryOf).filter((summary) => summary.level >= 5 && summary.level <= 10);
+    expect(page.count).toBe(expected.length);
+    expect(page.summaries.map((summary) => summary.id).sort()).toEqual(expected.map((summary) => summary.id).sort());
+    expect(page.summaries.map((summary) => summary.level)).toEqual([...page.summaries.map((summary) => summary.level)].sort((a, b) => a - b));
+    expect(opened.names).toEqual(['character_summaries']);
+    expect(await store.summaries({ race: 'core:race/human', levels: { min: 5, max: 10 }, limit: 3 })).toMatchObject({ count: expected.length, summaries: expect.any(Array) });
+    expect((await store.summaries({ race: 'core:race/human', limit: 3 })).summaries).toHaveLength(3);
+  });
+
+  it('keeps a summary of what a list shows, with the name lowercased', () => {
+    expect(summaryOf(made(7, 'core:race/human', 4))).toEqual({
+      id: '00000000-0000-4000-8000-000000000007', name: 'Hero 7', name_lower: 'hero 7', sex: 'female', race: 'core:race/human',
+      background: 'core:background/scout', level: 4, revision: 1, changed_at: '2026-11-08T10:00:00Z',
+    });
+  });
+
+  it('filters by a name prefix, and sorts by name, level, or last change', async () => {
+    for (const character of [made(1, RACES[0], 9), made(2, RACES[1], 3), made(12, RACES[2], 5)]) await store.put(character);
+    expect((await store.summaries({ name: 'HERO 1' })).summaries.map((summary) => summary.name)).toEqual(['Hero 1', 'Hero 12']);
+    expect((await store.summaries({ sort: SUMMARY_SORT.Level })).summaries.map((summary) => summary.level)).toEqual([3, 5, 9]);
+    expect((await store.summaries({ sort: SUMMARY_SORT.ChangedAt })).summaries.map((summary) => summary.name)).toEqual(['Hero 1', 'Hero 2', 'Hero 12']);
+    expect((await store.summaries({})).summaries.map((summary) => summary.name)).toEqual(['Hero 1', 'Hero 12', 'Hero 2']);
+    expect(await store.get(made(2, RACES[1], 3).character.id)).toEqual(made(2, RACES[1], 3));
+  });
+
+  it('builds a summary for every saved character on the upgrade from version 1', async () => {
+    const old = [made(1, RACES[0], 2), made(2, RACES[1], 6)];
+    await withDatabase(factory, 1, (database) => database.createObjectStore('characters', { keyPath: 'character.id' }), ['characters'], (transaction) => {
+      for (const character of old) transaction.objectStore('characters').put(character);
+    });
+    expect(CHARACTERS_DATABASE.version).toBe(2);
+    expect((await store.summaries({ sort: SUMMARY_SORT.Level })).summaries).toEqual(old.map(summaryOf));
+    expect(await store.all()).toEqual(old);
+  });
+
+  it('leaves neither store changed when a write fails in one of them', async () => {
+    const first = made(1, RACES[0], 2);
+    await store.put(first);
+    const original = IDBObjectStore.prototype.put;
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (this: IDBObjectStore, ...args: unknown[]) {
+      if (this.name === 'character_summaries') throw new DOMException('full', 'QuotaExceededError');
+      return (original as (...rest: unknown[]) => IDBRequest).apply(this, args);
+    });
+    const renamed: SavedCharacter = { ...first, character: { ...first.character, name: 'Renamed', revision: 2 } };
+    await expect(store.put(renamed)).rejects.toThrow();
+    await expect(store.put(made(2, RACES[1], 3))).rejects.toThrow();
+    vi.restoreAllMocks();
+    expect(await store.all()).toEqual([first]);
+    expect((await store.summaries({})).summaries).toEqual([summaryOf(first)]);
+  });
+
+  it('clears the profile when its character is deleted, in the same transaction, and keeps it otherwise', async () => {
+    const [kept, current] = [made(1, RACES[0], 2), made(2, RACES[1], 3)];
+    await store.put(kept);
+    await store.put(current);
+    const profile = { character_id: current.character.id, selected_at: '2026-12-01T10:00:00Z' };
+    await withDatabase(factory, CHARACTERS_DATABASE.version, () => undefined, ['profile'], (transaction) => transaction.objectStore('profile').put(profile, PROFILE_KEY));
+    await store.remove(kept.character.id);
+    expect(await store.profile()).toEqual(profile);
+    await store.remove(current.character.id);
+    expect(await store.profile()).toBeUndefined();
+    expect((await store.summaries({})).summaries).toEqual([]);
+  });
+
+  it('answers the same queries from memory, for the unit specs', async () => {
+    const memory = memoryCharacterStore();
+    const saved = [made(1, RACES[0], 9), made(2, RACES[0], 3), made(3, RACES[1], 5)];
+    for (const character of saved) await memory.put(character);
+    expect(await memory.summaries({ race: RACES[0], levels: { min: 1, max: 5 } })).toEqual({ count: 1, summaries: [summaryOf(saved[1])] });
+    expect((await memory.summaries({ sort: SUMMARY_SORT.Level })).summaries.map((summary) => summary.level)).toEqual([3, 5, 9]);
+    expect(await memory.get(saved[2].character.id)).toEqual(saved[2]);
   });
 });

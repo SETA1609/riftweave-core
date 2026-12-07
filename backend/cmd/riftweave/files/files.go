@@ -6,6 +6,7 @@ package files
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -49,13 +50,63 @@ type Missing struct {
 
 // Character is a character file's sync fields (BE_S07_03, docs/backend/files.md#the-character-list,
 // common.json "character"): a UUID made at creation, a name, a revision raised on every change,
-// and who made the last change, when. The fields are in key order, so a file is written sorted.
+// who made the last change, when, and an optional portrait (BE_S08_19). The fields are in key
+// order, so a file is written sorted.
 type Character struct {
-	ChangedAt string `json:"changed_at"`
-	ChangedBy string `json:"changed_by"`
-	ID        string `json:"id"`
-	Name      string `json:"name"`
-	Revision  int64  `json:"revision"`
+	ChangedAt string    `json:"changed_at"`
+	ChangedBy string    `json:"changed_by"`
+	ID        string    `json:"id"`
+	Name      string    `json:"name"`
+	Portrait  *Portrait `json:"portrait,omitempty"`
+	Revision  int64     `json:"revision"`
+}
+
+// Portrait is a character's picture (common.json "character".portrait,
+// docs/backend/files.md#the-portrait): the image's bytes in standard base64, and their media type.
+type Portrait struct {
+	Data      string `json:"data"`
+	MediaType string `json:"media_type"`
+}
+
+// PortraitMediaTypes are the images a portrait may be.
+var PortraitMediaTypes = []string{"image/webp", "image/png", "image/jpeg"}
+
+// MaxPortraitBytes is the largest portrait, decoded: small enough for a file passed between a GM
+// and a player.
+const MaxPortraitBytes = 256 * 1024
+
+// The file kinds the code tells apart, as a file's `riftweave` field names them (docs/backend/files.md).
+const (
+	KindCharacter = "character"
+	KindSettings  = "settings"
+	KindSpell     = "spell"
+)
+
+// checkPortrait is a portrait against the contract, each problem naming its field.
+func checkPortrait(portrait *Portrait) []string {
+	if portrait == nil {
+		return nil
+	}
+	var problems []string
+	if !slices.Contains(PortraitMediaTypes, portrait.MediaType) {
+		problems = append(problems, fmt.Sprintf("portrait.media_type %q is not one of %s", portrait.MediaType, strings.Join(PortraitMediaTypes, ", ")))
+	}
+	decoded, err := base64.StdEncoding.DecodeString(portrait.Data)
+	switch {
+	case err != nil || portrait.Data == "":
+		problems = append(problems, "portrait.data is not standard base64")
+	case len(decoded) > MaxPortraitBytes:
+		problems = append(problems, fmt.Sprintf("portrait.data is %d bytes, over the %d a portrait may be", len(decoded), MaxPortraitBytes))
+	}
+	return problems
+}
+
+// SamePortrait reports whether two characters show the same portrait, or both none.
+func SamePortrait(left, right Character) bool {
+	if left.Portrait == nil || right.Portrait == nil {
+		return left.Portrait == right.Portrait
+	}
+	return *left.Portrait == *right.Portrait
 }
 
 // ChangedBy are who may change a character: the GM, or its player.
@@ -81,6 +132,7 @@ func CheckCharacter(character Character) error {
 	if _, err := time.Parse(time.RFC3339, character.ChangedAt); err != nil {
 		problems = append(problems, fmt.Sprintf("changed_at %q is not an RFC 3339 time", character.ChangedAt))
 	}
+	problems = append(problems, checkPortrait(character.Portrait)...)
 	if len(problems) > 0 {
 		return fmt.Errorf("the character's sync fields do not match the contract: %s", strings.Join(problems, "; "))
 	}
@@ -148,7 +200,7 @@ func Check(kind string, data json.RawMessage, checker Checker) error {
 	if !slices.Contains(Kinds, kind) {
 		return fmt.Errorf("%q is not a kind of file (%s)", kind, strings.Join(Kinds, ", "))
 	}
-	if kind == "spell" {
+	if kind == KindSpell {
 		return checkSpell(data, checker.Run)
 	}
 	schema, err := compile(kind, checker.Schemas)
@@ -206,7 +258,7 @@ func WrapCharacter(kind string, character *Character, data json.RawMessage, rule
 	if err := Check(kind, data, checker); err != nil {
 		return nil, err
 	}
-	if character != nil && kind != "character" {
+	if character != nil && kind != KindCharacter {
 		return nil, fmt.Errorf("only a character file has sync fields, not a %s", kind)
 	}
 	if character != nil {
@@ -268,7 +320,7 @@ func Open(content []byte, rulesVersion string, here []Module, checker Checker) (
 	if err := Check(envelope.Riftweave, envelope.Data, checker); err != nil {
 		return Read{}, err
 	}
-	if envelope.Character != nil && envelope.Riftweave != "character" {
+	if envelope.Character != nil && envelope.Riftweave != KindCharacter {
 		return Read{}, fmt.Errorf("only a character file has sync fields, not a %s", envelope.Riftweave)
 	}
 	if envelope.Character != nil {

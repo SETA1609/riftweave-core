@@ -1,0 +1,21 @@
+#### BE_S24_13_combat-vocabularies Named types for the attack and combat vocabularies
+- Status: todo
+- Priority: high
+- Needs: QA_S24_12_string-literal-gate
+- Modified: 2026-11-30
+- Do: The attack sequence, combat, and the ruleset tables compare raw strings for the same words in several places: 87 uses in `internal/attack`, `internal/combat` (with `grenade.go`), and `internal/data` [V 2026-11-30].
+  - **Types, kept with the data that defines them** (`internal/data` unless the word is one package's own):
+    - `Action`: `attack`, `full_attack`, `jab`, `circle_cut`, `reaping_arc`.
+    - `Hand`: `main`, `off`, `empty`.
+    - `Delivery`: `single`, `area`, `instant`.
+    - `Stance`: `none`, `dodge`, `block`, `bulwark`.
+    - `Outcome`: `hit`, `miss`, `crit`, `fumble`, `outside`.
+    - `Range`: `melee`, `ranged`.
+    - Weapon properties and rider flags: `loading`, `light`, `can_circle_cut`, `off_hand_parries`, `carry_through`, `carry_on_crit`, `summoned`.
+    - Modifier operation and stacking: `add`, `multiply`, `fraction`, `highest`, `replace`.
+  - **Typed fields:** input and table struct fields take the type (`Hand string` becomes `Hand Hand`), so JSON is unchanged and a typo stops compiling. A comparison uses the constant.
+  - **The gate:** the functions' lines leave `backend/tools/literals/allow.txt`.
+- Keys: the types above
+- Files: ~8 (backend/internal/data/data.go, a vocabulary file in internal/data, backend/internal/attack/attack.go, backend/internal/combat/combat.go, grenade.go, backend/tools/literals/allow.txt, the decision, the changelog fragment)
+- See: AGENTS.md#code-dispatch-and-string-literals
+- Done when: none of the three packages' functions is in the allow list; every vector passes in Go; the benchmarks are no slower.

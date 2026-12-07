@@ -1,0 +1,9 @@
+{
+  "search": "Suchen",
+  "filter_by": "Nach {{column}} filtern",
+  "min": "Niedrigster Wert für {{column}}",
+  "max": "Höchster Wert für {{column}}",
+  "min_short": "von",
+  "max_short": "bis",
+  "no_rows": "Keine Zeile passt."
+}

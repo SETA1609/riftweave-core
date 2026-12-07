@@ -1,0 +1,17 @@
+#### PO_S29_01_file-dndbeyond-parity-issues File the D&D Beyond gaps and the campaign manager as stories
+- Status: done
+- Merged: #564, 2026-12-06
+- Priority: high
+- Needs: —
+- Modified: 2026-12-06
+- Do: Owner request, 2026-12-05/06: check the project and its issues for what the frontend and backend miss for parity with D&D Beyond; add a campaign manager where a GM sees which chapter the table is at, the cues and help for that session, and moves between chapters, with campaigns working like modules; then file the gaps as stories with issues.
+  - **Compared** [V 2026-12-05, the open issues and the web app's routes against D&D Beyond's site and its 2026 roadmap]: D&D Beyond has a character builder and sheet, campaigns that share content, an encounter builder, the Maps VTT with tokens and fog of war, a shared game log for dice, homebrew creation, and accounts with sync. Of those, character creation, the sheet, the rules reference, rooms, and content volume are filed already (S08, S10, S13, S14, S20, S21, S22, S25).
+  - **File only what no issue covers:**
+    - **S29:** campaigns and homebrew as modules, and saved encounters.
+    - **S30:** the game log and maps.
+    - **S31:** accounts, sync, and share links.
+    - **S25:** inventory and coins on the sheet.
+- Keys: stories S29 to S31
+- Files: ~20 (the three story files, the fifteen issue files, docs/stories/README.md, the decision; S25, ROADMAP.md, AGENTS.md, and the changelog fragment change five lines or fewer)
+- See: docs/decisions/PO_S29_01_file-dndbeyond-parity-issues.md
+- Done when: the stories and issues are filed and `roadmap-order check` passes.

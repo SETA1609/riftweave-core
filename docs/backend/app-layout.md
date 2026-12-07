@@ -1,6 +1,6 @@
 # App layout
 
-Modified: 2026-11-23
+Modified: 2026-11-29
 
 The human CLI (`riftweave play`) and the Angular app (APP-27) show the same menus, so a player
 who learns one finds their way in the other. The menu tree is one file,
@@ -13,22 +13,27 @@ with no connection, and the network only adds what a shared table needs online (
 Each entry has a `key`, the `parent` menu it sits in (`main` for the main menu), a `label`, the
 `issue` that adds it while that issue is not merged (with `issue_apps` when the issue is one
 app's half, so the other app already shows the entry), and `apps` when only one app shows it
-(`cli` or `web`): Quit is the CLI's, and Saved games and Playthrough are the browser's, which
-keeps its saves in IndexedDB (APP-27). The app adds **Back** at the end of every menu but the
-main one; it is not in the file.
+(`cli` or `web`), and `nav` when the web app's navbar lists it among its views (FE_S08_23): Quit is the CLI's, and Saved games and Playthrough are the browser's, which
+keeps its saves in IndexedDB (APP-27). **Back** is not in the file: the CLI adds it at the end of
+every menu but the main one, and the browser shows it in the screen header of every screen but
+the main menu (FE_S08_12).
 
 ```
 Main menu
 ├── Start
 │   ├── GM tools
 │   │   ├── Resolve an attack
+│   │   ├── Hazards, loot, trade   web only, FE_S28_07
+│   │   ├── Stances and support    web only, FE_S28_06
 │   │   ├── Encounter tracker          APP-34
 │   │   └── Playthrough                web only
 │   ├── Character creation
+│   ├── Quick sheet                    web only, FE_S25_05
+│   ├── Character                      web only, FE_S28_02
 │   ├── Spell creation                 APP-22 in the CLI
 │   ├── Skill resolution
 │   ├── Bestiary                       FE_S08_06 in the web app
-│   ├── Compendium                     FE_S08_11 in the web app
+│   ├── Compendium
 │   └── Saved games                    web only
 ├── Characters
 ├── Settings
@@ -45,13 +50,20 @@ In the Angular app the main menu is the home page at `/`, Start is `/play`, a to
   it says which issue brings it, so the menus are the same in both apps from the start. [A]
 - **Esc** goes back one menu, to the entry it came from. From a form or a screen it goes back
   to the menu that opened it.
+- **Back in the browser** (FE_S08_12): every route but `/` shows the screen header,
+  `rw-screen-header`, with the screen's title and **Back**. Back goes to the menu the screen's
+  entry sits in, read from this file, not to the browser's history, so a screen opened by its URL
+  still has a way back; a path with no entry goes to the menu its parent path names. Esc does the
+  same unless a field or an open dialog has focus. A screen that holds unsaved work (the web
+  app's quick sheet, while its form has edits no character was created from) asks before leaving.
+  [V 2026-11-27, `e2e/menus.spec.ts` walks every screen and back]
 - **Keys** are the menu keys of the file. The i18n keys of APP-28 hang off the same keys. [A]
 
 ## Start: the tools
 
 - **GM tools** holds the attack screen (`combat`) and, with APP-34, the offline encounter
   tracker.
-- **Character creation** is eight attributes and a level, run through `derived`.
+- **Character creation** is the step-by-step flow of the `creation` command in the web app (FE_S25_05, [creation.md](creation.md#the-flow)). The web app's **Quick sheet** is eight attributes and a level, run through `derived`.
 - **Skill resolution** is one d100 check through `resolution`: the skill and its value, LCK, a
   target modifier (an `add` on the skill, source `situation:gm`), and the roll. A blank roll is
   rolled by the app, and the input it sends names that roll, so the check can be replayed with
@@ -67,7 +79,18 @@ types a filter, words found in the label or the description; Enter on a row open
 its ref, its source (core or a module), and every field of the resolved row. Esc goes back one
 step: from a row to the table, from the table to the collections, from there to Start. The
 screen sends the same input the agent CLI takes, so `riftweave catalog` gives the same rows.
-[V 2026-11-21, `compendium_test.go`] The web app's page is FE_S08_11.
+[V 2026-11-21, `compendium_test.go`]
+
+The web app's page (`/play/compendium`, FE_S08_11) shows the collections as tabs with their counts
+and the shown one as a table (`rw-data-table`): a header sorts, the filter row takes words and,
+per column, a choice or a range. A row opens beside the table as its entry, with its ref, its
+source, and every field; a ref in it to a row of a collection is a link to that row, so a perk's
+prerequisite walks the ladder. The URL holds the collection and the row
+(`#/play/compendium?collection=features&entry=low_sweep`), so a link to one row can be shared.
+With the bestiary setting `players_see_only_known` on, the monsters are the table's view: only
+what the GM revealed, and a seen monster only its name, description, and size
+([compendium.md](../../frontend/src/app/compendium/compendium.md)). [V 2026-11-29,
+`compendium.spec.ts`, and offline over WebAssembly in `e2e/compendium.spec.ts`]
 
 ## Characters
 

@@ -1,0 +1,9 @@
+@if (status.updatedElsewhere()) {
+  <rw-alert kind="info" [message]="'app.storage_updated' | t" />
+}
+@if (status.blocked()) {
+  <rw-alert kind="info" [message]="'app.storage_blocked' | t" />
+}
+@if (status.failure(); as failure) {
+  <rw-alert [message]="failureKey(failure) | t" />
+}

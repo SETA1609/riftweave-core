@@ -305,3 +305,44 @@ func TestDevToolsOnlyWithDev(t *testing.T) {
 		t.Fatalf("level %v after a dev level 5", level)
 	}
 }
+
+// fakeProfiles is a profile store holding one character's actor (BE_S25_04).
+type fakeProfiles struct{ actor json.RawMessage }
+
+func (fake fakeProfiles) Get() (json.RawMessage, error) {
+	return json.RawMessage(`{"profile":{"character_id":"c","selected_at":"2026-11-29T00:00:00Z"}}`), nil
+}
+func (fake fakeProfiles) Select(id string) (json.RawMessage, error) {
+	return json.RawMessage(`{"profile":{"character_id":"` + id + `","selected_at":"2026-11-29T00:00:00Z"}}`), nil
+}
+func (fake fakeProfiles) Clear() (json.RawMessage, error) {
+	return json.RawMessage(`{"profile":null}`), nil
+}
+func (fake fakeProfiles) Actor() (json.RawMessage, error) { return fake.actor, nil }
+
+// TestTheProfileToolsOnlyWithAProfileStore: without one (the HTTP server's core) there is no
+// profile, and session_start needs its start; with one, session_start may leave it out.
+func TestTheProfileToolsOnlyWithAProfileStore(t *testing.T) {
+	plain, _ := server(t, false)
+	for _, name := range ProfileTools {
+		if slices.Contains(toolNames(t, plain), name) {
+			t.Errorf("%s is listed with no profile store", name)
+		}
+	}
+	served, _ := server(t, false)
+	actor, _ := json.Marshal(storedActor(t))
+	served.UseProfiles(fakeProfiles{actor: actor})
+	for _, name := range ProfileTools {
+		if !slices.Contains(toolNames(t, served), name) {
+			t.Errorf("%s is not listed with a profile store", name)
+		}
+	}
+	selected, isError := tool(t, served, "profile_select", map[string]any{"character_id": "abc"})
+	if isError || selected.(map[string]any)["profile"].(map[string]any)["character_id"] != "abc" {
+		t.Errorf("profile_select: %v", selected)
+	}
+	started, isError := tool(t, served, "session_start", map[string]any{})
+	if isError || started.(map[string]any)["actor"] == nil {
+		t.Fatalf("session_start from the profile: %v", started)
+	}
+}

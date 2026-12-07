@@ -1,0 +1,2 @@
+### BE_S24_07_table-driven-data-loader A table-driven ruleset loader
+- Changed: `data.Load` runs one ordered list of the files it reads (`tableFiles` in `backend/internal/data/load.go`); a keyed collection is one row read by the generic `loadTable`, which decodes the file once, checks each row, and builds the table, so a new data file is one row. `loadItems` splits into equipment, ammunition, materials, and monster levels and loot. Loading the core ruleset is no slower (4.71 ms against 4.72 ms).

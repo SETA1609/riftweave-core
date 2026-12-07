@@ -30,6 +30,16 @@ export function printPage(html: string): void {
   printout?.addEventListener('load', () => printout.print(), { once: true });
 }
 
+export const PRINT_KIND_CONDITION = 'condition';
+
+/** The `print` input for a condition's card. */
+export function conditionPrint(condition: string): PrintInput {
+  return { kind: PRINT_KIND_CONDITION, condition } as PrintInput;
+}
+
+/** What a screen calls to open a printed page; a spec replaces it. */
+export const pages = { print: printPage };
+
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

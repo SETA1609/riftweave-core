@@ -1,0 +1,3 @@
+### QA_S23_04_port-tui-flow-tests Keep the terminal app's flow tests as core vectors and web end-to-end tests
+- Added: `TestDevStepsChainThroughTheAgentCLI` (four dev steps on one session through the agent CLI) and the end-to-end test "roll for me rolls a d100 for the check, sent as its input"; every other test of the terminal app has a named replacement in a vector, a core or CLI test, or a web end-to-end test (docs/decisions/QA_S23_04_port-tui-flow-tests.md).
+- Changed: `TestCharmStaysOutOfTheCore` and `TestTelemetryStaysOutOfTheCore` move to `core_imports_test.go`, so removing the terminal app's tests keeps them.

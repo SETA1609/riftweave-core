@@ -10,6 +10,10 @@ import { KeyValueList } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
 import { SelectField, type Option } from './ui/select-field';
 import { TextField } from './ui/text-field';
+import { I18n } from './i18n';
+import de from '../locales/spells/de.json';
+import en from '../locales/spells/en.json';
+import es from '../locales/spells/es.json';
 
 export const AUTHOR = { Check: 'check', Load: 'load', Effects: 'effects' } as const;
 export const SPELL_KIND = 'spell';
@@ -50,6 +54,7 @@ export class Spells {
   readonly cost = computed(() => this.checked()?.cost ?? null);
 
   constructor() {
+    inject(I18n).register('spells', { en, de, es });
     toObservable(this.draft)
       .pipe(skip(1), debounceTime(CHECK_DELAY_MS), switchMap(() => from(this.check())), takeUntilDestroyed())
       .subscribe();

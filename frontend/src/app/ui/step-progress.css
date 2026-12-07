@@ -1,0 +1,15 @@
+/* The steps as a rail of equal tabs (the Stitch creator mockup): "Step 01" over the name; on a phone only the open step shows its name. */
+ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: var(--space-2); text-align: left; color: var(--muted); background: var(--canvas); border: 1px solid var(--outline-variant); border-radius: var(--radius-lg); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--secondary); }
+button:disabled { cursor: default; }
+button[aria-current] { color: var(--body); background: var(--surface-container-low); border: 2px solid var(--primary); padding: calc(var(--space-2) - 1px); }
+.mark { font: var(--label-sm); text-transform: uppercase; letter-spacing: 0.05em; color: var(--secondary); }
+button:not([aria-current]) .mark { color: var(--muted); }
+.name { font: var(--label-lg); font-family: var(--font-heading); overflow-wrap: anywhere; }
+button[data-status="problems"] .mark { color: var(--danger); }
+button[data-status="done"] .mark { color: var(--success); }
+@media (max-width: 767.98px) {
+  ol { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr)); }
+  button:not([aria-current]) .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

@@ -1,5 +1,7 @@
 # MCP server
 
+Modified: 2026-11-29
+
 `riftweave mcp` is a third front end in the same binary (APP-09): a [Model Context
 Protocol](https://modelcontextprotocol.io) server on stdio, for an agent in an MCP client. Like
 the agent CLI and the HTTP API, it parses, calls `core.Run`, and formats; it holds no rule
@@ -41,7 +43,7 @@ session back each time ([sessions.md](sessions.md)):
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
-| `session_start` | `start`, a stored actor | the new session, now held |
+| `session_start` | `start`, a stored actor; optional with a profile store | the new session, now held |
 | `session_step` | `step` (`command`, `input`, optional `as`) | the command's `result` and the held session's `actor` |
 | `session_save` | none | the held session, the same JSON the `session` command returns (APP-04) |
 | `session_load` | `session`, a saved session | the session, now held |
@@ -49,6 +51,18 @@ session back each time ([sessions.md](sessions.md)):
 
 A session tool other than `session_start` and `session_load` with no session held is an error
 result. The session lives only as long as the process.
+
+**Profile tools** exist when the server has the device's character list, as `riftweave mcp` does
+([files.md](files.md#the-profile), BE_S25_04); the HTTP server's core has none:
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `profile_get` | none | `{profile, character}`, the profile and its character's sync fields; `profile` is null when none is selected |
+| `profile_select` | `character_id` | `{profile}`; an id the list lacks is an error result |
+| `profile_clear` | none | `{profile: null}` |
+
+With them, `session_start` may leave out `start` and starts from the profile's character, or is an
+error result when none is selected. [V 2026-11-29, `go test ./cmd/riftweave ./mcp`]
 
 **Dev tools** exist only when the server starts with `--dev` ([dev-mode.md](dev-mode.md)): the
 `dev` command's tool, and `session_dev`, which runs one dev operation (`operation` and its fields)

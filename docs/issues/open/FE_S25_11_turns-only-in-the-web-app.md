@@ -1,0 +1,14 @@
+#### FE_S25_11_turns-only-in-the-web-app The web app shows turns, never seconds (frontend)
+- Status: todo
+- Priority: medium
+- Needs: FE_S25_05_creation-flow-page
+- Modified: 2026-12-07
+- Do: Owner request, 2026-12-07: the rules in seconds are for real-time games; a table counts turns, so the web app shows turns only. FE_S25_05 moves the play sheet (the item's wait is in turns, and a `seconds_left` in an answer shows as `turns_left`). The rest is here.
+  - **Find every place** a duration reaches a page in seconds: the compendium's effect rows (`duration`, "Seconds the effect runs"), the bestiary, the attack and resolution pages, the combat-support blocks, and any command answer shown whole. [U] which show seconds today; list them in the decision file.
+  - **Show turns** as `ceil(seconds / seconds_per_turn)` (`actions/core.json`, 5), through one helper shared with the play sheet (`inTurns`), not a copy per page; an instant effect (duration 1) reads as instant.
+  - **Send turns:** a command that takes both (`consume` events: `advance` seconds or `turns`) is sent `turns`.
+  - Seconds stay in the core and the data; this changes what a person sees and what the page sends.
+- Keys: a shared duration helper, the pages above
+- Files: ~12 (frontend/src/app/play-sheet/play-sheet.ts, frontend/src/app/compendium/, frontend/src/app/bestiary/, their specs, docs/backend/frontend.md, docs/decisions/)
+- See: docs/core/actions.md#real-time-and-turns, docs/core/modifier.md#effects-over-time, frontend/src/app/play-sheet/play-sheet.ts
+- Done when: no page of the web app shows or sends a number of seconds, and a spec per changed page shows an effect of 12 seconds as 3 turns.

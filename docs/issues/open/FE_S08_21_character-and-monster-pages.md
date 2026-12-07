@@ -1,0 +1,14 @@
+#### FE_S08_21_character-and-monster-pages A page for one character and one monster (frontend)
+- Status: todo
+- Priority: medium
+- Needs: FE_S08_20_expandable-entity-card
+- Modified: 2026-11-29
+- Do: Owner request, 2026-11-29: selecting a character or a monster goes to a page that shows it.
+  - **Routes:** `/characters/:id` (the character's UUID) and `/play/bestiary/:monster` (the monster's key, `core:monster/skeleton` read from `core.skeleton` [A] or the URL-encoded ref). The screen header's Back goes to the list (FE_S08_12): a new route needs its parent in `parentPath`.
+  - **What it shows:** `rw-entity-card` open at full width, then the rest of the entity: for a character its sheet (skills, spells, equipment, perks) read-only, with "Play as" and "Edit" buttons; for a monster its attacks, reactions, and loot, as far as the bestiary reveals them.
+  - **Getting there:** "Open the page" on a card, and selecting an entity elsewhere (a character picked in the encounter tracker, a monster added to a fight) links to it. A URL opened by itself loads the entity; an unknown id or key shows "Not found" with a link back to the list.
+  - The page title is the entity's name.
+- Keys: the two routes; locale keys for "Not found" and the buttons in en, de, and es
+- Files: ~12 (frontend/src/app/character-page.ts, .html, .css, .md, frontend/src/app/bestiary/monster-page.ts, .html, .css, .md, frontend/src/app/app.routes.ts, frontend/src/app/ui/screen-header.ts, frontend/src/locales/en.json, de.json, es.json, frontend/e2e/characters.spec.ts, frontend/e2e/bestiary.spec.ts)
+- See: docs/issues/open/FE_S08_20_expandable-entity-card.md, docs/backend/app-layout.md, docs/backend/bestiary.md
+- Done when: "Open the page" on a character's card goes to `/characters/<id>` and shows its portrait and sheet; a monster's goes to its page and hides what is not revealed in a player's view; both URLs opened directly load the entity; an unknown one shows "Not found"; Back returns to the list; the Vitest and Playwright specs pass over both transports.

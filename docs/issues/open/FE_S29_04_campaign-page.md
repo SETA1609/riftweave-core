@@ -1,0 +1,15 @@
+#### FE_S29_04_campaign-page The GM's campaign page: the chapter, its cues, and the way on (frontend)
+- Status: todo
+- Priority: high
+- Needs: BE_S29_03_campaign-command
+- Modified: 2026-12-06
+- Do: Owner request, 2026-12-05: a GM sees which chapter the table is at, the cues and help for that session, and moves chapters.
+  - **The outline:** acts and chapters, with the current one marked and the visited ones ticked.
+  - **The current chapter:** the read-aloud text, the cues as a checklist, the NPCs, and buttons that start its encounter in the encounter tracker, roll its loot, set off its hazards, or reveal a monster in the bestiary.
+  - **The way on:** the exits open now, "move" to one, or "jump to…" any chapter after a confirmation; flags set or cleared from the page.
+  - **Notes and recap:** the GM's notes per session, and a recap of the chapters, flags, and cues of the last session.
+  - **GM only for now** [A]: players get what the GM reveals (handouts, a journal) once rooms carry it (S10).
+- Keys: the `play/campaign` route
+- Files: ~12 (frontend/src/app/campaign/ components and specs, frontend/src/app/api.ts, app.routes.ts, the menu entry, frontend/src/locales/campaign/*.json, frontend/e2e/campaign.spec.ts, docs/backend/frontend.md)
+- See: docs/backend/campaigns.md
+- Done when: a Playwright spec starts the example campaign, ticks a cue, starts the chapter's encounter in the tracker, sets a flag, moves through the exit it opens, writes a note, and finds it all after a reload.

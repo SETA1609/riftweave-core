@@ -1,5 +1,7 @@
 # Progression
 
+Modified: 2026-11-29
+
 The numbers that turn experience into levels, skill points, and perks. They live in `ruleset/data/progression/core.json`; this file reads the tree. [`docs/modules/progression.md`](../modules/progression.md) keeps the commentary (why XP is event-driven, what breakthroughs add) and cites the data for every number. [A]
 
 ## What the data holds
@@ -51,11 +53,16 @@ The numbers a new character is built with are in the `creation` block of `progre
 | `creation.attribute_points` | 10 | points to distribute among the eight attributes |
 | `creation.attribute_max` | 10 | the highest attribute the points may reach, before racial modifiers |
 | `creation.creation_perks_max` | 2 | creation perks a character may take, from 0 |
+| `creation.starting_perks` | 0 | normal perks taken at creation; a modifier on `starting_perks` raises it |
+| `creation.sexes` | `male`, `female` | the sexes a living character is created with, each a key and a label |
+| `creation.sexless_creature_types` | construct, undead, elemental, ooze, plant | the creature types that read `none` |
 
 The rest of creation is named, not copied: the tag-skill count is `tag_skills` (a creation perk such as Genius adds to it), the level-1 pool is `skill_points` with its `luck_roll`, and a skill's base rating is `skill_start`, all in the table above.
 
 7. **Point-buy.** `point_buy` (`actor.attributes`, the eight attributes as assigned, before race and creation perks) checks the point-buy. Each attribute, in the order `str per end int wil agi cha lck`, must be given, at least `attribute_min`, and at most `attribute_max`; then the points spent, the sum of each attribute minus `attribute_start`, must be at most `attribute_points`. An attribute under `attribute_start` counts negative: lowering one is the player's choice, and each point under the start frees one to spend elsewhere (CHA 1 frees 3) [V 2026-11-20, owner, `progression` vectors]. The first failure is the error. Otherwise the result is `spent` and `left` (`attribute_points - spent`); a finished point-buy leaves 0, and a draft may leave more. Racial `ability_modifiers` and creation perks apply afterwards and may take an attribute past `attribute_max` or below `attribute_start`; `point_buy` does not see them. [V 2026-11-20, `progression` vectors, op `point_buy`]
-8. **Creation perks.** A character takes 0 to `creation_perks_max` features of `type: creation`, at creation only. [A]
+8. **Creation perks.** A character takes 0 to `creation_perks_max` features of `type: creation`, at creation only. A modifier on `creation_perks` would raise the cap; no core row has one since *Ambition* moved to `starting_perks`, so the target is not in `modifier_targets` until one does (GD_S25_02). [A]
+9. **Starting perks.** A character takes 0 to `starting_perks` features of `type: perk` at creation, each one whose prerequisites it already meets, checked as `take_perk` checks a level-up perk. `starting_perks` is 0, raised by a modifier on the target `starting_perks`: a human's *Ambition* adds 1 (GD_S25_02). [A]
+10. **Sex.** A character is `male` or `female`, from `sexes`, kept on the stored actor as `sex`; a race or monster whose creature type is in `sexless_creature_types` reads `none` and is not asked. A template that makes the character count as one of those types lets the player switch to `none`, and its removal gives the old sex back. No rule reads `sex` ([character-creation.md](../modules/character-creation.md#sex)). [A]
 
 ## Ranks override
 

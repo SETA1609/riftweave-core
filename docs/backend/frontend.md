@@ -1,6 +1,6 @@
 # Frontend
 
-Modified: 2026-11-23
+Modified: 2026-11-29
 
 `frontend/` is an Angular app over the core (APP-07): through the HTTP API ([api.md](api.md)), or
 through the Go core compiled to WebAssembly in the page, so it can be served as a static site with
@@ -63,7 +63,7 @@ static Pages build reloads any page and works offline with no server-side fallba
 | Route | Shows |
 | --- | --- |
 | `/` | the home page: Start, Characters (APP-33), Settings, Modules, Network |
-| `/play` | the tools: GM tools, Character creation, Spell creation, Skill resolution, Bestiary (APP-29), Saved games |
+| `/play` | the tools: GM tools, Character creation, Quick sheet, Spell creation, Skill resolution, Bestiary (APP-29), Compendium (FE_S08_11), Saved games |
 | `/play/gm_tools` | Resolve an attack, Encounter tracker (APP-34), Playthrough |
 | `/play/<tool>` | the tool's screen below |
 | `/settings`, `/modules`, `/network` | the settings file of APP-25, one screen each |
@@ -76,10 +76,16 @@ card with its issue id. An entry whose issue is pending only in the CLI (`issue_
 | Screen | Calls | Shows |
 | --- | --- | --- |
 | Skill resolution | `resolution` with the skill and its value, LCK, one target modifier, and the roll | the target, success, margin, and tags |
-| Character sheet | `derived` on the attributes and level; `POST /v1/sessions` to create the character; `print` for Print and Print fresh ([print.md](print.md#printing-a-character)) | every derived stat, the stored actor of the new session, and its printed sheet in a new tab |
+| Character creation (FE_S25_05) | `creation` `rules`, `check`, and `finish`; `catalog` ([creation.md](../../frontend/src/app/creation/creation.md)) | the flow's steps, the draft's sheet, and the saved character |
+| Quick sheet | `derived` on the attributes and level; `POST /v1/sessions` to create the character; `print` for Print and Print fresh ([print.md](print.md#printing-a-character)) | every derived stat, the stored actor of the new session, and its printed sheet in a new tab |
 | Attack resolver | `combat` with the attacker (skill, roll, LCK), the defender (evasion, armor DR, a carried shield's DR and the shields skill, HP, and a dodge or block stance), the delivery, and the damage roll | each step of the result: the target, the margin, crit, the evasion and block bands, evaded or blocked, the damage after DR, and HP after (M3-27) |
+| Character (the play sheet, FE_S28_02) | for the game in play: a `derived` step that is not saved, for the maxima; `catalog list consumables`; `rest`, `consume`, `conditions`, `casting`, and `spellcraft` as saved session steps; `progression read_skill` for a spell's skill; `print` for a condition card ([play-sheet.md](../../frontend/src/app/play-sheet/play-sheet.md)) | HP, MP, SP, and AP against their maxima, the held conditions, the equipped items, and each step's result |
+| Attack panels, under the attack resolver (FE_S28_05) | `attack_sequence`, `ammunition recover`, and `actions` ([attack-panels.md](../../frontend/src/app/attack-panels/attack-panels.md)) | every strike with its rolls, the rounds recovered, and the AP pool and cost |
+| Stances and party support (FE_S28_06) | `stance`, `overwatch`, `command_summons`, `share`, and, with the `wuxing` module, `wuxing` ([combat-support.md](../../frontend/src/app/combat-support/combat-support.md)) | each command's result |
+| Hazards, loot, and trade (FE_S28_07) | `hazard`, `loot`, `economy`, and `catalog` for the monsters ([gm-world.md](../../frontend/src/app/gm-world/gm-world.md)) | each command's result |
 | Playthrough | `POST /v1/sessions/step` for each step of `ruleset/tests/vectors/playthrough.json`, then `replay` | each step's input and result, and whether the replay matches |
 | Spell editor | `author`: `load` a spell, `effects` for its color's pool, and `check` the draft after each change (debounced), with `export: { shape: core }` for the download ([spells.md](../../frontend/src/app/spells.md), FE_S09_02) | the draft's fields and effects, the cost, the problems and warnings, and a `spells.json` core export |
+| Compendium | `catalog`: `collections`, then `list` for the collection shown; with the bestiary setting on, `bestiary view` for the monsters ([compendium.md](../../frontend/src/app/compendium/compendium.md)) | every collection as a table in `rw-data-table` ([data-table.md](../../frontend/src/app/ui/data-table.md)) that sorts and filters, and a row's entry with links to the rows it names |
 | Saved games | `replay` on an opened file | the saves in this browser (name, rules, last played, last backup), a backup file for each, and what opening a file found |
 
 Every roll is an input field, as in the vectors: the app rolls nothing unless asked, and a rolled
@@ -98,13 +104,26 @@ A player's games live in their browser (APP-16), in two layers. [V 2026-11-16, `
 - **Autosave.** `Saves` (`src/app/saves.ts`, generated with `ng generate service saves`) writes a
   save to IndexedDB (database `riftweave`, store `saves`) when a session starts and after every
   step, and the next step runs only once the write is done. A save is `{ id, name, rules_version,
-  last_played, last_backup, session }`. The app resumes the latest save when it starts, and asks
-  the browser to keep its storage (`navigator.storage.persist()`), since a browser may clear site
-  data [U: which browsers clear it, and when, is not checked]. `localStorage` is not used for
-  saves: it is small, and it blocks the page.
+  last_played, last_backup, session }`. The app resumes the latest save when it starts.
+  `localStorage` is not used for saves: it is small, and it blocks the page.
+- **Opening, upgrades, other tabs, failures** (FE_S27_02, [storage.md](../../frontend/src/app/storage.md)):
+  both databases open through `openDatabase` at the version their file names (`SAVES_DATABASE`,
+  `CHARACTERS_DATABASE`), and the upgrade runs one `case` per step from the version the device
+  had. A connection closes when another tab opens a newer version, and the shell says to reload;
+  an open another tab blocks says to close the other tabs. A write that fails (full storage, a
+  private window, an aborted transaction) is kept in memory and said, with "export now", so the
+  page keeps working ([storage-alerts.md](../../frontend/src/app/ui/storage-alerts.md)).
+  [V 2026-11-29, `storage.spec.ts` on `fake-indexeddb`]
+- **Persistent storage.** The first save of a game or a character asks once for
+  `navigator.storage.persist()`, since a browser may clear site data otherwise [U: which browsers
+  clear it, and when, is not checked]. Settings shows whether storage is persistent and what
+  `navigator.storage.estimate()` says is used. [V 2026-11-29, `e2e/storage.spec.ts`]
 - **Characters.** The character list keeps its own database, `riftweave-characters` (store
   `characters`), so adding it needed no upgrade of the saves' database
-  ([files.md](files.md#in-the-frontend)).
+  ([files.md](files.md#in-the-frontend)). Version 2 (FE_S27_04) adds `character_summaries`, which
+  a list reads through its indexes, and the `profile` and `drafts` stores the roster and the
+  creation flow use; the upgrade builds a summary for every saved character
+  ([characters.md](../../frontend/src/app/characters.md)).
 - **Backup files.** "Download backup" writes `<name>.riftweave.json`: the session JSON itself,
   with its `rules_version` ([sessions.md](sessions.md#the-rules-version)), so the agent CLI
   replays it as it is: `jq '{operation: "replay", session: .}' mara.riftweave.json | riftweave
@@ -198,8 +217,10 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   cancellation, debouncing, a Realtime or WebSocket feed.
 - **Three files per component.** `name.ts`, `name.html`, `name.css`, joined with `templateUrl` and
   `styleUrl`. No inline `template` or `styles`.
-- **Bootstrap's look, in our own CSS.** No Bootstrap package, CDN, or script. `src/styles.css` holds
-  the design tokens (custom properties: colors, spacing, radius, font) and the few shared classes
+- **The design guide's look, in our own CSS** (FE_S22_02). No CSS framework, package, CDN, or
+  script; the two fonts are bundled from `@fontsource`, so the app works offline. `src/styles.css` holds
+  the design guide's tokens (docs/design/README.md#tokens: colors, the nine colors and five phases,
+  type, spacing, radius) and the few shared classes
   (`.btn`, `.btn-primary`, `.btn-outline`, `.form-control`, `.card`, `.alert`, `.table`, `.nav`); a
   component's own layout is in its own `.css`.
 - **The design guide** (owner, 2026-11-23): colors, fonts, components, and layouts follow
@@ -223,7 +244,8 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   `src/app/ui/` the shared components, and each screen its three files in `src/app/` (`sheet`,
   `attack`, `playthrough`). [A]
 - **Icons** (owner, 2026-11-22): Font Awesome's free solid set through `fa-icon`
-  (`@fortawesome/angular-fontawesome`), drawn as inline SVG; flags from `flag-icons`, copied into the
+  (`@fortawesome/angular-fontawesome`), and its free brands set for the GitHub link (FE_S08_17),
+  drawn as inline SVG; flags from `flag-icons`, copied into the
   build only for the languages offered (`flags/<code>.svg`). Both work offline. A control that shows
   only an icon has an `aria-label`.
 - **Explanations beside the code, not in it** (owner, 2026-11-22). A `.ts` file starts with one
@@ -263,14 +285,28 @@ and `e2e/app.spec.ts` over both transports]
   sets `<html lang>`. A code the app does not offer shows English.
 - **Start language:** the saved one, else the browser's (`navigator.language`, `de-DE` names `de`)
   if it is offered, else English. The choice is saved like the mode and survives a reload.
-- **Files.** One JSON file per language under `frontend/src/locales/`: `en.json` is the source,
-  then `de.json` and `es.json`. They are bundled with the app, so a static build needs no fetch. A
-  key missing from a language falls back to English. Keys are grouped by screen (`menu.*`,
-  `settings.*`, `network.*`); a menu entry's key is `menu.<key of backend/contract/menu.json>`.
+- **Files: one folder per area, one file per language** (FE_S11_08). An area is the first part of
+  a key (`bestiary.title` is the `bestiary` area), and its folder holds `en.json` (the source),
+  `de.json`, and `es.json`, each with that area's keys without the area's name. All are bundled
+  with the app, so a static build needs no fetch; a key missing from a language falls back to
+  English. A menu entry's key is `menu.<key of backend/contract/menu.json>`.
+  - **Shared areas** (`abbr`, `app`, `language`, `menu`, `modules`, `nav`, `network`, `screen`,
+    `settings`, `theme`) live in `frontend/src/locales/<area>/` and `i18n.ts` loads them.
+  - **A page's own area** lives with the page: `frontend/src/app/<page>/locales/` for a page in a
+    folder (`bestiary`, `encounter`), `frontend/src/locales/<area>/` for a screen that is one file
+    (`sheet.ts`). The page registers it in its constructor,
+    `inject(I18n).register('bestiary', { en, de, es })`, so a new page adds its folder and its
+    component, and touches no shared locale file or import list.
 - **In a template:** `{{ 'menu.back' | t }}`, or `'app.rules' | t: { version: v }` for a key with
   `{{version}}` in it. The `t` pipe (`src/app/translate-pipe.ts`) is not pure, and the language
   signal it reads re-renders the view, so a switch changes every string without a reload. In code,
   `I18n.translate(key, values)` inside a `computed` does the same.
+- **Messages a screen sets** (a notice, an error) are a `Said`, `{ key, values }` (`i18n.ts`), and
+  the template shows it with `said | t`, so a message already on screen follows a switch too.
+  Words from the core or a store (a refusal's reason) go in as a value, as they came (FE_S11_04).
+- **Abbreviations** of the game (`str`, `LCK`, `HP`, `d100`) are keys under `abbr.*`, the same in
+  every language today, so a language may keep or change them. A command or a file name shown as
+  code (`riftweave export`, `.riftweave.json`) is a named constant, not a word.
 - **Page titles.** A route's `title` is a key, shown by `TranslatedTitle` in the viewer's language.
 - **The select.** `rw-language-select` (`src/app/ui/language-select`) in the header lists the
   languages by their own names (English, Deutsch, Español), from `LANGUAGES` in `context.ts`.
@@ -278,15 +314,17 @@ and `e2e/app.spec.ts` over both transports]
   and shows as the data writes it; localizing content is its own issue. Numbers show as the core
   returns them. The settings file's rule messages are the Go CLI's words, shared with it
   ([settings.md](settings.md)). [A]
-- **Checked by tests.** `i18n.spec.ts` fails when a key of `en.json` is missing from another
-  language (or a language has a key `en.json` lacks), when a menu entry has no key, and when a
+- **Checked by tests.** `i18n.spec.ts` fails when a locale file sits at the top of
+  `src/locales/`, when a locale folder lacks a language or a language's keys differ from
+  `en.json`'s, when a file reads an area that is neither shared nor registered by its page, when a
+  menu entry has no key, and when a
   template shows a literal word or a written-out `label`, `title`, `message`, `placeholder`,
-  `aria-label`, or `alt`. The game's name is the one word allowed. The screens
-  `FE_S11_04_frontend-screen-strings` still moves to keys are listed in the spec's `PENDING`.
+  `aria-label`, or `alt`. The game's name is the one word allowed. Every template is checked;
+  `PENDING` is empty since FE_S11_04. [V 2026-11-27]
 
 **Who reviews a language** (owner decision, 2026-11-15): the owner reviews German and Spanish. Any
 contributor may add a language, or change one other than those two, in a pull request that adds
-only its locale file and its entry in `LANGUAGES`; the missing-key test checks it.
+its file in every locale folder and its entry in `LANGUAGES`; the missing-key test checks it.
 
 ## Not covered
 

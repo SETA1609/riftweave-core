@@ -1,0 +1,13 @@
+#### FE_S28_05_attack-sequences-ammunition-actions Attack sequences, ammunition, and the AP budget
+- Status: done
+- Merged: #538, 2026-12-04
+- Priority: medium
+- Needs: FE_S22_02_design-tokens-and-fonts
+- Modified: 2026-12-04
+- Do: Owner request, 2026-12-04: the frontend catches up with the backend. The attack screen also resolves a whole attack action by loadout (`attack_sequence`), recovers ammunition after a fight (`ammunition`), and prices a list of actions (`actions`).
+  - **Design:** the actions panel, the AP boxes, and the tactical resolver of the bestiary mockup.
+  - Components from `frontend/src/app/ui/`, the design tokens, locales in en, de, and es, and a sibling `.md`. No rule in the page: every number comes from the response. What the mockup invents is left out (docs/design/README.md).
+- Keys: commands `attack_sequence`, `ammunition`, `actions`
+- Files: ~14 (attack.ts, .html, .css, two components for ammunition and the AP budget × .ts/.html/.css, their specs, api.ts, the attack locales, frontend/e2e/app.spec.ts)
+- See: docs/design/mockups/bestiary.png, docs/core/combat.md, docs/core/actions.md, backend/contract/attack_sequence.json
+- Done when: a full attack shows every strike with its own roll, the fired rounds are recovered, and an over-budget list of actions shows the core's answer; the Vitest and Playwright specs pass over both transports.

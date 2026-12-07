@@ -1,0 +1,19 @@
+#### BE_S24_14_pool-and-progression-vocabularies Named types for pools, rest, consumables, and progression
+- Status: todo
+- Priority: high
+- Needs: QA_S24_12_string-literal-gate
+- Modified: 2026-11-30
+- Do: 44 uses in `internal/rest`, `consume`, `progression`, `modifier`, `formula`, `derived`, and `casting` [V 2026-11-30].
+  - **Types:**
+    - `Pool`: `hp`, `mp`, `stamina`, `ap`, `xp`, `toxicity`.
+    - The rest and consumable kinds: `food`, `drink`, `clear`, `full`, `fraction`, `instant`, `turns`, `restore_resource`, `resist`, `conditions`.
+    - Progression's operations: `level_up`, `spend`, `point_buy`, `read_skill`, `take_perk`.
+    - Formula operators: `add`, `subtract`, `multiply`, `divide`.
+    - The `actions` starts: `combat`, `surprise`.
+    - Modifier conditions: `while_summoning`, `crit`.
+  - A word the combat vocabulary (BE_S24_13) already types is used from there, not typed twice.
+  - **The gate:** their lines leave `allow.txt`.
+- Keys: the types above
+- Files: ~10 (the seven packages' files, backend/tools/literals/allow.txt, the decision, the changelog fragment)
+- See: AGENTS.md#code-dispatch-and-string-literals
+- Done when: none of the seven packages' functions is in the allow list; every vector passes in Go.

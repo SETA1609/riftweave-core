@@ -1,0 +1,5 @@
+/* One held condition per row, its buttons wrapping under the name on a narrow phone. */
+.held { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.held li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.name { flex: 1 1 auto; }
+.btn { min-height: 44px; }

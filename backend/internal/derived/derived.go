@@ -88,7 +88,12 @@ func Compute(ruleset *data.Ruleset, character actor.Actor, modifiers []modifier.
 	var values []int64 = make([]int64, len(rows))
 	for index := range rows {
 		var stat *data.DerivedStat = &rows[index]
+		// The attribute a formula reads is the attribute after its own modifiers (docs/core/derived.md).
 		var attributeValue int64 = character.Attributes.Get(stat.Ability)
+		attributeValue, err := modifier.Value(attributeValue, modifier.Target(modifiers, stat.Ability.String()), ruleset.Origins, 0, nil)
+		if err != nil {
+			return nil, err
+		}
 		var unmodifiedValue int64 = stat.Base +
 			formula.FloorDivide(attributeValue*stat.PerPoint, stat.PerPointDivisor) +
 			level*(attributeValue*stat.PerLevelAttribute+stat.PerLevelFlat) +

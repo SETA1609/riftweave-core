@@ -1,7 +1,7 @@
 #### BE_S24_06_command-dispatch-tables Dispatch tables for commands, operations, routes, and dev steps
 - Status: todo
 - Priority: medium
-- Needs: QA_S24_02_go-benchmarks-and-complexity-gate
+- Needs: QA_S24_02_go-benchmarks-and-complexity-gate, BE_S24_16_command-and-cli-names
 - Modified: 2026-11-24
 - Do: Owner request, 2026-11-24: switches and else-if chains that pick a handler by a name become a map from the name to the handler, so adding a command is one row.
   - **The binaries:** `cmd/riftweave`'s `run` and `command` (an else-if chain of 4), `charactersCommand` (complexity 41), and the server's `ServeHTTP` route switch.

@@ -87,7 +87,19 @@
       "attribute_min": 1,
       "attribute_points": 10,
       "attribute_max": 10,
-      "creation_perks_max": 2
+      "creation_perks_max": 2,
+      "starting_perks": 0,
+      "sexes": [
+        {"key": "male", "label": "Male"},
+        {"key": "female", "label": "Female"}
+      ],
+      "sexless_creature_types": [
+        "core:creature_type/construct",
+        "core:creature_type/undead",
+        "core:creature_type/elemental",
+        "core:creature_type/ooze",
+        "core:creature_type/plant"
+      ]
     },
     "perks_per_level": 1,
     "tag_skills": 3,

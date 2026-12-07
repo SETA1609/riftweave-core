@@ -1,7 +1,7 @@
 #### BE_S24_04_attack-sequence-state-machine The attack sequence as a state machine with a per-action table
 - Status: todo
 - Priority: high
-- Needs: BE_S24_03_modifier-applier
+- Needs: BE_S24_03_modifier-applier, BE_S24_13_combat-vocabularies
 - Modified: 2026-11-24
 - Do: Owner request, 2026-11-24. `attack.Run` is the most branched function in the backend: complexity 133, 383 lines, 61 `if`s, and 13 checks of which action it runs.
   - **A per-action table:** `full_attack`, `circle_cut`, `attack`, `jab`, and `opportunity` each map to their rules (how strikes aim, whether a drop carries, whether a reload fits inside, whether Scissor Cut applies), so the action checks become one lookup.

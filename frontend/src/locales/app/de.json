@@ -1,0 +1,10 @@
+{
+  "starting": "Die Regel-Engine startet…",
+  "failed": "Die Regel-Engine ist nicht gestartet: {{reason}}",
+  "storage_updated": "Riftweave wurde in einem anderen Tab aktualisiert: Lade diese Seite neu, um weiter zu speichern.",
+  "storage_blocked": "Riftweave wartet auf einen anderen Tab: Schließe die anderen Riftweave-Tabs, um das Update abzuschließen.",
+  "storage_quota": "Der Browserspeicher ist voll, deine letzte Änderung bleibt nur, bis diese Seite geschlossen wird. Exportiere jetzt deine Charaktere und Spielstände und schaffe Platz.",
+  "storage_unavailable": "Dieser Browser speichert hier keine Daten für Riftweave (ein privates Fenster kann das tun), deine Änderungen bleiben nur, bis diese Seite geschlossen wird. Exportiere, was du behalten willst.",
+  "storage_aborted": "Deine letzte Änderung konnte nicht gespeichert werden; sie bleibt, bis diese Seite geschlossen wird. Exportiere sie jetzt oder versuche es erneut.",
+  "rules": "Regeln {{version}}"
+}

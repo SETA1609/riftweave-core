@@ -1,0 +1,16 @@
+#### BE_S08_19_character-portrait A portrait on the character file (backend)
+- Status: done
+- Merged: #511, 2026-11-29
+- Priority: medium
+- Needs: —
+- Modified: 2026-11-29
+- Do: Owner request, 2026-11-29: a character's view shows its photo. The character file's sync fields (`common.json#/definitions/character`) have no place for one [V 2026-11-29: backend/contract/common.json].
+  - **The field:** an optional `portrait` on `common.json#/definitions/character`: `{ "media_type": "image/webp" | "image/png" | "image/jpeg", "data": <base64> }`, at most 256 KiB of data [A: a 256×256 WebP is well under it, and a file stays small enough to pass GM↔player].
+  - **Sync:** a new or removed portrait is a change: the revision goes up by one, as for any other change (docs/backend/files.md#the-character-list). An older file without it still imports.
+  - **No core rule reads it:** the core never computes from the portrait; `derived`, the sheet, and the print command leave it out.
+  - **Monsters have no portrait in core:** the ruleset ships no art (the SRD stays copyright-clean), so a monster's view shows an icon for its creature type (FE_S08_20). A module image field is left for later [U].
+  - Document it in docs/backend/files.md.
+- Keys: `common.json#/definitions/character/properties/portrait`
+- Files: ~6 (backend/contract/common.json, the contract test with a file that has a portrait and one too large, docs/backend/files.md, docs/decisions/BE_S08_19_character-portrait.md, changes/BE_S08_19_character-portrait.md)
+- See: docs/backend/files.md#the-character-list, backend/contract/file.json
+- Done when: a character file with a portrait validates and imports, a portrait over 256 KiB or of another media type is refused with a message naming the field, a file without one still imports, and the Go tests pass.

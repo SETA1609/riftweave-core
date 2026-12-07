@@ -1,0 +1,15 @@
+<rw-card [title]="'combat_support.share' | t">
+  <div class="row">
+    <rw-text-field [label]="'combat_support.sharer' | t" [(value)]="sharer" />
+    <rw-number-field [label]="'combat_support.cha' | t" [min]="1" [(value)]="cha" />
+    <rw-text-field [label]="'combat_support.perk' | t" [(value)]="perk" />
+    <rw-number-field [label]="'combat_support.rank' | t" [min]="1" [(value)]="rank" />
+    <rw-number-field [label]="'combat_support.distance' | t" [min]="0" [(value)]="distance" />
+    <rw-number-field [label]="'combat_support.elapsed' | t" [min]="0" [(value)]="elapsed" />
+  </div>
+  <button type="button" class="btn btn-primary" (click)="send()">{{ 'combat_support.send' | t }}</button>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result(); as shown) {
+    <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+  }
+</rw-card>

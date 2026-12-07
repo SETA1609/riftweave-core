@@ -4,19 +4,28 @@
 import { Component, inject, signal } from '@angular/core';
 import { API, type ResolutionInput, type ResolutionResult } from './api';
 import { rollD100 } from './saves';
+import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
 import { KeyValueList } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
 import { TextField } from './ui/text-field';
+import { I18n } from './i18n';
+import de from '../locales/resolution/de.json';
+import en from '../locales/resolution/en.json';
+import es from '../locales/resolution/es.json';
 
 @Component({
   selector: 'rw-resolution',
-  imports: [Alert, Card, KeyValueList, NumberField, TextField],
+  imports: [Alert, Card, KeyValueList, NumberField, TextField, TranslatePipe],
   templateUrl: './resolution.html',
   styleUrl: './resolution.css',
 })
 export class Resolution {
+  constructor() {
+    inject(I18n).register('resolution', { en, de, es });
+  }
+
   private readonly api = inject(API);
   readonly skill = signal('lockpick');
   readonly value = signal(40);

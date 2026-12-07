@@ -9,7 +9,18 @@
         "attribute_max": 10,
         "attribute_points": 10,
         "creation_perks_max": 2,
-        "tag_skills": 3
+        "tag_skills": 3,
+        "starting_perks": 0,
+        "sexes": [
+          {
+            "key": "male",
+            "label": "Male"
+          },
+          {
+            "key": "female",
+            "label": "Female"
+          }
+        ]
       }
     }
   },
@@ -26,16 +37,20 @@
           "message": "a name is needed"
         },
         {
+          "step": "sex",
+          "message": "a sex is needed"
+        },
+        {
           "step": "race",
           "message": "a race is needed"
         },
         {
-          "step": "attributes",
-          "message": "10 points left"
-        },
-        {
           "step": "background",
           "message": "a background is needed"
+        },
+        {
+          "step": "attributes",
+          "message": "10 points left"
         },
         {
           "step": "tag_skills",
@@ -49,6 +64,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -86,6 +102,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -123,6 +140,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "int": 7,
@@ -153,6 +171,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -185,6 +204,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -221,6 +241,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/beastman",
       "points": {
         "str": 2,
@@ -257,6 +278,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -292,10 +314,11 @@
     }
   },
   {
-    "name": "check: a human takes 4 tag skills and up to 3 creation perks",
+    "name": "check: a human takes 4 tag skills, and like anyone at most 2 creation perks: Ambition is a starting perk (GD_S25_02)",
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/human",
       "points": {
         "str": 2,
@@ -323,6 +346,10 @@
       "complete": false,
       "problems": [
         {
+          "step": "creation_perks",
+          "message": "at most 2 creation perks, 3 chosen"
+        },
+        {
           "step": "tag_skills",
           "message": "4 tag skills are needed, 3 chosen"
         }
@@ -334,6 +361,7 @@
     "operation": "check",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -431,6 +459,7 @@
     "operation": "finish",
     "draft": {
       "name": "",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -461,6 +490,7 @@
     "operation": "finish",
     "draft": {
       "name": "Brunna",
+      "sex": "female",
       "race": "core:race/hill_dwarf",
       "points": {
         "str": 2,
@@ -485,6 +515,7 @@
     "expect": {
       "name": "Brunna",
       "actor": {
+        "sex": "female",
         "attributes": {
           "str": 7,
           "per": 5,
@@ -574,6 +605,1096 @@
         "inventory": [],
         "equipped": {}
       }
+    }
+  },
+  {
+    "name": "rules: the flow lists every step in order, with its group and the draft fields it sets",
+    "operation": "rules",
+    "expect": {
+      "flow": [
+        {
+          "step": "name",
+          "group": "who",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "step": "sex",
+          "group": "who",
+          "fields": [
+            "sex"
+          ]
+        },
+        {
+          "step": "race",
+          "group": "origin",
+          "fields": [
+            "race"
+          ]
+        },
+        {
+          "step": "background",
+          "group": "origin",
+          "fields": [
+            "background"
+          ]
+        },
+        {
+          "step": "creation_perks",
+          "group": "abilities",
+          "fields": [
+            "creation_perks"
+          ]
+        },
+        {
+          "step": "attributes",
+          "group": "abilities",
+          "fields": [
+            "points"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "group": "abilities",
+          "fields": [
+            "tag_skills"
+          ]
+        },
+        {
+          "step": "perks",
+          "group": "perks",
+          "fields": [
+            "perks"
+          ]
+        },
+        {
+          "step": "review",
+          "group": "review",
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "flow: an empty draft starts at name; perks has nothing to choose without a race",
+    "operation": "check",
+    "draft": {},
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "todo",
+          "messages": [
+            "a name is needed"
+          ]
+        },
+        {
+          "step": "sex",
+          "status": "todo",
+          "messages": [
+            "a sex is needed"
+          ]
+        },
+        {
+          "step": "race",
+          "status": "todo",
+          "messages": [
+            "a race is needed"
+          ]
+        },
+        {
+          "step": "background",
+          "status": "todo",
+          "messages": [
+            "a background is needed"
+          ]
+        },
+        {
+          "step": "creation_perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "todo",
+          "messages": [
+            "10 points left"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "3 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "name"
+    }
+  },
+  {
+    "name": "flow 1: name is done and next is sex",
+    "operation": "check",
+    "draft": {
+      "name": "Lira"
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "todo",
+          "messages": [
+            "a sex is needed"
+          ]
+        },
+        {
+          "step": "race",
+          "status": "todo",
+          "messages": [
+            "a race is needed"
+          ]
+        },
+        {
+          "step": "background",
+          "status": "todo",
+          "messages": [
+            "a background is needed"
+          ]
+        },
+        {
+          "step": "creation_perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "todo",
+          "messages": [
+            "10 points left"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "3 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "sex"
+    }
+  },
+  {
+    "name": "flow 2: sex is done and next is race",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female"
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "todo",
+          "messages": [
+            "a race is needed"
+          ]
+        },
+        {
+          "step": "background",
+          "status": "todo",
+          "messages": [
+            "a background is needed"
+          ]
+        },
+        {
+          "step": "creation_perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "todo",
+          "messages": [
+            "10 points left"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "3 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "race"
+    }
+  },
+  {
+    "name": "flow 3: race is done and next is background",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human"
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "todo",
+          "messages": [
+            "a background is needed"
+          ]
+        },
+        {
+          "step": "creation_perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "todo",
+          "messages": [
+            "10 points left"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "4 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "background"
+    }
+  },
+  {
+    "name": "flow 4: background is done and next is creation_perks",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout"
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "creation_perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "todo",
+          "messages": [
+            "10 points left"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "4 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "creation_perks"
+    }
+  },
+  {
+    "name": "flow 5: creation_perks is done and next is attributes",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ]
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "creation_perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "todo",
+          "messages": [
+            "10 points left"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "4 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "attributes"
+    }
+  },
+  {
+    "name": "flow 6: attributes is done and next is tag_skills",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 2,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 3
+      }
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "creation_perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "tag_skills",
+          "status": "todo",
+          "messages": [
+            "4 tag skills are needed, 0 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "tag_skills"
+    }
+  },
+  {
+    "name": "flow 7: tag_skills is done and next is perks",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 2,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 3
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ]
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "creation_perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "tag_skills",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "perks",
+          "status": "todo",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ],
+      "next": "perks"
+    }
+  },
+  {
+    "name": "flow 8: perks is done, and so is every step",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 2,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 3
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful"
+      ]
+    },
+    "expect": {
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "creation_perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "tag_skills",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "review",
+          "status": "done",
+          "messages": []
+        }
+      ],
+      "next": null,
+      "complete": true,
+      "problems": []
+    }
+  },
+  {
+    "name": "finish: the flow's sex and starting perk are stored on the actor",
+    "operation": "finish",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 2,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 3
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful"
+      ]
+    },
+    "expect": {
+      "name": "Lira",
+      "actor": {
+        "sex": "female",
+        "attributes": {
+          "str": 5,
+          "per": 6,
+          "end": 6,
+          "int": 4,
+          "wil": 4,
+          "agi": 7,
+          "cha": 4,
+          "lck": 8
+        },
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "blades": 15,
+          "blunt": 15,
+          "piercing": 19,
+          "unarmed": 19,
+          "shields": 17,
+          "red_magic": 13,
+          "orange_magic": 13,
+          "yellow_magic": 13,
+          "green_magic": 13,
+          "blue_magic": 13,
+          "indigo_magic": 13,
+          "violet_magic": 13,
+          "white_magic": 13,
+          "black_magic": 13,
+          "stealth": 29,
+          "lockpick": 19,
+          "sleight_of_hand": 19,
+          "persuasion": 13,
+          "deception": 13,
+          "intimidation": 13,
+          "lore": 13,
+          "investigation": 13,
+          "insight": 17,
+          "survival": 29,
+          "animal_handling": 13,
+          "medicine": 13,
+          "athletics": 15,
+          "repair": 13,
+          "alchemy": 13,
+          "blacksmithing": 15,
+          "crafting": 13,
+          "enchanting": 13,
+          "engineering": 13,
+          "building": 15,
+          "farming": 17,
+          "bows": 25,
+          "crossbows": 17,
+          "guns": 17,
+          "throwing_weapons": 17,
+          "light_armor": 19,
+          "medium_armor": 17,
+          "heavy_armor": 15,
+          "unarmored": 19,
+          "evasion": 19
+        },
+        "tags": [
+          "survival",
+          "stealth",
+          "bows",
+          "insight"
+        ],
+        "growth": {
+          "hp": 0,
+          "mp": 0,
+          "sp": 0
+        },
+        "resources": {
+          "hp": 67,
+          "mp": 34,
+          "sp": 42,
+          "ap": 4
+        },
+        "conditions": [],
+        "modifiers": [],
+        "flags": [],
+        "perks": {
+          "human_versatility": 1,
+          "human_ambition": 1,
+          "fast_shot": 1,
+          "ever_watchful": 1
+        },
+        "spells": [],
+        "known_effects": [],
+        "inventory": [],
+        "equipped": {}
+      }
+    }
+  },
+  {
+    "name": "flow: a human with agi lowered to 1 is complete",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 3,
+        "per": 2,
+        "end": 3,
+        "int": 2,
+        "wil": 1,
+        "agi": -3,
+        "cha": 1,
+        "lck": 1
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful"
+      ]
+    },
+    "expect": {
+      "complete": true,
+      "next": null
+    }
+  },
+  {
+    "name": "flow: changing the race to a hill dwarf marks the later steps it breaks",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 3,
+        "per": 2,
+        "end": 3,
+        "int": 2,
+        "wil": 1,
+        "agi": -3,
+        "cha": 1,
+        "lck": 1
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful"
+      ]
+    },
+    "expect": {
+      "complete": false,
+      "next": "attributes",
+      "steps": [
+        {
+          "step": "name",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "sex",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "race",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "background",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "creation_perks",
+          "status": "done",
+          "messages": []
+        },
+        {
+          "step": "attributes",
+          "status": "problems",
+          "messages": [
+            "agi is 0 after race and perks, under the minimum of 1"
+          ]
+        },
+        {
+          "step": "tag_skills",
+          "status": "problems",
+          "messages": [
+            "3 tag skills are needed, 4 chosen"
+          ]
+        },
+        {
+          "step": "perks",
+          "status": "problems",
+          "messages": [
+            "at most 0 starting perks, 1 chosen"
+          ]
+        },
+        {
+          "step": "review",
+          "status": "todo",
+          "messages": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "check: a sex is male or female",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "none",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 2,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 3
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful"
+      ]
+    },
+    "expect": {
+      "complete": false,
+      "next": "sex",
+      "problems": [
+        {
+          "step": "sex",
+          "message": "sex \"none\" is not one of male, female"
+        }
+      ]
+    }
+  },
+  {
+    "name": "check: a starting perk must be a perk whose prerequisites the draft meets",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 1,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 4
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful",
+        "core:feature/small_frame",
+        "core:feature/no_such_perk"
+      ]
+    },
+    "expect": {
+      "complete": false,
+      "next": "perks",
+      "problems": [
+        {
+          "step": "perks",
+          "message": "feature \"core:feature/no_such_perk\" is not defined"
+        },
+        {
+          "step": "perks",
+          "message": "feature \"core:feature/small_frame\" is not a perk"
+        },
+        {
+          "step": "perks",
+          "message": "perk \"core:feature/ever_watchful\" is not met: per 6 (has 5)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "check: a starting perk chosen twice",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/fast_shot"
+      ],
+      "points": {
+        "str": 1,
+        "per": 2,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": -1,
+        "lck": 3
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/ever_watchful",
+        "core:feature/ever_watchful"
+      ]
+    },
+    "expect": {
+      "complete": false,
+      "problems": [
+        {
+          "step": "perks",
+          "message": "feature \"core:feature/ever_watchful\" is chosen twice"
+        }
+      ]
     }
   }
 ]

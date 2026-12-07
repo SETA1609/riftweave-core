@@ -235,6 +235,12 @@ type Skill struct {
 }
 
 // Progression is progression/core.json.
+// Sex is one sex a living character is created with: a key and a label (GD_S25_02).
+type Sex struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+}
+
 type Progression struct {
 	StartLevel        int64           `json:"start_level"`
 	MaximumLevel      int64           `json:"max_level"`
@@ -256,6 +262,10 @@ type Progression struct {
 		AttributePoints  int64 `json:"attribute_points"`
 		AttributeMaximum int64 `json:"attribute_max"`
 		CreationPerksMax int64 `json:"creation_perks_max"`
+		// StartingPerks is how many normal perks a new character takes, before modifiers (GD_S25_02).
+		StartingPerks int64 `json:"starting_perks"`
+		// Sexes are the sexes a living character is created with, each a key and a label.
+		Sexes []Sex `json:"sexes"`
 	} `json:"creation"`
 	PerksPerLevel int64 `json:"perks_per_level"`
 	// TagSkills is how many tag skills a new character picks, before race traits and perks.
@@ -1214,6 +1224,8 @@ type Ruleset struct {
 type rulesetLoader struct {
 	fileSystem fs.FS
 	errs       []error
+	// economyLoaded: items and loot are priced in copper, so they load only after the economy.
+	economyLoaded bool
 }
 
 // read decodes one file into target and reports whether it could.
@@ -1306,208 +1318,13 @@ func (loader *rulesetLoader) fail(format string, arguments ...any) {
 	loader.errs = append(loader.errs, fmt.Errorf(format, arguments...))
 }
 
-// Load reads the ruleset from the data directory held by fileSystem. The error, if any,
-// joins one error per broken file or row.
+// Load reads the ruleset from the data directory held by fileSystem: every step of tableFiles in
+// order (load.go), then each module. The error, if any, joins one error per broken file or row.
 func Load(fileSystem fs.FS, modules ...fs.FS) (*Ruleset, error) {
 	var loader *rulesetLoader = &rulesetLoader{fileSystem: fileSystem}
 	var ruleset *Ruleset = &Ruleset{Files: fileSystem, ModuleFiles: modules}
-
-	var resolution struct{ Resolution Resolution }
-	if loader.read("resolution/core.json", &resolution) && resolution.Resolution.CriticalWindowPerTwoLuck <= 0 {
-		loader.fail("resolution/core.json: crit_window_per_two_luck must be positive")
-	}
-	ruleset.Resolution = resolution.Resolution
-
-	var derived struct{ Derived []DerivedStat }
-	if loader.read("derived/core.json", &derived) {
-		for index := range derived.Derived {
-			var stat *DerivedStat = &derived.Derived[index]
-			if stat.PerPointDivisor == 0 {
-				stat.PerPointDivisor = 1
-			}
-			stat.Ability = loader.ability("derived/core.json", stat.Attribute)
-		}
-	}
-	ruleset.Derived = newTable(derived.Derived, func(stat *DerivedStat) string { return stat.Key })
-
-	var actions struct {
-		Pool           ActionPool
-		SecondsPerTurn int64 `json:"seconds_per_turn"`
-		StaminaPerAP   int64 `json:"stamina_per_ap"`
-		Actions        []Action
-	}
-	if loader.read("actions/core.json", &actions) {
-		actions.Pool.Ability = loader.ability("actions/core.json", actions.Pool.Attribute)
-		if actions.Pool.PerPointDivisor <= 0 {
-			loader.fail("actions/core.json: per_point_divisor must be positive")
-		}
-	}
-	ruleset.SecondsPerTurn = actions.SecondsPerTurn
-	ruleset.StaminaPerAP = actions.StaminaPerAP
-	ruleset.Actions = Actions{Pool: actions.Pool, Actions: newTable(actions.Actions, func(action *Action) string { return action.Key })}
-
-	var rest struct {
-		Rest          []Occasion
-		ToxicityDecay struct {
-			PerSecond int64 `json:"per_second"`
-		} `json:"toxicity_decay"`
-	}
-	loader.read("rest/core.json", &rest)
-	ruleset.ToxicityDecayPerSecond = rest.ToxicityDecay.PerSecond
-	for _, occasion := range rest.Rest {
-		for _, recovery := range occasion.Recovery {
-			if recovery.Mode == "fraction" && recovery.Denominator <= 0 {
-				loader.fail("rest/core.json: %s %s has no denominator", occasion.Key, recovery.Resource)
-			}
-		}
-	}
-	ruleset.Rest = newTable(rest.Rest, func(occasion *Occasion) string { return occasion.Key })
-
-	var economy struct {
-		Currency  struct{ Denominations []Denomination }
-		Barter    Barter
-		Merchants []Merchant
-	}
-	var economyLoaded bool = loader.read("economy/core.json", &economy)
-	ruleset.Economy = Economy{
-		Denominations: economy.Currency.Denominations,
-		Barter:        economy.Barter,
-		Merchants:     newTable(economy.Merchants, func(merchant *Merchant) string { return merchant.Key }),
-	}
-	if economyLoaded && economy.Barter.MarginDivisor <= 0 {
-		loader.fail("economy/core.json: barter margin_divisor must be positive")
-	}
-
-	var skills struct{ Skills []Skill }
-	if loader.read("skills/core.json", &skills) {
-		for index := range skills.Skills {
-			var skill *Skill = &skills.Skills[index]
-			skill.Ability = loader.ability("skills/core.json", skill.AssociatedAbility)
-		}
-	}
-	ruleset.Skills = newTable(skills.Skills, func(skill *Skill) string { return skill.Key })
-
-	var skillGroups struct {
-		SkillGroups []SkillGroup `json:"skill_groups"`
-	}
-	loader.read("skill_groups/core.json", &skillGroups)
-	for index := range skillGroups.SkillGroups {
-		var group *SkillGroup = &skillGroups.SkillGroups[index]
-		for _, ref := range group.Skills {
-			group.skillsKeys = append(group.skillsKeys, ref[strings.LastIndex(ref, "/")+1:])
-		}
-	}
-	ruleset.SkillGroups = newTable(skillGroups.SkillGroups, func(group *SkillGroup) string { return group.Key })
-	ruleset.GroupOfSkill = make(map[string]*SkillGroup)
-	for index := range ruleset.SkillGroups.rows {
-		var group *SkillGroup = &ruleset.SkillGroups.rows[index]
-		for _, key := range group.skillsKeys {
-			ruleset.GroupOfSkill[key] = group
-		}
-	}
-
-	var progression struct{ Progression Progression }
-	if loader.read("progression/core.json", &progression) {
-		var rules *Progression = &progression.Progression
-		rules.LuckMaximumAbility = loader.ability("progression/core.json", rules.LuckRoll.MaximumAttribute)
-		if rules.SkillCost.Normal <= 0 || rules.SkillCost.Tag <= 0 {
-			loader.fail("progression/core.json: skill costs must be positive")
-		}
-		if rules.SkillGroupCost.MembersPerStep <= 0 {
-			loader.fail("progression/core.json: skill_group_cost members_per_step must be positive")
-		}
-	}
-	ruleset.Progression = progression.Progression
-
-	var pipeline struct{ Pipeline Pipeline }
-	loader.read("combat/pipeline.json", &pipeline)
-	ruleset.Pipeline = pipeline.Pipeline
-	var damageTypes struct {
-		DamageTypes []DamageType `json:"damage_types"`
-	}
-	loader.read("combat/damage_types.json", &damageTypes)
-	for index := range damageTypes.DamageTypes {
-		var damageType *DamageType = &damageTypes.DamageTypes[index]
-		damageType.Physical = slices.Contains(damageType.Tags, ruleset.Pipeline.DamageReductionAppliesTag)
-		damageType.Pierce = slices.Contains(damageType.Tags, ruleset.Pipeline.PierceTag)
-	}
-	ruleset.DamageTypes = newTable(damageTypes.DamageTypes, func(damageType *DamageType) string { return damageType.Key })
-
-	var situations struct {
-		Situations  []Situation  `json:"situations"`
-		CalledShots []CalledShot `json:"called_shots"`
-	}
-	loader.read("combat/situations.json", &situations)
-	ruleset.Situations = newTable(situations.Situations, func(situation *Situation) string { return situation.Key })
-	ruleset.CalledShots = newTable(situations.CalledShots, func(calledShot *CalledShot) string { return calledShot.Key })
-
-	var maneuvers struct {
-		Maneuvers []Maneuver `json:"maneuvers"`
-	}
-	loader.read("maneuvers/core.json", &maneuvers)
-	loader.read("attack_sequences/core.json", &ruleset.AttackSequences)
-	loader.read("stances/core.json", &ruleset.Stances)
-	ruleset.Maneuvers = newTable(maneuvers.Maneuvers, func(maneuver *Maneuver) string { return maneuver.Key })
-
-	var templates struct {
-		CharacterTemplates []CharacterTemplate `json:"character_templates"`
-	}
-	loader.read("character_templates/core.json", &templates)
-	ruleset.CharacterTemplates = newTable(templates.CharacterTemplates, func(template *CharacterTemplate) string { return template.Key })
-
-	var origins struct {
-		Origins []struct {
-			Key, Stack string
-			DefaultFor []string `json:"default_for"`
-		}
-	}
-	loader.read("origins/core.json", &origins)
-	ruleset.Origins = modifier.OriginPolicies{}
-	ruleset.OriginReplaces, ruleset.OriginFor = map[string]bool{}, map[string]string{}
-	for _, origin := range origins.Origins {
-		var ref string = "core:origin/" + origin.Key
-		ruleset.Origins[ref] = origin.Stack == "highest"
-		ruleset.OriginReplaces[ref] = origin.Stack == "replace"
-		for _, emitter := range origin.DefaultFor {
-			ruleset.OriginFor[emitter] = ref
-		}
-	}
-
-	loader.loadEffectRefs(ruleset)
-	loader.loadConditions(ruleset)
-	loader.loadHazards(ruleset)
-
-	var spells struct{ Spells []Spell }
-	loader.readSpells("spells/core.json", &spells.Spells)
-	ruleset.Spells = newTable(spells.Spells, func(spell *Spell) string { return spell.Key })
-	var features struct{ Features []Feature }
-	loader.read("features/core.json", &features)
-	ruleset.Features = newTable(features.Features, func(feature *Feature) string { return feature.Key })
-	var races struct{ Races []Race }
-	loader.read("races/core.json", &races)
-	ruleset.Races = newTable(races.Races, func(race *Race) string { return race.Key })
-	var backgrounds struct{ Backgrounds []Background }
-	loader.read("backgrounds/core.json", &backgrounds)
-	ruleset.Backgrounds = newTable(backgrounds.Backgrounds, func(background *Background) string { return background.Key })
-	var summonBonuses struct {
-		SummonBonuses []SummonBonus `json:"summon_bonuses"`
-	}
-	loader.read("summons/bonuses.json", &summonBonuses)
-	ruleset.SummonBonuses = newTable(summonBonuses.SummonBonuses, func(bonus *SummonBonus) string { return "core:summon_bonus/" + bonus.Key })
-	var effects struct{ Effects []Effect }
-	loader.read("effects/core.json", &effects)
-	ruleset.Effects = newTable(effects.Effects, func(effect *Effect) string { return "core:effect/" + effect.Key })
-	var casting struct{ Casting Casting }
-	loader.read("casting/core.json", &casting)
-	ruleset.Casting = casting.Casting
-
-	loader.loadFormulas(ruleset)
-	// Items and loot are priced in copper, so they need the economy's denominations.
-	if economyLoaded {
-		loader.loadItems(ruleset)
-		loader.loadLoot(ruleset)
-	} else {
-		loader.fail("equipment and loot: not loaded, because economy/core.json did not load")
+	for _, file := range tableFiles {
+		file.load(loader, ruleset)
 	}
 	for _, module := range modules {
 		loader.loadModule(ruleset, module)
@@ -1739,91 +1556,117 @@ type weaponFields struct {
 // loadItems prices every equipment item and material, and reads every monster's level.
 func (loader *rulesetLoader) loadItems(ruleset *Ruleset) {
 	ruleset.Items = map[string]Item{}
-	var categories []struct{ category, file, baseDirectory string } = []struct{ category, file, baseDirectory string }{
-		{"weapon", "weapons", "weapons"},
-		{"armor", "armor", "armor"},
-		{"consumable", "consumables", ""},
-		{"accessory", "accessories", "accessories"},
-		{"gear", "gear", ""},
+	for _, category := range equipmentCategories {
+		loader.loadEquipment(ruleset, category)
 	}
-	for _, category := range categories {
-		type itemFields struct {
-			Label  string
-			Cost   *Cost
-			Weapon *weaponFields
-			Armor  *struct {
-				DRBase int64 `json:"dr_base"`
-			}
-			DefaultMaterials []string `json:"default_materials"`
-			Type             string
-			Consumable       *Consumable
+	loader.loadAmmunition(ruleset)
+	loader.loadMaterials(ruleset)
+	loader.loadMonsterLevelsAndLoot(ruleset)
+}
+
+// The equipment categories that take a material, and the fields of a row built on a base.
+const (
+	categoryWeapon = "weapon"
+	categoryArmor  = "armor"
+	fieldBase      = "base"
+	fieldOverrides = "overrides"
+)
+
+// equipmentCategory is one equipment file: its ref category, its file, and its base directory.
+type equipmentCategory struct{ category, file, baseDirectory string }
+
+// equipmentCategories are the equipment files, in the order they load.
+var equipmentCategories = []equipmentCategory{
+	{categoryWeapon, "weapons", "weapons"},
+	{categoryArmor, "armor", "armor"},
+	{"consumable", "consumables", ""},
+	{"accessory", "accessories", "accessories"},
+	{"gear", "gear", ""},
+}
+
+// loadEquipment reads one equipment file into ruleset.Items: each row is its base with its
+// overrides merged in (as validate.py's compose_row), then its own fields on top.
+func (loader *rulesetLoader) loadEquipment(ruleset *Ruleset, category equipmentCategory) {
+	type itemFields struct {
+		Label  string
+		Cost   *Cost
+		Weapon *weaponFields
+		Armor  *struct {
+			DRBase int64 `json:"dr_base"`
 		}
-		var raw struct{ Equipment []map[string]any }
-		loader.read("equipment/"+category.file+".json", &raw)
-		var rows []map[string]any
-		for _, key := range loader.itemBases(category.baseDirectory) {
-			rows = append(rows, map[string]any{"key": key, "base": "core:" + category.category + "_base/" + key})
+		DefaultMaterials []string `json:"default_materials"`
+		Type             string
+		Consumable       *Consumable
+	}
+	var raw struct{ Equipment []map[string]any }
+	loader.read("equipment/"+category.file+".json", &raw)
+	var rows []map[string]any
+	for _, key := range loader.itemBases(category.baseDirectory) {
+		rows = append(rows, map[string]any{"key": key, "base": "core:" + category.category + "_base/" + key})
+	}
+	rows = append(rows, raw.Equipment...)
+	for _, row := range rows {
+		// A row is its base with its overrides merged in (as validate.py's compose_row),
+		// then its own fields on top.
+		var composed map[string]any = map[string]any{}
+		if baseRef, _ := row["base"].(string); baseRef != "" {
+			var base map[string]any
+			loader.read(fmt.Sprintf("equipment/bases/%s/%s.json", category.baseDirectory, baseName(baseRef)), &base)
+			composed = base
+			if overrides, ok := row["overrides"].(map[string]any); ok {
+				composed, _ = MergeOverride(base, overrides).(map[string]any)
+			}
 		}
-		rows = append(rows, raw.Equipment...)
-		for _, row := range rows {
-			// A row is its base with its overrides merged in (as validate.py's compose_row),
-			// then its own fields on top.
-			var composed map[string]any = map[string]any{}
-			if baseRef, _ := row["base"].(string); baseRef != "" {
-				var base map[string]any
-				loader.read(fmt.Sprintf("equipment/bases/%s/%s.json", category.baseDirectory, baseName(baseRef)), &base)
-				composed = base
-				if overrides, ok := row["overrides"].(map[string]any); ok {
-					composed, _ = MergeOverride(base, overrides).(map[string]any)
-				}
+		for field, value := range row {
+			if field != fieldBase && field != fieldOverrides {
+				composed[field] = value
 			}
-			for field, value := range row {
-				if field != "base" && field != "overrides" {
-					composed[field] = value
-				}
-			}
-			var fields struct {
-				itemFields
-				Key string
-			}
-			if encoded, err := json.Marshal(composed); err != nil || json.Unmarshal(encoded, &fields) != nil {
-				loader.fail("equipment/%s.json: %v does not decode", category.file, row["key"])
-				continue
-			}
-			var cost *Cost = fields.Cost
-			var weapon *weaponFields = fields.Weapon
-			var armor = fields.Armor
-			var defaults []string = fields.DefaultMaterials
-			if cost == nil {
-				loader.fail("equipment/%s.json: %s has no cost", category.file, fields.Key)
-				continue
-			}
-			copper, err := ruleset.Economy.ToCopper(*cost)
-			if err != nil {
-				loader.fail("equipment/%s.json: %s: %v", category.file, fields.Key, err)
-				continue
-			}
-			var item Item = Item{
-				Label:            fields.Label,
-				CostCopper:       copper,
-				TakesMaterial:    category.category == "weapon" || category.category == "armor",
-				IsWeapon:         category.category == "weapon",
-				DefaultMaterials: defaults,
-				Type:             fields.Type,
-				Consumable:       fields.Consumable,
-			}
-			if weapon != nil {
-				item.Dice = weapon.Damage.Dice
-				item.WeaponSkill = baseName(weapon.Skill)
-			}
-			if armor != nil && category.category == "armor" {
-				var dr int64 = armor.DRBase
-				item.ArmorDRBase = &dr
-			}
-			ruleset.Items["core:"+category.category+"/"+fields.Key] = item
 		}
+		var fields struct {
+			itemFields
+			Key string
+		}
+		if encoded, err := json.Marshal(composed); err != nil || json.Unmarshal(encoded, &fields) != nil {
+			loader.fail("equipment/%s.json: %v does not decode", category.file, row["key"])
+			continue
+		}
+		var cost *Cost = fields.Cost
+		var weapon *weaponFields = fields.Weapon
+		var armor = fields.Armor
+		var defaults []string = fields.DefaultMaterials
+		if cost == nil {
+			loader.fail("equipment/%s.json: %s has no cost", category.file, fields.Key)
+			continue
+		}
+		copper, err := ruleset.Economy.ToCopper(*cost)
+		if err != nil {
+			loader.fail("equipment/%s.json: %s: %v", category.file, fields.Key, err)
+			continue
+		}
+		var item Item = Item{
+			Label:            fields.Label,
+			CostCopper:       copper,
+			TakesMaterial:    category.category == categoryWeapon || category.category == categoryArmor,
+			IsWeapon:         category.category == categoryWeapon,
+			DefaultMaterials: defaults,
+			Type:             fields.Type,
+			Consumable:       fields.Consumable,
+		}
+		if weapon != nil {
+			item.Dice = weapon.Damage.Dice
+			item.WeaponSkill = baseName(weapon.Skill)
+		}
+		if armor != nil && category.category == categoryArmor {
+			var dr int64 = armor.DRBase
+			item.ArmorDRBase = &dr
+		}
+		ruleset.Items["core:"+category.category+"/"+fields.Key] = item
 	}
 
+}
+
+// loadAmmunition reads the rounds, the dice ladder and sizes, and what a shot recovers.
+func (loader *rulesetLoader) loadAmmunition(ruleset *Ruleset) {
 	var rounds struct {
 		Equipment []struct {
 			Key        string
@@ -1853,7 +1696,10 @@ func (loader *rulesetLoader) loadItems(ruleset *Ruleset) {
 	for _, row := range recovery.Recovery {
 		ruleset.AmmunitionRecovered[row.Kind] = row.Recovered
 	}
+}
 
+// loadMaterials reads each material's value percent, armor defense, and weapon attack.
+func (loader *rulesetLoader) loadMaterials(ruleset *Ruleset) {
 	var materials struct {
 		Materials []struct {
 			Key         string
@@ -1871,7 +1717,10 @@ func (loader *rulesetLoader) loadItems(ruleset *Ruleset) {
 		ruleset.MaterialPercent[material.Key] = int64(math.RoundToEven(material.ValueFactor * 100))
 		ruleset.MaterialDefense["core:material/"+material.Key] = material.Armor.Defense
 	}
+}
 
+// loadMonsterLevelsAndLoot reads each monster's level and loot through its bases and templates.
+func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 	var monsters struct {
 		Monsters []struct {
 			Key       string

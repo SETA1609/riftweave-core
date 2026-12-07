@@ -3,8 +3,15 @@
 // (TranslatedTitle in i18n.ts), except the game's name.
 import type { Routes } from '@angular/router';
 import { Attack } from './attack';
+import { Bestiary } from './bestiary/bestiary';
+import { Compendium } from './compendium/compendium';
+import { Encounter } from './encounter/encounter';
 import { CharacterList } from './character-list';
+import { Creation } from './creation/creation';
+import { CombatSupport } from './combat-support/combat-support';
+import { GmWorld } from './gm-world/gm-world';
 import { FileImport } from './file-import';
+import { PlaySheet } from './play-sheet/play-sheet';
 import { Playthrough } from './playthrough';
 import { Resolution } from './resolution';
 import { SavedGames } from './saved-games';
@@ -12,6 +19,7 @@ import { SettingsScreens } from './settings-screens';
 import { Sheet } from './sheet';
 import { Spells } from './spells';
 import { MenuGrid } from './ui/menu-grid';
+import { unsavedWorkGuard } from './unsaved-work-guard';
 
 export const routes: Routes = [
   { path: '', component: MenuGrid, data: { parent: 'main' }, title: 'Riftweave' },
@@ -22,11 +30,18 @@ export const routes: Routes = [
   { path: 'import', component: FileImport, title: 'menu.import' },
   { path: 'play', component: MenuGrid, data: { parent: 'start' }, title: 'menu.start' },
   { path: 'play/gm_tools', component: MenuGrid, data: { parent: 'gm_tools' }, title: 'menu.gm_tools' },
-  { path: 'play/character_creation', component: Sheet, title: 'menu.character_creation' },
+  { path: 'play/character_creation', component: Creation, title: 'menu.character_creation' },
+  { path: 'play/quick_sheet', component: Sheet, title: 'menu.quick_sheet', canDeactivate: [unsavedWorkGuard] },
+  { path: 'play/character', component: PlaySheet, title: 'menu.character' },
   { path: 'play/skill_resolution', component: Resolution, title: 'menu.skill_resolution' },
   { path: 'play/spell_creation', component: Spells, title: 'menu.spell_creation' },
   { path: 'play/saved_games', component: SavedGames, title: 'menu.saved_games' },
   { path: 'play/attack', component: Attack, title: 'menu.attack' },
+  { path: 'play/gm_world', component: GmWorld, title: 'menu.gm_world' },
+  { path: 'play/combat_support', component: CombatSupport, title: 'menu.combat_support' },
+  { path: 'play/bestiary', component: Bestiary, title: 'menu.bestiary' },
+  { path: 'play/compendium', component: Compendium, title: 'menu.compendium' },
   { path: 'play/playthrough', component: Playthrough, title: 'menu.playthrough' },
+  { path: 'play/encounter_tracker', component: Encounter, title: 'menu.encounter_tracker' },
   { path: '**', redirectTo: '' },
 ];

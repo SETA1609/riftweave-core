@@ -1,0 +1,3 @@
+### BE_S24_16_command-and-cli-names Named constants for command names, operations, MCP methods, and CLI words
+- Changed: `core`, `mcp`, the agent CLI, and the HTTP server compare no string literals: command names (`core.Command`), dev operations and pools, print kinds, session operations, MCP methods and session tools, the CLI's subcommands, flags, and character and profile words, file kinds, and JSON Schema keywords are named constants (`core/names.go` and each package's own). `backend/tools/literals/allow.txt` loses every line of those packages, so the gate passes again after BE_S25_04's profile command.
+- Changed: the agent CLI picks its subcommand with one `switch` instead of a chain of `if`s.

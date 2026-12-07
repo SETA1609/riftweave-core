@@ -1,6 +1,6 @@
 # IndexedDB, and data-oriented design in the browser
 
-Modified: 2026-11-25
+Modified: 2026-11-29
 
 Background for how the web app keeps data on the device: saved characters, saved games, and,
 with story S25, the profile and creation drafts. It covers what IndexedDB is, what it promises,
@@ -149,10 +149,17 @@ IndexedDB holds objects, not columns, but its parts map onto a data-oriented lay
 - **Autosave rewrites the whole game.** It `put`s the whole save record (the session's start, its
   full log, and its actor) after every step. A game of n steps writes about n²/2 steps in total,
   and every write clones the whole log on the page's thread.
-- **No connection closes on `versionchange`**, and no open handles `blocked`, so the first upgrade
-  to version 2 can hang while an old tab is open.
-- **Persistent storage is never asked for**, so saved characters are best-effort, and Safari's
-  seven-day rule applies.
+- **Each connection closes on `versionchange`, and an open says when it is `blocked`** [V
+  2026-11-29], so an upgrade to version 2 does not hang behind an old tab: the old tab says to
+  reload.
+- **The upgrade is a loop over the versions with one `case` per step**, from the version the
+  device had to the newest; today the only step creates each store. The compiler's
+  `noFallthroughCasesInSwitch` rules out a bare fall-through, so each step ends in `break` and the
+  loop moves to the next [V 2026-11-29].
+- **A failed write is kept in memory** and said, so the page keeps working when storage does not
+  [V 2026-11-29].
+- **Persistent storage is asked for once, from the first save** [V 2026-11-29]; until a browser
+  grants it, saved characters are best-effort, and Safari's seven-day rule applies.
 
 ### The stores, and what, for what, and why
 

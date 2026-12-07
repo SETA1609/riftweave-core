@@ -1,0 +1,6 @@
+<button type="button" [attr.aria-pressed]="selected()" (click)="pick.emit()">
+  <span class="label">{{ label() }}</span>
+  @if (description()) {
+    <span class="description">{{ description() }}</span>
+  }
+</button>

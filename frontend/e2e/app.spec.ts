@@ -10,7 +10,7 @@ function cell(page: Page, card: string, key: string) {
 }
 
 test('the sheet computes stats and creates a character', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByLabel('str', { exact: true }).fill('7');
   await page.getByRole('button', { name: 'Compute stats' }).click();
   await expect(cell(page, 'Derived stats', 'hp')).toHaveText(/^\d+$/);
@@ -54,12 +54,12 @@ test('the mode toggle switches light and dark, keeps the choice, and goes back t
   await expect(html).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(33, 37, 41)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 19, 38)');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: "Switch to the system's mode" }).click();
   await expect(html).not.toHaveAttribute('data-theme');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 250, 252)');
 });
 
 test('the language select switches every string without a reload and keeps the choice (FE_S11_01)', async ({ page }) => {
@@ -72,12 +72,12 @@ test('the language select switches every string without a reload and keeps the c
   await expect(page.getByRole('button', { name: 'Einstellungen exportieren' })).toBeVisible();
   await expect(page).toHaveTitle('Einstellungen');
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Sprache' })).toContainText('Deutsch');
+  await expect(page.getByRole('button', { name: 'Sprache' })).toContainText('DE');
   await page.getByRole('button', { name: 'Sprache' }).click();
   await page.getByRole('menuitemradio', { name: 'Español' }).click();
   await page.goto('/#/play');
   await expect(page.getByRole('link', { name: 'Creación de personaje' })).toBeVisible();
-  await expect(page.getByText('Reglas', { exact: false })).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toContainText('Reglas');
 });
 
 test("with storage blocked the app still renders, in the system's mode", async ({ page }) => {
@@ -87,7 +87,7 @@ test("with storage blocked the app still renders, in the system's mode", async (
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Riftweave' })).toBeVisible();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(33, 37, 41)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 19, 38)');
   await page.getByRole('button', { name: 'Switch to light mode' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
@@ -103,7 +103,7 @@ test('a playthrough is saved as it runs, and a reload resumes it', async ({ page
 
 /** Create a character, then download its backup; returns the file's JSON. */
 async function backup(page: Page): Promise<Record<string, unknown>> {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
   await page.goto('/#/play/saved_games');
@@ -147,7 +147,7 @@ test('an edited backup is flagged, and one from other rules says so', async ({ p
 });
 
 test('a dev build puts rw in the console (APP-48)', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await expect(page.getByRole('button', { name: 'Create character' })).toBeVisible();
   // The console module loads after bootstrap, by a dynamic import.
   await page.waitForFunction(() => 'rw' in globalThis);
@@ -179,7 +179,7 @@ test('Import opens a character file, and stops on a module this browser does not
 });
 
 test('character creation exports a file in the one layout both apps write (APP-30)', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
+  await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
   const downloading = page.waitForEvent('download');
@@ -211,4 +211,149 @@ test('the spell editor loads fire_bolt, flags a broken ref as you type, and down
   const file = JSON.parse(await readFile((await download.path())!, 'utf8')) as { $schema: string; spells: { key: string }[] };
   expect(file.$schema).toBe('../../schemas/spell.schema.json');
   expect(file.spells.map((spell) => spell.key)).toEqual(['fire_bolt']);
+});
+
+test('switching the language changes the play and character screens without a reload (FE_S11_04)', async ({ page }) => {
+  const screens: [string, string, string][] = [
+    ['/#/play/quick_sheet', 'Compute stats', 'Werte berechnen'],
+    ['/#/play/skill_resolution', 'roll for me', 'für mich würfeln'],
+    ['/#/play/attack', 'Defender', 'Verteidiger'],
+    ['/#/play/saved_games', 'Download a backup to keep a game safe', 'Lade eine Sicherung herunter'],
+    ['/#/characters', 'Import a character file', 'Charakterdatei importieren'],
+    ['/#/import', 'Open file', 'Datei öffnen'],
+  ];
+  for (const [path, english, german] of screens) {
+    await page.goto(path);
+    await expect(page.getByText(english).first(), path).toBeVisible();
+    await page.getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('menuitemradio', { name: 'Deutsch' }).click();
+    await expect(page.getByText(german).first(), path).toBeVisible();
+    await expect(page.getByText(english)).toHaveCount(0);
+    // Back to English for the next screen.
+    await page.getByRole('button', { name: 'Sprache' }).click();
+    await page.getByRole('menuitemradio', { name: 'English' }).click();
+  }
+});
+
+test('the navbar stays on top while a long screen scrolls (FE_S08_17)', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await page.goto('/#/play/quick_sheet');
+  const navbar = page.locator('rw-navbar');
+  await expect(navbar).toBeVisible();
+  // Make the screen longer than the window, then scroll to its end.
+  await page.locator('main').evaluate((main) => main.append(Object.assign(document.createElement('div'), { style: 'height: 3000px' })));
+  await page.mouse.wheel(0, 2500);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+  expect((await navbar.boundingBox())!.y).toBe(0);
+  await expect(navbar.getByRole('link', { name: 'Riftweave', exact: true })).toBeInViewport();
+});
+
+/** The devices the navbar is laid out for: small phones, phones, tablets both ways, and a desktop. */
+const DEVICES: { name: string; width: number; height: number }[] = [
+  { name: 'a small phone', width: 320, height: 568 },
+  { name: 'an iPhone', width: 375, height: 812 },
+  { name: 'a Pixel', width: 412, height: 915 },
+  { name: 'an iPad, upright', width: 768, height: 1024 },
+  { name: 'an iPad, on its side', width: 1024, height: 768 },
+  { name: 'a desktop', width: 1280, height: 800 },
+];
+const GITHUB = 'Riftweave on GitHub (opens in a new tab)';
+
+for (const device of DEVICES) {
+  for (const locale of ['en', 'de']) {
+    test(`on ${device.name} (${device.width}px, ${locale}) the navbar is one row with no inline links (FE_S08_23)`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('riftweave.locale', value), locale);
+      await page.setViewportSize({ width: device.width, height: device.height });
+      await page.goto('/');
+      const bar = page.locator('rw-navbar .navbar');
+      await expect(bar.getByRole('link', { name: 'Riftweave', exact: true })).toBeVisible();
+      await expect(bar.locator('rw-theme-toggle button')).toBeVisible();
+      await expect(bar.locator('a.github')).toBeVisible();
+      await expect(bar.locator('button.burger')).toBeVisible();
+      await expect(bar.locator('.links')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      const height = (await page.locator('rw-navbar').boundingBox())!.height;
+      expect(height).toBeGreaterThanOrEqual(56);
+      expect(height).toBeLessThanOrEqual(58);
+      // Every control is big enough to tap, and none overlaps the one before it or the brand.
+      let edge = (await bar.locator('.brand').boundingBox())!.x + (await bar.locator('.brand').boundingBox())!.width;
+      for (const control of await bar.locator('.controls button:visible, .controls a:visible').all()) {
+        const box = (await control.boundingBox())!;
+        expect(Math.min(box.width, box.height), (await control.getAttribute('aria-label')) ?? '').toBeGreaterThanOrEqual(device.width < 1024 ? 44 : 36);
+        expect(box.x).toBeGreaterThanOrEqual(edge - 0.5);
+        edge = box.x + box.width;
+      }
+      expect(edge).toBeLessThanOrEqual(device.width);
+      await expect(bar.locator('button.burger .word')).toBeVisible({ visible: device.width >= 1024 });
+    });
+  }
+
+  test(`on ${device.name} (${device.width}px) the menu button opens the panel, which reaches every entry (FE_S08_23)`, async ({ page }) => {
+    await page.setViewportSize({ width: device.width, height: device.height });
+    await page.goto('/');
+    const burger = page.locator('rw-navbar button.burger');
+    await burger.click();
+    await expect(burger).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator('#rw-navbar-menu');
+    for (const name of [/Character creation/, /Spell creation/, /Bestiary/, /^Start$/, /^Characters$/, /^Settings$/, /^Modules$/, /^Network$/, /Import/]) {
+      await expect(panel.getByRole('link', { name })).toBeVisible();
+    }
+    await expect(panel.getByRole('button', { name: /Print/ })).toBeDisabled();
+    const box = (await panel.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(device.width);
+    // A drawer as wide as the page under 1024px, a popover from there.
+    if (device.width < 1024) expect(box.width).toBeGreaterThanOrEqual(device.width - 1);
+    else expect(box.width).toBeLessThanOrEqual(400);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await burger.click();
+    await panel.getByRole('link', { name: /^Characters$/ }).click();
+    await expect(page).toHaveURL(/#\/characters$/);
+    await expect(panel).toHaveCount(0);
+  });
+}
+
+test('the game in play is a pill in the bar from 768px, and on a phone only in the open panel (FE_S08_23)', async ({ page }) => {
+  await page.goto('/#/play/character_creation');
+  await page.getByRole('button', { name: 'Create character' }).click();
+  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
+  const pill = page.locator('rw-navbar .navbar > .pill');
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(pill).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(pill).toBeHidden();
+  await page.locator('rw-navbar button.burger').click();
+  await expect(page.locator('#rw-navbar-menu .session .playing')).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: GITHUB })).toBeVisible();
+});
+
+test('on a small phone the language shows only its flag, and on a phone its flag and code (FE_S08_17)', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  const language = page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Language' });
+  await expect(language.locator('.code')).toBeHidden();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(language.locator('.code')).toHaveText('EN');
+});
+
+test("the app renders in the design guide's colors and fonts, dark, light, and the system's (FE_S22_02)", async ({ page }) => {
+  const look = () => page.evaluate(() => {
+    const body = getComputedStyle(document.body);
+    return { background: body.backgroundColor, color: body.color, font: body.fontFamily, heading: getComputedStyle(document.querySelector('h1')!).fontFamily };
+  });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  // The system's mode, dark: the guide's canvas and text.
+  expect(await look()).toEqual({ background: 'rgb(11, 19, 38)', color: 'rgb(218, 226, 253)', font: expect.stringContaining('JetBrains Mono'), heading: expect.stringContaining('Space Grotesk') });
+  // The faces the page draws are the bundled ones, loaded.
+  expect(await page.evaluate(async () => [...(await document.fonts.load('16px "JetBrains Mono"', 'A')), ...(await document.fonts.load('600 24px "Space Grotesk"', 'A'))].map((face) => face.status))).toEqual(['loaded', 'loaded']);
+
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+  expect(await look()).toMatchObject({ background: 'rgb(248, 250, 252)', color: 'rgb(15, 23, 42)' });
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+  await page.emulateMedia({ colorScheme: 'light' });
+  expect(await look()).toMatchObject({ background: 'rgb(11, 19, 38)' });
 });

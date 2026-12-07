@@ -23,8 +23,21 @@ export type CombatResult = Output<'/v1/commands/combat'>;
 export type SessionStep = components['schemas']['session_step'];
 export type ResolutionInput = Input<'/v1/commands/resolution'>;
 export type ResolutionResult = Output<'/v1/commands/resolution'>;
+export type AttackSequenceInput = Input<'/v1/commands/attack_sequence'>;
+export type AttackSequenceResult = Output<'/v1/commands/attack_sequence'>;
+export type AmmunitionInput = Input<'/v1/commands/ammunition'>;
+export type ActionsInput = Input<'/v1/commands/actions'>;
+export type EncounterInput = Input<'/v1/commands/encounter'>;
+export type EncounterResult = Output<'/v1/commands/encounter'>;
 export type AuthorInput = Input<'/v1/commands/author'>;
 export type AuthorResult = Output<'/v1/commands/author'>;
+export type CatalogInput = Input<'/v1/commands/catalog'>;
+export type CatalogResult = Output<'/v1/commands/catalog'>;
+export type BestiaryInput = Input<'/v1/commands/bestiary'>;
+export type BestiaryResult = Output<'/v1/commands/bestiary'>;
+export type MonsterSheetInput = Input<'/v1/commands/monster_sheet'>;
+export type MonsterSheetResult = Output<'/v1/commands/monster_sheet'>;
+export type KnowledgeMark = components['schemas']['knowledge_mark'];
 
 /** One POST of the API: its path and body in, its result out, or an Error with the refusal. */
 export interface Transport {
@@ -100,9 +113,24 @@ export function createApi(over: Transport | string) {
     ready: transport.ready,
     derived,
     combat: (input: CombatInput) => post('/v1/commands/combat', input),
+    attackSequence: (input: AttackSequenceInput) => post('/v1/commands/attack_sequence', input),
+    ammunition: (input: AmmunitionInput) => post('/v1/commands/ammunition', input),
+    actions: (input: ActionsInput) => post('/v1/commands/actions', input),
     resolution: (input: ResolutionInput) => post('/v1/commands/resolution', input),
+    /** Start a fight's initiative order, or end the current turn (the encounter command, BE_S08_07). */
+    encounter: (input: EncounterInput) => post('/v1/commands/encounter', input),
     /** A printable page from the data (APP-11): its title and self-contained HTML. */
     print: (input: PrintInput) => post('/v1/commands/print', input),
+    creation: (input: Input<'/v1/commands/creation'>) => post('/v1/commands/creation', input),
+
+    /** A command whose screen builds its input from the contract's names; the core checks it. */
+    command: async (name: string, input: Record<string, unknown>): Promise<Record<string, unknown>> => (await transport.post(`/v1/commands/${name}`, input)) as Record<string, unknown>,
+
+    /** One skill off a sheet, written or at its start (progression's read_skill). */
+    async readSkill(actor: StoredActor, key: string): Promise<number> {
+      const { attributes, level, growth, skills } = actor;
+      return (await post('/v1/commands/progression', { operation: 'read_skill', actor: { attributes, level, growth, skills }, read: key } as never) as { value: number }).value;
+    },
 
     /** A new stored actor at level 1 from the core (stored_actor's new, BE_S23_03): its pools start full. */
     async newCharacter(attributes: Attributes, tags: string[] = []): Promise<StoredActor> {
@@ -113,6 +141,12 @@ export function createApi(over: Transport | string) {
     checkActor: (actor: StoredActor) => post('/v1/commands/stored_actor', { actor }),
     /** Check spell drafts as the author command does (APP-10). */
     author: (input: AuthorInput) => post('/v1/commands/author', input),
+    /** List, filter, and read the rows of a collection (the catalog command, BE_S08_10). */
+    catalog: (input: CatalogInput) => post('/v1/commands/catalog', input),
+    /** Mark what the players know of a monster, or view the bestiary as the GM or a player (BE_S08_05). */
+    bestiary: (input: BestiaryInput) => post('/v1/commands/bestiary', input),
+    /** A monster's derived stats and skills from its row (the monster_sheet command). */
+    monsterSheet: (input: MonsterSheetInput) => post('/v1/commands/monster_sheet', input),
 
     startSession: async (start: StoredActor): Promise<Session> => (await post('/v1/sessions', { start })).session,
     step: (session: Session, step: SessionStep) => post('/v1/sessions/step', { session, step }),

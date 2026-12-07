@@ -1,0 +1,16 @@
+#### BE_S30_03_map-state Maps: an image, tokens, fog of war, and templates as session steps (backend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S10_05_battle-grid-steps
+- Modified: 2026-12-06
+- Do: D&D Beyond's Maps VTT has uploaded maps, tokens, fog of war, area templates, and ping. BE_S10_05 gives a shared battle grid; this adds what is drawn on it.
+  - **A map:** an image (from a campaign module's `maps` or a file the GM adds) with its grid scale.
+  - **Tokens** for actors and monsters, which show HP, AC, and conditions from the actor.
+  - **Fog of war:** cells the GM reveals.
+  - **Area templates** (a burst, a cone, a line) that name the cells and actors inside, for the area roll.
+  - **Pings.**
+  - Each change is a session step, so the map replays and rooms carry it.
+- Keys: the session's `map`; the `map` steps
+- Files: ~12 (backend/contract/map.json, common.json, backend/internal/map/, backend/core/core.go, session.go, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/map.json, docs/backend/maps.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
+- See: docs/issues/open/BE_S10_05_battle-grid-steps.md
+- Done when: vectors place tokens, reveal fog, and give the actors inside a burst and a cone; a session with those steps replays to the same map.

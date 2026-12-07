@@ -1,0 +1,14 @@
+<rw-card [title]="'attack_panels.budget' | t">
+  <div class="row">
+    <rw-number-field [label]="'attack_panels.agi' | t" [min]="1" [(value)]="agi" />
+    <rw-select-field [label]="'attack_panels.next_action' | t" [options]="options" [(value)]="picked" />
+    <button type="button" class="btn btn-outline" (click)="add()">{{ 'attack_panels.add_action' | t }}</button>
+    <button type="button" class="btn btn-outline" [disabled]="!chosen().length" (click)="clear()">{{ 'attack_panels.clear' | t }}</button>
+  </div>
+  <p data-chosen>{{ chosen().join(', ') }}</p>
+  <button type="button" class="btn btn-primary" (click)="price()">{{ 'attack_panels.price' | t }}</button>
+  <rw-alert [message]="answer.error()" />
+  @if (answer.result(); as shown) {
+    <rw-key-value-list [entries]="shown" />
+  }
+</rw-card>

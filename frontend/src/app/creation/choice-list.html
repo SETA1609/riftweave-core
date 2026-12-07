@@ -1,0 +1,12 @@
+<ul>
+  @for (choice of choices(); track choice.key) {
+    <li>
+      <rw-select-card [label]="choice.label" [description]="choice.description ?? ''" [selected]="chosen().includes(choice.key)" (pick)="pick.emit(choice.key)" />
+      @if (choice.collection) {
+        <a [routerLink]="compendium" [queryParams]="{ collection: choice.collection, entry: choice.entry }">{{ 'creation.more' | t }}</a>
+      }
+    </li>
+  } @empty {
+    <li class="empty">{{ 'creation.nothing' | t }}</li>
+  }
+</ul>

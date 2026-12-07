@@ -1,0 +1,12 @@
+{
+  "light": "hell",
+  "dark": "dunkel",
+  "system": "System",
+  "switch_to": "Wechseln zu {{mode}}",
+  "mode_light": "hellem Modus",
+  "mode_dark": "dunklem Modus",
+  "mode_system": "dem Modus des Systems",
+  "name_light": "Papier",
+  "name_dark": "Leere",
+  "name_system": "System"
+}

@@ -1,0 +1,10 @@
+{
+  "starting": "Iniciando el motor de reglas…",
+  "failed": "El motor de reglas no se inició: {{reason}}",
+  "storage_updated": "Riftweave se actualizó en otra pestaña: recarga esta página para seguir guardando.",
+  "storage_blocked": "Riftweave espera a otra pestaña: cierra las demás pestañas de Riftweave para terminar la actualización.",
+  "storage_quota": "El almacenamiento del navegador está lleno, así que tu último cambio solo dura hasta cerrar esta página. Exporta ahora tus personajes y partidas, y libera espacio.",
+  "storage_unavailable": "Este navegador no guarda datos de Riftweave aquí (una ventana privada puede hacerlo), así que tus cambios solo duran hasta cerrar esta página. Exporta lo que quieras conservar.",
+  "storage_aborted": "Tu último cambio no se pudo guardar; se conserva hasta cerrar esta página. Expórtalo ahora o inténtalo de nuevo.",
+  "rules": "Reglas {{version}}"
+}

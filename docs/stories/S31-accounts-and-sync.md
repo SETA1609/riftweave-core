@@ -1,0 +1,18 @@
+# S31 Accounts, sync, and share links
+
+Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
+
+## S31 Accounts, sync, and share links
+
+**Goal:** An optional account keeps a person's characters, saved games, encounters, campaigns, and homebrew on every device they sign in on, merged by the sync rule, and a read-only link shares a character or a homebrew module. Without an account the app works offline as it does today.
+
+**Issues:**
+
+| Issue | Role | Title | Was | Needs |
+| --- | --- | --- | --- | --- |
+| `BE_S31_01_accounts-and-sync` | BE | Accounts, sync between devices, and share links (backend) | — | — |
+| `FE_S31_02_sign-in-sync-and-share` | FE | Sign in, sync, and share links in the app (frontend) | — | BE_S31_01_accounts-and-sync, FE_S27_04_character-summary-store |
+
+**GitHub:** story [#562](https://github.com/SETA1609/riftweave-core/issues/562); tasks [`BE_S31_01_accounts-and-sync` #560](https://github.com/SETA1609/riftweave-core/issues/560), [`FE_S31_02_sign-in-sync-and-share` #561](https://github.com/SETA1609/riftweave-core/issues/561).
+
+**Done when:** every issue above is done, and a character changed on one signed-in device shows on another.

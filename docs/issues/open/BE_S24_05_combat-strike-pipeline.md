@@ -1,7 +1,7 @@
 #### BE_S24_05_combat-strike-pipeline One combat strike as a pipeline of stages
 - Status: todo
 - Priority: high
-- Needs: BE_S24_03_modifier-applier
+- Needs: BE_S24_03_modifier-applier, BE_S24_13_combat-vocabularies
 - Modified: 2026-11-24
 - Do: Owner request, 2026-11-24. `combat.strike` (complexity 89, 255 lines) does the to-hit, the defense bands, the damage, and the riders in one body.
   - **Stages:** `toHit` (target, situations, crit), `defend` (the existing `bands`: evade, block, parry, ward), `damage` (dice, ability, DR, type), and `riders` (maneuver and weapon effects, save), each taking and returning a small struct, run in order by a short `strike`.

@@ -7,6 +7,9 @@ import { API } from './api';
 import { Alert } from './ui/alert';
 import { AppContext } from './context';
 import { Attack } from './attack';
+import { CHARACTER_STORE, memoryCharacterStore } from './characters';
+import { Encounter, monsterRef, startInput, uniqueId } from './encounter/encounter';
+import { Bestiary, catalogFilters, playersOf, revealInput, sheetInput } from './bestiary/bestiary';
 import { Card } from './ui/card';
 import { KeyValueList } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
@@ -17,16 +20,19 @@ import { routes } from './app.routes';
 import { Resolution } from './resolution';
 import { MODULE_IDS, SettingsScreens } from './settings-screens';
 import { MENU, MenuGrid, pathOf } from './ui/menu-grid';
+import { ScreenHeader, escapeIsTaken, keyOf, parentPath } from './ui/screen-header';
+import { ask, unsavedWorkGuard } from './unsaved-work-guard';
 import { SelectField } from './ui/select-field';
 import { Sheet } from './sheet';
 import { Spells } from './spells';
 import { SAVE_STORE, Saves, memoryStore } from './saves';
-import { sheetPrint } from './files';
+import { pages, sheetPrint } from './files';
 import { Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { installDevConsole } from './dev-console';
 import { TextField } from './ui/text-field';
 import { ThemeToggle } from './ui/theme-toggle';
+import { Navbar, REPOSITORY_URL, navViews } from './ui/navbar';
 
 function render<T>(host: new () => T) {
   const fixture = TestBed.createComponent(host);
@@ -117,7 +123,55 @@ const fakeApi = {
     if (input.operation === 'effects') return { effects: [{ ref: 'core:effect/damage_fire', row: { key: 'damage_fire', label: 'Fire Damage' } }] };
     return { spells: (input.spells ?? []).map((row) => ({ key: row.key, row, problems: [], warnings: [], cost: { mana: 6, cast_threshold: 6, craft_threshold: 8 } })) };
   },
+  catalog: async (input: { operation: string; ref?: string }) => {
+    sent.push({ command: 'catalog', input });
+    if (input.operation === 'get') return { row: { ref: input.ref, source: 'core', row: SKELETON } };
+    return { rows: [{ ref: 'core:monster/skeleton', source: 'core', row: SKELETON }, { ref: 'core:monster/goblin', source: 'core', row: GOBLIN }] };
+  },
+  bestiary: async (input: { operation: string; monster?: string; level?: string; player?: string; knowledge?: unknown[] }) => {
+    sent.push({ command: 'bestiary', input });
+    if (input.operation === 'reveal') return { knowledge: [...(input.knowledge ?? []), { monster: input.monster, level: input.level, ...(input.player ? { player: input.player } : {}) }], level: input.level };
+    return { entries: [
+      { monster: 'core:monster/skeleton', label: 'Skeleton', description: 'Animated bones.', size: 'medium', knowledge: 'known', shows: 'full', players: {} },
+      { monster: 'core:monster/goblin', label: 'Goblin', description: 'A small raider.', size: 'small', knowledge: 'seen', shows: 'seen', players: { ana: 'known' } },
+    ] };
+  },
+  monsterSheet: async (input: unknown) => { sent.push({ command: 'monster_sheet', input }); return { hp: 30, mp: 5, sp: 20, ap: 3, carry: 50, initiative: 9, skills: {}, maneuvers: [], riders: [] }; },
+  encounter: async (input: { operation: string; combatants?: { id: string; initiative: number }[]; encounter?: { round: number; order: string[]; turn: number; acted: string[]; surprise: string[] } }) => {
+    sent.push({ command: 'encounter', input });
+    if (encounterTies > 0) { encounterTies--; throw new Error('a and b tie: roll off again'); }
+    return fakeFight(input);
+  },
+  step: async (session: { log: unknown[] }, step: { command: string; input: Parameters<typeof fakeFight>[0] }) => {
+    sent.push({ command: 'step', input: step });
+    // A step of another command (a bestiary mark) only joins the log.
+    if (step.command !== 'encounter') return { session: { ...session, log: [...session.log, step] }, result: {} };
+    return { session: { ...session, log: [...session.log, step] }, result: fakeFight(step.input.operation === 'turn_end' ? { ...step.input, encounter: lastFight } : step.input) };
+  },
 };
+
+/** How many starts the fake encounter refuses as a tie before it answers. */
+let encounterTies = 0;
+let lastFight: { round: number; order: string[]; turn: number; acted: string[]; surprise: string[] } | undefined;
+
+/** The fake encounter: the highest initiative first, and a turn_end moves to the next, then the next round. */
+function fakeFight(input: { operation: string; combatants?: { id: string; initiative: number }[]; encounter?: typeof lastFight }) {
+  let state = input.encounter!;
+  if (input.operation === 'start') {
+    const order = [...input.combatants!].sort((a, b) => b.initiative - a.initiative).map((one) => one.id);
+    state = { round: 1, order, turn: 0, acted: [], surprise: [] };
+  } else {
+    const acted = [...state.acted, state.order[state.turn]];
+    state = state.turn + 1 < state.order.length ? { ...state, turn: state.turn + 1, acted } : { ...state, round: state.round + 1, turn: 0, acted };
+  }
+  lastFight = state;
+  const current = state.order[state.turn];
+  return { encounter: state, current: { id: current, ...(state.acted.includes(current) ? {} : { start: 'combat' }) }, next: state.order[(state.turn + 1) % state.order.length] };
+}
+
+/** Two monster rows as the catalog resolves them, which the fake catalog lists. */
+const SKELETON = { key: 'skeleton', label: 'Skeleton', level: 1, size: 'medium', phase: 'metal', tags: ['undead', 'skeletal'], attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, loot: [] };
+const GOBLIN = { key: 'goblin', label: 'Goblin', level: 2, size: 'small', phase: 'wood', tags: ['humanoid'] };
 
 /** fire_bolt as spells/core.json writes it, which the fake author loads. */
 const FIRE_BOLT = { key: 'fire_bolt', label: 'Fire Bolt', description: 'Hurl a mote of fire at a target.', color: 'red', level: 1, delivery: 'single',
@@ -130,7 +184,7 @@ beforeEach(() => {
 
 describe('the screens', () => {
   it('build their forms from the shared field components', () => {
-    const screens: [Type<unknown>, number][] = [[Sheet, 9], [Attack, 12]];
+    const screens: [Type<unknown>, number][] = [[Sheet, 9], [Attack, 27]];
     for (const [screen, fields] of screens) {
       const fixture = TestBed.createComponent(screen);
       fixture.detectChanges();
@@ -303,12 +357,10 @@ describe('the menus of backend/contract/menu.json', () => {
     expect(element.querySelector('[aria-disabled="true"]')).toBeNull();
   });
 
-  it('show the tools page and GM tools, each with Back to the menu above', () => {
-    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Spell creation', 'Skill resolution', 'Bestiary (FE_S08_06_bestiary-page)', 'Compendium (FE_S08_11_compendium-tables-page)', 'Saved games', 'Back']);
+  it('show the tools page and GM tools, with Back in the screen header (FE_S08_12)', () => {
+    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Saved games']);
     TestBed.resetTestingModule();
-    const gm = menu('gm_tools');
-    expect(cards(gm)).toEqual(['Resolve an attack', 'Encounter tracker (APP-34)', 'Playthrough', 'Back']);
-    expect(gm.querySelector('a.menu-card:last-child')!.getAttribute('href')).toBe('/play');
+    expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Hazards, loot, and trade', 'Stances and support', 'Encounter tracker', 'Playthrough']);
   });
 
   it('have a route for every entry that is not pending', () => {
@@ -426,5 +478,368 @@ describe('the dev console (APP-48)', () => {
 
   it('is not on globalThis in a test build, where RIFTWEAVE_DEV is false', () => {
     expect('rw' in globalThis).toBe(false);
+  });
+});
+
+describe('the navbar (FE_S08_17, FE_S08_23)', () => {
+  const printed: unknown[] = [];
+
+  function navbar() {
+    printed.length = 0;
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }, { provide: API, useValue: { print: async (input: unknown) => (printed.push(input), { html: '<p></p>' }) } }] });
+    const fixture = TestBed.createComponent(Navbar);
+    fixture.detectChanges();
+    return { fixture, element: fixture.nativeElement as HTMLElement };
+  }
+
+  async function playing(name: string) {
+    const saves = TestBed.inject(Saves);
+    saves.current.set(await saves.begin(name, { rules_version: 'test', ruleset: {}, start: {}, log: [], actor: { level: 1 } } as never));
+  }
+
+  function opened() {
+    const rendered = navbar();
+    rendered.element.querySelector<HTMLButtonElement>('button.burger')!.click();
+    rendered.fixture.detectChanges();
+    return rendered;
+  }
+
+  const hrefs = (element: Element, selector: string) => Array.from(element.querySelectorAll(selector)).map((link) => link.getAttribute('href'));
+
+  it('hold the brand home, the language, the theme, GitHub, and one menu button, with no inline links', () => {
+    const { element } = navbar();
+    expect(element.querySelector('h1 a')!.getAttribute('href')).toBe('/');
+    expect(element.querySelector('.brand .tile svg')).not.toBeNull();
+    expect(element.querySelector('.links')).toBeNull();
+    const controls = element.querySelector('.controls')!;
+    expect(controls.querySelector('rw-language-select')).not.toBeNull();
+    expect(controls.querySelector('rw-theme-toggle')).not.toBeNull();
+    expect(controls.querySelectorAll('button.burger').length).toBe(1);
+    const github = controls.querySelector<HTMLAnchorElement>('a.github')!;
+    expect([github.href, github.target, github.rel, github.getAttribute('aria-label')]).toEqual([REPOSITORY_URL, '_blank', 'noopener', 'Riftweave on GitHub (opens in a new tab)']);
+  });
+
+  it('show the game in play as a pill, and nothing without one', async () => {
+    const { fixture, element } = navbar();
+    expect(element.querySelector('.pill')).toBeNull();
+    await playing('Mara');
+    fixture.detectChanges();
+    expect(element.querySelector('.pill')!.textContent).toContain('Mara');
+  });
+
+  it('open a panel with the flagged views, the rest of the main menu, the rules, and Import, and no GitHub', () => {
+    const { element } = opened();
+    const panel = element.querySelector('#rw-navbar-menu')!;
+    expect(hrefs(panel, '.views a')).toEqual(['/play/character_creation', '/play/spell_creation', '/play/bestiary']);
+    expect(panel.querySelectorAll('.views a svg').length).toBe(3);
+    expect(hrefs(panel, '.others a')).toEqual(['/play', '/characters', '/settings', '/modules', '/network']);
+    expect(hrefs(panel, '.session a')).toEqual(['/import']);
+    expect(panel.querySelector('.rules')!.textContent).toContain('Rules');
+    expect(panel.querySelector(`a[href="${REPOSITORY_URL}"]`)).toBeNull();
+  });
+
+  it('take the views from the entries flagged nav, so a new flag needs no code', () => {
+    const entries = [{ key: 'compendium', parent: 'start', label: 'Compendium', nav: true }, { key: 'attack', parent: 'gm_tools', label: 'Attack' }];
+    expect(navViews(entries).map((view) => view.key)).toEqual(['compendium']);
+    expect(navViews(entries)[0].icon).toBeDefined();
+  });
+
+  it('print the game in play, and offer no print without one', async () => {
+    const page = vi.spyOn(pages, 'print').mockImplementation(() => undefined);
+    const { fixture, element } = opened();
+    const print = () => element.querySelector<HTMLButtonElement>('.session button.print')!;
+    expect(print().disabled).toBe(true);
+    await playing('Mara');
+    fixture.detectChanges();
+    expect(element.querySelector('.views a')!.textContent).toContain('Mara');
+    await fixture.componentInstance.print();
+    expect(printed).toEqual([sheetPrint({ level: 1 } as never, 'current')]);
+    expect(page).toHaveBeenCalledWith('<p></p>');
+    page.mockRestore();
+  });
+
+  it('close the panel on Escape, which goes no further, on a click outside, and on a followed link', () => {
+    const { fixture, element } = navbar();
+    const burger = element.querySelector<HTMLButtonElement>('button.burger')!;
+    expect([burger.getAttribute('aria-expanded'), burger.getAttribute('aria-controls')]).toEqual(['false', 'rw-navbar-menu']);
+    const open = () => {
+      burger.click();
+      fixture.detectChanges();
+      expect(element.querySelector('#rw-navbar-menu')).not.toBeNull();
+    };
+    const closed = () => {
+      fixture.detectChanges();
+      expect(element.querySelector('#rw-navbar-menu')).toBeNull();
+      expect(burger.getAttribute('aria-expanded')).toBe('false');
+    };
+
+    open();
+    const reachedDocument = vi.fn();
+    document.addEventListener('keydown', reachedDocument);
+    burger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    closed();
+    expect(reachedDocument).not.toHaveBeenCalled();
+    // Closed, Escape is free to go on (to the screen header's Back).
+    burger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(reachedDocument).toHaveBeenCalledTimes(1);
+    document.removeEventListener('keydown', reachedDocument);
+
+    open();
+    document.body.click();
+    closed();
+    open();
+    element.querySelector<HTMLAnchorElement>('#rw-navbar-menu .others a')!.click();
+    closed();
+  });
+});
+
+describe('the encounter tracker (FE_S08_08)', () => {
+  beforeEach(() => {
+    encounterTies = 0;
+    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }, { provide: CHARACTER_STORE, useValue: memoryCharacterStore() }] });
+  });
+
+  async function opened() {
+    const fixture = TestBed.createComponent(Encounter);
+    fixture.detectChanges();
+    await fixture.componentInstance.ready;
+    fixture.detectChanges();
+    return { fixture, page: fixture.componentInstance, element: fixture.nativeElement as HTMLElement };
+  }
+
+  function atTable(page: Encounter, name: string, initiative: number) {
+    page.name.set(name);
+    page.initiative.set(initiative);
+    page.addAtTable();
+  }
+
+  it('name each combatant once, read a monster key as a core ref, and send the start the contract takes', () => {
+    expect(uniqueId('Wolf', ['Wolf', 'Wolf 2'])).toBe('Wolf 3');
+    expect(uniqueId('  ', [])).toBe('combatant');
+    expect(monsterRef('skeleton')).toBe('core:monster/skeleton');
+    expect(monsterRef('module:wuxing/monster/fox')).toBe('module:wuxing/monster/fox');
+    expect(startInput([
+      { id: 'Ana', source: 'table', initiative: 12, agi: 6, lck: 5, surprise: true, hp: 0, sp: 0, mp: 0, rolls: [40] },
+    ])).toEqual({ operation: 'start', combatants: [{ id: 'Ana', initiative: 12, agi: 6, lck: 5, rolls: [40], surprise: true }] });
+  });
+
+  it("add a monster with its sheet's initiative and pools, and anyone at the table by their sheet", async () => {
+    const { page } = await opened();
+    await page.addMonster('skeleton');
+    atTable(page, 'Ana', 12);
+    expect(sent.slice(0, 2).map((call) => [call.command, call.input])).toEqual([
+      ['catalog', { operation: 'get', collection: 'monsters', ref: 'core:monster/skeleton' }],
+      ['monster_sheet', { monster: { attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, level: 1 } }],
+    ]);
+    expect(page.combatants().map(({ id, initiative, agi, lck, hp }) => [id, initiative, agi, lck, hp])).toEqual([['Skeleton', 9, 4, 3, 30], ['Ana', 12, 5, 5, 0]]);
+  });
+
+  it('start the fight with a roll-off kept in the step, then end turns round to round', async () => {
+    const { fixture, page, element } = await opened();
+    atTable(page, 'Ana', 12);
+    atTable(page, 'Bo', 15);
+    await page.start(() => 40);
+    expect(sent.at(-1)).toEqual({ command: 'encounter', input: { operation: 'start', combatants: [
+      { id: 'Ana', initiative: 12, agi: 5, lck: 5, rolls: [40] }, { id: 'Bo', initiative: 15, agi: 5, lck: 5, rolls: [40] },
+    ] } });
+    fixture.detectChanges();
+    expect(Array.from(element.querySelectorAll('[data-order]')).map((item) => item.textContent!.trim())).toEqual(['Bo', 'Ana']);
+    expect(element.querySelector('[data-current]')!.textContent).toContain('first turn');
+    await page.endTurn();
+    await page.endTurn();
+    expect(page.fight()!.encounter.round).toBe(2);
+    expect(page.fight()!.current).toEqual({ id: 'Bo' });
+  });
+
+  it('roll off again while the rolls do not break a tie', async () => {
+    const { page } = await opened();
+    atTable(page, 'Ana', 12);
+    atTable(page, 'Bo', 12);
+    encounterTies = 1;
+    const rolls = [40, 40, 10, 70];
+    await page.start(() => rolls.shift()!);
+    expect(sent.filter((call) => call.command === 'encounter').map((call) => (call.input as ReturnType<typeof startInput>).combatants!.map((one) => one.rolls))).toEqual([[[40], [40]], [[40, 10], [40, 70]]]);
+    expect(page.fight()).not.toBeNull();
+    expect(page.error()).toBe('');
+  });
+
+  it('run the fight as encounter steps of the game in play, and let the session fill a turn_end', async () => {
+    const saves = TestBed.inject(Saves);
+    saves.current.set(await saves.begin('Mara', { rules_version: 'test', ruleset: {}, start: {}, log: [], actor: { attributes: {}, level: 1 } } as never));
+    const { page } = await opened();
+    atTable(page, 'Ana', 12);
+    await page.start(() => 40);
+    await page.endTurn();
+    expect(sent.filter((call) => call.command === 'step').map((call) => call.input)).toEqual([
+      { command: 'encounter', input: { operation: 'start', combatants: [{ id: 'Ana', initiative: 12, agi: 5, lck: 5, rolls: [40] }] } },
+      { command: 'encounter', input: { operation: 'turn_end' } },
+    ]);
+    expect(saves.current()!.session.log).toHaveLength(2);
+  });
+});
+
+describe('the screen header (FE_S08_12)', () => {
+  it("send every route but the main menu back to its parent menu in menu.json, also by its URL alone", () => {
+    const backs = Object.fromEntries(routes.filter((route) => route.path !== '**').map((route) => [`/${route.path}`, parentPath(`/${route.path}`)]));
+    expect(backs['/']).toBeNull();
+    expect(backs['/play']).toBe('/');
+    expect(backs['/characters']).toBe('/');
+    expect(backs['/settings']).toBe('/');
+    expect(backs['/play/gm_tools']).toBe('/play');
+    expect(backs['/play/character_creation']).toBe('/play');
+    expect(backs['/play/attack']).toBe('/play/gm_tools');
+    expect(backs['/play/playthrough']).toBe('/play/gm_tools');
+    // A path with no menu entry goes to the menu its parent path names.
+    expect(parentPath('/play/no_such_tool')).toBe('/play');
+    expect(keyOf('/play/attack?x=1')).toBe('attack');
+    for (const [path, back] of Object.entries(backs)) {
+      if (path !== '/') expect(back, path).not.toBeNull();
+    }
+  });
+
+  it('show Back and the title on a screen, and nothing on the main menu', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }] });
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(ScreenHeader);
+    await router.navigateByUrl('/play/attack');
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('h2')!.textContent).toBe('Resolve an attack');
+    expect(element.querySelector('a.back')!.getAttribute('href')).toBe('/play/gm_tools');
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    expect(element.querySelector('.screen-header')).toBeNull();
+  });
+
+  it('go back on Esc, unless a field or an open dialog has it', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }] });
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(ScreenHeader);
+    await router.navigateByUrl('/play/gm_tools');
+    fixture.detectChanges();
+    const field = document.createElement('input');
+    document.body.append(field);
+    expect(escapeIsTaken(field, document)).toBe(true);
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(router.url).toBe('/play/gm_tools');
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(router.url).toBe('/play');
+    field.remove();
+  });
+
+  it('ask before leaving a screen with unsaved work, and not without', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }] });
+    const confirm = vi.spyOn(ask, 'confirm').mockReturnValue(false);
+    const guard = (unsaved: boolean) => TestBed.runInInjectionContext(() => unsavedWorkGuard({ hasUnsavedWork: () => unsaved }, null as never, null as never, null as never));
+    expect(guard(false)).toBe(true);
+    expect(confirm).not.toHaveBeenCalled();
+    expect(guard(true)).toBe(false);
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Leave anyway?'));
+    confirm.mockRestore();
+  });
+
+  it('count edits to the character form as unsaved until a character is created from it', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: { ...fakeApi, newCharacter: async () => ({}), startSession: async () => ({ log: [] }) } }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+    const sheet = TestBed.createComponent(Sheet).componentInstance;
+    expect(sheet.hasUnsavedWork()).toBe(false);
+    sheet.set('str', 8);
+    expect(sheet.hasUnsavedWork()).toBe(true);
+    await sheet.create();
+    expect(sheet.hasUnsavedWork()).toBe(false);
+  });
+});
+
+describe('the bestiary (FE_S08_06)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+  });
+
+  async function opened() {
+    const fixture = TestBed.createComponent(Bestiary);
+    await fixture.componentInstance.ready;
+    fixture.detectChanges();
+    return { fixture, page: fixture.componentInstance, element: fixture.nativeElement as HTMLElement };
+  }
+
+  it('turn the filter form into catalog filters, and leave out what is empty', () => {
+    expect(catalogFilters({ text: ' bones ', type: 'undead', phase: 'metal', levelMin: 1, levelMax: 3 })).toEqual([
+      { field: 'tags', equals: 'undead' }, { field: 'phase', equals: 'metal' }, { field: 'level', min: 1, max: 3 }, { text: 'bones' },
+    ]);
+    expect(catalogFilters({ text: '', type: '', phase: '', levelMin: 0, levelMax: 4 })).toEqual([{ field: 'level', max: 4 }]);
+    expect(catalogFilters({ text: '', type: '', phase: '', levelMin: 0, levelMax: 0 })).toEqual([]);
+  });
+
+  it('reveal for the table without a player, and read the sheet fields from a row', () => {
+    expect(revealInput('core:monster/goblin', 'seen', '')).toEqual({ operation: 'reveal', monster: 'core:monster/goblin', level: 'seen' });
+    expect(revealInput('core:monster/goblin', 'known', 'ana')).toEqual({ operation: 'reveal', monster: 'core:monster/goblin', level: 'known', player: 'ana' });
+    expect(sheetInput(SKELETON)).toEqual({ monster: { attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, level: 1 } });
+    expect(playersOf([{ monster: 'm', level: 'seen' }, { monster: 'm', level: 'known', player: 'ben' }, { monster: 'n', level: 'seen', player: 'ana' }])).toEqual(['ana', 'ben']);
+  });
+
+  it('list every monster on open and show it in the GM view with each mark', async () => {
+    const { element } = await opened();
+    expect(sent.map((call) => call.input)).toEqual([
+      { operation: 'list', collection: 'monsters' },
+      { operation: 'view', knowledge: [], monsters: ['core:monster/skeleton', 'core:monster/goblin'], players_see_only_known: false },
+    ]);
+    const rows = Array.from(element.querySelectorAll('tbody tr[data-monster]'));
+    expect(rows.map((row) => row.getAttribute('data-monster'))).toEqual(['core:monster/skeleton', 'core:monster/goblin']);
+    expect(rows[0].textContent).toContain('metal');
+    // A seen entry hides its level, phase, and type.
+    expect(rows[1].textContent).toContain('?');
+    expect(rows[1].querySelector('.players')!.textContent).toContain('ana: known');
+    expect(element.textContent).toContain('No game is in play');
+  });
+
+  it('mark a monster with no game in play, and view it with the new marks', async () => {
+    const { page } = await opened();
+    sent.length = 0;
+    await page.mark('core:monster/goblin', 'seen');
+    expect(sent.map((call) => call.input)).toEqual([
+      { operation: 'reveal', monster: 'core:monster/goblin', level: 'seen', knowledge: [] },
+      { operation: 'view', knowledge: [{ monster: 'core:monster/goblin', level: 'seen' }], monsters: ['core:monster/skeleton', 'core:monster/goblin'], players_see_only_known: false },
+    ]);
+  });
+
+  it('mark a monster for a player as a bestiary step of the game in play, and autosave it', async () => {
+    const saves = TestBed.inject(Saves);
+    const record = await saves.begin('Mara', { rules_version: 'test', ruleset: {}, start: {}, log: [], actor: { attributes: {}, level: 1 } } as never);
+    saves.current.set(record);
+    const { page } = await opened();
+    sent.length = 0;
+    page.player.set('ana');
+    await page.mark('core:monster/skeleton', 'known');
+    expect(sent[0]).toEqual({ command: 'step', input: { command: 'bestiary', input: { operation: 'reveal', monster: 'core:monster/skeleton', level: 'known', player: 'ana' } } });
+    expect(saves.current()!.session.log).toHaveLength(1);
+  });
+
+  it("show a player's view with the box on, and no marking controls", async () => {
+    const { fixture, page, element } = await opened();
+    sent.length = 0;
+    await page.setPlayersSeeOnlyKnown(true);
+    await page.setViewer('table');
+    fixture.detectChanges();
+    expect(sent.at(-1)!.input).toEqual({ operation: 'view', knowledge: [], monsters: ['core:monster/skeleton', 'core:monster/goblin'], players_see_only_known: true, player: 'table' });
+    expect(element.querySelector('.set-mark')).toBeNull();
+    expect(TestBed.inject(AppContext).playersSeeOnlyKnown()).toBe(true);
+  });
+
+  it('open a full entry with its row and its sheet, and a seen one with only what is seen', async () => {
+    const { fixture, page, element } = await opened();
+    sent.length = 0;
+    await page.open(page.entries()[0]);
+    expect(sent.map((call) => [call.command, call.input])).toEqual([
+      ['catalog', { operation: 'get', collection: 'monsters', ref: 'core:monster/skeleton' }],
+      ['monster_sheet', { monster: { attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, level: 1 } }],
+    ]);
+    fixture.detectChanges();
+    expect(element.querySelector('[aria-label="Skeleton"]')!.textContent).toContain('hp');
+    sent.length = 0;
+    await page.open(page.entries()[1]);
+    expect(sent).toEqual([]);
+    expect(page.opened()!.sheet).toBeNull();
   });
 });

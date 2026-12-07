@@ -1,6 +1,6 @@
 # Files
 
-Modified: 2026-11-21
+Modified: 2026-11-29
 
 Anything a person makes in one app can be exported as a file and imported into the other
 (APP-30). One envelope holds every kind, defined once in
@@ -97,6 +97,27 @@ A character file carries its **sync fields** in `character`, beside `data`
 - A duplicate is a new character: a new id, revision 1, the name plus " (copy)". Exporting
   changes nothing, so the revision stays.
 
+### The portrait
+
+A character may carry a **portrait** in its sync fields (BE_S08_19), so its picture travels with
+the file between a GM and a player:
+
+```json
+"portrait": { "data": "iVBORw0KGgo…", "media_type": "image/webp" }
+```
+
+- `media_type` is `image/webp`, `image/png`, or `image/jpeg`; `data` is the image in standard
+  base64, at most 256 KiB once decoded (`MaxPortraitBytes`), so a file stays small to pass by hand
+  [A]. A file with one of another type, too large, or not base64 is refused with the field named
+  (`portrait.media_type`, `portrait.data`), and nothing changes.
+- It is optional: a file without one imports as before, and no rule reads it. `derived`, the
+  sheet, and `print` leave it out.
+- A new, changed, or removed portrait is a change, so the side that makes it raises the
+  revision; at the same revision, a different portrait is `diverged`, as a different name or
+  actor is. A duplicate keeps it. [V 2026-11-29, `go test ./cmd/riftweave`]
+- Monsters have none in core: the ruleset ships no art, so a monster shows an icon for its
+  creature type (FE_S08_20).
+
 ### The sync rule
 
 An imported character file is compared with the saved character of the same `id`
@@ -135,6 +156,15 @@ CLI names it (`mira-vell-5f0c7a52.riftweave.json`). The data is checked by the c
 (`stored_actor`) and a module this browser does not load stops the import, as on the Import page.
 [V 2026-11-21, `characters.spec.ts`]
 
+The list is read from summaries, not actors (FE_S27_04, [characters.md](../../frontend/src/app/characters.md)):
+database `riftweave-characters` version 2 adds `character_summaries` (id, name, lowercased name,
+sex, race, background, level, revision, `changed_at`, with indexes on `name_lower`, `race`,
+`level`, `changed_at`, and `[race, level]`), the one-record `profile`, and `drafts`. Saving,
+importing, or deleting a character writes `characters` and `character_summaries` in one
+transaction, and deleting the profile's character clears `profile` in it; a filter or a sort is an
+index query with a count, and a full actor is read only when one is opened. [V 2026-12-02,
+`characters.spec.ts` on `fake-indexeddb`]
+
 ### In the CLI
 
 ```
@@ -152,4 +182,29 @@ An import prints its report (`outcome`, `character`, `note`, `warnings`). A `ref
 `diverged` import exits 1 with the report on stderr and changes nothing; a diverged report holds
 both sides (`saved`, `incoming`), and `--keep` picks one. The human CLI's **Characters** screen
 does the same ([app-layout.md](app-layout.md#characters)).
+
+## The profile
+
+A single player selects one saved character as the **profile**, the current character, and play
+starts from it (BE_S25_04). [V 2026-11-29, `go test ./cmd/riftweave ./mcp`]
+
+- **What it holds:** `common.json#/definitions/profile`, `{character_id, selected_at}`: the id of a
+  character in this device's list, not a copy, so a change to the character shows in the profile.
+- **Where:** on this device, beside the character list (`<config>/riftweave/profile.json`, or
+  `RIFTWEAVE_CONFIG_DIR/profile.json`), not in the settings file, which travels between devices
+  where the id means nothing [A].
+- **It never names a missing character:** deleting the profile's character clears the profile, and
+  a profile whose character is gone by other means is cleared when it is read.
+- **Play starts from it:** `session` with `operation: start` and no `start` starts from the
+  profile's character, and fails with "no profile" when none is selected; a `start` given wins.
+
+```
+riftweave characters select <id>                             make it the profile: {profile}
+riftweave characters current                                 {profile, character}: the profile and its character's sync fields
+riftweave characters unselect                                clear it: {profile: null}
+```
+
+`characters current` with no profile, and `select` with an id the list lacks, exit 2 with the
+reason. Over MCP the same are `profile_get`, `profile_select`, and `profile_clear`
+([mcp.md](mcp.md#tools)).
 

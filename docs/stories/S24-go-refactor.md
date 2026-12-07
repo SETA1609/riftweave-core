@@ -13,12 +13,20 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S24_01_file-go-refactor-issues` | PO | File the Go refactor issues | — | — |
 | `QA_S24_02_go-benchmarks-and-complexity-gate` | QA | Benchmarks and a complexity gate before the Go refactor | — | — |
 | `BE_S24_03_modifier-applier` | BE | One helper applies a target's modifiers, with one error | — | QA_S24_02_go-benchmarks-and-complexity-gate |
-| `BE_S24_04_attack-sequence-state-machine` | BE | The attack sequence as a state machine with a per-action table | — | BE_S24_03_modifier-applier |
-| `BE_S24_05_combat-strike-pipeline` | BE | One combat strike as a pipeline of stages | — | BE_S24_03_modifier-applier |
-| `BE_S24_06_command-dispatch-tables` | BE | Dispatch tables for commands, operations, routes, and dev steps | — | QA_S24_02_go-benchmarks-and-complexity-gate |
+| `BE_S24_04_attack-sequence-state-machine` | BE | The attack sequence as a state machine with a per-action table | — | BE_S24_03_modifier-applier, BE_S24_13_combat-vocabularies |
+| `BE_S24_05_combat-strike-pipeline` | BE | One combat strike as a pipeline of stages | — | BE_S24_03_modifier-applier, BE_S24_13_combat-vocabularies |
+| `BE_S24_06_command-dispatch-tables` | BE | Dispatch tables for commands, operations, routes, and dev steps | — | QA_S24_02_go-benchmarks-and-complexity-gate, BE_S24_16_command-and-cli-names |
 | `BE_S24_07_table-driven-data-loader` | BE | A table-driven ruleset loader | — | QA_S24_02_go-benchmarks-and-complexity-gate |
-| `BE_S24_08_rule-check-lists` | BE | The casting and creation checks as lists of named rules | — | BE_S24_03_modifier-applier |
+| `BE_S24_08_rule-check-lists` | BE | The casting and creation checks as lists of named rules | — | BE_S24_03_modifier-applier, BE_S24_14_pool-and-progression-vocabularies |
 | `BE_S24_09_shared-adapter-helpers` | BE | One copy of the helpers the binaries share | — | — |
 | `BE_S24_10_module-registry` | BE | One module registry that discovers, orders, and loads every module | — | QA_S24_02_go-benchmarks-and-complexity-gate |
+| `PO_S24_11_file-string-constant-issues` | PO | File the string constant gate and its conversion issues | — | — |
+| `QA_S24_12_string-literal-gate` | QA | A gate on string literals used as meanings in Go | — | — |
+| `BE_S24_13_combat-vocabularies` | BE | Named types for the attack and combat vocabularies | — | QA_S24_12_string-literal-gate |
+| `BE_S24_14_pool-and-progression-vocabularies` | BE | Named types for pools, rest, consumables, and progression | — | QA_S24_12_string-literal-gate |
+| `BE_S24_15_world-vocabularies` | BE | Named types for economy, hazards, loot, spellcraft, and the smaller packages | — | QA_S24_12_string-literal-gate |
+| `BE_S24_16_command-and-cli-names` | BE | Named constants for command names, operations, MCP methods, and CLI words | — | QA_S24_12_string-literal-gate |
 
-**Done when:** every issue above is done; the complexity gate's allow list is empty; every vector passes in Python and Go; the benchmarks of the six hot paths are no slower than on 2026-11-24.
+**GitHub (string constants):** [`PO_S24_11_file-string-constant-issues` #515](https://github.com/SETA1609/riftweave-core/issues/515), [`QA_S24_12_string-literal-gate` #516](https://github.com/SETA1609/riftweave-core/issues/516), [`BE_S24_13_combat-vocabularies` #517](https://github.com/SETA1609/riftweave-core/issues/517), [`BE_S24_14_pool-and-progression-vocabularies` #518](https://github.com/SETA1609/riftweave-core/issues/518), [`BE_S24_15_world-vocabularies` #519](https://github.com/SETA1609/riftweave-core/issues/519), [`BE_S24_16_command-and-cli-names` #520](https://github.com/SETA1609/riftweave-core/issues/520).
+
+**Done when:** every issue above is done; the complexity gate's and the string literal gate's allow lists are empty; every vector passes in Python and Go; the benchmarks of the six hot paths are no slower than on 2026-11-24.

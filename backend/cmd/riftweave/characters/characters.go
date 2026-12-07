@@ -22,6 +22,13 @@ import (
 )
 
 // Library is the saved characters of one device: a directory of character files named by id.
+
+// The sides a diverged import keeps (--keep): the saved character or the incoming file.
+const (
+	SideSaved    = "saved"
+	SideIncoming = "incoming"
+)
+
 type Library struct {
 	Directory    string // os.UserConfigDir()/riftweave/characters in the CLI
 	Checker      files.Checker
@@ -130,7 +137,7 @@ func (library Library) open(id string) (files.Read, error) {
 	if err != nil {
 		return files.Read{}, fmt.Errorf("%s: %v", path, err)
 	}
-	if read.Kind != "character" || read.Character == nil || read.Character.ID != id {
+	if read.Kind != files.KindCharacter || read.Character == nil || read.Character.ID != id {
 		return files.Read{}, fmt.Errorf("%s: not a saved character file", path)
 	}
 	return read, nil
@@ -226,7 +233,7 @@ func (library Library) Export(id string) ([]byte, error) {
 // sameContent is whether two sides hold the same character: the same name and the same actor.
 // Who changed it and when are not content.
 func sameContent(left, right Saved) bool {
-	return left.Character.Name == right.Character.Name && bytes.Equal(canonical(left.Data), canonical(right.Data))
+	return left.Character.Name == right.Character.Name && files.SamePortrait(left.Character, right.Character) && bytes.Equal(canonical(left.Data), canonical(right.Data))
 }
 
 func canonical(data json.RawMessage) []byte {
@@ -247,7 +254,7 @@ func (library Library) Import(content []byte, options ImportOptions) (Report, er
 	if err != nil {
 		return Report{}, err
 	}
-	if read.Kind != "character" {
+	if read.Kind != files.KindCharacter {
 		return Report{}, fmt.Errorf("a %s file is not a character", read.Kind)
 	}
 	if len(read.Missing) > 0 && !options.AcceptLoss {
@@ -257,7 +264,7 @@ func (library Library) Import(content []byte, options ImportOptions) (Report, er
 	if len(read.Missing) > 0 {
 		report.Warnings = append(report.Warnings, "imported without its modules: "+files.Alert(read.Missing))
 	}
-	if options.Keep != "" && options.Keep != "saved" && options.Keep != "incoming" {
+	if options.Keep != "" && options.Keep != SideSaved && options.Keep != SideIncoming {
 		return Report{}, fmt.Errorf("keep %q is not saved or incoming", options.Keep)
 	}
 	if read.Character == nil {
@@ -293,9 +300,9 @@ func (library Library) Import(content []byte, options ImportOptions) (Report, er
 	case sameContent(saved, incoming):
 		report.Outcome, report.Character = Unchanged, saved.Character
 		return report, nil
-	case options.Keep == "incoming":
+	case options.Keep == SideIncoming:
 		report.Outcome = Replaced
-	case options.Keep == "saved":
+	case options.Keep == SideSaved:
 		report.Outcome, report.Character = Kept, saved.Character
 		return report, nil
 	default:
@@ -319,7 +326,7 @@ func (library Library) Duplicate(id, changedBy string) (files.Character, error) 
 	if changedBy == "" {
 		changedBy = "player"
 	}
-	var copied = files.Character{ID: library.newID(), Name: read.Character.Name + " (copy)", Revision: 1, ChangedBy: changedBy, ChangedAt: library.now()}
+	var copied = files.Character{ID: library.newID(), Name: read.Character.Name + " (copy)", Portrait: read.Character.Portrait, Revision: 1, ChangedBy: changedBy, ChangedAt: library.now()}
 	if err := library.store(copied, read.Data, read.RulesVersion, read.Modules); err != nil {
 		return files.Character{}, err
 	}
@@ -332,10 +339,14 @@ func (library Library) Delete(id string) error {
 	if err != nil {
 		return err
 	}
+	var selected bool = library.selects(id)
 	if err := os.Remove(path); errors.Is(err, fs.ErrNotExist) {
 		return fmt.Errorf("%s: %w", id, ErrNotFound)
 	} else if err != nil {
 		return err
+	}
+	if selected {
+		return library.Unselect() // the profile never names a deleted character (BE_S25_04)
 	}
 	return nil
 }

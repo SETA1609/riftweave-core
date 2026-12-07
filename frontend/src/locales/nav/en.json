@@ -1,0 +1,14 @@
+{
+  "label": "Main",
+  "menu": "Menu",
+  "github": "Riftweave on GitHub (opens in a new tab)",
+  "rules": "Rules {{version}}",
+  "playing": "Playing",
+  "views": "Views",
+  "session": "Session and rules",
+  "no_game": "No game in play",
+  "print": "Print sheet",
+  "view_character_creation": "Attributes and stats",
+  "view_spell_creation": "Spell editor",
+  "view_bestiary": "Stat blocks"
+}

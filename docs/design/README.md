@@ -1,6 +1,6 @@
 # Design guide
 
-Modified: 2026-11-23
+Modified: 2026-12-04
 
 How the Angular app looks: the colors, type, shapes, components, and layouts every screen
 uses (story [S22](../stories/S22-visual-design-system.md)). The guide is adapted from a set of
@@ -33,6 +33,18 @@ They are not a 1:1 target, and their game content is invented (owner, 2026-11-23
 | [bestiary](mockups/bestiary.png) ([html](mockups/bestiary.html)) | The bestiary: roster and filters, the stat block, the attack resolver | FE_S22_08 |
 | [character-sheet-print](mockups/character-sheet-print.png) ([html](mockups/character-sheet-print.html)) | The sheet printed on A4, ink-light | FE_S22_09 |
 | [monster-print](mockups/monster-print.png) ([html](mockups/monster-print.html)) | A stat block printed on A4, ink-light | FE_S22_09 |
+| [navbar-desktop](mockups/navbar-desktop.png) ([html](mockups/navbar-desktop.html)) | The navbar at 1280px, closed | FE_S08_23 |
+| [navbar-menu-desktop](mockups/navbar-menu-desktop.png) ([html](mockups/navbar-menu-desktop.html)) | The navbar at 1280px, the menu popover open | FE_S08_23 |
+| [navbar-mobile](mockups/navbar-mobile.png) ([html](mockups/navbar-mobile.html)) | The navbar at 375px, closed | FE_S08_23 |
+| [navbar-menu-mobile](mockups/navbar-menu-mobile.png) ([html](mockups/navbar-menu-mobile.html)) | The navbar at 375px, the menu drawer open | FE_S08_23 |
+
+## The navbar
+
+The four navbar mockups (owner, 2026-12-04) replace the navbar of the earlier mockups: the bar holds
+the name, the game in play as a pill (from 768px; on a phone only in the open menu), the language,
+the theme, the GitHub icon, and one menu button, and every destination is in the panel the button
+opens. The pill's "session" wording is the mockup's, not a feature. What the app shows in it is in
+[FE_S08_23_navbar-clean-menu-panel](../issues/open/FE_S08_23_navbar-clean-menu-panel.md).
 
 ## From Tailwind to plain CSS
 
@@ -71,7 +83,9 @@ The values come from the mockups' design file; the token names are ours. Token i
 ### Color, light
 
 The design file only says "alabaster `#F8FAFC` with slate ink `#0F172A`, same hues". The light set
-is ours [A]; FE_S22_02 checks it reaches WCAG AA contrast:
+is ours [A]. FE_S22_02 checked every text and background pair against WCAG AA and darkened
+primary (from `#0f766e`) and tertiary (from `#b45309`), the two that fell short on the highest
+surface; `tokens.spec.ts` keeps both sets at AA [V 2026-11-27]:
 
 | Token | Value |
 | --- | --- |
@@ -79,9 +93,9 @@ is ours [A]; FE_S22_02 checks it reaches WCAG AA contrast:
 | `--surface-container-low` / `--surface-container` / `--surface-container-high` | `#ffffff` / `#f1f5f9` / `#e2e8f0` |
 | `--outline-variant` / `--outline` | `#cbd5e1` / `#64748b` |
 | `--on-surface` / `--muted` | `#0f172a` / `#475569` |
-| `--primary` / `--on-primary` | `#0f766e` / `#ffffff` |
+| `--primary` / `--on-primary` | `#0f746c` / `#ffffff` |
 | `--secondary` | `#0369a1` |
-| `--tertiary` | `#b45309` |
+| `--tertiary` | `#a94e08` |
 | `--danger` / `--danger-bg` | `#b91c1c` / `#fee2e2` |
 
 ### The nine colors and the five phases
@@ -118,7 +132,8 @@ A phase the character does not hold is drawn in `#475569`, dimmed. The phases be
 - **JetBrains Mono** for every number and every data field: targets, dice, tables, logs, tags.
   Numbers use `tabular-nums`, so a changing HP value never shifts its box.
 - Both are bundled with the app (no font CDN), so the app works offline. Both are under the SIL
-  Open Font License [A, FE_S22_02 checks and adds them to NOTICE].
+  Open Font License 1.1, bundled from the `@fontsource` packages and listed in NOTICE
+  [V 2026-11-27, the packages' LICENSE files].
 
 | Token | Size / weight / line | Font |
 | --- | --- | --- |
@@ -182,7 +197,7 @@ is enabled** (owner, 2026-11-23). Core is always loaded; a module is not.
 
 - **Navigation** (FE_S22_05): the side navigation and the bottom tab bar list the main menu of
   [app-layout.md](../backend/app-layout.md) from `menu.json`, the same tree the CLI shows. The top
-  navbar (FE_S08_17) keeps the name, the language, the theme, and the GitHub link.
+  navbar (FE_S08_23) keeps the name, the game in play, the language, the theme, GitHub, and the menu.
 - **Print** (FE_S22_09): ink-light black on white, A4, `@media print`. Boxes to tick for HP, MP,
   and SP; skill targets in two tables; a footer with the character, page, and a blank for the
   session date. No color is needed to read it.

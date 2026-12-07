@@ -1,0 +1,9 @@
+{
+  "title": "Fertigkeitsprobe",
+  "skill": "Fertigkeit",
+  "value": "Wert",
+  "modifier": "Zielmodifikator",
+  "roll_for_me": "für mich würfeln",
+  "resolve": "Auswerten",
+  "check": "Probe"
+}
