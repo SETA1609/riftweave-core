@@ -1,5 +1,6 @@
 #### BE_S08_03_item-lookup-craft-preview Look up items, and see what a craft is expected to give (backend)
-- Status: review
+- Status: done
+- Merged: #543, 2026-12-07
 - Priority: low
 - Needs: APP-27, BE_S08_10_compendium-catalog-cli
 - Was: APP-32, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S08_04_item-lookup-page`
