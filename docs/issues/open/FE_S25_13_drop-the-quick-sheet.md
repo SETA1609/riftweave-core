@@ -1,0 +1,14 @@
+#### FE_S25_13_drop-the-quick-sheet Drop the Quick sheet: the creation flow makes, exports, and prints the character (frontend)
+- Status: todo
+- Priority: medium
+- Needs: FE_S25_05_creation-flow-page, FE_S25_06_character-roster-page
+- Modified: 2026-12-07
+- Do: Owner request, 2026-12-07: once the creation flow is the way to make a character, drop the one-page Quick sheet (`play/quick_sheet`, FE_S25_05 moved it there). The character JSON is exported from the normal pages.
+  - **First, what the Quick sheet does that the flow does not** [V 2026-12-07, `sheet.html`]: it computes `derived` from typed attributes, creates a stored actor, **exports** the character file, and **prints** the sheet (and a fresh one). The flow already creates and exports a finished character (`finish`, then Export character). Before the page goes, the flow (or the roster, FE_S25_06) must also **print** the character sheet (FE_S09_04), and **export** from the roster card, not only right after `finish`.
+  - **Then remove:** the route `play/quick_sheet`, the `Sheet` component (`sheet.ts`, `.html`, `.css`, its locale folder and spec), the `quick_sheet` entry in `backend/contract/menu.json` (and the menu it feeds), its e2e specs, and the references in `docs/backend/frontend.md`.
+  - **Keep** a test or two that used the Quick sheet as a fixture by moving them onto the flow, as FE_S25_05 moved them onto the sheet.
+  - Anything that still needs "derived from typed attributes" (a quick lookup) is the `derived` command through the play sheet or the compendium, not a page of its own. [A]
+- Keys: the `play/quick_sheet` route, the menu contract
+- Files: ~15 (frontend/src/app/sheet.*, app.routes.ts, app.spec.ts, i18n.spec.ts, frontend/e2e/*.spec.ts, backend/contract/menu.json, docs/backend/frontend.md)
+- See: frontend/src/app/sheet.ts, docs/decisions/FE_S25_05_creation-flow-page.md, docs/issues/open/FE_S09_04_print-character-page.md [U] whether it is open or done
+- Done when: no route, menu entry, or file of the Quick sheet is left; a character is made in the flow, then exported and printed from the flow or the roster; the e2e suite passes without the Quick sheet.
