@@ -97,6 +97,10 @@ a { color: var(--secondary); }
 .form-label { font: var(--label-md); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .form-control { padding: 0.375rem 0.75rem; font: var(--body-lg); color: var(--body); background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
 .form-control:focus { border-color: var(--primary); }
+.form-control { box-sizing: border-box; min-height: 44px; }
+/* A button beside fields lines up with their inputs, not their labels, and is as tall as they are. */
+rw-select-field, rw-number-field, rw-text-field { display: inline-block; vertical-align: bottom; }
+.card-body > .btn { vertical-align: bottom; box-sizing: border-box; min-height: 44px; margin: 0 var(--space-3) var(--space-2) 0; }
 
 .card { border: 1px solid var(--outline-variant); border-radius: var(--radius); background: var(--surface-container-low); }
 .card-header { margin: 0; padding: var(--space-2) var(--space-3); font: var(--headline-md); background: var(--surface-container); border-bottom: 1px solid var(--outline-variant); border-radius: var(--radius) var(--radius) 0 0; }

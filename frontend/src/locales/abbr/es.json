@@ -12,5 +12,8 @@
   "d100": "d100",
   "hp": "PV",
   "mp": "PM",
-  "ap": "PA"
+  "ap": "PA",
+  "carry": "carga",
+  "initiative": "inic",
+  "toxicity_limit": "lím. tox"
 }

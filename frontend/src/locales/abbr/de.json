@@ -12,5 +12,8 @@
   "d100": "d100",
   "hp": "LP",
   "mp": "MP",
-  "ap": "AP"
+  "ap": "AP",
+  "carry": "Traglast",
+  "initiative": "Ini",
+  "toxicity_limit": "Giftgrenze"
 }

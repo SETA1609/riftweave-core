@@ -24,6 +24,7 @@ import en from './locales/en.json';
 import es from './locales/es.json';
 
 export const WIDE = '(min-width: 768px)';
+const DERIVED_STAMINA = 'sp';
 export const PLAY_ROUTE = '/play/character';
 
 type Listed = 'creation_perks' | 'tag_skills';
@@ -94,6 +95,8 @@ export class Creation {
     };
   });
   readonly attributeLabels = computed(() => Object.fromEntries(Object.entries(this.check()?.attributes ?? {}).map(([ability, value]) => [this.i18n.translate(`abbr.${ability}`), value])));
+  /** The derived stats a table plays: no stamina (`sp`), which is for real-time games, and each under its abbreviation. */
+  readonly derivedLabels = computed(() => Object.fromEntries(Object.entries(this.check()?.derived ?? {}).filter(([stat]) => stat !== DERIVED_STAMINA).map(([stat, value]) => [this.i18n.translateOr(`abbr.${stat}`, stat), value])));
   readonly sheetSkills = computed(() => Object.fromEntries(Object.entries(this.check()?.skills ?? {}).map(([ref, value]) => [keyOf(ref), value])));
 
   readonly ready: Promise<void>;
