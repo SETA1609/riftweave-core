@@ -1,15 +1,10 @@
 /* One column on a phone; status and equipment beside the actions from a tablet up. */
 :host { display: grid; gap: var(--space-3); }
-.pools { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.pools li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1); }
-.pool-name { text-transform: uppercase; color: var(--muted); }
-.pool-value { font-variant-numeric: tabular-nums; }
-.pools meter { grid-column: 1 / -1; width: 100%; }
+.pools { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-3); }
 .panes, .pane { display: grid; gap: var(--space-3); align-content: start; }
 .equipped { margin: 0; padding: 0; list-style: none; }
 .hint { color: var(--muted); }
 .btn { min-height: 44px; }
 @media (min-width: 768px) {
-  .pools { grid-template-columns: repeat(4, 1fr); }
   .panes { grid-template-columns: 5fr 7fr; }
 }

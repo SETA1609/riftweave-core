@@ -6,6 +6,7 @@ import { I18n } from '../i18n';
 import { Saves } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
+import { POOL_TONE, PoolBar, type PoolTone } from '../ui/pool-bar';
 import { Card } from '../ui/card';
 import { KeyValueList } from '../ui/key-value-list';
 import { NumberField } from '../ui/number-field';
@@ -20,7 +21,8 @@ import es from './locales/es.json';
 import { ConditionNamePipe } from './condition-name';
 
 export const COMMAND = { Derived: 'derived', Rest: 'rest', Consume: 'consume' } as const;
-export const POOLS = ['hp', 'mp', 'sp', 'ap'] as const;
+export const POOLS = ['hp', 'mp', 'ap'] as const;
+export const POOL_TONES: Record<(typeof POOLS)[number], PoolTone> = { hp: POOL_TONE.Health, mp: POOL_TONE.Mana, ap: POOL_TONE.Action };
 export const DURATIONS = ['turns', 'uses', 'while_equipped', 'while_applied', 'permanent'] as const;
 export const FOOD = 'food';
 const SECONDS_LEFT = 'seconds_left';
@@ -63,7 +65,7 @@ export function inTurns(answer: unknown): unknown {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -87,7 +89,7 @@ export class PlaySheet {
 
   readonly save = computed(() => this.saves.current());
   readonly actor = computed(() => (this.save()?.session.actor ?? null) as Actor | null);
-  readonly pools = computed(() => POOLS.map((key) => ({ key, value: this.actor()?.resources?.[key] ?? 0, max: this.maxima()[key] ?? null })));
+  readonly pools = computed(() => POOLS.map((key) => ({ key, value: this.actor()?.resources?.[key] ?? 0, max: this.maxima()[key] ?? null, tone: POOL_TONES[key] })));
   readonly conditions = computed(() => this.actor()?.conditions ?? []);
   readonly equipped = computed(() => {
     const actor = this.actor();

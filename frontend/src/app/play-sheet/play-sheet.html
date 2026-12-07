@@ -1,15 +1,11 @@
 <rw-alert [message]="error()" />
 @if (save(); as game) {
   <rw-card [title]="game.name">
-    <ul class="pools">
+    <div class="pools">
       @for (pool of pools(); track pool.key) {
-        <li [attr.data-pool]="pool.key">
-          <span class="pool-name">{{ 'abbr.' + pool.key | t }}</span>
-          <span class="pool-value">{{ pool.value }} / {{ pool.max ?? '–' }}</span>
-          <meter min="0" [max]="pool.max ?? 1" [value]="pool.value" [attr.aria-label]="'abbr.' + pool.key | t"></meter>
-        </li>
+        <rw-pool-bar [attr.data-pool]="pool.key" [attr.data-tone]="pool.tone" [label]="'abbr.' + pool.key | t" [value]="pool.value" [max]="pool.max" [tone]="pool.tone" />
       }
-    </ul>
+    </div>
   </rw-card>
 
   <div class="panes">
