@@ -1,7 +1,7 @@
 #### BE_S07_05_character-from-build-cli A new character from a suggested build, in both apps (backend)
 - Status: todo
 - Priority: medium
-- Needs: M5-47, BE_S08_01_player-session-cli, BE_S07_03_character-list-cli, BE_S07_08_character-creation-command
+- Needs: M5-47, BE_S08_24_player-level-up-options, BE_S07_03_character-list-cli, BE_S07_08_character-creation-command
 - Was: APP-38, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S07_06_character-from-build-page`
 - Modified: 2026-11-23
 - Do: Owner request, 2026-11-17: a player who wants a ready start picks a suggested build and the app fills the character from it. Character creation in the web app gets a **From a build** choice beside starting empty, over the `build` command, which an agent calls directly or as its MCP tool (PO_S23_02). It lists the builds of the `builds` collection (M5-47, M5-60, M5-61, and any enabled module's), filterable by path and sub-path, each with its summary and a link to its page. Picking one and a level from 1 to `max_level` fills the character:
