@@ -5,3 +5,5 @@
 - Changed: the play sheet counts turns, not seconds.
 - Fixed: a session's derived stats count an attribute's own modifiers, so a character with a creation perk such as Gifted no longer has more hit points than its maximum.
 - Changed: the play sheet shows hp, mp, and ap as coloured pool bars, and no stamina.
+- Fixed: a button beside form fields lines up with the inputs and is as tall as they are.
+- Changed: the creator's side sheet shows no stamina and names its derived stats from the locales.
