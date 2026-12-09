@@ -418,6 +418,15 @@ result         outcome outside   burst_distance over the radius: no roll, no dam
                effects           the grenade's riders on a hit, empty on a miss or an evade
 ```
 
+**Lobbing Arm** (GD_S17_09): with the `lobbing_arm` flag, every `throwing_weapons_damage`
+modifier (Thrown Mastery's +2) adds to the grenade's damage, so a Fire Flask that rolls 5 does 7.
+Without the flag the grenade's damage is its own dice alone. [A]
+
+**Windlass Draw** (GD_S17_09): `combat` takes `attacker.weapon_skill`; a weapon of the `heavy_crossbow`
+family (read from `attacker.weapon_skill` and `weapon_properties` against its row in `weapon_families`),
+fired by an attacker with the `windlass_draw` flag, returns `dice_step` 1, the places the caller moves
+the weapon's damage die up the dice ladder before rolling it. A hand crossbow gets none.
+
 - **Flasks are the weak end** (owner, 2026-11-23): an alchemist's flask deals 1d6, below an average
   weapon's die; real grenades come later (their own issue) and must out-damage a flask. [A]
 - **Fixed damage:** the grenade's own dice and damage type, with no attribute, skill, material, or

@@ -275,3 +275,15 @@ Three gun lines, named by weapon properties as the bow lines are ([combat.md](..
 | Blunderbuss (the breacher) | Tight Choke (6), Powder Kick (10), Wide Mouth (16), Breach Load (20) |
 
 Hot Loads (12) is open to every gun.
+
+## Crossbow and thrown lines (GD_S17_09)
+
+Owner request, 2026-11-18. The crossbow splits by hand: a **hand crossbow** is a `crossbows` weapon with `light`, a **heavy crossbow** one with `two_handed` (the crossbow, the light crossbow, the repeating crossbow); the two are rows of `weapon_families` that the perks name ([weapon families](#weapon-families)). The thrower has a line of its own. [A]
+
+| Line | Perks |
+| --- | --- |
+| Hand crossbow (the arbalist with a shield) | Lever Cock (4), Shield Rest (10), Bolt and Board (16) |
+| Heavy crossbow (the siege shot) | Windlass Draw (6), Quarrel Through Mail (10 / 16 / 22), Wide Burst (14), Magazine Drill (12) |
+| Thrown (the thrower) | Hand to Throw (4), Knife Fan (8), Lobbing Arm (6), Short Fuse (10 / 16), Thrown Mastery (12), Skipping Edge (14), Long Throw (18) |
+
+**Knife Fan** is a maneuver unlocked by its perk: one more AP, three light thrown weapons spent, a strike each at -20, at one target or up to three standing close together (`attack_sequence`, like Split Nock). **Windlass Draw** steps a heavy crossbow's damage die one up the dice ladder (the crossbow's 1d8 becomes 1d10). Hand to Throw, Knife Fan, and Skipping Edge need a thrown `throwing_weapons` weapon in hand. Windlass Draw and Lobbing Arm are read by the core ([combat.md](../core/combat.md#grenades)); the other numbers sit on `pending` modifier targets until a command reads them. [U]
