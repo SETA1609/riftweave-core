@@ -1,0 +1,11 @@
+#### PO_S01_06_file-level-one-fight-issue File the level 1 opening fight issue
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: a test combat between a level 1 recommended character and a level 1 mob, for a caster, a melee build, and a ranged build. File it.
+  - **Filed:** `QA_S01_05_level-one-opening-fight` (S01), with a row in the story.
+- Keys: the issue and its story row
+- Files: ~4 (docs/issues/open/, docs/stories/S01-release-gates.md, changes/)
+- See: docs/issues/open/QA_S01_05_level-one-opening-fight.md
+- Done when: the issue is filed, one file, with a row in its story.
