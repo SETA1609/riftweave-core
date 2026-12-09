@@ -1,5 +1,6 @@
 #### GD_S17_09_crossbow-thrown-perk-ladders Crossbow and thrown-weapon perk ladders
-- Status: review
+- Status: done
+- Merged: #590, 2026-12-09
 - Priority: medium
 - Needs: GD_S17_08_firearm-perk-ladders
 - Modified: 2026-11-18
