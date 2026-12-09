@@ -68,8 +68,8 @@
               "description": "The weapon the actor holds, named by its skill and properties, never by key (GD_S17_07): the longbow line needs `heavy`, the shortbow line a bow without it. Met when `actor.weapon` uses the skill, carries every property in `with_properties`, and none in `without_properties` (docs/core/progression.md#perks).",
               "properties": {
                 "skill": { "$ref": "schema.json#/definitions/skillRef" },
-                "with_properties": { "type": "array", "items": { "type": "string", "enum": ["ammunition", "finesse", "heavy", "light", "loading", "scatter", "thrown", "two_handed", "versatile"] }, "minItems": 1, "uniqueItems": true },
-                "without_properties": { "type": "array", "items": { "type": "string", "enum": ["ammunition", "finesse", "heavy", "light", "loading", "scatter", "thrown", "two_handed", "versatile"] }, "minItems": 1, "uniqueItems": true }
+                "with_properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "minItems": 1, "uniqueItems": true },
+                "without_properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "minItems": 1, "uniqueItems": true }
               },
               "required": ["skill"],
               "anyOf": [ { "required": ["with_properties"] }, { "required": ["without_properties"] } ],

@@ -45,6 +45,11 @@
       ],
       "description": "Color magic school. The governing skill is <color>_magic."
     },
+    "weaponProperty": {
+      "type": "string",
+      "enum": ["ammunition", "finesse", "heavy", "light", "loading", "scatter", "thrown", "two_handed", "versatile"],
+      "description": "A property of a weapon (the weapon `properties` in equipment): the one list that the weapon rows, a perk's held-weapon prerequisite, and a maneuver's weapon filter all draw from. scatter is a cone (docs/core/combat.md#scatter-weapons)."
+    },
     "ammoKind": {
       "type": "string",
       "enum": ["arrow", "bolt", "bullet", "scatter", "stone"],
