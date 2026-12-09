@@ -1,5 +1,5 @@
 #### GD_S17_07_bow-perk-ladders Bow perk ladders: the longbow and the shortbow
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: GD_S17_05_ranged-full-attack, GD_S17_06_ranged-maneuvers
 - Modified: 2026-11-18
