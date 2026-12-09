@@ -9,6 +9,6 @@ Modified: 2026-11-27
 - **Marks.** The GM marks a monster `unknown`, `seen`, or `known` for the table, or for the player typed in the form. With a game in play (`Saves.current`), a mark is a `bestiary` step of its session and is autosaved, so it replays and travels in a backup; the session fills the step's `knowledge`. With none, the page keeps the marks itself until it closes and says so.
 - **A Lore check** needs a game in play and a player: a `bestiary` reveal step with a `check` of the session's character (attributes, skills, level) and a d100 roll; a success marks the monster `known` for that player. The page shows the check's target and whether it met it.
 - **An entry** that shows in full reads its row with `catalog get` and its stats with `monster_sheet` (attributes, skills, level, role, perks, and maneuvers, as the row has them); a `seen` one shows only its name, description, and size.
-- **Words** are `bestiary.*` locale keys; levels, sizes, and phases show as the data writes them.
+- **Words** are `bestiary.*` locale keys (the phase filter and column are the wuxing module's: `wuxing.phase`, shown under `*rwIfModule`, FE_S22_11); levels, sizes, and phases show as the data writes them.
 
 References: [frontend.md#conventions](../../../../docs/backend/frontend.md#conventions), [bestiary.md](../../../../docs/backend/bestiary.md), [Angular KeyValuePipe](https://angular.dev/api/common/KeyValuePipe). [U]

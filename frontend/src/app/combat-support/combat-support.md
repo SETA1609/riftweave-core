@@ -10,7 +10,7 @@ Modified: 2026-12-04
 | `rw-overwatch-block` | `overwatch` | the maneuver, the shooter's perk and rank, the weapon's properties, the hands, AP, rounds, and what the table saw |
 | `rw-summons-block` | `command_summons` | the commander and perk, the summons, and the ones the order reaches |
 | `rw-share-block` | `share` | one sharer: name, CHA, perk, rank, distance, and the turns elapsed |
-| `rw-phase-block` | `wuxing` | the two phases and magnitudes; listed only with the `wuxing` module enabled |
+| `rw-phase-block` (in `modules/wuxing/`) | `wuxing` | the two phases and magnitudes; listed only with the `wuxing` module enabled, and fetched as its own chunk (`@defer`) |
 
 - **Keys are typed.** Perks and skills are keys the player types (`fencers_measure`, `piercing`); the page sends them as refs. The core refuses one that does not fit, with its message. [A]
 - **One of each:** a stance event, a perk, and a sharer per call. [A]

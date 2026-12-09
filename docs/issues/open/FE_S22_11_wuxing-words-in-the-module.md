@@ -1,5 +1,5 @@
 #### FE_S22_11_wuxing-words-in-the-module Every wuxing word and screen part lives in the wuxing module folder and loads only when the module is on
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: FE_S22_03_color-and-phase-badges
 - Modified: 2026-12-09
