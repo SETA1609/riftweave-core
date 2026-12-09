@@ -16,7 +16,7 @@
 }
 @if (session(); as created) {
   <rw-card [title]="'sheet.stored' | t">
-    <pre>{{ created.actor | json }}</pre>
+    <pre>{{ withoutStamina(created.actor) | json }}</pre>
     <button type="button" class="btn btn-outline" (click)="exportCharacter()">{{ 'sheet.export' | t }}</button>
     <button type="button" class="btn btn-outline" (click)="print(printState.Current)">{{ 'sheet.print' | t }}</button>
     <button type="button" class="btn btn-outline" (click)="print(printState.Fresh)">{{ 'sheet.print_fresh' | t }}</button>

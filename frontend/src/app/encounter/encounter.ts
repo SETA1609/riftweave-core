@@ -26,9 +26,9 @@ export const ROLL_OFF_TRIES = 5;
 export const TIE_REFUSAL = 'roll off again';
 
 export type Source = (typeof SOURCE)[keyof typeof SOURCE];
-export type Combatant = { id: string; source: Source; initiative: number; agi: number; lck: number; surprise: boolean; hp: number; sp: number; mp: number; rolls: number[] };
+export type Combatant = { id: string; source: Source; initiative: number; agi: number; lck: number; surprise: boolean; hp: number; mp: number; ap: number; rolls: number[] };
 export type Fight = EncounterResult;
-type Pools = { initiative?: number; hp?: number; sp?: number; mp?: number };
+type Pools = { initiative?: number; hp?: number; mp?: number; ap?: number };
 
 /** An id not yet in the fight: the name, or the name and the next free number. */
 export function uniqueId(name: string, taken: readonly string[]): string {
@@ -139,8 +139,8 @@ export class Encounter {
       agi: attribute(actor.attributes, 'agi'),
       lck: attribute(actor.attributes, 'lck'),
       hp: resources.hp ?? derived.hp ?? 0,
-      sp: resources.sp ?? derived.sp ?? 0,
       mp: resources.mp ?? derived.mp ?? 0,
+      ap: resources.ap ?? derived.ap ?? 0,
     });
   }
 
@@ -159,15 +159,15 @@ export class Encounter {
       agi: attribute(row['attributes'], 'agi'),
       lck: attribute(row['attributes'], 'lck'),
       hp: sheet.hp ?? 0,
-      sp: sheet.sp ?? 0,
       mp: sheet.mp ?? 0,
+      ap: sheet.ap ?? 0,
     });
     if (this.monster() === typed) this.monster.set('');
   }
 
   /** Anyone else at the table, by the initiative, AGI, and LCK the GM reads off their sheet. */
   addAtTable(): void {
-    this.add(this.name(), SOURCE.Table, { initiative: this.initiative(), agi: this.agi(), lck: this.lck(), hp: 0, sp: 0, mp: 0 });
+    this.add(this.name(), SOURCE.Table, { initiative: this.initiative(), agi: this.agi(), lck: this.lck(), hp: 0, mp: 0, ap: 0 });
     this.name.set('');
   }
 
@@ -175,7 +175,7 @@ export class Encounter {
     this.combatants.update((all) => all.filter((one) => one.id !== id));
   }
 
-  update(id: string, field: 'surprise' | 'hp' | 'sp' | 'mp', value: boolean | number): void {
+  update(id: string, field: 'surprise' | 'hp' | 'mp' | 'ap', value: boolean | number): void {
     this.combatants.update((all) => all.map((one) => (one.id === id ? { ...one, [field]: value } : one)));
   }
 

@@ -1,7 +1,7 @@
 // The list of named values shows the pools a table plays (FE_S25_12).
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { KeyValueList } from './key-value-list';
+import { KeyValueList, withoutStamina } from './key-value-list';
 
 describe('the key-value list, without stamina (FE_S25_12)', () => {
   it('shows the pools a table plays, never sp or stamina', () => {
@@ -13,5 +13,11 @@ describe('the key-value list, without stamina (FE_S25_12)', () => {
     expect(text).toContain('ap');
     expect(text).not.toMatch(/\bsp\b/);
     expect(text).not.toContain('stamina');
+  });
+});
+
+describe('a stored actor, without stamina (FE_S25_12)', () => {
+  it('drops sp from its resources and keeps the pools a table plays', () => {
+    expect(withoutStamina({ level: 1, resources: { hp: 20, mp: 10, sp: 3, ap: 0 } })).toEqual({ level: 1, resources: { hp: 20, mp: 10, ap: 0 } });
   });
 });
