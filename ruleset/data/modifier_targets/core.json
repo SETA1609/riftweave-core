@@ -140,6 +140,20 @@
     {"key": "split_nock_attack", "label": "Split Nock Attack", "kind": "number", "description": "Points added to each Split Nock strike with a bow that is not heavy: 10 makes -20 into -10 (Two on the String, tier 2).", "pending": true},
     {"key": "split_nock_strikes", "label": "Split Nock Strikes", "kind": "number", "description": "Strikes added to Split Nock with a bow that is not heavy: 1 makes three (Three on the String).", "pending": true},
     {"key": "parting_shot", "label": "Parting Shot", "kind": "flag", "description": "A disengage and an attack with a bow that is not heavy together cost the attack's AP.", "pending": true},
-    {"key": "running_archer", "label": "Running Archer", "kind": "flag", "description": "No penalty for a bow that is not heavy shooting into melee, and a move after a shot this turn draws no opportunity attack.", "pending": true}
+    {"key": "running_archer", "label": "Running Archer", "kind": "flag", "description": "No penalty for a bow that is not heavy shooting into melee, and a move after a shot this turn draws no opportunity attack.", "pending": true},
+    {"key": "second_pistol_draw_free", "label": "Second Pistol Draw Free", "kind": "flag", "description": "Drawing a second pistol costs no AP (Brace of Pistols).", "pending": true},
+    {"key": "two_pistol_attack", "label": "Two Pistol Attack", "kind": "number", "description": "Points added to each strike of the two-pistol row: 10 makes -10 / -20 into 0 / -10 (Brace of Pistols).", "pending": true},
+    {"key": "pistol_melee_shot", "label": "Pistol Melee Shot", "kind": "flag", "description": "No penalty for shooting into melee with a pistol, and a pistol shot at an adjacent foe draws no opportunity attack (Barrel to the Ribs).", "pending": true},
+    {"key": "pistol_butt_strike", "label": "Pistol Butt Strike", "kind": "flag", "description": "An empty pistol strikes as a light blunt weapon at the Guns skill (Reversed Grip).", "pending": true},
+    {"key": "pistol_reload_ap", "label": "Pistol Reload AP", "kind": "number", "description": "AP added to the cost of reloading a pistol, never below 1 in all (Practiced Ramrod).", "pending": true},
+    {"key": "long_gun_still_attack", "label": "Long Gun Still Attack", "kind": "number", "description": "Points on a long-gun shot made with no move this turn (Shoulder Brace).", "pending": true},
+    {"key": "long_gun_armor_pierce", "label": "Long Gun Armor Pierce", "kind": "number", "description": "Percent of the target's armor DR a long-gun ball ignores (Ball Through Plate: 25, 50, 75).", "pending": true},
+    {"key": "through_and_through", "label": "Through and Through", "kind": "flag", "description": "A long-gun shot that drops its target carries on to one creature behind it in line, at -20.", "pending": true},
+    {"key": "tight_choke", "label": "Tight Choke", "kind": "flag", "description": "A scatter shot may be a single target at +1 damage die instead of the cone (docs/core/combat.md#scatter-weapons)."},
+    {"key": "powder_kick", "label": "Powder Kick", "kind": "flag", "description": "Every creature a scatter shot hits within 1 unit is pushed 1 unit, and knocked down on a crit.", "pending": true},
+    {"key": "scatter_cone_length", "label": "Scatter Cone Length", "kind": "number", "description": "Units added to a scatter weapon's cone (Wide Mouth: 1; docs/core/combat.md#scatter-weapons)."},
+    {"key": "scatter_burst_reach", "label": "Scatter Burst Reach", "kind": "number", "description": "Units past the cone an elemental scatter charge's burst covers (Breach Load).", "pending": true},
+    {"key": "bullet_burst_radius", "label": "Bullet Burst Radius", "kind": "number", "description": "Units added to an elemental bullet's burst radius (Hot Loads).", "pending": true},
+    {"key": "long_gun_held_breath_crit_window", "label": "Long Gun Held Breath Crit Window", "kind": "number", "description": "Points added to Held Breath's crit window with a long gun (Still Hunter).", "pending": true}
   ]
 }

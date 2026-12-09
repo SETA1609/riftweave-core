@@ -72,7 +72,7 @@ def play(build):
     if len(tags) != tag_count:
         problems.append(f"suggested_tag_skills: {tag_count} tag skills, not {len(tags)}")
 
-    sheet = {"level": 1, "attributes": attributes, "skills": {}}
+    sheet = {"level": 1, "attributes": attributes, "skills": {}, **({"weapon": {"skill": build["weapon"]["skill"], "properties": build["weapon"]["carries"]}} if "weapon" in build else {})}
     held = {}
     carried = 0
 

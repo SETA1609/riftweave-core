@@ -392,6 +392,8 @@ classDiagram
         object burst
         integer burst_distance
         key called_shot
+        boolean choke
+        integer cone_distance
         object damage
         object defender
         enum delivery
@@ -410,9 +412,11 @@ classDiagram
         integer ap
         integer block_rate
         boolean blocked
+        integer cone
         boolean counter
         boolean crit
         integer damage
+        integer dice_bonus
         List~object~ effects
         boolean evaded
         integer evasion_rate

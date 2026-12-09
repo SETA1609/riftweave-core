@@ -50,6 +50,7 @@ erDiagram
         string skill_priorities_skill FK
         string spells FK
         string suggested_tag_skills FK
+        string weapon_skill FK
     }
     CALLED_SHOTS {
         string key PK
@@ -268,7 +269,7 @@ erDiagram
     BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[]"
     BACKGROUNDS }o--|| SPELLS : "starting_spells[]"
     BUILDS }o--|| FEATURES : "creation_perks[], perks_by_level{}"
-    BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[]"
+    BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[], weapon.skill"
     BUILDS }o--|| SPELLS : "spells[]"
     CALLED_SHOTS }o--|| CONDITIONS : "riders[].condition"
     CHARACTER_TEMPLATES }o--|| FEATURES : "perks[].perk, prerequisite.perks[].perk"

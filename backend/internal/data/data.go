@@ -322,6 +322,9 @@ type Pipeline struct {
 	// MovedHeavyAttack is added to the attack of a ranged shot with a heavy weapon after a move
 	// this turn (the longbow stands, GD_S17_07).
 	MovedHeavyAttack int64 `json:"moved_heavy_attack"`
+
+	// ScatterCone is the length in units of a scatter weapon's cone (GD_S17_08).
+	ScatterCone int64 `json:"scatter_cone"`
 }
 
 // DamageType is one row of combat/damage_types.json. Physical and Pierce are the pipeline's
