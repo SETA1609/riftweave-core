@@ -2,12 +2,14 @@
 # Run the frontend and its API on the host (docs/backend/frontend.md#running-it): build and start
 # riftweave-server, then `ng serve` with a proxy to it. Ctrl-C stops both.
 # Needs Go and Node. With Node below 24.15 (Angular 22's minimum) it runs Node 24.22.1 through npx.
-# Usage: ./scripts/app.sh [--port 4200] [--api-port 8080]
+# --observe sends the server's telemetry to the stack of ./scripts/observe.sh (OTEL_EXPORTER_OTLP_ENDPOINT).
+# Usage: ./scripts/app.sh [--port 4200] [--api-port 8080] [--observe]
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 port=4200
 api_port=8080
+observe=false
 node_version=24.22.1
 npm_version=11.21.1
 
@@ -15,7 +17,8 @@ while [[ $# -gt 0 ]]; do
   case $1 in
     --port) port=$2; shift 2 ;;
     --api-port) api_port=$2; shift 2 ;;
-    -h | --help) sed -n '2,6p' "$0"; exit 0 ;;
+    --observe) observe=true; shift ;;
+    -h | --help) sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "app.sh: unknown argument $1" >&2; exit 2 ;;
   esac
 done
@@ -34,6 +37,11 @@ fi
 mkdir -p "$root/cache/app"
 echo "app.sh: building riftweave-server" >&2
 (cd "$root/backend" && go build -o "$root/cache/app/riftweave-server" ./cmd/riftweave-server)
+
+if $observe; then
+  export OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-http://localhost:4318}
+  echo "app.sh: telemetry goes to $OTEL_EXPORTER_OTLP_ENDPOINT; start ./scripts/observe.sh first" >&2
+fi
 
 "$root/cache/app/riftweave-server" --data "$root/ruleset/data" --addr "127.0.0.1:$api_port" &
 server=$!
