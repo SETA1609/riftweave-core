@@ -1,5 +1,6 @@
 #### OPS_S12_05_local-telemetry-stack A local stack to look at the telemetry
-- Status: review
+- Status: done
+- Merged: #587, 2026-12-09
 - Priority: low
 - Needs: BE_S12_02_server-observability
 - Was: APP-47
