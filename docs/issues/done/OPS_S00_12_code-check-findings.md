@@ -1,5 +1,6 @@
 #### OPS_S00_12_code-check-findings Clear the findings of an external code check
-- Status: review
+- Status: done
+- Merged: #565, 2026-12-09
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
