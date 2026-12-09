@@ -1,5 +1,6 @@
 #### FE_S25_09_adopt-creator-components Use the creator's shared components in the bestiary, the sheet, and the roster (frontend)
-- Status: todo
+- Status: done
+- Merged: #570, 2026-12-09
 - Priority: low
 - Needs: FE_S25_05_creation-flow-page
 - Modified: 2026-12-07

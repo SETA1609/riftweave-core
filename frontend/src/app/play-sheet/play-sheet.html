@@ -42,7 +42,7 @@
       </rw-card>
       <rw-spellbook [actor]="actor()" [busy]="busy()" (act)="play($event)" />
       @if (result(); as shown) {
-        <rw-card [title]="'play_sheet.result' | t"><rw-key-value-list [entries]="shown" /></rw-card>
+        <rw-card [title]="'play_sheet.result' | t"><rw-record [entries]="shown" /></rw-card>
       }
     </div>
   </div>

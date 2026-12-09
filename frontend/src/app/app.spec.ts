@@ -854,3 +854,32 @@ describe('the bestiary (FE_S08_06)', () => {
     expect(page.opened()!.sheet).toBeNull();
   });
 });
+
+describe('the stat grid on the pages (FE_S25_09)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+  });
+
+  it('shows the derived stats of the sheet as stat tiles, not as a key-value list', async () => {
+    const fixture = TestBed.createComponent(Sheet);
+    fixture.detectChanges();
+    await fixture.componentInstance.compute();
+    fixture.detectChanges();
+    const card = (fixture.nativeElement as HTMLElement).querySelector('rw-card')!.parentElement!;
+    const tiles = Array.from(card.querySelectorAll('rw-stat-grid rw-stat-tile .label')).map((label) => label.textContent!.trim());
+    expect(tiles).toEqual(expect.arrayContaining(['hp', 'mp', 'ap']));
+    expect(card.querySelector('rw-key-value-list')).toBeNull();
+  });
+
+  it("shows a monster's sheet numbers as stat tiles and its skills and maneuvers as a list", async () => {
+    const fixture = TestBed.createComponent(Bestiary);
+    await fixture.componentInstance.ready;
+    await fixture.componentInstance.open({ monster: 'core:monster/skeleton', label: 'Skeleton', description: '', size: 'medium', knowledge: 'known', shows: 'full' } as never);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(Array.from(element.querySelectorAll('rw-stat-grid rw-stat-tile .label')).map((label) => label.textContent!.trim())).toEqual(expect.arrayContaining(['hp', 'mp', 'ap', 'carry', 'initiative']));
+    expect(element.querySelector('rw-key-value-list')!.textContent).toContain('skills');
+    expect(element.querySelector('rw-key-value-list')!.textContent).not.toContain('initiative');
+  });
+});

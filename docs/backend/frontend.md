@@ -216,6 +216,7 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   (`signal`, `computed`, `input`, `output`, `model`). RxJS only where signals do not fit: streams,
   cancellation, debouncing, a Realtime or WebSocket feed.
 - **Turns only** (FE_S25_11). A page never shows or sends seconds: every answer or row of the core shown goes through `inTurns` (`src/app/turns.ts`, [turns.md](../../frontend/src/app/turns.md)), which shows `ceil(seconds / seconds_per_turn)`, `instant` for an instant effect. Seconds stay in the core and the data.
+- **Numbers as tiles** (FE_S25_09). A page shows a record of named values with `rw-record` (`src/app/ui/record.ts`): its numbers in `rw-stat-grid`, the rest in `rw-key-value-list`. The list alone stays for a record with no numbers and for the creator's own summaries.
 - **No stamina** (FE_S25_12). A table plays turns, so no page shows or sends `sp` (stamina): the encounter tracks hp, mp, and ap, and `rw-key-value-list` drops `sp` and `stamina` from any answer or stored actor it shows. The core keeps `sp` in `derived` and in a stored actor.
 - **Three files per component.** `name.ts`, `name.html`, `name.css`, joined with `templateUrl` and
   `styleUrl`. No inline `template` or `styles`.

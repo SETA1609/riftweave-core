@@ -9,7 +9,7 @@ import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
 import { POOL_TONE, PoolBar, type PoolTone } from '../ui/pool-bar';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import rules from '../../../../ruleset/data/rest/core.json';
@@ -56,7 +56,7 @@ export function consumeStep(item: string, turns: number): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',

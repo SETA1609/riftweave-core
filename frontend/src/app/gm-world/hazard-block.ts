@@ -8,13 +8,13 @@ import { Roster } from './roster';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 
 export const OPERATION = { Detect: 'detect', Disarm: 'disarm', Trigger: 'trigger', Spell: 'spell' } as const;
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, Roster, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, Roster, SelectField, TextField, TranslatePipe],
   selector: 'rw-hazard-block',
   styleUrl: './gm-world.css',
   templateUrl: './hazard-block.html',

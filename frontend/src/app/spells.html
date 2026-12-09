@@ -33,7 +33,7 @@
 
 <rw-card [title]="'spells.cost' | t">
   @if (cost(); as shown) {
-    <rw-key-value-list [entries]="$any(shown)" />
+    <rw-record [entries]="$any(shown)" />
   } @else {
     <p>{{ 'spells.no_cost' | t }}</p>
   }

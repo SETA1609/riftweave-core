@@ -3,7 +3,7 @@ import { Component, signal } from '@angular/core';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { TextField } from '../ui/text-field';
 import { SelectField } from '../ui/select-field';
 import schema from '../../../../ruleset/schemas/schema.json';
@@ -13,7 +13,7 @@ import { Block, PERK_PREFIX, SKILL_PREFIX, listed, plain } from './support';
 export const EVENT = { Take: 'take', TakeMidTurn: 'take_mid_turn', End: 'end' } as const;
 
 @Component({
-  imports: [Alert, Card, KeyValueList, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, SelectField, TextField, TranslatePipe],
   selector: 'rw-stance-block',
   styleUrl: '../attack-panels/panel.css',
   templateUrl: './stance-block.html',

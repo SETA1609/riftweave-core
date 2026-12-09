@@ -6,14 +6,14 @@ import { SelectField } from '../ui/select-field';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 
 export const TRADE = { Trade: 'trade', Convert: 'convert' } as const;
 export const SIDE = { Buy: 'buy', Sell: 'sell' } as const;
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, SelectField, TranslatePipe],
   selector: 'rw-trade-block',
   styleUrl: './gm-world.css',
   templateUrl: './trade-block.html',

@@ -9,5 +9,5 @@
   <rw-alert [message]="error()" />
 </rw-card>
 @if (result(); as shown) {
-  <rw-card [title]="'resolution.check' | t"><rw-key-value-list [entries]="$any(shown)" /></rw-card>
+  <rw-card [title]="'resolution.check' | t"><rw-record [entries]="$any(shown)" /></rw-card>
 }
