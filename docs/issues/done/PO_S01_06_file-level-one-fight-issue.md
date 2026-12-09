@@ -1,5 +1,6 @@
 #### PO_S01_06_file-level-one-fight-issue File the level 1 opening fight issue
-- Status: review
+- Status: done
+- Merged: #579, 2026-12-09
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
