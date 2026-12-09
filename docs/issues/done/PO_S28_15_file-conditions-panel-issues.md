@@ -1,5 +1,6 @@
 #### PO_S28_15_file-conditions-panel-issues File the conditions panel issues
-- Status: review
+- Status: done
+- Merged: #578, 2026-12-09
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
