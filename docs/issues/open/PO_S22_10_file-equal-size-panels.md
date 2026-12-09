@@ -1,0 +1,11 @@
+#### PO_S22_10_file-equal-size-panels File the equal-size panels issue
+- Status: review
+- Priority: low
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the play sheet's panels differ in width and height. File it for later.
+  - **Filed:** `FE_S22_10_equal-size-panels` (S22), with a row in the story.
+- Keys: the issue and its story row
+- Files: ~4 (docs/issues/open/, docs/stories/S22-visual-design-system.md, changes/)
+- See: docs/issues/open/FE_S22_10_equal-size-panels.md
+- Done when: the issue is filed, one file, with a row in its story.
