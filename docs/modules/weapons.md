@@ -238,3 +238,16 @@ All entries live in `ruleset/data/equipment/weapons.json`. The schema only enfor
 - **Five-Phase Interactions**: Material phase + weapon damage type interact via `modules/wuxing/data/wuxing.json`.
 
 This design keeps the core data clean and declarative while giving the crafting systems rich, explainable ways to generate weapon variations.
+
+## Bow lines (GD_S17_07)
+
+Two bow ladders, each to level 24, split by the one property that sets the longbow apart: `heavy`. A perk
+names its bow by that property (`prerequisite.weapon`, [progression](../core/progression.md#perks)), never by
+key, so the composite and improvised bows fall on the shortbow's side. [A]
+
+| Line | Perks (level) | What the line is |
+| --- | --- | --- |
+| War archer (`heavy` bow) | Full Draw (4), Bodkin Point (8 / 14 / 20), Arrow Storm (12), Far Mark (18), Heart Seeker (24) | stands and hits hard; −10 after a move |
+| Skirmisher (a bow without `heavy`) | Loose and Step (4), Quick Nock (8), Two on the String tier 2 (12), Parting Shot (14), Running Archer (18), Three on the String (24) | moves and shoots often |
+
+Gap Finder, Steady Aim, Sniper, Two on the String tier 1, and Still Hunter stay open to every bow.
