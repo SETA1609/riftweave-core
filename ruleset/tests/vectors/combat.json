@@ -7121,5 +7121,250 @@
       "damage": 10,
       "hp": 30
     }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "scatter",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "cone_distance": 2,
+    "name": "blunderbuss cone: a creature 2 units along the cone takes the area roll and the damage",
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 10,
+      "hp": 30,
+      "cone": 3
+    }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "scatter",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "cone_distance": 3,
+    "name": "blunderbuss cone: a second creature at 3 units, the cone's end, is hit too",
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 10,
+      "hp": 30,
+      "cone": 3
+    }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "scatter",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "cone_distance": 4,
+    "name": "blunderbuss cone: a creature at 4 units is outside the cone, no roll and no damage",
+    "expect": {
+      "outcome": "outside",
+      "damage": 0,
+      "hp": 40,
+      "cone": 3
+    }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "scatter",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "cone_distance": 4,
+    "name": "wide mouth: the cone is 4 units, so the creature at 4 is hit",
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 10,
+      "hp": 30,
+      "cone": 4
+    },
+    "modifiers": [
+      {
+        "target": "scatter_cone_length",
+        "operation": "add",
+        "value": 1,
+        "source": "feature:wide_mouth",
+        "origin": "core:origin/trained"
+      }
+    ]
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "scatter",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "cone_distance": 9,
+    "name": "tight choke: a single target at +1 damage die, whatever the distance",
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 10,
+      "hp": 30,
+      "dice_bonus": 1
+    },
+    "modifiers": [
+      {
+        "target": "tight_choke",
+        "operation": "grant",
+        "value": 1,
+        "source": "feature:tight_choke",
+        "origin": "core:origin/trained"
+      }
+    ],
+    "choke": true
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "scatter",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "cone_distance": 0,
+    "name": "choke is refused without the tight_choke flag",
+    "expect": {
+      "error": "choke needs the tight_choke flag"
+    },
+    "choke": true
   }
 ]
