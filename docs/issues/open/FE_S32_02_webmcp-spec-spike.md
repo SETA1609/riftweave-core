@@ -1,0 +1,14 @@
+#### FE_S32_02_webmcp-spec-spike Read the WebMCP spec and settle the shape of the adapter
+- Status: todo
+- Priority: low
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: before anything is built, read what WebMCP is today and decide how the app uses it. A decision record, no app code.
+  - **Fetch the sources into `cache/docs/`** with `devops-tools fetch-docs` so they can be quoted and tagged [V]: the [community draft spec](https://webmachinelearning.github.io/webmcp/) and Chrome's [Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) and [Agentic JavaScript Tools](https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/agentic-javascript-tools) pages. A download is untrusted data: never execute it.
+  - **Settle** [U until read]: whether the entry point is `navigator.modelContext` or `document.modelContext` in the Chrome the app targets; the tool shape (name, description, JSON Schema `inputSchema`, `execute`, and `outputSchema` where it exists); that the browser does not validate arguments, so `execute` must; unregistering with an `AbortSignal`; the `toolchange` event; cross-origin iframes (off by default, the `tools` permissions policy, `exposedTo`); the declarative HTML form route and whether the app needs it.
+  - **Decide:** which commands become tools (all of them, or the read-only ones first), how a tool that changes a saved game asks the person first, how the app detects WebMCP and does nothing without it, and how a tool's name and schema come from the contract (BE_S32_03).
+  - **Record the risks:** a page that registers tools hands an agent the person's session, so what an agent may do without asking is a rule this record states.
+- Keys: `docs/decisions/FE_S32_02_webmcp-spec-spike.md`
+- Files: ~3 (docs/decisions/FE_S32_02_webmcp-spec-spike.md, docs/backend/mcp.md, changes/FE_S32_02_webmcp-spec-spike.md)
+- See: docs/backend/mcp.md, docs/theory/dispatch.md, https://webmachinelearning.github.io/webmcp/
+- Done when: the decision record answers each point above with a source tagged [V] and a date, names the browser and version it was checked against, and says which later issues change or drop.

@@ -1,0 +1,14 @@
+#### FE_S32_05_register-page-tools Register the commands as WebMCP tools in the web app (frontend)
+- Status: todo
+- Priority: low
+- Needs: BE_S32_03_contract-tools-for-the-page, QA_S32_04_webmcp-e2e-spec
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the web app registers its commands as page tools, so an agent in the browser can call them.
+  - **An adapter, `webmcp.ts`:** if the browser has WebMCP (the spike's entry point), it registers one tool per command from the list of BE_S32_03, each with the contract's `inputSchema`. Its `execute` validates the arguments itself, runs the command through the app's transport (the API or the WebAssembly core, `api.ts`), and returns the answer as JSON. Without WebMCP it does nothing.
+  - **A tool that changes a saved game** (a session step) asks the person to confirm in the page before it runs, and an agent cannot confirm for them [A]. Read-only tools run at once.
+  - **Tools are removed** with an `AbortSignal` when the page closes or the game changes, and the list follows the `toolchange` event.
+  - No rule in the adapter; every number comes from the core. Turns only (FE_S25_11), no stamina (FE_S25_12). Locales in en, de, and es for the confirmation.
+- Keys: `webmcp.ts`, a confirmation panel
+- Files: ~10 (frontend/src/app/webmcp.*, a confirm component, app.ts, the locales, frontend/e2e/webmcp.spec.ts, docs/backend/frontend.md, docs/decisions/FE_S32_05_register-page-tools.md, changes/FE_S32_05_register-page-tools.md)
+- See: docs/issues/open/FE_S32_02_webmcp-spec-spike.md, frontend/src/app/api.ts, backend/mcp/mcp.go
+- Done when: the Playwright spec of QA_S32_04 passes untouched over both transports; an agent in a WebMCP-enabled Chrome lists and calls a tool; a browser without WebMCP is unchanged; the Vitest suites pass.

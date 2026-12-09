@@ -1,0 +1,12 @@
+#### PO_S32_01_file-webmcp-story File the WebMCP story
+- Status: review
+- Priority: low
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: add WebMCP to the roadmap. File it as a story with its issues.
+  - **Filed:** story S32 (`docs/stories/S32-webmcp-page-tools.md`) and `FE_S32_02_webmcp-spec-spike`, `BE_S32_03_contract-tools-for-the-page`, `QA_S32_04_webmcp-e2e-spec`, `FE_S32_05_register-page-tools`. S32 is added to the stories README and the roadmap's range.
+  - **Not filed as ready work:** the API is early [U], so only the spike can start; the others wait on it.
+- Keys: the story, its four issues, and the `S00` to `S32` range
+- Files: ~9 (docs/stories/, docs/issues/open/, ROADMAP.md, changes/)
+- See: docs/stories/S32-webmcp-page-tools.md, docs/stories/S08-play-sessions.md, docs/stories/S23-retire-the-terminal-app.md
+- Done when: the story and its issues are filed, one file each, with a row in the story.
