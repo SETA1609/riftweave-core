@@ -7366,5 +7366,239 @@
       "error": "choke needs the tight_choke flag"
     },
     "choke": true
+  },
+  {
+    "name": "lobbing arm: Thrown Mastery's +2 adds to a Fire Flask (5 + 2 = 7)",
+    "attacker": {
+      "skill": 72,
+      "roll": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "defender": {
+      "evasion_skill": 25,
+      "armor_dr": 2,
+      "hp": 30,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 5
+    },
+    "grenade": "core:consumable/fire_flask",
+    "delivery": "area",
+    "burst_distance": 0,
+    "expect": {
+      "outcome": "hit",
+      "target": 72,
+      "margin": 32,
+      "evaded": false,
+      "damage": 7,
+      "hp": 23,
+      "effects": [
+        {
+          "effect": "core:effect/burn",
+          "magnitude": 3,
+          "duration": 10
+        }
+      ]
+    },
+    "modifiers": [
+      {
+        "target": "lobbing_arm",
+        "operation": "grant",
+        "value": 1,
+        "source": "feature:lobbing_arm",
+        "origin": "core:origin/trained"
+      },
+      {
+        "target": "throwing_weapons_damage",
+        "operation": "add",
+        "value": 2,
+        "source": "feature:thrown_mastery",
+        "origin": "core:origin/trained"
+      }
+    ]
+  },
+  {
+    "name": "a Fire Flask without Lobbing Arm is unchanged by Thrown Mastery (5)",
+    "attacker": {
+      "skill": 72,
+      "roll": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "defender": {
+      "evasion_skill": 25,
+      "armor_dr": 2,
+      "hp": 30,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 5
+    },
+    "grenade": "core:consumable/fire_flask",
+    "delivery": "area",
+    "burst_distance": 0,
+    "expect": {
+      "outcome": "hit",
+      "target": 72,
+      "margin": 32,
+      "evaded": false,
+      "damage": 5,
+      "hp": 25,
+      "effects": [
+        {
+          "effect": "core:effect/burn",
+          "magnitude": 3,
+          "duration": 10
+        }
+      ]
+    },
+    "modifiers": [
+      {
+        "target": "throwing_weapons_damage",
+        "operation": "add",
+        "value": 2,
+        "source": "feature:thrown_mastery",
+        "origin": "core:origin/trained"
+      }
+    ]
+  },
+  {
+    "name": "windlass draw: a heavy crossbow's damage die steps up one",
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "two_handed"
+      ],
+      "weapon_skill": "crossbows"
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "modifiers": [
+      {
+        "target": "windlass_draw",
+        "operation": "grant",
+        "value": 1,
+        "source": "feature:windlass_draw",
+        "origin": "core:origin/trained"
+      }
+    ],
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 8,
+      "hp": 32,
+      "dice_step": 1
+    }
+  },
+  {
+    "name": "windlass draw does not step a hand crossbow's die",
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "light"
+      ],
+      "weapon_skill": "crossbows"
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "modifiers": [
+      {
+        "target": "windlass_draw",
+        "operation": "grant",
+        "value": 1,
+        "source": "feature:windlass_draw",
+        "origin": "core:origin/trained"
+      }
+    ],
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 8,
+      "hp": 32
+    }
+  },
+  {
+    "name": "a heavy crossbow without windlass draw has no step",
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "loading",
+        "two_handed"
+      ],
+      "weapon_skill": "crossbows"
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "modifiers": [],
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 8,
+      "hp": 32
+    }
   }
 ]
