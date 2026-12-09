@@ -1,0 +1,14 @@
+#### BE_S28_13_condition-duration-on-apply A condition holds its duration from the moment it is applied
+- Status: todo
+- Priority: medium
+- Needs: FE_S28_03_conditions-panel
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the conditions panel should hold everything needed before the status is set: the effect, the duration type, and its count. The core does not let it.
+  - **What exists** [V 2026-12-09, `backend/contract/conditions.json`, `backend/contract/rest.json`, `play-sheet.ts`]: the `conditions` command's apply event is `{ effect }` and nothing else. The duration type is given later, per held condition, to `rest` (`conditions: [{ key, duration }]`, one of `turns`, `uses`, `while_equipped`, `while_applied`, `permanent`), which decides which conditions a rest clears. So the web app keeps a duration select on the Status card, outside the panel that applies the condition, and a condition applied with no choice has none.
+  - **The apply event gains the duration:** `{ effect, duration, count }`, with `duration` one of the five types and `count` for `turns` and `uses` [A]; the held condition keeps both in the actor's state, and `conditions` answers them. Without `duration`, today's behaviour holds (a duration the effect's own data names, else `permanent`) [U].
+  - **`rest` reads the held duration** and takes the caller's `conditions` list only as an override, so a client that sends none clears what the held durations say. The vectors for both commands change in step; the Python reference and the Go core agree.
+  - **Turns left** is part of the held condition's answer (turns only, FE_S25_11), so a page can show "Invisibility, 3 turns" without a second lookup.
+- Keys: `events[].duration` and `events[].count` on `conditions`; a held condition's `duration`, `count`
+- Files: ~14 (docs/core/rest.md, docs/core/modifier.md, backend/contract/conditions.json, backend/contract/rest.json, backend/internal/, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/, frontend/src/api/openapi.d.ts, docs/decisions/BE_S28_13_condition-duration-on-apply.md, changes/BE_S28_13_condition-duration-on-apply.md)
+- See: docs/core/rest.md, backend/contract/conditions.json, docs/issues/done/FE_S28_03_conditions-panel.md
+- Done when: a vector applies a condition with a duration of `turns` and a count, and a rest clears or keeps it by that duration with no `conditions` input; a vector with no `duration` is unchanged; the Python reference and the Go core agree; the tests pass.

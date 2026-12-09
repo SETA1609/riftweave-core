@@ -1,0 +1,15 @@
+#### FE_S28_14_conditions-panel-sets-the-status The conditions panel picks the effect, the duration, and its count, then applies
+- Status: todo
+- Priority: medium
+- Needs: BE_S28_13_condition-duration-on-apply
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the conditions panel should hold everything needed before the status is set, so it selects the duration type and the rest, and the effect list should show the condition's name, not `a → b`.
+  - **What it does today** [V 2026-12-09, `conditions-panel.html`, `conditions-panel.ts`, `play-sheet.html`]: one select of effects, labelled `<effect key> → <condition names>`, and Apply; the duration is a select on the separate Status card, one per held condition, and only a rest reads it.
+  - **The panel before Apply:** the effect (listed by the condition's name in the language, one line each, no key, no arrow), the **duration type** (turns, uses, while equipped, while applied, permanent, each named in the language), and a **count** that shows for `turns` and `uses` only. Apply sends them as one event (BE_S28_13). The held list under it shows the name, the duration, and the turns left.
+  - **The Status card no longer holds a duration select:** it shows each held condition with its duration and turns left, read-only; Rest sends no `conditions` override.
+  - **The effect list's label** is in progress on `FE_S25_14_status-types-and-field-rows` (uncommitted when this was filed) [U]; this issue builds on it and does not redo it.
+  - Turns only (FE_S25_11), no stamina (FE_S25_12), no rule in the page: every number comes from the response. A refusal shows the core's reason.
+- Keys: the conditions panel's duration and count controls
+- Files: ~10 (frontend/src/app/play-sheet/conditions-panel.*, play-sheet.*, the play-sheet locales in en, de, es, frontend/e2e/play-sheet.spec.ts, docs/backend/frontend.md, docs/decisions/FE_S28_14_conditions-panel-sets-the-status.md, changes/FE_S28_14_conditions-panel-sets-the-status.md)
+- See: frontend/src/app/play-sheet/conditions-panel.ts, docs/issues/open/BE_S28_13_condition-duration-on-apply.md, docs/issues/open/FE_S28_09_pass-turn-and-status.md (the status card)
+- Done when: at 1280px and 375px a condition is applied with a chosen duration type and count in one press; the effect list shows only condition names; the Status card shows the duration and turns left and has no select; a rest clears what the held durations say; the Playwright spec is written first and the Vitest and Playwright specs pass over both transports.

@@ -1,0 +1,11 @@
+#### PO_S28_15_file-conditions-panel-issues File the conditions panel issues
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the conditions panel should hold the duration type and the rest before a status is set, and list effects by the condition's name.
+  - **Filed:** `BE_S28_13_condition-duration-on-apply` (the core cannot take a duration on apply today) and `FE_S28_14_conditions-panel-sets-the-status` (S28), with rows in the story.
+- Keys: the two issues and their story rows
+- Files: ~5 (docs/issues/open/, docs/stories/S28-frontend-parity.md, changes/)
+- See: docs/issues/open/BE_S28_13_condition-duration-on-apply.md, docs/issues/open/FE_S28_14_conditions-panel-sets-the-status.md
+- Done when: the two issues are filed, one file each, with a row in the story.
