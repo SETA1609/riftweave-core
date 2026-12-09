@@ -7,7 +7,7 @@ import { Saves, rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import { TextField } from '../ui/text-field';
@@ -75,7 +75,7 @@ export function playersOf(knowledge: readonly KnowledgeMark[]): string[] {
 }
 
 @Component({
-  imports: [Alert, Card, KeyValueList, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-bestiary',
   styleUrl: './bestiary.css',
   templateUrl: './bestiary.html',

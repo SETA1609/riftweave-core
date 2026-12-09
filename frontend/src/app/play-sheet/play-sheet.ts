@@ -8,7 +8,7 @@ import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { POOL_TONE, PoolBar, type PoolTone } from '../ui/pool-bar';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import actions from '../../../../ruleset/data/actions/core.json';
@@ -65,7 +65,7 @@ export function inTurns(answer: unknown): unknown {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',

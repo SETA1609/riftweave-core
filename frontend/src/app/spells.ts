@@ -6,7 +6,7 @@ import { API, type AuthorInput, type AuthorResult } from './api';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
-import { KeyValueList } from './ui/key-value-list';
+import { RecordView } from './ui/record';
 import { NumberField } from './ui/number-field';
 import { SelectField, type Option } from './ui/select-field';
 import { TextField } from './ui/text-field';
@@ -35,7 +35,7 @@ export function authorInput(fields: Record<string, unknown>): AuthorInput {
 const BLANK: SpellRow = { key: 'new_spell', label: 'New Spell', description: '', color: COLORS[0], level: 1, effects: [] };
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-spells',
   styleUrl: './spells.css',
   templateUrl: './spells.html',

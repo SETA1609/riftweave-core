@@ -3,14 +3,14 @@ import { Component, signal } from '@angular/core';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField } from '../ui/select-field';
 import schema from '../../../../ruleset/schemas/schema.json';
 import { Block, plain } from './support';
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, SelectField, TranslatePipe],
   selector: 'rw-phase-block',
   styleUrl: '../attack-panels/panel.css',
   templateUrl: './phase-block.html',

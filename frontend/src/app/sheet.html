@@ -12,7 +12,7 @@
   <rw-alert [message]="error()" />
 </rw-card>
 @if (stats(); as values) {
-  <rw-card [title]="'sheet.derived' | t"><rw-key-value-list [entries]="values" /></rw-card>
+  <rw-card [title]="'sheet.derived' | t"><rw-record [entries]="values" /></rw-card>
 }
 @if (session(); as created) {
   <rw-card [title]="'sheet.stored' | t">
