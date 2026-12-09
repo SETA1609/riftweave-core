@@ -1,5 +1,5 @@
 #### FE_S25_12_drop-stamina-from-the-web-app The web app has no stamina pool, as a table plays turns (frontend)
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: FE_S25_05_creation-flow-page
 - Modified: 2026-12-07

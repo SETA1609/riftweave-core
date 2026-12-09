@@ -215,6 +215,7 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
 - **Signals first.** State, derived values, inputs, outputs, and two-way bindings are signals
   (`signal`, `computed`, `input`, `output`, `model`). RxJS only where signals do not fit: streams,
   cancellation, debouncing, a Realtime or WebSocket feed.
+- **No stamina** (FE_S25_12). A table plays turns, so no page shows or sends `sp` (stamina): the encounter tracks hp, mp, and ap, and `rw-key-value-list` drops `sp` and `stamina` from any answer or stored actor it shows. The core keeps `sp` in `derived` and in a stored actor.
 - **Three files per component.** `name.ts`, `name.html`, `name.css`, joined with `templateUrl` and
   `styleUrl`. No inline `template` or `styles`.
 - **The design guide's look, in our own CSS** (FE_S22_02). No CSS framework, package, CDN, or
