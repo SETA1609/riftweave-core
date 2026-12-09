@@ -1,5 +1,6 @@
 #### BE_S08_27_item-lookup-catalog Look up every item, crafted ones too, and filter by price (backend)
-- Status: review
+- Status: done
+- Merged: #586, 2026-12-09
 - Priority: low
 - Needs: APP-27, BE_S08_10_compendium-catalog-cli
 - Was: split from BE_S08_03_item-lookup-craft-preview (APP-32)
