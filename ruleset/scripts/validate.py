@@ -133,6 +133,7 @@ COLLECTION_CATEGORIES = {
     "natural_weapons": "natural_weapon",
     "monster_templates": "monster_template",
     "skill_groups": "skill_group",
+    "weapon_families": "weapon_family",
     "summon_bonuses": "summon_bonus",
     "maneuvers": "maneuver",
     "stances": "stance",
@@ -2293,7 +2294,13 @@ def collect_weapons():
     return [json.loads(path.read_text())["weapon"] for path in sorted(base_dir.glob("*.json"))]
 
 
-def check_weapon_prerequisites(features, weapons):
+def collect_weapon_families():
+    """The rows of weapon_families/core.json by key."""
+    path = DATA_DIR / "weapon_families" / "core.json"
+    return {row["key"]: row for row in json.loads(path.read_text())["weapon_families"]} if path.exists() else {}
+
+
+def check_weapon_prerequisites(features, weapons, families=None):
     """A held-weapon prerequisite (GD_S17_07) names a skill some weapon uses and properties in
     use: every `with_properties` entry is carried by one weapon of the skill that carries them all,
     and some weapon of the skill carries none of `without_properties`, so the perk can be taken."""
@@ -2302,7 +2309,14 @@ def check_weapon_prerequisites(features, weapons):
         need = (row.get("prerequisite") or {}).get("weapon")
         if not need:
             continue
-        skill, key = need["skill"], row.get("key")
+        key = row.get("key")
+        if "family" in need:
+            named = need["family"].rsplit("/", 1)[-1]
+            if named not in (families or {}):
+                errors.append(f"perk '{key}': needs the weapon family '{named}', which is not defined")
+                continue
+            need = families[named]
+        skill = need["skill"]
         of_skill = [w for w in weapons if w.get("skill") == skill]
         if not of_skill:
             errors.append(f"perk '{key}': needs a weapon of {skill}, which no weapon uses")
@@ -2678,7 +2692,7 @@ def main():
             print(f"       {e}")
         failed += 1
 
-    weapon_errors = check_weapon_prerequisites(feature_rows, collect_weapons())
+    weapon_errors = check_weapon_prerequisites(feature_rows, collect_weapons(), collect_weapon_families())
     if weapon_errors:
         print("  \u2717  held-weapon prerequisites (a weapon property in use)")
         for e in weapon_errors:

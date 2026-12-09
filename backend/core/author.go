@@ -236,7 +236,7 @@ var collectionCategories = map[string]string{
 	"gems": "gem", "monsters": "monster", "summons": "summon", "backgrounds": "background",
 	"recipes": "recipe", "crafted_items": "crafted_item", "origins": "origin", "hazards": "hazard",
 	"checks": "check", "natural_weapons": "natural_weapon", "monster_templates": "monster_template",
-	"skill_groups": "skill_group", "summon_bonuses": "summon_bonus",
+	"skill_groups": "skill_group", "summon_bonuses": "summon_bonus", "weapon_families": "weapon_family",
 }
 
 var refIndexes sync.Map // *data.Ruleset → map[string]bool

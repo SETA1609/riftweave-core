@@ -61,6 +61,7 @@ type unmet struct {
 	Has     *int64   `json:"has,omitempty"`
 	// A weapon requirement: the skill key and the properties the held weapon must and must not carry.
 	Skill   string   `json:"skill,omitempty"`
+	Family  string   `json:"family,omitempty"`
 	With    []string `json:"with_properties,omitempty"`
 	Without []string `json:"without_properties,omitempty"`
 }
@@ -363,8 +364,14 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		}
 	}
 	// The held weapon, by skill and properties (GD_S17_07): no weapon in hand fails the entry.
-	if need.Weapon != nil && !holds(sheet.Weapon, need.Weapon) {
-		failed = append(failed, unmet{Needs: NeedsWeapon, Skill: refKey(need.Weapon.Skill), With: need.Weapon.With, Without: need.Weapon.Without})
+	if need.Weapon != nil {
+		refused, err := weaponUnmet(ruleset, sheet.Weapon, need.Weapon)
+		if err != nil {
+			return perkResult{}, err
+		}
+		if refused != nil {
+			failed = append(failed, *refused)
+		}
 	}
 	// A held perk that excludes this one, or that this one excludes, blocks it: the trip line
 	// blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).
@@ -382,6 +389,25 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		return perkResult{Perk: key, Rank: rank, Unmet: failed}, nil
 	}
 	return perkResult{Taken: true, Perk: key, Rank: rank + 1, Unmet: failed}, nil
+}
+
+// weaponUnmet is the entry a held-weapon requirement fails with, nil when it is met. A family
+// (GD_S17_14) is read as the skill and properties of its row and named in the entry by its key.
+func weaponUnmet(ruleset *data.Ruleset, held *actor.Weapon, need *data.WeaponRequirement) (*unmet, error) {
+	if need.Family == "" {
+		if holds(held, need) {
+			return nil, nil
+		}
+		return &unmet{Needs: NeedsWeapon, Skill: refKey(need.Skill), With: need.With, Without: need.Without}, nil
+	}
+	family, err := ruleset.WeaponFamilies.Require("weapon family", need.Family)
+	if err != nil {
+		return nil, err
+	}
+	if holds(held, &data.WeaponRequirement{Skill: family.Skill, With: family.With, Without: family.Without}) {
+		return nil, nil
+	}
+	return &unmet{Needs: NeedsWeapon, Family: refKey(need.Family)}, nil
 }
 
 // holds reports whether the weapon in hand meets a weapon requirement: its skill, every property

@@ -71,7 +71,7 @@ class TestWeaponPrerequisiteCheck(unittest.TestCase):
         self.assertEqual(len(validate.check_weapon_prerequisites(rows, [LONGBOW])), 1)
 
     def test_the_real_data_passes(self):
-        self.assertEqual(validate.check_weapon_prerequisites(features(), validate.collect_weapons()), [])
+        self.assertEqual(validate.check_weapon_prerequisites(features(), validate.collect_weapons(), validate.collect_weapon_families()), [])
 
 
 class TestBowLines(unittest.TestCase):

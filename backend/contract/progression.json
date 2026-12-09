@@ -202,6 +202,10 @@
               "type": "string",
               "description": "A weapon requirement: the skill key of the weapon the perk needs."
             },
+            "family": {
+              "type": "string",
+              "description": "A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families)."
+            },
             "with_properties": {
               "type": "array",
               "items": { "type": "string" },

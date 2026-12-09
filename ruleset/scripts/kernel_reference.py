@@ -1504,6 +1504,12 @@ def point_buy(creation, attributes):
     return {"spent": spent, "left": points - spent}
 
 
+def weapon_family(ref):
+    """The row of a weapon family ref (weapon_families/core.json): its skill and properties."""
+    rows = {f"core:weapon_family/{row['key']}": row for row in load_data("weapon_families/core.json")["weapon_families"]}
+    return rows[ref]
+
+
 def take_perk(actor, held, key):
     """One perk checked against a sheet (docs/core/progression.md, rule 5): rank, level,
     attributes, skills, and perks, in that order; the next rank is taken only when none fails."""
@@ -1546,8 +1552,10 @@ def take_perk(actor, held, key):
                 entry.update({"min": wanted, "has": has})
             unmet.append(entry)
     # The held weapon, by skill and properties (GD_S17_07): no weapon in hand fails the entry.
-    wanted = need.get("weapon")
-    if wanted:
+    named = need.get("weapon")
+    if named:
+        # A family (GD_S17_14) is read as the skill and properties of its row.
+        wanted = named if "family" not in named else weapon_family(named["family"])
         held_weapon = actor.get("weapon") or {}
         carried = set(held_weapon.get("properties", []))
         fits = (
@@ -1556,8 +1564,11 @@ def take_perk(actor, held, key):
             and not set(wanted.get("without_properties", [])) & carried
         )
         if not fits:
-            entry = {"needs": "weapon", "skill": wanted["skill"].rsplit("/", 1)[-1]}
-            entry.update({name: wanted[name] for name in ("with_properties", "without_properties") if name in wanted})
+            if "family" in named:
+                entry = {"needs": "weapon", "family": named["family"].rsplit("/", 1)[-1]}
+            else:
+                entry = {"needs": "weapon", "skill": wanted["skill"].rsplit("/", 1)[-1]}
+                entry.update({name: wanted[name] for name in ("with_properties", "without_properties") if name in wanted})
             unmet.append(entry)
     # A held perk that excludes this one, or that this one excludes, blocks it: the trip line
     # blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).
