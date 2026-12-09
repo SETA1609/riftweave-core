@@ -21,6 +21,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S22_09_print-layouts-design` | FE | Ink-light A4 print for the sheet and the stat block | — | FE_S09_04_print-character-page, FE_S09_08_custom-monster-page, FE_S22_02_design-tokens-and-fonts |
 | `FE_S22_10_equal-size-panels` | FE | Panels of one size: the play sheet's cards fill columns, with a cap per row | — | FE_S22_02_design-tokens-and-fonts |
 | `PO_S22_10_file-equal-size-panels` | PO | File the equal-size panels issue | — | — |
+| `FE_S22_11_wuxing-words-in-the-module` | FE | Every wuxing word and screen part in the module folder, loaded only when the module is on | — | FE_S22_03_color-and-phase-badges |
 | `PO_S22_11_equal-size-choice-cards` | PO | Add the creation flow's cards to the equal-size panels issue | — | — |
+| `PO_S22_12_file-wuxing-words-in-the-module` | PO | File the wuxing words issue | — | — |
 
 **Done when:** every issue above is done; the app renders in the guide's look in dark and light mode with the network off; the sheet, spell editor, and bestiary follow their mockups' layout at 1280px and 375px; the sheet and a monster print on one A4 page each.
