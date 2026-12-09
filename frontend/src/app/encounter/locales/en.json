@@ -25,6 +25,6 @@
   "start_combat": "first turn: the partial AP pool",
   "end_turn": "End turn",
   "hp": "HP",
-  "sp": "SP",
-  "mp": "MP"
+  "mp": "MP",
+  "ap": "AP"
 }

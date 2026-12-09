@@ -13,7 +13,7 @@ declare const RIFTWEAVE_RULES_VERSION: string;
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
-import { KeyValueList } from './ui/key-value-list';
+import { KeyValueList, withoutStamina } from './ui/key-value-list';
 import { NumberField } from './ui/number-field';
 import { I18n } from './i18n';
 import de from '../locales/sheet/de.json';
@@ -40,6 +40,8 @@ export class Sheet {
   readonly keys = KEYS;
   readonly attributes = signal<Attributes>({ str: 6, per: 5, end: 6, int: 5, wil: 4, agi: 5, cha: 4, lck: 5 });
   readonly level = signal(1);
+  /** The stored actor as a table sees it, without stamina (FE_S25_12). */
+  readonly withoutStamina = withoutStamina;
   /** The form as it was when the page opened or a character was last created from it. */
   private readonly kept = signal(JSON.stringify([this.attributes(), this.level()]));
   /** Whether the form holds edits no character was created from (unsaved-work-guard.ts). */

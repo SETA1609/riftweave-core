@@ -30,8 +30,8 @@
         <th scope="col">{{ 'encounter.lck' | t }}</th>
         <th scope="col">{{ 'encounter.surprise' | t }}</th>
         <th scope="col">{{ 'encounter.hp' | t }}</th>
-        <th scope="col">{{ 'encounter.sp' | t }}</th>
         <th scope="col">{{ 'encounter.mp' | t }}</th>
+        <th scope="col">{{ 'encounter.ap' | t }}</th>
         @if (!started()) {
           <th scope="col"><span class="visually-hidden">{{ 'encounter.remove' | t }}</span></th>
         }
@@ -46,8 +46,8 @@
           <td>{{ combatant.lck }}</td>
           <td><input type="checkbox" [attr.aria-label]="('encounter.surprise' | t) + ' ' + combatant.id" [checked]="combatant.surprise" [disabled]="started()" (change)="update(combatant.id, 'surprise', $any($event.target).checked)" /></td>
           <td><input class="form-control pool" type="number" [attr.aria-label]="('encounter.hp' | t) + ' ' + combatant.id" [value]="combatant.hp" (input)="update(combatant.id, 'hp', +$any($event.target).value)" /></td>
-          <td><input class="form-control pool" type="number" [attr.aria-label]="('encounter.sp' | t) + ' ' + combatant.id" [value]="combatant.sp" (input)="update(combatant.id, 'sp', +$any($event.target).value)" /></td>
           <td><input class="form-control pool" type="number" [attr.aria-label]="('encounter.mp' | t) + ' ' + combatant.id" [value]="combatant.mp" (input)="update(combatant.id, 'mp', +$any($event.target).value)" /></td>
+          <td><input class="form-control pool" type="number" [attr.aria-label]="('encounter.ap' | t) + ' ' + combatant.id" [value]="combatant.ap" (input)="update(combatant.id, 'ap', +$any($event.target).value)" /></td>
           @if (!started()) {
             <td><button type="button" class="btn btn-outline btn-sm" (click)="remove(combatant.id)">{{ 'encounter.remove' | t }}</button></td>
           }
