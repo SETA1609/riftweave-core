@@ -1,5 +1,6 @@
 #### PO_S17_02_file-weapon-family-issues File the weapon family, ammunition type, and damage-type triangle issues
-- Status: review
+- Status: done
+- Merged: #573, 2026-12-09
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
