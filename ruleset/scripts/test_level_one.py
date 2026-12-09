@@ -144,5 +144,24 @@ class TestTheReport(unittest.TestCase):
         self.assertIn("70%", table)
 
 
+BINARY = _SCRIPTS.parent.parent / "cache" / "riftweave"
+
+
+@unittest.skipUnless(BINARY.exists(), "build the agent CLI first: (cd backend && go build -o ../cache/riftweave ./cmd/riftweave)")
+class TestThroughTheAgentCli(unittest.TestCase):
+    def test_a_rerun_with_the_same_seed_writes_the_same_session_and_it_replays(self):
+        import tempfile
+
+        import playtest_driver
+
+        cli = playtest_driver.Binary(BINARY)
+        with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+            _, replays, _ = level_one.run(cli, first, "test", 2, only=["fencer"])
+            level_one.run(cli, second, "test", 2, only=["fencer"])
+            self.assertTrue(all(replays.values()) and replays)
+            for name in ("fencer_bandit.json", "fencer_skeleton.json"):
+                self.assertEqual((Path(first) / "level-one" / name).read_text(), (Path(second) / "level-one" / name).read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

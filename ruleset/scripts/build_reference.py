@@ -38,9 +38,10 @@ def attributes_after_creation(build, features=None):
     return attributes
 
 
-def play(build):
-    """Play the build to max_level. Returns (problems, sheet): every rule it breaks, in order, and
-    the sheet at the last level (level, attributes, skills, perks held)."""
+def play(build, until=None):
+    """Play the build to max_level, or to level `until` (QA_S01_05 stops at level 1). Returns
+    (problems, sheet): every rule it breaks, in order, and the sheet at the last level (level,
+    attributes, skills, perks held)."""
     features = _rows("features/core.json", "features")
     rules = json.loads((DATA / "progression/core.json").read_text())["progression"]
     tag_skills = rules["tag_skills"]
@@ -91,7 +92,8 @@ def play(build):
             sheet["skills"][skill] = value
         return points
 
-    for level in range(rules["start_level"], rules["max_level"] + 1):
+    last = until or rules["max_level"]
+    for level in range(rules["start_level"], last + 1):
         sheet["level"] = level
         points = kernel_reference.evaluate_formula(rules["skill_points"], attributes, {"luck_roll": 0})
         points = kernel_reference.apply_modifiers(points, on("skill_point_pool"))
@@ -111,7 +113,7 @@ def play(build):
             problems.append(f"level {level}: {_key(ref)} unmet {taken['unmet']}")
         else:
             held[_key(ref)] = taken["rank"]
-    extra = sorted(set(build["perks_by_level"]) - {str(n) for n in range(rules["start_level"] + 1, rules["max_level"] + 1)})
+    extra = [] if until else sorted(set(build["perks_by_level"]) - {str(n) for n in range(rules["start_level"] + 1, rules["max_level"] + 1)})
     if extra:
         problems.append(f"perks_by_level names levels that grant no perk: {extra}")
     sheet["perks"] = held
