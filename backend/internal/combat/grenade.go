@@ -4,10 +4,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
+	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
 )
 
 // grenadeType is the item type of a grenade, and areaDelivery the only delivery it has.
@@ -15,6 +17,13 @@ const (
 	grenadeType  = "grenade"
 	areaDelivery = "area"
 	outside      = "outside"
+)
+
+// The flag that lets thrown damage perks add to a grenade, and the modifier target they add on
+// (Lobbing Arm, GD_S17_09).
+const (
+	flagLobbingArm     = "lobbing_arm"
+	targetThrownDamage = "throwing_weapons_damage"
 )
 
 // throwGrenade is a grenade thrown as an area attack (docs/core/combat.md#grenades): its own dice
@@ -52,8 +61,17 @@ func throwGrenade(ruleset *data.Ruleset, input Input) (Result, error) {
 	if input.BurstDistance > item.Consumable.Radius {
 		return Result{Outcome: outside, HitPoints: input.Defender.HitPoints, Effects: &none}, nil
 	}
+	lobbed, err := lobbedDamage(ruleset, input.Modifiers)
+	if err != nil {
+		return Result{}, err
+	}
+	// The thrown damage perks act on the damage here, not on the attack roll.
+	input.Modifiers = slices.DeleteFunc(slices.Clone(input.Modifiers), func(m modifier.Modifier) bool {
+		return m.Target == flagLobbingArm || m.Target == targetThrownDamage
+	})
 	input.Grenade, input.BurstDistance = "", 0
 	input.Delivery, input.Damage.Type = areaDelivery, dealt.Type
+	input.Damage.Roll += lobbed
 	result, err := strike(ruleset, input)
 	if err != nil {
 		return Result{}, err
@@ -71,6 +89,15 @@ func throwGrenade(ruleset *data.Ruleset, input Input) (Result, error) {
 		result.Effects = &riders
 	}
 	return result, nil
+}
+
+// lobbedDamage is Lobbing Arm (GD_S17_09): with the flag, the actor's thrown damage perks add to
+// every grenade's damage, the one place a grenade's fixed damage moves.
+func lobbedDamage(ruleset *data.Ruleset, modifiers []modifier.Modifier) (int64, error) {
+	if !slices.Contains(modifier.Flags(modifiers, 0, nil), flagLobbingArm) {
+		return 0, nil
+	}
+	return modifier.Value(0, modifier.Target(modifiers, targetThrownDamage), ruleset.Origins, 0, nil)
 }
 
 // appliedEffectJSON writes a consumable's applied effect as the data file has it.

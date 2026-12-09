@@ -37,6 +37,8 @@ type Attacker struct {
 	Maneuvers []string `json:"maneuvers"`
 	// RangeNormal is the ranged weapon's range_normal, which Held Breath reads; nil when not given.
 	RangeNormal *int64 `json:"range_normal"`
+	// WeaponSkill is the carried weapon's skill key, which Windlass Draw reads with its properties.
+	WeaponSkill string `json:"weapon_skill"`
 }
 
 // Defender is who takes the attack.
@@ -148,9 +150,11 @@ type Result struct {
 	HitPoints   int64 `json:"hp"`
 	// Counter is a riposte: a dodge's evade in the window lets the defender attack back.
 	Counter bool `json:"counter"`
-	// Cone is a scatter shot's cone length, and DiceBonus the damage dice a choked shot adds.
+	// Cone is a scatter shot's cone length, DiceBonus the damage dice a choked shot adds, and
+	// DiceStep the steps a heavy crossbow's die goes up the dice ladder (Windlass Draw).
 	Cone      *int64 `json:"cone,omitempty"`
 	DiceBonus *int64 `json:"dice_bonus,omitempty"`
+	DiceStep  *int64 `json:"dice_step,omitempty"`
 	// StaggerAP is Bulwark: AP the attacker loses on their next turn.
 	StaggerAP int64 `json:"stagger_ap"`
 	// Riders are the called shot's riders on a hit, and empty on a miss or an evade. Without
@@ -425,9 +429,39 @@ const (
 	propertyLoading    = "loading"
 )
 
-// Run is one attack. With the ammunition input, a weapon that fires or throws spends one round,
-// and a loading weapon must hold one (docs/core/combat.md#ammunition).
+// The flag that steps a die, the family whose die it steps, and the skill ref's prefix
+// (Windlass Draw, GD_S17_09).
+const (
+	flagWindlassDraw  = "windlass_draw"
+	familyWindlass    = "core:weapon_family/heavy_crossbow"
+	skillPrefix       = "core:skill/"
+	windlassDiceSteps = 1
+)
+
+// Run is one attack, and Windlass Draw's die step when the weapon is a heavy crossbow. A grenade
+// rolls its own dice and a scatter weapon takes no step, as in kernel_reference.run_combat.
 func Run(ruleset *data.Ruleset, input Input) (Result, error) {
+	result, err := attack(ruleset, input)
+	if err != nil || input.Grenade != "" || slices.Contains(input.Attacker.WeaponProperties, propertyScatter) {
+		return result, err
+	}
+	if input.Attacker.WeaponSkill == "" || !slices.Contains(modifier.Flags(input.Modifiers, 0, nil), flagWindlassDraw) {
+		return result, nil
+	}
+	family, err := ruleset.WeaponFamilies.Require("weapon family", familyWindlass)
+	if err != nil {
+		return Result{}, err
+	}
+	if family.Fits(skillPrefix+input.Attacker.WeaponSkill, input.Attacker.WeaponProperties) {
+		var steps int64 = windlassDiceSteps
+		result.DiceStep = &steps
+	}
+	return result, nil
+}
+
+// attack is one attack. With the ammunition input, a weapon that fires or throws spends one round,
+// and a loading weapon must hold one (docs/core/combat.md#ammunition).
+func attack(ruleset *data.Ruleset, input Input) (Result, error) {
 	if input.Grenade != "" {
 		if input.Round != "" {
 			return Result{}, errors.New("a grenade is thrown, not fired with a round")

@@ -3,6 +3,8 @@
   "weapon_families": [
     { "key": "pistol", "label": "Pistol", "description": "A gun small enough to fire in one hand: the light guns.", "skill": "core:skill/guns", "allow_properties": ["light"] },
     { "key": "long_gun", "label": "Long gun", "description": "A two-handed gun that fires a single ball: the arquebus.", "skill": "core:skill/guns", "allow_properties": ["two_handed"], "deny_properties": ["scatter"] },
-    { "key": "blunderbuss", "label": "Blunderbuss", "description": "A two-handed gun that throws a cone of shot.", "skill": "core:skill/guns", "allow_properties": ["scatter"] }
+    { "key": "blunderbuss", "label": "Blunderbuss", "description": "A two-handed gun that throws a cone of shot.", "skill": "core:skill/guns", "allow_properties": ["scatter"] },
+    { "key": "hand_crossbow", "label": "Hand crossbow", "description": "A crossbow small enough to shoot in one hand, cocked by a lever.", "skill": "core:skill/crossbows", "allow_properties": ["light"] },
+    { "key": "heavy_crossbow", "label": "Heavy crossbow", "description": "A two-handed crossbow: the crossbow, the light crossbow, and the repeating crossbow.", "skill": "core:skill/crossbows", "allow_properties": ["two_handed"] }
   ]
 }

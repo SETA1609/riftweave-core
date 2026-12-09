@@ -886,6 +886,18 @@ type WeaponFamily struct {
 	Deny  []string `json:"deny_properties"`
 }
 
+// Fits reports whether a weapon of this skill (a core:skill ref) and these properties is in the
+// family: the skill, every allowed property, and none denied.
+func (family *WeaponFamily) Fits(skill string, properties []string) bool {
+	return skill == family.Skill && containsAll(properties, family.Allow) && !slices.ContainsFunc(family.Deny, func(denied string) bool {
+		return slices.Contains(properties, denied)
+	})
+}
+
+func containsAll(have, wanted []string) bool {
+	return !slices.ContainsFunc(wanted, func(property string) bool { return !slices.Contains(have, property) })
+}
+
 // PerkRequirement is a prerequisite perk { perk, rank }: held at that rank or above, 1 when the
 // rank is left out (M3-14; one shape, M5-70).
 type PerkRequirement struct {

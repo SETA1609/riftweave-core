@@ -138,6 +138,21 @@
       "command": "overwatch",
       "hold": true,
       "effects": []
+    },
+    {
+      "key": "knife_fan",
+      "label": "Knife Fan",
+      "description": "You fan three blades from your fingers at three targets standing close together: one more AP, three light thrown weapons spent, a strike each at a harder roll.",
+      "modifies": "attack",
+      "ap": 1,
+      "attack": -20,
+      "ranges": ["ranged"],
+      "command": "attack_sequence",
+      "strikes": 3,
+      "rounds": 3,
+      "loadouts": ["light_thrown"],
+      "weapon_properties": ["light", "thrown"],
+      "effects": []
     }
   ]
 }

@@ -620,6 +620,19 @@ GRENADE_PREFIX = "core:consumable/"
 GRENADE_ALONE = "a grenade is thrown without a maneuver, a called shot, or ammunition"
 
 
+FLAG_LOBBING_ARM = "lobbing_arm"
+TARGET_THROWN_DAMAGE = "throwing_weapons_damage"
+
+
+def lobbed_damage(vector):
+    """Lobbing Arm (GD_S17_09): with the flag, the actor's thrown damage perks add to every grenade's
+    damage, the one place a grenade's fixed damage moves (docs/core/combat.md#grenades)."""
+    modifiers = vector.get("modifiers", [])
+    if FLAG_LOBBING_ARM not in granted_flags(modifiers):
+        return 0
+    return apply_modifiers(0, [m for m in modifiers if m["target"] == TARGET_THROWN_DAMAGE])
+
+
 def throw_grenade(vector):
     """A grenade thrown as an area attack (docs/core/combat.md#grenades): its own dice and damage
     type with no ability added, nothing past its radius, and its riders on a hit that is not
@@ -651,7 +664,9 @@ def throw_grenade(vector):
             "counter": False, "stagger_ap": 0, "damage": 0, "hp": vector["defender"]["hp"], "effects": [],
         }
     thrown = {key: value for key, value in vector.items() if key not in ("grenade", "burst_distance")}
-    thrown = {**thrown, "delivery": "area", "damage": {**damage, "type": dealt["type"]}}
+    # The thrown damage perks act on the damage here, not on the attack roll.
+    own = [m for m in vector.get("modifiers", []) if m["target"] not in (FLAG_LOBBING_ARM, TARGET_THROWN_DAMAGE)]
+    thrown = {**thrown, "delivery": "area", "modifiers": own, "damage": {**damage, "roll": damage["roll"] + lobbed_damage(vector), "type": dealt["type"]}}
     result = strike(thrown)
     if "error" in result:
         return result
@@ -689,11 +704,29 @@ def with_scatter(vector):
     return {**vector, "delivery": "area"}, None, {"cone": length}
 
 
+FLAG_WINDLASS_DRAW = "windlass_draw"
+FAMILY_WINDLASS = "core:weapon_family/heavy_crossbow"
+SKILL_PREFIX = "core:skill/"
+
+
+def stepped_die(vector):
+    """Windlass Draw (GD_S17_09): the damage die steps up one on the dice ladder (combat/dice_ladder.json)
+    with the flag and a weapon of the heavy crossbow family, and the caller rolls the die. Returns the
+    steps, or None."""
+    attacker = vector["attacker"]
+    held = attacker.get("weapon_skill")
+    if held is None or FLAG_WINDLASS_DRAW not in granted_flags(vector.get("modifiers", [])):
+        return None
+    return 1 if weapon_fits(weapon_family(FAMILY_WINDLASS), SKILL_PREFIX + held, attacker.get("weapon_properties", [])) else None
+
+
 def run_combat(vector):
     """One attack (docs/core/combat.md). A scatter weapon fires a cone (docs/core/combat.md#scatter-weapons)."""
     scattered = with_scatter(vector)
     if scattered is None:
-        return fire(vector)
+        result = fire(vector)
+        steps = None if "error" in result or "grenade" in vector else stepped_die(vector)
+        return result if steps is None else {**result, "dice_step": steps}
     shot, early, extra = scattered
     if early is not None:
         return early
@@ -1510,6 +1543,13 @@ def weapon_family(ref):
     return rows[ref]
 
 
+def weapon_fits(wanted, skill, properties):
+    """Whether a weapon of this skill (a core:skill ref) and these properties meets a weapon
+    requirement or a family row: the skill, every allowed property, and none denied."""
+    carried = set(properties)
+    return skill == wanted["skill"] and set(wanted.get("allow_properties", [])) <= carried and not set(wanted.get("deny_properties", [])) & carried
+
+
 def take_perk(actor, held, key):
     """One perk checked against a sheet (docs/core/progression.md, rule 5): rank, level,
     attributes, skills, and perks, in that order; the next rank is taken only when none fails."""
@@ -1557,13 +1597,7 @@ def take_perk(actor, held, key):
         # A family (GD_S17_14) is read as the skill and properties of its row.
         wanted = named if "family" not in named else weapon_family(named["family"])
         held_weapon = actor.get("weapon") or {}
-        carried = set(held_weapon.get("properties", []))
-        fits = (
-            held_weapon.get("skill") == wanted["skill"]
-            and set(wanted.get("allow_properties", [])) <= carried
-            and not set(wanted.get("deny_properties", [])) & carried
-        )
-        if not fits:
+        if not weapon_fits(wanted, held_weapon.get("skill"), held_weapon.get("properties", [])):
             if "family" in named:
                 entry = {"needs": "weapon", "family": named["family"].rsplit("/", 1)[-1]}
             else:

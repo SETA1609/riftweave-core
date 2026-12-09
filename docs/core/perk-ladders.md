@@ -11,7 +11,7 @@ arrow runs from a prerequisite perk to the perk that needs it, labelled with the
 when more than 1. A rounded box is a prerequisite from another category. A ladder that stops
 early, or a perk nothing leads to, shows at a glance.
 
-172 perks: 91 on a ladder, 81 with no perk before or after them.
+185 perks: 100 on a ladder, 85 with no perk before or after them.
 
 ## Combat
 
@@ -68,6 +68,15 @@ graph LR
   unarmored_grace["Unarmored Grace (ranks 4)<br/>evasion 30 · AGI 6"]
   flowing_step["Flowing Step<br/>Lv 12"]
   riposte["Riposte<br/>Lv 12 · evasion 60 · AGI 7"]
+  lever_cock["Lever Cock<br/>Lv 4 · crossbows 30"]
+  bolt_and_board["Bolt and Board<br/>Lv 16"]
+  windlass_draw["Windlass Draw<br/>Lv 6 · crossbows 40 · STR 6"]
+  wide_burst["Wide Burst<br/>Lv 14"]
+  hand_to_throw["Hand to Throw<br/>Lv 4 · throwing_weapons 30 · AGI 6"]
+  knife_fan["Knife Fan<br/>Lv 8"]
+  skipping_edge["Skipping Edge<br/>Lv 14"]
+  lobbing_arm["Lobbing Arm<br/>Lv 6 · throwing_weapons 40"]
+  short_fuse["Short Fuse (ranks 2)<br/>Lv 10"]
   low_sweep --> hooking_blows
   bind_and_wrench --> wrenching_blows
   full_draw --> arrow_storm
@@ -100,6 +109,11 @@ graph LR
   sidestep --> armored_evasion
   unarmored_grace -- rank 2 --> flowing_step
   armored_evasion --> riposte
+  lever_cock --> bolt_and_board
+  windlass_draw --> wide_burst
+  hand_to_throw --> knife_fan
+  knife_fan --> skipping_edge
+  lobbing_arm --> short_fuse
 ```
 
 ## General
@@ -280,3 +294,7 @@ attributes, and level only.
 | Boss Strike | combat | shields 30 · STR 5 |
 | Drilled Hands | combat | AGI 5 |
 | Watchful Blade | combat | Lv 6 · AGI 7 |
+| Shield Rest | combat | Lv 10 · shields 40 |
+| Quarrel Through Mail | combat | Lv 10 · crossbows 60 |
+| Magazine Drill | combat | Lv 12 · crossbows 50 |
+| Long Throw | combat | Lv 18 · PER 7 |

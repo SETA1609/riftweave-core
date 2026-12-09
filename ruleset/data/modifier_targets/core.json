@@ -105,7 +105,7 @@
     {"key": "swap_cost", "label": "Swap Cost", "kind": "number", "description": "AP added to the cost of swapping weapons; swapping has no action row yet.", "pending": true},
     {"key": "tag_skills", "label": "Tag Skills", "kind": "number", "description": "Tag skills added at character creation.", "pending": true},
     {"key": "thrall_limit", "label": "Thrall Limit", "kind": "number", "description": "Thralls added to how many the actor can hold.", "pending": true},
-    {"key": "throwing_weapons_damage", "label": "Thrown Damage", "kind": "number", "description": "Points of damage added to the actor's thrown weapons.", "pending": true},
+    {"key": "throwing_weapons_damage", "label": "Thrown Damage", "kind": "number", "description": "Points of damage added to the actor's thrown weapons, and, with the lobbing_arm flag, to every grenade's damage (Thrown Mastery, Lobbing Arm)."},
     {"key": "trap_detect", "label": "Trap Detection", "kind": "number", "description": "Points on checks to detect traps.", "pending": true},
     {"key": "two_weapon_evasion_band", "label": "Two-Weapon Evasion Band", "kind": "number", "description": "Points added to the evasion band while the defender holds a weapon in each hand (docs/core/combat.md#attacks-by-loadout)."},
     {"key": "evasion_band", "label": "Evasion Band", "kind": "number", "description": "Points added to the defender's evasion band, after the dodge stance doubles it (forward and low guard, long guard; docs/core/combat.md#fighting-stances)."},
@@ -154,6 +154,21 @@
     {"key": "scatter_cone_length", "label": "Scatter Cone Length", "kind": "number", "description": "Units added to a scatter weapon's cone (Wide Mouth: 1; docs/core/combat.md#scatter-weapons)."},
     {"key": "scatter_burst_reach", "label": "Scatter Burst Reach", "kind": "number", "description": "Units past the cone an elemental scatter charge's burst covers (Breach Load).", "pending": true},
     {"key": "bullet_burst_radius", "label": "Bullet Burst Radius", "kind": "number", "description": "Units added to an elemental bullet's burst radius (Hot Loads).", "pending": true},
-    {"key": "long_gun_held_breath_crit_window", "label": "Long Gun Held Breath Crit Window", "kind": "number", "description": "Points added to Held Breath's crit window with a long gun (Still Hunter).", "pending": true}
+    {"key": "long_gun_held_breath_crit_window", "label": "Long Gun Held Breath Crit Window", "kind": "number", "description": "Points added to Held Breath's crit window with a long gun (Still Hunter).", "pending": true},
+    {"key": "hand_crossbow_free_reload", "label": "Hand Crossbow Free Reload", "kind": "flag", "description": "Once a turn, reloading a hand crossbow costs no AP (Lever Cock).", "pending": true},
+    {"key": "hand_crossbow_still_attack", "label": "Hand Crossbow Still Attack", "kind": "number", "description": "Points on a hand crossbow shot made with a shield and no move this turn (Shield Rest).", "pending": true},
+    {"key": "hand_crossbow_after_block_ap", "label": "Hand Crossbow After-Block AP", "kind": "number", "description": "AP added to the next hand crossbow shot this turn after a block in the block band: -1 makes it 1 AP less (Bolt and Board).", "pending": true},
+    {"key": "windlass_draw", "label": "Windlass Draw", "kind": "flag", "description": "A heavy crossbow's damage die is one step up the dice ladder (combat/dice_ladder.json): the result's dice_step is 1, and the caller rolls the die (docs/modules/weapons.md#crossbow-and-thrown-lines-gd_s17_09)."},
+    {"key": "crossbow_armor_ignore", "label": "Crossbow Armor Ignore", "kind": "number", "description": "Percent of the target's armor DR a heavy crossbow bolt ignores (Quarrel Through Mail: 25, 50, 75).", "pending": true},
+    {"key": "crossbow_burst_radius", "label": "Crossbow Burst Radius", "kind": "number", "description": "Units added to an elemental crossbow bolt's burst radius (Wide Burst).", "pending": true},
+    {"key": "repeating_magazine", "label": "Repeating Magazine", "kind": "number", "description": "Bolts added to a repeating crossbow's magazine (Magazine Drill).", "pending": true},
+    {"key": "pinning_fire_rounds", "label": "Pinning Fire Rounds", "kind": "number", "description": "Rounds added to what Pinning Fire spends with a repeating crossbow: -1 makes 3 into 2 (Magazine Drill).", "pending": true},
+    {"key": "thrown_draw_free", "label": "Thrown Draw Free", "kind": "flag", "description": "Drawing a thrown weapon is part of the throw (Hand to Throw).", "pending": true},
+    {"key": "thrown_carry_reach", "label": "Thrown Carry Reach", "kind": "number", "description": "Units within which a thrown weapon that drops its target carries on to another foe (Skipping Edge).", "pending": true},
+    {"key": "thrown_carry_attack", "label": "Thrown Carry Attack", "kind": "number", "description": "Points on the attack of a thrown weapon carried on to another foe (Skipping Edge).", "pending": true},
+    {"key": "lobbing_arm", "label": "Lobbing Arm", "kind": "flag", "description": "Every grenade's damage gains the actor's throwing_weapons_damage (docs/core/combat.md#grenades)."},
+    {"key": "grenade_range", "label": "Grenade Range", "kind": "number", "description": "Multiplier on a grenade's range: 1.5 is half again as long (Lobbing Arm).", "pending": true},
+    {"key": "grenade_area_roll", "label": "Grenade Area Roll", "kind": "number", "description": "Points on the area roll made against the actor's grenades: -10 and -20 (Short Fuse).", "pending": true},
+    {"key": "thrown_range_penalty", "label": "Thrown Range Penalty", "kind": "number", "description": "Multiplier on the range penalties of thrown weapons and grenades: 0.5 halves them (Long Throw).", "pending": true}
   ]
 }

@@ -10,7 +10,7 @@ internal/casting/casting.go Run 2
 internal/casting/casting.go rollSave 1
 internal/catalog/catalog.go collectionOf 1
 internal/catalog/catalog.go resolver.resolve 2
-internal/combat/combat.go Run 1
+internal/combat/combat.go attack 1
 internal/combat/combat.go bands 5
 internal/combat/combat.go landedWeaponEffects 1
 internal/combat/combat.go maneuverCost 2
