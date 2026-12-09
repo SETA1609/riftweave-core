@@ -1,0 +1,15 @@
+#### FE_S22_11_wuxing-words-in-the-module Every wuxing word and screen part lives in the wuxing module folder and loads only when the module is on
+- Status: todo
+- Priority: low
+- Needs: FE_S22_03_color-and-phase-badges
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: wuxing labels must be off when the module is not loaded, and live in an expanded module for the frontend, so nothing of it loads unless it is activated. FE_S22_03 moved the phase badge, the phase matrix, and the phase words into `frontend/src/app/modules/wuxing/`, the words as their own `wuxing` locale area registered when a badge first shows. This issue moves the rest.
+  - **What is still outside** [V 2026-12-09, `combat-support/phase-block.*`, `combat-support/locales`, `bestiary/bestiary.html`, `bestiary/locales`]: the combat-support phase block (hidden when `wuxing` is off, but its code and words are in the combat-support bundle and area); the bestiary's phase column and phase filter, which show whenever the module is off or on.
+  - **Move** `phase-block` and its words into `modules/wuxing/`; the combat-support page shows it under `*rwIfModule="'wuxing'"` instead of its own module list, and its words register with the block.
+  - **Gate** the bestiary's phase column and filter under `*rwIfModule="'wuxing'"`; their words come from the `wuxing` area. A monster's `phase` stays in the data and in a row's detail, which is core data; only the wuxing presentation is gated [A].
+  - **Load lazily:** the consumers wrap the module's components in `@defer`, so the module's code is a separate chunk fetched only when the module is on. A build check names the chunk and fails if the main bundle holds a wuxing component [A].
+  - **One rule for later modules:** a module's screen parts and words live in `modules/<id>/`, and a page shows them through `*rwIfModule`; the frontend doc says so.
+- Keys: `modules/wuxing/`, `*rwIfModule`, `@defer`
+- Files: ~12 (frontend/src/app/modules/wuxing/, frontend/src/app/combat-support/, frontend/src/app/bestiary/, frontend/e2e/, docs/backend/frontend.md, docs/decisions/FE_S22_11_wuxing-words-in-the-module.md, changes/FE_S22_11_wuxing-words-in-the-module.md)
+- See: frontend/src/app/modules/wuxing/phase-badge.md, docs/design/README.md#module-blocks, docs/issues/open/FE_S22_03_color-and-phase-badges.md
+- Done when: with `wuxing` off, no phase word, column, filter, or block shows, and the network log loads no wuxing chunk; with it on they show and follow a language switch; turning it on or off needs no reload; the Playwright spec drives both states at 1280px and 375px; the Vitest specs pass.
