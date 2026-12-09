@@ -90,7 +90,7 @@ function literals(template: string): string[] {
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/\{\{[\s\S]*?\}\}/g, ' ')
     .replace(/<[^>]*>/g, ' ')
-    .replace(/@(else if|if|else|for|switch|case|default|empty)\b[^{]*\{/g, ' ')
+    .replace(/@(else if|if|else|for|switch|case|default|empty|defer)\b[^{]*\{/g, ' ')
     .replace(/[{}]/g, ' ');
   return [...attributes, ...text.split(/\s+/)].map((word) => word.trim()).filter((word) => /\p{L}/u.test(word) && !ALLOWED.includes(word));
 }
@@ -122,7 +122,9 @@ describe('the locale files (FE_S11_08)', () => {
       const owner = path.replace(/\.html$/, '.ts');
       for (const area of areas) {
         if (SHARED_AREAS.includes(area) || !new RegExp(`['\`]${area}\\.[a-z_.]+['\`]`).test(text)) continue;
-        if (!fs.readFileSync(owner, 'utf8').includes(`register('${area}'`)) unregistered.push(`${path.slice(APP.length + 1)}: ${area}`);
+        // A module's words are fetched when it is on (`load<Area>Words`), not registered in the constructor.
+        const source = fs.readFileSync(owner, 'utf8');
+        if (!source.includes(`register('${area}'`) && !source.includes(`load${area[0].toUpperCase()}${area.slice(1)}Words(`)) unregistered.push(`${path.slice(APP.length + 1)}: ${area}`);
       }
     }
     expect(unregistered).toEqual([]);
@@ -151,6 +153,7 @@ describe('the templates', () => {
   it('are caught when they write a string out', () => {
     expect(literals('<rw-card title="Settings"><p>Hello {{ name }}</p></rw-card>')).toEqual(['Settings', 'Hello']);
     expect(literals('@if (ok) { <rw-alert [message]="text()" /> } <h1>Riftweave</h1>')).toEqual([]);
+    expect(literals('@defer { <rw-phase-block /> }')).toEqual([]);
   });
 });
 

@@ -1,9 +1,9 @@
-<rw-card [title]="'combat_support.wuxing' | t">
+<rw-card [title]="'wuxing.cycle' | t">
   <div class="row">
-    <rw-select-field [label]="'combat_support.actor_phase' | t" [options]="phases" [(value)]="actorPhase" />
-    <rw-select-field [label]="'combat_support.recipient_phase' | t" [options]="phases" [(value)]="recipientPhase" />
-    <rw-number-field [label]="'combat_support.actor_magnitude' | t" [min]="0" [(value)]="actorMagnitude" />
-    <rw-number-field [label]="'combat_support.recipient_magnitude' | t" [min]="0" [(value)]="recipientMagnitude" />
+    <rw-select-field [label]="'wuxing.actor_phase' | t" [options]="phases" [(value)]="actorPhase" />
+    <rw-select-field [label]="'wuxing.recipient_phase' | t" [options]="phases" [(value)]="recipientPhase" />
+    <rw-number-field [label]="'wuxing.actor_magnitude' | t" [min]="0" [(value)]="actorMagnitude" />
+    <rw-number-field [label]="'wuxing.recipient_magnitude' | t" [min]="0" [(value)]="recipientMagnitude" />
   </div>
   <button type="button" class="btn btn-primary" (click)="send()">{{ 'combat_support.send' | t }}</button>
   <rw-alert [message]="answer.error()" />

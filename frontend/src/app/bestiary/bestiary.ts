@@ -1,6 +1,6 @@
 // See bestiary.md.
 import { KeyValuePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { API, type BestiaryInput, type CatalogInput, type KnowledgeMark, type MonsterSheetInput, type MonsterSheetResult, type Session, type SessionStep } from '../api';
 import { AppContext } from '../context';
 import { Saves, rollD100 } from '../saves';
@@ -13,6 +13,8 @@ import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import { TextField } from '../ui/text-field';
 import { I18n } from '../i18n';
+import { WUXING_MODULE, loadWuxingWords } from '../modules/wuxing/load-words';
+import { IfModule } from '../ui/if-module';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -76,14 +78,19 @@ export function playersOf(knowledge: readonly KnowledgeMark[]): string[] {
 }
 
 @Component({
-  imports: [Alert, Card, RecordView, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, IfModule, RecordView, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-bestiary',
   styleUrl: './bestiary.css',
   templateUrl: './bestiary.html',
 })
 export class Bestiary {
   constructor() {
-    inject(I18n).register('bestiary', { en, de, es });
+    const i18n = inject(I18n);
+    i18n.register('bestiary', { en, de, es });
+    // The phase filter and column are wuxing words: fetched only once the module is on.
+    effect(() => {
+      if (this.context.modules().includes(WUXING_MODULE)) void loadWuxingWords(i18n);
+    });
   }
 
   private readonly api = inject(API);
@@ -104,6 +111,8 @@ export class Bestiary {
   readonly session = computed<Session | null>(() => this.saves.current()?.session ?? null);
   readonly knowledge = computed<KnowledgeMark[]>(() => this.session()?.bestiary?.knowledge ?? this.unsaved());
   readonly isGm = computed(() => this.viewer() === GM_VIEWER);
+  /** The table's columns, for the empty row: the five core ones, the GM's two, and the phase while the wuxing module is on. */
+  readonly columns = computed(() => 5 + (this.isGm() ? 2 : 0) + (this.context.modules().includes(WUXING_MODULE) ? 1 : 0));
   readonly levelOptions: readonly Option[] = LEVELS.map((level) => ({ value: level, label: level }));
   readonly viewerOptions = computed<readonly Option[]>(() => [
     { value: GM_VIEWER, label: 'GM' },

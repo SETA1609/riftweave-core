@@ -2,9 +2,7 @@
 import { Component, inject, input } from '@angular/core';
 import { I18n } from '../../i18n';
 import { TranslatePipe } from '../../translate-pipe';
-import de from './locales/de.json';
-import en from './locales/en.json';
-import es from './locales/es.json';
+import words from './words';
 
 export const PHASES = ['wood', 'fire', 'earth', 'metal', 'water'] as const;
 export type Phase = (typeof PHASES)[number];
@@ -13,7 +11,7 @@ export type Phase = (typeof PHASES)[number];
 export class PhaseBadge {
   constructor() {
     // The wuxing module's own words: loaded when a badge first shows, which only happens under *rwIfModule.
-    inject(I18n).register('wuxing', { en, de, es });
+    inject(I18n).register('wuxing', words);
   }
 
   readonly phase = input.required<string>();

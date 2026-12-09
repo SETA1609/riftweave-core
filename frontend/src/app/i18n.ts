@@ -1,5 +1,5 @@
 // See i18n.md.
-import { DOCUMENT, Service, computed, effect, inject } from '@angular/core';
+import { DOCUMENT, Service, computed, effect, inject, signal } from '@angular/core';
 import { type RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import i18next from 'i18next';
 import abbrDe from '../locales/abbr/de.json';
@@ -86,6 +86,8 @@ export class I18n {
   }
 
   private readonly registered = new Set<string>();
+  /** Counts the areas added after the first render (`registerLate`); `translate` reads it, so a template re-renders when words arrive. */
+  private readonly late = signal(0);
 
   /** Add a page's own area, once, before its template first renders. */
   register(area: string, bundles: Bundles): void {
@@ -94,12 +96,19 @@ export class I18n {
     for (const [language, words] of Object.entries(bundles)) this.instance.addResourceBundle(language, NAMESPACE, { [area]: words }, true, true);
   }
 
+  /** An area that arrives after its template renders (a module's words, fetched when it is turned on): adds it, then tells the templates. */
+  registerLate(area: string, bundles: Bundles): void {
+    this.register(area, bundles);
+    this.late.update((count) => count + 1);
+  }
+
   /** A name from a locale key, or `fallback` when the language has none (a module's own condition). */
   translateOr(key: string, fallback: string): string {
     return this.instance.exists(key, { lng: this.language() }) ? this.translate(key) : fallback;
   }
 
   translate(key: string, values: Values = {}): string {
+    this.late();
     return this.instance.t(key, { ...values, lng: this.language() }) as string;
   }
 }
