@@ -5,13 +5,13 @@ import { API, type Session, type SessionStep } from '../api';
 import { I18n } from '../i18n';
 import { Saves } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
+import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
 import { POOL_TONE, PoolBar, type PoolTone } from '../ui/pool-bar';
 import { Card } from '../ui/card';
 import { KeyValueList } from '../ui/key-value-list';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
-import actions from '../../../../ruleset/data/actions/core.json';
 import rules from '../../../../ruleset/data/rest/core.json';
 import { ConditionsPanel } from './conditions-panel';
 import { Spellbook } from './spellbook';
@@ -25,8 +25,6 @@ export const POOLS = ['hp', 'mp', 'ap'] as const;
 export const POOL_TONES: Record<(typeof POOLS)[number], PoolTone> = { hp: POOL_TONE.Health, mp: POOL_TONE.Mana, ap: POOL_TONE.Action };
 export const DURATIONS = ['turns', 'uses', 'while_equipped', 'while_applied', 'permanent'] as const;
 export const FOOD = 'food';
-const SECONDS_LEFT = 'seconds_left';
-const TURNS_LEFT = 'turns_left';
 
 type Pool = (typeof POOLS)[number];
 type Pools = Partial<Record<Pool, number>>;
@@ -55,13 +53,6 @@ export function restStep(occasion: string, durations: Readonly<Record<string, st
 
 export function consumeStep(item: string, turns: number): SessionStep {
   return step(COMMAND.Consume, { events: [{ item }, ...(turns > 0 ? [{ turns }] : [])] });
-}
-
-/** An answer for a table: the core counts an effect's time in seconds for real-time clients, the sheet shows it in turns. */
-export function inTurns(answer: unknown): unknown {
-  if (Array.isArray(answer)) return answer.map(inTurns);
-  if (typeof answer !== 'object' || answer === null) return answer;
-  return Object.fromEntries(Object.entries(answer).map(([key, value]) => (key === SECONDS_LEFT && typeof value === 'number' ? [TURNS_LEFT, Math.ceil(value / actions.seconds_per_turn)] : [key, inTurns(value)])));
 }
 
 @Component({

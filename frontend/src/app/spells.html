@@ -17,7 +17,7 @@
     <fieldset class="effect">
       <rw-text-field [label]="'spells.effect' | t: { number: $index + 1 }" [value]="effect.effect" (valueChange)="setEffect($index, 'effect', $event)" />
       <rw-number-field [label]="'spells.magnitude' | t" [value]="effect.magnitude ?? 0" (valueChange)="setEffect($index, 'magnitude', $event)" />
-      <rw-number-field [label]="'spells.duration' | t" [min]="0" [value]="effect.duration ?? 0" (valueChange)="setEffect($index, 'duration', $event)" />
+      <rw-number-field [label]="'spells.duration' | t" [min]="0" [value]="turnsOf(effect)" (valueChange)="setEffectTurns($index, $event)" />
       <rw-select-field [label]="'spells.target' | t" [options]="targetOptions" [value]="effect.target ?? ''" (valueChange)="setEffect($index, 'target', $event)" />
       <rw-number-field [label]="'spells.radius' | t" [min]="0" [value]="effect.radius ?? 0" (valueChange)="setEffect($index, 'radius', $event)" />
       <button type="button" class="btn btn-outline btn-sm" (click)="removeEffect($index)">{{ 'spells.remove_effect' | t }}</button>

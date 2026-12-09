@@ -4,6 +4,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { debounceTime, from, skip, switchMap } from 'rxjs';
 import { API, type AuthorInput, type AuthorResult } from './api';
 import { TranslatePipe } from './translate-pipe';
+import { isInstant, secondsOf, turnsOf } from './turns';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
 import { KeyValueList } from './ui/key-value-list';
@@ -92,6 +93,23 @@ export class Spells {
   setField(field: keyof SpellRow, value: unknown): void {
     this.draft.update((row) => ({ ...row, [field]: value }));
     if (field === 'color') void this.refreshPool();
+  }
+
+  /** An effect's time in turns, 0 for an instant one. */
+  turnsOf(effect: AppliedEffect): number {
+    return isInstant(effect.duration) ? 0 : turnsOf(effect.duration as number);
+  }
+
+  /** The turns a person types, kept in the row as the seconds the core counts; 0 is instant. */
+  setEffectTurns(index: number, turns: number): void {
+    this.draft.update((row) => ({
+      ...row,
+      effects: row.effects.map((effect, at) => {
+        if (at !== index) return effect;
+        const { duration: _seconds, ...rest } = effect;
+        return turns > 0 ? { ...rest, duration: secondsOf(turns) } : rest;
+      }),
+    }));
   }
 
   setEffect(index: number, field: keyof AppliedEffect, value: unknown): void {

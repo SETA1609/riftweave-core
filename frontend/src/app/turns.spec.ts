@@ -11,7 +11,7 @@ describe('turns, never seconds', () => {
 
   it('shows an effect of 12 seconds as 3 turns, and an instant one as instant', () => {
     expect(inTurns({ effect: 'core:effect/pinned', magnitude: 2, duration: 12 })).toEqual({ effect: 'core:effect/pinned', magnitude: 2, turns: 3 });
-    expect(inTurns({ effect: 'core:effect/damage_fire', duration: 1 })).toEqual({ effect: 'core:effect/damage_fire', turns: INSTANT });
+    expect(inTurns({ effect: 'core:effect/damage_fire', duration: 1 })).toEqual({ effect: 'core:effect/damage_fire', duration: INSTANT });
   });
 
   it('shows a time left in turns, in a list or deep in an answer', () => {
