@@ -1,5 +1,6 @@
 #### PO_S28_10_file-pass-turn-issue File the pass-turn and status issue
-- Status: review
+- Status: done
+- Merged: #575, 2026-12-09
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
