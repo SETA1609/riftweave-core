@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Weapon Family",
+  "description": "A named kind of weapon a perk can ask for (docs/modules/weapons.md#weapon-families, GD_S17_14): the pistol, the long gun, the blunderbuss. A family is a predicate over a weapon's skill and properties, so a weapon's family is computed from fields it already has and never stored on a weapon row: a stored family beside skill and properties would be a fact about two non-key fields (third normal form).",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "weapon_families": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/weapon_family" }
+    }
+  },
+  "required": ["weapon_families"],
+  "additionalProperties": false,
+  "definitions": {
+    "weapon_family": {
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "skill": { "$ref": "schema.json#/definitions/skillRef", "description": "The skill of the weapons in the family." },
+        "with_properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "minItems": 1, "uniqueItems": true, "description": "Properties a weapon of the family carries, every one." },
+        "without_properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "minItems": 1, "uniqueItems": true, "description": "Properties a weapon of the family carries none of." },
+        "source": { "$ref": "schema.json#/definitions/sourceRef" }
+      },
+      "required": ["key", "label", "description", "skill"],
+      "anyOf": [ { "required": ["with_properties"] }, { "required": ["without_properties"] } ],
+      "additionalProperties": false
+    }
+  }
+}

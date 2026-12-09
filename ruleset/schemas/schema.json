@@ -383,6 +383,11 @@
       "pattern": "^(core:summon_bonus/[a-z0-9_]+|module:[a-z0-9_]+/summon_bonus/[a-z0-9_]+)$",
       "description": "A reference to a summon bonus in summons/bonuses.json (docs/modules/magic.md#summon-groups)."
     },
+    "weaponFamilyRef": {
+      "type": "string",
+      "pattern": "^(core:weapon_family/[a-z0-9_]+|module:[a-z0-9_]+/weapon_family/[a-z0-9_]+)$",
+      "description": "A reference to a weapon family in weapon_families/core.json (docs/modules/weapons.md#weapon-families)."
+    },
     "skillRef": {
       "type": "string",
       "pattern": "^(core:skill/[a-z0-9_]+|module:[a-z0-9_]+/skill/[a-z0-9_]+)$",
