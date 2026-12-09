@@ -3,6 +3,7 @@
 // "Players see only what they know" off, every entry shows in full; on, a player sees only what
 // the GM marked, and the GM's view always shows every entry with its mark.
 import { expect, test, type Page } from '@playwright/test';
+import { entry } from './helpers';
 
 /** The list's row for a monster, by its label. */
 function row(page: Page, label: string) {
@@ -20,9 +21,9 @@ test('the bestiary lists every monster, filters by creature type, and opens a fu
   await expect(row(page, 'Zombie')).toBeVisible();
 
   await row(page, 'Skeleton').getByRole('button', { name: 'Skeleton', exact: true }).click();
-  const entry = page.getByRole('region', { name: 'Skeleton' });
-  await expect(entry.getByRole('heading', { name: 'Sheet' })).toBeVisible();
-  await expect(entry.getByRole('rowheader', { name: 'hp', exact: true })).toBeVisible();
+  const sheet = page.getByRole('region', { name: 'Skeleton' });
+  await expect(sheet.getByRole('heading', { name: 'Sheet' })).toBeVisible();
+  await expect(entry(sheet, 'hp')).toBeVisible();
 });
 
 test('with the box on, a player sees only what the GM marked, and a seen monster hides its stats', async ({ page }) => {

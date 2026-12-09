@@ -27,8 +27,8 @@ for (const width of [1280, 375]) {
     await page.getByRole('button', { name: /^Scout/ }).click();
     await next.click();
 
-    // Back to the race and change it.
-    await page.getByRole('navigation', { name: 'Steps' }).getByRole('button', { name: /Race/ }).click();
+    // Back to the race and change it (from 768px the rail groups it under Origin).
+    await page.getByRole('navigation', { name: 'Steps' }).getByRole('button', { name: wide ? /Origin/ : /Race/ }).click();
     await page.getByRole('button', { name: /^Hill Dwarf/ }).click();
     await expect(page.getByRole('button', { name: /^Hill Dwarf/ })).toHaveAttribute('aria-pressed', 'true');
     await next.click();

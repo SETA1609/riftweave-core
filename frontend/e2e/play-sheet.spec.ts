@@ -78,7 +78,7 @@ test('a spell is learned and cast with a typed roll, an effect researched; the s
   await book.getByRole('combobox', { name: 'spell to learn' }).selectOption('fire_bolt');
   await book.getByRole('button', { name: 'Learn' }).click();
   await expect(book.getByRole('button', { name: 'Cast' })).toBeVisible();
-  const mana = page.locator('[data-pool="mp"] .pool-value');
+  const mana = page.locator('[data-pool="mp"] .figures');
   const before = await mana.textContent();
   await book.getByLabel('d100').fill('5');
   await book.getByRole('button', { name: 'Cast' }).click();
