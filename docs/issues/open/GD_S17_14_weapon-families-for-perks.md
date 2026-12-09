@@ -1,10 +1,10 @@
 #### GD_S17_14_weapon-families-for-perks Weapon families: a perk names a pistol or a long gun once
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: GD_S17_07_bow-perk-ladders, GD_S17_08_firearm-perk-ladders
 - Modified: 2026-12-09
-- Do: Owner request, 2026-12-09: bows, crossbows, and guns should have types a perk can name, without storing a fact twice. Today each bow and gun perk repeats its held-weapon predicate (`prerequisite.weapon` `{ skill, with_properties, without_properties }`, GD_S17_07), so "a pistol is a gun with `light`" is written in five perks.
-  - **A new `weapon_families` table.** One row per family: `key`, `label`, `description`, `skill`, `with_properties`, `without_properties`. Starting rows: `pistol` (guns, `light`), `long_gun` (guns, `two_handed`, not `scatter`), `blunderbuss` (guns, `scatter`). Bows, crossbows, and the thrown weapons need no row: their skill already names them (`bows`, `crossbows`, `throwing_weapons`) [A].
+- Do: Owner request, 2026-12-09: bows, crossbows, and guns should have types a perk can name, without storing a fact twice. Today each bow and gun perk repeats its held-weapon predicate (`prerequisite.weapon` `{ skill, allow_properties, deny_properties }`, GD_S17_07), so "a pistol is a gun with `light`" is written in five perks.
+  - **A new `weapon_families` table.** One row per family: `key`, `label`, `description`, `skill`, `allow_properties`, `deny_properties`. Starting rows: `pistol` (guns, `light`), `long_gun` (guns, `two_handed`, not `scatter`), `blunderbuss` (guns, `scatter`). Bows, crossbows, and the thrown weapons need no row: their skill already names them (`bows`, `crossbows`, `throwing_weapons`) [A].
   - **A weapon's family is computed**, never stored: no `family` column on a weapon base. A stored family beside `skill` and `properties` is a fact about two non-key fields, which third normal form forbids ([Kent 1983](https://www.bkent.net/Doc/simple5.htm): a non-key field is a fact about the key, the whole key, and nothing but the key). State that in the schema description so nobody adds the column.
   - **A perk names a family:** `prerequisite.weapon` gains `family` (a `core:weapon_family/<key>` ref), an alternative to `skill` plus properties; `skill` plus properties keeps working. `take_perk` in the Python reference and the Go core resolve the family to its predicate.
   - **Switch the pistol, long-gun, and blunderbuss perks** of GD_S17_08 to `family`, and check that no perk still repeats a predicate a family holds.

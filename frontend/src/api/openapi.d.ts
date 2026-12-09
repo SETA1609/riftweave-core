@@ -1062,6 +1062,13 @@ export interface components {
         ruleset_summonBonusRef: string;
         /** @description A reference to a summon group in summons/core.json (docs/modules/magic.md#summon-groups). */
         ruleset_summonRef: string;
+        /** @description A reference to a weapon family in weapon_families/core.json (docs/modules/weapons.md#weapon-families). */
+        ruleset_weaponFamilyRef: string;
+        /**
+         * @description A property of a weapon (the weapon `properties` in equipment): the one list that the weapon rows, a perk's held-weapon prerequisite, and a maneuver's weapon filter all draw from. scatter is a cone (docs/core/combat.md#scatter-weapons).
+         * @enum {string}
+         */
+        ruleset_weaponProperty: "ammunition" | "finesse" | "heavy" | "light" | "loading" | "scatter" | "thrown" | "two_handed" | "versatile";
         /** @description One run: a starting actor, a log of commands, and the current snapshot (docs/core/state.md). */
         session: {
             actor: components["schemas"]["stored_actor"];
@@ -3759,6 +3766,12 @@ export interface operations {
                         taken?: boolean;
                         /** @description With take_perk: each requirement that fails, empty when taken. */
                         unmet?: {
+                            /** @description A weapon requirement: the properties the weapon must carry. */
+                            allow_properties?: string[];
+                            /** @description A weapon requirement: the properties the weapon must not carry. */
+                            deny_properties?: string[];
+                            /** @description A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families). */
+                            family?: string;
                             has?: number;
                             /** @description The attribute or perk key; with not_excluded, the held perk that excludes this one. */
                             key?: string;
@@ -3771,10 +3784,6 @@ export interface operations {
                             needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
                             /** @description A weapon requirement: the skill key of the weapon the perk needs. */
                             skill?: string;
-                            /** @description A weapon requirement: the properties the weapon must carry. */
-                            with_properties?: string[];
-                            /** @description A weapon requirement: the properties the weapon must not carry. */
-                            without_properties?: string[];
                         }[];
                         value?: number;
                         xp_step?: number | null;

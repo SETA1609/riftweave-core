@@ -868,11 +868,22 @@ type Prerequisite struct {
 }
 
 // WeaponRequirement names the weapon a perk needs by its skill and properties, never by key:
-// the held weapon uses the skill, carries every With property, and none of the Without ones.
+// the held weapon uses the skill, carries every Allow property, and none of the Deny ones. A
+// Family (a core:weapon_family ref, GD_S17_14) stands for the skill and properties of its row.
 type WeaponRequirement struct {
-	Skill   string   `json:"skill"`
-	With    []string `json:"with_properties"`
-	Without []string `json:"without_properties"`
+	Family string   `json:"family"`
+	Skill  string   `json:"skill"`
+	Allow  []string `json:"allow_properties"`
+	Deny   []string `json:"deny_properties"`
+}
+
+// WeaponFamily is one row of weapon_families/core.json: a kind of weapon as a skill and
+// properties, computed from a weapon and never stored on it (GD_S17_14).
+type WeaponFamily struct {
+	Key   string   `json:"key"`
+	Skill string   `json:"skill"`
+	Allow []string `json:"allow_properties"`
+	Deny  []string `json:"deny_properties"`
 }
 
 // PerkRequirement is a prerequisite perk { perk, rank }: held at that rank or above, 1 when the
@@ -1202,11 +1213,12 @@ type Ruleset struct {
 	Stances        Stances
 	Hazards        Table[Hazard]
 	Spells         Table[Spell]
-	Features       Table[Feature]     // features/core.json, for dev perks (docs/backend/dev-mode.md)
-	Races          Table[Race]        // races/core.json, for character creation (BE_S07_08)
-	Backgrounds    Table[Background]  // backgrounds/core.json, for character creation
-	SummonBonuses  Table[SummonBonus] // summons/bonuses.json, by ref core:summon_bonus/<key>
-	Effects        Table[Effect]      // by ref, core:effect/<key>
+	Features       Table[Feature]      // features/core.json, for dev perks (docs/backend/dev-mode.md)
+	Races          Table[Race]         // races/core.json, for character creation (BE_S07_08)
+	Backgrounds    Table[Background]   // backgrounds/core.json, for character creation
+	SummonBonuses  Table[SummonBonus]  // summons/bonuses.json, by ref core:summon_bonus/<key>
+	WeaponFamilies Table[WeaponFamily] // weapon_families/core.json, by ref core:weapon_family/<key>
+	Effects        Table[Effect]       // by ref, core:effect/<key>
 	Casting        Casting
 	Origins        modifier.OriginPolicies
 	OriginReplaces map[string]bool   // origin ref: its policy is `replace`

@@ -252,6 +252,18 @@ key, so the composite and improvised bows fall on the shortbow's side. [A]
 
 Gap Finder, Steady Aim, Sniper, Two on the String tier 1, and Still Hunter stay open to every bow.
 
+## Weapon families
+
+Owner request, 2026-12-09 (GD_S17_14). A perk that needs a pistol or a long gun names a **weapon family**, a row of `weapon_families/core.json`: a `skill` and the `allow_properties` and `deny_properties` a weapon carries. A weapon's family is **computed** from its skill and properties and never stored on a weapon row, so a fact is held once: a `family` column beside `skill` and `properties` would be a fact about two non-key fields, which third normal form forbids ([Kent 1983](https://www.bkent.net/Doc/simple5.htm): a non-key field is a fact about the key, the whole key, and nothing but the key).
+
+| Family | Skill | Properties |
+| --- | --- | --- |
+| `pistol` | guns | `light` |
+| `long_gun` | guns | `two_handed`, not `scatter` |
+| `blunderbuss` | guns | `scatter` |
+
+A bow, a crossbow, and a thrown weapon need no row: their skill (`bows`, `crossbows`, `throwing_weapons`) already names them [A]. The held-weapon prerequisite takes either form, `{ family }` or `{ skill, allow_properties, deny_properties }`; a refusal by a family names it: `{ "needs": "weapon", "family": "pistol" }`. `allow_properties` is the allowlist (a weapon carries every one, and may carry more) and `deny_properties` the exclude list (a weapon carries none); `long_gun` needs the second to keep the blunderbuss, which is also `two_handed`, out. The names are not `with`/`without` (they read as an exact match) and not `white`/`black` (those are magic colors). The name is `family`: `type` and `kind` already mean other things in the schemas.
+
 ## Gun lines (GD_S17_08)
 
 Three gun lines, named by weapon properties as the bow lines are ([combat.md](../core/combat.md#scatter-weapons)): the **pistol** (a gun with `light`), the **long gun** (a two-handed gun without `scatter`), and the **blunderbuss** (`scatter`).
