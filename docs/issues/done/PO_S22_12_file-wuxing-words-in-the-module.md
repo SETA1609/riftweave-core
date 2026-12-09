@@ -1,5 +1,6 @@
 #### PO_S22_12_file-wuxing-words-in-the-module File the issue that moves every wuxing word into the module folder
-- Status: review
+- Status: done
+- Merged: #588, 2026-12-09
 - Priority: low
 - Needs: —
 - Modified: 2026-12-09
