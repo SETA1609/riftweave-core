@@ -5,7 +5,8 @@ import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from '../api';
 import { SAVE_STORE, Saves, memoryStore } from '../saves';
-import { PlaySheet, consumeStep, inTurns, restStep } from './play-sheet';
+import { inTurns } from '../turns';
+import { PlaySheet, consumeStep, restStep } from './play-sheet';
 
 const actor = {
   attributes: { end: 6 }, level: 1, skills: {},

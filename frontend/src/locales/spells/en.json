@@ -11,7 +11,7 @@
   "effects": "Effects",
   "effect": "effect {{number}}",
   "magnitude": "magnitude",
-  "duration": "duration",
+  "duration": "duration (turns)",
   "target": "target",
   "radius": "radius",
   "remove_effect": "Remove effect",

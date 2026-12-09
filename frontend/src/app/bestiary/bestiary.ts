@@ -5,6 +5,7 @@ import { API, type BestiaryInput, type CatalogInput, type KnowledgeMark, type Mo
 import { AppContext } from '../context';
 import { Saves, rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
+import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
 import { RecordView } from '../ui/record';
@@ -201,7 +202,7 @@ export class Bestiary {
     const got = await this.call(() => this.api.catalog({ operation: CATALOG.Get, collection: MONSTERS, ref: entry.monster }));
     const row = (got?.row?.row ?? this.rows().get(entry.monster) ?? null) as MonsterRow | null;
     const sheet = row ? await this.call(() => this.api.monsterSheet(sheetInput(row))) : null;
-    this.opened.set({ entry, row, sheet });
+    this.opened.set({ entry, row: inTurns(row) as MonsterRow | null, sheet: inTurns(sheet) as MonsterSheetResult | null });
   }
 
   /** What a list row shows of a field: the row's value when the entry shows in full, else a question mark. */

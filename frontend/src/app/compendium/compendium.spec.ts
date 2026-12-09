@@ -13,17 +13,20 @@ const LOW_SWEEP = { key: 'low_sweep', label: 'Low Sweep', type: 'perk', category
 const HOOKING = { key: 'hooking_blows', label: 'Hooking Blows', type: 'perk', category: 'combat', description: 'Every cut reaches for a leg.', ranks: 1, prerequisite: { level: 8, perks: [{ perk: 'core:feature/low_sweep' }] }, rider: 'core:maneuver/trip' };
 const DAGGER = { key: 'dagger', label: 'Dagger', description: 'A short blade.', weapon: { skill: 'core:skill/blades', damage: { dice: '1d4', type: 'piercing' } }, cost: 2 };
 const LONGBOW = { key: 'longbow', label: 'Longbow', description: 'Shoots far.', weapon: { skill: 'core:skill/bows', damage: { dice: '1d8', type: 'piercing' } }, cost: 50 };
+const FIRE_BOLT = { key: 'fire_bolt', label: 'Fire Bolt', description: 'A bolt of flame.', color: 'red', level: 1, effects: [{ effect: 'core:effect/damage_fire', magnitude: 2, duration: 12 }] };
 const WOLF = { key: 'wolf', label: 'Wolf', description: 'A grey hunter.', level: 2, size: 'medium', phase: 'wood', tags: ['beast'] };
 const SKELETON = { key: 'skeleton', label: 'Skeleton', description: 'Animated bones.', level: 1, size: 'medium', phase: 'metal', tags: ['undead'] };
 
 const COLLECTIONS = [
   { name: 'weapons', label: 'Weapons', count: 2, columns: [{ field: 'label', label: 'Name' }, { field: 'weapon.skill', label: 'Skill' }, { field: 'cost', label: 'Cost' }] },
   { name: 'features', label: 'Perks and traits', count: 2, columns: [{ field: 'label', label: 'Name' }, { field: 'type', label: 'Type' }, { field: 'prerequisite', label: 'Prerequisite' }] },
+  { name: 'spells', label: 'Spells', count: 1, columns: [{ field: 'label', label: 'Name' }] },
   { name: 'monsters', label: 'Monsters', count: 2, columns: [{ field: 'label', label: 'Name' }, { field: 'level', label: 'Level' }, { field: 'phase', label: 'Phase' }] },
 ];
 const ROWS: Record<string, { ref: string; source: string; row: Record<string, unknown> }[]> = {
   weapons: [{ ref: 'core:weapon/dagger', source: 'core', row: DAGGER }, { ref: 'core:weapon/longbow', source: 'core', row: LONGBOW }],
   features: [{ ref: 'core:feature/low_sweep', source: 'core', row: LOW_SWEEP }, { ref: 'core:feature/hooking_blows', source: 'core', row: HOOKING }],
+  spells: [{ ref: 'core:spell/fire_bolt', source: 'core', row: FIRE_BOLT }],
   monsters: [{ ref: 'core:monster/skeleton', source: 'core', row: SKELETON }, { ref: 'core:monster/wolf', source: 'core', row: WOLF }],
 };
 
@@ -66,7 +69,7 @@ describe('the compendium (FE_S08_11)', () => {
 
   it('lists the collections, and shows the first as a table', async () => {
     const { element } = await opened();
-    expect(Array.from(element.querySelectorAll('[role="tab"]')).map((tab) => tab.textContent!.trim())).toEqual(['Weapons (2)', 'Perks and traits (2)', 'Monsters (2)']);
+    expect(Array.from(element.querySelectorAll('[role="tab"]')).map((tab) => tab.textContent!.trim())).toEqual(['Weapons (2)', 'Perks and traits (2)', 'Spells (1)', 'Monsters (2)']);
     expect(element.querySelector('[role="tab"][aria-selected="true"]')!.textContent).toContain('Weapons');
     expect(Array.from(element.querySelectorAll('rw-data-table tbody tr')).map((row) => row.querySelector('td')!.textContent!.trim())).toEqual(['Dagger', 'Longbow']);
   });
@@ -80,6 +83,14 @@ describe('the compendium (FE_S08_11)', () => {
     expect(link.getAttribute('href')).toContain('entry=low_sweep');
     expect(entry.querySelector('a[data-ref="core:maneuver/trip"]')).toBeNull();
     expect(entry.textContent).toContain('trip');
+  });
+
+  it('shows an effect of 12 seconds as 3 turns, never as seconds (FE_S25_11)', async () => {
+    const { element } = await opened('spells', 'fire_bolt');
+    const entry = element.querySelector('[data-entry]')!.textContent!;
+    expect(entry).toContain('turns 3');
+    expect(entry).not.toContain('duration');
+    expect(entry).not.toContain('12');
   });
 
   it('opens a row on a click, as a link that can be shared', async () => {
