@@ -3,13 +3,13 @@ import { Component, signal } from '@angular/core';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { TextField } from '../ui/text-field';
 import { NumberField } from '../ui/number-field';
 import { Block } from './support';
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, TextField, TranslatePipe],
   selector: 'rw-share-block',
   styleUrl: '../attack-panels/panel.css',
   templateUrl: './share-block.html',

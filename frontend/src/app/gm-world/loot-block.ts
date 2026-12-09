@@ -8,14 +8,14 @@ import { Roster, type Entry } from './roster';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 
 export const MONSTERS = 'monsters';
 export const MONSTER_PREFIX = 'core:monster/';
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, Roster, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, Roster, TextField, TranslatePipe],
   selector: 'rw-loot-block',
   styleUrl: './gm-world.css',
   templateUrl: './loot-block.html',

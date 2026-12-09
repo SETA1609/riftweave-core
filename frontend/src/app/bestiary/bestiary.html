@@ -80,11 +80,11 @@
     <p>{{ 'bestiary.size' | t }}: {{ shown.entry.size }}</p>
     @if (shown.sheet; as sheet) {
       <h3>{{ 'bestiary.sheet' | t }}</h3>
-      <rw-key-value-list [entries]="$any(sheet)" />
+      <rw-record [entries]="$any(sheet)" />
     }
     @if (shown.row; as row) {
       <h3>{{ 'bestiary.row' | t }}</h3>
-      <rw-key-value-list [entries]="row" />
+      <rw-record [entries]="row" />
     }
   </rw-card>
 }

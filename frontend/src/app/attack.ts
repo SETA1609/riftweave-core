@@ -7,7 +7,7 @@ import { rollD100 } from './saves';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
-import { KeyValueList } from './ui/key-value-list';
+import { RecordView } from './ui/record';
 import { NumberField } from './ui/number-field';
 import type { Option } from './ui/select-field';
 import { SelectField } from './ui/select-field';
@@ -26,7 +26,7 @@ const STEPS = ['outcome', 'target', 'margin', 'crit', 'evasion_rate', 'block_rat
 
 @Component({
   selector: 'rw-attack',
-  imports: [Alert, Ammunition, ApBudget, AttackSequence, Card, KeyValueList, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Ammunition, ApBudget, AttackSequence, Card, RecordView, NumberField, SelectField, TextField, TranslatePipe],
   templateUrl: './attack.html',
   styleUrl: './attack.css',
 })

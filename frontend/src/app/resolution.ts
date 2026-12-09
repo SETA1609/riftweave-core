@@ -7,7 +7,7 @@ import { rollD100 } from './saves';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
-import { KeyValueList } from './ui/key-value-list';
+import { RecordView } from './ui/record';
 import { NumberField } from './ui/number-field';
 import { TextField } from './ui/text-field';
 import { I18n } from './i18n';
@@ -17,7 +17,7 @@ import es from '../locales/resolution/es.json';
 
 @Component({
   selector: 'rw-resolution',
-  imports: [Alert, Card, KeyValueList, NumberField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, TextField, TranslatePipe],
   templateUrl: './resolution.html',
   styleUrl: './resolution.css',
 })
