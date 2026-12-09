@@ -40,6 +40,16 @@
           "items": { "$ref": "schema.json#/definitions/featureRef" },
           "description": "Level 1: up to two creation perks (features with type creation)."
         },
+        "weapon": {
+          "type": "object",
+          "description": "The weapon the build plays with, by skill and the properties it carries, so a perk that needs a held weapon (prerequisite.weapon, GD_S17_07) can be taken along the build.",
+          "properties": {
+            "skill": { "$ref": "schema.json#/definitions/skillRef" },
+            "carries": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+          },
+          "required": ["skill", "carries"],
+          "additionalProperties": false
+        },
         "suggested_tag_skills": {
           "type": "array",
           "minItems": 3,

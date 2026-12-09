@@ -11,7 +11,7 @@ arrow runs from a prerequisite perk to the perk that needs it, labelled with the
 when more than 1. A rounded box is a prerequisite from another category. A ladder that stops
 early, or a perk nothing leads to, shows at a glance.
 
-160 perks: 84 on a ladder, 76 with no perk before or after them.
+172 perks: 91 on a ladder, 81 with no perk before or after them.
 
 ## Combat
 
@@ -53,6 +53,13 @@ graph LR
   sniper["Sniper<br/>Lv 18 · bows or crossbows or guns 70 · PER 8"]
   unstoppable["Unstoppable<br/>Lv 18 · heavy_armor 50 · END 8"]
   executioner["Executioner<br/>Lv 24 · STR 8"]
+  brace_of_pistols["Brace of Pistols<br/>Lv 4 · guns 30 · AGI 6"]
+  reversed_grip["Reversed Grip<br/>Lv 14"]
+  practiced_ramrod["Practiced Ramrod<br/>Lv 20 · AGI 8"]
+  shoulder_brace["Shoulder Brace<br/>Lv 6 · guns 40"]
+  through_and_through["Through and Through<br/>Lv 14"]
+  tight_choke["Tight Choke<br/>Lv 6 · guns 40"]
+  wide_mouth["Wide Mouth<br/>Lv 16"]
   shield_training["Shield Training (ranks 3)<br/>shields 30 · END 5"]
   spell_ward["Spell Ward (ranks 3)<br/>Lv 6 · shields 50 · WIL 6"]
   bulwark["Bulwark<br/>Lv 12 · shields 70 · END 7"]
@@ -84,6 +91,10 @@ graph LR
   gap_finder --> sniper
   hardened_hide --> unstoppable
   full_weight --> executioner
+  brace_of_pistols --> reversed_grip
+  brace_of_pistols --> practiced_ramrod
+  shoulder_brace --> through_and_through
+  tight_choke --> wide_mouth
   shield_training --> spell_ward
   shield_training -- rank 2 --> bulwark
   sidestep --> armored_evasion
@@ -218,6 +229,11 @@ attributes, and level only.
 | Thrown Mastery | combat | Lv 12 · throwing_weapons 60 · AGI 7 |
 | Fast Reload | combat | Lv 6 · crossbows 50 · STR 5 |
 | Hip Shot | combat | Lv 12 · guns 60 · AGI 7 |
+| Barrel to the Ribs | combat | Lv 8 · guns 50 |
+| Ball Through Plate | combat | Lv 10 · guns 60 |
+| Powder Kick | combat | Lv 10 · STR 6 |
+| Breach Load | combat | Lv 20 |
+| Hot Loads | combat | Lv 12 · guns 50 |
 | Mana Flow | magic | Lv 6 · WIL 6 |
 | Mailed Casting | magic | Lv 6 · INT 6 · END 6 |
 | Ward Breaker | magic | Lv 12 · INT 7 |

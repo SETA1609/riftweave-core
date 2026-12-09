@@ -1823,5 +1823,341 @@
         }
       ]
     }
+  },
+  {
+    "name": "take perk: Brace of Pistols is taken with a pistol (light)",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 4,
+      "skills": {
+        "guns": 30
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "light"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "brace_of_pistols",
+    "expect": {
+      "taken": true,
+      "perk": "brace_of_pistols",
+      "rank": 1,
+      "unmet": []
+    }
+  },
+  {
+    "name": "take perk: Brace of Pistols is refused with an arquebus",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 4,
+      "skills": {
+        "guns": 30
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "brace_of_pistols",
+    "expect": {
+      "taken": false,
+      "perk": "brace_of_pistols",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "guns",
+          "with_properties": [
+            "light"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: Shoulder Brace is taken with an arquebus (a long gun)",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 6,
+      "skills": {
+        "guns": 40
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "shoulder_brace",
+    "expect": {
+      "taken": true,
+      "perk": "shoulder_brace",
+      "rank": 1,
+      "unmet": []
+    }
+  },
+  {
+    "name": "take perk: Shoulder Brace is refused with a pistol",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 6,
+      "skills": {
+        "guns": 40
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "light"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "shoulder_brace",
+    "expect": {
+      "taken": false,
+      "perk": "shoulder_brace",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "guns",
+          "with_properties": [
+            "two_handed"
+          ],
+          "without_properties": [
+            "scatter"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: Shoulder Brace is refused with a blunderbuss",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 6,
+      "skills": {
+        "guns": 40
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "scatter",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "shoulder_brace",
+    "expect": {
+      "taken": false,
+      "perk": "shoulder_brace",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "guns",
+          "with_properties": [
+            "two_handed"
+          ],
+          "without_properties": [
+            "scatter"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: Tight Choke is taken with a blunderbuss (scatter)",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 6,
+      "skills": {
+        "guns": 40
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "scatter",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "tight_choke",
+    "expect": {
+      "taken": true,
+      "perk": "tight_choke",
+      "rank": 1,
+      "unmet": []
+    }
+  },
+  {
+    "name": "take perk: Tight Choke is refused with an arquebus",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 6,
+      "skills": {
+        "guns": 40
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "tight_choke",
+    "expect": {
+      "taken": false,
+      "perk": "tight_choke",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "guns",
+          "with_properties": [
+            "scatter"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: Hip Shot is now for pistols: refused with an arquebus",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 12,
+      "skills": {
+        "guns": 60
+      },
+      "weapon": {
+        "skill": "core:skill/guns",
+        "properties": [
+          "ammunition",
+          "loading",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "hip_shot",
+    "expect": {
+      "taken": false,
+      "perk": "hip_shot",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "guns",
+          "with_properties": [
+            "light"
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -912,7 +912,7 @@
     {
       "key": "still_hunter",
       "label": "Still Hunter",
-      "description": "You learn to wait out a breath for the one long shot: you can make the Held Breath maneuver.",
+      "description": "You learn to wait out a breath for the one long shot: you can make the Held Breath maneuver, and with a long gun its crit window is wider still.",
       "type": "perk",
       "category": "combat",
       "prerequisite": {
@@ -935,6 +935,15 @@
       "ranks": 1,
       "unlocks": [
         "core:maneuver/held_breath"
+      ],
+      "modifiers": [
+        {
+          "target": "long_gun_held_breath_crit_window",
+          "operation": "add",
+          "value": 5,
+          "source": "feature:still_hunter",
+          "origin": "core:origin/trained"
+        }
       ]
     },
     {
@@ -2490,7 +2499,7 @@
     {
       "key": "hip_shot",
       "label": "Hip Shot",
-      "description": "You fire from the hip and still hit the heart: guns crit on 5 more.",
+      "description": "You fire from the hip and still hit the heart: with a pistol, guns crit on 5 more.",
       "type": "perk",
       "category": "combat",
       "prerequisite": {
@@ -2506,7 +2515,13 @@
             "min": 60
           }
         ],
-        "perks": []
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "light"
+          ]
+        }
       },
       "ranks": 1,
       "modifiers": [
@@ -2515,6 +2530,425 @@
           "operation": "add",
           "value": 5,
           "source": "feature:hip_shot",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "brace_of_pistols",
+      "label": "Brace of Pistols",
+      "description": "You carry two pistols and draw like one: drawing a second pistol costs no AP, and the two-pistol strikes are easier by 10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "agi": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "light"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "second_pistol_draw_free",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:brace_of_pistols",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "two_pistol_attack",
+          "operation": "add",
+          "value": 10,
+          "source": "feature:brace_of_pistols",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "barrel_to_the_ribs",
+      "label": "Barrel to the Ribs",
+      "description": "You shoot at arm's length: no penalty for shooting into melee with a pistol, and a pistol shot at an adjacent foe draws no opportunity attack.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "light"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "pistol_melee_shot",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:barrel_to_the_ribs",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "reversed_grip",
+      "label": "Reversed Grip",
+      "description": "You turn the empty pistol in your fist: it strikes as a light blunt weapon at the Guns skill, so the jab fills the reload gap.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/brace_of_pistols"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "light"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "pistol_butt_strike",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:reversed_grip",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "practiced_ramrod",
+      "label": "Practiced Ramrod",
+      "description": "Your ramrod never stops: reloading a pistol costs 1 AP less, on top of any other cut, never below 1.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 20,
+        "abilities": {
+          "agi": 8
+        },
+        "perks": [
+          {
+            "perk": "core:feature/brace_of_pistols"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "light"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "pistol_reload_ap",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:practiced_ramrod",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "shoulder_brace",
+      "label": "Shoulder Brace",
+      "description": "You set the stock before you squeeze: a long-gun shot with no move this turn is easier by 10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "two_handed"
+          ],
+          "without_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "long_gun_still_attack",
+          "operation": "add",
+          "value": 10,
+          "source": "feature:shoulder_brace",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "ball_through_plate",
+      "label": "Ball Through Plate",
+      "description": "You cast your own heavy balls: a long-gun ball ignores 25% of armor DR, 50% at the second tier, 75% at the third.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "two_handed"
+          ],
+          "without_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 3,
+      "rank_levels": [
+        10,
+        16,
+        22
+      ],
+      "rank_values": {
+        "long_gun_armor_pierce": [
+          25,
+          50,
+          75
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "long_gun_armor_pierce",
+          "operation": "add",
+          "value": 25,
+          "source": "feature:ball_through_plate",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "through_and_through",
+      "label": "Through and Through",
+      "description": "Your ball does not stop at the first man: a long-gun shot that drops its target carries on to one creature behind it in line, at a harder roll.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/shoulder_brace"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "two_handed"
+          ],
+          "without_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "through_and_through",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:through_and_through",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "tight_choke",
+      "label": "Tight Choke",
+      "description": "You tighten the muzzle: choose, per shot, the cone or a single target at one more damage die.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "tight_choke",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:tight_choke",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "powder_kick",
+      "label": "Powder Kick",
+      "description": "You overload the charge: every creature a scatter shot hits within 1 unit is pushed back, and knocked down on a crit.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "abilities": {
+          "str": 6
+        },
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "powder_kick",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:powder_kick",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "wide_mouth",
+      "label": "Wide Mouth",
+      "description": "You bell the muzzle: the cone is 1 unit longer.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 16,
+        "perks": [
+          {
+            "perk": "core:feature/tight_choke"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "scatter_cone_length",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:wide_mouth",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "breach_load",
+      "label": "Breach Load",
+      "description": "You pack the charge for doors and rooms: an elemental scatter charge's burst covers the cone and 1 unit past it.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 20,
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/guns",
+          "with_properties": [
+            "scatter"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "scatter_burst_reach",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:breach_load",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "hot_loads",
+      "label": "Hot Loads",
+      "description": "You pack the powder hot: an elemental bullet's burst radius is 1 more.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 12,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "bullet_burst_radius",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:hot_loads",
           "origin": "core:origin/trained"
         }
       ]

@@ -2186,6 +2186,10 @@ export interface operations {
                     burst_distance?: number;
                     /** @description A called_shots key in ruleset/data/combat/situations.json. */
                     called_shot?: components["schemas"]["key"];
+                    /** @description With a scatter weapon and the tight_choke flag: a single target at +1 damage die, no cone (delivery single). */
+                    choke?: boolean;
+                    /** @description With a scatter weapon: units from the shooter along the cone to this defender; over the cone's length (scatter_cone plus the attacker's scatter_cone_length modifiers) the outcome is outside. Default 0 (docs/core/combat.md#scatter-weapons). */
+                    cone_distance?: number;
                     damage: {
                         /** @description The attacker attribute whose modifier adds to the roll. */
                         ability?: components["schemas"]["ruleset_ability"];
@@ -2265,10 +2269,14 @@ export interface operations {
                         /** @description The block stance's band, under the evasion band: a margin in it is blocked. */
                         block_rate: number;
                         blocked: boolean;
+                        /** @description A scatter shot: the cone's length in units. */
+                        cone?: number;
                         /** @description A riposte: the defender may make one attack at no AP cost. */
                         counter?: boolean;
                         crit: boolean;
                         damage: number;
+                        /** @description A choked scatter shot: damage dice added to the weapon's, rolled by the caller. */
+                        dice_bonus?: number;
                         /** @description With a maneuver, a rider, a grenade, or a round with effects: its applied effects on a hit, empty on a miss or an evade. With a save, they land only when the defender fails it. */
                         effects?: Record<string, never>[];
                         evaded: boolean;

@@ -100,6 +100,10 @@ type Input struct {
 	// squares from its burst point to this defender (docs/core/combat.md#grenades, GD_S17_03).
 	Grenade       string `json:"grenade"`
 	BurstDistance int64  `json:"burst_distance"`
+	// ConeDistance is the units from a scatter weapon's shooter along its cone to this defender, and
+	// Choke a shot at a single target with the tight_choke flag (docs/core/combat.md#scatter-weapons).
+	ConeDistance int64 `json:"cone_distance"`
+	Choke        bool  `json:"choke"`
 	// Round is the core:ammunition/<key> row fired, and Burst, with a bursting round, this
 	// defender caught in its burst (docs/core/combat.md#elemental-rounds, GD_S17_04).
 	Round string `json:"round"`
@@ -144,6 +148,9 @@ type Result struct {
 	HitPoints   int64 `json:"hp"`
 	// Counter is a riposte: a dodge's evade in the window lets the defender attack back.
 	Counter bool `json:"counter"`
+	// Cone is a scatter shot's cone length, and DiceBonus the damage dice a choked shot adds.
+	Cone      *int64 `json:"cone,omitempty"`
+	DiceBonus *int64 `json:"dice_bonus,omitempty"`
 	// StaggerAP is Bulwark: AP the attacker loses on their next turn.
 	StaggerAP int64 `json:"stagger_ap"`
 	// Riders are the called shot's riders on a hit, and empty on a miss or an evade. Without
@@ -426,6 +433,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 			return Result{}, errors.New("a grenade is thrown, not fired with a round")
 		}
 		return throwGrenade(ruleset, input)
+	}
+	if slices.Contains(input.Attacker.WeaponProperties, propertyScatter) {
+		return runScatter(ruleset, input)
 	}
 	if input.Round == "" {
 		if input.Burst != nil {

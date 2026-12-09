@@ -251,3 +251,15 @@ key, so the composite and improvised bows fall on the shortbow's side. [A]
 | Skirmisher (a bow without `heavy`) | Loose and Step (4), Quick Nock (8), Two on the String tier 2 (12), Parting Shot (14), Running Archer (18), Three on the String (24) | moves and shoots often |
 
 Gap Finder, Steady Aim, Sniper, Two on the String tier 1, and Still Hunter stay open to every bow.
+
+## Gun lines (GD_S17_08)
+
+Three gun lines, named by weapon properties as the bow lines are ([combat.md](../core/combat.md#scatter-weapons)): the **pistol** (a gun with `light`), the **long gun** (a two-handed gun without `scatter`), and the **blunderbuss** (`scatter`).
+
+| Line | Perks (level) |
+| --- | --- |
+| Pistol (the duelist) | Brace of Pistols (4), Barrel to the Ribs (8), Hip Shot (12, pistols only), Reversed Grip (14), Practiced Ramrod (20) |
+| Long gun (the marksman) | Shoulder Brace (6), Ball Through Plate (10 / 16 / 22), Through and Through (14), Still Hunter (shared) |
+| Blunderbuss (the breacher) | Tight Choke (6), Powder Kick (10), Wide Mouth (16), Breach Load (20) |
+
+Hot Loads (12) is open to every gun.

@@ -64,6 +64,11 @@
           "type": "string",
           "description": "Damage-type tag that swaps armor DR for pierce_dr."
         },
+        "scatter_cone": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The length in units of a scatter weapon's cone, before the attacker's scatter_cone_length modifiers (docs/core/combat.md#scatter-weapons, GD_S17_08)."
+        },
         "moved_heavy_attack": {
           "type": "integer",
           "maximum": 0,
@@ -88,7 +93,8 @@
         "dr_applies_tag",
         "pierce_tag",
         "maneuver_save_multiplier",
-        "moved_heavy_attack"
+        "moved_heavy_attack",
+        "scatter_cone"
       ],
       "additionalProperties": false
     }

@@ -1,5 +1,5 @@
 #### GD_S17_08_firearm-perk-ladders Firearm perk ladders: pistols, long guns, and the blunderbuss
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: GD_S17_04_elemental-bolts-and-bullets, GD_S17_07_bow-perk-ladders
 - Modified: 2026-11-18

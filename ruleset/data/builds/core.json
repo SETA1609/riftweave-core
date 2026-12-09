@@ -569,6 +569,7 @@
       "description": "A pistol in each holster and nothing heavier than leather: fires from the hip, slips the return fire, and wins the duel before the dust settles.",
       "attributes": {"str": 4, "per": 8, "end": 5, "int": 5, "wil": 4, "agi": 8, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
+      "weapon": {"skill": "core:skill/guns", "carries": ["ammunition", "loading", "light"]},
       "suggested_tag_skills": ["core:skill/guns", "core:skill/evasion", "core:skill/light_armor"],
       "skill_priorities": [
         {"skill": "core:skill/guns", "to": 40},

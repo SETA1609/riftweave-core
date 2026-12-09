@@ -198,7 +198,9 @@
       },
       "moved": { "type": "boolean", "description": "Whether the attacker moved this turn before the attack; a still maneuver (Held Breath) is refused after a move. Default false." },
       "grenade": { "type": "string", "pattern": "^core:consumable/[a-z][a-z0-9_]*$", "description": "A grenade thrown as an area attack: its own dice and damage type with no ability added, and its riders on a hit (docs/core/combat.md#grenades). With it, delivery is area and damage.type may be left out." },
-      "burst_distance": { "type": "integer", "minimum": 0, "description": "With a grenade: squares from the burst point to this defender; over the grenade's radius, the outcome is outside. Default 0." }
+      "burst_distance": { "type": "integer", "minimum": 0, "description": "With a grenade: squares from the burst point to this defender; over the grenade's radius, the outcome is outside. Default 0." },
+      "cone_distance": { "type": "integer", "minimum": 0, "description": "With a scatter weapon: units from the shooter along the cone to this defender; over the cone's length (scatter_cone plus the attacker's scatter_cone_length modifiers) the outcome is outside. Default 0 (docs/core/combat.md#scatter-weapons)." },
+      "choke": { "type": "boolean", "description": "With a scatter weapon and the tight_choke flag: a single target at +1 damage die, no cone (delivery single)." }
     },
     "additionalProperties": false,
     "required": [
@@ -275,6 +277,8 @@
         "maximum": 100,
         "description": "The percent Spell Ward resisted: spell_ward_percent (END x 2 x tier) at most spell_ward_max_percent (50); 0 when not warded."
       },
+      "cone": { "type": "integer", "minimum": 0, "description": "A scatter shot: the cone's length in units." },
+      "dice_bonus": { "type": "integer", "minimum": 0, "description": "A choked scatter shot: damage dice added to the weapon's, rolled by the caller." },
       "stagger_ap": {
         "type": "integer",
         "minimum": 0,

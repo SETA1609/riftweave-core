@@ -659,7 +659,51 @@ def throw_grenade(vector):
     return {**result, "effects": list(consumable.get("effects", [])) if landed else []}
 
 
+SCATTER = "scatter"
+FLAG_TIGHT_CHOKE = "tight_choke"
+TARGET_CONE_LENGTH = "scatter_cone_length"
+
+
+def with_scatter(vector):
+    """A scatter weapon's shot (docs/core/combat.md#scatter-weapons): an area attack along a cone,
+    one creature at a time. Returns (vector, early, extra): the vector to resolve, a result that
+    ends it (outside the cone, or an error), and the fields the result gains. None for a weapon
+    without `scatter`."""
+    if SCATTER not in vector["attacker"].get("weapon_properties", []):
+        return None
+    modifiers = vector.get("modifiers", [])
+    if vector.get("choke"):
+        if FLAG_TIGHT_CHOKE not in granted_flags(modifiers):
+            return vector, {"error": "choke needs the tight_choke flag"}, {}
+        return {**vector, "delivery": "single"}, None, {"dice_bonus": 1}
+    if vector.get("delivery", "area") != "area":
+        return vector, {"error": "a scatter weapon is an area attack"}, {}
+    length = apply_modifiers(load_data("combat/pipeline.json")["pipeline"]["scatter_cone"], [m for m in modifiers if m["target"] == TARGET_CONE_LENGTH])
+    if vector.get("cone_distance", 0) > length:
+        outside = {
+            "outcome": OUTSIDE, "target": 0, "margin": None, "crit": False, "evaded": False, "blocked": False,
+            "evasion_rate": 0, "block_rate": 0, "parry_rate": 0, "parried": False, "warded": False, "ward_percent": 0,
+            "counter": False, "stagger_ap": 0, "damage": 0, "hp": vector["defender"]["hp"], "cone": length,
+        }
+        return vector, outside, {}
+    return {**vector, "delivery": "area"}, None, {"cone": length}
+
+
 def run_combat(vector):
+    """One attack (docs/core/combat.md). A scatter weapon fires a cone (docs/core/combat.md#scatter-weapons)."""
+    scattered = with_scatter(vector)
+    if scattered is None:
+        return fire(vector)
+    shot, early, extra = scattered
+    if early is not None:
+        return early
+    # The cone's own modifiers are read here, not by the attack roll.
+    own = [m for m in shot.get("modifiers", []) if m["target"] not in (TARGET_CONE_LENGTH, FLAG_TIGHT_CHOKE)]
+    result = fire({**{key: value for key, value in shot.items() if key not in ("cone_distance", "choke", "modifiers")}, **({"modifiers": own} if own else {})})
+    return result if "error" in result else {**result, **extra}
+
+
+def fire(vector):
     """One attack (docs/core/combat.md). With `ammunition`, a weapon that fires or throws spends one
     round, and a loading weapon must hold one (docs/core/combat.md#ammunition). With `grenade`, the
     attack is a thrown grenade (docs/core/combat.md#grenades)."""
