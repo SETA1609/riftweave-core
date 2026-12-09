@@ -20,6 +20,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S28_08_close-landed-parity-issues` | PO | Close the parity issues that landed through one pull request | — | FE_S28_07_gm-hazards-loot-economy |
 | `FE_S28_11_spellbook-page-and-cast-list` | FE | A spell list with a cast button on the play sheet, and a spellbook page for the rest | — | FE_S28_04_spellbook-cast-and-learn, FE_S09_02_spell-editor-page |
 | `PO_S28_12_file-spellbook-page-issue` | PO | File the spellbook page and cast list issue | — | — |
+| `QA_S28_16_fix-stale-e2e-specs` | QA | Fix the e2e specs the stat tiles, the creation rail, and the pool bar left stale | — | — |
+
 | `BE_S28_13_condition-duration-on-apply` | BE | A condition holds its duration from the moment it is applied | — | FE_S28_03_conditions-panel |
 | `FE_S28_14_conditions-panel-sets-the-status` | FE | The conditions panel picks the effect, the duration, and its count, then applies | — | BE_S28_13_condition-duration-on-apply |
 | `PO_S28_15_file-conditions-panel-issues` | PO | File the conditions panel issues | — | — |

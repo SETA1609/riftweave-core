@@ -1,0 +1,13 @@
+#### QA_S28_16_fix-stale-e2e-specs Fix the e2e specs the stat tiles, the creation rail, and the pool bar left stale
+- Status: review
+- Priority: high
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: a run of the Playwright suite against the app served from `development` had 13 of 66 specs red, while the Vitest suites were green. The frontend PRs updated their unit specs and not the e2e ones.
+  - **Causes** [V 2026-12-09, a run of `chromium` against `./scripts/app.sh`]: (1) rw-record shows numbers as stat tiles (FE_S25_09), but ten specs read a table `row` and `cell`; (2) the creation rail groups race and background under Origin from 768px (FE_S25_05); (3) the creation flow replaced the quick sheet's "Create character" button, which the game-in-play spec clicked; (4) the pool bar prints `.figures`, not `.pool-value`.
+  - **Fix:** `frontend/e2e/helpers.ts` holds `entry` (a tile's value or a table cell, by key), `inCard`, and `createCharacter` (the creation flow at 1280px, then Play as this character). The specs use them. No page code changes.
+  - **The quick sheet spec** (`app.spec.ts`, "the sheet computes stats") passes again through the same helper; FE_S25_13 removes it with the page.
+- Keys: `frontend/e2e/helpers.ts`
+- Files: ~9 (frontend/e2e/helpers.ts, app.spec.ts, attack-panels.spec.ts, bestiary.spec.ts, creation.spec.ts, gm-world.spec.ts, menus.spec.ts, play-sheet.spec.ts, changes/, docs/decisions/)
+- See: docs/decisions/QA_S28_16_fix-stale-e2e-specs.md
+- Done when: the `chromium` project passes with no failures. [V 2026-12-09: 65 passed, 1 skipped]
