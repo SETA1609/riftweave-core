@@ -70,7 +70,7 @@ func TestTheCollectionsAreEveryTableToStudyABuild(t *testing.T) {
 			t.Errorf("%s: %d rows, columns %v", collection.Name, collection.Count, collection.Columns)
 		}
 	}
-	var want = []string{"weapons", "armor", "accessories", "consumables", "gear", "materials", "gems", "monsters", "spells", "features", "races", "backgrounds", "skills", "conditions", "effects"}
+	var want = []string{"weapons", "armor", "accessories", "consumables", "gear", "materials", "gems", "crafted_items", "monsters", "spells", "features", "races", "backgrounds", "skills", "conditions", "effects"}
 	if !slices.Equal(names, want) {
 		t.Errorf("collections %v, want %v", names, want)
 	}
@@ -223,5 +223,67 @@ func TestTheSpellTableShowsTheManaTheFormulaGives(t *testing.T) {
 		if row := find(spells.Rows, ref); row == nil || row.Row["cost"].(map[string]any)["mana"] != want {
 			t.Errorf("%s: %+v, want mana %v", ref, row, want)
 		}
+	}
+}
+
+// BE_S08_27: every row with a cost shows it in copper, and the crafted items are a collection whose
+// phase is computed, never stored (docs/modules/crafting.md).
+func TestEveryPricedRowShowsItsPriceInCopper(t *testing.T) {
+	var ruleset *data.Ruleset = load(t)
+	var weapons Output = run(t, ruleset, Input{Operation: OperationList, Collection: "weapons"})
+	var longsword *Row = find(weapons.Rows, "core:weapon/longsword")
+	if number(field(longsword.Row, "price_copper")) != 1500 {
+		t.Errorf("15 gold is 1500 copper, got %v", field(longsword.Row, "price_copper"))
+	}
+	var cursed *Row = find(weapons.Rows, "core:weapon/cursed_iron_longsword")
+	if number(field(cursed.Row, "price_copper")) != 800 {
+		t.Errorf("8 gold is 800 copper, got %v", field(cursed.Row, "price_copper"))
+	}
+}
+
+func TestPricesInDifferentCoinsFilterAndSortTogether(t *testing.T) {
+	var ruleset *data.Ruleset = load(t)
+	var high float64 = 1000
+	var cheap Output = run(t, ruleset, Input{Operation: OperationList, Collection: "weapons", Filters: []Filter{{Field: "price_copper", Max: &high}}, Sort: &Sort{Field: "price_copper", Descending: true}})
+	if find(cheap.Rows, "core:weapon/cursed_iron_longsword") == nil || find(cheap.Rows, "core:weapon/longsword") != nil {
+		t.Errorf("800 copper is under 1000 and 1500 is not: %v", refs(cheap.Rows))
+	}
+	for index := 1; index < len(cheap.Rows); index++ {
+		if number(field(cheap.Rows[index-1].Row, "price_copper")) < number(field(cheap.Rows[index].Row, "price_copper")) {
+			t.Errorf("not dearest first at %s", cheap.Rows[index].Ref)
+		}
+	}
+}
+
+func TestACraftedItemIsComposedWithItsComputedPhase(t *testing.T) {
+	var ruleset *data.Ruleset = load(t)
+	var crafted Output = run(t, ruleset, Input{Operation: OperationList, Collection: "crafted_items"})
+	if len(crafted.Rows) != 6 {
+		t.Fatalf("six crafted items, got %v", refs(crafted.Rows))
+	}
+	var steel *Row = find(crafted.Rows, "core:crafted_item/steel_longsword")
+	if steel == nil || steel.Row["phase"] != "metal" {
+		t.Fatalf("a steel blade is metal: %+v", steel)
+	}
+	var ruby *Row = find(crafted.Rows, "core:crafted_item/ruby_engraved_steel_longsword")
+	if ruby == nil || ruby.Row["phase"] != "fire" {
+		t.Errorf("the ruby's phase overwrites the steel's: %+v", ruby)
+	}
+	var bow *Row = find(crafted.Rows, "core:crafted_item/sapphire_engraved_elven_bow")
+	if bow == nil || bow.Row["phase"] != "water" {
+		t.Errorf("the sapphire's phase overwrites the wood's: %+v", bow)
+	}
+}
+
+func TestACraftedItemIsPricedByItsBaseAndMaterial(t *testing.T) {
+	var ruleset *data.Ruleset = load(t)
+	var crafted Output = run(t, ruleset, Input{Operation: OperationGet, Collection: "crafted_items", Ref: "core:crafted_item/steel_longsword"})
+	if crafted.Row == nil || number(field(crafted.Row.Row, "price_copper")) != 3000 {
+		t.Errorf("a 1500 copper longsword in steel, value 2.0, is 3000: %+v", crafted.Row)
+	}
+	var cheap float64 = 100000
+	var listed Output = run(t, ruleset, Input{Operation: OperationList, Collection: "crafted_items", Filters: []Filter{{Field: "price_copper", Max: &cheap}}, Sort: &Sort{Field: "price_copper"}})
+	if len(listed.Rows) == 0 {
+		t.Error("crafted items filter and sort by price")
 	}
 }
