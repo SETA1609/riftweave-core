@@ -1,5 +1,6 @@
 #### PO_S32_01_file-webmcp-story File the WebMCP story
-- Status: review
+- Status: done
+- Merged: #581, 2026-12-09
 - Priority: low
 - Needs: —
 - Modified: 2026-12-09
