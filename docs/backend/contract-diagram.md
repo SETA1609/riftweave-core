@@ -21,6 +21,7 @@ classDiagram
         object growth
         integer level
         skills skills
+        object weapon
     }
     class attributes {
     }
@@ -245,6 +246,7 @@ classDiagram
         key maneuver
         modifiers modifiers
         object off_damage
+        enum range_band
         integer reactions_used
         List~object~ rolls
         List~key~ situations
@@ -264,6 +266,7 @@ classDiagram
         integer stamina
         integer stopped
         List~object~ strikes
+        object zone
     }
 ```
 

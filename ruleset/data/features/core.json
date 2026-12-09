@@ -867,7 +867,7 @@
     {
       "key": "two_on_the_string",
       "label": "Two on the String",
-      "description": "You learn to nock and loose two arrows at once: you can make the Split Nock maneuver.",
+      "description": "You learn to nock and loose two arrows at once: you can make the Split Nock maneuver; from the second tier, with a shortbow, each of its strikes is easier by 10.",
       "type": "perk",
       "category": "combat",
       "prerequisite": {
@@ -885,9 +885,28 @@
         ],
         "perks": []
       },
-      "ranks": 1,
+      "ranks": 2,
       "unlocks": [
         "core:maneuver/split_nock"
+      ],
+      "rank_levels": [
+        6,
+        12
+      ],
+      "rank_values": {
+        "split_nock_attack": [
+          0,
+          10
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "split_nock_attack",
+          "operation": "add",
+          "value": 0,
+          "source": "feature:two_on_the_string",
+          "origin": "core:origin/trained"
+        }
       ]
     },
     {
@@ -916,6 +935,409 @@
       "ranks": 1,
       "unlocks": [
         "core:maneuver/held_breath"
+      ]
+    },
+    {
+      "key": "full_draw",
+      "label": "Full Draw",
+      "description": "You draw the longbow to the ear: a longbow adds your strength over the draw's weight to its damage, up to 3.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "str": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "heavy_bow_strength_damage",
+          "operation": "add",
+          "value": 3,
+          "source": "feature:full_draw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "bodkin_point",
+      "label": "Bodkin Point",
+      "description": "You file arrowheads to bite through plate: a longbow arrow ignores 25% of armor DR, 50% at the second tier, 75% at the third.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 3,
+      "rank_levels": [
+        8,
+        14,
+        20
+      ],
+      "rank_values": {
+        "heavy_bow_armor_pierce": [
+          25,
+          50,
+          75
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "heavy_bow_armor_pierce",
+          "operation": "add",
+          "value": 25,
+          "source": "feature:bodkin_point",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "arrow_storm",
+      "label": "Arrow Storm",
+      "description": "You learn to empty the quiver on one patch of ground: you can make the Arrow Storm maneuver with a longbow.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 12,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/full_draw"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "unlocks": [
+        "core:maneuver/arrow_storm"
+      ]
+    },
+    {
+      "key": "far_mark",
+      "label": "Far Mark",
+      "description": "You read the wind at a distance: a longbow's normal range is half again as long, and Held Breath at long range takes no range penalty.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 18,
+        "abilities": {
+          "per": 8
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/bodkin_point"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "heavy_bow_range",
+          "operation": "multiply",
+          "value": 1.5,
+          "source": "feature:far_mark",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "held_breath_long_range",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:far_mark",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "heart_seeker",
+      "label": "Heart Seeker",
+      "description": "You put the held shot where it ends the fight: a Held Breath shot with a longbow that crits doubles its damage dice once more.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 24,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 70
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/far_mark"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "held_breath_crit_dice",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:heart_seeker",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "loose_and_step",
+      "label": "Loose and Step",
+      "description": "You shoot and slip away in one motion: after an attack with a shortbow you move 1 unit for no AP.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "agi": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "without_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "free_move_after_light_bow",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:loose_and_step",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "quick_nock",
+      "label": "Quick Nock",
+      "description": "Your hands know the string: an attack with a shortbow costs 1 AP less, so a deep pool shoots twice a turn.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "abilities": {
+          "agi": 7
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "without_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "light_bow_attack_ap",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:quick_nock",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "parting_shot",
+      "label": "Parting Shot",
+      "description": "You loose as you break away: a disengage and a shortbow attack together cost the attack's AP.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/loose_and_step"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "without_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "parting_shot",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:parting_shot",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "running_archer",
+      "label": "Running Archer",
+      "description": "You shoot while the foe is at your belt: no penalty for shooting into melee with a shortbow, and moving after a shot this turn draws no opportunity attack.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 18,
+        "abilities": {
+          "agi": 8
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 70
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/quick_nock"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "without_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "running_archer",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:running_archer",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "three_on_the_string",
+      "label": "Three on the String",
+      "description": "You nock three arrows where there were two: Split Nock looses three arrows.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 24,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 80
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/two_on_the_string",
+            "rank": 2
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "without_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "split_nock_strikes",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:three_on_the_string",
+          "origin": "core:origin/trained"
+        }
       ]
     },
     {

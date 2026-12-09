@@ -610,6 +610,8 @@ def maneuver_cost(maneuver, loadout=None):
 
 FIRES = ("ammunition", "thrown")
 LOADING = "loading"
+HEAVY = "heavy"
+BAND_LONG = "long"
 NO_ROUNDS_LEFT = "the weapon has no rounds left"
 MUST_RELOAD = "the weapon must reload first"
 
@@ -762,6 +764,9 @@ def strike(vector):
     loadout = vector.get("loadout")
     if loadout is not None and attack_sequence_of(loadout) is None:
         return {"error": no_sequence_error(loadout)}
+    # The longbow stands and hits hard: a heavy ranged weapon shot after a move takes the penalty (GD_S17_07).
+    if vector.get("moved") and vector.get("range", "melee") == "ranged" and HEAVY in attacker.get("weapon_properties", []):
+        situation_mods.append({"target": "attack_roll", "operation": "add", "value": pipeline["moved_heavy_attack"], "source": "moved_heavy_bow"})
     if maneuver is not None and maneuver.get("attack", 0):
         situation_mods.append({"target": "attack_roll", "operation": "add", "value": maneuver["attack"], "source": f"maneuver:{maneuver['key']}"})
 
@@ -1000,9 +1005,22 @@ def sequence_maneuver(vector, plan, ap):
         raise ValueError("a maneuver is made with the attack action")
     if "loadouts" in row and vector["loadout"]["main"] not in row["loadouts"]:
         raise ValueError(f"{key} needs " + " or ".join(f"a {kind} main hand" for kind in row["loadouts"]))
+    properties = vector["attacker"].get("weapon_properties", [])
+    for wanted in row.get("weapon_properties", []):
+        if wanted not in properties:
+            raise ValueError(f"{key} needs a {wanted} weapon")
+    if "range_band" in row and vector.get("range_band") != row["range_band"]:
+        raise ValueError(f"{key} is made at {row['range_band']} range")
     cost = max(ap + row["ap"], 1)
     if vector.get("ap") is not None and vector["ap"] < cost:
         raise ValueError(f"{key} needs {cost} AP")
+    if row.get("spends_all") and vector.get("ap") is not None:
+        cost = vector["ap"]
+    if "area" in row:
+        # Every creature in the zone (each foe given) takes at least one strike.
+        missing = set(range(len(vector["foes"]))) - set(vector.get("targets", []))
+        if missing:
+            raise ValueError(f"{key} strikes every creature in the zone")
     return [("main", row.get("attack", 0))] * row.get("strikes", 1), cost
 
 
@@ -1257,6 +1275,9 @@ def run_attack_sequence(vector):
                 queue.append({"hand": hand, "attack": strike["attack"], "foe": others[0], "free": True, "carried": True})
     stamina = ap * load_data("actions/core.json")["stamina_per_ap"]
     result = {"action": action, "sequence": row["key"], "ap": ap, "stamina": stamina, "strikes": strikes, "hp": hp, "lost": lost}
+    zone = next((m["area"] for m in load_data("maneuvers/core.json")["maneuvers"] if m["key"] == vector.get("maneuver") and "area" in m), None)
+    if zone is not None:
+        result["zone"] = dict(zone)
     if "ammunition" in vector:
         left = {hand: {"rounds": rounds["rounds"], **({"loaded": rounds.get("loaded", False)} if loading[hand] else {})} for hand, rounds in counted.items()}
         result.update(ammunition=left, reloads=reloads, stopped=stopped)
@@ -1479,6 +1500,20 @@ def take_perk(actor, held, key):
             entry = {"needs": "perk", "key": ref.rsplit("/", 1)[-1]}
             if wanted > 1:
                 entry.update({"min": wanted, "has": has})
+            unmet.append(entry)
+    # The held weapon, by skill and properties (GD_S17_07): no weapon in hand fails the entry.
+    wanted = need.get("weapon")
+    if wanted:
+        held_weapon = actor.get("weapon") or {}
+        carried = set(held_weapon.get("properties", []))
+        fits = (
+            held_weapon.get("skill") == wanted["skill"]
+            and set(wanted.get("with_properties", [])) <= carried
+            and not set(wanted.get("without_properties", [])) & carried
+        )
+        if not fits:
+            entry = {"needs": "weapon", "skill": wanted["skill"].rsplit("/", 1)[-1]}
+            entry.update({name: wanted[name] for name in ("with_properties", "without_properties") if name in wanted})
             unmet.append(entry)
     # A held perk that excludes this one, or that this one excludes, blocks it: the trip line
     # blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).

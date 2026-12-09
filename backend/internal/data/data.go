@@ -318,6 +318,10 @@ type Pipeline struct {
 	// ManeuverSaveMultiplier times the weapon attribute is a maneuver attempt's DC before
 	// its save bonus (GD_S05_04).
 	ManeuverSaveMultiplier int64 `json:"maneuver_save_multiplier"`
+
+	// MovedHeavyAttack is added to the attack of a ranged shot with a heavy weapon after a move
+	// this turn (the longbow stands, GD_S17_07).
+	MovedHeavyAttack int64 `json:"moved_heavy_attack"`
 }
 
 // DamageType is one row of combat/damage_types.json. Physical and Pierce are the pipeline's
@@ -411,6 +415,23 @@ type Maneuver struct {
 	Hold      bool `json:"hold"`
 	// Zone is Pinning Fire's zone; nil for the rest.
 	Zone *ManeuverZone `json:"zone"`
+	// Area is the zone an attack_sequence maneuver's strikes fall on (Arrow Storm, GD_S17_07): every
+	// creature in it takes at least one strike. RangeBand is the band it is made at; "": any.
+	Area      *ManeuverArea `json:"area"`
+	RangeBand string        `json:"range_band"`
+}
+
+// The attack range a ranged maneuver reads, the weapon property that sets the longbow apart, and
+// the long range band.
+const (
+	RangeRanged   = "ranged"
+	PropertyHeavy = "heavy"
+	BandLong      = "long"
+)
+
+// ManeuverArea is the radius of the zone a maneuver's strikes fall on.
+type ManeuverArea struct {
+	Radius int64 `json:"radius"`
 }
 
 // ManeuverCommand is the command a maneuver runs in.
@@ -839,6 +860,16 @@ type Prerequisite struct {
 	Abilities map[string]int64   `json:"abilities"`
 	Skills    []SkillRequirement `json:"skills"`
 	Perks     []PerkRequirement  `json:"perks"`
+	// Weapon is the held weapon a perk needs, by skill and properties (GD_S17_07).
+	Weapon *WeaponRequirement `json:"weapon"`
+}
+
+// WeaponRequirement names the weapon a perk needs by its skill and properties, never by key:
+// the held weapon uses the skill, carries every With property, and none of the Without ones.
+type WeaponRequirement struct {
+	Skill   string   `json:"skill"`
+	With    []string `json:"with_properties"`
+	Without []string `json:"without_properties"`
 }
 
 // PerkRequirement is a prerequisite perk { perk, rank }: held at that rank or above, 1 when the

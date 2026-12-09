@@ -129,6 +129,17 @@
     {"key": "undead_resistance", "label": "Undead Resistance", "kind": "number", "description": "Percent less taken from undead attacks and effects.", "pending": true},
     {"key": "white_magic_magnitude", "label": "White Magic Magnitude", "kind": "number", "description": "Multiplier on white magic magnitude: 1.25 is 25% more, 0.5 is half.", "pending": true},
     {"key": "woodland_stride", "label": "Woodland Stride", "kind": "flag", "description": "Difficult terrain of plants and undergrowth costs the actor no extra movement.", "pending": true},
-    {"key": "yellow_magic_duration", "label": "Yellow Magic Duration", "kind": "number", "description": "Multiplier on yellow magic duration: 1.25 is 25% more, 0.5 is half.", "pending": true}
+    {"key": "yellow_magic_duration", "label": "Yellow Magic Duration", "kind": "number", "description": "Multiplier on yellow magic duration: 1.25 is 25% more, 0.5 is half.", "pending": true},
+    {"key": "heavy_bow_strength_damage", "label": "Heavy Bow Strength Damage", "kind": "number", "description": "A heavy bow adds the actor's STR minus 5 to its damage, at most this many points (Full Draw: 3).", "pending": true},
+    {"key": "heavy_bow_armor_pierce", "label": "Heavy Bow Armor Pierce", "kind": "number", "description": "Percent of the target's armor DR a heavy bow's arrow ignores (Bodkin Point: 25, 50, 75), as core:effect/armor_pierce.", "pending": true},
+    {"key": "heavy_bow_range", "label": "Heavy Bow Range", "kind": "number", "description": "Multiplier on a heavy bow's rangeNormal: 1.5 is half again.", "pending": true},
+    {"key": "held_breath_long_range", "label": "Held Breath at Long Range", "kind": "flag", "description": "Held Breath at long range takes no range penalty (Far Mark).", "pending": true},
+    {"key": "held_breath_crit_dice", "label": "Held Breath Crit Dice", "kind": "flag", "description": "A Held Breath shot with a heavy bow that crits doubles its damage dice once more (Heart Seeker).", "pending": true},
+    {"key": "free_move_after_light_bow", "label": "Free Move After a Light Bow Shot", "kind": "number", "description": "Units the actor moves after an attack with a bow that is not heavy, for no AP (Loose and Step).", "pending": true},
+    {"key": "light_bow_attack_ap", "label": "Light Bow Attack AP", "kind": "number", "description": "AP added to the cost of an attack with a bow that is not heavy: -1 makes it 2 AP (Quick Nock).", "pending": true},
+    {"key": "split_nock_attack", "label": "Split Nock Attack", "kind": "number", "description": "Points added to each Split Nock strike with a bow that is not heavy: 10 makes -20 into -10 (Two on the String, tier 2).", "pending": true},
+    {"key": "split_nock_strikes", "label": "Split Nock Strikes", "kind": "number", "description": "Strikes added to Split Nock with a bow that is not heavy: 1 makes three (Three on the String).", "pending": true},
+    {"key": "parting_shot", "label": "Parting Shot", "kind": "flag", "description": "A disengage and an attack with a bow that is not heavy together cost the attack's AP.", "pending": true},
+    {"key": "running_archer", "label": "Running Archer", "kind": "flag", "description": "No penalty for a bow that is not heavy shooting into melee, and a move after a shot this turn draws no opportunity attack.", "pending": true}
   ]
 }

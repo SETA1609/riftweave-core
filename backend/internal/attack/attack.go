@@ -99,6 +99,8 @@ type Input struct {
 	Ammunition *HandRounds `json:"ammunition"`
 	// Maneuver is an attack_sequence maneuver made with the attack action (Split Nock, GD_S17_06).
 	Maneuver string `json:"maneuver"`
+	// RangeBand is the band the attack is made at, read by a maneuver that names one (Arrow Storm).
+	RangeBand string `json:"range_band"`
 }
 
 // StrikeResult is one strike made.
@@ -138,6 +140,8 @@ type Result struct {
 	Strikes  []StrikeResult `json:"strikes"`
 	HP       []int64        `json:"hp"`
 	Lost     int64          `json:"lost"`
+	// Zone is the area an attack_sequence maneuver's strikes fell on (Arrow Storm); left out otherwise.
+	Zone *data.ManeuverArea `json:"zone,omitempty"`
 	// Ammunition, Reloads, and Stopped come with the ammunition input: the rounds each counted
 	// hand has left, the reloads a full attack made from its AP, and the strikes it did not make.
 	Ammunition *HandRounds `json:"ammunition,omitempty"`
@@ -345,9 +349,28 @@ func withManeuver(ruleset *data.Ruleset, input *Input, strikes []planned, cost i
 	if len(maneuver.Loadouts) > 0 && !slices.Contains(maneuver.Loadouts, input.Loadout.Main) {
 		return nil, 0, &data.MissingInputError{Subject: maneuver.Key, Needs: either(maneuver.Loadouts)}
 	}
+	for _, property := range maneuver.WeaponProperties {
+		if !slices.Contains(input.Attacker.WeaponProperties, property) {
+			return nil, 0, &data.MissingInputError{Subject: maneuver.Key, Needs: "a " + property + " weapon"}
+		}
+	}
+	if maneuver.RangeBand != "" && input.RangeBand != maneuver.RangeBand {
+		return nil, 0, fmt.Errorf("%s is made at %s range", maneuver.Key, maneuver.RangeBand)
+	}
 	var actionPoints int64 = max(cost+maneuver.AP, 1)
 	if input.AP != nil && *input.AP < actionPoints {
 		return nil, 0, fmt.Errorf("%s needs %d AP", maneuver.Key, actionPoints)
+	}
+	if maneuver.SpendsAll && input.AP != nil {
+		actionPoints = *input.AP
+	}
+	if maneuver.Area != nil {
+		// Every creature in the zone (each foe given) takes at least one strike.
+		for foe := range input.Foes {
+			if !slices.Contains(input.Targets, int64(foe)) {
+				return nil, 0, fmt.Errorf("%s strikes every creature in the zone", maneuver.Key)
+			}
+		}
 	}
 	var made []planned = make([]planned, max(maneuver.Strikes, 1))
 	for index := range made {
@@ -564,6 +587,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	var struckByMain map[int64]bool = map[int64]bool{}
 	var scissorLeft bool = input.Action == "full_attack" && slices.Contains(flags, "scissor_cut")
 	var result Result = Result{Action: input.Action, Sequence: row.Key, AP: actionPoints, Strikes: []StrikeResult{}, HP: hitPoints}
+	result.Zone = zoneOf(ruleset, input.Maneuver)
 	for index := 0; index < len(queue); index++ {
 		var strike *planned = &queue[index]
 		var carried bool = strike.carried
@@ -751,4 +775,12 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		result.Ammunition, result.Reloads, result.Stopped = &counted, &reloads, &stopped
 	}
 	return result, nil
+}
+
+// zoneOf is the area a maneuver's strikes fall on (Arrow Storm), nil for none or no maneuver.
+func zoneOf(ruleset *data.Ruleset, key string) *data.ManeuverArea {
+	if made, known := ruleset.Maneuvers.Get(key); known {
+		return made.Area
+	}
+	return nil
 }

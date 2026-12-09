@@ -567,6 +567,8 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 			Source:    "maneuver:" + maneuver.Key,
 		})
 	}
+	// The longbow stands and hits hard: a heavy ranged weapon shot after a move takes the penalty (GD_S17_07).
+	attackModifiers = append(attackModifiers, movedHeavy(&input, pipeline)...)
 	if defender.Stance != "" && defender.Stance != "dodge" && defender.Stance != "block" {
 		return Result{}, &data.NotDefinedError{Kind: "stance", Key: defender.Stance}
 	}
@@ -847,4 +849,12 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery st
 		return 0, 0, err
 	}
 	return evasionRate, max(widened, 0), nil
+}
+
+// movedHeavy is the attack penalty of a ranged shot with a heavy weapon made after a move this turn.
+func movedHeavy(input *Input, pipeline *data.Pipeline) []modifier.Modifier {
+	if !input.Moved || input.Range != data.RangeRanged || !slices.Contains(input.Attacker.WeaponProperties, data.PropertyHeavy) {
+		return nil
+	}
+	return []modifier.Modifier{{Target: "attack_roll", Operation: modifier.Add, Value: float64(pipeline.MovedHeavyAttack), Source: "moved_heavy_bow"}}
 }
