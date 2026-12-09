@@ -27,9 +27,9 @@ TypeScript 5 as a peer, and Angular 22 needs TypeScript 6. [V 2026-11-14]
 `api.ts` sends every call through a transport: `httpTransport(baseUrl)` over openapi-fetch, or
 `wasmTransport(core)`, which maps the same paths onto the commands the server would run
 (`/v1/commands/<name>` to `<name>`, the session paths to `session` with their `operation`). The
-build chooses: angular.json `define`s `RIFTWEAVE_API`, `null` by default (WebAssembly) and `''` in
-the `api` configuration (the dev proxy). The server sends no CORS headers (api.md, Not covered), so
-`ng serve --configuration api` proxies `/v1` and `/openapi.json` to `127.0.0.1:8080`
+build chooses: its `Environment`'s `api` is `null` (WebAssembly) or `''` (the dev proxy or nginx;
+[Environments](#environments)). The server sends no CORS headers (api.md, Not covered), so
+`ng serve --configuration local-api` proxies `/v1` and `/openapi.json` to `127.0.0.1:8080`
 (`proxy.conf.json`).
 
 ## The core in the browser
@@ -134,6 +134,21 @@ A player's games live in their browser (APP-16), in two layers. [V 2026-11-16, `
   or a backup older than 7 days, is marked, and the screen says that saves live in this browser
   only.
 
+## Environments
+
+One typed `Environment` per build (FE_S18_02), swapped in by `fileReplacements`; the app reads it through the `ENVIRONMENT` token ([environment.md](../../frontend/src/environments/environment.md)).
+
+| Field | `local` (`ng serve`, WebAssembly) | `local-api` (`app.sh`) | `container` (`app-container.sh`) | `pages` |
+| --- | --- | --- | --- | --- |
+| `api` | `null` | `''` | `''` | `null` |
+| `dev` | `true` | `true` | `false` | `false` |
+| `serviceWorker` | `false` | `false` | `false` | `true` |
+| `rooms` | local Supabase | local Supabase | `null` | `null` until OPS_S18_03 |
+| `telemetry` | `local`, `localhost:4318` | `local`, `localhost:4318` | `off` | `off` |
+| `logLevel` | `debug` | `debug` | `info` | `warn` |
+
+`RIFTWEAVE_RULES_VERSION` is the one remaining `define`, set to the release tag on Pages. The `container` and `pages` configurations also swap `app/dev-console-loader.ts` for a no-op, so the dev console is not in their bundles.
+
 ## Tests
 
 `npm test` runs the specs (Vitest, through `@angular/build:unit-test`). The API specs run twice,
@@ -147,7 +162,7 @@ through each transport: a real `riftweave-server` at `RIFTWEAVE_API` (default
   app's attack call, and each result matches the vector's `expect`.
 
 `npm run e2e` runs the end-to-end specs (`e2e/*.spec.ts`, Playwright, Chromium) twice: the
-`chromium` project against the app served by `ng serve --configuration api` and its proxy, with a
+`chromium` project against the app served by `ng serve --configuration local-api` and its proxy, with a
 real `riftweave-server` behind it, and the `chromium-wasm` project against the default build on
 port 4300, with no proxy, where every call runs in the page. All three are started by
 `playwright.config.ts` unless one is already running, so `./scripts/app.sh` and CI reuse theirs.
