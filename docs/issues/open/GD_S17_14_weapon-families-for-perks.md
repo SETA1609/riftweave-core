@@ -1,5 +1,5 @@
 #### GD_S17_14_weapon-families-for-perks Weapon families: a perk names a pistol or a long gun once
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: GD_S17_07_bow-perk-ladders, GD_S17_08_firearm-perk-ladders
 - Modified: 2026-12-09
