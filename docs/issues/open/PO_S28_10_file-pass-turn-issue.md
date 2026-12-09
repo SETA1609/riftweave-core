@@ -1,0 +1,11 @@
+#### PO_S28_10_file-pass-turn-issue File the pass-turn and status issue
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the character sheet needs a pass turn, and its status must show what a turn or a rest changed. File it.
+  - **Filed:** `FE_S28_09_pass-turn-and-status` (S28), with a row in the story.
+- Keys: the issue and its story row
+- Files: ~4 (docs/issues/open/, docs/stories/S28-frontend-parity.md, changes/)
+- See: docs/issues/open/FE_S28_09_pass-turn-and-status.md
+- Done when: the issue is filed, one file, with a row in its story.
