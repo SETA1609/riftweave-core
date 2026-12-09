@@ -8,3 +8,4 @@
 @media (min-width: 768px) {
   .panes { grid-template-columns: 5fr 7fr; }
 }
+.changes { margin: 0; padding: 0; list-style: none; }

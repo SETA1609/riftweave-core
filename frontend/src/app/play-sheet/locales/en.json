@@ -71,5 +71,15 @@
     "taunted": "Taunt",
     "staggered": "Stagger",
     "overdosed": "Overdose"
+  },
+  "pass_turn": "Pass turn",
+  "turns_to_pass": "turns to pass",
+  "changes": "Changes",
+  "nothing_changed": "Nothing changed",
+  "change": {
+    "pool": "{{pool}} from {{from}} to {{to}}",
+    "gained": "{{name}} gained ({{stacks}})",
+    "lost": "{{name}} gone",
+    "stacks": "{{name}} stacks from {{from}} to {{to}}"
   }
 }

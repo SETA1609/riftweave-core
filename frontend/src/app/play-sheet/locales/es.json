@@ -71,5 +71,15 @@
     "taunted": "Provocación",
     "staggered": "Tambaleo",
     "overdosed": "Sobredosis"
+  },
+  "pass_turn": "Pasar turno",
+  "turns_to_pass": "turnos que pasan",
+  "changes": "Cambios",
+  "nothing_changed": "Nada cambió",
+  "change": {
+    "pool": "{{pool}} de {{from}} a {{to}}",
+    "gained": "{{name}} ganado ({{stacks}})",
+    "lost": "{{name}} desaparecido",
+    "stacks": "{{name}} acumulaciones de {{from}} a {{to}}"
   }
 }
