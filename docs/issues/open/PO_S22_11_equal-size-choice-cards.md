@@ -1,0 +1,11 @@
+#### PO_S22_11_equal-size-choice-cards Add the creation flow's cards to the equal-size panels issue
+- Status: review
+- Priority: low
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the race and background cards should be the same size too, and then the traits and tagged skills.
+  - **Changed:** `FE_S22_10_equal-size-panels` now covers the creation flow's choice cards (`rw-select-card` in `choice-list`): its Do, Files, and Done when. All six creation steps that pick from cards (sex, race, background, traits, tagged skills, starting perks) are one `rw-choice-list`, so the fix and its check name each.
+- Keys: the changed issue
+- Files: ~3 (docs/issues/open/, changes/)
+- See: docs/issues/open/FE_S22_10_equal-size-panels.md
+- Done when: the issue names the choice cards, the files, and a check that they are one size.
