@@ -1,5 +1,6 @@
 #### BE_S25_10_session-derived-with-creation-perks A session's `derived` counts a creation perk's modifiers, like the check and the stored resources (backend)
-- Status: review
+- Status: done
+- Merged: #571, 2026-12-09
 - Priority: high
 - Needs: BE_S25_03_creation-flow-steps
 - Modified: 2026-12-07
