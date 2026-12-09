@@ -1,0 +1,16 @@
+#### GD_S17_14_weapon-families-for-perks Weapon families: a perk names a pistol or a long gun once
+- Status: todo
+- Priority: medium
+- Needs: GD_S17_07_bow-perk-ladders, GD_S17_08_firearm-perk-ladders
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: bows, crossbows, and guns should have types a perk can name, without storing a fact twice. Today each bow and gun perk repeats its held-weapon predicate (`prerequisite.weapon` `{ skill, with_properties, without_properties }`, GD_S17_07), so "a pistol is a gun with `light`" is written in five perks.
+  - **A new `weapon_families` table.** One row per family: `key`, `label`, `description`, `skill`, `with_properties`, `without_properties`. Starting rows: `pistol` (guns, `light`), `long_gun` (guns, `two_handed`, not `scatter`), `blunderbuss` (guns, `scatter`). Bows, crossbows, and the thrown weapons need no row: their skill already names them (`bows`, `crossbows`, `throwing_weapons`) [A].
+  - **A weapon's family is computed**, never stored: no `family` column on a weapon base. A stored family beside `skill` and `properties` is a fact about two non-key fields, which third normal form forbids ([Kent 1983](https://www.bkent.net/Doc/simple5.htm): a non-key field is a fact about the key, the whole key, and nothing but the key). State that in the schema description so nobody adds the column.
+  - **A perk names a family:** `prerequisite.weapon` gains `family` (a `core:weapon_family/<key>` ref), an alternative to `skill` plus properties; `skill` plus properties keeps working. `take_perk` in the Python reference and the Go core resolve the family to its predicate.
+  - **Switch the pistol, long-gun, and blunderbuss perks** of GD_S17_08 to `family`, and check that no perk still repeats a predicate a family holds.
+  - **The name is `family`, not `kind` or `type`:** `type` appears in 1,097 schema properties (item, feature, damage, effect) and `kind` on modifier targets and ammunition, so both already mean something else [V 2026-12-09, `grep` of `ruleset/schemas`]; `family` is free.
+  - Whether the triangle (GD_S15_09) ever reads a family is its own decision; it is on damage type.
+- Keys: `ruleset/data/weapon_families/core.json`, `weapon_family.schema.json`, `prerequisite.weapon.family`, a `core:weapon_family/<key>` ref
+- Files: ~16 (docs/core/progression.md, docs/modules/weapons.md, ruleset/schemas/weapon_family.schema.json, ruleset/schemas/feature.schema.json, ruleset/data/weapon_families/core.json, ruleset/data/features/core.json, ruleset/scripts/validate.py, ruleset/scripts/kernel_reference.py, backend/internal/progression/, backend/contract/progression.json, ruleset/tests/vectors/progression.json, docs/decisions/GD_S17_14_weapon-families-for-perks.md, changes/GD_S17_14_weapon-families-for-perks.md)
+- See: docs/modules/weapons.md (gun lines), docs/decisions/GD_S17_08_firearm-perk-ladders.md, docs/theory/data-models.md
+- Done when: a vector shows a pistol perk taken with a flintlock pistol and refused with an arquebus through `family`; no perk repeats a family's predicate; a weapon base has no `family` field and the schema says why; `validate.py` fails on a family ref that does not resolve; the tests pass.

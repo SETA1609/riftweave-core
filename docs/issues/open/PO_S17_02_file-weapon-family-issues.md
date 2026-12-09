@@ -1,0 +1,13 @@
+#### PO_S17_02_file-weapon-family-issues File the weapon family, ammunition type, and damage-type triangle issues
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: bows, crossbows, and guns need types for perks and for a later triangle, without breaking the first three normal forms. File what the discussion settled.
+  - **Settled** [V 2026-12-09, the weapon bases and schemas read]: the weapon's `skill` already names a bow, crossbow, or gun; the physical melee skills follow damage type; ranged damage type is the ammunition's (a round already overrides it in `combat.Run`); throwing weapons keep their own type; the triangle is on damage type; the table is `weapon_families`, a name no property uses.
+  - **Done in the open pull requests instead of filed:** one `weaponProperty` list in `schema.json` (GD_S17_08), and the `bow` base naming its skill (GD_S17_07).
+  - **Filed:** `GD_S17_14_weapon-families-for-perks`, `GD_S17_15_ammunition-holds-damage-type` (both S17), and `GD_S15_09_damage-type-triangle` (S15, with an overlap to settle against `GD_S15_08_weapon-advantage-module`).
+- Keys: the three issues above and their rows in the S15 and S17 stories
+- Files: ~6 (docs/issues/open/, docs/stories/S15-optional-modules.md, docs/stories/S17-ranged-combat.md)
+- See: docs/issues/open/GD_S17_08_firearm-perk-ladders.md, docs/issues/open/GD_S15_08_weapon-advantage-module.md
+- Done when: the three issues are filed, one file each, with a row in their story.

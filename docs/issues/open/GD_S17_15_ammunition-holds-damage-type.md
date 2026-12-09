@@ -1,0 +1,15 @@
+#### GD_S17_15_ammunition-holds-damage-type Ammunition holds the damage type of a ranged shot
+- Status: todo
+- Priority: low
+- Needs: GD_S17_04_elemental-bolts-and-bullets, GD_S17_09_crossbow-thrown-perk-ladders
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: a bow, a crossbow, or a gun can change its ammunition, and the ammunition holds the damage type. Today a ranged weapon stores its own `damage.type`, and a round with a `damage_type` overrides it at fire time (`combat.Run`, GD_S17_04). For a ranged weapon the type is a fact about the round, not the weapon.
+  - **Each ammunition kind gets a default round that holds the type** (arrows and bolts and bullets and stones: piercing or bludgeoning as the data says); a ranged weapon's `ammo` kind picks the rounds it fits.
+  - **Drop `damage.type` from the ranged weapon bases** (bows, crossbows, guns). The weapon keeps its dice, range, and properties. A shot's type is the round's.
+  - **Throwing weapons stay as they are:** a javelin, a throwing axe, and the rest carry their own `damage.type`, fire no separate round, and count with melee [owner decision, 2026-12-09].
+  - The Python reference and the Go core read the type from the round; vectors cover a plain round, an elemental round, and a thrown weapon.
+  - The damage-type triangle (GD_S15_09) reads the shot's type, so it needs this issue's answer for ranged weapons: the round's type when there is one.
+- Keys: a default round per ammunition kind, `damage_type` on the round, `weapon.damage` without `type` on a ranged base
+- Files: ~18 (docs/core/combat.md, ruleset/schemas/equipment.schema.json, ruleset/data/equipment/bases/weapons/ (the ranged bases), ruleset/data/ammunition/, ruleset/scripts/kernel_reference.py, ruleset/scripts/validate.py, backend/internal/combat/, ruleset/tests/vectors/combat.json, docs/decisions/GD_S17_15_ammunition-holds-damage-type.md, changes/GD_S17_15_ammunition-holds-damage-type.md)
+- See: docs/core/combat.md#ammunition, docs/core/combat.md#elemental-rounds, docs/decisions/GD_S17_04_elemental-bolts-and-bullets.md
+- Done when: a ranged weapon base has no `damage.type`; a vector shows the same bow doing piercing damage with an arrow and the round's type with an elemental arrow; a throwing weapon vector is unchanged; the tests pass.
