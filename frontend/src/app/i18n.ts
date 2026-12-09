@@ -8,6 +8,12 @@ import abbrEs from '../locales/abbr/es.json';
 import appDe from '../locales/app/de.json';
 import appEn from '../locales/app/en.json';
 import appEs from '../locales/app/es.json';
+import colorDe from '../locales/color/de.json';
+import colorEn from '../locales/color/en.json';
+import colorEs from '../locales/color/es.json';
+import phaseDe from '../locales/phase/de.json';
+import phaseEn from '../locales/phase/en.json';
+import phaseEs from '../locales/phase/es.json';
 import languageDe from '../locales/language/de.json';
 import languageEn from '../locales/language/en.json';
 import languageEs from '../locales/language/es.json';
@@ -41,6 +47,8 @@ export type Bundles = Readonly<Record<'en' | 'de' | 'es', object>>;
 const SHARED: Readonly<Record<string, Bundles>> = {
   abbr: { en: abbrEn, de: abbrDe, es: abbrEs },
   app: { en: appEn, de: appDe, es: appEs },
+  color: { en: colorEn, de: colorDe, es: colorEs },
+  phase: { en: phaseEn, de: phaseDe, es: phaseEs },
   language: { en: languageEn, de: languageDe, es: languageEs },
   menu: { en: menuEn, de: menuDe, es: menuEs },
   modules: { en: modulesEn, de: modulesDe, es: modulesEs },
