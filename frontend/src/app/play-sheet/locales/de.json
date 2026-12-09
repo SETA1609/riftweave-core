@@ -71,5 +71,15 @@
     "taunted": "Verspottung",
     "staggered": "Taumeln",
     "overdosed": "Überdosis"
+  },
+  "pass_turn": "Runde beenden",
+  "turns_to_pass": "Runden, die vergehen",
+  "changes": "Änderungen",
+  "nothing_changed": "Nichts hat sich geändert",
+  "change": {
+    "pool": "{{pool}} von {{from}} auf {{to}}",
+    "gained": "{{name}} hinzugekommen ({{stacks}})",
+    "lost": "{{name}} verschwunden",
+    "stacks": "{{name}} Stapel von {{from}} auf {{to}}"
   }
 }

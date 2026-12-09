@@ -16,6 +16,8 @@
         } @empty {
           <p class="hint">{{ 'play_sheet.no_conditions' | t }}</p>
         }
+        <rw-number-field [label]="'play_sheet.turns_to_pass' | t" [min]="1" [(value)]="passing" />
+        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="pass()">{{ 'play_sheet.pass_turn' | t }}</button>
       </rw-card>
       <rw-conditions-panel [held]="conditions()" [busy]="busy()" (act)="play($event)" />
       <rw-card [title]="'play_sheet.equipped' | t">
@@ -41,6 +43,17 @@
         <button type="button" class="btn btn-primary" [disabled]="busy() || !item()" (click)="use()">{{ 'play_sheet.use' | t }}</button>
       </rw-card>
       <rw-spellbook [actor]="actor()" [busy]="busy()" (act)="play($event)" />
+      @if (changed(); as moved) {
+        <rw-card [title]="'play_sheet.changes' | t">
+          <ul class="changes">
+            @for (change of moved; track $index) {
+              <li data-change>{{ changeText(change) }}</li>
+            } @empty {
+              <li class="hint">{{ 'play_sheet.nothing_changed' | t }}</li>
+            }
+          </ul>
+        </rw-card>
+      }
       @if (result(); as shown) {
         <rw-card [title]="'play_sheet.result' | t"><rw-record [entries]="shown" /></rw-card>
       }

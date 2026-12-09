@@ -19,6 +19,7 @@ import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
 import { ConditionNamePipe } from './condition-name';
+import { CHANGE, type Change, changes } from './changes';
 
 export const COMMAND = { Derived: 'derived', Rest: 'rest', Consume: 'consume' } as const;
 export const POOLS = ['hp', 'mp', 'ap'] as const;
@@ -51,6 +52,10 @@ export function restStep(occasion: string, durations: Readonly<Record<string, st
   return step(COMMAND.Rest, { occasion, ...(conditions.length ? { conditions } : {}), ...(meal ? { meal } : {}) });
 }
 
+export function passStep(turns: number): SessionStep {
+  return step(COMMAND.Consume, { events: [{ turns }] });
+}
+
 export function consumeStep(item: string, turns: number): SessionStep {
   return step(COMMAND.Consume, { events: [{ item }, ...(turns > 0 ? [{ turns }] : [])] });
 }
@@ -71,8 +76,10 @@ export class PlaySheet {
   readonly meal = signal('');
   readonly item = signal('');
   readonly turns = signal(0);
+  readonly passing = signal(1);
   readonly durations = signal<Readonly<Record<string, string>>>({});
   readonly result = signal<Record<string, unknown> | null>(null);
+  readonly changed = signal<readonly Change[] | null>(null);
   readonly error = signal('');
   readonly busy = signal(false);
   private readonly rows = signal<readonly Item[]>([]);
@@ -143,14 +150,35 @@ export class PlaySheet {
     await this.play(consumeStep(this.item(), this.turns()));
   }
 
+  async pass(): Promise<void> {
+    await this.play(passStep(Math.max(1, Math.floor(this.passing()) || 1)));
+  }
+
+  /** One change in words, in the language, from the keys and numbers the core answered. */
+  changeText(change: Change): string {
+    const name = (key: string) => this.i18n.translateOr(`play_sheet.condition.${key}`, key);
+    switch (change.kind) {
+      case CHANGE.Pool:
+        return this.i18n.translate('play_sheet.change.pool', { pool: this.i18n.translate(`abbr.${change.pool}`), from: change.from, to: change.to });
+      case CHANGE.Gained:
+        return this.i18n.translate('play_sheet.change.gained', { name: name(change.key), stacks: change.stacks });
+      case CHANGE.Lost:
+        return this.i18n.translate('play_sheet.change.lost', { name: name(change.key) });
+      case CHANGE.Stacks:
+        return this.i18n.translate('play_sheet.change.stacks', { name: name(change.key), from: change.from, to: change.to });
+    }
+  }
+
   async play(next: SessionStep): Promise<void> {
     const session: Session | undefined = this.save()?.session;
     if (!session || this.busy()) return;
     this.busy.set(true);
     this.result.set(null);
+    this.changed.set(null);
     await this.attempt(async () => {
       const answer = await this.api.step(session, next);
       await this.saves.record(answer.session);
+      this.changed.set(changes(session.actor as Actor, answer.session.actor as Actor));
       this.result.set(inTurns(answer.result) as Record<string, unknown>);
     });
     this.busy.set(false);

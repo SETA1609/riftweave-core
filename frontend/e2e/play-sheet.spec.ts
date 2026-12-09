@@ -11,11 +11,33 @@ async function createCharacter(page: Page) {
   await page.goto('/#/play/character');
 }
 
+/** Lowers the saved character's pool, as a fight would, and reloads the page on it. */
+async function wound(page: Page, pool: string, to: number) {
+  await page.evaluate(
+    ([name, value]) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('riftweave');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const store = open.result.transaction('saves', 'readwrite').objectStore('saves');
+          const all = store.getAll();
+          all.onsuccess = () => {
+            const save = all.result[0];
+            save.session.actor.resources[name as string] = value;
+            store.put(save).onsuccess = () => resolve();
+          };
+        };
+      }),
+    [pool, to] as const,
+  );
+  await page.reload();
+}
+
 /** The session of the one save in this browser. */
 function savedSession(page: Page) {
   return page.evaluate(
     () =>
-      new Promise<{ log: { command: string }[] }>((resolve, reject) => {
+      new Promise<{ log: { command: string; input: { events?: unknown[] } }[] }>((resolve, reject) => {
         const open = indexedDB.open('riftweave');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
@@ -96,3 +118,37 @@ test('with no game the page points to character creation', async ({ page }) => {
   await page.goto('/#/play/character');
   await expect(page.getByRole('main').getByRole('link', { name: 'Character creation' })).toBeVisible();
 });
+
+for (const width of [1280, 375]) {
+  test(`a turn passes with no item, and the sheet says what it changed at ${width}px (FE_S28_09)`, async ({ page, request }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await createCharacter(page);
+    const changes = page.getByRole('region', { name: 'Changes' });
+    await expect(changes).toBeHidden();
+
+    await page.getByRole('button', { name: 'Pass turn' }).click();
+    await expect(changes).toContainText('Nothing changed');
+    await page.getByLabel('turns to pass', { exact: true }).fill('3');
+    await page.getByRole('button', { name: 'Pass turn' }).click();
+    await expect.poll(async () => (await savedSession(page)).log.map((entry) => entry.command)).toEqual(['consume', 'consume']);
+    expect((await savedSession(page)).log.map((entry) => entry.input.events)).toEqual([[{ turns: 1 }], [{ turns: 3 }]]);
+
+    const replayed = await (await request.post(REPLAY, { data: { session: await savedSession(page) } })).json();
+    expect(replayed.matches).toBe(true);
+  });
+
+  test(`a rest shows the pool it changed, and the bar shows the same number at ${width}px (FE_S28_09)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await createCharacter(page);
+    await wound(page, 'hp', 1);
+    const hp = page.locator('[data-pool="hp"]');
+    await expect(hp).toContainText(/^HP\s*1 \//);
+
+    await page.getByRole('combobox', { name: 'occasion' }).selectOption('long_rest');
+    await page.getByRole('button', { name: 'Take the rest' }).click();
+    const line = page.getByRole('region', { name: 'Changes' }).locator('[data-change]').filter({ hasText: 'HP' });
+    await expect(line).toContainText('HP from 1 to');
+    const to = /to (\d+)/.exec((await line.textContent()) ?? '')![1];
+    await expect(hp).toContainText(new RegExp(`${to} /`));
+  });
+}
