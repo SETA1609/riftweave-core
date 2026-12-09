@@ -1,7 +1,0 @@
-<span class="badge" role="img" [attr.data-phase]="phase()" [class.dimmed]="!value()" [attr.aria-label]="('phase.' + phase() | t) + (value() ? ' ' + value() : '')">
-  <span class="dot" aria-hidden="true"></span>
-  <span class="label" aria-hidden="true">{{ 'phase.' + phase() | t }}</span>
-  @if (value()) {
-    <span class="value" aria-hidden="true">{{ value() }}</span>
-  }
-</span>

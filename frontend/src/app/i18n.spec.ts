@@ -110,7 +110,7 @@ describe('the locale files (FE_S11_08)', () => {
   });
 
   it('keep the shared areas in src/locales, each loaded by i18n.ts', () => {
-    expect([...SHARED_AREAS].sort()).toEqual(['abbr', 'app', 'color', 'language', 'menu', 'modules', 'nav', 'network', 'phase', 'screen', 'settings', 'theme']);
+    expect([...SHARED_AREAS].sort()).toEqual(['abbr', 'app', 'color', 'language', 'menu', 'modules', 'nav', 'network', 'screen', 'settings', 'theme']);
     for (const area of SHARED_AREAS) expect(folders.get(area), area).toBe(`${LOCALES}/${area}`);
   });
 
