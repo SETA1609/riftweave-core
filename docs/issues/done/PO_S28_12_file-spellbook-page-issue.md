@@ -1,5 +1,6 @@
 #### PO_S28_12_file-spellbook-page-issue File the spellbook page and cast list issue
-- Status: review
+- Status: done
+- Merged: #576, 2026-12-09
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
