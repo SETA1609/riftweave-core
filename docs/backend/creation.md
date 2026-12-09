@@ -1,6 +1,6 @@
 # Character creation
 
-Modified: 2026-12-02
+Modified: 2026-12-09
 
 Character creation is one command, `creation`, so a form in either app holds no rule
 (BE_S07_08). Its contract is [`backend/contract/creation.json`](../../backend/contract/creation.json);
@@ -87,14 +87,16 @@ The limits read the starting modifiers: a race trait or a creation perk that `ad
 `attributes` is the sheet: the points, the race's ability modifiers, then the race traits'
 and creation perks' modifiers at rank 1. `skills` is each skill's start from those attributes
 plus the background's bonuses. `derived` is the derived stats at the start level with the same
-modifiers.
+modifiers, and those of each starting perk taken (BE_S25_10): the maxima are what a session reports,
+so a stored pool never passes them.
 
 The stored actor keeps the attributes before the perks' modifiers, because it stores the race
 traits, creation perks, and starting perks in `perks` (rank 1) and a session emits them again
 ([sessions.md](sessions.md)). Its `sex` is the draft's, its `skills` the check's, `tags` the tag
 skill keys, and its `resources` the full pools of `derived`. A starting perk's own modifiers are
-in the stored actor's perks, so a session applies them; the check's sheet does not show them,
-since a starting perk is taken after the sheet it is checked against. Spells, equipment, and
+in the stored actor's perks, so a session applies them, and `derived` counts them; the check's
+`attributes` sheet does not show them, since a starting perk is taken after the sheet it is
+checked against. Spells, equipment, and
 spending the level-1 skill points are not steps yet. [A]
 
 ## The human CLI
