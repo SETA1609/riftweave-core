@@ -8,6 +8,7 @@ Date: 2026-12-09
   - **The moved longbow:** `moved_heavy_attack` (-10) in `combat/pipeline.json`, applied to a ranged attack with a `heavy` weapon when `moved` is set. [V 2026-12-09, combat vectors]
   - **Arrow Storm:** an `attack_sequence` maneuver: all the AP left (at least attack + 2, so 5 with a bow), 5 strikes at -20 and 5 rounds, `area` radius 2, `range_band` long, a `heavy` weapon. The caller names a target for every strike, and every foe given (the creatures in the zone) must be named at least once. The result carries `zone`. [V 2026-12-09, attack_sequence vectors]
   - **Python and Go both:** the vectors run in both, so the reference, the Go core, the `progression` and `attack_sequence` contracts, and the generated API types change together.
+- **The generic `bow` base names its skill:** the template (not an item, no row uses it as a base) had no `skill`, while every other weapon base has one; it now names `core:skill/bows`. No behavior changes. [V 2026-12-09, `validate.py` and the tests pass]
 - **Differences from the issue:**
   - The perks' numbers (Full Draw's STR cap, Bodkin's pierce, Far Mark's range, Heart Seeker's dice, Loose and Step, Quick Nock, Parting Shot, Running Archer, Three on the String, Split Nock's -10) are modifiers on new `pending` targets: no consumer reads them yet, so no vector pins them. Only the prerequisite, the moved penalty, and Arrow Storm are pinned. [U]
   - The moved penalty is read by `combat` only; `attack_sequence` strikes do not pass `moved` yet. [U]
