@@ -1,0 +1,11 @@
+#### PO_S28_12_file-spellbook-page-issue File the spellbook page and cast list issue
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the play sheet's Spellbook card is too big. File a spell list with a Cast button and a real spellbook page.
+  - **Filed:** `FE_S28_11_spellbook-page-and-cast-list` (S28), with a row in the story.
+- Keys: the issue and its story row
+- Files: ~4 (docs/issues/open/, docs/stories/S28-frontend-parity.md, changes/)
+- See: docs/issues/open/FE_S28_11_spellbook-page-and-cast-list.md
+- Done when: the issue is filed, one file, with a row in its story.
