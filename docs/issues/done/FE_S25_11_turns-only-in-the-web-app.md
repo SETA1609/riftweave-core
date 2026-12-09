@@ -1,5 +1,6 @@
 #### FE_S25_11_turns-only-in-the-web-app The web app shows turns, never seconds (frontend)
-- Status: review
+- Status: done
+- Merged: #568, 2026-12-09
 - Priority: medium
 - Needs: FE_S25_05_creation-flow-page
 - Modified: 2026-12-07
