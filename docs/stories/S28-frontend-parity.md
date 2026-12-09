@@ -18,5 +18,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S28_06_stances-overwatch-party-support` | FE | Stances, overwatch, summon orders, sharing, and the phase cycle | — | FE_S22_02_design-tokens-and-fonts |
 | `FE_S28_07_gm-hazards-loot-economy` | FE | Hazards, loot, and trade for the GM | — | FE_S22_02_design-tokens-and-fonts |
 | `PO_S28_08_close-landed-parity-issues` | PO | Close the parity issues that landed through one pull request | — | FE_S28_07_gm-hazards-loot-economy |
+| `FE_S28_09_pass-turn-and-status` | FE | Pass a turn on the play sheet, and show what a turn or a rest changed | — | FE_S28_02_play-sheet-rest-consume, FE_S28_03_conditions-panel |
+| `PO_S28_10_file-pass-turn-issue` | PO | File the pass-turn and status issue | — | — |
 
 **Done when:** every issue above is done, and each command named in them can be run from the web app over both transports.

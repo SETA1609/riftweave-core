@@ -1,0 +1,15 @@
+#### FE_S28_09_pass-turn-and-status Pass a turn on the play sheet, and show what a turn or a rest changed
+- Status: todo
+- Priority: medium
+- Needs: FE_S28_02_play-sheet-rest-consume, FE_S28_03_conditions-panel
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the character sheet should have a **pass turn**, and after a turn passes or a rest is taken the character's status shows it: current HP and the other pools, the conditions, and so on.
+  - **What exists** [V 2026-12-09, `play-sheet.html`, `play-sheet.ts`, `backend/contract/consume.json`]: the play sheet has Rest (occasion, meal) and Use an item (an item and "turns that pass"), both session steps through `play`, which records the new session. The core can pass time without an item: `consume`'s `events` take `{ turns }` or `{ advance }` on their own, and answer `hp`, `mp`, `ticks`, `modifiers`, `conditions`, `toxicity`, `ap`, and `pending_ap`. The page's Use button is disabled with no item, so a turn alone cannot be passed. Whether the pool bars refresh at once after each step I did not check in the browser [U].
+  - **A Pass turn button:** one press runs `consume` with `events: [{ turns: 1 }]` and no item; a number field passes several. It sits in the status panel, not under Use an item. At a table `at_table` is true, so a stamina restore arrives as AP at the start of the next turn [A].
+  - **The status reflects the step:** after a pass or a rest, from the answer's session and not a reload: the HP, MP, and AP bars; the conditions with their turns left, an expired one gone; toxicity; and AP that arrives next turn (`pending_ap`) shown as such. Turns only, never seconds (FE_S25_11).
+  - **What changed:** the result card lists the change in plain words (for example HP 43 to 47, Invisibility 3 turns to 2, Poisoned gone) next to the raw answer, as one line per pool or condition that moved. A refusal shows the core's reason.
+  - **A rest and a pass share the same panel and the same summary,** so there is one place the sheet shows what happened. No rule in the page: every number comes from the response.
+- Keys: a Pass turn control, a changes summary; commands `consume`, `rest`
+- Files: ~10 (frontend/src/app/play-sheet/, the play-sheet locales in en, de, es, frontend/e2e/play-sheet.spec.ts, docs/backend/frontend.md, docs/decisions/FE_S28_09_pass-turn-and-status.md, changes/FE_S28_09_pass-turn-and-status.md)
+- See: frontend/src/app/play-sheet/play-sheet.ts, docs/core/rest.md, docs/core/modifier.md (turns), docs/issues/done/FE_S28_02_play-sheet-rest-consume.md
+- Done when: at 1280px and 375px pressing Pass turn lowers a condition's turns left by one and removes an expired one; a rest shows its pool changes at once; the changes summary names each pool and condition that moved; no item is needed to pass a turn; after a reload the replay matches; the Vitest and Playwright specs pass over both transports.
