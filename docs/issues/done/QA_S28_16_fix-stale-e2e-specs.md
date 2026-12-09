@@ -1,5 +1,6 @@
 #### QA_S28_16_fix-stale-e2e-specs Fix the e2e specs the stat tiles, the creation rail, and the pool bar left stale
-- Status: review
+- Status: done
+- Merged: #580, 2026-12-09
 - Priority: high
 - Needs: —
 - Modified: 2026-12-09
