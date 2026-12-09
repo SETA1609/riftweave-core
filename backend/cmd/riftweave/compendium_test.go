@@ -22,7 +22,7 @@ func TestTheCompendiumListsFiltersAndOpensARow(t *testing.T) {
 			t.Fatalf("collections have no %q: %s", label, view)
 		}
 	}
-	model = press(model, "down", "down", "down", "down", "down", "down", "down", "down", "enter") // Spells
+	model = press(model, "down", "down", "down", "down", "down", "down", "down", "down", "down", "enter") // Spells
 	if view = model.View(); !strings.Contains(view, "Fire Bolt") || !strings.Contains(view, "Color") {
 		t.Fatalf("the spell table: %s", view)
 	}

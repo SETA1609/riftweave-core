@@ -1062,6 +1062,11 @@ export interface components {
         ruleset_summonBonusRef: string;
         /** @description A reference to a summon group in summons/core.json (docs/modules/magic.md#summon-groups). */
         ruleset_summonRef: string;
+        /**
+         * @description A property of a weapon (the weapon `properties` in equipment): the one list that the weapon rows, a perk's held-weapon prerequisite, and a maneuver's weapon filter all draw from. scatter is a cone (docs/core/combat.md#scatter-weapons).
+         * @enum {string}
+         */
+        ruleset_weaponProperty: "ammunition" | "finesse" | "heavy" | "light" | "loading" | "scatter" | "thrown" | "two_handed" | "versatile";
         /** @description One run: a starting actor, a log of commands, and the current snapshot (docs/core/state.md). */
         session: {
             actor: components["schemas"]["stored_actor"];
@@ -2042,7 +2047,7 @@ export interface operations {
                      * @description With list and get: the collection.
                      * @enum {string}
                      */
-                    collection?: "weapons" | "armor" | "accessories" | "consumables" | "gear" | "materials" | "gems" | "monsters" | "spells" | "features" | "races" | "backgrounds" | "skills" | "conditions" | "effects";
+                    collection?: "weapons" | "armor" | "accessories" | "consumables" | "gear" | "materials" | "gems" | "crafted_items" | "monsters" | "spells" | "features" | "races" | "backgrounds" | "skills" | "conditions" | "effects";
                     /** @description With list: a row matches every filter. */
                     filters?: {
                         /** @description The field's value, or an item of a list field. */
