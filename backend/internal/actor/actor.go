@@ -83,6 +83,13 @@ type Actor struct {
 	Skills     map[string]int64 `json:"skills"`
 	Growth     map[string]int64 `json:"growth"` // per pool, from level-up luck rolls
 	Level      *int64           `json:"level"`
+	Weapon     *Weapon          `json:"weapon,omitempty"` // the weapon in hand, for a perk that needs one (GD_S17_07)
+}
+
+// Weapon is the weapon an actor holds: its skill (core:skill/<key>) and its properties.
+type Weapon struct {
+	Skill      string   `json:"skill"`
+	Properties []string `json:"properties"`
 }
 
 // LevelOrDefault returns the level, or defaultLevel when none was given.

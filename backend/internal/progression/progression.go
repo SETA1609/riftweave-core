@@ -48,6 +48,7 @@ const (
 	NeedsAttribute   Needs = "attribute"
 	NeedsSkill       Needs = "skill"
 	NeedsPerk        Needs = "perk"
+	NeedsWeapon      Needs = "weapon"
 	NeedsNotExcluded Needs = "not_excluded"
 )
 
@@ -58,6 +59,10 @@ type unmet struct {
 	Minimum *int64   `json:"min,omitempty"`
 	Maximum *int64   `json:"max,omitempty"`
 	Has     *int64   `json:"has,omitempty"`
+	// A weapon requirement: the skill key and the properties the held weapon must and must not carry.
+	Skill   string   `json:"skill,omitempty"`
+	With    []string `json:"with_properties,omitempty"`
+	Without []string `json:"without_properties,omitempty"`
 }
 
 type perkResult struct {
@@ -357,6 +362,10 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 			failed = append(failed, entry)
 		}
 	}
+	// The held weapon, by skill and properties (GD_S17_07): no weapon in hand fails the entry.
+	if need.Weapon != nil && !holds(sheet.Weapon, need.Weapon) {
+		failed = append(failed, unmet{Needs: NeedsWeapon, Skill: refKey(need.Weapon.Skill), With: need.Weapon.With, Without: need.Weapon.Without})
+	}
 	// A held perk that excludes this one, or that this one excludes, blocks it: the trip line
 	// blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).
 	var others []string = make([]string, 0, len(held))
@@ -373,4 +382,27 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		return perkResult{Perk: key, Rank: rank, Unmet: failed}, nil
 	}
 	return perkResult{Taken: true, Perk: key, Rank: rank + 1, Unmet: failed}, nil
+}
+
+// holds reports whether the weapon in hand meets a weapon requirement: its skill, every property
+// the requirement lists, and none that it forbids. No weapon in hand meets none.
+func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
+	if held == nil || held.Skill != need.Skill {
+		return false
+	}
+	var carried map[string]bool = make(map[string]bool, len(held.Properties))
+	for _, property := range held.Properties {
+		carried[property] = true
+	}
+	for _, property := range need.With {
+		if !carried[property] {
+			return false
+		}
+	}
+	for _, property := range need.Without {
+		if carried[property] {
+			return false
+		}
+	}
+	return true
 }

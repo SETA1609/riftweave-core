@@ -2287,6 +2287,38 @@ def check_rider_perks(features):
     return errors
 
 
+def collect_weapons():
+    """The weapon object of every weapon base (equipment/bases/weapons): its skill and properties."""
+    base_dir = DATA_DIR / "equipment" / "bases" / "weapons"
+    return [json.loads(path.read_text())["weapon"] for path in sorted(base_dir.glob("*.json"))]
+
+
+def check_weapon_prerequisites(features, weapons):
+    """A held-weapon prerequisite (GD_S17_07) names a skill some weapon uses and properties in
+    use: every `with_properties` entry is carried by one weapon of the skill that carries them all,
+    and some weapon of the skill carries none of `without_properties`, so the perk can be taken."""
+    errors = []
+    for row in features:
+        need = (row.get("prerequisite") or {}).get("weapon")
+        if not need:
+            continue
+        skill, key = need["skill"], row.get("key")
+        of_skill = [w for w in weapons if w.get("skill") == skill]
+        if not of_skill:
+            errors.append(f"perk '{key}': needs a weapon of {skill}, which no weapon uses")
+            continue
+        fits = [
+            w
+            for w in of_skill
+            if set(need.get("with_properties", [])) <= set(w.get("properties", []))
+            and not set(need.get("without_properties", [])) & set(w.get("properties", []))
+        ]
+        if not fits:
+            wanted = ", ".join(need.get("with_properties", []) + ["not " + p for p in need.get("without_properties", [])])
+            errors.append(f"perk '{key}': needs a {skill} weapon that is {wanted}, and no weapon is")
+    return errors
+
+
 def check_maneuver_unlocks(maneuvers, features):
     """Every maneuver needs a perk (docs/core/actions.md#maneuvers): a maneuver no perk lists in
     `unlocks` is an error, because nobody could learn it. Monsters list theirs directly."""
@@ -2643,6 +2675,13 @@ def main():
     if tier_errors:
         print("  \u2717  tiered perks (rank_levels, rank_values, builds, the spell ward table)")
         for e in tier_errors:
+            print(f"       {e}")
+        failed += 1
+
+    weapon_errors = check_weapon_prerequisites(feature_rows, collect_weapons())
+    if weapon_errors:
+        print("  \u2717  held-weapon prerequisites (a weapon property in use)")
+        for e in weapon_errors:
             print(f"       {e}")
         failed += 1
 

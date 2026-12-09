@@ -37,6 +37,7 @@ The numbers that turn experience into levels, skill points, and perks. They live
    - **attribute:** each attribute in `prerequisite.abilities` is at least its value (a missing attribute reads 0);
    - **skill:** for each entry `{ any_of, min }` of `prerequisite.skills`, one of the skills in `any_of` reads at least `min`, each read as `read_skill` reads it on a full sheet (a written value, else its start); a perk that needs one skill lists one (M5-70);
    - **perk:** each entry `{ perk, rank }` of `prerequisite.perks` is held at `rank` or more (1 when left out);
+   - **weapon:** `prerequisite.weapon` `{ skill, with_properties, without_properties }` names the weapon the actor holds by its skill and properties, never by key (GD_S17_07): `actor.weapon` `{ skill, properties }` must use that skill, carry every property in `with_properties`, and none in `without_properties`. A longbow perk needs `heavy`; a shortbow perk needs a bow without it. An actor with no `weapon` fails the entry. A weapon property that no weapon of that skill carries is a data error (`validate.py`). [A]
    - **not_excluded:** no held perk excludes this one, and this one excludes no held perk ([excluded perks](#excluded-perks)); each such held perk is listed by key, sorted.
 
    How many perks a level grants (`perks_per_level`) is counted by the caller, as the skill-point pool is. [A]

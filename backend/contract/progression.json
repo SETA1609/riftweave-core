@@ -183,6 +183,7 @@
                 "attribute",
                 "skill",
                 "perk",
+                "weapon",
                 "not_excluded"
               ]
             },
@@ -196,6 +197,20 @@
                 "type": "string"
               },
               "description": "The skills of a skill requirement; one of them must reach min."
+            },
+            "skill": {
+              "type": "string",
+              "description": "A weapon requirement: the skill key of the weapon the perk needs."
+            },
+            "with_properties": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "A weapon requirement: the properties the weapon must carry."
+            },
+            "without_properties": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "A weapon requirement: the properties the weapon must not carry."
             },
             "min": {
               "type": "integer"

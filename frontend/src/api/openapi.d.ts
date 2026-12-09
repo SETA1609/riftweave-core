@@ -756,6 +756,11 @@ export interface components {
             };
             level?: number;
             skills?: components["schemas"]["skills"];
+            /** @description The weapon in hand, for a perk that needs one (take_perk, GD_S17_07): its skill and properties. */
+            weapon?: {
+                properties: string[];
+                skill: string;
+            };
         };
         /** @description Attribute values by ability key; a missing attribute reads as 0. */
         attributes: {
@@ -1460,6 +1465,11 @@ export interface operations {
                         ability?: components["schemas"]["ruleset_ability"];
                         type: components["schemas"]["key"];
                     };
+                    /**
+                     * @description With a maneuver that names a range band (Arrow Storm, long): the band the attack is made at; any other band is refused (docs/core/actions.md#ranged-maneuvers).
+                     * @enum {string}
+                     */
+                    range_band?: "normal" | "long";
                     /** @description With opportunity: the reactions the attacker already used since its last turn. Default 0. */
                     reactions_used?: number;
                     /** @description One attack roll and one damage roll per strike made, in order; a lost strike takes none. */
@@ -1553,6 +1563,10 @@ export interface operations {
                             /** @description The weapon effects that landed, as combat's; listed only when the strike's hand has weapon effects. */
                             weapon_effects?: Record<string, never>[];
                         }[];
+                        /** @description A maneuver's area (Arrow Storm): the zone its strikes fell on, left out otherwise. */
+                        zone?: {
+                            radius: number;
+                        };
                     };
                 };
             };
@@ -3746,7 +3760,13 @@ export interface operations {
                             max?: number;
                             min?: number;
                             /** @enum {string} */
-                            needs: "rank" | "level" | "attribute" | "skill" | "perk" | "not_excluded";
+                            needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
+                            /** @description A weapon requirement: the skill key of the weapon the perk needs. */
+                            skill?: string;
+                            /** @description A weapon requirement: the properties the weapon must carry. */
+                            with_properties?: string[];
+                            /** @description A weapon requirement: the properties the weapon must not carry. */
+                            without_properties?: string[];
                         }[];
                         value?: number;
                         xp_step?: number | null;

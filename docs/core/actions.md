@@ -204,6 +204,7 @@ maneuver with its unlock perk. Names are our own (M5-67).
 | Pinning Shot | `combat` | attack | −10 | as the weapon | 1 | ranged | Heads Down, tier 1 (Lv8, a ranged skill 40) |
 | Pinning Fire | `overwatch` | all left, at least attack + 1 | strikes −10; foes in the zone −20 | as the weapon | 3 | no `loading`, or two hand guns | Heads Down, tier 2 (Lv14) |
 | Trigger Watch | `overwatch` | attack, from held AP | −10 | as the weapon | 1 | ranged | Watchful Aim (Lv6, PER 6, a ranged skill 40) |
+| Arrow Storm | `attack_sequence` | all left, at least attack + 2 | −20 each, 5 strikes | as the weapon | 5 | a `heavy` bow, long range | Arrow Storm perk (Lv12, Bows 60, Full Draw) |
 
 ```
 unlock        with attacker.perks or attacker.maneuvers given, the maneuver must be one the perks
@@ -220,6 +221,14 @@ zone          Pinning Fire's radius 2: a foe in it attacks at −20 (for the cal
 hold          Trigger Watch reserves the attack's AP from held AP; the first foe that moves or
               attacks in range draws the shot at −10, and the AP comes back when none does
 ```
+
+- **Arrow Storm** (GD_S17_07) is the longbow's artillery: all remaining AP, at least attack + 2, and 5 arrows on a
+  radius-2 zone at long range. Each creature in the zone takes one strike at −20; the strikes are
+  spread over the creatures in it, and a strike with no creature left goes to the first again. Split Nock is the
+  shortbow's answer. [A]
+- **A moved heavy bow** (GD_S17_07): a ranged attack with a `heavy` weapon, made after a move in the same turn
+  (combat's `moved`), takes `moved_heavy_attack` (−10, `combat/pipeline.json`). The longbow stands and hits hard; the
+  shortbow moves. [A]
 
 - **Pinning Shot's rider** is the new `pinned` effect: the target loses 2 AP on its next turn and cannot
   disengage. The caller applies it, as every maneuver's effects. [A]

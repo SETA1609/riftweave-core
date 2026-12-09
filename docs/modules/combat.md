@@ -1,6 +1,6 @@
 # Combat
 
-Modified: 2026-11-23
+Modified: 2026-12-09
 
 Commentary on the combat rules: what they are for, how they fit together, and worked examples. It holds no rule of its own. Every rule here is owned by a file in `docs/core/`, has its numbers in `ruleset/data/`, and is pinned by a vector in `ruleset/tests/vectors/`. **If this file and `docs/core/` disagree, `docs/core/` wins** and this file is the bug.
 
@@ -280,3 +280,5 @@ When adding one:
 - **Slots and layers.** The slot and layer model in [armor.md](./armor.md) is the data. A client may hide it (auto-equip a skin layer, a three-zone screen); the DR is the same.
 - **Shields.** `slot: "offhand"`, `layer: null`. A carried shield's DR adds to the armor DR against physical types (M3-27); a block stance adds a block band on top. Its `evasion_penalty` applies whenever it is worn. A buckler leaves room for a light off-hand item.
 - **Conditions and effects.** Every condition's `applied_by` and `removed_by` names a real effect in `ruleset/data/effects/core.json`; the integrity check fails on one that does not resolve ([integrity.md](../core/integrity.md)).
+
+The bow lines (GD_S17_07): a perk names its bow by weapon properties, so the longbow (`heavy`) and the shortbow play differently. A `heavy` bow shot after a move takes −10, and the longbow's Arrow Storm answers the shortbow's Split Nock ([actions.md](../core/actions.md#ranged-maneuvers), [weapons.md](weapons.md#bow-lines-gd_s17_07)).

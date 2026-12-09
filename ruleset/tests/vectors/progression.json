@@ -1550,5 +1550,278 @@
         }
       ]
     }
+  },
+  {
+    "name": "take perk: Full Draw is taken with a longbow in hand (heavy)",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 4,
+      "skills": {
+        "bows": 30
+      },
+      "weapon": {
+        "skill": "core:skill/bows",
+        "properties": [
+          "ammunition",
+          "heavy",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "full_draw",
+    "expect": {
+      "taken": true,
+      "perk": "full_draw",
+      "rank": 1,
+      "unmet": []
+    }
+  },
+  {
+    "name": "take perk: Full Draw is refused with a shortbow (no heavy)",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 4,
+      "skills": {
+        "bows": 30
+      },
+      "weapon": {
+        "skill": "core:skill/bows",
+        "properties": [
+          "ammunition",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "full_draw",
+    "expect": {
+      "taken": false,
+      "perk": "full_draw",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: Bodkin Point is taken with a longbow",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 8,
+      "skills": {
+        "bows": 50
+      },
+      "weapon": {
+        "skill": "core:skill/bows",
+        "properties": [
+          "ammunition",
+          "heavy",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "bodkin_point",
+    "expect": {
+      "taken": true,
+      "perk": "bodkin_point",
+      "rank": 1,
+      "unmet": []
+    }
+  },
+  {
+    "name": "take perk: Bodkin Point is refused with a shortbow",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 8,
+      "skills": {
+        "bows": 50
+      },
+      "weapon": {
+        "skill": "core:skill/bows",
+        "properties": [
+          "ammunition",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "bodkin_point",
+    "expect": {
+      "taken": false,
+      "perk": "bodkin_point",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: Quick Nock is taken with a shortbow",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 8,
+      "skills": {
+        "bows": 50
+      },
+      "weapon": {
+        "skill": "core:skill/bows",
+        "properties": [
+          "ammunition",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "quick_nock",
+    "expect": {
+      "taken": true,
+      "perk": "quick_nock",
+      "rank": 1,
+      "unmet": []
+    }
+  },
+  {
+    "name": "take perk: Quick Nock is refused with a longbow",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 8,
+      "skills": {
+        "bows": 50
+      },
+      "weapon": {
+        "skill": "core:skill/bows",
+        "properties": [
+          "ammunition",
+          "heavy",
+          "two_handed"
+        ]
+      }
+    },
+    "perks": {},
+    "perk": "quick_nock",
+    "expect": {
+      "taken": false,
+      "perk": "quick_nock",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "bows",
+          "without_properties": [
+            "heavy"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: a weapon perk is refused with no weapon in hand",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 6,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 7,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 4,
+      "skills": {
+        "bows": 30
+      }
+    },
+    "perks": {},
+    "perk": "full_draw",
+    "expect": {
+      "taken": false,
+      "perk": "full_draw",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "weapon",
+          "skill": "bows",
+          "with_properties": [
+            "heavy"
+          ]
+        }
+      ]
+    }
   }
 ]

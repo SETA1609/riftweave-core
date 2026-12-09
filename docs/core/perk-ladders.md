@@ -11,7 +11,7 @@ arrow runs from a prerequisite perk to the perk that needs it, labelled with the
 when more than 1. A rounded box is a prerequisite from another category. A ladder that stops
 early, or a perk nothing leads to, shows at a glance.
 
-150 perks: 73 on a ladder, 77 with no perk before or after them.
+160 perks: 84 on a ladder, 76 with no perk before or after them.
 
 ## Combat
 
@@ -23,6 +23,17 @@ graph LR
   hooking_blows["Hooking Blows<br/>Lv 8 · AGI 6"]
   bind_and_wrench["Bind and Wrench<br/>blades or blunt or piercing or unarmed 30 · STR 5"]
   wrenching_blows["Wrenching Blows<br/>Lv 8 · STR 6"]
+  two_on_the_string["Two on the String (ranks 2)<br/>Lv 6 · bows 40 · AGI 6"]
+  full_draw["Full Draw<br/>Lv 4 · bows 30 · STR 6"]
+  bodkin_point["Bodkin Point (ranks 3)<br/>Lv 8 · bows 50"]
+  arrow_storm["Arrow Storm<br/>Lv 12 · bows 60"]
+  far_mark["Far Mark<br/>Lv 18 · bows 50 · PER 8"]
+  heart_seeker["Heart Seeker<br/>Lv 24 · bows 70"]
+  loose_and_step["Loose and Step<br/>Lv 4 · bows 30 · AGI 6"]
+  quick_nock["Quick Nock<br/>Lv 8 · bows 50 · AGI 7"]
+  parting_shot["Parting Shot<br/>Lv 14 · bows 60"]
+  running_archer["Running Archer<br/>Lv 18 · bows 70 · AGI 8"]
+  three_on_the_string["Three on the String<br/>Lv 24 · bows 80"]
   low_aim["Low Aim<br/>bows or crossbows or guns or throwing_weapons 30 · PER 5"]
   hamstring_shots["Hamstring Shots<br/>Lv 8 · PER 6"]
   knuckle_shot["Knuckle Shot<br/>bows or crossbows or guns or throwing_weapons 30 · PER 5"]
@@ -52,6 +63,12 @@ graph LR
   riposte["Riposte<br/>Lv 12 · evasion 60 · AGI 7"]
   low_sweep --> hooking_blows
   bind_and_wrench --> wrenching_blows
+  full_draw --> arrow_storm
+  bodkin_point --> far_mark
+  far_mark --> heart_seeker
+  loose_and_step --> parting_shot
+  quick_nock --> running_archer
+  two_on_the_string -- rank 2 --> three_on_the_string
   low_aim --> hamstring_shots
   knuckle_shot --> stripping_shots
   hardened_hide(["Hardened Hide<br/>general"])
@@ -179,7 +196,6 @@ attributes, and level only.
 | Easy Stride | combat | light_armor 50 · AGI 7 |
 | Wind-Up | combat | STR 5 |
 | Snap Cut | combat | AGI 5 |
-| Two on the String | combat | Lv 6 · bows 40 · AGI 6 |
 | Still Hunter | combat | Lv 10 · bows or crossbows or guns 50 · PER 7 |
 | Heads Down | combat | Lv 8 · bows or crossbows or guns or throwing_weapons 40 |
 | Watchful Aim | combat | Lv 6 · bows or crossbows or guns or throwing_weapons 40 · PER 6 |

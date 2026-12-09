@@ -138,6 +138,7 @@ erDiagram
         string natural_weapon FK
         string prerequisite_perks_perk FK
         string prerequisite_skills_any_of FK
+        string prerequisite_weapon_skill FK
         string rider FK
         string share_bonus FK
         string summon_bonus FK
@@ -302,7 +303,7 @@ erDiagram
     FEATURES }o--|| MONSTER_TEMPLATES : "unlocks[]"
     FEATURES }o--|| NATURAL_WEAPONS : "natural_weapon"
     FEATURES }o--|| ORIGINS : "bound_weapon_effects[].origin, modifiers[].origin"
-    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[]"
+    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[], prerequisite.weapon.skill"
     FEATURES }o--|| STANCES : "unlocks[]"
     FEATURES }o--|| SUMMON_BONUSES : "share.bonus, summon_bonus"
     HAZARDS }o--|| CHECKS : "avoid.check, detect.check, disarm.check"
@@ -383,6 +384,7 @@ erDiagram
         string natural_weapon FK
         string prerequisite_perks_perk FK
         string prerequisite_skills_any_of FK
+        string prerequisite_weapon_skill FK
         string rider FK
         string share_bonus FK
         string summon_bonus FK
@@ -440,7 +442,7 @@ erDiagram
     FEATURES }o--|| MONSTER_TEMPLATES : "unlocks[]"
     FEATURES }o--|| NATURAL_WEAPONS : "natural_weapon"
     FEATURES }o--|| ORIGINS : "bound_weapon_effects[].origin, modifiers[].origin"
-    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[]"
+    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[], prerequisite.weapon.skill"
     FEATURES }o--|| STANCES : "unlocks[]"
     FEATURES }o--|| SUMMON_BONUSES : "share.bonus, summon_bonus"
     RACES }o--|| FEATURES : "traits[].id"

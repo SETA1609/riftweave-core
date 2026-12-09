@@ -101,6 +101,7 @@
       "still": true,
       "effects": []
     },
+    {"key": "arrow_storm", "label": "Arrow Storm", "description": "You loose the longbow's whole quiver on a patch of ground at long range: all the AP you have left, at least the attack and two more, and five arrows on a zone of radius 2, a strike each at a harder roll on every creature in it.", "modifies": "attack", "ap": 2, "attack": -20, "ranges": ["ranged"], "command": "attack_sequence", "strikes": 5, "rounds": 5, "loadouts": ["bow"], "weapon_properties": ["heavy"], "spends_all": true, "area": {"radius": 2}, "range_band": "long", "effects": []},
     {
       "key": "pinning_shot",
       "label": "Pinning Shot",

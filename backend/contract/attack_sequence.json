@@ -138,6 +138,11 @@
         "$ref": "common.json#/definitions/key",
         "description": "With attack: an attack_sequence maneuver in ruleset/data/maneuvers/core.json (Split Nock): its strikes, each at its attack, for the attack AP plus its own; its loadouts name the main hand it needs (docs/core/actions.md#ranged-maneuvers)."
       },
+      "range_band": {
+        "type": "string",
+        "enum": ["normal", "long"],
+        "description": "With a maneuver that names a range band (Arrow Storm, long): the band the attack is made at; any other band is refused (docs/core/actions.md#ranged-maneuvers)."
+      },
       "disengaged": {
         "type": "boolean",
         "description": "With opportunity: the foe left reach with Disengage, so no attack."
@@ -250,6 +255,13 @@
         "type": "integer",
         "minimum": 0,
         "description": "Strikes lost because their foe dropped and nothing carried them."
+      },
+      "zone": {
+        "type": "object",
+        "properties": { "radius": { "type": "integer", "minimum": 1 } },
+        "required": ["radius"],
+        "additionalProperties": false,
+        "description": "A maneuver's area (Arrow Storm): the zone its strikes fell on, left out otherwise."
       },
       "ammunition": {
         "type": "object",
