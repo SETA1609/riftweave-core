@@ -5,6 +5,7 @@
 import { InjectionToken, inject } from '@angular/core';
 import createClient from 'openapi-fetch';
 import type { components, paths } from '../api/openapi';
+import { ENVIRONMENT } from './environment';
 import { AppContext } from './context';
 import { pageSource, startCore, type Core } from './wasm';
 
@@ -156,16 +157,14 @@ export function createApi(over: Transport | string) {
 
 export type Api = ReturnType<typeof createApi>;
 
-/** The API base URL built in (angular.json `define`): '' is the dev proxy, null the core in the page. */
-declare const RIFTWEAVE_API: string | null;
-
 /** The API the screens share: the build's transport (HTTP when the build names an API, else
  * WebAssembly), or the server the network setting names. */
 export const API = new InjectionToken<Api>('riftweave API', {
   providedIn: 'root',
   factory: () => {
     const context = inject(AppContext);
-    const local: Transport = typeof RIFTWEAVE_API === 'string' ? httpTransport(RIFTWEAVE_API) : wasmTransport(startCore(pageSource));
+    const base = inject(ENVIRONMENT).api;
+    const local: Transport = typeof base === 'string' ? httpTransport(base) : wasmTransport(startCore(pageSource));
     return createApi(switchableTransport(local, httpTransport, () => ({ mode: context.networkMode(), url: context.serverUrl() })));
   },
 });

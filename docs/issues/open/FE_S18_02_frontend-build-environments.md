@@ -1,5 +1,5 @@
 #### FE_S18_02_frontend-build-environments One typed environment per frontend build: local, local with the server, container, and Pages
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: —
 - Modified: 2026-11-18
