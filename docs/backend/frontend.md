@@ -216,6 +216,7 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   (`signal`, `computed`, `input`, `output`, `model`). RxJS only where signals do not fit: streams,
   cancellation, debouncing, a Realtime or WebSocket feed.
 - **Numbers as tiles** (FE_S25_09). A page shows a record of named values with `rw-record` (`src/app/ui/record.ts`): its numbers in `rw-stat-grid`, the rest in `rw-key-value-list`. The list alone stays for a record with no numbers and for the creator's own summaries.
+- **No stamina** (FE_S25_12). A table plays turns, so no page shows or sends `sp` (stamina): the encounter tracks hp, mp, and ap, and `rw-key-value-list` drops `sp` and `stamina` from any answer or stored actor it shows. The core keeps `sp` in `derived` and in a stored actor.
 - **Three files per component.** `name.ts`, `name.html`, `name.css`, joined with `templateUrl` and
   `styleUrl`. No inline `template` or `styles`.
 - **The design guide's look, in our own CSS** (FE_S22_02). No CSS framework, package, CDN, or

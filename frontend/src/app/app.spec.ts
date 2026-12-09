@@ -619,7 +619,7 @@ describe('the encounter tracker (FE_S08_08)', () => {
     expect(monsterRef('skeleton')).toBe('core:monster/skeleton');
     expect(monsterRef('module:wuxing/monster/fox')).toBe('module:wuxing/monster/fox');
     expect(startInput([
-      { id: 'Ana', source: 'table', initiative: 12, agi: 6, lck: 5, surprise: true, hp: 0, sp: 0, mp: 0, rolls: [40] },
+      { id: 'Ana', source: 'table', initiative: 12, agi: 6, lck: 5, surprise: true, hp: 0, mp: 0, ap: 0, rolls: [40] },
     ])).toEqual({ operation: 'start', combatants: [{ id: 'Ana', initiative: 12, agi: 6, lck: 5, rolls: [40], surprise: true }] });
   });
 
@@ -632,6 +632,17 @@ describe('the encounter tracker (FE_S08_08)', () => {
       ['monster_sheet', { monster: { attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, level: 1 } }],
     ]);
     expect(page.combatants().map(({ id, initiative, agi, lck, hp }) => [id, initiative, agi, lck, hp])).toEqual([['Skeleton', 9, 4, 3, 30], ['Ana', 12, 5, 5, 0]]);
+  });
+
+  it('track hp, mp, and ap only: no stamina column, and no sp on a combatant (FE_S25_12)', async () => {
+    const { fixture, page, element } = await opened();
+    await page.addMonster('skeleton');
+    atTable(page, 'Ana', 12);
+    fixture.detectChanges();
+    expect(page.combatants().map(({ id, hp, mp, ap }) => [id, hp, mp, ap])).toEqual([['Skeleton', 30, 5, 3], ['Ana', 0, 0, 0]]);
+    expect(page.combatants().every((one) => !('sp' in one))).toBe(true);
+    expect(Array.from(element.querySelectorAll('th')).map((cell) => cell.textContent!.trim())).toEqual(expect.arrayContaining(['HP', 'MP', 'AP']));
+    expect(element.textContent).not.toContain('SP');
   });
 
   it('start the fight with a roll-off kept in the step, then end turns round to round', async () => {
