@@ -19,5 +19,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S22_07_spell-editor-design` | FE | The spell editor in the design guide's layout | — | FE_S09_02_spell-editor-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters |
 | `FE_S22_08_bestiary-design` | FE | The bestiary and its stat block in the design guide's layout | — | FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters |
 | `FE_S22_09_print-layouts-design` | FE | Ink-light A4 print for the sheet and the stat block | — | FE_S09_04_print-character-page, FE_S09_08_custom-monster-page, FE_S22_02_design-tokens-and-fonts |
+| `FE_S22_10_equal-size-panels` | FE | Panels of one size: the play sheet's cards fill columns, with a cap per row | — | FE_S22_02_design-tokens-and-fonts |
+| `PO_S22_10_file-equal-size-panels` | PO | File the equal-size panels issue | — | — |
 
 **Done when:** every issue above is done; the app renders in the guide's look in dark and light mode with the network off; the sheet, spell editor, and bestiary follow their mockups' layout at 1280px and 375px; the sheet and a monster print on one A4 page each.

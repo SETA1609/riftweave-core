@@ -1,0 +1,15 @@
+#### FE_S22_10_equal-size-panels Panels of one size: the play sheet's cards fill columns, with a cap per row
+- Status: todo
+- Priority: low
+- Needs: FE_S22_02_design-tokens-and-fonts
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09, from the play sheet: its square panels (Status, Rest, Conditions, Use an item, Spellbook) come out in different widths and heights, so the page looks ragged. Panels of the same kind should be the same size.
+  - **What it does today** [V 2026-12-09, `play-sheet.css`, a screenshot of the play sheet]: two panes (`5fr 7fr` from 768px), each a grid that stacks its cards with `align-content: start`, so a card is as tall as its content and the two panes have different widths.
+  - **Layout:** fill **columns first** and cap how many panels sit in a row, instead of a row direction that lets each card size itself. Choose in the spec step between (a) one grid of equal columns, `repeat(auto-fill, minmax(<card width>, 1fr))` capped at 2 or 3 columns, with `grid-auto-rows: 1fr` so a row's cards share a height, and (b) CSS columns / `grid-auto-flow: column`, which keeps the reading order top to bottom [A]. A tall card (the spellbook) must not stretch a row of short ones: let it span rows, or scroll inside its panel with a set height [U].
+  - **A shared component:** `rw-panel-grid` holds the cap and the card size as CSS custom properties from the design tokens, so the bestiary, the roster, and the sheet use the same grid, with no per-page sizes. `rw-card` is not changed.
+  - **Apply it** to the play sheet first (`play-sheet.css`, `conditions-panel`, `spellbook`), then to any page that stacks cards the same way.
+  - Under 768px it stays one column, and each panel keeps the 44px touch targets.
+- Keys: `rw-panel-grid`, its cap and card-size custom properties
+- Files: ~10 (frontend/src/app/ui/panel-grid.*, frontend/src/app/play-sheet/play-sheet.*, frontend/src/styles.css, docs/backend/frontend.md, docs/decisions/FE_S22_10_equal-size-panels.md, changes/FE_S22_10_equal-size-panels.md, frontend/e2e/)
+- See: frontend/src/app/play-sheet/play-sheet.css, docs/design/README.md, docs/issues/open/FE_S22_06_character-sheet-design.md (the sheet's own layout), the uncommitted field-row work on `FE_S25_14_status-types-and-field-rows` [U] whether it has landed
+- Done when: on the play sheet every panel has the same width and the same height at 360px, 768px, and 1280px; a panel with more content scrolls inside or spans rows without changing its neighbours; no page sets a panel size of its own; a Playwright or screenshot check covers the three widths; `ng test` passes.
