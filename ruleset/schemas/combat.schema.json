@@ -64,6 +64,11 @@
           "type": "string",
           "description": "Damage-type tag that swaps armor DR for pierce_dr."
         },
+        "moved_heavy_attack": {
+          "type": "integer",
+          "maximum": 0,
+          "description": "Added to the attack target of a ranged attack with a `heavy` weapon made after a move in the same turn (the combat input's moved): the longbow stands and hits hard (docs/core/actions.md#ranged-maneuvers, GD_S17_07)."
+        },
         "maneuver_save_multiplier": {
           "type": "integer",
           "minimum": 1,
@@ -82,7 +87,8 @@
         "pierce_dr",
         "dr_applies_tag",
         "pierce_tag",
-        "maneuver_save_multiplier"
+        "maneuver_save_multiplier",
+        "moved_heavy_attack"
       ],
       "additionalProperties": false
     }
