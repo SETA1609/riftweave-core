@@ -1,5 +1,5 @@
 #### FE_S22_03_color-and-phase-badges Badges for the nine colors and the five phases
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-11-23
