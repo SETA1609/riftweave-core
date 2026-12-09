@@ -1,5 +1,6 @@
 #### PO_S22_10_file-equal-size-panels File the equal-size panels issue
-- Status: review
+- Status: done
+- Merged: #574, 2026-12-09
 - Priority: low
 - Needs: —
 - Modified: 2026-12-09
