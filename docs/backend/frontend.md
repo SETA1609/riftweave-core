@@ -215,6 +215,7 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
 - **Signals first.** State, derived values, inputs, outputs, and two-way bindings are signals
   (`signal`, `computed`, `input`, `output`, `model`). RxJS only where signals do not fit: streams,
   cancellation, debouncing, a Realtime or WebSocket feed.
+- **Numbers as tiles** (FE_S25_09). A page shows a record of named values with `rw-record` (`src/app/ui/record.ts`): its numbers in `rw-stat-grid`, the rest in `rw-key-value-list`. The list alone stays for a record with no numbers and for the creator's own summaries.
 - **Three files per component.** `name.ts`, `name.html`, `name.css`, joined with `templateUrl` and
   `styleUrl`. No inline `template` or `styles`.
 - **The design guide's look, in our own CSS** (FE_S22_02). No CSS framework, package, CDN, or
