@@ -134,3 +134,7 @@ trace id]
 No telemetry package is imported by `backend/core` or `backend/internal/`: the adapters observe
 the calls they make. `TestTelemetryStaysOutOfTheCore` (`backend/cmd/riftweave/play_test.go`)
 fails if one is, as `TestCharmStaysOutOfTheCore` does for Charm. [V 2026-11-18, the test added]
+
+## Local stack
+
+`./scripts/observe.sh` (OPS_S12_05) starts `grafana/otel-lgtm` in docker or podman: an OpenTelemetry Collector with Grafana, Tempo (traces), Loki (logs), and Prometheus (metrics) in one container, pinned by its index digest. It publishes OTLP/HTTP on `127.0.0.1:4318` (the default endpoint above), OTLP/gRPC on `4317`, and Grafana on `http://localhost:3000` (admin, admin). `./scripts/app.sh --observe` runs the server with `OTEL_EXPORTER_OTLP_ENDPOINT` set to the stack. Nothing in CI or the release depends on it. [V 2026-12-09, the digest from `docker buildx imagetools inspect grafana/otel-lgtm:latest`; the stack itself was not run: no container daemon in the session]
