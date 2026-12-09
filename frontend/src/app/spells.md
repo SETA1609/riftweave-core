@@ -12,3 +12,5 @@ Modified: 2026-11-23
 - **Words** are `spells.*` locale keys; the colors and targets show as the data writes them.
 
 References: [frontend.md#conventions](../../../docs/backend/frontend.md#conventions), [RxJS debounceTime](https://rxjs.dev/api/operators/debounceTime), [Angular toObservable](https://angular.dev/ecosystem/rxjs-interop). [U]
+
+An effect's time is typed in turns (`setEffectTurns`) and kept in the row as the seconds the core counts, 0 turns being instant ([turns.md](turns.md), FE_S25_11).

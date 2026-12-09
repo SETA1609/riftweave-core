@@ -11,3 +11,5 @@ Modified: 2026-11-29
 - **Monsters** follow the bestiary setting `players_see_only_known`: with it on, the page asks `bestiary view` as the table (`player: table`) with the marks of the game in play, and shows only the monsters it returns; one seen and not known shows only its name, description, and size ([bestiary.md](../../../../docs/backend/bestiary.md)). With it off, every monster shows in full.
 - Its words are the `compendium` area (`compendium/locales/`). The collections' and columns' labels are the command's, like other ruleset content.
 - It works offline over the WebAssembly core, as every page does.
+
+A listed row passes through `inTurns` ([turns.md](../turns.md)): an effect's `duration` in seconds reads as `turns` (FE_S25_11).
