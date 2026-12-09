@@ -38,8 +38,8 @@ def family_of(weapon, rows):
     return [
         key for key, row in rows.items()
         if weapon.get("skill") == row["skill"]
-        and set(row.get("with_properties", [])) <= carried
-        and not set(row.get("without_properties", [])) & carried
+        and set(row.get("allow_properties", [])) <= carried
+        and not set(row.get("deny_properties", [])) & carried
     ]
 
 

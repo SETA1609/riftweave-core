@@ -2302,8 +2302,8 @@ def collect_weapon_families():
 
 def check_weapon_prerequisites(features, weapons, families=None):
     """A held-weapon prerequisite (GD_S17_07) names a skill some weapon uses and properties in
-    use: every `with_properties` entry is carried by one weapon of the skill that carries them all,
-    and some weapon of the skill carries none of `without_properties`, so the perk can be taken."""
+    use: every `allow_properties` entry is carried by one weapon of the skill that carries them all,
+    and some weapon of the skill carries none of `deny_properties`, so the perk can be taken."""
     errors = []
     for row in features:
         need = (row.get("prerequisite") or {}).get("weapon")
@@ -2324,11 +2324,11 @@ def check_weapon_prerequisites(features, weapons, families=None):
         fits = [
             w
             for w in of_skill
-            if set(need.get("with_properties", [])) <= set(w.get("properties", []))
-            and not set(need.get("without_properties", [])) & set(w.get("properties", []))
+            if set(need.get("allow_properties", [])) <= set(w.get("properties", []))
+            and not set(need.get("deny_properties", [])) & set(w.get("properties", []))
         ]
         if not fits:
-            wanted = ", ".join(need.get("with_properties", []) + ["not " + p for p in need.get("without_properties", [])])
+            wanted = ", ".join(need.get("allow_properties", []) + ["not " + p for p in need.get("deny_properties", [])])
             errors.append(f"perk '{key}': needs a {skill} weapon that is {wanted}, and no weapon is")
     return errors
 

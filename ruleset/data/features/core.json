@@ -968,7 +968,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1003,7 +1003,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1054,7 +1054,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1090,7 +1090,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1136,7 +1136,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1174,7 +1174,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1212,7 +1212,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1251,7 +1251,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1293,7 +1293,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1333,7 +1333,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }

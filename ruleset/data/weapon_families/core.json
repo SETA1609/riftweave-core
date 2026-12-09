@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/weapon_family.schema.json",
   "weapon_families": [
-    { "key": "pistol", "label": "Pistol", "description": "A gun small enough to fire in one hand: the light guns.", "skill": "core:skill/guns", "with_properties": ["light"] },
-    { "key": "long_gun", "label": "Long gun", "description": "A two-handed gun that fires a single ball: the arquebus.", "skill": "core:skill/guns", "with_properties": ["two_handed"], "without_properties": ["scatter"] },
-    { "key": "blunderbuss", "label": "Blunderbuss", "description": "A two-handed gun that throws a cone of shot.", "skill": "core:skill/guns", "with_properties": ["scatter"] }
+    { "key": "pistol", "label": "Pistol", "description": "A gun small enough to fire in one hand: the light guns.", "skill": "core:skill/guns", "allow_properties": ["light"] },
+    { "key": "long_gun", "label": "Long gun", "description": "A two-handed gun that fires a single ball: the arquebus.", "skill": "core:skill/guns", "allow_properties": ["two_handed"], "deny_properties": ["scatter"] },
+    { "key": "blunderbuss", "label": "Blunderbuss", "description": "A two-handed gun that throws a cone of shot.", "skill": "core:skill/guns", "allow_properties": ["scatter"] }
   ]
 }

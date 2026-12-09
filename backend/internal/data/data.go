@@ -868,22 +868,22 @@ type Prerequisite struct {
 }
 
 // WeaponRequirement names the weapon a perk needs by its skill and properties, never by key:
-// the held weapon uses the skill, carries every With property, and none of the Without ones. A
+// the held weapon uses the skill, carries every Allow property, and none of the Deny ones. A
 // Family (a core:weapon_family ref, GD_S17_14) stands for the skill and properties of its row.
 type WeaponRequirement struct {
-	Family  string   `json:"family"`
-	Skill   string   `json:"skill"`
-	With    []string `json:"with_properties"`
-	Without []string `json:"without_properties"`
+	Family string   `json:"family"`
+	Skill  string   `json:"skill"`
+	Allow  []string `json:"allow_properties"`
+	Deny   []string `json:"deny_properties"`
 }
 
 // WeaponFamily is one row of weapon_families/core.json: a kind of weapon as a skill and
 // properties, computed from a weapon and never stored on it (GD_S17_14).
 type WeaponFamily struct {
-	Key     string   `json:"key"`
-	Skill   string   `json:"skill"`
-	With    []string `json:"with_properties"`
-	Without []string `json:"without_properties"`
+	Key   string   `json:"key"`
+	Skill string   `json:"skill"`
+	Allow []string `json:"allow_properties"`
+	Deny  []string `json:"deny_properties"`
 }
 
 // PerkRequirement is a prerequisite perk { perk, rank }: held at that rank or above, 1 when the

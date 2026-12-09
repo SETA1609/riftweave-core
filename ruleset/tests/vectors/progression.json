@@ -1623,7 +1623,7 @@
         {
           "needs": "weapon",
           "skill": "bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1702,7 +1702,7 @@
         {
           "needs": "weapon",
           "skill": "bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1781,7 +1781,7 @@
         {
           "needs": "weapon",
           "skill": "bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1817,7 +1817,7 @@
         {
           "needs": "weapon",
           "skill": "bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }

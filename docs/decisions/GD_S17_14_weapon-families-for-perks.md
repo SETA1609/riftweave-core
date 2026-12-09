@@ -13,3 +13,4 @@ Date: 2026-12-09
   - `validate.py` also fails a family ref that does not resolve, and a family no weapon fits.
 - **Open:** a module may add a family by its own namespace (`module:<name>/weapon_family/<key>`); the Go core reads core families only. [U]
 - **Risk:** `GD_S17_09` (crossbow and thrown perks) should name families only where it needs a gun kind; it has none today.
+- **Rename (owner, 2026-12-09):** `with_properties` and `without_properties` became `allow_properties` and `deny_properties` in the family rows, the held-weapon prerequisite, the unmet entry, the Python reference, the Go core, the contract, and the vectors. `with` reads as an exact match when it is a subset test. `white`/`black` were not used: both are magic color keys. [V 2026-12-09, all checks green]

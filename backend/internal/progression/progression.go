@@ -60,10 +60,10 @@ type unmet struct {
 	Maximum *int64   `json:"max,omitempty"`
 	Has     *int64   `json:"has,omitempty"`
 	// A weapon requirement: the skill key and the properties the held weapon must and must not carry.
-	Skill   string   `json:"skill,omitempty"`
-	Family  string   `json:"family,omitempty"`
-	With    []string `json:"with_properties,omitempty"`
-	Without []string `json:"without_properties,omitempty"`
+	Skill  string   `json:"skill,omitempty"`
+	Family string   `json:"family,omitempty"`
+	Allow  []string `json:"allow_properties,omitempty"`
+	Deny   []string `json:"deny_properties,omitempty"`
 }
 
 type perkResult struct {
@@ -398,13 +398,13 @@ func weaponUnmet(ruleset *data.Ruleset, held *actor.Weapon, need *data.WeaponReq
 		if holds(held, need) {
 			return nil, nil
 		}
-		return &unmet{Needs: NeedsWeapon, Skill: refKey(need.Skill), With: need.With, Without: need.Without}, nil
+		return &unmet{Needs: NeedsWeapon, Skill: refKey(need.Skill), Allow: need.Allow, Deny: need.Deny}, nil
 	}
 	family, err := ruleset.WeaponFamilies.Require("weapon family", need.Family)
 	if err != nil {
 		return nil, err
 	}
-	if holds(held, &data.WeaponRequirement{Skill: family.Skill, With: family.With, Without: family.Without}) {
+	if holds(held, &data.WeaponRequirement{Skill: family.Skill, Allow: family.Allow, Deny: family.Deny}) {
 		return nil, nil
 	}
 	return &unmet{Needs: NeedsWeapon, Family: refKey(need.Family)}, nil
@@ -420,12 +420,12 @@ func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
 	for _, property := range held.Properties {
 		carried[property] = true
 	}
-	for _, property := range need.With {
+	for _, property := range need.Allow {
 		if !carried[property] {
 			return false
 		}
 	}
-	for _, property := range need.Without {
+	for _, property := range need.Deny {
 		if carried[property] {
 			return false
 		}

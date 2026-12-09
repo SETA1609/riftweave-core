@@ -1560,15 +1560,15 @@ def take_perk(actor, held, key):
         carried = set(held_weapon.get("properties", []))
         fits = (
             held_weapon.get("skill") == wanted["skill"]
-            and set(wanted.get("with_properties", [])) <= carried
-            and not set(wanted.get("without_properties", [])) & carried
+            and set(wanted.get("allow_properties", [])) <= carried
+            and not set(wanted.get("deny_properties", [])) & carried
         )
         if not fits:
             if "family" in named:
                 entry = {"needs": "weapon", "family": named["family"].rsplit("/", 1)[-1]}
             else:
                 entry = {"needs": "weapon", "skill": wanted["skill"].rsplit("/", 1)[-1]}
-                entry.update({name: wanted[name] for name in ("with_properties", "without_properties") if name in wanted})
+                entry.update({name: wanted[name] for name in ("allow_properties", "deny_properties") if name in wanted})
             unmet.append(entry)
     # A held perk that excludes this one, or that this one excludes, blocks it: the trip line
     # blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).

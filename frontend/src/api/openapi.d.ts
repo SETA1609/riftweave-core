@@ -3766,6 +3766,10 @@ export interface operations {
                         taken?: boolean;
                         /** @description With take_perk: each requirement that fails, empty when taken. */
                         unmet?: {
+                            /** @description A weapon requirement: the properties the weapon must carry. */
+                            allow_properties?: string[];
+                            /** @description A weapon requirement: the properties the weapon must not carry. */
+                            deny_properties?: string[];
                             /** @description A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families). */
                             family?: string;
                             has?: number;
@@ -3780,10 +3784,6 @@ export interface operations {
                             needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
                             /** @description A weapon requirement: the skill key of the weapon the perk needs. */
                             skill?: string;
-                            /** @description A weapon requirement: the properties the weapon must carry. */
-                            with_properties?: string[];
-                            /** @description A weapon requirement: the properties the weapon must not carry. */
-                            without_properties?: string[];
                         }[];
                         value?: number;
                         xp_step?: number | null;
