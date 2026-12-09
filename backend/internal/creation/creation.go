@@ -610,11 +610,6 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 		skills[skill.Key] = start + bonuses[skill.Key]
 	}
 	var level int64 = ruleset.Progression.StartLevel
-	stats, err := derived.Run(ruleset, derived.Input{Actor: actor.Actor{Attributes: rawSheet, Level: &level}, Modifiers: modifiers})
-	if err != nil {
-		return Check{}, storedParts{}, err
-	}
-
 	// The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
 	mostStarting, err := value(creation.StartingPerks, modifiers, targetStartingPerks)
 	if err != nil {
@@ -631,6 +626,12 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 	})
 	rows, next := statuses(&draft, problems, mostStarting)
 	held = append(held, met...)
+	// The derived maxima count the starting perks too, as a session emits every held perk again
+	// (BE_S25_10): a stored resource never passes the maximum a session reports.
+	stats, err := derivedWithStartingPerks(ruleset, actor.Actor{Attributes: rawSheet, Level: &level}, modifiers, met)
+	if err != nil {
+		return Check{}, storedParts{}, err
+	}
 	if held == nil {
 		held = []string{}
 	}
@@ -701,6 +702,24 @@ func startingPerks(ruleset *data.Ruleset, refs []string, most int64, sheet *acto
 		*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("at most %d starting perks, %d chosen", most, len(met))})
 	}
 	return met, nil
+}
+
+// derivedWithStartingPerks are the derived maxima under the modifiers a character starts with and
+// those of each starting perk it took, at rank 1.
+func derivedWithStartingPerks(ruleset *data.Ruleset, sheet actor.Actor, modifiers []modifier.Modifier, met []string) (map[string]int64, error) {
+	var counted []modifier.Modifier = slices.Clone(modifiers)
+	for _, key := range met {
+		feature, err := ruleset.Features.Require("feature", key)
+		if err != nil {
+			return nil, err
+		}
+		own, err := emitted(feature)
+		if err != nil {
+			return nil, err
+		}
+		counted = append(counted, own...)
+	}
+	return derived.Run(ruleset, derived.Input{Actor: sheet, Modifiers: counted})
 }
 
 func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {

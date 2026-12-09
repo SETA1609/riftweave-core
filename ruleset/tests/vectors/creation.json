@@ -1696,5 +1696,50 @@
         }
       ]
     }
+  },
+  {
+    "name": "check: a starting perk's modifiers count in the derived maxima, as a session counts them (BE_S25_10)",
+    "operation": "check",
+    "draft": {
+      "name": "Lira",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/small_frame"
+      ],
+      "points": {
+        "str": 3,
+        "per": 0,
+        "end": 5,
+        "int": 0,
+        "wil": 0,
+        "agi": 2,
+        "cha": 0,
+        "lck": 0
+      },
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows",
+        "core:skill/insight"
+      ],
+      "perks": [
+        "core:feature/hardened_hide"
+      ]
+    },
+    "expect": {
+      "complete": true,
+      "problems": [],
+      "derived": {
+        "hp": 106,
+        "mp": 34,
+        "sp": 57,
+        "ap": 4,
+        "carry": 71,
+        "initiative": 4,
+        "toxicity_limit": 65
+      }
+    }
   }
 ]
