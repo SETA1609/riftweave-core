@@ -2049,7 +2049,7 @@ export interface operations {
                      * @description With list and get: the collection.
                      * @enum {string}
                      */
-                    collection?: "weapons" | "armor" | "accessories" | "consumables" | "gear" | "materials" | "gems" | "monsters" | "spells" | "features" | "races" | "backgrounds" | "skills" | "conditions" | "effects";
+                    collection?: "weapons" | "armor" | "accessories" | "consumables" | "gear" | "materials" | "gems" | "crafted_items" | "monsters" | "spells" | "features" | "races" | "backgrounds" | "skills" | "conditions" | "effects";
                     /** @description With list: a row matches every filter. */
                     filters?: {
                         /** @description The field's value, or an item of a list field. */

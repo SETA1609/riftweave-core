@@ -24,6 +24,7 @@
           "gear",
           "materials",
           "gems",
+          "crafted_items",
           "monsters",
           "spells",
           "features",

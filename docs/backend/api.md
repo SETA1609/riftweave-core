@@ -88,8 +88,10 @@ meant to run beside the frontend or behind a proxy that adds them. [A]
 ## Catalog
 
 `catalog` (BE_S08_10) reads the tables a player or a GM studies to plan a build: weapons, armor,
-accessories, consumables, gear, materials, gems, monsters, spells, features (perks and traits),
+accessories, consumables, gear, materials, gems, crafted_items, monsters, spells, features (perks and traits),
 races, backgrounds, skills, conditions, and effects. It holds no rule; it reads rows.
+
+- **`price_copper`** (BE_S08_27) is a computed field on every row that has a `cost`: the cost in copper, so a filter and a sort compare prices written in different coins. No row stores it. A `crafted_items` row is composed from its base, material, and gem: its `phase` is the gem's, else the material's, else the base's, and its `price_copper` is the base's times the material's `value_factor`, rounded down (the gem adds nothing [A]).
 
 - **`collections`** lists them in that order, each with its label, its row count, and its columns.
 - **`list`** returns one collection's rows. A row is resolved as validate.py composes it
