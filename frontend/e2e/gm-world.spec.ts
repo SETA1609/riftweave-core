@@ -1,6 +1,7 @@
 // The GM's hazards, loot, and trade (FE_S28_07, frontend/src/app/gm-world/gm-world.md): a hazard
 // triggered with typed rolls, a table rolled and valued, and a bartered price, as the core returns them.
 import { expect, test } from '@playwright/test';
+import { entry } from './helpers';
 
 for (const width of [1280, 375]) {
   test(`a hazard, a loot table, and a bartered price at ${width}px`, async ({ page }) => {
@@ -22,7 +23,7 @@ for (const width of [1280, 375]) {
     await loot.getByRole('button', { name: "Bandit's purse" }).click();
     await loot.getByLabel('rolls').fill('10');
     await loot.getByRole('button', { name: 'Resolve it' }).click();
-    await expect(loot.getByRole('row', { name: /^value_cp/ }).getByRole('cell')).toHaveText('30');
+    await expect(entry(loot, 'value_cp')).toHaveText('30');
 
     const trade = page.getByRole('region', { name: 'Trade' });
     await trade.getByLabel('quantity').fill('2');
@@ -30,7 +31,7 @@ for (const width of [1280, 375]) {
     await trade.getByLabel('barter skill').fill('60');
     await trade.getByLabel('barter d100').fill('20');
     await trade.getByRole('button', { name: 'Resolve it' }).click();
-    await expect(trade.getByRole('row', { name: /^price_cp/ })).toBeVisible();
+    await expect(entry(trade, 'price_cp')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }

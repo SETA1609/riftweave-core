@@ -1,6 +1,7 @@
 // The app layout (docs/backend/app-layout.md): the home page, the tools page, and every route,
 // with the menus built from backend/contract/menu.json and the pending entries disabled.
 import { expect, test, type Page } from '@playwright/test';
+import { entry } from './helpers';
 
 const menu = (page: Page, name: string) => page.getByRole('navigation', { name });
 
@@ -98,8 +99,8 @@ test('skill resolution resolves a check', async ({ page }) => {
   await page.getByLabel('d100', { exact: true }).fill('33');
   await page.getByRole('button', { name: 'Resolve' }).click();
   const check = page.getByRole('region', { name: 'Check' });
-  await expect(check.getByRole('row', { name: /^target\b/ })).toContainText('50');
-  await expect(check.getByRole('row', { name: /^margin\b/ })).toContainText('17');
+  await expect(entry(check, 'target')).toContainText('50');
+  await expect(entry(check, 'margin')).toContainText('17');
 });
 
 test('roll for me rolls a d100 for the check, sent as its input (QA_S23_04)', async ({ page }) => {
@@ -111,7 +112,7 @@ test('roll for me rolls a d100 for the check, sent as its input (QA_S23_04)', as
   expect(rolled).toBeLessThanOrEqual(100);
   await page.getByRole('button', { name: 'Resolve' }).click();
   const check = page.getByRole('region', { name: 'Check' });
-  await expect(check.getByRole('row', { name: /^target\b/ })).toContainText('50');
+  await expect(entry(check, 'target')).toContainText('50');
 });
 
 test('settings, modules, and network are kept in the settings file', async ({ page }) => {
