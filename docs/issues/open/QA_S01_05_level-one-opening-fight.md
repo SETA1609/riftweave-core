@@ -1,0 +1,16 @@
+#### QA_S01_05_level-one-opening-fight A level 1 recommended character fights a level 1 mob: a caster, a melee build, and a ranged build
+- Status: todo
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: can a level 1 character win against a level 1 mob? Run the opening fight for the three ways to play, with the recommended characters, and report what comes out.
+  - **Who fights:** the recommended characters are the `builds` rows [V 2026-12-09, `ruleset/data/builds/core.json`], taken at level 1 with the skills, attributes, creation perks, and spells their creation gives (`build_reference.play` stopped at level 1): **melee** `fencer`, `shield_bearer`, `two_handed`; **ranged** `archer`, `arbalist`, `gunslinger`; **magic** `blaster`, and `summoner` and `support` only if they can deal damage alone [A]. Each build's own weapon, armor, and spells go into the fight [U] whether a build carries starting gear.
+  - **The mobs:** the level 1 monsters of the bestiary, `bandit` (humanoid) and `skeleton` (undead) [V, their `level: 1` override]. A fixed level 1 stat block per mob, so the run is the same each time.
+  - **How it runs:** an extension of `ruleset/scripts/playtest_driver.py` that fights through the agent CLI's `session` and `encounter` commands, so every roll is an input and every step is a real call into the core (the M5-18 method, `docs/playtests/README.md`). A seed fixes the rolls; the run does a few hundred fights per build and mob, not one.
+  - **What it reports,** per build and mob: wins, losses, and fled (12 rounds, as the driver does), rounds to the end, the character's hit rate and the mob's, HP left on a win, and the AP spent. It also lists what the character did each round, so a caster that runs dry of MP shows.
+  - **Pass bands** are not decided and are the owner's call: what share of level 1 fights a recommended character should win, and in how many rounds [A]. Propose a band in the report; do not change a rule here. A number outside the band is a finding that GD_S01_04 (pacing) or a new issue takes.
+  - Turns only; no stamina.
+- Keys: a `--level-one` run of the driver, a results table in `docs/playtests/README.md`
+- Files: ~8 (ruleset/scripts/playtest_driver.py, ruleset/scripts/test_playtest_driver.py, docs/playtests/README.md, docs/playtests/level-one/ (the saved sessions), docs/decisions/QA_S01_05_level-one-opening-fight.md, changes/QA_S01_05_level-one-opening-fight.md)
+- See: docs/playtests/README.md, docs/issues/open/GD_S01_04_skill-damage-pacing.md, ruleset/scripts/build_reference.py, ruleset/data/balance/core.json
+- Done when: a rerun with the same seed writes the same sessions, and each saved session replays to the same actor; the README table shows a melee, a ranged, and a magic build against each level 1 mob; the report says which fights a recommended character wins and which it does not, and proposes a pass band; the tests pass.
