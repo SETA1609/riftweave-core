@@ -2181,6 +2181,8 @@ export interface operations {
                         weapon_effects?: Record<string, never>[];
                         /** @description The carried weapon's properties, which a maneuver may need. */
                         weapon_properties?: string[];
+                        /** @description The carried weapon's skill key (crossbows), which with weapon_properties names its weapon family; Windlass Draw steps the die of a heavy crossbow only (docs/modules/weapons.md#crossbow-and-thrown-lines-gd_s17_09). */
+                        weapon_skill?: components["schemas"]["key"];
                     };
                     /** @description With a bursting round: this defender is caught in the burst, not the shot's target. An area roll; distance over the round's burst_radius is outside; crit is the shot's, and doubles the burst's damage. */
                     burst?: {
@@ -2284,6 +2286,8 @@ export interface operations {
                         damage: number;
                         /** @description A choked scatter shot: damage dice added to the weapon's, rolled by the caller. */
                         dice_bonus?: number;
+                        /** @description Windlass Draw: steps the damage die goes up the dice ladder (combat/dice_ladder.json), for a heavy crossbow; the caller rolls the stepped die. Left out otherwise. */
+                        dice_step?: number;
                         /** @description With a maneuver, a rider, a grenade, or a round with effects: its applied effects on a hit, empty on a miss or an evade. With a save, they land only when the defender fails it. */
                         effects?: Record<string, never>[];
                         evaded: boolean;

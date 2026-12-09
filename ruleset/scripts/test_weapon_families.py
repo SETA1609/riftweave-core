@@ -46,9 +46,9 @@ def family_of(weapon, rows):
 class TestWeaponFamilies(unittest.TestCase):
     def test_the_three_gun_families_exist(self):
         rows = families()
-        self.assertEqual(sorted(rows), ["blunderbuss", "long_gun", "pistol"])
-        for row in rows.values():
-            self.assertEqual(row["skill"], GUNS)
+        self.assertEqual(sorted(rows), ["blunderbuss", "hand_crossbow", "heavy_crossbow", "long_gun", "pistol"])
+        for key in ("blunderbuss", "long_gun", "pistol"):
+            self.assertEqual(rows[key]["skill"], GUNS)
 
     def test_each_gun_perk_names_its_family_and_repeats_no_predicate(self):
         for family, perks in FAMILY_PERKS.items():

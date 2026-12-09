@@ -417,6 +417,7 @@ classDiagram
         boolean crit
         integer damage
         integer dice_bonus
+        integer dice_step
         List~object~ effects
         boolean evaded
         integer evasion_rate

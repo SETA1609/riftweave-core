@@ -7132,5 +7132,202 @@
     "expect": {
       "error": "arrow_storm is made at long range"
     }
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "light_thrown",
+      "off": "light_thrown"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "thrown",
+        "light",
+        "finesse"
+      ],
+      "perks": [
+        "core:feature/hand_to_throw",
+        "core:feature/knife_fan"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "knife_fan",
+    "ap": 4,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "knife fan at three targets: a knife each at -20, three knives spent",
+    "expect": {
+      "ap": 4,
+      "strikes": [
+        {
+          "hand": "main",
+          "foe": 0,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 35,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        },
+        {
+          "hand": "main",
+          "foe": 1,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 35,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        },
+        {
+          "hand": "main",
+          "foe": 2,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 35,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        }
+      ],
+      "hp": [
+        35,
+        35,
+        35
+      ],
+      "ammunition": {
+        "main": {
+          "rounds": 7
+        }
+      }
+    },
+    "targets": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "light_thrown",
+      "off": "light_thrown"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "thrown",
+        "light",
+        "finesse"
+      ],
+      "perks": [
+        "core:feature/hand_to_throw"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "knife_fan",
+    "ap": 4,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "knife fan is refused without the Knife Fan perk",
+    "expect": {
+      "error": "knife_fan needs a perk that unlocks it"
+    },
+    "targets": [
+      0,
+      1,
+      2
+    ]
   }
 ]

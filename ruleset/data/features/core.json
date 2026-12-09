@@ -6238,6 +6238,441 @@
           "origin": "core:origin/innate"
         }
       ]
+    },
+    {
+      "key": "lever_cock",
+      "label": "Lever Cock",
+      "description": "You work the lever with the heel of your hand: once a turn, reloading a hand crossbow costs no AP.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/hand_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "hand_crossbow_free_reload",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:lever_cock",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "shield_rest",
+      "label": "Shield Rest",
+      "description": "You rest the stock on your shield rim: with a shield and no move this turn, a hand crossbow shot is easier by 10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/shields"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/hand_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "hand_crossbow_still_attack",
+          "operation": "add",
+          "value": 10,
+          "source": "feature:shield_rest",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "bolt_and_board",
+      "label": "Bolt and Board",
+      "description": "You load behind the board: after a block in the block band, the next hand crossbow shot this turn costs 1 AP less.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 16,
+        "perks": [
+          {
+            "perk": "core:feature/lever_cock"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/hand_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "hand_crossbow_after_block_ap",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:bolt_and_board",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "windlass_draw",
+      "label": "Windlass Draw",
+      "description": "You wind the string to the stop: a heavy crossbow's damage die is one step up the dice ladder.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "abilities": {
+          "str": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "windlass_draw",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:windlass_draw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "quarrel_through_mail",
+      "label": "Quarrel Through Mail",
+      "description": "You file your own heads: a heavy crossbow bolt ignores 25% of armor DR, 50% at the second tier, 75% at the third.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 3,
+      "rank_levels": [
+        10,
+        16,
+        22
+      ],
+      "rank_values": {
+        "crossbow_armor_ignore": [
+          25,
+          50,
+          75
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "crossbow_armor_ignore",
+          "operation": "add",
+          "value": 25,
+          "source": "feature:quarrel_through_mail",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "wide_burst",
+      "label": "Wide Burst",
+      "description": "You pack the bolt's charge fuller: an elemental bolt's burst radius is 1 unit wider.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/windlass_draw"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "crossbow_burst_radius",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:wide_burst",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "magazine_drill",
+      "label": "Magazine Drill",
+      "description": "You pack the lever-fed magazine tight: a repeating crossbow holds 2 more bolts, and Pinning Fire with it spends one bolt fewer.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 12,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "repeating_magazine",
+          "operation": "add",
+          "value": 2,
+          "source": "feature:magazine_drill",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "pinning_fire_rounds",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:magazine_drill",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "hand_to_throw",
+      "label": "Hand to Throw",
+      "description": "The blade is in your hand before it is in the air: drawing a thrown weapon is part of the throw, and a thrown weapon in each hand uses the two-weapon row.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "agi": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/throwing_weapons"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/throwing_weapons",
+          "allow_properties": [
+            "thrown"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "thrown_draw_free",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:hand_to_throw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "knife_fan",
+      "label": "Knife Fan",
+      "description": "You fan three blades from your fingers: you may use the Knife Fan maneuver.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "perks": [
+          {
+            "perk": "core:feature/hand_to_throw"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/throwing_weapons",
+          "allow_properties": [
+            "thrown"
+          ]
+        }
+      },
+      "ranks": 1,
+      "unlocks": [
+        "core:maneuver/knife_fan"
+      ],
+      "modifiers": []
+    },
+    {
+      "key": "skipping_edge",
+      "label": "Skipping Edge",
+      "description": "A blade that drops its target does not stop: it carries on to a foe within 2 units, at -10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/knife_fan"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/throwing_weapons",
+          "allow_properties": [
+            "thrown"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "thrown_carry_reach",
+          "operation": "add",
+          "value": 2,
+          "source": "feature:skipping_edge",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "thrown_carry_attack",
+          "operation": "add",
+          "value": -10,
+          "source": "feature:skipping_edge",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "lobbing_arm",
+      "label": "Lobbing Arm",
+      "description": "You throw a flask like a stone: a grenade's range is half again as long, and thrown damage perks such as Thrown Mastery add to every grenade's damage.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/throwing_weapons"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "lobbing_arm",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:lobbing_arm",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "grenade_range",
+          "operation": "multiply",
+          "value": 1.5,
+          "source": "feature:lobbing_arm",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "short_fuse",
+      "label": "Short Fuse",
+      "description": "You cut the fuse to the breath: foes' area roll against your grenades is made at -10, at -20 at the second tier.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "perks": [
+          {
+            "perk": "core:feature/lobbing_arm"
+          }
+        ]
+      },
+      "ranks": 2,
+      "rank_levels": [
+        10,
+        16
+      ],
+      "rank_values": {
+        "grenade_area_roll": [
+          -10,
+          -20
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "grenade_area_roll",
+          "operation": "add",
+          "value": -10,
+          "source": "feature:short_fuse",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "long_throw",
+      "label": "Long Throw",
+      "description": "You throw long and true: the range penalties of thrown weapons and grenades are halved.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 18,
+        "abilities": {
+          "per": 7
+        },
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "thrown_range_penalty",
+          "operation": "multiply",
+          "value": 0.5,
+          "source": "feature:long_throw",
+          "origin": "core:origin/trained"
+        }
+      ]
     }
   ]
 }
