@@ -1,5 +1,6 @@
 #### FE_S28_09_pass-turn-and-status Pass a turn on the play sheet, and show what a turn or a rest changed
-- Status: review
+- Status: done
+- Merged: #583, 2026-12-09
 - Priority: medium
 - Needs: FE_S28_02_play-sheet-rest-consume, FE_S28_03_conditions-panel
 - Modified: 2026-12-09
