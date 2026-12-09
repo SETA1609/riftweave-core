@@ -791,6 +791,8 @@ export interface components {
             /** @description Raised by one on every change. */
             revision: number;
         };
+        /** @enum {unknown} */
+        condition_duration: "turns" | "uses" | "while_equipped" | "while_applied" | "permanent";
         cost: {
             quantity: number;
             /** @enum {string} */
@@ -829,6 +831,13 @@ export interface components {
         /** @description Any command may return this instead of its result. */
         error: {
             error: string;
+        };
+        /** @description What each held condition lasts: its duration type and, for turns and uses, the count left. A condition with none recorded is permanent (docs/core/rest.md#how-long-a-condition-lasts). */
+        held_conditions: {
+            [key: string]: {
+                count?: number;
+                duration: components["schemas"]["condition_duration"];
+            };
         };
         /** @description A character template the actor holds (GD_S20_05, docs/core/templates.md), and how it came: granted by the GM's story or event, or taken outside the rules. */
         held_template: {
@@ -2474,10 +2483,15 @@ export interface operations {
                         [key: string]: number;
                     };
                     events: ({
+                        /** @description Turns or uses, required for turns and uses and refused for the other durations. */
+                        count?: number;
+                        /** @description How long the condition lasts; permanent when left out. */
+                        duration?: components["schemas"]["condition_duration"];
                         effect: components["schemas"]["ref"];
                     } | {
                         remove: components["schemas"]["ref"];
                     })[];
+                    held?: components["schemas"]["held_conditions"];
                     modifiers?: components["schemas"]["modifiers"];
                 };
             };
@@ -2494,6 +2508,7 @@ export interface operations {
                             [key: string]: number;
                         };
                         flags: string[];
+                        held: components["schemas"]["held_conditions"];
                         values: {
                             [key: string]: number;
                         };
@@ -3914,6 +3929,7 @@ export interface operations {
             content: {
                 "application/json": {
                     actor: components["schemas"]["actor"];
+                    /** @description An override of `held`: a condition listed here lasts the duration given, whatever `held` says. */
                     conditions?: {
                         /** @enum {string} */
                         duration: "turns" | "uses" | "while_equipped" | "while_applied" | "permanent";
@@ -3926,6 +3942,7 @@ export interface operations {
                         stamina?: number;
                         toxicity?: number;
                     };
+                    held?: components["schemas"]["held_conditions"];
                     max?: {
                         stamina?: number;
                     };
@@ -3964,6 +3981,7 @@ export interface operations {
                     "application/json": {
                         ap: number;
                         conditions: components["schemas"]["key"][];
+                        held: components["schemas"]["held_conditions"];
                         hp: number;
                         mp: number;
                         /** @description A meal that is not food. */

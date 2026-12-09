@@ -156,22 +156,47 @@ def run_modifiers(vector):
     return result
 
 
+DURATION_PERMANENT = "permanent"
+COUNTED_DURATIONS = ("turns", "uses")
+DURATIONS = COUNTED_DURATIONS + ("while_equipped", "while_applied", DURATION_PERMANENT)
+
+
+def held_duration(event):
+    """The duration an apply event names: {duration, count}, or the error text (docs/core/rest.md#how-long-a-condition-lasts)."""
+    duration = event.get("duration", DURATION_PERMANENT)
+    if duration not in DURATIONS:
+        return f"{duration} is not a duration"
+    if duration in COUNTED_DURATIONS:
+        return {"duration": duration, "count": event["count"]} if "count" in event else f"a duration of {duration} needs a count"
+    return f"a duration of {duration} takes no count" if "count" in event else {"duration": duration}
+
+
 def run_conditions(vector):
     """Apply effect and remove events to an actor's conditions, then read its values and flags."""
     rows = {row["key"]: row for row in load_data("conditions/core.json")["conditions"]}
     active = dict(vector.get("conditions", {}))
+    # What each held condition lasts (docs/core/rest.md#how-long-a-condition-lasts): permanent when none is recorded.
+    held = {key: dict(vector.get("held", {}).get(key, {"duration": DURATION_PERMANENT})) for key in active}
     for event in vector.get("events", []):
         if "remove" in event:
-            active.pop(event["remove"].rsplit("/", 1)[-1], None)
+            key = event["remove"].rsplit("/", 1)[-1]
+            active.pop(key, None)
+            held.pop(key, None)
             continue
+        duration = held_duration(event)
+        if isinstance(duration, str):
+            return {"error": duration}
         effect = event["effect"]
         for key, row in rows.items():
             if effect in row.get("removed_by", []):
                 active.pop(key, None)
+                held.pop(key, None)
         for key, row in rows.items():
             if effect in row.get("applied_by", []):
                 cap = row.get("max_stacks", 1) if row.get("stacking") else 1
                 active[key] = min(active.get(key, 0) + 1, cap)
+                if "duration" in event or key not in held:
+                    held[key] = duration
     modifiers = list(vector.get("modifiers", []))
     for key in active:
         modifiers.extend(rows[key]["modifiers"])
@@ -179,7 +204,7 @@ def run_conditions(vector):
         target: apply_modifiers(base, [m for m in modifiers if m["target"] == target])
         for target, base in vector.get("base", {}).items()
     }
-    return {"conditions": dict(sorted(active.items())), "flags": granted_flags(modifiers), "values": values}
+    return {"conditions": dict(sorted(active.items())), "held": dict(sorted(held.items())), "flags": granted_flags(modifiers), "values": values}
 
 
 def run_resolution(vector):
@@ -364,12 +389,13 @@ def run_rest(vector):
     maxima = run_derived(vector)
     maxima["stamina"] = vector.get("max", {}).get("stamina", 0)
     result = {resource: amount for resource, amount in vector["current"].items()}
-    conditions = vector.get("conditions", [])
+    # The held durations, with the caller's `conditions` list as an override (docs/core/rest.md#how-long-a-condition-lasts).
+    held = {**vector.get("held", {}), **{c["key"]: {"duration": c["duration"]} for c in vector.get("conditions", [])}}
     for row in occasion["recovery"]:
         resource, mode = row["resource"], row["mode"]
         if resource == "conditions":
             if mode == "clear":
-                conditions = [c for c in conditions if c["duration"] not in row["durations"]]
+                held = {key: kept for key, kept in held.items() if kept["duration"] not in row["durations"]}
         elif resource == "toxicity":
             if mode == "empty" and "toxicity" in result:
                 result["toxicity"] = 0
@@ -380,7 +406,8 @@ def run_rest(vector):
         elif mode == "fraction":
             gain = maxima[resource] * row["numerator"] // row["denominator"]
             result[resource] = min(maxima[resource], result[resource] + gain)
-    result["conditions"] = [c["key"] for c in conditions]
+    result["conditions"] = list(held)
+    result["held"] = held
     # Food at rest (docs/core/rest.md#food-at-rest): the occasion's food row, then the meal.
     running = vector.get("running", {})
     ticks, held = list(running.get("ticks", [])), list(running.get("modifiers", []))
