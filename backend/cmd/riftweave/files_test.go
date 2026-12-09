@@ -137,3 +137,25 @@ func TestExportRefusesDataThatDoesNotMatchTheContract(t *testing.T) {
 		t.Errorf("exit %d, %s", code, stderr.String())
 	}
 }
+
+// BE_S09_07: a GM's monster travels as a file of kind monster, checked before it applies.
+func TestAMonsterFileExportsImportsAndRefusesAProblem(t *testing.T) {
+	var environment = fileEnvironment(t.TempDir())
+	var monster string = `{"key": "gate_captain", "base": "core:creature_type/humanoid", "overrides": {"label": "Gate Captain", "description": "Holds the north gate.", "level": 8}}`
+	var exported, stderr bytes.Buffer
+	if code := run([]string{"export", "monster"}, strings.NewReader(monster), &exported, &stderr, environment); code != exitOK {
+		t.Fatalf("export: %d %s", code, stderr.String())
+	}
+	var path string = filepath.Join(t.TempDir(), "captain.riftweave.json")
+	if err := os.WriteFile(path, exported.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var imported bytes.Buffer
+	if code := run([]string{"import", path}, nil, &imported, &stderr, environment); code != exitOK || !strings.Contains(imported.String(), `"monster"`) {
+		t.Fatalf("import: %d %s %s", code, imported.String(), stderr.String())
+	}
+	var refused, problems bytes.Buffer
+	if code := run([]string{"export", "monster"}, strings.NewReader(strings.Replace(monster, "humanoid", "no_such_type", 1)), &refused, &problems, environment); code == exitOK || !strings.Contains(refused.String()+problems.String(), "no_such_type") {
+		t.Errorf("a monster with problems is refused with them: %d %s %s", code, refused.String(), problems.String())
+	}
+}

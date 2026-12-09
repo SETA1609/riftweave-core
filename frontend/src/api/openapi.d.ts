@@ -485,7 +485,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * A printable page from the data: a character sheet, spell cards, a monster stat block, or a condition card.
+         * A printable page from the data: a character sheet, spell cards, a monster stat block, NPC blocks, or a condition card.
          * @description The rules are in docs/backend/print.md.
          */
         post: operations["print"];
@@ -1734,6 +1734,8 @@ export interface operations {
                         modifiers?: components["schemas"]["modifiers"];
                         roll: components["schemas"]["d100"];
                     };
+                    /** @description The GM's own monster rows, composed and checked first (BE_S09_07); each is custom:monster/<key>, listed after the monsters of a view. */
+                    custom?: Record<string, never>[];
                     /** @description The marks so far; a session fills them from its own. */
                     knowledge?: components["schemas"]["knowledge_mark"][];
                     /**
@@ -3551,8 +3553,10 @@ export interface operations {
                     actor?: components["schemas"]["stored_actor"];
                     /** @description With condition: a key in conditions/core.json. */
                     condition?: components["schemas"]["key"];
+                    /** @description With monster, instead of monster: a row as a GM writes it (monsters/core.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems. */
+                    custom?: Record<string, never>;
                     /** @enum {string} */
-                    kind: "sheet" | "spell" | "spells" | "monster" | "condition";
+                    kind: "sheet" | "spell" | "spells" | "monster" | "npc" | "condition";
                     /** @description With monster: the name printed at the top. */
                     label?: string;
                     /** @description With monster: a composed monster row, as monster_sheet takes it, with its attacks and resistances. */
@@ -3572,6 +3576,11 @@ export interface operations {
                         }[];
                         attributes?: components["schemas"]["attributes"];
                         level?: number;
+                        maneuvers?: string[];
+                        perks?: {
+                            perk: string;
+                            rank?: number;
+                        }[];
                         resist?: {
                             [key: string]: number;
                         };
@@ -3583,6 +3592,11 @@ export interface operations {
                         size?: string;
                         skills?: components["schemas"]["skills"];
                     };
+                    /** @description With npc: the characters to print as short stat blocks. */
+                    npcs?: {
+                        actor: components["schemas"]["stored_actor"];
+                        label?: string;
+                    }[];
                     /** @description With spell: a key in spells/core.json, or a spell row, which is checked as author checks it and refused with its problems. */
                     spell?: components["schemas"]["key"] | {
                         [key: string]: unknown;

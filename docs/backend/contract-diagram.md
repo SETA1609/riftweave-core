@@ -297,6 +297,7 @@ Mark what the players know of each monster, and show the bestiary as the GM or a
 classDiagram
     class bestiary_input {
         object check
+        List~object~ custom
         List~knowledge_mark~ knowledge
         enum level
         string monster
@@ -781,16 +782,18 @@ classDiagram
 
 ## print
 
-A printable page from the data: a character sheet, spell cards, a monster stat block, or a condition card.
+A printable page from the data: a character sheet, spell cards, a monster stat block, NPC blocks, or a condition card.
 
 ```mermaid
 classDiagram
     class print_input {
         stored_actor actor
         key condition
+        object custom
         enum kind
         string label
         object monster
+        List~object~ npcs
         key_or_object spell
         List~key_or_object~ spells
         enum state

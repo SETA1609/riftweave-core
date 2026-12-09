@@ -181,10 +181,21 @@ func effectPool(ruleset *data.Ruleset, color string) ([]poolEffect, error) {
 // files resolve the way they do for validate.py.
 const schemaBase = "https://riftweave.dev/ruleset/schemas/"
 
-var compiledSpellSchemas sync.Map // *data.Ruleset → *jsonschema.Schema
+var compiledSchemas sync.Map // *data.Ruleset → *jsonschema.Schema
 
 func spellSchema(ruleset *data.Ruleset) (*jsonschema.Schema, error) {
-	if cached, ok := compiledSpellSchemas.Load(ruleset); ok {
+	return ruleSchema(ruleset, "spell.schema.json")
+}
+
+type compiledSchema struct {
+	ruleset *data.Ruleset
+	name    string
+}
+
+// ruleSchema is one of ruleset/schemas, compiled once per ruleset.
+func ruleSchema(ruleset *data.Ruleset, name string) (*jsonschema.Schema, error) {
+	var cache compiledSchema = compiledSchema{ruleset, name}
+	if cached, ok := compiledSchemas.Load(cache); ok {
 		return cached.(*jsonschema.Schema), nil
 	}
 	if ruleset.Schemas == nil {
@@ -196,24 +207,24 @@ func spellSchema(ruleset *data.Ruleset) (*jsonschema.Schema, error) {
 	if err != nil {
 		return nil, err
 	}
-	for _, name := range names {
-		content, err := fs.ReadFile(ruleset.Schemas, name)
+	for _, file := range names {
+		content, err := fs.ReadFile(ruleset.Schemas, file)
 		if err != nil {
 			return nil, err
 		}
 		document, err := jsonschema.UnmarshalJSON(bytes.NewReader(content))
 		if err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
-		if err := compiler.AddResource(schemaBase+name, document); err != nil {
+		if err := compiler.AddResource(schemaBase+file, document); err != nil {
 			return nil, err
 		}
 	}
-	schema, err := compiler.Compile(schemaBase + "spell.schema.json")
+	schema, err := compiler.Compile(schemaBase + name)
 	if err != nil {
 		return nil, err
 	}
-	compiledSpellSchemas.Store(ruleset, schema)
+	compiledSchemas.Store(cache, schema)
 	return schema, nil
 }
 

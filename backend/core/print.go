@@ -39,6 +39,8 @@ type printMonster struct {
 	Size       string             `json:"size"`
 	Resist     map[string]float64 `json:"resist"`
 	Attacks    []printAttack      `json:"attacks"`
+	Perks      []map[string]any   `json:"perks"`
+	Maneuvers  []string           `json:"maneuvers"`
 }
 
 // SheetState is which character a sheet prints (BE_S09_03): the session's state now, or the same
@@ -61,6 +63,9 @@ type printInput struct {
 	Condition string            `json:"condition"`
 	Label     string            `json:"label"`
 	Monster   *printMonster     `json:"monster"`
+	// Custom is a monster row as a GM writes it, composed and checked first (BE_S09_07).
+	Custom json.RawMessage `json:"custom"`
+	NPCs   []printNPC      `json:"npcs"`
 }
 
 type printResult struct {
@@ -107,7 +112,13 @@ func runPrint(ruleset *data.Ruleset, input printInput) (printResult, error) {
 		}
 		return printCards(ruleset, cardsTitle, input.Spells)
 	case PrintMonster:
-		title, sections, err = printMonsterBlock(ruleset, input.Label, input.Monster)
+		if len(input.Custom) > 0 {
+			title, sections, err = printCustomMonster(ruleset, input.Label, input.Custom)
+		} else {
+			title, sections, err = printMonsterBlock(ruleset, input.Label, input.Monster)
+		}
+	case PrintNPC:
+		title, sections, err = printNPCs(ruleset, input.NPCs)
 	case PrintCondition:
 		title, sections, err = printCondition(ruleset, input.Condition)
 	default:
@@ -302,7 +313,7 @@ func printMonsterBlock(ruleset *data.Ruleset, label string, monster *printMonste
 		read = append(read, skill)
 	}
 	sheet, err := run(ruleset, "monster_sheet", map[string]any{"monster": map[string]any{
-		"attributes": monster.Attributes, "skills": monster.Skills, "level": monster.Level, "role": monster.Role,
+		"attributes": monster.Attributes, "skills": monster.Skills, "level": monster.Level, "role": monster.Role, "perks": monster.Perks, "maneuvers": monster.Maneuvers,
 	}, "read_skills": read})
 	if err != nil {
 		return "", nil, err

@@ -1,5 +1,5 @@
 #### BE_S09_07_custom-monster-print Custom NPCs and monsters, printed (backend)
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: BE_S08_05_bestiary-knowledge-cli, BE_S09_03_print-character-cli
 - Was: APP-41, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S09_08_custom-monster-page`

@@ -51,6 +51,7 @@ const (
 	PrintSpells    PrintKind = "spells"
 	PrintMonster   PrintKind = "monster"
 	PrintCondition PrintKind = "condition"
+	PrintNPC       PrintKind = "npc"
 )
 
 // The side a session step acts as; the attacker when left out.
