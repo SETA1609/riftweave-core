@@ -439,6 +439,29 @@ result         outcome outside   burst_distance over the radius: no roll, no dam
 | Acid Flask | 1d6 acid | 1 | `sunder_armor` |
 | Smoke Pot | none | 2 | `smoke_screen`, 3 turns |
 
+## Scatter weapons
+
+Owner request, 2026-11-18 (GD_S17_08). A weapon with the `scatter` property (the blunderbuss) fires a cone,
+not a line. Its attack is an `area` attack ([delivery](#order)): every creature in the cone takes the area roll
+and the weapon's damage, and the evaded band halves it. As with a grenade, `combat` resolves one creature at a
+time, and the caller names how far along the cone this one stands.
+
+```
+combat input   cone_distance   units from the shooter along the cone to this defender; default 0
+               choke           with tight_choke: a single target at +1 damage die, no cone
+cone           scatter_cone (combat/pipeline.json, 3 units) plus the attacker's scatter_cone_length modifiers
+result         outcome outside  cone_distance over the cone: no roll, no damage
+               cone             the cone's length, on a scatter shot
+               dice_bonus       damage dice added to the weapon's, 1 on a choked shot; the caller rolls them
+refused        choke without the tight_choke flag, or a scatter weapon with a delivery other than area
+               (a choked shot is `single`)
+```
+
+- **Which gun:** a **pistol** is a gun with `light`; a **long gun** is a two-handed gun without `scatter`
+  (the arquebus is the rifle: no separate `rifle` row is added) [A]; the **blunderbuss** has `scatter`.
+  Perks name their gun by these properties ([progression.md](progression.md#perks)).
+- **Elemental scatter charges** (GD_S17_04) burst along this cone; the burst reach is Breach Load's. [A]
+
 ## Not covered
 
 Armor and encumbrance penalties on the evasion rate in the vectors, hit quality (`solid` and `glancing` margins), condition riders on a crit, range bands for called shots (the extra −10 beyond short range), the perks that halve called-shot penalties, and the video-game timing windows. Difficult terrain is movement, not an attack term: it belongs to an optional positioning module, and standing up is an action row (2 AP). They add terms to the same steps; none changes the order. [U]
