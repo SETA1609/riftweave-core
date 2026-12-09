@@ -7012,5 +7012,114 @@
     "expect": {
       "error": "trigger_watch is an overwatch maneuver"
     }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "name": "moved heavy bow: a longbow shot after a move takes -10 (target 50)",
+    "moved": true,
+    "expect": {
+      "outcome": "hit",
+      "target": 50,
+      "margin": 42,
+      "crit": false,
+      "damage": 10,
+      "hp": 30
+    }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "name": "heavy bow standing: no penalty (target 60)",
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 10,
+      "hp": 30
+    }
+  },
+  {
+    "attacker": {
+      "skill": 60,
+      "roll": 8,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 20,
+      "armor_dr": 0,
+      "hp": 40,
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 10,
+      "type": "piercing"
+    },
+    "range": "ranged",
+    "name": "shortbow after a move: no penalty (target 60)",
+    "moved": true,
+    "expect": {
+      "outcome": "hit",
+      "target": 60,
+      "margin": 52,
+      "crit": false,
+      "damage": 10,
+      "hp": 30
+    }
   }
 ]

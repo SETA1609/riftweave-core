@@ -6662,5 +6662,475 @@
     "expect": {
       "error": "a maneuver is made with the attack action"
     }
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "bow",
+      "off": "two_handed"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ],
+      "perks": [
+        "core:feature/arrow_storm"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "arrow_storm",
+    "range_band": "long",
+    "targets": [
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "ap": 6,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "arrow storm: all the AP left (6), 5 arrows on a radius-2 zone at -20, every creature in it struck once at least",
+    "expect": {
+      "action": "attack",
+      "sequence": "bow",
+      "ap": 6,
+      "stamina": 30,
+      "strikes": [
+        {
+          "hand": "main",
+          "foe": 0,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 35,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        },
+        {
+          "hand": "main",
+          "foe": 1,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 35,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        },
+        {
+          "hand": "main",
+          "foe": 2,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 35,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        },
+        {
+          "hand": "main",
+          "foe": 0,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 30,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        },
+        {
+          "hand": "main",
+          "foe": 1,
+          "attack": -20,
+          "outcome": "hit",
+          "target": 40,
+          "margin": 10,
+          "crit": false,
+          "damage": 5,
+          "hp": 30,
+          "carried": false,
+          "free": false,
+          "scissor": false
+        }
+      ],
+      "hp": [
+        30,
+        30,
+        35
+      ],
+      "lost": 0,
+      "ammunition": {
+        "main": {
+          "rounds": 5
+        }
+      },
+      "reloads": 0,
+      "stopped": 0,
+      "zone": {
+        "radius": 2
+      }
+    }
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "bow",
+      "off": "two_handed"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "two_handed"
+      ],
+      "perks": [
+        "core:feature/arrow_storm"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "arrow_storm",
+    "range_band": "long",
+    "targets": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ap": 6,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "arrow storm is refused with a shortbow",
+    "expect": {
+      "error": "arrow_storm needs a heavy weapon"
+    }
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "bow",
+      "off": "two_handed"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ],
+      "perks": [
+        "core:feature/arrow_storm"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "arrow_storm",
+    "range_band": "long",
+    "targets": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ap": 4,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "arrow storm is refused under attack + 2 AP",
+    "expect": {
+      "error": "arrow_storm needs 5 AP"
+    }
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "bow",
+      "off": "two_handed"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ],
+      "perks": [
+        "core:feature/arrow_storm"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      },
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "arrow_storm",
+    "range_band": "long",
+    "targets": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "ap": 6,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "arrow storm is refused when a creature in the zone is left unstruck",
+    "expect": {
+      "error": "arrow_storm strikes every creature in the zone"
+    }
+  },
+  {
+    "action": "attack",
+    "loadout": {
+      "main": "bow",
+      "off": "two_handed"
+    },
+    "attacker": {
+      "skill": 60,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ],
+      "perks": [
+        "core:feature/arrow_storm"
+      ]
+    },
+    "foes": [
+      {
+        "evasion_skill": 20,
+        "armor_dr": 2,
+        "hp": 40
+      }
+    ],
+    "damage": {
+      "type": "piercing"
+    },
+    "rolls": [
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      },
+      {
+        "attack": 30,
+        "damage": 6
+      }
+    ],
+    "maneuver": "arrow_storm",
+    "range_band": "normal",
+    "targets": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ap": 6,
+    "ammunition": {
+      "main": {
+        "rounds": 10
+      }
+    },
+    "name": "arrow storm is refused at normal range",
+    "expect": {
+      "error": "arrow_storm is made at long range"
+    }
   }
 ]
