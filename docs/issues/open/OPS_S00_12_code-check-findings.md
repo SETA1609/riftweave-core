@@ -1,0 +1,14 @@
+#### OPS_S00_12_code-check-findings Clear the findings of an external code check
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: an external code check refused an upload of the repository with five findings, all false positives, each to be removed or reworded:
+  - `frontend/src/app/storage.spec.ts`: a test UUID of repeated ones reads as a card number; use a hex-letter UUID.
+  - `docs/design/mockups/character-sheet-print.png`: the empty tick boxes of the VIT, MP and SP bars read in OCR as a long number; drop the screenshot and link its HTML source, which has no such text.
+  - `docs/decisions/M5-49.md`, `docs/issues/done/GD_S07_07_creation-rules-as-data.md`: wording read as a confidentiality marker; reword.
+  - `docs/decisions/M3-15.md`: a note about merge order read as text addressed to a reviewer; reword it as a dependency.
+- Keys: none
+- Files: ~10 (the five flagged files, docs/design/README.md, docs/issues/open/FE_S22_09_print-layouts-design.md, docs/stories/S00-process-and-conventions.md, the decision, the fragment)
+- See: —
+- Done when: none of the five findings remains, the meaning of each reworded line is unchanged, and the frontend unit tests pass.

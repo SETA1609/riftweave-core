@@ -31,7 +31,7 @@ They are not a 1:1 target, and their game content is invented (owner, 2026-11-23
 | [character-sheet-mobile](mockups/character-sheet-mobile.png) ([html](mockups/character-sheet-mobile.html)) | The sheet at 360px: one column, a bottom dock | FE_S22_06 |
 | [spell-editor](mockups/spell-editor.png) ([html](mockups/spell-editor.html)) | The spell editor: effect library, effect stack, live cost and card | FE_S22_07 |
 | [bestiary](mockups/bestiary.png) ([html](mockups/bestiary.html)) | The bestiary: roster and filters, the stat block, the attack resolver | FE_S22_08 |
-| [character-sheet-print](mockups/character-sheet-print.png) ([html](mockups/character-sheet-print.html)) | The sheet printed on A4, ink-light | FE_S22_09 |
+| [character-sheet-print](mockups/character-sheet-print.html) (html only) | The sheet printed on A4, ink-light | FE_S22_09 |
 | [monster-print](mockups/monster-print.png) ([html](mockups/monster-print.html)) | A stat block printed on A4, ink-light | FE_S22_09 |
 | [navbar-desktop](mockups/navbar-desktop.png) ([html](mockups/navbar-desktop.html)) | The navbar at 1280px, closed | FE_S08_23 |
 | [navbar-menu-desktop](mockups/navbar-menu-desktop.png) ([html](mockups/navbar-menu-desktop.html)) | The navbar at 1280px, the menu popover open | FE_S08_23 |
