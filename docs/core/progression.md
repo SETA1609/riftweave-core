@@ -65,6 +65,19 @@ The rest of creation is named, not copied: the tag-skill count is `tag_skills` (
 9. **Starting perks.** A character takes 0 to `starting_perks` features of `type: perk` at creation, each one whose prerequisites it already meets, checked as `take_perk` checks a level-up perk. `starting_perks` is 0, raised by a modifier on the target `starting_perks`: a human's *Ambition* adds 1 (GD_S25_02). [A]
 10. **Sex.** A character is `male` or `female`, from `sexes`, kept on the stored actor as `sex`; a race or monster whose creature type is in `sexless_creature_types` reads `none` and is not asked. A template that makes the character count as one of those types lets the player switch to `none`, and its removal gives the old sex back. No rule reads `sex` ([character-creation.md](../modules/character-creation.md#sex)). [A]
 
+## What is open
+
+Owner request (BE_S08_24). `progression` with `operation: options` says what a character can take, so a page does not try every perk. It takes the `actor` (level, attributes, skills, held `weapon`), the perks held (`perks`), and optionally `points` (the unspent skill points), `tags` (the tag skills) and `keys` (the perks to check). It answers:
+
+```
+skill_points   points, as given (0 when left out)
+tag_skills     tags, as given (empty when left out)
+options        one entry per perk, in `keys` order, else every perk in data order:
+               { perk, taken, rank, unmet }, exactly what take_perk answers for it
+```
+
+`taken` says the next rank is open (`rank` is that rank); otherwise `rank` is the rank held and `unmet` says why, each as in rule 5. A key that is not a perk is refused as `take_perk` refuses it. A creation draft's eligible starting perks are the same call at level 1 with no perks held: the entries with `taken` true. The core keeps no state, so `points` and `tags` are echoed, not computed. The MCP tool is the command's own, generated from its contract. [A]
+
 ## Ranks override
 
 Every perk an actor buys stays in its list (GD_S05_04). A higher rank of a ladder overrides its lower rank where they set the same thing, and nothing is dropped: the summon power ladder (`summon_dire`, `summon_elder`, `summon_ancient`) applies the highest rung held, whatever order they were bought in, while each rung's own modifiers (its add on Orange Magic) still count ([monsters.md](../modules/monsters.md#summoned-creatures)). There is no replace group and no `replaced` result: a perk taken is held. [V 2026-11-19, `test_bestiary.py`]
