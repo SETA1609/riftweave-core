@@ -43,35 +43,35 @@ def line(wanted_with):
         weapon = weapon_of(row)
         if weapon.get("skill") != BOWS:
             continue
-        if wanted_with and HEAVY in weapon.get("with_properties", []):
+        if wanted_with and HEAVY in weapon.get("allow_properties", []):
             rows.append(row)
-        if not wanted_with and HEAVY in weapon.get("without_properties", []):
+        if not wanted_with and HEAVY in weapon.get("deny_properties", []):
             rows.append(row)
     return rows
 
 
 class TestWeaponPrerequisiteCheck(unittest.TestCase):
     def test_a_property_a_weapon_of_the_skill_carries_passes(self):
-        rows = [perk("a", {"skill": BOWS, "with_properties": [HEAVY]}), perk("b", {"skill": BOWS, "without_properties": [HEAVY]})]
+        rows = [perk("a", {"skill": BOWS, "allow_properties": [HEAVY]}), perk("b", {"skill": BOWS, "deny_properties": [HEAVY]})]
         self.assertEqual(validate.check_weapon_prerequisites(rows, [BOW, LONGBOW]), [])
 
     def test_a_property_no_weapon_of_the_skill_carries_is_reported(self):
-        rows = [perk("a", {"skill": BOWS, "with_properties": [HEAVY]})]
+        rows = [perk("a", {"skill": BOWS, "allow_properties": [HEAVY]})]
         errors = validate.check_weapon_prerequisites(rows, [BOW])
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("'a'", errors[0])
         self.assertIn(HEAVY, errors[0])
 
     def test_a_skill_no_weapon_uses_is_reported(self):
-        rows = [perk("a", {"skill": "core:skill/guns", "with_properties": [HEAVY]})]
+        rows = [perk("a", {"skill": "core:skill/guns", "allow_properties": [HEAVY]})]
         self.assertEqual(len(validate.check_weapon_prerequisites(rows, [BOW, LONGBOW])), 1)
 
     def test_without_every_weapon_carrying_it_is_reported(self):
-        rows = [perk("a", {"skill": BOWS, "without_properties": [HEAVY]})]
+        rows = [perk("a", {"skill": BOWS, "deny_properties": [HEAVY]})]
         self.assertEqual(len(validate.check_weapon_prerequisites(rows, [LONGBOW])), 1)
 
     def test_the_real_data_passes(self):
-        self.assertEqual(validate.check_weapon_prerequisites(features(), validate.collect_weapons()), [])
+        self.assertEqual(validate.check_weapon_prerequisites(features(), validate.collect_weapons(), validate.collect_weapon_families()), [])
 
 
 class TestBowLines(unittest.TestCase):

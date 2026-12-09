@@ -17,21 +17,23 @@
             "tsConfig": "tsconfig.app.json",
             "styles": ["@fontsource/space-grotesk/latin-600.css", "@fontsource/space-grotesk/latin-700.css", "@fontsource/jetbrains-mono/latin-400.css", "@fontsource/jetbrains-mono/latin-600.css", "@fontsource/jetbrains-mono/latin-700.css", "src/styles.css"],
             "assets": [{ "glob": "**/*", "input": "public" }, { "glob": "{us,de,es}.svg", "input": "node_modules/flag-icons/flags/4x3", "output": "flags" }],
-            "define": { "RIFTWEAVE_API": "null", "RIFTWEAVE_RULES_VERSION": "'dev'", "RIFTWEAVE_SERVICE_WORKER": "false", "RIFTWEAVE_DEV": "false" }
+            "define": { "RIFTWEAVE_RULES_VERSION": "'dev'" }
           },
           "configurations": {
-            "development": { "define": { "RIFTWEAVE_API": "null", "RIFTWEAVE_RULES_VERSION": "'dev'", "RIFTWEAVE_SERVICE_WORKER": "false", "RIFTWEAVE_DEV": "true" } },
-            "api": { "define": { "RIFTWEAVE_API": "''", "RIFTWEAVE_RULES_VERSION": "'dev'", "RIFTWEAVE_SERVICE_WORKER": "false", "RIFTWEAVE_DEV": "true" } },
+            "local": {},
+            "local-api": { "fileReplacements": [{ "replace": "src/environments/environment.ts", "with": "src/environments/environment.local-api.ts" }] },
+            "container": { "fileReplacements": [{ "replace": "src/environments/environment.ts", "with": "src/environments/environment.container.ts" }, { "replace": "src/app/dev-console-loader.ts", "with": "src/app/dev-console-loader.off.ts" }] },
             "pages": {
               "serviceWorker": "ngsw-config.json",
-              "define": { "RIFTWEAVE_API": "null", "RIFTWEAVE_RULES_VERSION": "'dev'", "RIFTWEAVE_SERVICE_WORKER": "true", "RIFTWEAVE_DEV": "false" }
+              "fileReplacements": [{ "replace": "src/environments/environment.ts", "with": "src/environments/environment.pages.ts" }, { "replace": "src/app/dev-console-loader.ts", "with": "src/app/dev-console-loader.off.ts" }]
             }
-          }
+          },
+          "defaultConfiguration": "local"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "buildTarget": "riftweave:build:development" },
-          "configurations": { "api": { "buildTarget": "riftweave:build:api" } }
+          "options": { "buildTarget": "riftweave:build:local" },
+          "configurations": { "local-api": { "buildTarget": "riftweave:build:local-api" } }
         },
         "test": {
           "builder": "@angular/build:unit-test",

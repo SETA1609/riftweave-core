@@ -121,6 +121,8 @@ var tableFiles = []tableFile{
 		func(ruleset *Ruleset, rows Table[Background]) { ruleset.Backgrounds = rows }),
 	table("summons/bonuses.json", "summon_bonuses", func(bonus *SummonBonus) string { return "core:summon_bonus/" + bonus.Key }, nil,
 		func(ruleset *Ruleset, rows Table[SummonBonus]) { ruleset.SummonBonuses = rows }),
+	table("weapon_families/core.json", "weapon_families", func(family *WeaponFamily) string { return "core:weapon_family/" + family.Key }, nil,
+		func(ruleset *Ruleset, rows Table[WeaponFamily]) { ruleset.WeaponFamilies = rows }),
 	table("effects/core.json", "effects", func(effect *Effect) string { return "core:effect/" + effect.Key }, nil,
 		func(ruleset *Ruleset, rows Table[Effect]) { ruleset.Effects = rows }),
 	step("casting/core.json", func(loader *rulesetLoader, ruleset *Ruleset) {

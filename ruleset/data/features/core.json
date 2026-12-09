@@ -968,7 +968,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1003,7 +1003,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1054,7 +1054,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1090,7 +1090,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1136,7 +1136,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "with_properties": [
+          "allow_properties": [
             "heavy"
           ]
         }
@@ -1174,7 +1174,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1212,7 +1212,7 @@
         "perks": [],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1251,7 +1251,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1293,7 +1293,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -1333,7 +1333,7 @@
         ],
         "weapon": {
           "skill": "core:skill/bows",
-          "without_properties": [
+          "deny_properties": [
             "heavy"
           ]
         }
@@ -2517,10 +2517,7 @@
         ],
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "light"
-          ]
+          "family": "core:weapon_family/pistol"
         }
       },
       "ranks": 1,
@@ -2555,10 +2552,7 @@
         ],
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "light"
-          ]
+          "family": "core:weapon_family/pistol"
         }
       },
       "ranks": 1,
@@ -2597,10 +2591,7 @@
         ],
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "light"
-          ]
+          "family": "core:weapon_family/pistol"
         }
       },
       "ranks": 1,
@@ -2628,10 +2619,7 @@
           }
         ],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "light"
-          ]
+          "family": "core:weapon_family/pistol"
         }
       },
       "ranks": 1,
@@ -2662,10 +2650,7 @@
           }
         ],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "light"
-          ]
+          "family": "core:weapon_family/pistol"
         }
       },
       "ranks": 1,
@@ -2697,13 +2682,7 @@
         ],
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "two_handed"
-          ],
-          "without_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/long_gun"
         }
       },
       "ranks": 1,
@@ -2735,13 +2714,7 @@
         ],
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "two_handed"
-          ],
-          "without_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/long_gun"
         }
       },
       "ranks": 3,
@@ -2781,13 +2754,7 @@
           }
         ],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "two_handed"
-          ],
-          "without_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/long_gun"
         }
       },
       "ranks": 1,
@@ -2819,10 +2786,7 @@
         ],
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/blunderbuss"
         }
       },
       "ranks": 1,
@@ -2849,10 +2813,7 @@
         },
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/blunderbuss"
         }
       },
       "ranks": 1,
@@ -2880,10 +2841,7 @@
           }
         ],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/blunderbuss"
         }
       },
       "ranks": 1,
@@ -2907,10 +2865,7 @@
         "level": 20,
         "perks": [],
         "weapon": {
-          "skill": "core:skill/guns",
-          "with_properties": [
-            "scatter"
-          ]
+          "family": "core:weapon_family/blunderbuss"
         }
       },
       "ranks": 1,

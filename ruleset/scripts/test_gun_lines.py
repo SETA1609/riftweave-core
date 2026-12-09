@@ -24,13 +24,8 @@ def weapon_of(row):
 
 
 def line(name):
-    """A line's perks: those whose held-weapon prerequisite names it."""
-    wanted = {
-        PISTOL: lambda w: "light" in w.get("with_properties", []),
-        LONG_GUN: lambda w: "two_handed" in w.get("with_properties", []) and "scatter" in w.get("without_properties", []),
-        BLUNDERBUSS: lambda w: "scatter" in w.get("with_properties", []),
-    }[name]
-    return [row for row in features().values() if weapon_of(row).get("skill") == GUNS and wanted(weapon_of(row))]
+    """A line's perks: those whose held-weapon prerequisite names its weapon family (GD_S17_14)."""
+    return [row for row in features().values() if weapon_of(row).get("family") == f"core:weapon_family/{name}"]
 
 
 class TestGunLines(unittest.TestCase):
@@ -49,7 +44,7 @@ class TestGunLines(unittest.TestCase):
 
     def test_hip_shot_is_for_pistols_and_hot_loads_for_every_gun(self):
         rows = features()
-        self.assertEqual(weapon_of(rows["hip_shot"]), {"skill": GUNS, "with_properties": ["light"]})
+        self.assertEqual(weapon_of(rows["hip_shot"]), {"family": "core:weapon_family/pistol"})
         self.assertEqual(weapon_of(rows["hot_loads"]), {})
 
     def test_ball_through_plate_has_three_tiers(self):
