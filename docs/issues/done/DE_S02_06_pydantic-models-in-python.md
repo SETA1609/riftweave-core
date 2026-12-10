@@ -1,5 +1,6 @@
 #### DE_S02_06_pydantic-models-in-python Typed models in the Python scripts with pydantic
-- Status: review
+- Status: done
+- Merged: #607, 2026-12-10
 - Priority: low
 - Needs: —
 - Modified: 2026-12-10
