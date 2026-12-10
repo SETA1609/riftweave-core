@@ -10,4 +10,7 @@ Date: 2026-12-10
 - **Decision:** the shared parts use the `spells` locale area (`spells.effect`, `spells.cost`, ...) and register it; the mana label is the shared `abbr.mp`. New words are two `play_sheet` keys (`open_spellbook`, `craft_spell`) and the menu entry `spellbook`. Keys of the old card that nothing reads any more stay for now. [A]
 - **Open:** fill `caster.armor` and `caster.shield` from the equipped items in the session (a backend issue), then drop the two selects. [U]
 - **Open:** the mana in a row is the spell's base cost; a perk or template that changes it shows only in the cast's answer. [U]
-- **Risk:** the change sits at the 20 counted-file limit (estimate: 20); a spec or doc that grows past 5 lines pushes it over.
+- **Decision:** the spellbook page re-creates its `rw-spellbook` each time the actor changes, so a spell just learned gets its mana from a new `author check`; the list's roll, armor, and shield start again from their defaults then. [A]
+- **Decision:** the spell editor's `setEffect(index, effect)` takes the whole effect, as `rw-effect-editor` emits it; the FE_S09_02 case in `app.spec.ts` calls it that way. [V 2026-12-10, Vitest]
+- **Checked:** Vitest passes apart from `api.spec.ts`, which needs a server; Playwright passes on both transports, 169 tests, with the new flow (learn, research, and craft on `play/spellbook`, cast from the sheet's list, the session replays). [V 2026-12-10]
+- **Risk:** 18 counted files of 20.

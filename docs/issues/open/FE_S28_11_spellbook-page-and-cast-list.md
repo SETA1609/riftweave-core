@@ -1,8 +1,8 @@
 #### FE_S28_11_spellbook-page-and-cast-list A spell list with a cast button on the play sheet, and a spellbook page for the rest
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S28_04_spellbook-cast-and-learn, FE_S09_02_spell-editor-page
-- Modified: 2026-12-09
+- Modified: 2026-12-10
 - Do: Owner request, 2026-12-09: the Spellbook card on the play sheet is a big card that makes the page uneven. Rework it into **a list of all the character's spells, each with a Cast button**, and a link to **the real spellbook page**, where learning, research, and spell crafting live, built from components shared with the current spell-crafting page.
   - **What it holds today** [V 2026-12-09, `spellbook.html`, `spells.html`]: the play sheet's card stacks a d100 roll, a cast form (a spell select, armor, shield, a Cast button), a learn form, and a research and craft form (effect, magnitude, target, a recipe list); the separate `play/spell_creation` page (`Spells`) edits a whole spell (key, label, color, level, effects with magnitude, duration, target, radius) with a live cost card. Two screens craft a spell with two different sets of fields.
   - **The play sheet card becomes a list:** one row per known spell with its label, color badge, mana cost from the core, and a Cast button. The d100 roll and the armor and shield for a cast come from the sheet (the equipped armor and shield, one roll field), not four controls per spell [A]. A character with no spells shows one line. The card has a link to the spellbook page.
