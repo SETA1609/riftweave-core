@@ -1787,7 +1787,7 @@
     }
   },
   {
-    "name": "damage: the cast's margin 20 lands in the target's evasion band of 30, a single spell is dodged",
+    "name": "damage: the cast's margin 20 lands in the target's evasion band of 25, a single spell is dodged",
     "spell": "fire_bolt",
     "caster": {
       "skills": {
@@ -1801,7 +1801,7 @@
     "roll": 30,
     "target": {
       "hp": 30,
-      "evasion_skill": 60
+      "evasion_skill": 100
     },
     "expect": {
       "damage": [
@@ -1832,7 +1832,7 @@
     "roll": 30,
     "target": {
       "hp": 30,
-      "evasion_skill": 60
+      "evasion_skill": 100
     },
     "expect": {
       "damage": [
