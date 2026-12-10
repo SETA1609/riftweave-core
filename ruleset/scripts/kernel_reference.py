@@ -2364,9 +2364,15 @@ def _make_build(build, vector):
 def _built_actor(build, made, state, rules):
     """The finished actor at the level the replay reached, with the build's key."""
     level = state["level"]
+    modifiers = build_held_modifiers(state["perks"])
+    # Each derived stat reads its attribute after that attribute's own modifiers (docs/core/derived.md).
+    attributes = {
+        ability: apply_modifiers(value, [m for m in modifiers if m.get("target") == ability])
+        for ability, value in made["attributes"].items()
+    }
     derived = run_derived({
-        "actor": {"attributes": made["attributes"], "level": level, "growth": state["growth"]},
-        "modifiers": build_held_modifiers(state["perks"]),
+        "actor": {"attributes": attributes, "level": level, "growth": state["growth"]},
+        "modifiers": modifiers,
     })
     return dict(
         made,
