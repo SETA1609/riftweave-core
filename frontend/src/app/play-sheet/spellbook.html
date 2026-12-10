@@ -3,50 +3,23 @@
   <div class="row">
     <rw-number-field [label]="'abbr.d100' | t" [min]="1" [max]="100" [(value)]="roll" />
     <button type="button" class="btn btn-outline" (click)="rollDice()">{{ 'play_sheet.roll' | t }}</button>
+    <rw-select-field [label]="'play_sheet.armor' | t" [options]="armors" [(value)]="armor" />
+    <rw-select-field [label]="'play_sheet.shield' | t" [options]="shields" [(value)]="shield" />
   </div>
 
-  <section>
-    <h3>{{ 'play_sheet.cast' | t }}</h3>
-    @if (known().length) {
-      <div class="row">
-        <rw-select-field [label]="'play_sheet.spell' | t" [options]="known()" [value]="picked()" (valueChange)="spell.set($event)" />
-        <rw-select-field [label]="'play_sheet.armor' | t" [options]="armors" [(value)]="armor" />
-        <rw-select-field [label]="'play_sheet.shield' | t" [options]="shields" [(value)]="shield" />
-        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="cast()">{{ 'play_sheet.cast' | t }}</button>
-      </div>
-    } @else {
-      <p class="hint">{{ 'play_sheet.no_spells' | t }}</p>
-    }
-  </section>
-
-  <section>
-    <h3>{{ 'play_sheet.learn' | t }}</h3>
-    <div class="row">
-      <rw-select-field [label]="'play_sheet.new_spell' | t" [options]="unknown()" [value]="pickedNew()" (valueChange)="newSpell.set($event)" />
-      <button type="button" class="btn btn-outline" [disabled]="busy() || !pickedNew()" (click)="learn()">{{ 'play_sheet.learn' | t }}</button>
-    </div>
-  </section>
-
-  <section>
-    <h3>{{ 'play_sheet.research_and_craft' | t }}</h3>
-    <div class="row">
-      <rw-select-field [label]="'play_sheet.effect' | t" [options]="effectOptions()" [(value)]="effect" />
-      <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="research()">{{ 'play_sheet.research' | t }}</button>
-    </div>
-    <p class="hint">{{ 'play_sheet.research_not_saved' | t }}</p>
-    <div class="row">
-      <rw-number-field [label]="'play_sheet.magnitude' | t" [min]="0" [(value)]="magnitude" />
-      <rw-select-field [label]="'play_sheet.target' | t" [options]="targets" [(value)]="target" />
-      <button type="button" class="btn btn-outline" (click)="add()">{{ 'play_sheet.add_effect' | t }}</button>
-    </div>
-    <ul>
-      @for (entry of recipe(); track $index) {
-        <li>{{ entry.effect }} · {{ entry.magnitude }} · {{ entry.target }}</li>
+  @if (rows().length) {
+    <div role="list" data-spells>
+      @for (row of rows(); track row.key) {
+        <rw-spell-row [spell]="row.key" [label]="row.label" [color]="row.color" [mana]="row.mana">
+          <button type="button" class="btn btn-primary" data-cast [disabled]="busy()" (click)="cast(row.key)">{{ 'play_sheet.cast' | t }}</button>
+        </rw-spell-row>
       }
-    </ul>
-    <div class="row">
-      <button type="button" class="btn btn-primary" [disabled]="busy() || !recipe().length" (click)="craft()">{{ 'play_sheet.craft' | t }}</button>
-      <button type="button" class="btn btn-outline" [disabled]="!recipe().length" (click)="clear()">{{ 'play_sheet.clear' | t }}</button>
     </div>
-  </section>
+  } @else {
+    <p class="hint" data-no-spells>{{ 'play_sheet.no_spells' | t }}</p>
+  }
+
+  @if (linked()) {
+    <a routerLink="/play/spellbook" class="btn btn-outline" data-spellbook-link>{{ 'play_sheet.open_spellbook' | t }}</a>
+  }
 </rw-card>

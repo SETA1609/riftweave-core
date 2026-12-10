@@ -38,7 +38,7 @@
         <rw-number-field [label]="'play_sheet.turns' | t" [min]="0" [(value)]="turns" />
         <button type="button" class="btn btn-primary" [disabled]="busy() || !item()" (click)="use()">{{ 'play_sheet.use' | t }}</button>
       </rw-card>
-      <rw-spellbook data-tall [actor]="actor()" [busy]="busy()" (act)="play($event)" />
+      <rw-spellbook [actor]="actor()" [busy]="busy()" (act)="play($event)" />
       @if (changed(); as moved) {
         <rw-card [title]="'play_sheet.changes' | t">
           <ul class="changes">
