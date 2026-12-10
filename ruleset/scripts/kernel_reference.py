@@ -2120,8 +2120,10 @@ BUILD_PLAYER_FIELDS = ("name", "sex", "race", "background")
 TARGET_SKILL_POINT_POOL, TARGET_STARTING_SKILL_POINTS = "skill_point_pool", "starting_skill_points"
 BUILD_ROLLS = ("luck_roll", "hp_roll", "mp_roll", "sp_roll")
 BUILD_POOLS = ("hp", "mp", "sp")
+BUILD_RESOURCE_POOLS = ("hp", "mp", "sp", "ap")
 BUILD_MESSAGE_NO_PERK = "the build names no perk"
-NOT_IMPLEMENTED = "not implemented"
+BUILD_MESSAGE_ONE_BUILD = "build apply takes build or one custom build"
+BUILD_MESSAGE_HAS_PROBLEMS = "the build has problems: "
 
 
 class BuildStop(Exception):
@@ -2303,9 +2305,79 @@ def list_builds(vector):
 
 
 def apply_build(vector):
-    """{name, actor (with build_key), unspent_points, stopped}: vector["draft"] finished with the build's
-    points, creation perks, and tag skills, then replayed to vector["level"] (start_level when left out)."""
-    return {"error": NOT_IMPLEMENTED}
+    """{name, actor (with build_key), unspent_points, stopped}: the data build of vector["build"], or the one
+    custom row (which must have no problems), made at vector["level"] from vector["draft"]."""
+    custom = vector.get("custom", [])
+    has_build = vector.get("build") is not None
+    if has_build == bool(custom) or len(custom) > 1:
+        return {"error": BUILD_MESSAGE_ONE_BUILD}
+    if has_build:
+        build = next((row for row in load_data("builds/core.json")["builds"] if row["key"] == vector["build"]), None)
+        if build is None:
+            return {"error": f'build "{vector["build"]}" is not defined'}
+    else:
+        build = custom[0]
+        problems = check_build(build)
+        if problems:
+            return {"error": BUILD_MESSAGE_HAS_PROBLEMS + "; ".join(f"level {found['level']}: {found['message']}" for found in problems)}
+    return _make_build(build, vector)
+
+
+def _make_build(build, vector):
+    """The character a build makes at the level: its creation finish, then the replay to the level."""
+    import creation_reference
+
+    rules = load_data("progression/core.json")["progression"]
+    start, maximum = rules["start_level"], rules["max_level"]
+    level = vector.get("level", start)
+    if not start <= level <= maximum:
+        return {"error": f"level {level} is not from {start} to {maximum}"}
+    draft = build_draft(build, vector.get("draft"))
+    finished = creation_reference.run_finish({"draft": draft})
+    if "error" in finished:
+        return finished
+    checked = creation_reference.run_check({"draft": draft})
+    made = finished["actor"]
+    state = {
+        "attributes": checked["attributes"],
+        "skills": dict(made["skills"]),
+        "tags": list(made["tags"]),
+        "perks": dict(made["perks"]),
+        "growth": dict.fromkeys(BUILD_POOLS, 0),
+        "carried": 0,
+        "level": start,
+    }
+    try:
+        stopped = replay_build(build, state, level, vector.get("rolls", []))
+    except BuildRuleError as error:
+        return {"error": str(error)}
+    if stopped and stopped["level"] == start:
+        return {"error": stopped["message"]}
+    return {
+        "name": finished["name"],
+        "actor": _built_actor(build, made, state, rules),
+        "unspent_points": state["carried"],
+        "stopped": stopped,
+    }
+
+
+def _built_actor(build, made, state, rules):
+    """The finished actor at the level the replay reached, with the build's key."""
+    level = state["level"]
+    derived = run_derived({
+        "actor": {"attributes": made["attributes"], "level": level, "growth": state["growth"]},
+        "modifiers": build_held_modifiers(state["perks"]),
+    })
+    return dict(
+        made,
+        level=level,
+        xp=evaluate_formula(rules["xp_to_reach"], {}, {"level": level}),
+        skills=state["skills"],
+        perks=state["perks"],
+        growth=dict(state["growth"]),
+        resources={pool: derived[pool] for pool in BUILD_RESOURCE_POOLS},
+        build_key=build["key"],
+    )
 
 
 BUILD_OPERATIONS = {BUILD_OPERATION_LIST: list_builds, BUILD_OPERATION_APPLY: apply_build}

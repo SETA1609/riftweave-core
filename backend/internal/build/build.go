@@ -20,8 +20,11 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/creation"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
+	"github.com/SETA1609/riftweave-core/backend/internal/derived"
+	"github.com/SETA1609/riftweave-core/backend/internal/formula"
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
 	"github.com/SETA1609/riftweave-core/backend/internal/progression"
+	"github.com/SETA1609/riftweave-core/backend/internal/stored"
 )
 
 // Operation is what the command does.
@@ -61,18 +64,17 @@ const (
 
 // The page of each path, and the growth pools a replay adds the rolls to.
 const (
-	pageMelee      = "melee.md"
-	pageMagic      = "magic.md"
-	pageRanged     = "ranged.md"
-	pageHybrid     = "hybrids.md"
-	poolHitPoints  = "hp"
-	poolManaPoints = "mp"
-	poolStamina    = "sp"
-	messageNoPerk  = "the build names no perk"
+	pageMelee          = "melee.md"
+	pageMagic          = "magic.md"
+	pageRanged         = "ranged.md"
+	pageHybrid         = "hybrids.md"
+	poolHitPoints      = "hp"
+	poolManaPoints     = "mp"
+	poolStamina        = "sp"
+	messageNoPerk      = "the build names no perk"
+	messageOneBuild    = "build apply takes build or one custom build"
+	messageHasProblems = "the build has problems: "
 )
-
-// errNotImplemented is what each stub returns until the command is built.
-var errNotImplemented = errors.New("not implemented")
 
 // Weapon is the weapon a build plays with: a skill ref and the properties it carries (GD_S17_07).
 type Weapon struct {
@@ -177,7 +179,7 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 	case OperationList:
 		return list(ruleset, input)
 	case OperationApply:
-		return nil, errNotImplemented
+		return apply(ruleset, input)
 	}
 	return nil, &data.NotDefinedError{Kind: "build operation", Key: string(input.Operation)}
 }
@@ -358,10 +360,150 @@ func isCreationStep(step creation.Step) bool {
 	return false
 }
 
+// apply is the apply operation: exactly one build, a data build by its key or the one custom row,
+// made into a character by Apply.
+func apply(ruleset *data.Ruleset, input Input) (Applied, error) {
+	if (input.Build != nil) == (len(input.Custom) > 0) || len(input.Custom) > 1 {
+		return Applied{}, errors.New(messageOneBuild)
+	}
+	plan, err := resolve(ruleset, input)
+	if err != nil {
+		return Applied{}, err
+	}
+	return Apply(ruleset, plan, input)
+}
+
+// resolve is the build an apply makes: a custom row, which must have no problems, or the data build
+// of the input's key.
+func resolve(ruleset *data.Ruleset, input Input) (*Plan, error) {
+	if input.Build != nil {
+		return dataBuild(ruleset, *input.Build)
+	}
+	plan := input.Custom[0]
+	problems, err := Check(ruleset, &plan)
+	if err != nil {
+		return nil, err
+	}
+	if len(problems) > 0 {
+		return nil, errors.New(messageHasProblems + problemsText(problems))
+	}
+	return &plan, nil
+}
+
+// dataBuild is the build of a key in the data, core or module.
+func dataBuild(ruleset *data.Ruleset, key string) (*Plan, error) {
+	rows, err := Rows(ruleset)
+	if err != nil {
+		return nil, err
+	}
+	for index := range rows {
+		if rows[index].Plan.Key == key {
+			return &rows[index].Plan, nil
+		}
+	}
+	return nil, &data.NotDefinedError{Kind: "build", Key: key}
+}
+
+// problemsText is each problem as "level <n>: <message>", joined by "; ".
+func problemsText(problems []Problem) string {
+	texts := make([]string, 0, len(problems))
+	for _, problem := range problems {
+		texts = append(texts, fmt.Sprintf("level %d: %s", problem.Level, problem.Message))
+	}
+	return strings.Join(texts, "; ")
+}
+
 // Apply makes a character from a build: the input's draft finished with the build's points,
-// creation perks, and tag skills, then a replay to the input's level.
+// creation perks, and tag skills, then a replay to the input's level. A stop at level 1 is an error.
 func Apply(ruleset *data.Ruleset, plan *Plan, input Input) (Applied, error) {
-	return Applied{}, errNotImplemented
+	rules := &ruleset.Progression
+	level := rules.StartLevel
+	if input.Level != nil {
+		level = *input.Level
+	}
+	if level < rules.StartLevel || level > rules.MaximumLevel {
+		return Applied{}, fmt.Errorf("level %d is not from %d to %d", level, rules.StartLevel, rules.MaximumLevel)
+	}
+	draft := draftOf(ruleset, plan, input.Draft)
+	finished, err := creation.Run(ruleset, creation.Input{Operation: creation.OperationFinish, Draft: &draft})
+	if err != nil {
+		return Applied{}, err
+	}
+	checked, err := creation.Run(ruleset, creation.Input{Operation: creation.OperationCheck, Draft: &draft})
+	if err != nil {
+		return Applied{}, err
+	}
+	made := finished.(creation.Finished)
+	state := finishedSheet(ruleset, made.Actor, checked.(creation.Check).Attributes)
+	stopped, err := replay(ruleset, plan, state, level, input.Rolls)
+	if err != nil {
+		return Applied{}, err
+	}
+	if stopped != nil && stopped.Level == rules.StartLevel {
+		return Applied{}, errors.New(stopped.Message)
+	}
+	built, err := builtActor(ruleset, plan, made.Actor, state)
+	if err != nil {
+		return Applied{}, err
+	}
+	return Applied{Name: made.Name, Actor: built, UnspentPoints: state.carried, Stopped: stopped}, nil
+}
+
+// finishedSheet is the sheet a replay of a finished draft starts on: its attributes after race and
+// creation perks, and the skills, tags, and perks the finish stores; no growth, and the start level.
+func finishedSheet(ruleset *data.Ruleset, made creation.Actor, attributes map[string]int64) *sheet {
+	return &sheet{
+		attributes: attributesOf(attributes),
+		skills:     maps.Clone(made.Skills),
+		tags:       slices.Clone(made.Tags),
+		perks:      maps.Clone(made.Perks),
+		growth:     newGrowth(),
+		carried:    0,
+		level:      ruleset.Progression.StartLevel,
+	}
+}
+
+// newGrowth is the growth of a character that has had no level-up rolls: every pool at 0.
+func newGrowth() map[string]int64 {
+	return map[string]int64{poolHitPoints: 0, poolManaPoints: 0, poolStamina: 0}
+}
+
+// builtActor is the finished actor at the level the replay reached: its xp, skills, perks, growth,
+// and resources (every pool full at the maximum derived gives), with the build's key.
+func builtActor(ruleset *data.Ruleset, plan *Plan, made creation.Actor, state *sheet) (Actor, error) {
+	reached := state.level
+	xp, err := ruleset.Progression.ExperienceToReach.Evaluate(nil, formula.Variable{Name: variableLevel, Value: reached})
+	if err != nil {
+		return Actor{}, err
+	}
+	resources, err := fullResources(ruleset, made.Attributes, reached, state)
+	if err != nil {
+		return Actor{}, err
+	}
+	made.Level = reached
+	made.XP = xp
+	made.Skills = state.skills
+	made.Perks = state.perks
+	made.Growth = stored.Pools{HitPoints: state.growth[poolHitPoints], ManaPoints: state.growth[poolManaPoints], Stamina: state.growth[poolStamina]}
+	made.Resources = resources
+	return Actor{Actor: made, BuildKey: plan.Key}, nil
+}
+
+// fullResources is the pools at the maximum derived gives on the stored attributes, the level, the
+// growth, and every held feature's modifiers at its rank.
+func fullResources(ruleset *data.Ruleset, attributes map[string]int64, level int64, state *sheet) (stored.Resources, error) {
+	modifiers, err := heldModifiers(ruleset, state.perks)
+	if err != nil {
+		return stored.Resources{}, err
+	}
+	stats, err := derived.Run(ruleset, derived.Input{
+		Actor:     actor.Actor{Attributes: attributesOf(attributes), Level: &level, Growth: state.growth},
+		Modifiers: modifiers,
+	})
+	if err != nil {
+		return stored.Resources{}, err
+	}
+	return stored.Resources{HitPoints: stats["hp"], ManaPoints: stats["mp"], Stamina: stats["sp"], ActionPoints: stats["ap"]}, nil
 }
 
 // sheet is the character a replay plays on: the attributes after race and creation perks (fixed
@@ -389,7 +531,7 @@ func startSheet(ruleset *data.Ruleset, plan *Plan, checked creation.Check, draft
 		skills:     maps.Clone(checked.Skills),
 		tags:       keysOf(draft.TagSkills),
 		perks:      perks,
-		growth:     map[string]int64{poolHitPoints: 0, poolManaPoints: 0, poolStamina: 0},
+		growth:     newGrowth(),
 		carried:    0,
 		level:      ruleset.Progression.StartLevel,
 	}
