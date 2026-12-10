@@ -76,6 +76,17 @@ classDiagram
         string monster
         string player
     }
+    class log_entry {
+        string actor
+        key command
+        log_kind kind
+        string message
+        string outcome
+        integer roll
+        integer step
+        integer target
+        object values
+    }
     class party_member {
         stored_actor actor
         character character
@@ -853,7 +864,7 @@ classDiagram
 
 ## progression
 
-XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.
+XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, listing a character's perks, and checking a creation point-buy.
 
 ```mermaid
 classDiagram
@@ -884,7 +895,7 @@ classDiagram
         integer level
         List~object~ options
         string perk
-        integer perks
+        integer_or_List~object~ perks
         integer rank
         integer ranks
         enum read_from
@@ -960,27 +971,31 @@ classDiagram
 
 ## session
 
-Start, advance, or replay a run: a stored actor and a log of commands.
+Start, advance, replay, or read a run: a stored actor and a log of commands, and the log read as entries a person reads.
 
 ```mermaid
 classDiagram
     class session_input {
+        object log_filter
         enum operation
         session session
         stored_actor start
         session_step step
     }
     class session_result {
+        List~log_entry~ entries
         boolean matches
         object result
         session session
     }
+    class log_entry
     class session
     class session_step
     class stored_actor
     session_input --> session : session
     session_input --> session_step : step
     session_input --> stored_actor : start
+    session_result --> log_entry : entries
     session_result --> session : session
 ```
 
