@@ -1,0 +1,14 @@
+#### GD_S01_10_background-trained-skill Every background trains one fighting skill, and so does every monster
+- Status: todo
+- Priority: high
+- Needs: GD_S01_08_monster-level-one-pool
+- Modified: 2026-12-10
+- Do: Owner request, 2026-12-10, from the QA_S01_05 review ([docs/playtests/level-one-review.md](../../playtests/level-one-review.md)): a level 1 character is ready to fight through its background, not a flat raise of every combat skill.
+  - **Backgrounds:** each lists 2 to 3 combat or magic skills, and the player picks one as **trained, +20**, on top of its current `skill_bonuses` and starting equipment. Today the bonuses are +6 to +12 and only 4 of 8 backgrounds touch a fighting skill; none covers guns, crossbows, blunt, piercing, or evasion [V 2026-12-10]. Every weapon skill and every magic color is trainable through at least one background; add backgrounds where none fits.
+  - **Monsters:** a monster has no background, so its main attack skill (its first attack's skill, or its casting color) gets the same +20, so monsters and players start from one rule.
+  - Where it comes from: RuneQuest builds weapon skills from homeland and occupation (starting weapon skills of 65 to 95 percent); Fallout starts combat skills high through base plus tag. Sources in the review.
+  - Off-skills stay at their start: specialisation stays a choice.
+- Keys: `trained_skills` on a background (the options), the chosen skill on the actor
+- Files: ~8 (docs/modules/backgrounds.md, ruleset/schemas/background.schema.json, ruleset/data/backgrounds/core.json, docs/core/actor-sheet.md, ruleset/tests/vectors/, ruleset/scripts/validate.py, ruleset/scripts/build_reference.py, docs/decisions/GD_S01_10_background-trained-skill.md)
+- See: docs/playtests/level-one-review.md, ruleset/data/builds/core.json, docs/issues/open/GD_S01_04_skill-damage-pacing.md
+- Done when: every background lists its trainable skills, every weapon skill and color has one, `validate.py` checks the refs, a vector pins a trained character's and a monster's start, and the builds name a background.

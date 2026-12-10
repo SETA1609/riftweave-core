@@ -1,0 +1,16 @@
+#### QA_S01_07_driver-plays-the-rules Make the level 1 driver play the rules, and rerun it
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-10
+- Do: Owner request, 2026-12-10, from the QA_S01_05 review ([docs/playtests/level-one-review.md](../../playtests/level-one-review.md)): `ruleset/scripts/level_one.py` skips rules, so its numbers point at the wrong fixes. Make it play them, then rerun the opening fight.
+  - **AP and loadout:** a turn spends the actor's full AP through `encounter` and `attack_sequence` steps, by the loadout table (`attack_sequences/core.json`): a light weapon attacks for 2 AP, so AGI 10 gives two strikes. Today it makes one strike a round [V 2026-12-10].
+  - **Casts go through the pipeline:** a cast's damage runs combat steps 2 to 8 (`docs/core/combat.md`, M3-18): evasion band, crit, fumble, resist. Today it is subtracted from the mob's HP directly [V].
+  - **Monsters fight as written:** a monster's attack carries its damage `ability` and its own effects (bandit and skeleton: `damage_force` 6 on touch). Check first whether the core applies them on a monster's attack and say which it does [U].
+  - **Characters fight as made:** each build takes a background, its starting equipment, and armor; the fencer fights with a weapon of its own tag skill (`piercing`), not a shortsword.
+  - **The test:** one level 1 character against one boss-role level 1 mob, and against two standard level 1 mobs (role and count set the threat, not a level gap). A round is the full AP spent. Pass band (owner, 2026-12-10, from the research): 65 to 85 percent won, 5 to 20 percent lost, 8 rounds or fewer.
+  - No rule changes here; numbers outside the band go to GD_S01_13.
+- Keys: `--level-one` driver options for the role and count
+- Files: ~6 (ruleset/scripts/level_one.py, ruleset/scripts/test_level_one.py, ruleset/scripts/playtest_driver.py, docs/playtests/README.md, docs/playtests/level-one/, docs/decisions/QA_S01_07_driver-plays-the-rules.md)
+- See: docs/playtests/level-one-review.md, docs/decisions/QA_S01_05_level-one-opening-fight.md, docs/core/combat.md#attacks-by-loadout, backend/contract/encounter.json, backend/contract/attack_sequence.json
+- Done when: the driver spends AP by the loadout table, sends casts through the pipeline, and applies the monster's damage ability and effects (or the decision names which the core lacks and files it); a rerun with a fixed seed reproduces byte for byte; the README table reports both encounters against the band; the tests pass.

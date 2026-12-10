@@ -11,3 +11,9 @@ Date: 2026-12-09
   - AP spent is not reported: the session `combat` step takes no AP.
   - The fight is `combat` and `casting` steps, not the `encounter` command. [U]
 - **Risk:** the weapon builds' low hit rate (17 to 35 percent) comes from the skill values `build_reference` gives at level 1 against the mob's evasion of 13; GD_S01_04 should check them before any number changes. [U]
+- **Owner decisions, 2026-12-10** (review: [docs/playtests/level-one-review.md](../playtests/level-one-review.md)):
+  - The evasion band becomes a quarter of the Evasion skill (GD_S01_09); level 1 readiness comes from a trained skill per background, monsters included (GD_S01_10 to FE_S01_12).
+  - Fights stay level-matched; the pass test is one level 1 character against one boss-role mob and against two standard mobs, with the band 65 to 85 percent won, 5 to 20 percent lost, 8 rounds or fewer. This replaces the band proposed above.
+  - The driver is fixed and rerun first (QA_S01_07); the fight is then checked by an agent through MCP and by a person in the app (QA_S01_14).
+  - Open: lower player HP per END or raise monster damage, and the price of level 1 spells (GD_S01_13). [V 2026-12-10, owner in chat]
+- **Filed:** QA_S01_07, GD_S01_08, GD_S01_09, GD_S01_10, BE_S01_11, FE_S01_12, GD_S01_13, QA_S01_14 in S01.

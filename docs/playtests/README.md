@@ -105,3 +105,5 @@ What the table says:
 - **No build carries gear**, so each weapon build fights with one weapon of its skill from the weapon bases and no armor (`KITS` in `level_one.py` [A]).
 
 A pass band is the owner's call. Proposed [A]: a recommended character wins 60 to 90 percent of level 1 fights, loses at most 10 percent, and finishes in 8 rounds or fewer. By that band the shield-bearer, two-handed, arbalist, and gunslinger builds are in, the blaster is above it, and the fencer and the support build are below it. Those are findings for GD_S01_04 (pacing) or a new issue; no rule changed here.
+
+The review of these results, the owner's decisions of 2026-12-10, and the issues they filed: [level-one-review.md](level-one-review.md).
