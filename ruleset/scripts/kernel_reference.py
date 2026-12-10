@@ -6,10 +6,14 @@ ruleset/data/, so a data change that breaks a rule fails a vector. The input and
 of each runner are listed in docs/core/vectors.md.
 """
 
+import importlib
 import json
 import math
 from pathlib import Path
 
+from pydantic import ValidationError
+
+import contract_models
 from bestiary_reference import run_bestiary
 from casting_reference import run_casting, run_spellcraft
 from creation_reference import run_creation
@@ -2449,5 +2453,34 @@ RUNNERS = {
 }
 
 
+# The vector keys that name the case rather than the input the command takes.
+HARNESS_KEYS = ("name", "expect", "function")
+MODEL_MODULES = {command: importlib.import_module(f"models.{command}") for command in contract_models.COMMANDS}
+INPUT_MODELS = {
+    command: getattr(MODEL_MODULES[command], contract_models.model_name(command, "input"))
+    for command in contract_models.COMMANDS
+}
+
+
+def check_input(function, vector):
+    """An error result when the vector's input does not fit the command's generated input model, else None."""
+    model = INPUT_MODELS.get(function)
+    if model is None:
+        return None
+    data = {key: value for key, value in vector.items() if key not in HARNESS_KEYS}
+    try:
+        # Strict JSON, as the Go core decodes it: "3" is not an integer there, so it is not one here.
+        model.model_validate_json(json.dumps(data), strict=True)
+    except ValidationError as error:
+        problems = "; ".join(
+            f"{'.'.join(str(part) for part in problem['loc'])}: {problem['msg']}" for problem in error.errors()
+        )
+        return {"error": f"{function} input is invalid: {problems}"}
+    return None
+
+
 def run_vector(function, vector):
+    refused = check_input(function, vector)
+    if refused is not None:
+        return refused
     return RUNNERS[function](vector)
