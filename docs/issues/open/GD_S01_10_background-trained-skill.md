@@ -1,5 +1,5 @@
 #### GD_S01_10_background-trained-skill Every background trains one fighting skill, and so does every monster
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: GD_S01_08_monster-level-one-pool
 - Modified: 2026-12-10

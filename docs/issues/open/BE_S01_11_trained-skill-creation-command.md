@@ -7,4 +7,4 @@
 - Keys: the trained skill in `creation`'s input and the stored actor
 - Files: ~7 (backend/contract/creation.json, backend/core/ (creation, monster sheet), backend/core/creation_session_test.go, docs/backend/creation.md, docs/backend/api-guide.yml, frontend/src/api/openapi.d.ts, docs/decisions/BE_S01_11_trained-skill-creation-command.md)
 - See: docs/modules/character-creation.md, docs/modules/backgrounds.md, docs/backend/creation.md
-- Done when: a creation with a trained skill gives that skill +20, one the background does not list is an error, the vectors of GD_S01_10 pass in Go, and `go test ./...` passes.
+- Done when: a creation with a trained skill gives that skill +20, one the background does not list is an error, the trained starts `test_trained_skill.py` pins (GD_S01_10) are vectors that pass in Python and Go, and `go test ./...` passes.
