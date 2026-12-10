@@ -625,7 +625,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, or research one effect.
+         * Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, research one effect, or list the caster's spells with what each costs them.
          * @description The rules are in docs/core/casting.md.
          */
         post: operations["spellcraft"];
@@ -4426,6 +4426,8 @@ export interface operations {
                         /** @description The effect refs the caster knows. */
                         known: components["schemas"]["ref"][];
                         skills?: components["schemas"]["skills"];
+                        /** @description list: the spells the caster knows, by key (the stored actor's spells). */
+                        spells?: components["schemas"]["key"][];
                     };
                     /**
                      * @description research: the color to roll for an effect with none.
@@ -4436,7 +4438,7 @@ export interface operations {
                     effect?: components["schemas"]["ref"];
                     modifiers?: components["schemas"]["modifiers"];
                     /** @enum {string} */
-                    operation: "craft" | "learn" | "research";
+                    operation: "craft" | "learn" | "research" | "list";
                     roll?: components["schemas"]["d100"];
                     spell?: components["schemas"]["key"] | {
                         /** @enum {string} */
@@ -4475,6 +4477,15 @@ export interface operations {
                             reason: "channel" | "uncraftable" | "excluded_parameter" | "unknown" | "off_color";
                         }[];
                         skill_ok?: boolean;
+                        /** @description list: each of caster.spells in its order, with the AP and the mana a cast costs this caster (as casting computes them) and the cast threshold, the skill it needs at all. */
+                        spells?: {
+                            ap: number;
+                            cast_threshold: number;
+                            color: string;
+                            level: number;
+                            mana: number;
+                            spell: components["schemas"]["ref"];
+                        }[];
                         taught?: components["schemas"]["ref"][];
                         valid?: boolean;
                     };

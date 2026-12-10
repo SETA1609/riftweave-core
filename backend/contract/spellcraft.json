@@ -1,7 +1,7 @@
 {
   "$schema": "./command.schema.json",
   "name": "spellcraft",
-  "summary": "Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, or research one effect.",
+  "summary": "Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, research one effect, or list the caster's spells with what each costs them.",
   "documentation": "docs/core/casting.md",
   "input_schema": {
     "type": "object",
@@ -11,7 +11,8 @@
         "enum": [
           "craft",
           "learn",
-          "research"
+          "research",
+          "list"
         ]
       },
       "caster": {
@@ -29,6 +30,13 @@
           },
           "attributes": {
             "$ref": "common.json#/definitions/attributes"
+          },
+          "spells": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/definitions/key"
+            },
+            "description": "list: the spells the caster knows, by key (the stored actor's spells)."
           }
         },
         "required": [
@@ -245,6 +253,46 @@
             "$ref": "common.json#/definitions/cost"
           }
         ]
+      },
+      "spells": {
+        "type": "array",
+        "description": "list: each of caster.spells in its order, with the AP and the mana a cast costs this caster (as casting computes them) and the cast threshold, the skill it needs at all.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "spell": {
+              "$ref": "common.json#/definitions/ref"
+            },
+            "color": {
+              "type": "string"
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ap": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mana": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cast_threshold": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "spell",
+            "color",
+            "level",
+            "ap",
+            "mana",
+            "cast_threshold"
+          ],
+          "additionalProperties": false
+        }
       }
     },
     "additionalProperties": false

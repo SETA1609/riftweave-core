@@ -1017,7 +1017,7 @@ classDiagram
 
 ## spellcraft
 
-Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, or research one effect.
+Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, research one effect, or list the caster's spells with what each costs them.
 
 ```mermaid
 classDiagram
@@ -1042,6 +1042,7 @@ classDiagram
         null_or_enum reason
         List~object~ rejected
         boolean skill_ok
+        List~object~ spells
         List~ref~ taught
         boolean valid
     }
