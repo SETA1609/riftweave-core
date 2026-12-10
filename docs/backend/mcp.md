@@ -1,6 +1,6 @@
 # MCP server
 
-Modified: 2026-11-29
+Modified: 2026-12-10
 
 `riftweave mcp` is a third front end in the same binary (APP-09): a [Model Context
 Protocol](https://modelcontextprotocol.io) server on stdio, for an agent in an MCP client. Like
@@ -75,3 +75,12 @@ tool. [V 2026-11-12, `go test ./mcp`]
 JSON with `core.Run`; it checks that every contract command is a tool with a standalone input
 schema, that a session persists across calls and saves to the JSON the `session` command builds
 from the same steps, and that the dev tools are absent without `--dev` and present with it.
+
+## Page tools (WebMCP)
+
+The web app will offer the same commands to an agent in the browser through WebMCP
+(story S32): `document.modelContext`, registered through Angular's experimental WebMCP
+providers, one tool per contract command with its `input_schema` and `result_schema`. Read-only
+commands run at once; a session step that changes a saved game waits for the person to confirm
+it in the page. The choices and their sources are in
+[FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md); nothing is built yet.

@@ -1,5 +1,5 @@
 #### FE_S32_02_webmcp-spec-spike Read the WebMCP spec and settle the shape of the adapter
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: —
 - Modified: 2026-12-09
