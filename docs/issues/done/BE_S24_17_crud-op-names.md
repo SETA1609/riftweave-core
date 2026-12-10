@@ -1,5 +1,6 @@
 #### BE_S24_17_crud-op-names CRUD names for the contract's read operations, starting with `held`
-- Status: review
+- Status: done
+- Merged: #601, 2026-12-10
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-10
