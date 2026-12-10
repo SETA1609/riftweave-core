@@ -1,9 +1,11 @@
 // See items.md.
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { API, type CatalogInput } from '../api';
 import { CATALOG_OPERATION, COMPENDIUM_PATH, type Collection, pieces } from '../compendium/compendium';
+import { AppContext } from '../context';
 import { I18n } from '../i18n';
+import { WUXING_MODULE, loadWuxingWords } from '../modules/wuxing/load-words';
 import { TranslatePipe } from '../translate-pipe';
 import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
@@ -52,6 +54,8 @@ export type ItemRow = Row & {
 const SLOT_PATHS = ['armor.slot', 'accessory.accessory_type'] as const;
 const MATERIAL_PATHS = ['material_key', 'material'] as const;
 const PHASE_PATH = 'phase';
+/** The phase column's heading: the wuxing module's own word, loaded only while the module is on (FE_S22_13). */
+const PHASE_WORD = 'wuxing.phase';
 const LABEL_PATH = 'label';
 const TIER_PATH = 'tier';
 const PRICE_PATH = 'price_copper';
@@ -62,7 +66,7 @@ const COLUMN_KEY: readonly (readonly [string, string])[] = [
   [ITEM_FIELD.Kind, 'items.column_kind'],
   [ITEM_FIELD.Slot, 'items.column_slot'],
   [ITEM_FIELD.Material, 'items.column_material'],
-  [ITEM_FIELD.Phase, 'items.column_phase'],
+  [ITEM_FIELD.Phase, PHASE_WORD],
   [ITEM_FIELD.Tier, 'items.column_tier'],
   [ITEM_FIELD.Price, 'items.column_price'],
 ];
@@ -103,9 +107,9 @@ export function itemRow(kind: string, listed: Listed): ItemRow {
   return { ...shared, ref: listed.ref, kind, label: String(valueAt(row, LABEL_PATH) ?? ''), listed } as ItemRow;
 }
 
-/** The table's columns, headed by the translated labels: label, kind, slot, material, phase, tier, price. */
-export function itemColumns(translate: (key: string) => string, _withPhase: boolean): Column[] {
-  return COLUMN_KEY.map(([field, key]) => ({ field, label: translate(key) }));
+/** The table's columns, headed by the translated labels: label, kind, slot, material, phase (only with the wuxing module on), tier, price. */
+export function itemColumns(translate: (key: string) => string, withPhase: boolean): Column[] {
+  return COLUMN_KEY.filter(([field]) => withPhase || field !== ITEM_FIELD.Phase).map(([field, key]) => ({ field, label: translate(key) }));
 }
 
 @Component({
@@ -126,7 +130,10 @@ export class Items {
 
   readonly path = COMPENDIUM_PATH;
   readonly caption = 'items.caption';
-  readonly columns = computed(() => itemColumns((key) => this.i18n.translate(key), true));
+  private readonly context = inject(AppContext);
+  /** Whether the wuxing module is on: the phase column and an item's phase show only then (FE_S22_13). */
+  readonly withPhase = computed(() => this.context.modules().includes(WUXING_MODULE));
+  readonly columns = computed(() => itemColumns((key) => this.i18n.translate(key), this.withPhase()));
   readonly opened = computed<ItemRow | null>(() => {
     const entry = this.entry();
     if (!entry) return null;
@@ -134,7 +141,7 @@ export class Items {
   });
   readonly details = computed(() =>
     Object.entries(this.opened()?.listed.row ?? {})
-      .filter(([field]) => !HEADING_FIELDS.includes(field))
+      .filter(([field]) => !HEADING_FIELDS.includes(field) && (this.withPhase() || field !== PHASE_PATH))
       .map(([field, value]) => ({ field, pieces: pieces(value) })),
   );
   readonly description = computed(() => {
@@ -144,6 +151,9 @@ export class Items {
 
   constructor() {
     this.i18n.register('items', { en, de, es });
+    effect(() => {
+      if (this.withPhase()) void loadWuxingWords(this.i18n);
+    });
     this.started = this.load();
   }
 

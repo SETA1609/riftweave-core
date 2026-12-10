@@ -7,7 +7,6 @@
   "column_kind": "Kind",
   "column_slot": "Slot",
   "column_material": "Material",
-  "column_phase": "Phase",
   "column_tier": "Tier",
   "column_price": "Price (cp)"
 }

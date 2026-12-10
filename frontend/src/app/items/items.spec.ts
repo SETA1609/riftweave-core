@@ -117,10 +117,12 @@ describe('the item lookup (FE_S08_04)', () => {
     expect(page.rows().map((row) => row.label)).toEqual(['Dagger', 'Longbow', 'Helmet', 'Silver Ring', 'Iron', 'Flame Blade']);
     expect(cells(element, 0)).toEqual(['Dagger', 'Longbow', 'Helmet', 'Silver Ring', 'Iron', 'Flame Blade']);
     expect(cells(element, 1)).toEqual(['Weapons', 'Weapons', 'Armor', 'Accessories', 'Materials', 'Crafted items']);
-    expect(Array.from(element.querySelectorAll('rw-data-table thead th')).map((th) => th.textContent!.trim())).toEqual(['Item', 'Kind', 'Slot', 'Material', 'Phase', 'Tier', 'Price (cp)']);
+    expect(Array.from(element.querySelectorAll('rw-data-table thead th')).map((th) => th.textContent!.trim())).toEqual(['Item', 'Kind', 'Slot', 'Material', 'Tier', 'Price (cp)']);
   });
 
-  it('filters by kind and by phase with the table filters', async () => {
+  it('filters by kind and, with the wuxing module on, by phase with the table filters', async () => {
+    const context = TestBed.inject(AppContext);
+    context.file.set({ ...context.file(), modules: ['wuxing'] });
     const { fixture, element } = await opened();
     const kind = element.querySelector<HTMLSelectElement>('select[data-filter="kind"]')!;
     kind.value = 'Weapons';
