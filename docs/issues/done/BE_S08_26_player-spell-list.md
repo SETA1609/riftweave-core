@@ -1,5 +1,6 @@
 #### BE_S08_26_player-spell-list A character's spells with their cost, and the spells it researched (backend)
-- Status: review
+- Status: done
+- Merged: #614, 2026-12-10
 - Priority: low
 - Needs: APP-27, APP-30
 - Was: split from BE_S08_01_player-session-cli (APP-31)
