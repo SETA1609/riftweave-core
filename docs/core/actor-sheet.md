@@ -1,6 +1,6 @@
 # Actor sheet
 
-Modified: 2026-11-21
+Modified: 2026-12-10
 
 Players and monsters are one shape. Both are actors: attributes, a level, and skills, with
 derived stats computed by the same function ([derived.md](derived.md)). A monster row is the
@@ -12,7 +12,7 @@ stats   derived(attributes, level)         the same function a player uses
 hp      floor(derived hp before perks × monster_hp_multiplier[role]), at least 1, then the perks
 skill   the row's skills[key], when written
         else start = skill_start(associated_ability) = 5 + attribute * 2
-             a combat or magic skill: min(skill_cap, start + per_level * (level - 1))
+             a combat or magic skill: min(skill_cap, start + per_level * level)
              any other skill: start
 ```
 
@@ -35,10 +35,10 @@ skill   the row's skills[key], when written
   pool, so its unwritten fighting skills grow by level instead
   (`monster_skill_growth` in `progression/core.json`). A skill whose `category` is in its
   `categories` (`combat`, `magic`: the weapon skills, `evasion`, `block`, the armor skills, and
-  every `<color>_magic`) reads `start + per_level × (level − 1)`, capped at `skill_cap` (100),
+  every `<color>_magic`) reads `start + per_level × level`, capped at `skill_cap` (100),
   as a bought skill is. `per_level` is 17: an average actor's pool (INT 5, LCK 5:
   `5 + 5 × 2 + 2.5` on an average luck roll) spent on one tag skill at 1 point a rating, rounded
-  down, so a monster keeps pace with a player's main skill: within 15 points at every level from 1 to 30. [V 2026-11-14, `monster_sheet` vectors in Python and Go, `test_bestiary.py`] Other skills (stealth, social,
+  down, so a monster keeps pace with a player's main skill: within 15 points at every level from 1 to 30. A level counts one pool, the first one included: a level 1 player has spent the creation pool, so a level 1 monster has one `per_level` too, not the bare start (GD_S01_08; before, `level − 1` left a level 1 bandit at attack 11 and evasion 13 against tag skills of 27 to 38). [V 2026-12-10, `monster_sheet` vectors in Python and Go, `test_bestiary.py`] Other skills (stealth, social,
   knowledge, and the rest) stay at `start`: a monster does not train its lockpicking by
   fighting. A written skill is the author's value and does not grow. Before this rule a
   monster fought at `start` at every level, about 25 to 35, while a player's main skill
