@@ -1,5 +1,5 @@
 #### FE_S08_04_item-lookup-page Look up items (frontend)
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: BE_S08_27_item-lookup-catalog, APP-27
 - Modified: 2026-12-04

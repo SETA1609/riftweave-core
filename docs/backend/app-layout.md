@@ -34,6 +34,7 @@ Main menu
 │   ├── Skill resolution
 │   ├── Bestiary                       FE_S08_06 in the web app
 │   ├── Compendium
+│   ├── Items                          web only, FE_S08_04
 │   └── Saved games                    web only
 ├── Characters
 ├── Settings
@@ -91,6 +92,15 @@ With the bestiary setting `players_see_only_known` on, the monsters are the tabl
 what the GM revealed, and a seen monster only its name, description, and size
 ([compendium.md](../../frontend/src/app/compendium/compendium.md)). [V 2026-11-29,
 `compendium.spec.ts`, and offline over WebAssembly in `e2e/compendium.spec.ts`]
+
+The item lookup (`/play/items`, FE_S08_04, web only) puts every item collection of `catalog`
+(weapons, armor, accessories, consumables, gear, materials, gems, and crafted items) in one
+table, each row flattened to the fields the kinds share: kind, slot, material, phase, tier, and
+price in copper, so the filter row picks a kind or a phase and takes a price range across coins.
+A row opens beside the table with every resolved field; a ref in it links to its compendium row.
+The URL holds the item's whole ref (`#/play/items?entry=core:armor/helmet`). Agents and the CLI
+read the same rows with `catalog list` ([items.md](../../frontend/src/app/items/items.md)).
+[V 2026-12-10, `items.spec.ts`, and `e2e/items.spec.ts` over both transports]
 
 ## Characters
 
