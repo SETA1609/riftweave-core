@@ -1,5 +1,6 @@
 #### FE_S08_04_item-lookup-page Look up items (frontend)
-- Status: review
+- Status: done
+- Merged: #599, 2026-12-10
 - Priority: low
 - Needs: BE_S08_27_item-lookup-catalog, APP-27
 - Modified: 2026-12-04
