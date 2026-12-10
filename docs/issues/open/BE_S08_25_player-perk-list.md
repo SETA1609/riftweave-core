@@ -1,5 +1,5 @@
 #### BE_S08_25_player-perk-list The perks a character holds, their ranks, and what each modifies (backend)
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: APP-27, APP-30
 - Was: split from BE_S08_01_player-session-cli (APP-31)

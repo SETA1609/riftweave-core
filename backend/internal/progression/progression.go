@@ -205,6 +205,8 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
 	case operationOptions:
 		return perkOptions(ruleset, input)
+	case operationHeld:
+		return heldPerks(ruleset, input.Perks)
 	}
 	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation}
 }
@@ -422,10 +424,12 @@ func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
 	return true
 }
 
-// The options operation, and the feature type of a perk.
+// The options and held operations, and the feature type of a perk.
 const (
 	operationOptions = "options"
+	operationHeld    = "held"
 	featurePerk      = "perk"
+	kindFeature      = "feature"
 )
 
 // optionsResult is what a character can take at a level up (docs/core/progression.md#what-is-open):
@@ -486,4 +490,55 @@ func experienceFor(input Input, rules *data.Progression) (any, error) {
 		result.Step = &step
 	}
 	return result, nil
+}
+
+// heldPerk is one feature a character holds, as `held` lists it: its ref, label, type, rank, and
+// the modifiers it emits at that rank (data.Feature.EmitAt).
+type heldPerk struct {
+	Perk      string           `json:"perk"`
+	Label     string           `json:"label"`
+	Type      string           `json:"type"`
+	Rank      int64            `json:"rank"`
+	Modifiers []map[string]any `json:"modifiers"`
+}
+
+// heldResult is the `held` operation's answer.
+type heldResult struct {
+	Held []heldPerk `json:"held"`
+}
+
+// heldPerks lists every feature held (perks, creation perks, race traits), key to rank, in key
+// order, each with what it emits at its rank (docs/core/progression.md#the-perks-a-character-holds).
+// A key that is not a feature is a NotDefinedError of kind feature. No perks is an empty list.
+// It answers as kernel_reference.held_perks does.
+func heldPerks(ruleset *data.Ruleset, perks map[string]int64) (heldResult, error) {
+	var keys []string = make([]string, 0, len(perks))
+	for key := range perks {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	var result heldResult = heldResult{Held: make([]heldPerk, 0, len(keys))}
+	for _, key := range keys {
+		held, err := heldPerkAt(ruleset, key, perks[key])
+		if err != nil {
+			return heldResult{}, err
+		}
+		result.Held = append(result.Held, held)
+	}
+	return result, nil
+}
+
+// heldPerkAt is one held feature by key and rank: its ref, label, type, and what it emits at that rank.
+func heldPerkAt(ruleset *data.Ruleset, key string, rank int64) (heldPerk, error) {
+	feature, exists := ruleset.Features.Get(key)
+	if !exists {
+		return heldPerk{}, &data.NotDefinedError{Kind: kindFeature, Key: key}
+	}
+	return heldPerk{
+		Perk:      "core:feature/" + feature.Key,
+		Label:     feature.Label,
+		Type:      feature.Type,
+		Rank:      rank,
+		Modifiers: feature.EmitAt(rank),
+	}, nil
 }
