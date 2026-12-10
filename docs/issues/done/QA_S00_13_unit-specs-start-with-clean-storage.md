@@ -1,5 +1,6 @@
 #### QA_S00_13_unit-specs-start-with-clean-storage Every unit spec starts with empty storage, so a saved setting cannot leak between spec files
-- Status: review
+- Status: done
+- Merged: #604, 2026-12-10
 - Priority: high
 - Needs: —
 - Modified: 2026-12-10
