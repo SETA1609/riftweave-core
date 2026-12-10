@@ -167,7 +167,7 @@
     }
   },
   {
-    "name": "evasion does not lower the attacker's target: evasion 90 still faces target 72; margin 2 lands in its band of 45",
+    "name": "evasion does not lower the attacker's target: evasion 90 still faces target 72; margin 2 lands in its band of 22",
     "attacker": {
       "skill": 72,
       "roll": 70,
@@ -188,7 +188,7 @@
       "outcome": "evaded",
       "target": 72,
       "margin": 2,
-      "evasion_rate": 45,
+      "evasion_rate": 22,
       "evaded": true,
       "damage": 0
     }
@@ -218,7 +218,7 @@
     }
   },
   {
-    "name": "evasion band: evasion 25 gives a band of 12; roll 65, margin 7, is evaded and a single attack does nothing",
+    "name": "evasion band: evasion 50 gives a band of 12; roll 65, margin 7, is evaded and a single attack does nothing",
     "attacker": {
       "skill": 72,
       "roll": 65,
@@ -227,7 +227,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -260,7 +260,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -310,10 +310,10 @@
     }
   },
   {
-    "name": "evasion band: evasion 90 gives 45; roll 30, margin 42, is evaded: skill points count",
+    "name": "evasion band: evasion 90 gives 22; roll 55, margin 17, is evaded: skill points count",
     "attacker": {
       "skill": 72,
-      "roll": 30,
+      "roll": 55,
       "attributes": {
         "lck": 0
       }
@@ -336,7 +336,7 @@
       "blocked": false,
       "damage": 0,
       "hp": 30,
-      "evasion_rate": 45
+      "evasion_rate": 22
     }
   },
   {
@@ -368,9 +368,9 @@
     }
   },
   {
-    "name": "evasion band: a crit always hits, even inside the band (target 50, evasion 100, roll 3)",
+    "name": "evasion band: a crit always hits, even inside the band (target 20, evasion 100, roll 3)",
     "attacker": {
-      "skill": 50,
+      "skill": 20,
       "roll": 3,
       "attributes": {
         "lck": 0
@@ -391,8 +391,8 @@
     "expect": {
       "outcome": "hit",
       "crit": true,
-      "margin": 47,
-      "evasion_rate": 50,
+      "margin": 17,
+      "evasion_rate": 25,
       "evaded": false,
       "damage": 14,
       "hp": 16
@@ -456,7 +456,7 @@
     }
   },
   {
-    "name": "armored evasion: +10 on evasion 25 widens the band to 17; margin 15 (roll 57) is evaded",
+    "name": "armored evasion: +10 on evasion 58 widens the band from 14 to 17; margin 15 (roll 57) is evaded",
     "attacker": {
       "skill": 72,
       "roll": 57,
@@ -465,7 +465,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 58,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -504,7 +504,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 58,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -517,7 +517,7 @@
     },
     "expect": {
       "outcome": "hit",
-      "evasion_rate": 12,
+      "evasion_rate": 14,
       "damage": 6,
       "hp": 24
     }
@@ -532,7 +532,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -561,7 +561,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -590,7 +590,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -711,7 +711,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -742,7 +742,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -770,7 +770,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -800,7 +800,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -840,7 +840,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -880,7 +880,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -919,7 +919,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -959,7 +959,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1121,7 +1121,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1187,7 +1187,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1249,7 +1249,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1437,7 +1437,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1517,7 +1517,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1681,7 +1681,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -1711,7 +1711,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 30,
+      "evasion_skill": 60,
       "armor_dr": 22,
       "hp": 75,
       "attributes": {
@@ -1744,7 +1744,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 30,
+      "evasion_skill": 60,
       "armor_dr": 22,
       "hp": 75,
       "attributes": {
@@ -1776,7 +1776,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 24,
       "attributes": {
@@ -1805,7 +1805,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 30,
+      "evasion_skill": 60,
       "armor_dr": 3,
       "hp": 40,
       "attributes": {
@@ -1837,7 +1837,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 1,
       "hp": 15,
       "attributes": {
@@ -1867,7 +1867,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 20,
+      "evasion_skill": 40,
       "armor_dr": 1,
       "hp": 15,
       "attributes": {
@@ -2894,7 +2894,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -3662,7 +3662,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "loadout": {
@@ -3698,7 +3698,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "loadout": {
@@ -3734,7 +3734,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -3779,7 +3779,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -3823,7 +3823,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -3868,7 +3868,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -4460,7 +4460,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -4567,7 +4567,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -4604,7 +4604,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -4632,16 +4632,16 @@
     }
   },
   {
-    "name": "armored evasion: tier 3 is +15 Evasion (40 + 15 = 55, a band of 27), so margin 25 is evaded",
+    "name": "armored evasion: tier 3 is +15 Evasion (80 + 15 = 95, a band of 23), so margin 20 is evaded",
     "attacker": {
       "skill": 72,
-      "roll": 47,
+      "roll": 52,
       "attributes": {
         "lck": 0
       }
     },
     "defender": {
-      "evasion_skill": 40,
+      "evasion_skill": 80,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {
@@ -4665,7 +4665,7 @@
     },
     "expect": {
       "outcome": "evaded",
-      "evasion_rate": 27
+      "evasion_rate": 23
     }
   },
   {
@@ -4809,7 +4809,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 20,
+      "evasion_skill": 40,
       "armor_dr": 0,
       "hp": 30,
       "attributes": {
@@ -5902,7 +5902,7 @@
       }
     },
     "defender": {
-      "evasion_skill": 25,
+      "evasion_skill": 50,
       "armor_dr": 2,
       "hp": 30,
       "attributes": {

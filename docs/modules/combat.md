@@ -1,6 +1,6 @@
 # Combat
 
-Modified: 2026-12-09
+Modified: 2026-12-10
 
 Commentary on the combat rules: what they are for, how they fit together, and worked examples. It holds no rule of its own. Every rule here is owned by a file in `docs/core/`, has its numbers in `ruleset/data/`, and is pinned by a vector in `ruleset/tests/vectors/`. **If this file and `docs/core/` disagree, `docs/core/` wins** and this file is the bug.
 
@@ -56,7 +56,7 @@ The order of one attack is fixed in [docs/core/combat.md](../core/combat.md): on
 
 The defender rolls nothing. The attacker's d100 decides it all: a miss, a hit, or a success that lands inside the defender's band (owner, 2026-11-16, M3-27). The bands are the attacker's margin read against the defender's numbers:
 
-- **Evasion, always on.** The evasion rate is half the `evasion` skill. A success whose margin is under it is **evaded**: a single-target attack does nothing, an area attack is halved. Instant spells meet no band; their target makes the save the spell names.
+- **Evasion, always on.** The evasion rate is a quarter of the `evasion` skill, rounded down. A success whose margin is under it is **evaded**: a single-target attack does nothing, an area attack is halved. Instant spells meet no band; their target makes the save the spell names.
 - **A carried shield, always on.** Its DR adds to the armor DR against physical types: buckler DR 1, standard shield DR 2, tower shield DR 4 (covering an adjacent ally is the Guardian perk, GD_S05_03). No action, no roll.
 - **Dodge, a stance** (3 AP, until your next turn): the evasion rate doubles. An area attack in the band is still halved, not avoided.
 - **Block, a stance** (2 AP, reserved, refunded if nobody swings; needs a shield): a block band of half the `shields` skill sits under the evaded band, and a success in it is **blocked**: no damage. It stops physical types only; with Spell Ward a magic hit in the band still lands, less END × 2 % per tier (at most 50 %).
@@ -175,8 +175,8 @@ Each step below is a vector in `ruleset/tests/vectors/combat.json` (the names st
 
 ### Example 1: knight against bandit
 
-- **Sir Aldric:** Blades 72, Shields 55, Evasion 30, LCK 4, END 7, AGI 6, PER 4. Derived at level 1: HP 75, AP 4, initiative 4. Iron plate cuirass, helm, gauntlets, and greaves: armor DR 22. Longsword (1d10 slashing), standard shield (DR 2).
-- **Bandit:** Blades 45, Evasion 25 (evasion rate 12). Leather jerkin and cap: armor DR 2. Shortsword (1d6). HP 30.
+- **Sir Aldric:** Blades 72, Shields 55, Evasion 60, LCK 4, END 7, AGI 6, PER 4. Derived at level 1: HP 75, AP 4, initiative 4. Iron plate cuirass, helm, gauntlets, and greaves: armor DR 22. Longsword (1d10 slashing), standard shield (DR 2).
+- **Bandit:** Blades 45, Evasion 50 (evasion rate 12). Leather jerkin and cap: armor DR 2. Shortsword (1d6). HP 30.
 
 1. **Initiative.** Aldric 4 against the bandit's PER 3: Aldric acts first.
 2. **Aldric attacks** (3 AP). The bandit had declared a dodge: evasion rate 12 doubles to 24. Blades 72, roll 47: margin 25, not under 24, a hit. Damage 8 − DR 2 = **6**. Bandit HP 30 → **24**. *(example 1a)*
@@ -186,8 +186,8 @@ Each step below is a vector in `ruleset/tests/vectors/combat.json` (the names st
 ### Example 2: mage against fire
 
 - **Lyra:** Red Magic 65. Knows *Fire Bolt* (`damage_fire` 8, `ranged`, so delivery single) and *Fire Burst* (`damage_fire` 28, `area`).
-- **Cinder,** a fire salamander: Evasion 30 (rate 15), scales DR 3, fire resist 3, HP 40.
-- **Two goblins:** a nimble one with Evasion 40 (rate 20) and one with Evasion 20 (rate 10), DR 1, HP 15.
+- **Cinder,** a fire salamander: Evasion 60 (rate 15), scales DR 3, fire resist 3, HP 40.
+- **Two goblins:** a nimble one with Evasion 80 (rate 20) and one with Evasion 40 (rate 10), DR 1, HP 15.
 
 1. **Fire Bolt at Cinder** (3 AP, 5 mana). Cast check 65, roll 38: margin 27, over Cinder's rate 15, a hit. Fire is not tagged `armor_dr_applies`, so the scales do nothing. Damage 8 − fire resist 3 = **5**. Cinder HP 40 → **35**. *(example 2a)*
 2. **Fire Burst on both goblins** (3 AP, 25 mana). One cast check for the burst: roll 50, margin 15. Each goblin reads it against its own band:
