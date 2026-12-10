@@ -1537,6 +1537,8 @@ def run_progression(vector):
         return read_skill(vector["actor"], vector["read"], vector.get("groups"))
     if op == "take_perk":
         return take_perk(vector["actor"], vector.get("perks") or {}, vector["perk"])
+    if op == "held":
+        return held_perks(vector.get("perks") or {})
     if op == "options":
         return perk_options(vector["actor"], vector.get("perks") or {}, vector.get("points", 0), vector.get("tags", []), vector.get("keys"))
     raise ValueError(f"progression operation {op!r} is not defined")
@@ -1695,6 +1697,13 @@ def emit_perk(feature, rank):
             modifier["value"] = 1 + (modifier["value"] - 1) * rank
         emitted.append(modifier)
     return emitted
+
+
+def held_perks(perks):
+    """Every feature held, key to rank, in key order: its ref, label, type, rank, and what it
+    emits at that rank (docs/core/progression.md#the-perks-a-character-holds). A key that is not
+    a feature raises ValueError('feature "<key>" is not defined')."""
+    raise NotImplementedError("held_perks")
 
 
 def held_perk_modifiers(perks):

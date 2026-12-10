@@ -205,6 +205,8 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
 	case operationOptions:
 		return perkOptions(ruleset, input)
+	case operationHeld:
+		return heldPerks(ruleset, input.Perks)
 	}
 	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation}
 }
@@ -422,9 +424,10 @@ func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
 	return true
 }
 
-// The options operation, and the feature type of a perk.
+// The options and held operations, and the feature type of a perk.
 const (
 	operationOptions = "options"
+	operationHeld    = "held"
 	featurePerk      = "perk"
 )
 
@@ -486,4 +489,27 @@ func experienceFor(input Input, rules *data.Progression) (any, error) {
 		result.Step = &step
 	}
 	return result, nil
+}
+
+// heldPerk is one feature a character holds, as `held` lists it: its ref, label, type, rank, and
+// the modifiers it emits at that rank (data.Feature.EmitAt).
+type heldPerk struct {
+	Perk      string           `json:"perk"`
+	Label     string           `json:"label"`
+	Type      string           `json:"type"`
+	Rank      int64            `json:"rank"`
+	Modifiers []map[string]any `json:"modifiers"`
+}
+
+// heldResult is the `held` operation's answer.
+type heldResult struct {
+	Held []heldPerk `json:"held"`
+}
+
+// heldPerks lists every feature held (perks, creation perks, race traits), key to rank, in key
+// order, each with what it emits at its rank (docs/core/progression.md#the-perks-a-character-holds).
+// A key that is not a feature is a NotDefinedError of kind feature. No perks is an empty list.
+// It answers as kernel_reference.held_perks does.
+func heldPerks(ruleset *data.Ruleset, perks map[string]int64) (heldResult, error) {
+	return heldResult{}, errors.New("not implemented: heldPerks")
 }
