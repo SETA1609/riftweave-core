@@ -10,6 +10,7 @@ import { CharacterList } from './character-list';
 import { Creation } from './creation/creation';
 import { CombatSupport } from './combat-support/combat-support';
 import { GmWorld } from './gm-world/gm-world';
+import { Items } from './items/items';
 import { FileImport } from './file-import';
 import { PlaySheet } from './play-sheet/play-sheet';
 import { SpellbookPage } from './play-sheet/spellbook-page';
@@ -43,6 +44,7 @@ export const routes: Routes = [
   { path: 'play/combat_support', component: CombatSupport, title: 'menu.combat_support' },
   { path: 'play/bestiary', component: Bestiary, title: 'menu.bestiary' },
   { path: 'play/compendium', component: Compendium, title: 'menu.compendium' },
+  { path: 'play/items', component: Items, title: 'menu.items' },
   { path: 'play/playthrough', component: Playthrough, title: 'menu.playthrough' },
   { path: 'play/encounter_tracker', component: Encounter, title: 'menu.encounter_tracker' },
   { path: '**', redirectTo: '' },
