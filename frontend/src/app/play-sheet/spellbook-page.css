@@ -1,1 +1,3 @@
 :host { display: block; }
+.hint { color: var(--muted); }
+.btn { min-height: 44px; }

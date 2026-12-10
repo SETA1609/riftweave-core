@@ -16,10 +16,8 @@ import en from './locales/en.json';
 import es from './locales/es.json';
 
 export const COMMAND = { Casting: 'casting', Spellcraft: 'spellcraft' } as const;
-export const SPELLCRAFT = { Learn: 'learn', Research: 'research', Craft: 'craft' } as const;
 export const ARMOR = ['none', 'light', 'medium', 'heavy'] as const;
 export const SHIELDS = ['none', 'buckler', 'standard', 'tower'] as const;
-export const EFFECT_PREFIX = 'core:effect/';
 export const FEATURE_PREFIX = 'core:feature/';
 const SKILL_SUFFIX = '_magic';
 
