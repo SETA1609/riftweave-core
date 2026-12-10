@@ -339,6 +339,13 @@ def run_formula(vector):
     return {"value": evaluate_formula(expression, attributes, vector.get("variables"))}
 
 
+def run_action_menu(vector):
+    """What the actor can do on its turn and what each costs (docs/core/actions.md#the-action-menu):
+    entries by kind (action, attack, maneuver, stance, spell, order), each with ap, stamina, mana
+    for a spell, attack for a maneuver, available, and a why when it is not; and end_turn."""
+    raise NotImplementedError
+
+
 def run_actions(vector):
     data = load_data("actions/core.json")
     pool_rules = data["pool"]
