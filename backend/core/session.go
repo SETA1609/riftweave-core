@@ -77,9 +77,10 @@ const (
 	operationStart sessionOperation = iota
 	operationStep
 	operationReplay
+	operationLog
 )
 
-var sessionOperationNames = [...]string{"start", "step", "replay"}
+var sessionOperationNames = [...]string{"start", "step", "replay", "log"}
 
 // UnmarshalText reads an operation name.
 func (operation *sessionOperation) UnmarshalText(encoded []byte) error {
@@ -102,12 +103,14 @@ type sessionInput struct {
 	Start     *stored.Actor    `json:"start"`
 	Session   *Session         `json:"session"`
 	Step      *SessionStep     `json:"step"`
+	LogFilter *LogFilter       `json:"log_filter"`
 }
 
 type sessionResult struct {
 	Session Session         `json:"session"`
 	Result  json.RawMessage `json:"result,omitempty"`
 	Matches *bool           `json:"matches,omitempty"`
+	Entries *[]LogEntry     `json:"entries,omitempty"`
 }
 
 func init() { commands["session"] = bind(runSession) }
@@ -160,6 +163,15 @@ func runSession(ruleset *data.Ruleset, input sessionInput) (sessionResult, error
 		session.Actor, session.Bestiary, session.Encounter = rebuilt.Actor, rebuilt.Bestiary, rebuilt.Encounter
 		session.RulesVersion = RulesVersion // rebuilt under these rules, whatever the save said
 		return sessionResult{Session: session, Matches: &matches}, nil
+	case operationLog:
+		if input.Session == nil {
+			return sessionResult{}, errors.New("session log needs a session")
+		}
+		entries, err := sessionLog(ruleset, *input.Session, input.LogFilter)
+		if err != nil {
+			return sessionResult{}, err
+		}
+		return sessionResult{Session: *input.Session, Entries: &entries}, nil
 	}
 	return sessionResult{}, fmt.Errorf("session operation %d is not defined", input.Operation)
 }

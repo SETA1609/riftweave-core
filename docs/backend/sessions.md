@@ -1,6 +1,6 @@
 # Sessions
 
-Modified: 2026-11-27
+Modified: 2026-12-10
 
 A session is one run of the game as [docs/core/state.md](../core/state.md) defines it: a starting actor and a log of commands, with the current snapshot beside them. The `session` command holds no rule. It fills a step's input from the actor, calls the same core command as any other caller, and writes the result back.
 
@@ -21,8 +21,34 @@ Session
 | `start` | `start` (a stored actor) | a new `session` |
 | `step` | `session`, `step` (`command`, `input`, optional `as`) | the new `session`, and the command's `result` |
 | `replay` | `session` | the `session` rebuilt from `start` and `log`, and `matches`: whether it equals the saved `actor` |
+| `log` | `session`, optional `log_filter` (`actor`, `kind`, `last`) | the `session` as given, and `entries`: the [game log](#the-game-log) |
 
 The log holds a step's input as it was given, so a replay fills it the same way. A step that fails leaves the session as it was and adds nothing to the log. A session serializes to JSON, so it can be saved and replayed. [V 2026-11-11, `go test ./core`]
+
+## The game log
+
+Owner request (BE_S30_01): every roll and step as a line a person reads, as D&D Beyond's game log
+shows the table each roll. The log stores each step's input, not its result, so `session log`
+replays the session from its start, as `replay` does, and reads each step and its result as one
+entry (`common.json#/definitions/log_entry`). It adds no state and changes nothing.
+
+| Step | `kind` | `actor` | `roll` | `target` | `outcome` | `values` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `combat` | `attack` | `actor`, or `opponent` with `as: defender` | `attacker.roll` | the result's | the result's (`hit`, `miss`, ...) | `damage`, `hp`, `crit` |
+| `resolution` | `check` | `actor` | `roll` | the result's | `success` or `failure` | `skill`, and `margin` on a success |
+| `casting` | `cast` | `actor` | `roll` | the check's | the result's (`cast`, `failed`, ...) | `spell`, `mana` (left) |
+| `encounter` `start` | `turn` | `gm` | | | `start` | `round`, `current` |
+| `encounter` `turn_end` | `turn` | the combatant whose turn ended | | | `end` | `round`, `current` |
+| any other | `step` | `actor` | | | | none |
+
+- **Words:** an entry's `message` is a locale key, `log.<kind>.<outcome>` or `log.step`, and its
+  `values` fill the sentence. The words are the locale catalogs'; until the Go core reads them
+  (BE_S11_05), the web app's panel (FE_S30_02) words them. [A]
+- **Filters** (`log_filter`): `actor` and `kind` keep the entries that match; `last` keeps the last
+  n after them. A kind that is not one of the five is bad input.
+- **Every transport** answers the same, since each calls the core's `session` command; rooms
+  (S10) carry the same entries to the table. [V 2026-12-10, `go test ./...` with
+  `ruleset/tests/session_log.json`]
 
 ## The party
 
