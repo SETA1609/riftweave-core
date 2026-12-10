@@ -1,5 +1,5 @@
 #### DE_S02_06_pydantic-models-in-python Typed models in the Python scripts with pydantic
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: —
 - Modified: 2026-12-10
