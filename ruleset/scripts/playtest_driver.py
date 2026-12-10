@@ -323,10 +323,21 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--seed", default="m5-18")
     parser.add_argument("--only", nargs="*")
+    parser.add_argument("--level-one", action="store_true", help="the level 1 opening fight (QA_S01_05) instead of the level 30 runs")
+    parser.add_argument("--fights", type=int, default=100, help="with --level-one: fights per build and mob")
     args = parser.parse_args()
     out = Path(args.out)
     (out / "sessions").mkdir(parents=True, exist_ok=True)
     cli = Binary(args.binary)
+    if args.level_one:
+        import level_one
+
+        results, replays, notes = level_one.run(cli, out, args.seed, args.fights, args.only)
+        (out / "level-one" / "report.json").write_text(json.dumps({"seed": args.seed, "fights": args.fights, "replays": replays, "notes": notes,
+                                                                   "results": {f"{b}_{m}": t for (b, m), t in results.items()}}, indent=2, sort_keys=True) + "\n")
+        (out / "level-one" / "table.md").write_text(level_one.table(results))
+        print(level_one.table(results))
+        return
     report = {"seed": args.seed, "builds": {}, "perks_taken": Counter(), "findings": Counter()}
     for build in BUILDS:
         if args.only and build["key"] not in args.only:

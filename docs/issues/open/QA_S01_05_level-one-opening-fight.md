@@ -1,5 +1,5 @@
 #### QA_S01_05_level-one-opening-fight A level 1 recommended character fights a level 1 mob: a caster, a melee build, and a ranged build
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-09
