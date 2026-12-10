@@ -31,6 +31,15 @@ for (const width of [1280, 375]) {
     await expect(page.getByRole('columnheader', { name: 'phase', exact: true })).toHaveCount(0);
     await page.goto('/#/play/combat_support');
     await expect(page.getByRole('button', { name: 'Phase cycle' })).toHaveCount(0);
+    // The item lookup (FE_S22_13): no phase column or filter, and an opened item lists no phase.
+    await page.goto('/#/play/items');
+    await expect(page.locator('rw-data-table tbody tr').first()).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: /phase/i })).toHaveCount(0);
+    await expect(page.locator('[data-filter="phase"]')).toHaveCount(0);
+    await page.locator('select[data-filter="kind"]').selectOption({ label: 'Materials' });
+    await page.locator('rw-data-table tbody tr').first().click();
+    await expect(page.locator('[data-entry] h3')).toBeVisible();
+    await expect(page.locator('[data-entry] dt').filter({ hasText: /^phase$/ })).toHaveCount(0);
     expect(await loaded()).toBe(false);
   });
 
@@ -40,6 +49,9 @@ for (const width of [1280, 375]) {
     await page.goto('/#/play/bestiary');
     await expect(page.getByLabel('phase', { exact: true })).toBeVisible();
     await expect(page.getByRole('columnheader', { name: 'phase', exact: true })).toBeVisible();
+    await page.goto('/#/play/items');
+    await expect(page.getByRole('columnheader', { name: 'phase', exact: true })).toBeVisible();
+    await page.goto('/#/play/bestiary');
     await page.getByRole('button', { name: 'Language' }).click();
     await page.getByRole('menuitemradio', { name: 'Español' }).click();
     await expect(page.getByRole('columnheader', { name: 'fase', exact: true })).toBeVisible();

@@ -104,7 +104,7 @@ export function itemRow(kind: string, listed: Listed): ItemRow {
 }
 
 /** The table's columns, headed by the translated labels: label, kind, slot, material, phase, tier, price. */
-export function itemColumns(translate: (key: string) => string): Column[] {
+export function itemColumns(translate: (key: string) => string, _withPhase: boolean): Column[] {
   return COLUMN_KEY.map(([field, key]) => ({ field, label: translate(key) }));
 }
 
@@ -126,7 +126,7 @@ export class Items {
 
   readonly path = COMPENDIUM_PATH;
   readonly caption = 'items.caption';
-  readonly columns = computed(() => itemColumns((key) => this.i18n.translate(key)));
+  readonly columns = computed(() => itemColumns((key) => this.i18n.translate(key), true));
   readonly opened = computed<ItemRow | null>(() => {
     const entry = this.entry();
     if (!entry) return null;
