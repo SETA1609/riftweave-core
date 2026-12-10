@@ -2,13 +2,14 @@
 - Status: todo
 - Priority: low
 - Needs: FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters
-- Modified: 2026-11-23
+- Modified: 2026-12-10
 - Do: Restyle the bestiary of FE_S08_06 as in the bestiary mockup, with no change to what the GM reveals to players:
   - **Left:** search, role and phase filters, and the roster as compact cards (name, level, HP, AP, initiative).
   - **Right, the stat block:** name and tags, HP as `rw-resource-meter` with quick steps, AP, attributes with their targets, defenses, phase affinities as `rw-phase-badge`, then attacks (each with its AP cost, damage, target, and a roll through `rw-roll-target`), reactions, and traits.
   - **Module blocks:** the phase filter and the phase affinities show only with `wuxing` enabled (`*rwIfModule`, docs/design/README.md#module-blocks).
   - A field the GM has not revealed stays hidden on a player's screen, as FE_S08_06 decides.
+  - **Newer mockups, 2026-12-10** (owner): `bestiary-directory-desktop.html` and `-mobile.html` show the roster as a **table** (name, tier, type, HP, defenses, an action), with a search and tier filter buttons and a **Create monster** button to the monster creator (FE_S20_04); a row opens the stat block in a **modal** (`monster-overview-desktop.html` and `-mobile.html`): the pools, the d100 targets, the attacks and traits, and **Export JSON**, **Add to encounter** (the encounter tracker), and **Open the monster page** (FE_S08_21). They replace the side-by-side layout above where the two differ [A]; which one the 1280px screen uses is decided in the spec step [U]. Their words (VIT, Guard, Threat Rating, Rift Save, the tiers Minion, Elite, Apex Boss) are invented: the page shows the core's (HP, DR, level, the monster's role, its saves), as the design README says.
 - Keys: locale keys for the new labels in en, de, and es
 - Files: ~8 (frontend/src/app/bestiary/*.ts, .html, .css, .md, frontend/src/locales/en.json, de.json, es.json, frontend/e2e/bestiary.spec.ts)
-- See: docs/design/mockups/bestiary.png
+- See: docs/design/mockups/bestiary.png, docs/design/mockups/bestiary-directory-desktop.html, docs/design/mockups/monster-overview-desktop.html
 - Done when: the bestiary shows the roster and the stat block side by side at 1280px and stacked at 375px; an attack rolls through the core; the bestiary specs pass unchanged.

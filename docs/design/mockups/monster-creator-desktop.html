@@ -1,0 +1,391 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riftweave — Create Monster (Desktop 1280px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0d9488',
+            'primary-hover': '#0faa9c',
+            'on-primary': '#000000',
+            secondary: '#7bd0ff',
+            neutral: '#0b1326',
+            accent: '#475569',
+            surface: '#1e293b',
+            'on-surface': '#f8fafc',
+            'on-surface-variant': '#94a3b8',
+            'surface-dim': '#0f172a',
+            'surface-container': '#334155',
+            background: '#0f172a',
+            'text-primary': '#f8fafc',
+            'text-secondary': '#94a3b8',
+            'text-muted': '#64748b',
+            border: '#334155',
+            outline: '#334155',
+            'border-subtle': '#1e293b',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"JetBrains Mono"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            headline: ['"Space Grotesk"', 'sans-serif'],
+            title: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"JetBrains Mono"', 'sans-serif'],
+            label: ['"JetBrains Mono"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Clean Desktop Navbar -->
+    <header class="sticky top-0 z-40 w-full bg-neutral border-b border-border">
+      <div class="max-w-7xl mx-auto h-14 px-lg flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="../bestiary-desktop/BestiaryDesktop.html" class="h-9 px-sm rounded-md bg-surface border border-border flex items-center gap-xs text-text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Bestiary</span>
+          </a>
+          <div class="h-4 w-px bg-border"></div>
+          <span class="font-headline text-title-lg tracking-wide uppercase text-text-primary">Riftweave</span>
+          <span class="px-sm py-xs rounded-full bg-surface border border-border text-success font-label text-label-sm">Session On • Echo-4</span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="cycleLanguage()" aria-label="Switch Language" class="h-9 px-sm rounded-md flex items-center gap-xs text-text-secondary hover:text-text-primary hover:bg-surface">
+            <span class="material-symbols-outlined">language</span>
+            <span id="lang-code" class="font-label text-label-sm">EN</span>
+          </button>
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle Theme" class="h-9 px-sm rounded-md flex items-center gap-xs text-text-secondary hover:text-secondary hover:bg-surface">
+            <span class="material-symbols-outlined">light_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Horizontal 4-Step Progress Rail -->
+    <section class="bg-neutral border-b border-border">
+      <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+        <div>
+          <span class="font-label text-label-sm uppercase text-secondary block">Bestiary Forge</span>
+          <h1 class="font-headline text-headline-md text-text-primary">Create Monster</h1>
+        </div>
+
+        <nav class="grid grid-cols-4 gap-sm flex-1 max-w-3xl" aria-label="Monster Creation Steps">
+          <button type="button" onclick="goStep(1)" data-m-tab="1" class="px-md py-sm rounded-lg bg-surface border-2 border-primary text-left">
+            <span class="block font-label text-label-sm text-secondary">Step 01</span>
+            <span class="block font-headline text-body-sm text-text-primary font-semibold">Identity &amp; Tier</span>
+          </button>
+          <button type="button" onclick="goStep(2)" data-m-tab="2" class="px-md py-sm rounded-lg bg-surface-dim border border-border text-left">
+            <span class="block font-label text-label-sm text-text-secondary">Step 02</span>
+            <span class="block font-headline text-body-sm text-text-secondary font-semibold">Vitals &amp; Targets</span>
+          </button>
+          <button type="button" onclick="goStep(3)" data-m-tab="3" class="px-md py-sm rounded-lg bg-surface-dim border border-border text-left">
+            <span class="block font-label text-label-sm text-text-secondary">Step 03</span>
+            <span class="block font-headline text-body-sm text-text-secondary font-semibold">Actions &amp; Phases</span>
+          </button>
+          <button type="button" onclick="goStep(4)" data-m-tab="4" class="px-md py-sm rounded-lg bg-surface-dim border border-border text-left">
+            <span class="block font-label text-label-sm text-text-secondary">Step 04</span>
+            <span class="block font-headline text-body-sm text-text-secondary font-semibold">Review &amp; Export</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Main 12-Column Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-lg py-lg grid grid-cols-12 gap-lg items-start">
+      <!-- Left 8 Cols: Active Step Form -->
+      <div class="col-span-8 space-y-lg">
+        <!-- STEP 1: IDENTITY & TIER -->
+        <section id="m-step-1" class="space-y-lg">
+          <div class="bg-surface border border-border rounded-xl p-lg space-y-md">
+            <h2 class="font-headline text-headline-sm text-text-primary">Creature Identity</h2>
+            <div class="grid grid-cols-3 gap-md">
+              <div class="col-span-2 space-y-xs">
+                <label for="m-name" class="block font-label text-label-sm uppercase text-text-secondary">Monster Name</label>
+                <input id="m-name" type="text" value="Void-Glass Weaver" oninput="syncPreview()" class="w-full bg-surface-dim border border-border focus:border-primary rounded-md px-md py-sm text-text-primary font-body text-body-md">
+              </div>
+              <div class="space-y-xs">
+                <label for="m-tr" class="block font-label text-label-sm uppercase text-text-secondary">Threat Rating</label>
+                <input id="m-tr" type="text" value="TR 06" oninput="syncPreview()" class="w-full bg-surface-dim border border-border focus:border-primary rounded-md px-md py-sm text-secondary font-label text-body-md">
+              </div>
+            </div>
+            <div class="space-y-xs">
+              <label for="m-biome" class="block font-label text-label-sm uppercase text-text-secondary">Type &amp; Biome</label>
+              <input id="m-biome" type="text" value="Construct • Shattered Veil" oninput="syncPreview()" class="w-full bg-surface-dim border border-border focus:border-primary rounded-md px-md py-sm text-text-primary font-body text-body-md">
+            </div>
+          </div>
+
+          <div class="space-y-sm">
+            <h3 class="font-headline text-title-lg text-text-primary">Select Threat Tier</h3>
+            <div class="grid grid-cols-3 gap-md items-stretch">
+              <button type="button" onclick="setTier(&#39;Minion&#39;, this)" class="m-tier-btn h-full p-md rounded-xl bg-surface border border-border text-left flex flex-col justify-between gap-sm">
+                <div class="space-y-xs">
+                  <div class="font-headline text-title-lg text-text-primary">Minion</div>
+                  <p class="text-body-sm text-text-secondary">Swarm unit • low VIT, 2 AP/turn</p>
+                </div>
+                <span class="font-label text-label-sm text-text-secondary">Select Tier</span>
+              </button>
+              <button type="button" onclick="setTier(&#39;Elite&#39;, this)" class="m-tier-btn h-full p-md rounded-xl bg-surface border-2 border-primary text-left flex flex-col justify-between gap-sm">
+                <div class="space-y-xs">
+                  <div class="font-headline text-title-lg text-text-primary">Elite</div>
+                  <p class="text-body-sm text-text-secondary">Tactical anchor • high Guard, 3 AP/turn</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary font-bold">Selected</span>
+              </button>
+              <button type="button" onclick="setTier(&#39;Apex Boss&#39;, this)" class="m-tier-btn h-full p-md rounded-xl bg-surface border border-border text-left flex flex-col justify-between gap-sm">
+                <div class="space-y-xs">
+                  <div class="font-headline text-title-lg text-text-primary">Apex Boss</div>
+                  <p class="text-body-sm text-text-secondary">Multi-phase threat • 4 AP/turn</p>
+                </div>
+                <span class="font-label text-label-sm text-text-secondary">Select Tier</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: VITALS & d100 TARGETS -->
+        <section id="m-step-2" class="hidden bg-surface border border-border rounded-xl p-lg space-y-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">Vitals &amp; d100 Combat Targets</h2>
+          <div class="grid grid-cols-3 gap-md">
+            <div class="space-y-xs">
+              <label for="m-vit" class="block font-label text-label-sm uppercase text-text-secondary">VIT (HP)</label>
+              <input id="m-vit" type="number" value="84" oninput="syncPreview()" class="w-full bg-surface-dim border border-border rounded-md px-md py-sm text-text-primary font-label text-body-md tabular-nums">
+            </div>
+            <div class="space-y-xs">
+              <label for="m-guard" class="block font-label text-label-sm uppercase text-text-secondary">Guard</label>
+              <input id="m-guard" type="number" value="3" oninput="syncPreview()" class="w-full bg-surface-dim border border-border rounded-md px-md py-sm text-secondary font-label text-body-md tabular-nums">
+            </div>
+            <div class="space-y-xs">
+              <label for="m-ap" class="block font-label text-label-sm uppercase text-text-secondary">AP / Turn</label>
+              <input id="m-ap" type="number" value="3" oninput="syncPreview()" class="w-full bg-surface-dim border border-border rounded-md px-md py-sm text-success font-label text-body-md tabular-nums">
+            </div>
+            <div class="space-y-xs">
+              <label for="m-eva" class="block font-label text-label-sm uppercase text-text-secondary">Evasion %</label>
+              <input id="m-eva" type="number" value="48" oninput="syncPreview()" class="w-full bg-surface-dim border border-border rounded-md px-md py-sm text-text-primary font-label text-body-md tabular-nums">
+            </div>
+            <div class="space-y-xs">
+              <label for="m-strike" class="block font-label text-label-sm uppercase text-text-secondary">Strike ≤ %</label>
+              <input id="m-strike" type="number" value="68" oninput="syncPreview()" class="w-full bg-surface-dim border border-border rounded-md px-md py-sm text-text-primary font-label text-body-md tabular-nums">
+            </div>
+            <div class="space-y-xs">
+              <label for="m-save" class="block font-label text-label-sm uppercase text-text-secondary">Rift Save ≤ %</label>
+              <input id="m-save" type="number" value="58" oninput="syncPreview()" class="w-full bg-surface-dim border border-border rounded-md px-md py-sm text-text-primary font-label text-body-md tabular-nums">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: ACTIONS & PHASES -->
+        <section id="m-step-3" class="hidden bg-surface border border-border rounded-xl p-lg space-y-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-text-primary">Actions &amp; Phase Triggers</h2>
+            <button type="button" onclick="addAction()" class="px-md py-xs rounded-md bg-surface-container text-secondary font-label text-label-sm font-bold">+ Add Action</button>
+          </div>
+          <div id="m-action-list" class="space-y-sm">
+            <div class="p-md rounded-lg bg-surface-dim border border-border grid grid-cols-12 gap-sm">
+              <input type="text" value="Prism Lash" class="col-span-4 bg-surface border border-border rounded px-sm py-xs text-text-primary text-body-sm">
+              <input type="text" value="2 AP" class="col-span-2 bg-surface border border-border rounded px-sm py-xs text-secondary text-body-sm text-center">
+              <input type="text" value="14 Arcane dmg + 10% Toxicity" class="col-span-6 bg-surface border border-border rounded px-sm py-xs text-text-secondary text-body-sm">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: REVIEW & EXPORT -->
+        <section id="m-step-4" class="hidden bg-surface border border-border rounded-xl p-lg space-y-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">Ready for Bestiary</h2>
+          <p class="text-body-md text-text-secondary">Every step is complete and validated. Save this creature to your Bestiary or export portable JSON for your table.</p>
+          <div class="flex items-center gap-md pt-sm">
+            <a href="../bestiary-desktop/BestiaryDesktop.html" class="px-lg py-md rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-headline text-body-md font-bold flex items-center gap-xs">
+              <span class="material-symbols-outlined">save</span>
+              <span>Save to Bestiary</span>
+            </a>
+            <button type="button" class="px-lg py-md rounded-lg bg-surface-container border border-border text-text-primary font-label text-body-sm flex items-center gap-xs">
+              <span class="material-symbols-outlined">download</span>
+              <span>Export Monster JSON</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step Footer Controls -->
+        <div class="flex items-center justify-between pt-sm">
+          <button id="m-prev" type="button" onclick="stepDelta(-1)" disabled class="px-lg py-sm rounded-md bg-surface-container border border-border text-text-primary font-label text-body-sm disabled:bg-surface-dim disabled:text-text-secondary">
+            Back
+          </button>
+          <button id="m-next" type="button" onclick="stepDelta(1)" class="px-lg py-sm rounded-md bg-primary hover:bg-primary-hover text-on-primary font-headline text-body-md font-bold flex items-center gap-xs">
+            <span id="m-next-label">Next: Vitals</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: Live Stat Block & Draft State Tracker -->
+      <aside class="col-span-4 bg-surface border border-border rounded-xl p-lg space-y-md sticky top-20">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase text-secondary">Live Stat Block</span>
+          <span id="prev-tier" class="px-sm py-xs rounded bg-surface-container border border-border text-secondary font-label text-label-sm font-bold">Elite</span>
+        </div>
+
+        <div>
+          <h3 id="prev-name" class="font-headline text-title-lg text-text-primary">Void-Glass Weaver</h3>
+          <p id="prev-biome" class="text-body-sm text-text-secondary">Construct • Shattered Veil</p>
+          <span id="prev-tr" class="font-label text-label-sm text-secondary">TR 06</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm pt-md border-t border-border text-center">
+          <div class="bg-surface-dim rounded-lg p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">VIT</span>
+            <span id="prev-vit" class="font-headline text-headline-sm text-text-primary tabular-nums">84</span>
+          </div>
+          <div class="bg-surface-dim rounded-lg p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">GUARD</span>
+            <span id="prev-guard" class="font-headline text-headline-sm text-secondary tabular-nums">03</span>
+          </div>
+          <div class="bg-surface-dim rounded-lg p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">EVASION</span>
+            <span id="prev-eva" class="font-headline text-headline-sm text-text-primary tabular-nums">48%</span>
+          </div>
+          <div class="bg-surface-dim rounded-lg p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">STRIKE</span>
+            <span id="prev-strike" class="font-headline text-headline-sm text-text-primary tabular-nums">≤ 68%</span>
+          </div>
+        </div>
+
+        <!-- Draft State Checklist -->
+        <div class="pt-md border-t border-border space-y-xs">
+          <span class="block font-label text-label-sm uppercase text-text-secondary">Draft State</span>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-text-secondary">1. Identity &amp; Tier</span>
+            <span class="text-success font-label text-label-sm">Ready</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-text-secondary">2. Vitals &amp; Targets</span>
+            <span class="text-success font-label text-label-sm">Ready</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-text-secondary">3. Actions</span>
+            <span id="state-actions" class="text-secondary font-label text-label-sm">1 Added</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    let step = 1;
+    let tier = 'Elite';
+    const nexts = ['', 'Next: Vitals', 'Next: Actions', 'Next: Review', 'Done'];
+    const langs = ['EN', 'ES', 'FR', 'JP'];
+    let langIdx = 0;
+
+    function cycleLanguage() {
+      langIdx = (langIdx + 1) % langs.length;
+      document.getElementById('lang-code').textContent = langs[langIdx];
+    }
+
+    function goStep(n) {
+      step = Math.max(1, Math.min(4, n));
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('m-step-' + i).classList.toggle('hidden', i !== step);
+        const tab = document.querySelector('[data-m-tab="' + i + '"]');
+        const active = i === step;
+        tab.classList.toggle('bg-surface', active);
+        tab.classList.toggle('border-2', active);
+        tab.classList.toggle('border-primary', active);
+        tab.classList.toggle('bg-surface-dim', !active);
+        tab.classList.toggle('border', !active);
+        tab.classList.toggle('border-border', !active);
+      }
+      document.getElementById('m-prev').disabled = step === 1;
+      document.getElementById('m-next-label').textContent = nexts[step];
+      document.getElementById('m-next').classList.toggle('hidden', step === 4);
+      syncPreview();
+    }
+
+    function stepDelta(d) {
+      goStep(step + d);
+    }
+
+    function setTier(val, btn) {
+      tier = val;
+      document.querySelectorAll('.m-tier-btn').forEach((el) => {
+        el.className = 'm-tier-btn h-full p-md rounded-xl bg-surface border border-border text-left flex flex-col justify-between gap-sm';
+        el.querySelector('span:last-child').textContent = 'Select Tier';
+        el.querySelector('span:last-child').className = 'font-label text-label-sm text-text-secondary';
+      });
+      btn.className = 'm-tier-btn h-full p-md rounded-xl bg-surface border-2 border-primary text-left flex flex-col justify-between gap-sm';
+      btn.querySelector('span:last-child').textContent = 'Selected';
+      btn.querySelector('span:last-child').className = 'font-label text-label-sm text-secondary font-bold';
+      syncPreview();
+    }
+
+    function syncPreview() {
+      document.getElementById('prev-name').textContent = document.getElementById('m-name').value || 'Unnamed';
+      document.getElementById('prev-biome').textContent = document.getElementById('m-biome').value || 'Unknown';
+      document.getElementById('prev-tr').textContent = document.getElementById('m-tr').value || 'TR 01';
+      document.getElementById('prev-tier').textContent = tier;
+      document.getElementById('prev-vit').textContent = document.getElementById('m-vit').value || '0';
+      document.getElementById('prev-guard').textContent = String(document.getElementById('m-guard').value || '0').padStart(2, '0');
+      document.getElementById('prev-eva').textContent = (document.getElementById('m-eva').value || '0') + '%';
+      document.getElementById('prev-strike').textContent = '≤ ' + (document.getElementById('m-strike').value || '0') + '%';
+    }
+
+    function addAction() {
+      const list = document.getElementById('m-action-list');
+      const div = document.createElement('div');
+      div.className = 'p-md rounded-lg bg-surface-dim border border-border grid grid-cols-12 gap-sm';
+      div.innerHTML = `
+        <input type="text" placeholder="Action Name" class="col-span-4 bg-surface border border-border rounded px-sm py-xs text-text-primary text-body-sm" />
+        <input type="text" value="1 AP" class="col-span-2 bg-surface border border-border rounded px-sm py-xs text-secondary text-body-sm text-center" />
+        <input type="text" placeholder="Damage & effect..." class="col-span-6 bg-surface border border-border rounded px-sm py-xs text-text-secondary text-body-sm" />
+      `;
+      list.appendChild(div);
+      document.getElementById('state-actions').textContent = list.children.length + ' Added';
+    }
+  </script>
+
+
+</body></html>

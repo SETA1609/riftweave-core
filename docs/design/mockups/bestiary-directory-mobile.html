@@ -1,0 +1,432 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riftweave — Bestiary &amp; Modal (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0d9488',
+            'primary-hover': '#0faa9c',
+            'on-primary': '#000000',
+            secondary: '#7bd0ff',
+            neutral: '#0b1326',
+            accent: '#475569',
+            surface: '#1e293b',
+            'on-surface': '#f8fafc',
+            'on-surface-variant': '#94a3b8',
+            'surface-dim': '#0f172a',
+            'surface-container': '#334155',
+            background: '#0f172a',
+            'text-primary': '#f8fafc',
+            'text-secondary': '#94a3b8',
+            'text-muted': '#64748b',
+            border: '#334155',
+            outline: '#334155',
+            'border-subtle': '#1e293b',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"JetBrains Mono"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            headline: ['"Space Grotesk"', 'sans-serif'],
+            title: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"JetBrains Mono"', 'sans-serif'],
+            label: ['"JetBrains Mono"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body text-body-sm antialiased">
+  <div class="min-h-[884px] flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Clean Mobile-First Navbar -->
+    <header class="sticky top-0 z-40 w-full bg-neutral border-b border-border">
+      <div class="h-14 px-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <a href="#" class="flex items-center gap-sm shrink-0" aria-label="Riftweave Home">
+            <div class="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined">token</span>
+            </div>
+            <span class="font-headline text-title-lg tracking-wide uppercase text-text-primary">Riftweave</span>
+          </a>
+          <span class="px-sm py-xs rounded-full bg-surface border border-border text-success font-label text-label-sm flex items-center gap-xs shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Session On</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <button type="button" onclick="cycleLanguage()" aria-label="Switch Language" class="min-w-11 min-h-11 px-sm rounded-md flex items-center justify-center gap-xs text-text-secondary hover:text-text-primary hover:bg-surface">
+            <span class="material-symbols-outlined">language</span>
+            <span id="lang-code" class="font-label text-label-sm">EN</span>
+          </button>
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle Theme" class="min-w-11 min-h-11 rounded-md flex items-center justify-center text-text-secondary hover:text-secondary hover:bg-surface">
+            <span class="material-symbols-outlined">light_mode</span>
+          </button>
+          <button id="menu-btn" type="button" onclick="toggleNavMenu()" aria-label="Open Menu" class="min-w-11 min-h-11 rounded-md flex items-center justify-center bg-surface border border-border text-text-primary">
+            <span id="menu-icon" class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden Verbose Menu Drawer -->
+      <div id="nav-drawer" class="hidden border-t border-border bg-surface-dim px-md py-md space-y-sm">
+        <div class="grid grid-cols-2 gap-sm">
+          <a href="#" class="px-sm py-sm rounded-md bg-surface border border-border text-text-primary font-label text-label-sm flex items-center gap-xs">
+            <span class="material-symbols-outlined text-secondary">badge</span>
+            <span>Character Sheet</span>
+          </a>
+          <a href="#" class="px-sm py-sm rounded-md bg-surface border border-border text-text-primary font-label text-label-sm flex items-center gap-xs">
+            <span class="material-symbols-outlined text-secondary">auto_fix_high</span>
+            <span>Spell Matrix</span>
+          </a>
+          <a href="#" class="px-sm py-sm rounded-md bg-surface border border-primary text-secondary font-label text-label-sm flex items-center gap-xs">
+            <span class="material-symbols-outlined">skull</span>
+            <span>Bestiary</span>
+          </a>
+          <a href="#" class="px-sm py-sm rounded-md bg-surface border border-border text-text-primary font-label text-label-sm flex items-center gap-xs">
+            <span class="material-symbols-outlined text-text-secondary">person_add</span>
+            <span>Creator</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bestiary Header + Search & Filter Controls -->
+    <section class="bg-neutral border-b border-border px-md py-md space-y-md">
+      <div class="flex items-center justify-between gap-sm">
+        <div>
+          <span class="font-label text-label-sm uppercase text-secondary block">GM Compendium</span>
+          <h1 class="font-headline text-headline-sm text-text-primary">Bestiary</h1>
+        </div>
+        <a href="../monster-creator-mobile/MonsterCreatorMobile.html" class="px-md py-sm rounded-md bg-primary hover:bg-primary-hover text-on-primary font-headline text-body-sm font-bold flex items-center gap-xs shrink-0">
+          <span class="material-symbols-outlined">add</span>
+          <span>Create Monster</span>
+        </a>
+      </div>
+
+      <div class="relative">
+        <span class="material-symbols-outlined text-text-secondary absolute left-3 top-2.5">search</span>
+        <input id="search-input" type="text" oninput="filterMonsters()" placeholder="Search name or biome..." class="w-full bg-surface-dim border border-border focus:border-primary rounded-md pl-10 pr-sm py-sm text-text-primary font-body text-body-sm">
+      </div>
+
+      <div class="flex items-center gap-xs overflow-x-auto">
+        <button type="button" onclick="setTier(&#39;ALL&#39;, this)" class="tier-chip px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm font-bold shrink-0">All (5)</button>
+        <button type="button" onclick="setTier(&#39;Apex Boss&#39;, this)" class="tier-chip px-sm py-xs rounded-full bg-surface border border-border text-text-secondary font-label text-label-sm shrink-0">Apex Boss</button>
+        <button type="button" onclick="setTier(&#39;Elite&#39;, this)" class="tier-chip px-sm py-xs rounded-full bg-surface border border-border text-text-secondary font-label text-label-sm shrink-0">Elite</button>
+        <button type="button" onclick="setTier(&#39;Minion&#39;, this)" class="tier-chip px-sm py-xs rounded-full bg-surface border border-border text-text-secondary font-label text-label-sm shrink-0">Minion</button>
+      </div>
+    </section>
+
+    <!-- Monster List -->
+    <main id="monster-list" class="flex-1 px-md py-md space-y-sm">
+      <!-- Populated by JS -->
+    </main>
+  </div>
+
+  <!-- Monster Stat Block Modal (Mobile Bottom/Full Sheet) -->
+  <div id="monster-modal" class="hidden fixed inset-0 z-50 bg-neutral/85 flex items-end justify-center p-sm">
+    <div class="w-full max-w-md bg-surface border border-border rounded-xl overflow-hidden shadow-xl max-h-[795px] flex flex-col" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="px-md py-md bg-surface-dim border-b border-border flex items-start justify-between gap-sm">
+        <div class="space-y-xs min-w-0">
+          <div class="flex items-center gap-xs">
+            <span id="modal-tier" class="px-sm py-xs rounded bg-error text-on-primary font-label text-label-sm font-bold">Apex Boss</span>
+            <span id="modal-threat" class="font-label text-label-sm text-secondary">TR 09</span>
+          </div>
+          <h2 id="modal-name" class="font-headline text-headline-sm text-text-primary">Kragspire Void-Stalker</h2>
+          <p id="modal-biome" class="text-body-sm text-text-secondary">Aberration • Kragspire Rift</p>
+        </div>
+        <button type="button" onclick="closeModal()" aria-label="Close Modal" class="min-w-11 min-h-11 rounded-md bg-surface border border-border text-text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-md space-y-md overflow-y-auto">
+        <!-- Core Vitals -->
+        <div class="grid grid-cols-4 gap-xs text-center">
+          <div class="bg-surface-dim border border-border rounded-md p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">VIT</span>
+            <span id="modal-vit" class="font-headline text-title-lg text-error tabular-nums">148</span>
+          </div>
+          <div class="bg-surface-dim border border-border rounded-md p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">GUARD</span>
+            <span id="modal-guard" class="font-headline text-title-lg text-secondary tabular-nums">03</span>
+          </div>
+          <div class="bg-surface-dim border border-border rounded-md p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">EVA</span>
+            <span id="modal-eva" class="font-headline text-title-lg text-text-primary tabular-nums">58%</span>
+          </div>
+          <div class="bg-surface-dim border border-border rounded-md p-sm">
+            <span class="block font-label text-label-sm text-text-secondary">AP</span>
+            <span id="modal-ap" class="font-headline text-title-lg text-success tabular-nums">04</span>
+          </div>
+        </div>
+
+        <!-- d100 Targets -->
+        <div class="bg-surface-dim border border-border rounded-lg p-md space-y-xs">
+          <span class="block font-label text-label-sm uppercase text-secondary">d100 Combat Targets</span>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-text-secondary">Primary Strike</span>
+            <span id="modal-strike" class="font-label text-text-primary tabular-nums">≤ 78%</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-text-secondary">Rift Save</span>
+            <span id="modal-save" class="font-label text-text-primary tabular-nums">≤ 64%</span>
+          </div>
+        </div>
+
+        <!-- Actions & Abilities -->
+        <div class="space-y-sm">
+          <span class="block font-label text-label-sm uppercase text-text-secondary">Actions &amp; Traits</span>
+          <div id="modal-actions" class="space-y-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-md bg-surface-dim border-t border-border flex items-center gap-xs">
+        <a href="../5c6680aa25044129b4eb3ea685f54e96/index.html" class="flex-1 py-sm px-sm rounded-md bg-primary hover:bg-primary-hover text-on-primary font-headline text-body-sm font-bold flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined">open_in_new</span>
+          <span>Monster Page</span>
+        </a>
+        <button type="button" class="py-sm px-sm rounded-md bg-surface border border-border text-text-primary font-label text-label-sm flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined">swords</span>
+          <span>Encounter</span>
+        </button>
+        <button type="button" class="py-sm px-sm rounded-md bg-surface border border-border text-text-primary font-label text-label-sm flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined">download</span>
+          <span>Export</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const monsters = [
+      {
+        id: 'void-stalker',
+        name: 'Kragspire Void-Stalker',
+        tier: 'Apex Boss',
+        threat: 'TR 09',
+        biome: 'Aberration • Kragspire Rift',
+        vit: 148,
+        guard: '03',
+        eva: '58%',
+        ap: '04',
+        strike: '≤ 78%',
+        save: '≤ 64%',
+        actions: [
+          { name: 'Rift Rend (2 AP)', desc: '18 Void dmg + Bleed (2 turns). Ignores 1 Guard.' },
+          { name: 'Phase Blink (1 AP)', desc: 'Teleports 15m to any shadowed tile without provoking.' },
+          { name: 'Phase II: Veil Collapse', desc: 'Triggers at 50% VIT: emits 12m Silence pulse.' }
+        ]
+      },
+      {
+        id: 'veil-sentinel',
+        name: 'Veil-Woven Sentinel',
+        tier: 'Elite',
+        threat: 'TR 05',
+        biome: 'Construct • Shattered Bastion',
+        vit: 76,
+        guard: '04',
+        eva: '34%',
+        ap: '03',
+        strike: '≤ 66%',
+        save: '≤ 72%',
+        actions: [
+          { name: 'Halberd Sweep (2 AP)', desc: '14 Kinetic dmg in a 3m arc.' },
+          { name: 'Aegis Ward (1 AP)', desc: 'Grants +2 Guard to self and adjacent allies.' }
+        ]
+      },
+      {
+        id: 'aether-husk',
+        name: 'Aetherial Husk',
+        tier: 'Minion',
+        threat: 'TR 02',
+        biome: 'Undead • Ash-Canal',
+        vit: 28,
+        guard: '01',
+        eva: '42%',
+        ap: '02',
+        strike: '≤ 52%',
+        save: '≤ 40%',
+        actions: [
+          { name: 'Cinder Claw (1 AP)', desc: '7 Thermal dmg + 5% Toxicity buildup.' }
+        ]
+      },
+      {
+        id: 'cinder-leviathan',
+        name: 'Cinder-Maw Leviathan',
+        tier: 'Apex Boss',
+        threat: 'TR 11',
+        biome: 'Beast • Magma Trench',
+        vit: 210,
+        guard: '05',
+        eva: '28%',
+        ap: '04',
+        strike: '≤ 82%',
+        save: '≤ 70%',
+        actions: [
+          { name: 'Molten Geyser (3 AP)', desc: '24 Fire dmg in 6m cone; leaves burning ground.' },
+          { name: 'Carapace Slam (2 AP)', desc: '16 Bludgeoning dmg + Knockdown.' }
+        ]
+      },
+      {
+        id: 'echo-hound',
+        name: 'Echo-Shard Hound',
+        tier: 'Minion',
+        threat: 'TR 03',
+        biome: 'Elemental • Echo Sector 4',
+        vit: 34,
+        guard: '01',
+        eva: '64%',
+        ap: '03',
+        strike: '≤ 60%',
+        save: '≤ 48%',
+        actions: [
+          { name: 'Pack Pounce (2 AP)', desc: '10 Piercing dmg; +15% crit if ally is adjacent.' }
+        ]
+      }
+    ];
+
+    let activeTier = 'ALL';
+    const langs = ['EN', 'ES', 'FR', 'JP'];
+    let langIdx = 0;
+
+    function renderList() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase();
+      const container = document.getElementById('monster-list');
+      const filtered = monsters.filter((m) => {
+        const tierOk = activeTier === 'ALL' || m.tier === activeTier;
+        const textOk = m.name.toLowerCase().includes(q) || m.biome.toLowerCase().includes(q);
+        return tierOk && textOk;
+      });
+
+      container.innerHTML = filtered.map((m) => {
+        const badgeClass = m.tier === 'Apex Boss'
+          ? 'bg-error text-on-primary'
+          : m.tier === 'Elite'
+            ? 'bg-primary text-on-primary'
+            : 'bg-surface-container text-text-primary';
+        return `
+          <button type="button" onclick="openModal('${m.id}')" class="w-full p-md rounded-lg bg-surface border border-border hover:border-primary text-left flex items-center justify-between gap-sm transition-colors">
+            <div class="min-w-0 space-y-xs">
+              <div class="flex items-center gap-xs">
+                <span class="px-sm py-xs rounded font-label text-label-sm font-bold ${badgeClass}">${m.tier}</span>
+                <span class="font-label text-label-sm text-secondary">${m.threat}</span>
+              </div>
+              <div class="font-headline text-title-lg text-text-primary truncate">${m.name}</div>
+              <div class="text-body-sm text-text-secondary truncate">${m.biome}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-xs">
+              <div class="font-label text-body-sm text-text-primary tabular-nums font-bold">VIT ${m.vit}</div>
+              <div class="font-label text-label-sm text-secondary tabular-nums">GRD ${m.guard}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setTier(tier, btn) {
+      activeTier = tier;
+      document.querySelectorAll('.tier-chip').forEach((el) => {
+        el.className = 'tier-chip px-sm py-xs rounded-full bg-surface border border-border text-text-secondary font-label text-label-sm shrink-0';
+      });
+      btn.className = 'tier-chip px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm font-bold shrink-0';
+      renderList();
+    }
+
+    function filterMonsters() {
+      renderList();
+    }
+
+    function openModal(id) {
+      const m = monsters.find((x) => x.id === id);
+      if (!m) return;
+      document.getElementById('modal-tier').textContent = m.tier;
+      document.getElementById('modal-threat').textContent = m.threat;
+      document.getElementById('modal-name').textContent = m.name;
+      document.getElementById('modal-biome').textContent = m.biome;
+      document.getElementById('modal-vit').textContent = m.vit;
+      document.getElementById('modal-guard').textContent = m.guard;
+      document.getElementById('modal-eva').textContent = m.eva;
+      document.getElementById('modal-ap').textContent = m.ap;
+      document.getElementById('modal-strike').textContent = m.strike;
+      document.getElementById('modal-save').textContent = m.save;
+      document.getElementById('modal-actions').innerHTML = m.actions.map((a) => `
+        <div class="p-sm rounded-md bg-surface-dim border border-border space-y-xs">
+          <div class="font-headline text-body-sm text-secondary font-semibold">${a.name}</div>
+          <p class="text-body-sm text-text-secondary">${a.desc}</p>
+        </div>
+      `).join('');
+      document.getElementById('monster-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('monster-modal').classList.add('hidden');
+    }
+
+    function toggleNavMenu() {
+      const drawer = document.getElementById('nav-drawer');
+      const icon = document.getElementById('menu-icon');
+      const open = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !open);
+      icon.textContent = open ? 'close' : 'menu';
+    }
+
+    function cycleLanguage() {
+      langIdx = (langIdx + 1) % langs.length;
+      document.getElementById('lang-code').textContent = langs[langIdx];
+    }
+
+    renderList();
+  </script>
+
+
+</body></html>

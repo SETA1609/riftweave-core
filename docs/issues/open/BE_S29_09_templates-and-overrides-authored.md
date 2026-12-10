@@ -1,0 +1,14 @@
+#### BE_S29_09_templates-and-overrides-authored Character templates and overrides of core rows, made, checked, saved, and exported (backend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S29_07_homebrew-author-and-module-files, GD_S20_05_character-template-model
+- Modified: 2026-12-10
+- Do: Owner request, 2026-12-10: a user makes their own **character templates** and **overrides** of core rows, in the web app and through the commands, saves and exports them, and later bundles them into a module (BE_S29_07).
+  - **Templates:** `author` takes the kind `template`, a row of `character_templates` (docs/core/templates.md: a slot, and what it adds to attributes, skills, pools, and perks), checked as validate.py checks a core row, with the message naming the field. A checked template can be taken on by a character (BE_S20_08) before it is in a module [A].
+  - **Overrides:** a user starts from a core row of any kind `author` knows (spell, item, perk, race, background, template, monster), changes it, and keeps it as an override of that key: the row is checked as the kind's core row is, and marked as overriding its core key (docs/core/overrides.md: a module overrides a core row only by listing its key in `overrides`). The answer shows what differs from the core row [A].
+  - **Saving and export:** each template or override is a file of its kind (docs/backend/files.md), saved in the user's homebrew collection and exported and imported alone, like a spell or a monster.
+  - **In a module:** BE_S29_07's `author export` takes templates and overrides beside the other kinds, and writes each override's key into the manifest's `overrides`, so the module loads under the override rule.
+- Keys: `author` kinds `template` and the override mark; file kinds `template` and `override` [A]
+- Files: ~12 (backend/contract/author.json, file.json, backend/core/author.go and its test, ruleset/scripts/author_reference.py, ruleset/tests/vectors/author.json, ruleset/tests/fixtures/files/, docs/backend/authoring.md, docs/backend/files.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
+- See: docs/core/templates.md, docs/core/overrides.md, docs/backend/authoring.md, docs/issues/open/BE_S29_07_homebrew-author-and-module-files.md
+- Done when: vectors check a valid and a refused template, and an override of a core spell and a core perk with its difference shown; a module of a template and an override exports, imports, and loads with the override winning over the core row, in Python and Go.

@@ -20,5 +20,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S20_07_werebeast-templates` | GD | Werebeast templates: werewolf, werebear, and others | — | GD_S20_05_character-template-model |
 | `BE_S20_08_templates-on-a-character-cli` | BE | Take on and remove a template on a saved character (backend) | — | GD_S20_05_character-template-model |
 | `FE_S20_09_templates-on-the-sheet-page` | FE | A character's templates on the sheet in the app (frontend) | — | BE_S20_08_templates-on-a-character-cli |
+| `GD_S20_11_monster-balance-guideline` | GD | A guideline that says whether a custom monster is balanced, never a limit | — | GD_S20_02_custom-monster-rules |
 
 **Done when:** every issue above is done; a GM saves a custom monster built past a player's caps and its stat block matches `monster_sheet`; a character takes on the lich and a werewolf template and drops one again, and its sheet matches the `derived` vectors each time.
