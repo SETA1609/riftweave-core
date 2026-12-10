@@ -2108,6 +2108,77 @@ def run_overwatch(vector):
     return result
 
 
+# The build command (BE_S07_05, docs/backend/builds.md): list the suggested builds with their problems,
+# and make a character from one at a level by a creation draft and a replay of its level-ups.
+BUILD_OPERATION_LIST, BUILD_OPERATION_APPLY = "list", "apply"
+BUILD_FROM_CORE, BUILD_FROM_CUSTOM = "core", "custom"
+BUILD_PAGE_DIRECTORY = "docs/modules/builds/"
+BUILD_PATH_PAGES = {"melee": "melee.md", "magic": "magic.md", "ranged": "ranged.md", "hybrid": "hybrids.md"}
+# The creation steps a build's own draft answers for; the others (name, race, ...) are the player's.
+BUILD_CREATION_STEPS = ("creation_perks", "attributes", "tag_skills")
+TARGET_SKILL_POINT_POOL, TARGET_STARTING_SKILL_POINTS = "skill_point_pool", "starting_skill_points"
+BUILD_ROLLS = ("luck_roll", "hp_roll", "mp_roll", "sp_roll")
+NOT_IMPLEMENTED = "not implemented"
+
+
+def build_page(build):
+    """A core build's page and the anchor of its label's heading: docs/modules/builds/melee.md#shield-bearer."""
+    raise NotImplementedError(NOT_IMPLEMENTED)
+
+
+def build_draft(build, given=None):
+    """The player's draft (given, or none) with the build's points (each attribute minus
+    attribute_start), its creation_perks, and its tag_skills followed by the draft's; perks are the
+    draft's starting perks, [] when none."""
+    raise NotImplementedError(NOT_IMPLEMENTED)
+
+
+def build_held_modifiers(perks):
+    """The modifiers of every held feature ({key: rank}) at its rank, by key in sorted order."""
+    raise NotImplementedError(NOT_IMPLEMENTED)
+
+
+def spend_priorities(build, skills, tags, points):
+    """Spend points along skill_priorities in order, each skill up to min(to, skill_cap) at the tag or
+    normal cost; skills changes in place. Returns the points left."""
+    raise NotImplementedError(NOT_IMPLEMENTED)
+
+
+def replay_build(build, state, level, rolls):
+    """Play start_level to level on state (attributes, skills, tags, perks, growth, carried, level),
+    committing a level only when it is reached. Returns {level, message} for the first level it
+    cannot reach, or None."""
+    raise NotImplementedError(NOT_IMPLEMENTED)
+
+
+def check_build(build):
+    """A build's problems ({level, message}): the build creation steps a draft of it fails, at level 1;
+    else the first level a replay to max_level cannot reach with no race, no background, every roll 0."""
+    raise NotImplementedError(NOT_IMPLEMENTED)
+
+
+def list_builds(vector):
+    """{builds: [{build, from, page (core only), problems}]}: core builds in data order, then
+    vector["custom"], filtered by path and sub_path."""
+    return {"error": NOT_IMPLEMENTED}
+
+
+def apply_build(vector):
+    """{name, actor (with build_key), unspent_points, stopped}: vector["draft"] finished with the build's
+    points, creation perks, and tag skills, then replayed to vector["level"] (start_level when left out)."""
+    return {"error": NOT_IMPLEMENTED}
+
+
+BUILD_OPERATIONS = {BUILD_OPERATION_LIST: list_builds, BUILD_OPERATION_APPLY: apply_build}
+
+
+def run_build(vector):
+    run = BUILD_OPERATIONS.get(vector.get("operation"))
+    if run is None:
+        return {"error": f'build operation "{vector.get("operation")}" is not defined'}
+    return run(vector)
+
+
 RUNNERS = {
     "encounter": run_encounter,
     "overwatch": run_overwatch,
@@ -2135,6 +2206,7 @@ RUNNERS = {
     "share": run_share,
     "command_summons": run_command_summons,
     "creation": run_creation,
+    "build": run_build,
 }
 
 

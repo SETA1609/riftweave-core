@@ -394,8 +394,8 @@ type storedParts struct {
 	tags       []string
 }
 
-// unmetText is how one unmet prerequisite of a starting perk reads in a message.
-func unmetText(item progression.Unmet) string {
+// UnmetText is how one unmet prerequisite of a perk reads in a message (creation, build).
+func UnmetText(item progression.Unmet) string {
 	switch item.Needs {
 	case progression.NeedsRank:
 		return fmt.Sprintf("at most rank %d", *item.Maximum)
@@ -690,7 +690,7 @@ func startingPerks(ruleset *data.Ruleset, refs []string, most int64, sheet *acto
 		if !taken {
 			var texts []string = make([]string, 0, len(failed))
 			for _, item := range failed {
-				texts = append(texts, unmetText(item))
+				texts = append(texts, UnmetText(item))
 			}
 			*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("perk %q is not met: %s", "core:"+CategoryFeature+"/"+key, strings.Join(texts, ", "))})
 			continue

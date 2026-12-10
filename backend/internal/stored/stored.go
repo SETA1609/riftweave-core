@@ -76,6 +76,8 @@ type Actor struct {
 	// Templates are the character templates held, and how each came (docs/core/templates.md);
 	// left out when none.
 	Templates []HeldTemplate `json:"templates,omitempty"`
+	// BuildKey is the suggested build the character was made from (BE_S07_05); left out when none.
+	BuildKey string `json:"build_key,omitempty"`
 }
 
 // HeldTemplate is a held character template: its ref, and how it came (granted or outside_rules).

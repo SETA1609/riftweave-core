@@ -4,7 +4,7 @@
   "description": "The file both apps trade (APP-30, docs/backend/files.md): one envelope around exactly what the command contract already returns. Both apps write it with keys sorted, a two-space indent, and a final newline. The settings file keeps its own format, which already names its kind (settings.schema.json).",
   "type": "object",
   "properties": {
-    "riftweave": { "enum": ["character", "session", "spell", "monster"], "description": "What the data is." },
+    "riftweave": { "enum": ["character", "session", "spell", "monster", "build"], "description": "What the data is." },
     "rules_version": { "type": "string", "description": "The rules the file was made with (core.RulesVersion). Another version warns, and the file still opens when its data validates." },
     "modules": {
       "type": "array",
@@ -20,7 +20,7 @@
       }
     },
     "character": { "$ref": "common.json#/definitions/character", "description": "With a character: its sync fields (BE_S07_03, docs/backend/files.md#the-character-list). A character file without them imports as a new character." },
-    "data": { "description": "A stored actor (character), a session (session), a spell row as spells/core.json holds it (spell), or a monster row as monsters/core.json holds it (monster)." }
+    "data": { "description": "A stored actor (character), a session (session), a spell row as spells/core.json holds it (spell), a monster row as monsters/core.json holds it (monster), or a build row as builds/core.json holds it (build), which the build command checks." }
   },
   "required": ["riftweave", "rules_version", "modules", "data"],
   "additionalProperties": false,
@@ -29,6 +29,7 @@
     { "if": { "properties": { "riftweave": { "not": { "const": "character" } } } }, "then": { "not": { "required": ["character"] } } },
     { "if": { "properties": { "riftweave": { "const": "session" } } }, "then": { "properties": { "data": { "$ref": "common.json#/definitions/session" } } } },
     { "if": { "properties": { "riftweave": { "const": "spell" } } }, "then": { "properties": { "data": { "$ref": "../../ruleset/schemas/spell.schema.json#/definitions/spell" } } } },
-    { "if": { "properties": { "riftweave": { "const": "monster" } } }, "then": { "properties": { "data": { "anyOf": [{ "$ref": "../../ruleset/schemas/monster.schema.json#/definitions/monster" }, { "$ref": "../../ruleset/schemas/monster.schema.json#/definitions/monsterWithBase" }] } } } }
+    { "if": { "properties": { "riftweave": { "const": "monster" } } }, "then": { "properties": { "data": { "anyOf": [{ "$ref": "../../ruleset/schemas/monster.schema.json#/definitions/monster" }, { "$ref": "../../ruleset/schemas/monster.schema.json#/definitions/monsterWithBase" }] } } } },
+    { "if": { "properties": { "riftweave": { "const": "build" } } }, "then": { "properties": { "data": { "$ref": "../../ruleset/schemas/build.schema.json#/definitions/build" } } } }
   ]
 }
