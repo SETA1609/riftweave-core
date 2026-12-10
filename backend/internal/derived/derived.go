@@ -393,7 +393,7 @@ func RunMonsterSheet(ruleset *data.Ruleset, input MonsterSheetInput) (map[string
 			if row.Level != nil {
 				level = *row.Level
 			}
-			start = min(ruleset.Progression.SkillCap, start+growth.PerLevel*(level-1))
+			start = min(ruleset.Progression.SkillCap, start+growth.PerLevel*level)
 		}
 		value, err := modifier.Value(start, modifier.Target(perks, key), ruleset.Origins, 0, nil)
 		if err != nil {

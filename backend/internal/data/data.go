@@ -277,7 +277,7 @@ type Progression struct {
 	SkillGroupCost struct {
 		MembersPerStep int64 `json:"members_per_step"`
 	} `json:"skill_group_cost"`
-	// MonsterSkillGrowth is what a monster's unwritten fighting skills gain per level above 1
+	// MonsterSkillGrowth is what a monster's unwritten fighting skills gain per level, the first included
 	// (docs/core/actor-sheet.md).
 	MonsterSkillGrowth struct {
 		PerLevel   int64    `json:"per_level"`

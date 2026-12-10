@@ -1784,7 +1784,7 @@ def run_monster_sheet(vector):
         elif key in rows:
             start = evaluate_formula(progression["skill_start"], {}, {"attribute": attributes.get(rows[key]["associated_ability"], 0)})
             if rows[key]["category"] in growth["categories"]:
-                start = min(progression["skill_cap"], start + growth["per_level"] * (level - 1))
+                start = min(progression["skill_cap"], start + growth["per_level"] * level)
             skills[key] = start
         if key in skills:
             skills[key] = apply_modifiers(skills[key], [m for m in perk_modifiers if m["target"] == key])
