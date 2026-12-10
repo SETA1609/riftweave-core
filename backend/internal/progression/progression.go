@@ -36,6 +36,9 @@ type Input struct {
 	Key   *string          `json:"key"`
 	Perks map[string]int64 `json:"perks"`
 	Perk  *string          `json:"perk"`
+	// Tags and Keys are for options: the tag skills answered back, and the perks to check (every perk when none).
+	Tags []string `json:"tags"`
+	Keys []string `json:"keys"`
 }
 
 // unmet is one requirement of a perk that fails.
@@ -111,23 +114,7 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 	var rules *data.Progression = &ruleset.Progression
 	switch input.Operation {
 	case "xp":
-		if err := requireField(input.Operation, "level", input.Level != nil); err != nil {
-			return nil, err
-		}
-		total, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level})
-		if err != nil {
-			return nil, err
-		}
-		var result experienceResult = experienceResult{Total: total}
-		if *input.Level > rules.StartLevel {
-			previousTotal, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level - 1})
-			if err != nil {
-				return nil, err
-			}
-			var step int64 = total - previousTotal
-			result.Step = &step
-		}
-		return result, nil
+		return experienceFor(input, rules)
 	case "level":
 		if err := requireField(input.Operation, "xp", input.Experience != nil); err != nil {
 			return nil, err
@@ -216,6 +203,8 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 			return nil, err
 		}
 		return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
+	case operationOptions:
+		return perkOptions(ruleset, input)
 	}
 	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation}
 }
@@ -294,7 +283,7 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 	if !exists {
 		return perkResult{}, &data.NotDefinedError{Kind: "perk", Key: key}
 	}
-	if feature.Type != "perk" {
+	if feature.Type != featurePerk {
 		return perkResult{}, fmt.Errorf("feature %q is not a perk", key)
 	}
 	var ranks int64 = feature.Ranks
@@ -431,4 +420,70 @@ func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
 		}
 	}
 	return true
+}
+
+// The options operation, and the feature type of a perk.
+const (
+	operationOptions = "options"
+	featurePerk      = "perk"
+)
+
+// optionsResult is what a character can take at a level up (docs/core/progression.md#what-is-open):
+// the unspent skill points and tag skills given, and each perk as takePerk words it.
+type optionsResult struct {
+	SkillPoints int64        `json:"skill_points"`
+	TagSkills   []string     `json:"tag_skills"`
+	Options     []perkResult `json:"options"`
+}
+
+// perkOptions checks the keys given, else every perk in data order, against the sheet. A creation
+// draft is the same call at level 1. It answers as kernel_reference.perk_options does.
+func perkOptions(ruleset *data.Ruleset, input Input) (optionsResult, error) {
+	if err := requireField(input.Operation, "actor", input.Actor != nil); err != nil {
+		return optionsResult{}, err
+	}
+	var keys []string = input.Keys
+	if keys == nil {
+		for _, feature := range ruleset.Features.Rows() {
+			if feature.Type == featurePerk {
+				keys = append(keys, feature.Key)
+			}
+		}
+	}
+	var result optionsResult = optionsResult{TagSkills: []string{}, Options: make([]perkResult, 0, len(keys))}
+	if input.Points != nil {
+		result.SkillPoints = *input.Points
+	}
+	if input.Tags != nil {
+		result.TagSkills = input.Tags
+	}
+	for _, key := range keys {
+		checked, err := takePerk(ruleset, input.Actor, input.Perks, key)
+		if err != nil {
+			return optionsResult{}, err
+		}
+		result.Options = append(result.Options, checked)
+	}
+	return result, nil
+}
+
+// experienceFor is the `xp` operation: the experience to reach a level, and the step from the one before.
+func experienceFor(input Input, rules *data.Progression) (any, error) {
+	if err := requireField(input.Operation, "level", input.Level != nil); err != nil {
+		return nil, err
+	}
+	total, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level})
+	if err != nil {
+		return nil, err
+	}
+	var result experienceResult = experienceResult{Total: total}
+	if *input.Level > rules.StartLevel {
+		previousTotal, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level - 1})
+		if err != nil {
+			return nil, err
+		}
+		var step int64 = total - previousTotal
+		result.Step = &step
+	}
+	return result, nil
 }

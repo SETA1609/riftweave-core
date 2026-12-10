@@ -1,0 +1,13 @@
+#### GD_S01_09_evasion-quarter-band The evasion band is a quarter of the Evasion skill
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-10
+- Do: Owner decision, 2026-12-10: `evasion_rate` becomes the Evasion skill divided by 4 (today 2, `combat/pipeline.json`). Why, from the QA_S01_05 review ([docs/playtests/level-one-review.md](../../playtests/level-one-review.md)):
+  - **Level 1:** the band comes off the attacker's whole skill. With skills of 25 to 40 on both sides, half of a 30 Evasion cancels half of an attack; with GD_S01_08 alone, weapon builds fall to 12 to 23 percent to hit.
+  - **Endgame:** skills cap at 100, so with half the skill a defender with 100 Evasion in the dodge stance (band × 2) is hit only by crits, by any attacker, at any level. A quarter keeps 100 Evasion the best defense in the game without immunity: a maxed attacker hits a maxed dodger 50 percent in the stance, 30 with Unarmored Grace tier 4, 20 with Low Guard as well.
+  - The dodge stance, Unarmored Grace, Crossed Guard, and the guard stances keep their values; the decision records the endgame table.
+- Keys: `evasion_rate` (its literal)
+- Files: ~6 (docs/core/combat.md, ruleset/data/combat/pipeline.json, ruleset/tests/vectors/combat.json, docs/core/vectors.md, docs/modules/combat.md, docs/decisions/GD_S01_09_evasion-quarter-band.md)
+- See: docs/playtests/level-one-review.md, docs/core/formula-trees.md, docs/issues/open/GD_S01_04_skill-damage-pacing.md
+- Done when: `evasion_rate` divides by 4, the combat vectors that read the band are updated and pass in Python and Go, and the decision holds the endgame table.

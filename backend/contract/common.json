@@ -77,6 +77,8 @@
     "ref": { "$ref": "../../ruleset/schemas/schema.json#/definitions/namespacedRef" },
     "phase": { "$ref": "../../ruleset/schemas/schema.json#/definitions/phase" },
     "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+    "condition_duration": { "enum": ["turns", "uses", "while_equipped", "while_applied", "permanent"] },
+    "held_conditions": { "type": "object", "description": "What each held condition lasts: its duration type and, for turns and uses, the count left. A condition with none recorded is permanent (docs/core/rest.md#how-long-a-condition-lasts).", "additionalProperties": { "type": "object", "properties": { "duration": { "$ref": "#/definitions/condition_duration" }, "count": { "type": "integer", "minimum": 1 } }, "required": ["duration"], "additionalProperties": false }, "propertyNames": { "pattern": "^[a-z_][a-z0-9_]*$" } },
     "d100": { "type": "integer", "minimum": 1, "maximum": 100 },
     "tags": { "type": "array", "items": { "type": "string", "enum": ["crit", "fumble"] } }
   }

@@ -16,7 +16,15 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S01_04_skill-damage-pacing` | GD | Skill and damage pacing over thirty levels | M5-50 | QA_S01_02_alpha-playtest-human-cli |
 | `QA_S01_05_level-one-opening-fight` | QA | A level 1 recommended character fights a level 1 mob: a caster, a melee build, and a ranged build | — | — |
 | `PO_S01_06_file-level-one-fight-issue` | PO | File the level 1 opening fight issue | — | — |
+| `QA_S01_07_driver-plays-the-rules` | QA | Make the level 1 driver play the rules, and rerun it | — | — |
+| `GD_S01_08_monster-level-one-pool` | GD | Count a level 1 monster's creation pool | — | — |
+| `GD_S01_09_evasion-quarter-band` | GD | The evasion band is a quarter of the Evasion skill | — | — |
+| `GD_S01_10_background-trained-skill` | GD | Every background trains one fighting skill, and so does every monster | — | GD_S01_08_monster-level-one-pool |
+| `BE_S01_11_trained-skill-creation-command` | BE | Take the trained skill in the creation command (backend) | — | GD_S01_10_background-trained-skill |
+| `FE_S01_12_trained-skill-creation-step` | FE | Pick the trained skill on the background step (frontend) | — | BE_S01_11_trained-skill-creation-command |
+| `GD_S01_13_level-one-damage-and-cost` | GD | Make level 1 mobs dangerous and price level 1 spells | — | QA_S01_07_driver-plays-the-rules, GD_S01_08_monster-level-one-pool, GD_S01_09_evasion-quarter-band, GD_S01_10_background-trained-skill |
+| `QA_S01_14_level-one-agent-human-pass` | QA | Play the level 1 fight as an agent through MCP and as a person in the app | — | GD_S01_13_level-one-damage-and-cost, FE_S01_12_trained-skill-creation-step, FE_S08_16_action-menu-page, FE_S29_06_encounter-builder-page |
 
 **GitHub:** story [#259](https://github.com/SETA1609/riftweave-core/issues/259); tasks [`PO_S01_01_licensing-audit-tag-v1` #278](https://github.com/SETA1609/riftweave-core/issues/278), [`QA_S01_02_alpha-playtest-human-cli` #279](https://github.com/SETA1609/riftweave-core/issues/279), [`GD_S01_03_perk-throughput-veto` #280](https://github.com/SETA1609/riftweave-core/issues/280), [`GD_S01_04_skill-damage-pacing` #281](https://github.com/SETA1609/riftweave-core/issues/281).
 
-**Done when:** every issue above is done, and the alpha playtest is logged, the perk throughput and pacing checks pass, the licence audit is done, and `v1.0.0` is tagged.
+**Done when:** every issue above is done, and the alpha playtest is logged, the perk throughput and pacing checks pass, the licence audit is done, a level 1 character passes the opening fight band in the driver, through MCP, and in the app, and `v1.0.0` is tagged.

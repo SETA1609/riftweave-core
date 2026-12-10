@@ -57,6 +57,8 @@ classDiagram
     class error {
         string error
     }
+    class held_conditions {
+    }
     class held_template {
         enum how
         string template
@@ -466,13 +468,18 @@ classDiagram
         object base
         object conditions
         List~object~ events
+        held_conditions held
         modifiers modifiers
     }
     class conditions_result {
         object conditions
         List~string~ flags
+        held_conditions held
         object values
     }
+    class held_conditions
+    conditions_input --> held_conditions : held
+    conditions_result --> held_conditions : held
 ```
 
 ## consume
@@ -816,7 +823,7 @@ classDiagram
 
 ## progression
 
-XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, and checking a creation point-buy.
+XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.
 
 ```mermaid
 classDiagram
@@ -826,6 +833,7 @@ classDiagram
         object groups
         integer hp_roll
         key key
+        List~key~ keys
         integer level
         integer luck_roll
         integer mp_roll
@@ -837,12 +845,14 @@ classDiagram
         integer skill
         integer sp_roll
         boolean tagged
+        List~key~ tags
         integer xp
     }
     class progression_result {
         object gain
         integer left
         integer level
+        List~object~ options
         string perk
         integer perks
         integer rank
@@ -850,6 +860,7 @@ classDiagram
         enum read_from
         integer skill_points
         integer spent
+        List~string~ tag_skills
         boolean taken
         List~object~ unmet
         integer value
@@ -892,6 +903,7 @@ classDiagram
         actor actor
         List~object~ conditions
         object current
+        held_conditions held
         object max
         key meal
         modifiers modifiers
@@ -901,6 +913,7 @@ classDiagram
     class rest_result {
         integer ap
         List~key~ conditions
+        held_conditions held
         integer hp
         integer mp
         List~key~ refused
@@ -909,7 +922,10 @@ classDiagram
         integer toxicity
     }
     class actor
+    class held_conditions
     rest_input --> actor : actor
+    rest_input --> held_conditions : held
+    rest_result --> held_conditions : held
 ```
 
 ## session

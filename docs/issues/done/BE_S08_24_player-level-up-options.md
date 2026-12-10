@@ -1,5 +1,6 @@
 #### BE_S08_24_player-level-up-options What a character can take at a level up (backend)
-- Status: todo
+- Status: done
+- Merged: #594, 2026-12-10
 - Priority: low
 - Needs: APP-27, APP-30
 - Was: split from BE_S08_01_player-session-cli (APP-31)

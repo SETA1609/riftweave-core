@@ -1,11 +1,7 @@
-/* One column on a phone; status and equipment beside the actions from a tablet up. */
-:host { display: grid; gap: var(--space-3); }
+/* One column on a phone; the panels fill equal columns from a tablet up (rw-panel-grid). */
+:host { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .pools { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-3); }
-.panes, .pane { display: grid; gap: var(--space-3); align-content: start; }
 .equipped { margin: 0; padding: 0; list-style: none; }
 .hint { color: var(--muted); }
 .btn { min-height: 44px; }
-@media (min-width: 768px) {
-  .panes { grid-template-columns: 5fr 7fr; }
-}
 .changes { margin: 0; padding: 0; list-style: none; }

@@ -13,6 +13,7 @@ import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import rules from '../../../../ruleset/data/rest/core.json';
+import { PanelGrid } from '../ui/panel-grid';
 import { ConditionsPanel } from './conditions-panel';
 import { Spellbook } from './spellbook';
 import de from './locales/de.json';
@@ -61,7 +62,7 @@ export function consumeStep(item: string, turns: number): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PanelGrid, PoolBar, ConditionsPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
