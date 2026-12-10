@@ -1,5 +1,6 @@
 #### BE_S08_30_unpend-modifier-targets-in-vectors The modifier targets the perk-list vector applies are no longer pending, and the contract diagram has the game log
-- Status: review
+- Status: done
+- Merged: #602, 2026-12-10
 - Priority: high
 - Needs: BE_S08_25_player-perk-list, BE_S30_01_game-log
 - Modified: 2026-12-10
