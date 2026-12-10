@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { API, type Api, type AuthorResult, type SessionStep, type StoredActor } from '../api';
 import { I18n } from '../i18n';
 import { rollD100 } from '../saves';
-import { AUTHOR, SPELL_KIND } from '../spells';
+import { AUTHOR, SPELL_KIND, authorInput } from '../spells';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
@@ -81,7 +81,7 @@ export class Spellbook {
   readonly ready: Promise<void> = this.attempt(async () => {
     this.spells.set(await this.list());
     if (!this.known().length) return;
-    const answer = await this.api.author({ kind: SPELL_KIND, operation: AUTHOR.Check, spells: this.known().map((entry) => entry.row) } as never);
+    const answer = await this.api.author(authorInput({ kind: SPELL_KIND, operation: AUTHOR.Check, spells: this.known().map((entry) => entry.row) }));
     this.mana.set(manaByKey(answer));
   });
 
