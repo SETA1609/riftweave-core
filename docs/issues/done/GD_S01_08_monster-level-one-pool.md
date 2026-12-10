@@ -1,5 +1,6 @@
 #### GD_S01_08_monster-level-one-pool Count a level 1 monster's creation pool
-- Status: review
+- Status: done
+- Merged: #606, 2026-12-10
 - Priority: high
 - Needs: —
 - Modified: 2026-12-10
