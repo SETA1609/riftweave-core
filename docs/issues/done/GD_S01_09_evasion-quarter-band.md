@@ -1,5 +1,6 @@
 #### GD_S01_09_evasion-quarter-band The evasion band is a quarter of the Evasion skill
-- Status: review
+- Status: done
+- Merged: #605, 2026-12-10
 - Priority: high
 - Needs: —
 - Modified: 2026-12-10
