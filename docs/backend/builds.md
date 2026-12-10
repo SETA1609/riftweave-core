@@ -56,8 +56,8 @@ order given (`from: custom`). `path` and `sub_path` keep only the rows that matc
 4. **Above level 1** the character is [replayed](#the-replay) from that finished actor to `level`.
 5. **The actor** is creation's stored actor at the level reached, with `level`, `xp`
    (`xp_to_reach` of that level), `skills`, `perks`, `growth`, and `resources` (every pool full at
-   the maximum `derived` gives on the stored attributes, the level, the growth, and every held
-   feature's modifiers at its rank), and `build_key` (the build's key).
+   the maximum `derived` gives on the stored attributes, the level, the growth, and the modifiers
+   of each of the character's perks at its rank), and `build_key` (the build's key).
 6. **`stopped`** is null when `level` was reached. Otherwise it is `{level, message}` for the
    first level the replay could not reach, and the actor is at the level before it. A build that
    cannot reach level 1 is a rule error with the message. A roll out of range is a rule error
@@ -68,11 +68,11 @@ order given (`from: custom`). `path` and `sub_path` keep only the rows that matc
 
 The sheet the replay plays on is the creation draft's: its attributes after race and creation
 perks (creation `check` `attributes`, fixed for the whole replay), its written skills, its tags,
-and the features it holds. Each level from `start_level` to the level asked, in order:
+and the character's perks. Each level from `start_level` to the level asked, in order:
 
 1. **The pool.** `progression` `level_up` on the sheet's attributes with that level's rolls
-   (`rolls[level - 1]`; a missing entry or field is 0). Its `skill_points` pass through the held
-   features' modifiers on `skill_point_pool`, and at `start_level` also on `starting_skill_points`,
+   (`rolls[level - 1]`; a missing entry or field is 0). Its `skill_points` pass through the modifiers
+   of the character's perks on `skill_point_pool`, and at `start_level` also on `starting_skill_points`,
    as the builds are checked (`ruleset/scripts/build_reference.py`). A negative pool counts 0.
 2. **Spending.** The pool plus the points carried from the level before is spent along
    `skill_priorities` in order: each entry raises its skill, one point at a time at the tag or
@@ -82,7 +82,7 @@ and the features it holds. Each level from `start_level` to the level asked, in 
    defined stops the replay: `skill "<key>" is not defined`.
 3. **The perk.** Above `start_level`, the build's `perks_by_level` entry for the level is checked
    by `progression` `take_perk` on the sheet at that level (its attributes, the skills after this
-   level's spending, the build's `weapon` as the weapon in hand) with every feature held. It stops
+   level's spending, the build's `weapon` as the weapon in hand) with all of the character's perks. It stops
    the replay when the level names no perk (`the build names no perk`), when the perk is not
    defined or not a perk (take_perk's error), or when it is not met
    (`perk "<ref>" is not met: <each unmet, as creation words it>`).

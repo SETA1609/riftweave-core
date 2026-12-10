@@ -206,8 +206,8 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
 	case operationOptions:
 		return perkOptions(ruleset, input)
-	case operationHeld:
-		return heldPerks(ruleset, input.Perks)
+	case operationListPerks:
+		return listPerks(ruleset, input.Perks)
 	}
 	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation}
 }
@@ -425,12 +425,12 @@ func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
 	return true
 }
 
-// The options and held operations, and the feature type of a perk.
+// The options and list_perks operations, and the feature type of a perk.
 const (
-	operationOptions = "options"
-	operationHeld    = "held"
-	featurePerk      = "perk"
-	kindFeature      = "feature"
+	operationOptions   = "options"
+	operationListPerks = "list_perks"
+	featurePerk        = "perk"
+	kindFeature        = "feature"
 )
 
 // optionsResult is what a character can take at a level up (docs/core/progression.md#what-is-open):
@@ -493,9 +493,9 @@ func experienceFor(input Input, rules *data.Progression) (any, error) {
 	return result, nil
 }
 
-// heldPerk is one feature a character holds, as `held` lists it: its ref, label, type, rank, and
-// the modifiers it emits at that rank (data.Feature.EmitAt).
-type heldPerk struct {
+// perkItem is one of a character's perks, as `list_perks` lists it: its ref, label, type, rank,
+// and the modifiers it emits at that rank (data.Feature.EmitAt).
+type perkItem struct {
 	Perk      string           `json:"perk"`
 	Label     string           `json:"label"`
 	Type      string           `json:"type"`
@@ -503,39 +503,40 @@ type heldPerk struct {
 	Modifiers []map[string]any `json:"modifiers"`
 }
 
-// heldResult is the `held` operation's answer.
-type heldResult struct {
-	Held []heldPerk `json:"held"`
+// listPerksResult is the `list_perks` operation's answer.
+type listPerksResult struct {
+	Perks []perkItem `json:"perks"`
 }
 
-// heldPerks lists every feature held (perks, creation perks, race traits), key to rank, in key
-// order, each with what it emits at its rank (docs/core/progression.md#the-perks-a-character-holds).
+// listPerks lists a character's perks (perks, creation perks, race traits), key to rank, in key
+// order, each with what it emits at its rank (docs/core/progression.md#a-characters-perks).
 // A key that is not a feature is a NotDefinedError of kind feature. No perks is an empty list.
-// It answers as kernel_reference.held_perks does.
-func heldPerks(ruleset *data.Ruleset, perks map[string]int64) (heldResult, error) {
+// It answers as kernel_reference.list_perks does.
+func listPerks(ruleset *data.Ruleset, perks map[string]int64) (listPerksResult, error) {
 	var keys []string = make([]string, 0, len(perks))
 	for key := range perks {
 		keys = append(keys, key)
 	}
 	sort.Strings(keys)
-	var result heldResult = heldResult{Held: make([]heldPerk, 0, len(keys))}
+	var result listPerksResult = listPerksResult{Perks: make([]perkItem, 0, len(keys))}
 	for _, key := range keys {
-		held, err := heldPerkAt(ruleset, key, perks[key])
+		item, err := perkItemAt(ruleset, key, perks[key])
 		if err != nil {
-			return heldResult{}, err
+			return listPerksResult{}, err
 		}
-		result.Held = append(result.Held, held)
+		result.Perks = append(result.Perks, item)
 	}
 	return result, nil
 }
 
-// heldPerkAt is one held feature by key and rank: its ref, label, type, and what it emits at that rank.
-func heldPerkAt(ruleset *data.Ruleset, key string, rank int64) (heldPerk, error) {
+// perkItemAt is one of a character's perks by key and rank: its ref, label, type, and what it emits
+// at that rank.
+func perkItemAt(ruleset *data.Ruleset, key string, rank int64) (perkItem, error) {
 	feature, exists := ruleset.Features.Get(key)
 	if !exists {
-		return heldPerk{}, &data.NotDefinedError{Kind: kindFeature, Key: key}
+		return perkItem{}, &data.NotDefinedError{Kind: kindFeature, Key: key}
 	}
-	return heldPerk{
+	return perkItem{
 		Perk:      "core:feature/" + feature.Key,
 		Label:     feature.Label,
 		Type:      feature.Type,

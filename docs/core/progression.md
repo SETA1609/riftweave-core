@@ -78,14 +78,15 @@ options        one entry per perk, in `keys` order, else every perk in data orde
 
 `taken` says the next rank is open (`rank` is that rank); otherwise `rank` is the rank held and `unmet` says why, each as in rule 5. A key that is not a perk is refused as `take_perk` refuses it. A creation draft's eligible starting perks are the same call at level 1 with no perks held: the entries with `taken` true. The core keeps no state, so `points` and `tags` are echoed, not computed. The MCP tool is the command's own, generated from its contract. [A]
 
-## The perks a character holds
+## A character's perks
 
-Owner request (BE_S08_25). `progression` with `operation: held` lists what a character holds, so a
-page shows each perk with what it does without working the ranks out itself. It takes `perks`, key
-to rank as the stored actor holds them: perks, creation perks, and race traits alike. It answers:
+Owner request (BE_S08_25, renamed in BE_S24_17). `progression` with `operation: list_perks` lists a
+character's perks, so a page shows each perk with what it does without working the ranks out
+itself. It takes `perks`, key to rank as the stored actor keeps them: perks, creation perks, and
+race traits alike. It answers:
 
 ```
-held   one entry per key, in key order:
+perks  one entry per key, in key order:
        { perk, label, type, rank, modifiers }
        perk       core:feature/<key>
        type       perk, creation, racial_trait, or universal
@@ -97,7 +98,7 @@ says, the same emission the session uses for the actor's modifiers: an `add` at 
 `multiply` of m at 1 + (m - 1) x rank, a `rank_values` target at that rank's value, a `grant` or a
 `set` once. A key that is not a feature is refused (`feature "<key>" is not defined`). It reads and
 changes nothing, so it is not a session step. The MCP tool is the command's own. [V 2026-12-10,
-`held_perks.json` in Go over every transport and in Python]
+`list_perks.json` in Go over every transport and in Python]
 
 ## Ranks override
 
