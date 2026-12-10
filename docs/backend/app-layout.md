@@ -30,6 +30,7 @@ Main menu
 │   ├── Character creation
 │   ├── Quick sheet                    web only, FE_S25_05
 │   ├── Character                      web only, FE_S28_02
+│   ├── Spellbook                      web only, FE_S28_11
 │   ├── Spell creation                 APP-22 in the CLI
 │   ├── Skill resolution
 │   ├── Bestiary                       FE_S08_06 in the web app

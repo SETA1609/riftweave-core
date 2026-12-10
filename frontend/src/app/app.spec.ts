@@ -236,8 +236,8 @@ describe('the screens', () => {
     fixture.detectChanges();
     const editor = fixture.componentInstance;
     await editor.load('fire_bolt');
-    editor.setEffect(0, 'effect', 'core:effect/no_such_effect');
-    editor.setEffect(0, 'magnitude', 10);
+    editor.setEffect(0, { ...editor.draft().effects[0], effect: 'core:effect/no_such_effect' });
+    editor.setEffect(0, { ...editor.draft().effects[0], magnitude: 10 });
     expect(editor.draft().effects).toEqual([{ effect: 'core:effect/no_such_effect', magnitude: 10, target: 'ranged' }]);
     expect(editor.draft().template).toBe(true);
     expect(editor.exportInput()).toEqual({ kind: 'spell', operation: 'check', spells: [editor.draft()], export: { shape: 'core' } });
@@ -358,7 +358,7 @@ describe('the menus of backend/contract/menu.json', () => {
   });
 
   it('show the tools page and GM tools, with Back in the screen header (FE_S08_12)', () => {
-    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Items', 'Saved games']);
+    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spellbook', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Items', 'Saved games']);
     TestBed.resetTestingModule();
     expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Hazards, loot, and trade', 'Stances and support', 'Encounter tracker', 'Playthrough']);
   });

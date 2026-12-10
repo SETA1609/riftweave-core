@@ -1,6 +1,6 @@
 # spells.ts
 
-Modified: 2026-11-23
+Modified: 2026-12-10
 
 `rw-spells` (FE_S09_02), the spell editor at `/play/spell_creation`: the browser half of BE_S09_01, over the `author` command ([authoring.md](../../../docs/backend/authoring.md)). It adds no rule; every number and problem is the command's.
 
@@ -13,4 +13,4 @@ Modified: 2026-11-23
 
 References: [frontend.md#conventions](../../../docs/backend/frontend.md#conventions), [RxJS debounceTime](https://rxjs.dev/api/operators/debounceTime), [Angular toObservable](https://angular.dev/ecosystem/rxjs-interop). [U]
 
-An effect's time is typed in turns (`setEffectTurns`) and kept in the row as the seconds the core counts, 0 turns being instant ([turns.md](turns.md), FE_S25_11).
+Each effect is one `rw-effect-editor` and the cost is one `rw-cost-card` (`ui/effect-editor`, `ui/cost-card`, FE_S28_11): the editor shows the duration in turns and sets the effect whole (`setEffect`), kept in the row as the seconds the core counts, 0 turns being instant ([turns.md](turns.md), FE_S25_11). The cost reads through `costOf`.

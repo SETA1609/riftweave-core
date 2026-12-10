@@ -13,6 +13,7 @@
     { "key": "character_creation", "parent": "start", "label": "Character creation", "nav": true },
     { "key": "quick_sheet", "parent": "start", "label": "Quick sheet", "apps": ["web"] },
     { "key": "character", "parent": "start", "label": "Character", "apps": ["web"] },
+    { "key": "spellbook", "parent": "start", "label": "Spellbook", "apps": ["web"] },
     { "key": "spell_creation", "parent": "start", "label": "Spell creation", "issue": "APP-22", "issue_apps": ["cli"], "nav": true },
     { "key": "skill_resolution", "parent": "start", "label": "Skill resolution" },
     { "key": "bestiary", "parent": "start", "label": "Bestiary", "nav": true },

@@ -28,6 +28,8 @@
   "remove": "Quitar",
   "print_card": "Imprimir carta",
   "spellbook": "Libro de hechizos",
+  "open_spellbook": "Abrir el libro de hechizos",
+  "craft_spell": "Crear un hechizo",
   "roll": "Tirar",
   "cast": "Lanzar",
   "spell": "hechizo",

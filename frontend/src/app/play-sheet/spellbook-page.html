@@ -1,0 +1,34 @@
+<rw-alert [message]="error()" />
+@if (save()) {
+  <rw-panel-grid>
+    @for (book of [actor()]; track book) {
+      <rw-spellbook [actor]="book" [busy]="busy()" [linked]="false" (act)="play($event)" />
+    }
+    <rw-card [title]="'play_sheet.learn' | t">
+      <rw-select-field [label]="'play_sheet.new_spell' | t" [options]="unknown()" [value]="pickedNew()" (valueChange)="newSpell.set($event)" />
+      <button type="button" class="btn btn-primary" [disabled]="busy() || !pickedNew()" (click)="learn()">{{ 'play_sheet.learn' | t }}</button>
+    </rw-card>
+    <rw-card [title]="'play_sheet.research' | t">
+      <rw-select-field [label]="'play_sheet.effect' | t" [options]="effectOptions()" [value]="effect()" (valueChange)="effect.set($event)" />
+      <rw-number-field [label]="'abbr.d100' | t" [min]="1" [max]="100" [(value)]="roll" />
+      <button type="button" class="btn btn-outline" (click)="rollDice()">{{ 'play_sheet.roll' | t }}</button>
+      <button type="button" class="btn btn-primary" [disabled]="busy() || !effect()" (click)="research()">{{ 'play_sheet.research' | t }}</button>
+      <p class="hint">{{ 'play_sheet.research_not_saved' | t }}</p>
+    </rw-card>
+    <rw-card [title]="'play_sheet.craft_spell' | t">
+      <rw-select-field [label]="'spells.pool' | t" [options]="effectOptions()" [(value)]="picked" />
+      <button type="button" class="btn btn-outline" (click)="addEffect()">{{ 'spells.add_effect' | t }}</button>
+      @for (item of recipe(); track $index) {
+        <rw-effect-editor [number]="$index + 1" [effect]="item" (effectChange)="setEffect($index, $event)" (remove)="removeEffect($index)" />
+      }
+      <button type="button" class="btn btn-primary" [disabled]="busy() || !recipe().length" (click)="craft()">{{ 'play_sheet.craft' | t }}</button>
+      <button type="button" class="btn btn-outline" (click)="clear()">{{ 'play_sheet.clear' | t }}</button>
+    </rw-card>
+    <rw-cost-card [cost]="cost()" />
+    @if (result(); as shown) {
+      <rw-card [title]="'play_sheet.result' | t"><rw-record [entries]="shown" /></rw-card>
+    }
+  </rw-panel-grid>
+} @else {
+  <p>{{ 'play_sheet.no_game' | t }} <a routerLink="/play/character_creation">{{ 'menu.character_creation' | t }}</a></p>
+}

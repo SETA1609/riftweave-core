@@ -1,0 +1,2 @@
+### FE_S28_11_spellbook-page-and-cast-list A spell list on the play sheet, and a spellbook page (frontend)
+- Changed: the play sheet's Spellbook card is a list of the character's spells, each with the core's mana cost and a Cast button, one d100 roll, armor, and shield for all of them, and a link to the new spellbook page (`/play/spellbook`, Start → Spellbook), where learning, research, and crafting a spell now live. The spellbook page and the spell creation page share one effect editor and one cost card.

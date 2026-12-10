@@ -1,0 +1,8 @@
+<fieldset class="effect" data-effect-editor>
+  <rw-text-field [label]="'spells.effect' | t: { number: number() }" [value]="effect().effect" (valueChange)="set(FIELD.Effect, $event)" />
+  <rw-number-field [label]="'spells.magnitude' | t" [value]="effect().magnitude ?? 0" (valueChange)="set(FIELD.Magnitude, $event)" />
+  <rw-number-field [label]="'spells.duration' | t" [min]="0" [value]="turns(effect())" (valueChange)="setTurns($event)" />
+  <rw-select-field [label]="'spells.target' | t" [options]="targetOptions" [value]="effect().target ?? ''" (valueChange)="set(FIELD.Target, $event)" />
+  <rw-number-field [label]="'spells.radius' | t" [min]="0" [value]="effect().radius ?? 0" (valueChange)="set(FIELD.Radius, $event)" />
+  <button type="button" class="btn btn-outline btn-sm" data-remove-effect (click)="remove.emit()">{{ 'spells.remove_effect' | t }}</button>
+</fieldset>
