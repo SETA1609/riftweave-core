@@ -24,6 +24,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | `FE_S00_05_regenerate-openapi-types` | FE | Regenerate the frontend's API types from the current contract | — | — |
 | `OPS_S00_12_code-check-findings` | OPS | Clear the findings of an external code check | — | — |
+| `QA_S00_13_unit-specs-start-with-clean-storage` | QA | Every unit spec starts with empty storage, so a saved setting cannot leak between spec files | — | — |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 
