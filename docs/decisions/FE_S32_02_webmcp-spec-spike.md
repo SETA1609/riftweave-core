@@ -8,6 +8,8 @@ Sources, fetched with `devops-tools fetch-docs url` into `cache/docs/` on 2026-1
 - **Chrome, Imperative API:** last updated 2026-11-26.
 - **Chrome, Agentic JavaScript Tools:** Modern Web Guidance, which says it covers "an active Origin Trial".
 
+Background, with the sources' URLs: [docs/theory/webmcp.md](../theory/webmcp.md).
+
 **Checked against:** the documentation only, up to the features it dates to Chrome 160. No browser was run. Whether a Chrome in CI exposes the API (origin trial token or flag) is [U].
 
 - **Decision: the entry point is `document.modelContext`**, not `navigator.modelContext`. Every example and the spec's API summary call `document.modelContext.registerTool(tool, options)`. The guidance types it as optional: "guard it with `if (document.modelContext)` before use". [V 2026-12-10, spec and both Chrome pages]

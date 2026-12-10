@@ -83,4 +83,5 @@ The web app will offer the same commands to an agent in the browser through WebM
 providers, one tool per contract command with its `input_schema` and `result_schema`. Read-only
 commands run at once; a session step that changes a saved game waits for the person to confirm
 it in the page. The choices and their sources are in
-[FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md); nothing is built yet.
+[FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the background in
+[theory/webmcp.md](../theory/webmcp.md); nothing is built yet.
