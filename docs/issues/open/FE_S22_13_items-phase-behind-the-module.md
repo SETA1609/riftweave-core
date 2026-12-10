@@ -1,0 +1,13 @@
+#### FE_S22_13_items-phase-behind-the-module The item lookup shows the phase only with the wuxing module on
+- Status: review
+- Priority: medium
+- Needs: FE_S22_11_wuxing-words-in-the-module, FE_S08_04_item-lookup-page
+- Modified: 2026-12-10
+- Do: Owner report, 2026-12-10: with the wuxing module unloaded, the item lookup (`/play/items`) still shows each item's phase. FE_S08_04 and FE_S22_11 landed at the same time, so the items page never took FE_S22_11's rule that no phase word, column, or filter shows while the module is off.
+  - **The column and its filter:** the phase column, and so its filter, shows only while `wuxing` is enabled, as in the bestiary.
+  - **An opened item:** its `phase` field is left out of the entry while the module is off.
+  - **The word:** the heading is the module's `wuxing.phase`, loaded with the module; the items page's own `items.column_phase` goes.
+- Keys: `wuxing.phase` on the items page; `items.column_phase` removed
+- Files: ~10 (frontend/src/app/items/items.ts, items.spec.ts, items.md, the three items locales, frontend/e2e/wuxing-module.spec.ts, frontend/e2e/items.spec.ts, the decision, the changelog fragment)
+- See: frontend/src/app/bestiary/bestiary.html, frontend/src/app/modules/wuxing/load-words.ts, docs/issues/done/FE_S22_11_wuxing-words-in-the-module.md
+- Done when: with wuxing off the item lookup shows no phase column, filter, or field, and with it on the column shows headed `phase` and follows the language; the Vitest and Playwright specs pass on both transports.
