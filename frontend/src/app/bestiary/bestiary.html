@@ -2,7 +2,7 @@
   <div class="filters">
     <rw-text-field [label]="'bestiary.words' | t" [value]="filter().text" (valueChange)="setFilter('text', $event)" />
     <rw-text-field [label]="'bestiary.type' | t" [value]="filter().type" (valueChange)="setFilter('type', $event)" />
-    <rw-text-field [label]="'bestiary.phase' | t" [value]="filter().phase" (valueChange)="setFilter('phase', $event)" />
+    <rw-text-field *rwIfModule="'wuxing'" [label]="'wuxing.phase' | t" [value]="filter().phase" (valueChange)="setFilter('phase', $event)" />
     <rw-number-field [label]="'bestiary.level_min' | t" [min]="0" [value]="filter().levelMin" (valueChange)="setFilter('levelMin', $event)" />
     <rw-number-field [label]="'bestiary.level_max' | t" [min]="0" [value]="filter().levelMax" (valueChange)="setFilter('levelMax', $event)" />
     <button type="button" class="btn btn-primary" (click)="list()">{{ 'bestiary.list' | t }}</button>
@@ -30,7 +30,7 @@
         <th scope="col">{{ 'bestiary.name' | t }}</th>
         <th scope="col">{{ 'bestiary.level' | t }}</th>
         <th scope="col">{{ 'bestiary.size' | t }}</th>
-        <th scope="col">{{ 'bestiary.phase' | t }}</th>
+        <th *rwIfModule="'wuxing'" scope="col">{{ 'wuxing.phase' | t }}</th>
         <th scope="col">{{ 'bestiary.type' | t }}</th>
         <th scope="col">{{ 'bestiary.mark' | t }}</th>
         @if (isGm()) {
@@ -45,7 +45,7 @@
           <td><button type="button" class="name" (click)="open(entry)">{{ entry.label }}</button></td>
           <td>{{ shown(entry, 'level') }}</td>
           <td>{{ entry.size }}</td>
-          <td>{{ shown(entry, 'phase') }}</td>
+          <td *rwIfModule="'wuxing'">{{ shown(entry, 'phase') }}</td>
           <td>{{ shown(entry, 'type') }}</td>
           <td class="mark" [attr.data-knowledge]="entry.knowledge">{{ entry.knowledge }}</td>
           @if (isGm()) {
@@ -65,7 +65,7 @@
           }
         </tr>
       } @empty {
-        <tr><td [attr.colspan]="isGm() ? 8 : 6">{{ 'bestiary.none' | t }}</td></tr>
+        <tr><td [attr.colspan]="columns()">{{ 'bestiary.none' | t }}</td></tr>
       }
     </tbody>
   </table>

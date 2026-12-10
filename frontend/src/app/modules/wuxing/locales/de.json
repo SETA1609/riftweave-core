@@ -3,5 +3,11 @@
   "fire": "Feuer",
   "earth": "Erde",
   "metal": "Metall",
-  "water": "Wasser"
+  "water": "Wasser",
+  "cycle": "Phasenzyklus",
+  "actor_phase": "Phase des Handelnden",
+  "recipient_phase": "Phase des Ziels",
+  "actor_magnitude": "Stärke des Handelnden",
+  "recipient_magnitude": "Stärke des Ziels",
+  "phase": "Phase"
 }

@@ -3,7 +3,6 @@
   "overwatch": "Overwatch",
   "command_summons": "Order summons",
   "share": "Sharing",
-  "wuxing": "Phase cycle",
   "send": "Resolve it",
   "main_hand": "main hand",
   "off_hand": "off hand",
@@ -28,9 +27,5 @@
   "sharer": "sharer",
   "cha": "sharer CHA",
   "distance": "distance",
-  "elapsed": "turns elapsed",
-  "actor_phase": "actor phase",
-  "recipient_phase": "recipient phase",
-  "actor_magnitude": "actor magnitude",
-  "recipient_magnitude": "recipient magnitude"
+  "elapsed": "turns elapsed"
 }

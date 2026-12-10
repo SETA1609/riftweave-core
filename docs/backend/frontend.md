@@ -273,6 +273,10 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   exception: its comments stay in it, beside the checks they explain, and it has no sibling. First done for the i18n files (FE_S11_01); the rest of `frontend/` moves in
   FE_S00_08_sibling-docs-for-code.
 
+### Modules load on demand
+
+Owner request, 2026-12-09 (FE_S22_11). A module's screen parts and words live in `frontend/src/app/modules/<id>/`, and a page shows them through `*rwIfModule` ([if-module.md](../../frontend/src/app/ui/if-module.md)); nothing of a module is fetched while it is off. Its components sit inside `@defer`, so the compiler puts them in a chunk of their own (the combat-support phase block), and its words are a `words.ts` that a page fetches with the module's `load<Id>Words(i18n)` once the module is on (`I18n.registerLate`, which redraws the templates). A page keeps no word of a module in its own locale folder. Wuxing is the first: the phase block, the phase filter and column of the bestiary, and the `wuxing` area. `npm run check:chunks` after `ng build` fails when a module's marker word is in the main bundle; the Playwright servers run with `--no-hmr`, because the dev server's hot reload loads deferred blocks at once. A monster's `phase` stays in the data and in a row's detail: only the presentation is gated. [A]
+
 ### Panels of one size
 
 Owner request, 2026-12-09 (FE_S22_10). Cards that sit side by side are one size, from the grid, not from each page. `rw-panel-grid` fills equal columns (`--panel-width`, at most `--panel-columns` a row, one column under 768px) with rows `--panel-height` tall; a card with more content scrolls inside its cell, and one marked `data-tall` (the spellbook) spans two rows. A creation step's choice list (`rw-choice-list`) gives every row `--choice-height`, the card fills it and clamps a long description to four lines, and the "more" link sits in its own line under the card. The three sizes are tokens in `styles.css`; no page sets a size of its own. [A]

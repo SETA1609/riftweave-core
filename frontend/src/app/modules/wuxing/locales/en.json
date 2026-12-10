@@ -3,5 +3,11 @@
   "fire": "Fire",
   "earth": "Earth",
   "metal": "Metal",
-  "water": "Water"
+  "water": "Water",
+  "cycle": "Phase cycle",
+  "actor_phase": "actor phase",
+  "recipient_phase": "recipient phase",
+  "actor_magnitude": "actor magnitude",
+  "recipient_magnitude": "recipient magnitude",
+  "phase": "phase"
 }

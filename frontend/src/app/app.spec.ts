@@ -790,7 +790,14 @@ describe('the bestiary (FE_S08_06)', () => {
     expect(playersOf([{ monster: 'm', level: 'seen' }, { monster: 'm', level: 'known', player: 'ben' }, { monster: 'n', level: 'seen', player: 'ana' }])).toEqual(['ana', 'ben']);
   });
 
+  it('show no phase column or filter while the wuxing module is off (FE_S22_11)', async () => {
+    const { element } = await opened();
+    expect(element.querySelectorAll('tbody tr[data-monster]')[0].textContent).not.toContain('metal');
+    expect(element.textContent).not.toContain('phase');
+  });
+
   it('list every monster on open and show it in the GM view with each mark', async () => {
+    TestBed.inject(AppContext).toggleModule('wuxing'); // the phase column is the wuxing module's
     const { element } = await opened();
     expect(sent.map((call) => call.input)).toEqual([
       { operation: 'list', collection: 'monsters' },

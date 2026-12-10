@@ -2,7 +2,6 @@
   "title": "Bestiary",
   "words": "words",
   "type": "creature type",
-  "phase": "phase",
   "level_min": "level from",
   "level_max": "level to",
   "list": "List",
