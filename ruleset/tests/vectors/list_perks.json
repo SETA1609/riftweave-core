@@ -1,15 +1,15 @@
 [
   {
-    "name": "held: a ranked perk, a creation perk, and a race trait, each with what it emits at its rank",
+    "name": "list_perks: a ranked perk, a creation perk, and a race trait, each with what it emits at its rank",
     "function": "progression",
-    "operation": "held",
+    "operation": "list_perks",
     "perks": {
       "hardened_hide": 2,
       "human_versatility": 1,
       "gifted": 1
     },
     "expect": {
-      "held": [
+      "perks": [
         {
           "perk": "core:feature/gifted",
           "label": "Gifted",
@@ -115,14 +115,14 @@
     }
   },
   {
-    "name": "held: a multiply perk at rank 1 keeps its factor",
+    "name": "list_perks: a multiply perk at rank 1 keeps its factor",
     "function": "progression",
-    "operation": "held",
+    "operation": "list_perks",
     "perks": {
       "field_medic": 1
     },
     "expect": {
-      "held": [
+      "perks": [
         {
           "perk": "core:feature/field_medic",
           "label": "Field Medic",
@@ -142,12 +142,12 @@
     }
   },
   {
-    "name": "held: no perks held lists none",
+    "name": "list_perks: no perks lists none",
     "function": "progression",
-    "operation": "held",
+    "operation": "list_perks",
     "perks": {},
     "expect": {
-      "held": []
+      "perks": []
     }
   }
 ]

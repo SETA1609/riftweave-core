@@ -1,7 +1,7 @@
 {
   "$schema": "./command.schema.json",
   "name": "progression",
-  "summary": "XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.",
+  "summary": "XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, listing a character's perks, and checking a creation point-buy.",
   "documentation": "docs/core/progression.md",
   "input_schema": {
     "type": "object",
@@ -17,7 +17,7 @@
           "take_perk",
           "point_buy",
           "options",
-          "held"
+          "list_perks"
         ]
       },
       "level": {
@@ -81,7 +81,7 @@
           "type": "integer",
           "minimum": 1
         },
-        "description": "With take_perk and options: the perks held, key to rank. With held: the perks, creation perks, and race traits to list, key to rank, as the stored actor holds them."
+        "description": "With take_perk and options: the character's perks, key to rank. With list_perks: the perks, creation perks, and race traits to list, key to rank, as the stored actor keeps them."
       },
       "perk": {
         "$ref": "common.json#/definitions/key",
@@ -131,7 +131,56 @@
         "description": "With level_up: the points a level-up gives. With options: the unspent points, the points given."
       },
       "perks": {
-        "type": "integer"
+        "oneOf": [
+          {
+            "type": "integer",
+            "description": "With level_up: the perks a level-up gives."
+          },
+          {
+            "type": "array",
+            "description": "With list_perks: each of the character's perks, in key order, with the modifiers it emits at its rank (docs/core/progression.md#a-characters-perks).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "perk": {
+                  "type": "string",
+                  "description": "The feature's ref, core:feature/<key>."
+                },
+                "label": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "perk",
+                    "creation",
+                    "racial_trait",
+                    "universal"
+                  ]
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "modifiers": {
+                  "type": "array",
+                  "description": "What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once.",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "perk",
+                "label",
+                "type",
+                "rank",
+                "modifiers"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ]
       },
       "gain": {
         "type": "object",
@@ -352,50 +401,6 @@
             "perk",
             "rank",
             "unmet"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "held": {
-        "type": "array",
-        "description": "With held: each feature held, in key order, with the modifiers it emits at its rank (docs/core/progression.md#the-perks-a-character-holds).",
-        "items": {
-          "type": "object",
-          "properties": {
-            "perk": {
-              "type": "string",
-              "description": "The feature's ref, core:feature/<key>."
-            },
-            "label": {
-              "type": "string"
-            },
-            "type": {
-              "type": "string",
-              "enum": [
-                "perk",
-                "creation",
-                "racial_trait",
-                "universal"
-              ]
-            },
-            "rank": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "modifiers": {
-              "type": "array",
-              "description": "What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once.",
-              "items": {
-                "type": "object"
-              }
-            }
-          },
-          "required": [
-            "perk",
-            "label",
-            "type",
-            "rank",
-            "modifiers"
           ],
           "additionalProperties": false
         }

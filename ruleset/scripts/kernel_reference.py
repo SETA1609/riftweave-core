@@ -1482,9 +1482,13 @@ def landed_weapon_effects(weapon_effects, damage_type, defender):
     return landed
 
 
+PROGRESSION_LIST_PERKS = "list_perks"
+
+
 def run_progression(vector):
     """XP and level, one level-up pool, spending a pool on one skill, reading a skill, taking a
-    perk, and checking a creation point-buy; `op` picks which."""
+    perk, listing what a level-up can take or a character's perks, and checking a creation
+    point-buy; `op` picks which."""
     rules = load_data("progression/core.json")["progression"]
     op = vector["operation"]
     if op == "xp":
@@ -1537,8 +1541,8 @@ def run_progression(vector):
         return read_skill(vector["actor"], vector["read"], vector.get("groups"))
     if op == "take_perk":
         return take_perk(vector["actor"], vector.get("perks") or {}, vector["perk"])
-    if op == "held":
-        return held_perks(vector.get("perks") or {})
+    if op == PROGRESSION_LIST_PERKS:
+        return list_perks(vector.get("perks") or {})
     if op == "options":
         return perk_options(vector["actor"], vector.get("perks") or {}, vector.get("points", 0), vector.get("tags", []), vector.get("keys"))
     raise ValueError(f"progression operation {op!r} is not defined")
@@ -1699,20 +1703,20 @@ def emit_perk(feature, rank):
     return emitted
 
 
-def held_perks(perks):
-    """Every feature held, key to rank, in key order: its ref, label, type, rank, and what it
-    emits at that rank (docs/core/progression.md#the-perks-a-character-holds), as
-    {"held": [...]}. A key that is not a feature answers {"error": 'feature "<key>" is not
+def list_perks(perks):
+    """A character's perks, key to rank, in key order: each one's ref, label, type, rank, and
+    what it emits at that rank (docs/core/progression.md#a-characters-perks), as
+    {"perks": [...]}. A key that is not a feature answers {"error": 'feature "<key>" is not
     defined'}, as the other runners answer a rule error."""
     features = {row["key"]: row for row in load_data("features/core.json")["features"]}
-    held = []
+    items = []
     for key in sorted(perks or {}):
         feature = features.get(key)
         if feature is None:
             return {"error": f'feature "{key}" is not defined'}
         rank = perks[key]
-        held.append({"perk": f"core:feature/{key}", "label": feature["label"], "type": feature["type"], "rank": rank, "modifiers": emit_perk(feature, rank)})
-    return {"held": held}
+        items.append({"perk": f"core:feature/{key}", "label": feature["label"], "type": feature["type"], "rank": rank, "modifiers": emit_perk(feature, rank)})
+    return {"perks": items}
 
 
 def held_perk_modifiers(perks):
@@ -2180,8 +2184,8 @@ def build_draft(build, given=None):
     return draft
 
 
-def build_held_modifiers(perks):
-    """The modifiers of every held feature ({key: rank}) at its rank, by key in sorted order."""
+def build_perk_modifiers(perks):
+    """The modifiers of a character's perks ({key: rank}), each at its rank, by key in sorted order."""
     features = {row["key"]: row for row in load_data("features/core.json")["features"]}
     modifiers = []
     for key in sorted(perks):
@@ -2226,7 +2230,7 @@ def replay_build(build, state, level, rolls):
 
 def _replay_level(build, state, level, roll, rules):
     start = rules["start_level"]
-    held = build_held_modifiers(state["perks"])
+    perk_modifiers = build_perk_modifiers(state["perks"])
     gained = run_progression({
         "operation": "level_up",
         "actor": {"attributes": state["attributes"]},
@@ -2237,9 +2241,9 @@ def _replay_level(build, state, level, roll, rules):
     })
     if "error" in gained:
         raise BuildRuleError(gained["error"])
-    pool = apply_modifiers(gained["skill_points"], _target(held, TARGET_SKILL_POINT_POOL))
+    pool = apply_modifiers(gained["skill_points"], _target(perk_modifiers, TARGET_SKILL_POINT_POOL))
     if level == start:
-        pool = apply_modifiers(pool, _target(held, TARGET_STARTING_SKILL_POINTS))
+        pool = apply_modifiers(pool, _target(perk_modifiers, TARGET_STARTING_SKILL_POINTS))
     skills = dict(state["skills"])
     try:
         left = spend_priorities(build, skills, state["tags"], state["carried"] + max(pool, 0))
@@ -2382,7 +2386,7 @@ def _make_build(build, vector):
 def _built_actor(build, made, state, rules):
     """The finished actor at the level the replay reached, with the build's key."""
     level = state["level"]
-    modifiers = build_held_modifiers(state["perks"])
+    modifiers = build_perk_modifiers(state["perks"])
     # Each derived stat reads its attribute after that attribute's own modifiers (docs/core/derived.md).
     attributes = {
         ability: apply_modifiers(value, [m for m in modifiers if m.get("target") == ability])

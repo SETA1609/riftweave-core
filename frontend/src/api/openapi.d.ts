@@ -525,7 +525,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.
+         * XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, listing a character's perks, and checking a creation point-buy.
          * @description The rules are in docs/core/progression.md.
          */
         post: operations["progression"];
@@ -3899,10 +3899,10 @@ export interface operations {
                     luck_roll?: number;
                     mp_roll?: number;
                     /** @enum {string} */
-                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options" | "held";
+                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options" | "list_perks";
                     /** @description With take_perk: the perk to take, a key in features/core.json. */
                     perk?: components["schemas"]["key"];
-                    /** @description With take_perk and options: the perks held, key to rank. With held: the perks, creation perks, and race traits to list, key to rank, as the stored actor holds them. */
+                    /** @description With take_perk and options: the character's perks, key to rank. With list_perks: the perks, creation perks, and race traits to list, key to rank, as the stored actor keeps them. */
                     perks?: {
                         [key: string]: number;
                     };
@@ -3932,17 +3932,6 @@ export interface operations {
                             mp: number;
                             sp: number;
                         };
-                        /** @description With held: each feature held, in key order, with the modifiers it emits at its rank (docs/core/progression.md#the-perks-a-character-holds). */
-                        held?: {
-                            label: string;
-                            /** @description What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once. */
-                            modifiers: Record<string, never>[];
-                            /** @description The feature's ref, core:feature/<key>. */
-                            perk: string;
-                            rank: number;
-                            /** @enum {string} */
-                            type: "perk" | "creation" | "racial_trait" | "universal";
-                        }[];
                         /** @description With spend: the points not spent. With point_buy: creation.attribute_points minus spent. */
                         left?: number;
                         level?: number;
@@ -3975,7 +3964,16 @@ export interface operations {
                         }[];
                         /** @description With take_perk: the perk checked. */
                         perk?: string;
-                        perks?: number;
+                        perks?: number | {
+                            label: string;
+                            /** @description What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once. */
+                            modifiers: Record<string, never>[];
+                            /** @description The feature's ref, core:feature/<key>. */
+                            perk: string;
+                            rank: number;
+                            /** @enum {string} */
+                            type: "perk" | "creation" | "racial_trait" | "universal";
+                        }[];
                         /** @description With take_perk: the new rank when taken, else the rank held (0 when not held). */
                         rank?: number;
                         ranks?: number;

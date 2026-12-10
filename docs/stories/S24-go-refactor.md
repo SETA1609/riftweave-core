@@ -26,6 +26,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S24_14_pool-and-progression-vocabularies` | BE | Named types for pools, rest, consumables, and progression | — | QA_S24_12_string-literal-gate |
 | `BE_S24_15_world-vocabularies` | BE | Named types for economy, hazards, loot, spellcraft, and the smaller packages | — | QA_S24_12_string-literal-gate |
 | `BE_S24_16_command-and-cli-names` | BE | Named constants for command names, operations, MCP methods, and CLI words | — | QA_S24_12_string-literal-gate |
+| `BE_S24_17_crud-op-names` | BE | CRUD names for the contract's read operations, starting with `held` | — | — |
 
 **GitHub (string constants):** [`PO_S24_11_file-string-constant-issues` #515](https://github.com/SETA1609/riftweave-core/issues/515), [`QA_S24_12_string-literal-gate` #516](https://github.com/SETA1609/riftweave-core/issues/516), [`BE_S24_13_combat-vocabularies` #517](https://github.com/SETA1609/riftweave-core/issues/517), [`BE_S24_14_pool-and-progression-vocabularies` #518](https://github.com/SETA1609/riftweave-core/issues/518), [`BE_S24_15_world-vocabularies` #519](https://github.com/SETA1609/riftweave-core/issues/519), [`BE_S24_16_command-and-cli-names` #520](https://github.com/SETA1609/riftweave-core/issues/520).
 

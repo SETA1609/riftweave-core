@@ -490,9 +490,9 @@ func builtActor(ruleset *data.Ruleset, plan *Plan, made creation.Actor, state *s
 }
 
 // fullResources is the pools at the maximum derived gives on the stored attributes, the level, the
-// growth, and every held feature's modifiers at its rank.
+// growth, and the modifiers of each of the character's perks at its rank.
 func fullResources(ruleset *data.Ruleset, attributes map[string]int64, level int64, state *sheet) (stored.Resources, error) {
-	modifiers, err := heldModifiers(ruleset, state.perks)
+	modifiers, err := perkModifiers(ruleset, state.perks)
 	if err != nil {
 		return stored.Resources{}, err
 	}
@@ -507,8 +507,8 @@ func fullResources(ruleset *data.Ruleset, attributes map[string]int64, level int
 }
 
 // sheet is the character a replay plays on: the attributes after race and creation perks (fixed
-// through the replay), the written skills, the tags, the perks held by key and rank, the growth
-// rolls, the points carried to the next level, and the level reached.
+// through the replay), the written skills, the tags, the character's perks by key and rank, the
+// growth rolls, the points carried to the next level, and the level reached.
 type sheet struct {
 	attributes actor.Attributes
 	skills     map[string]int64
@@ -520,7 +520,7 @@ type sheet struct {
 }
 
 // startSheet is the sheet a replay of a checked draft starts on: its attributes, skills, and tags,
-// the creation perks held, no growth, and the start level.
+// its creation perks, no growth, and the start level.
 func startSheet(ruleset *data.Ruleset, plan *Plan, checked creation.Check, draft creation.Draft) *sheet {
 	perks := map[string]int64{}
 	for _, ref := range plan.CreationPerks {
@@ -553,11 +553,11 @@ func replay(ruleset *data.Ruleset, plan *Plan, state *sheet, level int64, rolls 
 // level. It commits the level only when every step is met; a rule error (a roll out of range) is
 // returned as an error, and a level it cannot reach is returned as the problem.
 func replayLevel(ruleset *data.Ruleset, plan *Plan, state *sheet, level int64, roll Rolls) (*Problem, error) {
-	held, err := heldModifiers(ruleset, state.perks)
+	modifiers, err := perkModifiers(ruleset, state.perks)
 	if err != nil {
 		return nil, err
 	}
-	pool, err := levelPool(ruleset, state, level, held, roll)
+	pool, err := levelPool(ruleset, state, level, modifiers, roll)
 	if err != nil {
 		return nil, err
 	}
@@ -577,9 +577,9 @@ func replayLevel(ruleset *data.Ruleset, plan *Plan, state *sheet, level int64, r
 	return nil, nil
 }
 
-// levelPool is the skill points of a level's roll through the held features' modifiers on the
-// pool, and at start_level also on the starting points.
-func levelPool(ruleset *data.Ruleset, state *sheet, level int64, held []modifier.Modifier, roll Rolls) (int64, error) {
+// levelPool is the skill points of a level's roll through the modifiers of the character's perks
+// on the pool, and at start_level also on the starting points.
+func levelPool(ruleset *data.Ruleset, state *sheet, level int64, modifiers []modifier.Modifier, roll Rolls) (int64, error) {
 	answer, err := progression.Run(ruleset, progression.Input{
 		Operation: operationLevelUp,
 		Actor:     &actor.Actor{Attributes: state.attributes},
@@ -591,11 +591,11 @@ func levelPool(ruleset *data.Ruleset, state *sheet, level int64, held []modifier
 	if err != nil {
 		return 0, err
 	}
-	pool, err := modifier.Value(answer.(progression.LevelUpResult).SkillPoints, modifier.Target(held, targetSkillPointPool), ruleset.Origins, 0, nil)
+	pool, err := modifier.Value(answer.(progression.LevelUpResult).SkillPoints, modifier.Target(modifiers, targetSkillPointPool), ruleset.Origins, 0, nil)
 	if err != nil || level != ruleset.Progression.StartLevel {
 		return pool, err
 	}
-	return modifier.Value(pool, modifier.Target(held, targetStartingSkillPoints), ruleset.Origins, 0, nil)
+	return modifier.Value(pool, modifier.Target(modifiers, targetStartingSkillPoints), ruleset.Origins, 0, nil)
 }
 
 // takeLevelPerk takes the perk the build names for a level on the skills after its spending, with
@@ -656,8 +656,8 @@ func spendPriorities(ruleset *data.Ruleset, plan *Plan, skills map[string]int64,
 	return points, nil
 }
 
-// heldModifiers are the modifiers of every held feature at its rank, by key in sorted order.
-func heldModifiers(ruleset *data.Ruleset, perks map[string]int64) ([]modifier.Modifier, error) {
+// perkModifiers are the modifiers of each of a character's perks at its rank, by key in sorted order.
+func perkModifiers(ruleset *data.Ruleset, perks map[string]int64) ([]modifier.Modifier, error) {
 	var modifiers []modifier.Modifier
 	for _, key := range slices.Sorted(maps.Keys(perks)) {
 		feature, err := ruleset.Features.Require("feature", key)

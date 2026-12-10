@@ -1,0 +1,15 @@
+#### BE_S24_17_crud-op-names CRUD names for the contract's read operations, starting with `held`
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-10
+- Do: Owner request (2026-12-10). The command contract names its reads by CRUD and keeps a verb for each rule:
+  - **Reads:** `list` for many rows, `get` for one, `create`, `update`, and `delete` for writes; an operation that shares its command with others adds its noun (`list_perks`, `get_skill`), as `catalog` (`list`, `get`) already does.
+  - **Rules keep their verb:** `level_up`, `take_perk`, `spend`, `cast`, `rest`, `craft`, `learn`, `trade`, `start`, `step`, `replay`, `check`.
+  - **What a character has:** no vague word. `held`, "the perks it holds", and "held features" become "a character's perks", `perks` and `perkModifiers` in code; `owned` is for items only. "Held" in its plain sense (a concentration spell held, an item or a weapon held, AP held in overwatch, the conditions' `held` durations, `held_template`) stays.
+  - **This pull request (phase 1):** the `held` names of BE_S08_25 (#597) and BE_S07_05 (#596), both merged: `progression` `operation: held` becomes `list_perks` and its result key `held` becomes `perks`; `held_perks.json` becomes `list_perks.json`; Go `operationHeld`, `heldPerks`, `heldPerk`, `heldPerkAt`, `heldResult`, `heldModifiers` and Python `held_perks`, `build_held_modifiers` follow; the living docs follow.
+  - **Phase 2:** the audit of every command's operations against the convention, with a proposed rename for each read. Its renames are filed once the owner confirms the list (the decision file has it).
+- Keys: `progression` `operation: list_perks`, result `perks` (breaking: was `held`)
+- Files: ~12 (backend/contract/progression.json, backend/internal/progression/progression.go, backend/internal/build/build.go, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/list_perks.json, frontend/src/api/openapi.d.ts, docs/core/progression.md, docs/core/vectors.md, docs/backend/builds.md, the story table, the decision, the changelog fragment)
+- See: docs/theory/dispatch.md, docs/decisions/BE_S08_25_player-perk-list.md, docs/decisions/BE_S07_05_character-from-build-cli.md
+- Done when: no `progression` operation, result key, vector, Go or Python name, or living doc says `held` for a character's perks; every vector passes in Python and Go over every transport, with the expectations unchanged; `go run ./tools/literals ./...` passes; `openapi.d.ts` is regenerated.
