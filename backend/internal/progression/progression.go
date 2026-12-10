@@ -90,7 +90,8 @@ type levelResult struct {
 	Level int64 `json:"level"`
 }
 
-type levelUpResult struct {
+// LevelUpResult is what level_up answers; the build command reads it (BE_S07_05).
+type LevelUpResult struct {
 	Gain        map[string]int64 `json:"gain"`
 	SkillPoints int64            `json:"skill_points"`
 	Perks       int64            `json:"perks"`
@@ -164,7 +165,7 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		if err != nil {
 			return nil, err
 		}
-		return levelUpResult{SkillPoints: points, Perks: rules.PerksPerLevel, Gain: gain}, nil
+		return LevelUpResult{SkillPoints: points, Perks: rules.PerksPerLevel, Gain: gain}, nil
 	case "spend":
 		var allGiven bool = input.Skill != nil && input.Tagged != nil && input.Points != nil
 		if err := requireField(input.Operation, "skill, tagged and points", allGiven); err != nil {

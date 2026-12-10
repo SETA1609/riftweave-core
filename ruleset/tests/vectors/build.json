@@ -1,0 +1,2079 @@
+[
+  {
+    "name": "list: the melee path, each core build with its page and no problem",
+    "function": "build",
+    "operation": "list",
+    "path": "melee",
+    "expect": {
+      "builds": [
+        {
+          "build": {
+            "key": "shield_bearer",
+            "label": "Shield-bearer",
+            "path": "melee",
+            "sub_path": "shield_bearer",
+            "description": "A blade, a shield, and heavy plate: holds the line, blocks blows outright, and outlasts anything that cannot get past the shield.",
+            "attributes": {
+              "str": 7,
+              "per": 6,
+              "end": 7,
+              "int": 4,
+              "wil": 5,
+              "agi": 5,
+              "cha": 4,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/beast_phobia"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/blades",
+              "core:skill/shields",
+              "core:skill/heavy_armor"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/shields",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 80
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 90
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/unarmed",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 100
+              }
+            ],
+            "perks_by_level": {
+              "2": "core:feature/hardened_hide",
+              "3": "core:feature/shield_training",
+              "4": "core:feature/shield_wall",
+              "5": "core:feature/boss_strike",
+              "6": "core:feature/spell_ward",
+              "7": "core:feature/shield_training",
+              "8": "core:feature/shield_wall",
+              "9": "core:feature/boss_strike",
+              "10": "core:feature/guardian",
+              "11": "core:feature/hardened_hide",
+              "12": "core:feature/bulwark",
+              "13": "core:feature/shield_training",
+              "14": "core:feature/shield_wall",
+              "15": "core:feature/boss_strike",
+              "16": "core:feature/guardian",
+              "17": "core:feature/heavy_armor_expert",
+              "18": "core:feature/spell_ward",
+              "19": "core:feature/boss_strike",
+              "20": "core:feature/guardian",
+              "21": "core:feature/full_weight",
+              "22": "core:feature/carry_through",
+              "23": "core:feature/hardened_hide",
+              "24": "core:feature/spell_ward",
+              "25": "core:feature/unstoppable",
+              "26": "core:feature/catch_breath",
+              "27": "core:feature/berserker",
+              "28": "core:feature/survivor",
+              "29": "core:feature/ever_watchful",
+              "30": "core:feature/intimidating_presence"
+            }
+          },
+          "from": "core",
+          "problems": [],
+          "page": "docs/modules/builds/melee.md#shield-bearer"
+        },
+        {
+          "build": {
+            "key": "two_handed",
+            "label": "Two-handed fighter",
+            "path": "melee",
+            "sub_path": "two_handed",
+            "description": "A maul or a warhammer in both hands and heavy armor: no shield, every blow a big one, a charge that breaks the enemy line, and a presence that makes it waver first.",
+            "attributes": {
+              "str": 8,
+              "per": 6,
+              "end": 7,
+              "int": 4,
+              "wil": 5,
+              "agi": 4,
+              "cha": 4,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/beast_phobia"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/blunt",
+              "core:skill/heavy_armor",
+              "core:skill/intimidation"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/blades",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/blunt",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/blunt",
+                "to": 80
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/unarmed",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blunt",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/survival",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/persuasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/insight",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 100
+              }
+            ],
+            "perks_by_level": {
+              "2": "core:feature/hardened_hide",
+              "3": "core:feature/full_weight",
+              "4": "core:feature/forward_guard",
+              "5": "core:feature/hardened_hide",
+              "6": "core:feature/follow_up",
+              "7": "core:feature/carry_through",
+              "8": "core:feature/crushing_blow",
+              "9": "core:feature/hardened_hide",
+              "10": "core:feature/long_guard",
+              "11": "core:feature/brutal_charge",
+              "12": "core:feature/reaping_arc",
+              "13": "core:feature/catch_breath",
+              "14": "core:feature/heavy_armor_expert",
+              "15": "core:feature/berserker",
+              "16": "core:feature/intimidating_presence",
+              "17": "core:feature/iron_stomach",
+              "18": "core:feature/circle_cut",
+              "19": "core:feature/unstoppable",
+              "20": "core:feature/menacing",
+              "21": "core:feature/ever_watchful",
+              "22": "core:feature/pack_mule",
+              "23": "core:feature/pack_mule",
+              "24": "core:feature/executioner",
+              "25": "core:feature/brawler",
+              "26": "core:feature/shield_training",
+              "27": "core:feature/survivor",
+              "28": "core:feature/night_eyes",
+              "29": "core:feature/streetwise",
+              "30": "core:feature/meditative"
+            }
+          },
+          "from": "core",
+          "problems": [],
+          "page": "docs/modules/builds/melee.md#two-handed-fighter"
+        },
+        {
+          "build": {
+            "key": "fencer",
+            "label": "Fencer",
+            "path": "melee",
+            "sub_path": "fencer",
+            "description": "A blade in light armor and no shield: slips the blow instead of taking it, and answers a dodge with a riposte.",
+            "attributes": {
+              "str": 6,
+              "per": 6,
+              "end": 6,
+              "int": 4,
+              "wil": 4,
+              "agi": 8,
+              "cha": 4,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/small_frame"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/blades",
+              "core:skill/evasion",
+              "core:skill/light_armor"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/evasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/light_armor",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/piercing",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/stealth",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/stealth",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/unarmed",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/lockpick",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/sleight_of_hand",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/light_armor",
+                "to": 100
+              }
+            ],
+            "perks_by_level": {
+              "2": "core:feature/sidestep",
+              "3": "core:feature/ever_watchful",
+              "4": "core:feature/low_guard",
+              "5": "core:feature/full_weight",
+              "6": "core:feature/follow_up",
+              "7": "core:feature/armored_evasion",
+              "8": "core:feature/hardened_hide",
+              "9": "core:feature/easy_stride",
+              "10": "core:feature/fleet_footed",
+              "11": "core:feature/carry_through",
+              "12": "core:feature/fencers_measure",
+              "13": "core:feature/riposte",
+              "14": "core:feature/armored_evasion",
+              "15": "core:feature/catch_breath",
+              "16": "core:feature/berserker",
+              "17": "core:feature/ready_hand",
+              "18": "core:feature/press_on",
+              "19": "core:feature/armored_evasion",
+              "20": "core:feature/precise_thrust",
+              "21": "core:feature/backstab",
+              "22": "core:feature/ghost",
+              "23": "core:feature/hardened_hide",
+              "24": "core:feature/hardened_hide",
+              "25": "core:feature/night_eyes",
+              "26": "core:feature/assassin",
+              "27": "core:feature/iron_stomach",
+              "28": "core:feature/streetwise",
+              "29": "core:feature/pack_mule",
+              "30": "core:feature/brawler"
+            }
+          },
+          "from": "core",
+          "problems": [],
+          "page": "docs/modules/builds/melee.md#fencer"
+        }
+      ]
+    }
+  },
+  {
+    "name": "list: a path and a sub-path",
+    "function": "build",
+    "operation": "list",
+    "path": "magic",
+    "sub_path": "summoner",
+    "expect": {
+      "builds": [
+        {
+          "build": {
+            "key": "summoner",
+            "label": "Summoner",
+            "path": "magic",
+            "sub_path": "summoner",
+            "description": "Fights through what it calls: a familiar first, then beasts, elementals, and the dead, each stronger as the ladder climbs, while the caster stays behind them.",
+            "attributes": {
+              "str": 4,
+              "per": 4,
+              "end": 6,
+              "int": 7,
+              "wil": 6,
+              "agi": 4,
+              "cha": 7,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/iron_allergy"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/orange_magic",
+              "core:skill/black_magic",
+              "core:skill/evasion"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/orange_magic",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/black_magic",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/orange_magic",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/black_magic",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/orange_magic",
+                "to": 80
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/orange_magic",
+                "to": 90
+              },
+              {
+                "skill": "core:skill/black_magic",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/orange_magic",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 80
+              },
+              {
+                "skill": "core:skill/black_magic",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/medicine",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/insight",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/investigation",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/repair",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/survival",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/animal_handling",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/lore",
+                "to": 40
+              }
+            ],
+            "spells": [
+              "core:spell/summon_familiar",
+              "core:spell/bound_blade",
+              "core:spell/drain_life",
+              "core:spell/conjured_barrier",
+              "core:spell/raise_thrall",
+              "core:spell/conjured_blades",
+              "core:spell/summon_elemental"
+            ],
+            "perks_by_level": {
+              "2": "core:feature/arcane_reservoir",
+              "3": "core:feature/hardened_hide",
+              "4": "core:feature/arcane_reservoir",
+              "5": "core:feature/arcane_reservoir",
+              "6": "core:feature/mana_flow",
+              "7": "core:feature/commanding_summons_magic",
+              "8": "core:feature/conjurer",
+              "9": "core:feature/summon_dire",
+              "10": "core:feature/commanding_summons_magic",
+              "11": "core:feature/commanding_summons_physical",
+              "12": "core:feature/commanding_summons_physical",
+              "13": "core:feature/summon_demonic",
+              "14": "core:feature/necromancer",
+              "15": "core:feature/leader",
+              "16": "core:feature/summon_retinue",
+              "17": "core:feature/summon_elder",
+              "18": "core:feature/warded_mind",
+              "19": "core:feature/tinkerer",
+              "20": "core:feature/hardened_hide",
+              "21": "core:feature/quick_learner",
+              "22": "core:feature/polyglot",
+              "23": "core:feature/survivor",
+              "24": "core:feature/summon_ancient",
+              "25": "core:feature/beast_friend",
+              "26": "core:feature/scholar",
+              "27": "core:feature/unshaken",
+              "28": "core:feature/summon_host",
+              "29": "core:feature/meditative",
+              "30": "core:feature/streetwise"
+            }
+          },
+          "from": "core",
+          "problems": [],
+          "page": "docs/modules/builds/magic.md#summoner"
+        }
+      ]
+    }
+  },
+  {
+    "name": "list: a custom build after the core one, with the first level it cannot reach",
+    "function": "build",
+    "operation": "list",
+    "sub_path": "shield_bearer",
+    "custom": [
+      {
+        "key": "early_bulwark",
+        "label": "Early bulwark",
+        "path": "melee",
+        "sub_path": "shield_bearer",
+        "description": "A blade, a shield, and heavy plate: holds the line, blocks blows outright, and outlasts anything that cannot get past the shield.",
+        "attributes": {
+          "str": 7,
+          "per": 6,
+          "end": 7,
+          "int": 4,
+          "wil": 5,
+          "agi": 5,
+          "cha": 4,
+          "lck": 4
+        },
+        "creation_perks": [
+          "core:feature/gifted",
+          "core:feature/beast_phobia"
+        ],
+        "suggested_tag_skills": [
+          "core:skill/blades",
+          "core:skill/shields",
+          "core:skill/heavy_armor"
+        ],
+        "skill_priorities": [
+          {
+            "skill": "core:skill/shields",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/heavy_armor",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 70
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 80
+          },
+          {
+            "skill": "core:skill/intimidation",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 90
+          },
+          {
+            "skill": "core:skill/heavy_armor",
+            "to": 70
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/intimidation",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/unarmed",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/heavy_armor",
+            "to": 100
+          }
+        ],
+        "perks_by_level": {
+          "2": "core:feature/bulwark",
+          "3": "core:feature/shield_training",
+          "4": "core:feature/shield_wall",
+          "5": "core:feature/boss_strike",
+          "6": "core:feature/spell_ward",
+          "7": "core:feature/shield_training",
+          "8": "core:feature/shield_wall",
+          "9": "core:feature/boss_strike",
+          "10": "core:feature/guardian",
+          "11": "core:feature/hardened_hide",
+          "12": "core:feature/bulwark",
+          "13": "core:feature/shield_training",
+          "14": "core:feature/shield_wall",
+          "15": "core:feature/boss_strike",
+          "16": "core:feature/guardian",
+          "17": "core:feature/heavy_armor_expert",
+          "18": "core:feature/spell_ward",
+          "19": "core:feature/boss_strike",
+          "20": "core:feature/guardian",
+          "21": "core:feature/full_weight",
+          "22": "core:feature/carry_through",
+          "23": "core:feature/hardened_hide",
+          "24": "core:feature/spell_ward",
+          "25": "core:feature/unstoppable",
+          "26": "core:feature/catch_breath",
+          "27": "core:feature/berserker",
+          "28": "core:feature/survivor",
+          "29": "core:feature/ever_watchful",
+          "30": "core:feature/intimidating_presence"
+        }
+      }
+    ],
+    "expect": {
+      "builds": [
+        {
+          "build": {
+            "key": "shield_bearer",
+            "label": "Shield-bearer",
+            "path": "melee",
+            "sub_path": "shield_bearer",
+            "description": "A blade, a shield, and heavy plate: holds the line, blocks blows outright, and outlasts anything that cannot get past the shield.",
+            "attributes": {
+              "str": 7,
+              "per": 6,
+              "end": 7,
+              "int": 4,
+              "wil": 5,
+              "agi": 5,
+              "cha": 4,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/beast_phobia"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/blades",
+              "core:skill/shields",
+              "core:skill/heavy_armor"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/shields",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 80
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 90
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/unarmed",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 100
+              }
+            ],
+            "perks_by_level": {
+              "2": "core:feature/hardened_hide",
+              "3": "core:feature/shield_training",
+              "4": "core:feature/shield_wall",
+              "5": "core:feature/boss_strike",
+              "6": "core:feature/spell_ward",
+              "7": "core:feature/shield_training",
+              "8": "core:feature/shield_wall",
+              "9": "core:feature/boss_strike",
+              "10": "core:feature/guardian",
+              "11": "core:feature/hardened_hide",
+              "12": "core:feature/bulwark",
+              "13": "core:feature/shield_training",
+              "14": "core:feature/shield_wall",
+              "15": "core:feature/boss_strike",
+              "16": "core:feature/guardian",
+              "17": "core:feature/heavy_armor_expert",
+              "18": "core:feature/spell_ward",
+              "19": "core:feature/boss_strike",
+              "20": "core:feature/guardian",
+              "21": "core:feature/full_weight",
+              "22": "core:feature/carry_through",
+              "23": "core:feature/hardened_hide",
+              "24": "core:feature/spell_ward",
+              "25": "core:feature/unstoppable",
+              "26": "core:feature/catch_breath",
+              "27": "core:feature/berserker",
+              "28": "core:feature/survivor",
+              "29": "core:feature/ever_watchful",
+              "30": "core:feature/intimidating_presence"
+            }
+          },
+          "from": "core",
+          "problems": [],
+          "page": "docs/modules/builds/melee.md#shield-bearer"
+        },
+        {
+          "build": {
+            "key": "early_bulwark",
+            "label": "Early bulwark",
+            "path": "melee",
+            "sub_path": "shield_bearer",
+            "description": "A blade, a shield, and heavy plate: holds the line, blocks blows outright, and outlasts anything that cannot get past the shield.",
+            "attributes": {
+              "str": 7,
+              "per": 6,
+              "end": 7,
+              "int": 4,
+              "wil": 5,
+              "agi": 5,
+              "cha": 4,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/beast_phobia"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/blades",
+              "core:skill/shields",
+              "core:skill/heavy_armor"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/shields",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 80
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 90
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/intimidation",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/unarmed",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/shields",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/heavy_armor",
+                "to": 100
+              }
+            ],
+            "perks_by_level": {
+              "2": "core:feature/bulwark",
+              "3": "core:feature/shield_training",
+              "4": "core:feature/shield_wall",
+              "5": "core:feature/boss_strike",
+              "6": "core:feature/spell_ward",
+              "7": "core:feature/shield_training",
+              "8": "core:feature/shield_wall",
+              "9": "core:feature/boss_strike",
+              "10": "core:feature/guardian",
+              "11": "core:feature/hardened_hide",
+              "12": "core:feature/bulwark",
+              "13": "core:feature/shield_training",
+              "14": "core:feature/shield_wall",
+              "15": "core:feature/boss_strike",
+              "16": "core:feature/guardian",
+              "17": "core:feature/heavy_armor_expert",
+              "18": "core:feature/spell_ward",
+              "19": "core:feature/boss_strike",
+              "20": "core:feature/guardian",
+              "21": "core:feature/full_weight",
+              "22": "core:feature/carry_through",
+              "23": "core:feature/hardened_hide",
+              "24": "core:feature/spell_ward",
+              "25": "core:feature/unstoppable",
+              "26": "core:feature/catch_breath",
+              "27": "core:feature/berserker",
+              "28": "core:feature/survivor",
+              "29": "core:feature/ever_watchful",
+              "30": "core:feature/intimidating_presence"
+            }
+          },
+          "from": "custom",
+          "problems": [
+            {
+              "level": 2,
+              "message": "perk \"core:feature/bulwark\" is not met: level 12 (has 2), shields 70 (has 30), perk shield_training rank 2 (has 0)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "list: a custom build whose draft fails creation lists every creation problem at level 1",
+    "function": "build",
+    "operation": "list",
+    "sub_path": "bad_buy",
+    "custom": [
+      {
+        "key": "bad_buy",
+        "label": "Bad buy",
+        "path": "melee",
+        "sub_path": "bad_buy",
+        "description": "A blade in light armor and no shield: slips the blow instead of taking it, and answers a dodge with a riposte.",
+        "attributes": {
+          "str": 10,
+          "per": 6,
+          "end": 6,
+          "int": 4,
+          "wil": 4,
+          "agi": 8,
+          "cha": 4,
+          "lck": 4
+        },
+        "creation_perks": [
+          "core:feature/gifted",
+          "core:feature/small_frame"
+        ],
+        "suggested_tag_skills": [
+          "core:skill/blades",
+          "core:skill/evasion"
+        ],
+        "skill_priorities": [
+          {
+            "skill": "core:skill/evasion",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/light_armor",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/piercing",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/stealth",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/stealth",
+            "to": 70
+          },
+          {
+            "skill": "core:skill/unarmed",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/lockpick",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/sleight_of_hand",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/light_armor",
+            "to": 100
+          }
+        ],
+        "perks_by_level": {
+          "2": "core:feature/sidestep",
+          "3": "core:feature/ever_watchful",
+          "4": "core:feature/low_guard",
+          "5": "core:feature/full_weight",
+          "6": "core:feature/follow_up",
+          "7": "core:feature/armored_evasion",
+          "8": "core:feature/hardened_hide",
+          "9": "core:feature/easy_stride",
+          "10": "core:feature/fleet_footed",
+          "11": "core:feature/carry_through",
+          "12": "core:feature/fencers_measure",
+          "13": "core:feature/riposte",
+          "14": "core:feature/armored_evasion",
+          "15": "core:feature/catch_breath",
+          "16": "core:feature/berserker",
+          "17": "core:feature/ready_hand",
+          "18": "core:feature/press_on",
+          "19": "core:feature/armored_evasion",
+          "20": "core:feature/precise_thrust",
+          "21": "core:feature/backstab",
+          "22": "core:feature/ghost",
+          "23": "core:feature/hardened_hide",
+          "24": "core:feature/hardened_hide",
+          "25": "core:feature/night_eyes",
+          "26": "core:feature/assassin",
+          "27": "core:feature/iron_stomach",
+          "28": "core:feature/streetwise",
+          "29": "core:feature/pack_mule",
+          "30": "core:feature/brawler"
+        }
+      }
+    ],
+    "expect": {
+      "builds": [
+        {
+          "build": {
+            "key": "bad_buy",
+            "label": "Bad buy",
+            "path": "melee",
+            "sub_path": "bad_buy",
+            "description": "A blade in light armor and no shield: slips the blow instead of taking it, and answers a dodge with a riposte.",
+            "attributes": {
+              "str": 10,
+              "per": 6,
+              "end": 6,
+              "int": 4,
+              "wil": 4,
+              "agi": 8,
+              "cha": 4,
+              "lck": 4
+            },
+            "creation_perks": [
+              "core:feature/gifted",
+              "core:feature/small_frame"
+            ],
+            "suggested_tag_skills": [
+              "core:skill/blades",
+              "core:skill/evasion"
+            ],
+            "skill_priorities": [
+              {
+                "skill": "core:skill/evasion",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/light_armor",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 60
+              },
+              {
+                "skill": "core:skill/piercing",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/stealth",
+                "to": 50
+              },
+              {
+                "skill": "core:skill/stealth",
+                "to": 70
+              },
+              {
+                "skill": "core:skill/unarmed",
+                "to": 30
+              },
+              {
+                "skill": "core:skill/lockpick",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/sleight_of_hand",
+                "to": 40
+              },
+              {
+                "skill": "core:skill/evasion",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/blades",
+                "to": 100
+              },
+              {
+                "skill": "core:skill/light_armor",
+                "to": 100
+              }
+            ],
+            "perks_by_level": {
+              "2": "core:feature/sidestep",
+              "3": "core:feature/ever_watchful",
+              "4": "core:feature/low_guard",
+              "5": "core:feature/full_weight",
+              "6": "core:feature/follow_up",
+              "7": "core:feature/armored_evasion",
+              "8": "core:feature/hardened_hide",
+              "9": "core:feature/easy_stride",
+              "10": "core:feature/fleet_footed",
+              "11": "core:feature/carry_through",
+              "12": "core:feature/fencers_measure",
+              "13": "core:feature/riposte",
+              "14": "core:feature/armored_evasion",
+              "15": "core:feature/catch_breath",
+              "16": "core:feature/berserker",
+              "17": "core:feature/ready_hand",
+              "18": "core:feature/press_on",
+              "19": "core:feature/armored_evasion",
+              "20": "core:feature/precise_thrust",
+              "21": "core:feature/backstab",
+              "22": "core:feature/ghost",
+              "23": "core:feature/hardened_hide",
+              "24": "core:feature/hardened_hide",
+              "25": "core:feature/night_eyes",
+              "26": "core:feature/assassin",
+              "27": "core:feature/iron_stomach",
+              "28": "core:feature/streetwise",
+              "29": "core:feature/pack_mule",
+              "30": "core:feature/brawler"
+            }
+          },
+          "from": "custom",
+          "problems": [
+            {
+              "level": 1,
+              "message": "14 points spent, more than the 10 to distribute"
+            },
+            {
+              "level": 1,
+              "message": "3 tag skills are needed, 2 chosen"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "apply: shield-bearer at level 1, a human with a fourth tag skill",
+    "function": "build",
+    "operation": "apply",
+    "build": "shield_bearer",
+    "level": 1,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/former_soldier",
+      "tag_skills": [
+        "core:skill/athletics"
+      ]
+    },
+    "expect": {
+      "name": "Brunna",
+      "actor": {
+        "sex": "female",
+        "attributes": {
+          "str": 7,
+          "per": 6,
+          "end": 7,
+          "int": 4,
+          "wil": 5,
+          "agi": 5,
+          "cha": 5,
+          "lck": 5
+        },
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "blades": 40,
+          "blunt": 23,
+          "piercing": 17,
+          "unarmed": 17,
+          "shields": 39,
+          "red_magic": 15,
+          "orange_magic": 15,
+          "yellow_magic": 15,
+          "green_magic": 15,
+          "blue_magic": 15,
+          "indigo_magic": 15,
+          "violet_magic": 15,
+          "white_magic": 15,
+          "black_magic": 15,
+          "stealth": 17,
+          "lockpick": 17,
+          "sleight_of_hand": 17,
+          "persuasion": 17,
+          "deception": 17,
+          "intimidation": 17,
+          "lore": 15,
+          "investigation": 15,
+          "insight": 19,
+          "survival": 19,
+          "animal_handling": 17,
+          "medicine": 15,
+          "athletics": 23,
+          "repair": 15,
+          "alchemy": 15,
+          "blacksmithing": 23,
+          "crafting": 15,
+          "enchanting": 15,
+          "engineering": 15,
+          "building": 23,
+          "farming": 21,
+          "bows": 19,
+          "crossbows": 19,
+          "guns": 19,
+          "throwing_weapons": 19,
+          "light_armor": 17,
+          "medium_armor": 21,
+          "heavy_armor": 23,
+          "unarmored": 17,
+          "evasion": 17
+        },
+        "tags": [
+          "blades",
+          "shields",
+          "heavy_armor",
+          "athletics"
+        ],
+        "growth": {
+          "hp": 0,
+          "mp": 0,
+          "sp": 0
+        },
+        "resources": {
+          "ap": 4,
+          "hp": 83,
+          "mp": 42,
+          "sp": 52
+        },
+        "conditions": [],
+        "modifiers": [],
+        "flags": [],
+        "perks": {
+          "human_versatility": 1,
+          "human_ambition": 1,
+          "gifted": 1,
+          "beast_phobia": 1
+        },
+        "spells": [],
+        "known_effects": [],
+        "inventory": [],
+        "equipped": {},
+        "build_key": "shield_bearer"
+      },
+      "unspent_points": 0,
+      "stopped": null
+    }
+  },
+  {
+    "name": "apply: fencer at level 5, a hill dwarf scout",
+    "function": "build",
+    "operation": "apply",
+    "build": "fencer",
+    "level": 5,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/scout"
+    },
+    "expect": {
+      "name": "Brunna",
+      "actor": {
+        "sex": "female",
+        "attributes": {
+          "str": 7,
+          "per": 6,
+          "end": 8,
+          "int": 4,
+          "wil": 5,
+          "agi": 7,
+          "cha": 4,
+          "lck": 4
+        },
+        "level": 5,
+        "xp": 9000,
+        "skills": {
+          "blades": 40,
+          "blunt": 21,
+          "piercing": 23,
+          "unarmed": 23,
+          "shields": 23,
+          "red_magic": 15,
+          "orange_magic": 15,
+          "yellow_magic": 15,
+          "green_magic": 15,
+          "blue_magic": 15,
+          "indigo_magic": 15,
+          "violet_magic": 15,
+          "white_magic": 15,
+          "black_magic": 15,
+          "stealth": 33,
+          "lockpick": 23,
+          "sleight_of_hand": 23,
+          "persuasion": 15,
+          "deception": 15,
+          "intimidation": 15,
+          "lore": 15,
+          "investigation": 15,
+          "insight": 19,
+          "survival": 31,
+          "animal_handling": 17,
+          "medicine": 15,
+          "athletics": 21,
+          "repair": 15,
+          "alchemy": 15,
+          "blacksmithing": 21,
+          "crafting": 15,
+          "enchanting": 15,
+          "engineering": 15,
+          "building": 21,
+          "farming": 23,
+          "bows": 27,
+          "crossbows": 19,
+          "guns": 19,
+          "throwing_weapons": 19,
+          "light_armor": 42,
+          "medium_armor": 23,
+          "heavy_armor": 21,
+          "unarmored": 23,
+          "evasion": 50
+        },
+        "tags": [
+          "blades",
+          "evasion",
+          "light_armor"
+        ],
+        "growth": {
+          "hp": 0,
+          "mp": 0,
+          "sp": 0
+        },
+        "resources": {
+          "ap": 5,
+          "hp": 107,
+          "mp": 50,
+          "sp": 65
+        },
+        "conditions": [],
+        "modifiers": [],
+        "flags": [],
+        "perks": {
+          "dwarf_darkvision": 1,
+          "dwarf_resilience": 1,
+          "dwarf_stoneworker": 1,
+          "hill_dwarf_toughness": 1,
+          "gifted": 1,
+          "small_frame": 1,
+          "sidestep": 1,
+          "ever_watchful": 1,
+          "low_guard": 1,
+          "full_weight": 1
+        },
+        "spells": [],
+        "known_effects": [],
+        "inventory": [],
+        "equipped": {},
+        "build_key": "fencer"
+      },
+      "unspent_points": 0,
+      "stopped": null
+    }
+  },
+  {
+    "name": "apply: blaster at level 10 with rolls",
+    "function": "build",
+    "operation": "apply",
+    "build": "blaster",
+    "level": 10,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/arcane_apprentice",
+      "tag_skills": [
+        "core:skill/lore"
+      ]
+    },
+    "rolls": [
+      {
+        "luck_roll": 3
+      },
+      {
+        "luck_roll": 1,
+        "hp_roll": 2,
+        "mp_roll": 1,
+        "sp_roll": 0
+      },
+      {},
+      {
+        "luck_roll": 5,
+        "hp_roll": 1
+      }
+    ],
+    "expect": {
+      "name": "Brunna",
+      "actor": {
+        "sex": "female",
+        "attributes": {
+          "str": 4,
+          "per": 5,
+          "end": 6,
+          "int": 8,
+          "wil": 7,
+          "agi": 4,
+          "cha": 5,
+          "lck": 5
+        },
+        "level": 10,
+        "xp": 40500,
+        "skills": {
+          "blades": 15,
+          "blunt": 15,
+          "piercing": 15,
+          "unarmed": 15,
+          "shields": 19,
+          "red_magic": 100,
+          "orange_magic": 25,
+          "yellow_magic": 25,
+          "green_magic": 25,
+          "blue_magic": 25,
+          "indigo_magic": 100,
+          "violet_magic": 25,
+          "white_magic": 25,
+          "black_magic": 25,
+          "stealth": 15,
+          "lockpick": 15,
+          "sleight_of_hand": 15,
+          "persuasion": 17,
+          "deception": 17,
+          "intimidation": 17,
+          "lore": 41,
+          "investigation": 31,
+          "insight": 17,
+          "survival": 17,
+          "animal_handling": 21,
+          "medicine": 25,
+          "athletics": 15,
+          "repair": 25,
+          "alchemy": 25,
+          "blacksmithing": 15,
+          "crafting": 25,
+          "enchanting": 25,
+          "engineering": 25,
+          "building": 15,
+          "farming": 19,
+          "bows": 17,
+          "crossbows": 17,
+          "guns": 17,
+          "throwing_weapons": 17,
+          "light_armor": 15,
+          "medium_armor": 19,
+          "heavy_armor": 15,
+          "unarmored": 15,
+          "evasion": 100
+        },
+        "tags": [
+          "red_magic",
+          "indigo_magic",
+          "evasion",
+          "lore"
+        ],
+        "growth": {
+          "hp": 3,
+          "mp": 1,
+          "sp": 0
+        },
+        "resources": {
+          "ap": 3,
+          "hp": 129,
+          "mp": 131,
+          "sp": 65
+        },
+        "conditions": [],
+        "modifiers": [],
+        "flags": [],
+        "perks": {
+          "human_versatility": 1,
+          "human_ambition": 1,
+          "gifted": 1,
+          "iron_allergy": 1,
+          "arcane_reservoir": 3,
+          "hardened_hide": 1,
+          "pyromancer": 2,
+          "mana_flow": 1,
+          "telekinetic": 1,
+          "meditative": 1
+        },
+        "spells": [],
+        "known_effects": [],
+        "inventory": [],
+        "equipped": {},
+        "build_key": "blaster"
+      },
+      "unspent_points": 0,
+      "stopped": null
+    }
+  },
+  {
+    "name": "apply: two-handed as a hill dwarf stops at level 6 and keeps level 5",
+    "function": "build",
+    "operation": "apply",
+    "build": "two_handed",
+    "level": 10,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/former_soldier"
+    },
+    "expect": {
+      "name": "Brunna",
+      "actor": {
+        "sex": "female",
+        "attributes": {
+          "str": 9,
+          "per": 6,
+          "end": 9,
+          "int": 4,
+          "wil": 6,
+          "agi": 3,
+          "cha": 4,
+          "lck": 4
+        },
+        "level": 5,
+        "xp": 9000,
+        "skills": {
+          "blades": 40,
+          "blunt": 50,
+          "piercing": 13,
+          "unarmed": 13,
+          "shields": 37,
+          "red_magic": 15,
+          "orange_magic": 15,
+          "yellow_magic": 15,
+          "green_magic": 15,
+          "blue_magic": 15,
+          "indigo_magic": 15,
+          "violet_magic": 15,
+          "white_magic": 15,
+          "black_magic": 15,
+          "stealth": 13,
+          "lockpick": 13,
+          "sleight_of_hand": 13,
+          "persuasion": 15,
+          "deception": 15,
+          "intimidation": 18,
+          "lore": 15,
+          "investigation": 15,
+          "insight": 19,
+          "survival": 19,
+          "animal_handling": 19,
+          "medicine": 15,
+          "athletics": 27,
+          "repair": 15,
+          "alchemy": 15,
+          "blacksmithing": 27,
+          "crafting": 15,
+          "enchanting": 15,
+          "engineering": 15,
+          "building": 27,
+          "farming": 25,
+          "bows": 19,
+          "crossbows": 19,
+          "guns": 19,
+          "throwing_weapons": 19,
+          "light_armor": 13,
+          "medium_armor": 25,
+          "heavy_armor": 60,
+          "unarmored": 13,
+          "evasion": 13
+        },
+        "tags": [
+          "blunt",
+          "heavy_armor",
+          "intimidation"
+        ],
+        "growth": {
+          "hp": 0,
+          "mp": 0,
+          "sp": 0
+        },
+        "resources": {
+          "ap": 3,
+          "hp": 145,
+          "mp": 50,
+          "sp": 70
+        },
+        "conditions": [],
+        "modifiers": [],
+        "flags": [],
+        "perks": {
+          "dwarf_darkvision": 1,
+          "dwarf_resilience": 1,
+          "dwarf_stoneworker": 1,
+          "hill_dwarf_toughness": 1,
+          "gifted": 1,
+          "beast_phobia": 1,
+          "hardened_hide": 2,
+          "full_weight": 1,
+          "forward_guard": 1
+        },
+        "spells": [],
+        "known_effects": [],
+        "inventory": [],
+        "equipped": {},
+        "build_key": "two_handed"
+      },
+      "unspent_points": 0,
+      "stopped": {
+        "level": 6,
+        "message": "perk \"core:feature/follow_up\" is not met: agi 5 (has 4)"
+      }
+    }
+  },
+  {
+    "name": "apply: a custom build with a problem is refused with its problems",
+    "function": "build",
+    "operation": "apply",
+    "custom": [
+      {
+        "key": "early_bulwark",
+        "label": "Early bulwark",
+        "path": "melee",
+        "sub_path": "shield_bearer",
+        "description": "A blade, a shield, and heavy plate: holds the line, blocks blows outright, and outlasts anything that cannot get past the shield.",
+        "attributes": {
+          "str": 7,
+          "per": 6,
+          "end": 7,
+          "int": 4,
+          "wil": 5,
+          "agi": 5,
+          "cha": 4,
+          "lck": 4
+        },
+        "creation_perks": [
+          "core:feature/gifted",
+          "core:feature/beast_phobia"
+        ],
+        "suggested_tag_skills": [
+          "core:skill/blades",
+          "core:skill/shields",
+          "core:skill/heavy_armor"
+        ],
+        "skill_priorities": [
+          {
+            "skill": "core:skill/shields",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/heavy_armor",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 70
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 80
+          },
+          {
+            "skill": "core:skill/intimidation",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/blades",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 90
+          },
+          {
+            "skill": "core:skill/heavy_armor",
+            "to": 70
+          },
+          {
+            "skill": "core:skill/evasion",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/intimidation",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/unarmed",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/shields",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/heavy_armor",
+            "to": 100
+          }
+        ],
+        "perks_by_level": {
+          "2": "core:feature/bulwark",
+          "3": "core:feature/shield_training",
+          "4": "core:feature/shield_wall",
+          "5": "core:feature/boss_strike",
+          "6": "core:feature/spell_ward",
+          "7": "core:feature/shield_training",
+          "8": "core:feature/shield_wall",
+          "9": "core:feature/boss_strike",
+          "10": "core:feature/guardian",
+          "11": "core:feature/hardened_hide",
+          "12": "core:feature/bulwark",
+          "13": "core:feature/shield_training",
+          "14": "core:feature/shield_wall",
+          "15": "core:feature/boss_strike",
+          "16": "core:feature/guardian",
+          "17": "core:feature/heavy_armor_expert",
+          "18": "core:feature/spell_ward",
+          "19": "core:feature/boss_strike",
+          "20": "core:feature/guardian",
+          "21": "core:feature/full_weight",
+          "22": "core:feature/carry_through",
+          "23": "core:feature/hardened_hide",
+          "24": "core:feature/spell_ward",
+          "25": "core:feature/unstoppable",
+          "26": "core:feature/catch_breath",
+          "27": "core:feature/berserker",
+          "28": "core:feature/survivor",
+          "29": "core:feature/ever_watchful",
+          "30": "core:feature/intimidating_presence"
+        }
+      }
+    ],
+    "level": 3,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout",
+      "tag_skills": [
+        "core:skill/athletics"
+      ]
+    },
+    "expect": {
+      "error": "the build has problems: level 2: perk \"core:feature/bulwark\" is not met: level 12 (has 2), shields 70 (has 30), perk shield_training rank 2 (has 0)"
+    }
+  },
+  {
+    "name": "apply: an unknown build",
+    "function": "build",
+    "operation": "apply",
+    "build": "nope",
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/scout"
+    },
+    "expect": {
+      "error": "build \"nope\" is not defined"
+    }
+  },
+  {
+    "name": "apply: a level over max_level",
+    "function": "build",
+    "operation": "apply",
+    "build": "fencer",
+    "level": 31,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/scout"
+    },
+    "expect": {
+      "error": "level 31 is not from 1 to 30"
+    }
+  },
+  {
+    "name": "apply: a luck roll over LCK is refused",
+    "function": "build",
+    "operation": "apply",
+    "build": "fencer",
+    "level": 2,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/scout"
+    },
+    "rolls": [
+      {
+        "luck_roll": 99
+      }
+    ],
+    "expect": {
+      "error": "luck_roll out of range"
+    }
+  },
+  {
+    "name": "apply: build and custom together are refused",
+    "function": "build",
+    "operation": "apply",
+    "build": "fencer",
+    "custom": [
+      {
+        "key": "my_support",
+        "label": "My support",
+        "path": "magic",
+        "sub_path": "my_support",
+        "description": "Heals, wards, and lifts the party: keeps the front line standing with green and white magic, and leads it with a song.",
+        "attributes": {
+          "str": 4,
+          "per": 5,
+          "end": 4,
+          "int": 6,
+          "wil": 7,
+          "agi": 4,
+          "cha": 8,
+          "lck": 4
+        },
+        "creation_perks": [
+          "core:feature/gifted",
+          "core:feature/undead_phobia"
+        ],
+        "suggested_tag_skills": [
+          "core:skill/green_magic",
+          "core:skill/white_magic",
+          "core:skill/persuasion"
+        ],
+        "skill_priorities": [
+          {
+            "skill": "core:skill/green_magic",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/white_magic",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/persuasion",
+            "to": 30
+          },
+          {
+            "skill": "core:skill/white_magic",
+            "to": 50
+          },
+          {
+            "skill": "core:skill/medicine",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/insight",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/green_magic",
+            "to": 80
+          },
+          {
+            "skill": "core:skill/persuasion",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/white_magic",
+            "to": 80
+          },
+          {
+            "skill": "core:skill/green_magic",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/persuasion",
+            "to": 80
+          },
+          {
+            "skill": "core:skill/white_magic",
+            "to": 100
+          },
+          {
+            "skill": "core:skill/medicine",
+            "to": 60
+          },
+          {
+            "skill": "core:skill/medicine",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/insight",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/investigation",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/repair",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/survival",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/animal_handling",
+            "to": 40
+          },
+          {
+            "skill": "core:skill/lore",
+            "to": 40
+          }
+        ],
+        "spells": [
+          "core:spell/mend_wounds",
+          "core:spell/holy_light",
+          "core:spell/blessing",
+          "core:spell/cure_poison",
+          "core:spell/regeneration",
+          "core:spell/holy_ward",
+          "core:spell/cleanse",
+          "core:spell/greater_heal",
+          "core:spell/mass_heal",
+          "core:spell/renewal"
+        ],
+        "perks_by_level": {
+          "2": "core:feature/arcane_reservoir",
+          "3": "core:feature/arcane_reservoir",
+          "4": "core:feature/hardened_hide",
+          "5": "core:feature/hardened_hide",
+          "6": "core:feature/mana_flow",
+          "7": "core:feature/field_medic",
+          "8": "core:feature/healer",
+          "9": "core:feature/zealot",
+          "10": "core:feature/empath",
+          "11": "core:feature/healer",
+          "12": "core:feature/zealot",
+          "13": "core:feature/meditative",
+          "14": "core:feature/leader",
+          "15": "core:feature/unshaken",
+          "16": "core:feature/warded_mind",
+          "17": "core:feature/arcane_reservoir",
+          "18": "core:feature/bardic_inspiration",
+          "19": "core:feature/bardic_inspiration",
+          "20": "core:feature/hardened_hide",
+          "21": "core:feature/ever_watchful",
+          "22": "core:feature/quick_learner",
+          "23": "core:feature/trap_sense",
+          "24": "core:feature/polyglot",
+          "25": "core:feature/streetwise",
+          "26": "core:feature/tinkerer",
+          "27": "core:feature/haggler",
+          "28": "core:feature/bardic_anthem",
+          "29": "core:feature/tracker",
+          "30": "core:feature/beast_friend"
+        }
+      }
+    ],
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "background": "core:background/scout"
+    },
+    "expect": {
+      "error": "build apply takes build or one custom build"
+    }
+  },
+  {
+    "name": "apply: a human with only the build's three tag skills fails creation",
+    "function": "build",
+    "operation": "apply",
+    "build": "fencer",
+    "level": 1,
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/human",
+      "background": "core:background/scout"
+    },
+    "expect": {
+      "error": "the draft is not complete: 4 tag skills are needed, 3 chosen"
+    }
+  }
+]

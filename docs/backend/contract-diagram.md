@@ -7,7 +7,7 @@ Run `python ruleset/scripts/contract_diagram.py --write` after a contract change
 `test_contract_diagram.py` fails until the page matches. What the contract is:
 [README.md](README.md#commands) and [contract.md](../core/contract.md).
 
-32 commands. Each is a class diagram of its input and its result; a field whose type is
+33 commands. Each is a class diagram of its input and its result; a field whose type is
 a shared type of `common.json` links to it, and the shared types are drawn once, below.
 
 ## Shared types
@@ -110,6 +110,7 @@ classDiagram
     }
     class stored_actor {
         attributes attributes
+        key build_key
         integer coins
         List~object~ conditions
         object equipped
@@ -320,6 +321,35 @@ classDiagram
     class knowledge_mark
     bestiary_input --> knowledge_mark : knowledge
     bestiary_result --> knowledge_mark : knowledge
+```
+
+## build
+
+Suggested builds: list them (core, enabled modules, and builds from files) with their problems, and make a character from one at a level, replaying its level-ups through the progression rules.
+
+```mermaid
+classDiagram
+    class build_input {
+        key build
+        List~object~ custom
+        creation_draft draft
+        integer level
+        enum operation
+        enum path
+        List~object~ rolls
+        key sub_path
+    }
+    class build_result {
+        stored_actor actor
+        List~object~ builds
+        string name
+        null_or_object stopped
+        integer unspent_points
+    }
+    class creation_draft
+    class stored_actor
+    build_input --> creation_draft : draft
+    build_result --> stored_actor : actor
 ```
 
 ## casting

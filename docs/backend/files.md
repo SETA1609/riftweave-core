@@ -21,6 +21,7 @@ Anything a person makes in one app can be exported as a file and imported into t
 | `session` | a session (`common.json#/definitions/session`), the save of APP-16 | a saved game |
 | `spell` | a spell row as `spells/core.json` holds it, which the `author` command accepts (APP-10) | spell creation (APP-22) |
 | `monster` | a monster row as `monsters/core.json` holds it, which `print` composes and checks ([print.md](print.md#custom-monsters-and-npcs), BE_S09_07) | a GM, by hand until the editor (BE_S20_03) |
+| `build` | a build row as `builds/core.json` holds it (`build.schema.json#/definitions/build`), which `build list` checks and `build apply` makes a character from with `custom` ([builds.md](builds.md), BE_S07_05) | a GM or a player, by hand until the build page (FE_S07_06) |
 
 The **settings** file keeps its own format, which already names its kind (`"riftweave":
 "settings"`, [settings.md](settings.md)); an import that finds it hands it to the settings
