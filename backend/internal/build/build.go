@@ -9,11 +9,19 @@ package build
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
+	"io/fs"
+	"maps"
+	"slices"
+	"strconv"
+	"strings"
+	"unicode"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/creation"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
+	"github.com/SETA1609/riftweave-core/backend/internal/progression"
 )
 
 // Operation is what the command does.
@@ -49,6 +57,18 @@ const (
 	targetStartingSkillPoints = "starting_skill_points"
 	operationLevelUp          = "level_up"
 	variableLevel             = "level"
+)
+
+// The page of each path, and the growth pools a replay adds the rolls to.
+const (
+	pageMelee      = "melee.md"
+	pageMagic      = "magic.md"
+	pageRanged     = "ranged.md"
+	pageHybrid     = "hybrids.md"
+	poolHitPoints  = "hp"
+	poolManaPoints = "mp"
+	poolStamina    = "sp"
+	messageNoPerk  = "the build names no perk"
 )
 
 // errNotImplemented is what each stub returns until the command is built.
@@ -153,26 +173,189 @@ type Applied struct {
 
 // Run is the `build` command.
 func Run(ruleset *data.Ruleset, input Input) (any, error) {
-	return nil, errNotImplemented
+	switch input.Operation {
+	case OperationList:
+		return list(ruleset, input)
+	case OperationApply:
+		return nil, errNotImplemented
+	}
+	return nil, &data.NotDefinedError{Kind: "build operation", Key: string(input.Operation)}
+}
+
+// list is the builds that match the filter, each with its page (core only) and its problems.
+func list(ruleset *data.Ruleset, input Input) (List, error) {
+	rows, err := Rows(ruleset)
+	if err != nil {
+		return List{}, err
+	}
+	for _, plan := range input.Custom {
+		rows = append(rows, Row{Plan: plan, From: FromCustom})
+	}
+	listed := make([]Listed, 0, len(rows))
+	for _, row := range rows {
+		if !matches(&row.Plan, input) {
+			continue
+		}
+		problems, err := Check(ruleset, &row.Plan)
+		if err != nil {
+			return List{}, err
+		}
+		entry := Listed{Build: row.Plan, From: row.From, Problems: problems}
+		if row.From == FromCore {
+			entry.Page = Page(&row.Plan)
+		}
+		listed = append(listed, entry)
+	}
+	return List{Builds: listed}, nil
+}
+
+// matches reports whether a build passes the path and sub_path filters, each only when given.
+func matches(plan *Plan, input Input) bool {
+	return (input.Path == nil || plan.Path == *input.Path) &&
+		(input.SubPath == nil || plan.SubPath == *input.SubPath)
 }
 
 // Rows is every build in the data: builds/core.json in file order, then each module's, in the
 // order the modules were loaded and the files their manifests list.
 func Rows(ruleset *data.Ruleset) ([]Row, error) {
-	return nil, errNotImplemented
+	plans, err := readBuilds(ruleset.Files, buildsFile)
+	if err != nil {
+		return nil, err
+	}
+	rows := make([]Row, 0, len(plans))
+	for _, plan := range plans {
+		rows = append(rows, Row{Plan: plan, From: FromCore})
+	}
+	for _, module := range ruleset.ModuleFiles {
+		moduleRows, err := rowsOfModule(module)
+		if err != nil {
+			return nil, err
+		}
+		rows = append(rows, moduleRows...)
+	}
+	return rows, nil
+}
+
+// rowsOfModule is the builds of the data files a module's manifest lists, from the manifest's id.
+func rowsOfModule(module fs.FS) ([]Row, error) {
+	var manifest struct {
+		Identifier string   `json:"id"`
+		Data       []string `json:"data"`
+	}
+	if err := readJSON(module, manifestFile, &manifest); err != nil {
+		return nil, err
+	}
+	var rows []Row
+	for _, file := range manifest.Data {
+		plans, err := readBuilds(module, file)
+		if err != nil {
+			return nil, err
+		}
+		for _, plan := range plans {
+			rows = append(rows, Row{Plan: plan, From: manifest.Identifier})
+		}
+	}
+	return rows, nil
+}
+
+// readBuilds is the rows of the builds wrapper of one file; a file without one has none.
+func readBuilds(fileSystem fs.FS, file string) ([]Plan, error) {
+	var collections map[string]json.RawMessage
+	if err := readJSON(fileSystem, file, &collections); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	wrapped, has := collections[buildsWrapper]
+	if !has {
+		return nil, nil
+	}
+	var plans []Plan
+	if err := json.Unmarshal(wrapped, &plans); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	return plans, nil
+}
+
+// readJSON decodes one file of a file system into target.
+func readJSON(fileSystem fs.FS, file string, target any) error {
+	content, err := fs.ReadFile(fileSystem, file)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(content, target)
 }
 
 // Page is a build's page and the anchor of its label's heading, such as
 // docs/modules/builds/melee.md#shield-bearer.
 func Page(plan *Plan) string {
+	return pageDirectory + pageFile(plan.Path) + "#" + anchor(plan.Label)
+}
+
+// pageFile is the page of a path.
+func pageFile(path string) string {
+	switch path {
+	case PathMelee:
+		return pageMelee
+	case PathMagic:
+		return pageMagic
+	case PathRanged:
+		return pageRanged
+	case PathHybrid:
+		return pageHybrid
+	}
 	return ""
+}
+
+// anchor is a label in lower case, keeping only letters, digits, spaces, '-' and '_', with each
+// space made '-'.
+func anchor(label string) string {
+	var kept strings.Builder
+	for _, character := range strings.ToLower(label) {
+		switch {
+		case character == ' ':
+			kept.WriteRune('-')
+		case unicode.IsLetter(character), unicode.IsDigit(character), character == '-', character == '_':
+			kept.WriteRune(character)
+		}
+	}
+	return kept.String()
 }
 
 // Check is a build's problems: the creation steps (creation_perks, attributes, tag_skills) a draft
 // of it fails, all at level 1; else the first level a replay to max_level cannot reach, with no
 // race, no background, and every roll 0. Empty for a legal build.
 func Check(ruleset *data.Ruleset, plan *Plan) ([]Problem, error) {
-	return nil, errNotImplemented
+	draft := draftOf(ruleset, plan, nil)
+	answer, err := creation.Run(ruleset, creation.Input{Operation: creation.OperationCheck, Draft: &draft})
+	if err != nil {
+		return nil, err
+	}
+	checked := answer.(creation.Check)
+	problems := []Problem{}
+	for _, problem := range checked.Problems {
+		if isCreationStep(problem.Step) {
+			problems = append(problems, Problem{Level: 1, Message: problem.Message})
+		}
+	}
+	if len(problems) > 0 {
+		return problems, nil
+	}
+	stopped, err := replay(ruleset, plan, startSheet(ruleset, plan, checked, draft), ruleset.Progression.MaximumLevel, nil)
+	if err != nil {
+		return nil, err
+	}
+	if stopped != nil {
+		problems = append(problems, *stopped)
+	}
+	return problems, nil
+}
+
+// isCreationStep is one of the creation steps a build's own draft answers for.
+func isCreationStep(step creation.Step) bool {
+	switch step {
+	case creation.StepCreationPerks, creation.StepAttributes, creation.StepTagSkills:
+		return true
+	}
+	return false
 }
 
 // Apply makes a character from a build: the input's draft finished with the build's points,
@@ -194,25 +377,225 @@ type sheet struct {
 	level      int64
 }
 
+// startSheet is the sheet a replay of a checked draft starts on: its attributes, skills, and tags,
+// the creation perks held, no growth, and the start level.
+func startSheet(ruleset *data.Ruleset, plan *Plan, checked creation.Check, draft creation.Draft) *sheet {
+	perks := map[string]int64{}
+	for _, ref := range plan.CreationPerks {
+		perks[refKey(ref)] = 1
+	}
+	return &sheet{
+		attributes: attributesOf(checked.Attributes),
+		skills:     maps.Clone(checked.Skills),
+		tags:       keysOf(draft.TagSkills),
+		perks:      perks,
+		growth:     map[string]int64{poolHitPoints: 0, poolManaPoints: 0, poolStamina: 0},
+		carried:    0,
+		level:      ruleset.Progression.StartLevel,
+	}
+}
+
 // replay plays every level from start_level to level on the sheet, committing a level only when it
 // is reached. It returns the first level it cannot reach and why, or nil.
 func replay(ruleset *data.Ruleset, plan *Plan, state *sheet, level int64, rolls []Rolls) (*Problem, error) {
-	return nil, errNotImplemented
+	for current := ruleset.Progression.StartLevel; current <= level; current++ {
+		stopped, err := replayLevel(ruleset, plan, state, current, rollsOf(rolls, current))
+		if err != nil || stopped != nil {
+			return stopped, err
+		}
+	}
+	return nil, nil
+}
+
+// replayLevel plays one level: the pool, the spending along the priorities, and the perk of the
+// level. It commits the level only when every step is met; a rule error (a roll out of range) is
+// returned as an error, and a level it cannot reach is returned as the problem.
+func replayLevel(ruleset *data.Ruleset, plan *Plan, state *sheet, level int64, roll Rolls) (*Problem, error) {
+	held, err := heldModifiers(ruleset, state.perks)
+	if err != nil {
+		return nil, err
+	}
+	pool, err := levelPool(ruleset, state, level, held, roll)
+	if err != nil {
+		return nil, err
+	}
+	skills := maps.Clone(state.skills)
+	left, err := spendPriorities(ruleset, plan, skills, state.tags, state.carried+max(pool, 0))
+	if err != nil {
+		return stopAt(level, err), nil
+	}
+	perks := maps.Clone(state.perks)
+	if level != ruleset.Progression.StartLevel {
+		stopped, err := takeLevelPerk(ruleset, plan, state, level, skills, perks)
+		if err != nil || stopped != nil {
+			return stopped, err
+		}
+	}
+	state.commit(skills, perks, left, roll, level)
+	return nil, nil
+}
+
+// levelPool is the skill points of a level's roll through the held features' modifiers on the
+// pool, and at start_level also on the starting points.
+func levelPool(ruleset *data.Ruleset, state *sheet, level int64, held []modifier.Modifier, roll Rolls) (int64, error) {
+	answer, err := progression.Run(ruleset, progression.Input{
+		Operation: operationLevelUp,
+		Actor:     &actor.Actor{Attributes: state.attributes},
+		LuckRoll:  &roll.Luck,
+		HPRoll:    &roll.HitPoints,
+		MPRoll:    &roll.Mana,
+		SPRoll:    &roll.Stamina,
+	})
+	if err != nil {
+		return 0, err
+	}
+	pool, err := modifier.Value(answer.(progression.LevelUpResult).SkillPoints, modifier.Target(held, targetSkillPointPool), ruleset.Origins, 0, nil)
+	if err != nil || level != ruleset.Progression.StartLevel {
+		return pool, err
+	}
+	return modifier.Value(pool, modifier.Target(held, targetStartingSkillPoints), ruleset.Origins, 0, nil)
+}
+
+// takeLevelPerk takes the perk the build names for a level on the skills after its spending, with
+// the build's weapon in hand. It raises the perk's rank in perks, or returns the problem.
+func takeLevelPerk(ruleset *data.Ruleset, plan *Plan, state *sheet, level int64, skills map[string]int64, perks map[string]int64) (*Problem, error) {
+	ref, named := plan.PerksByLevel[strconv.FormatInt(level, 10)]
+	if !named {
+		return &Problem{Level: level, Message: messageNoPerk}, nil
+	}
+	atLevel := level
+	sheetActor := actor.Actor{Attributes: state.attributes, Level: &atLevel, Skills: skills, Weapon: weaponOf(plan)}
+	key := refKey(ref)
+	taken, unmet, err := progression.TakePerk(ruleset, &sheetActor, perks, key)
+	if err != nil {
+		return stopAt(level, err), nil
+	}
+	if !taken {
+		texts := make([]string, 0, len(unmet))
+		for _, item := range unmet {
+			texts = append(texts, creation.UnmetText(item))
+		}
+		return &Problem{Level: level, Message: fmt.Sprintf("perk %q is not met: %s", ref, strings.Join(texts, ", "))}, nil
+	}
+	perks[key] = perks[key] + 1
+	return nil, nil
+}
+
+// commit keeps a reached level: the spent skills, the perks, the carried points, the growth rolls,
+// and the level.
+func (state *sheet) commit(skills, perks map[string]int64, carried int64, roll Rolls, level int64) {
+	state.skills, state.perks, state.carried, state.level = skills, perks, carried, level
+	state.growth[poolHitPoints] += roll.HitPoints
+	state.growth[poolManaPoints] += roll.Mana
+	state.growth[poolStamina] += roll.Stamina
 }
 
 // spendPriorities spends points along the build's skill priorities on skills, each skill up to
 // min(to, skill_cap), at the tag or normal cost; it returns the points left.
 func spendPriorities(ruleset *data.Ruleset, plan *Plan, skills map[string]int64, tags []string, points int64) (int64, error) {
-	return 0, errNotImplemented
+	rules := &ruleset.Progression
+	for _, priority := range plan.SkillPriorities {
+		key := refKey(priority.Skill)
+		if _, known := ruleset.Skills.Get(key); !known {
+			return points, &data.NotDefinedError{Kind: "skill", Key: key}
+		}
+		cost := rules.SkillCost.Normal
+		if slices.Contains(tags, key) {
+			cost = rules.SkillCost.Tag
+		}
+		ceiling := min(priority.To, rules.SkillCap)
+		value := skills[key]
+		for points >= cost && value < ceiling {
+			value++
+			points -= cost
+		}
+		skills[key] = value
+	}
+	return points, nil
 }
 
 // heldModifiers are the modifiers of every held feature at its rank, by key in sorted order.
 func heldModifiers(ruleset *data.Ruleset, perks map[string]int64) ([]modifier.Modifier, error) {
-	return nil, errNotImplemented
+	var modifiers []modifier.Modifier
+	for _, key := range slices.Sorted(maps.Keys(perks)) {
+		feature, err := ruleset.Features.Require("feature", key)
+		if err != nil {
+			return nil, err
+		}
+		encoded, err := json.Marshal(feature.EmitAt(perks[key]))
+		if err != nil {
+			return nil, err
+		}
+		var emitted []modifier.Modifier
+		if err := json.Unmarshal(encoded, &emitted); err != nil {
+			return nil, err
+		}
+		modifiers = append(modifiers, emitted...)
+	}
+	return modifiers, nil
 }
 
 // draftOf is the player's draft (nil for none) with the build's points (each attribute minus
 // attribute_start), its creation perks, and its tag skills followed by the draft's.
 func draftOf(ruleset *data.Ruleset, plan *Plan, given *creation.Draft) creation.Draft {
-	return creation.Draft{}
+	var draft creation.Draft
+	var extra []string
+	if given != nil {
+		draft = *given
+		extra = given.TagSkills
+	}
+	start := ruleset.Progression.Creation.AttributeStart
+	draft.Points = make(map[string]int64, len(plan.Attributes))
+	for ability, value := range plan.Attributes {
+		draft.Points[ability] = value - start
+	}
+	draft.CreationPerks = append([]string{}, plan.CreationPerks...)
+	draft.TagSkills = append(append([]string{}, plan.SuggestedTagSkills...), extra...)
+	return draft
+}
+
+// stopAt is the problem of a level a replay could not reach, for the error that stopped it.
+func stopAt(level int64, err error) *Problem {
+	return &Problem{Level: level, Message: err.Error()}
+}
+
+// rollsOf is the rolls of a level; a level with no entry rolls 0.
+func rollsOf(rolls []Rolls, level int64) Rolls {
+	if index := level - 1; index >= 0 && index < int64(len(rolls)) {
+		return rolls[index]
+	}
+	return Rolls{}
+}
+
+// attributesOf is an attribute map as the actor's attributes, the eight abilities given.
+func attributesOf(values map[string]int64) actor.Attributes {
+	var attributes actor.Attributes
+	for key, value := range values {
+		if ability, known := actor.ByKey(key); known {
+			attributes = attributes.With(ability, value)
+		}
+	}
+	return attributes
+}
+
+// weaponOf is the build's weapon in hand, nil for a build with none.
+func weaponOf(plan *Plan) *actor.Weapon {
+	if plan.Weapon == nil {
+		return nil
+	}
+	return &actor.Weapon{Skill: plan.Weapon.Skill, Properties: plan.Weapon.Carries}
+}
+
+// refKey is the key of a ref (core:<category>/<key>).
+func refKey(ref string) string {
+	return ref[strings.LastIndex(ref, "/")+1:]
+}
+
+// keysOf is the keys of a list of refs, never nil.
+func keysOf(refs []string) []string {
+	keys := make([]string, 0, len(refs))
+	for _, ref := range refs {
+		keys = append(keys, refKey(ref))
+	}
+	return keys
 }
