@@ -1701,8 +1701,9 @@ def emit_perk(feature, rank):
 
 def held_perks(perks):
     """Every feature held, key to rank, in key order: its ref, label, type, rank, and what it
-    emits at that rank (docs/core/progression.md#the-perks-a-character-holds). A key that is not
-    a feature raises ValueError('feature "<key>" is not defined')."""
+    emits at that rank (docs/core/progression.md#the-perks-a-character-holds), as
+    {"held": [...]}. A key that is not a feature answers {"error": 'feature "<key>" is not
+    defined'}, as the other runners answer a rule error."""
     raise NotImplementedError("held_perks")
 
 
