@@ -1704,7 +1704,15 @@ def held_perks(perks):
     emits at that rank (docs/core/progression.md#the-perks-a-character-holds), as
     {"held": [...]}. A key that is not a feature answers {"error": 'feature "<key>" is not
     defined'}, as the other runners answer a rule error."""
-    raise NotImplementedError("held_perks")
+    features = {row["key"]: row for row in load_data("features/core.json")["features"]}
+    held = []
+    for key in sorted(perks or {}):
+        feature = features.get(key)
+        if feature is None:
+            return {"error": f'feature "{key}" is not defined'}
+        rank = perks[key]
+        held.append({"perk": f"core:feature/{key}", "label": feature["label"], "type": feature["type"], "rank": rank, "modifiers": emit_perk(feature, rank)})
+    return {"held": held}
 
 
 def held_perk_modifiers(perks):
