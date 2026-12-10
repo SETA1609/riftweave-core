@@ -97,6 +97,9 @@ export function itemRow(kind: string, listed: Listed): ItemRow {
   if (phase !== undefined) shared[ITEM_FIELD.Phase] = phase;
   if (typeof tier === 'number') shared[ITEM_FIELD.Tier] = tier;
   if (typeof price === 'number') shared[ITEM_FIELD.Price] = price;
+  // The table's search reads a row's description beside its columns.
+  const description = valueAt(row, DESCRIPTION_FIELD);
+  if (typeof description === 'string') shared[DESCRIPTION_FIELD] = description;
   return { ...shared, ref: listed.ref, kind, label: String(valueAt(row, LABEL_PATH) ?? ''), listed } as ItemRow;
 }
 
