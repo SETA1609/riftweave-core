@@ -5,7 +5,9 @@ import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API, type SessionStep, type StoredActor } from '../api';
 import { routes } from '../app.routes';
+import { SAVE_STORE, Saves, memoryStore } from '../saves';
 import { Spellbook, casterSkills, manaByKey } from './spellbook';
+import { SpellbookPage } from './spellbook-page';
 
 const SPELLS = [
   { ref: 'core:spell/fire_bolt', row: { key: 'fire_bolt', label: 'Fire Bolt', color: 'red' } },
@@ -121,5 +123,107 @@ describe('the play sheet\'s spell list (FE_S28_11)', () => {
     expect(link.textContent).toContain('Open the spellbook');
     const unlinked = await opened(ACTOR, false);
     expect(unlinked.element.querySelector('a[data-spellbook-link]')).toBeNull();
+  });
+});
+
+describe('the spellbook page (FE_S28_11)', () => {
+  const sent: { session: unknown; step: SessionStep }[] = [];
+  let refuse = false;
+  const pageApi = {
+    ...fakeApi,
+    step: async (session: unknown, step: SessionStep) => {
+      sent.push({ session, step });
+      if (refuse) throw new Error('the spell is not known');
+      return { session: { ...(session as object), log: [step] }, result: { outcome: 'learned', mana: 6, cast_threshold: 40, craft_threshold: 30, duration: 12 } };
+    },
+  };
+
+  beforeEach(() => {
+    sent.length = 0;
+    refuse = false;
+    calls.length = 0;
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: API, useValue: pageApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+  });
+
+  async function page(withGame = true, actor: unknown = { ...ACTOR, spells: ['fire_bolt'] }) {
+    if (withGame) {
+      const saves = TestBed.inject(Saves);
+      saves.current.set(await saves.begin('Mara', { rules_version: 'test', ruleset: { modules: [] }, start: {}, log: [], actor } as never));
+    }
+    const fixture = TestBed.createComponent(SpellbookPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ready;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return { fixture, book: fixture.componentInstance, element: fixture.nativeElement as HTMLElement };
+  }
+
+  it('points to character creation with no game, and shows no spellbook', async () => {
+    const { element } = await page(false);
+    expect(element.textContent).toContain('No game in play yet.');
+    expect(element.querySelector('a[href*="/play/character_creation"]')).not.toBeNull();
+    expect(element.querySelector('rw-spellbook')).toBeNull();
+  });
+
+  it('offers the spells not known to learn, learns one as a session step, and saves it', async () => {
+    const { fixture, book, element } = await page();
+    expect(book.unknown().map((option) => option.value)).toEqual(['mend_wounds', 'ice_lance']);
+    expect(book.pickedNew()).toBe('mend_wounds');
+    await book.learn();
+    fixture.detectChanges();
+    expect(sent.at(-1)!.step).toEqual({ command: 'spellcraft', input: { operation: 'learn', spell: 'mend_wounds', caster: {} } });
+    expect((TestBed.inject(Saves).current()!.session as { log: unknown[] }).log).toEqual([sent.at(-1)!.step]);
+    expect(book.result()).toMatchObject({ outcome: 'learned' });
+    expect(element.textContent).toContain('learned');
+  });
+
+  it('researches an effect with the roll, the known effects, and the color\'s skill', async () => {
+    const { book } = await page();
+    book.effect.set('core:effect/damage_frost');
+    book.roll.set(20);
+    await book.research();
+    expect(sent.at(-1)!.step).toEqual({ command: 'spellcraft', input: { operation: 'research', effect: 'core:effect/damage_frost', roll: 20,
+      caster: { known: ['core:effect/damage_fire'], skills: { blue_magic: 12 }, attributes: ACTOR.attributes } } });
+  });
+
+  it('crafts a recipe with every field of its effects kept', async () => {
+    const { book } = await page();
+    book.picked.set('core:effect/damage_fire');
+    book.addEffect();
+    book.setEffect(0, { effect: 'core:effect/damage_fire', magnitude: 8, target: 'ranged', duration: 10, radius: 2 });
+    await book.craft();
+    expect(sent.at(-1)!.step).toEqual({ command: 'spellcraft', input: { operation: 'craft',
+      spell: { color: 'red', effects: [{ effect: 'core:effect/damage_fire', magnitude: 8, target: 'ranged', duration: 10, radius: 2 }] },
+      caster: { known: ['core:effect/damage_fire'], skills: { red_magic: 15 }, attributes: ACTOR.attributes } } });
+  });
+
+  it('shows the craft\'s cost, and clears it with the recipe', async () => {
+    const { fixture, book, element } = await page();
+    book.picked.set('core:effect/damage_fire');
+    book.addEffect();
+    await book.craft();
+    fixture.detectChanges();
+    expect(book.cost()).toEqual({ mana: 6, cast_threshold: 40, craft_threshold: 30 });
+    expect(element.querySelector('rw-cost-card rw-record')).not.toBeNull();
+    book.clear();
+    fixture.detectChanges();
+    expect(book.recipe()).toEqual([]);
+    expect(book.cost()).toBeNull();
+    expect(element.querySelector('rw-cost-card [data-no-cost]')).not.toBeNull();
+  });
+
+  it('shows one effect editor per recipe entry, and its remove button removes it', async () => {
+    const { fixture, book, element } = await page();
+    book.picked.set('core:effect/damage_fire');
+    book.addEffect();
+    book.picked.set('core:effect/damage_frost');
+    book.addEffect();
+    fixture.detectChanges();
+    expect(element.querySelectorAll('rw-effect-editor').length).toBe(2);
+    element.querySelectorAll<HTMLButtonElement>('rw-effect-editor [data-remove-effect]')[0].click();
+    fixture.detectChanges();
+    expect(book.recipe().map((effect) => effect.effect)).toEqual(['core:effect/damage_frost']);
+    expect(element.querySelectorAll('rw-effect-editor').length).toBe(1);
   });
 });

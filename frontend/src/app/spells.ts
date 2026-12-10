@@ -112,7 +112,11 @@ export class Spells {
     }));
   }
 
-  setEffect(index: number, field: keyof AppliedEffect, value: unknown): void {
+  setEffect(_index: number, _effect: AppliedEffect): void {
+    throw new Error('not implemented');
+  }
+
+  setEffectField(index: number, field: keyof AppliedEffect, value: unknown): void {
     this.draft.update((row) => ({ ...row, effects: row.effects.map((effect, at) => (at === index ? { ...effect, [field]: value } : effect)) }));
   }
 

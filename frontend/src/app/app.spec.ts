@@ -236,8 +236,8 @@ describe('the screens', () => {
     fixture.detectChanges();
     const editor = fixture.componentInstance;
     await editor.load('fire_bolt');
-    editor.setEffect(0, 'effect', 'core:effect/no_such_effect');
-    editor.setEffect(0, 'magnitude', 10);
+    editor.setEffect(0, { ...editor.draft().effects[0], effect: 'core:effect/no_such_effect' });
+    editor.setEffect(0, { ...editor.draft().effects[0], magnitude: 10 });
     expect(editor.draft().effects).toEqual([{ effect: 'core:effect/no_such_effect', magnitude: 10, target: 'ranged' }]);
     expect(editor.draft().template).toBe(true);
     expect(editor.exportInput()).toEqual({ kind: 'spell', operation: 'check', spells: [editor.draft()], export: { shape: 'core' } });
