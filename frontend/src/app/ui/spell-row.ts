@@ -1,8 +1,11 @@
 // See spell-row.md.
 import { Component, input } from '@angular/core';
+import { ColorBadge } from './color-badge';
+import { TranslatePipe } from '../translate-pipe';
 
 @Component({
   selector: 'rw-spell-row',
+  imports: [ColorBadge, TranslatePipe],
   host: { 'data-spell-row': '', role: 'listitem', '[attr.data-spell]': 'spell()' },
   templateUrl: './spell-row.html',
   styleUrl: './spell-row.css',

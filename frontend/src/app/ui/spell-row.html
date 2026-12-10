@@ -1,1 +1,4 @@
+<span class="label">{{ label() }}</span>
+<rw-color-badge [color]="color()" />
+@if (mana() !== null) { <span data-mana>{{ mana() }} {{ 'abbr.mp' | t }}</span> }
 <ng-content />
