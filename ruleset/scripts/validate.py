@@ -654,6 +654,15 @@ def check_skill_groups(data_files):
     return errors
 
 
+def check_trained_skills(data_files):
+    """The trained skill (docs/modules/backgrounds.md#the-trained-skill): each background's
+    trained_skills are core skills of category combat or magic; every member of the melee and
+    ranged skill groups and every magic skill is trained by at least one background; a build's
+    trained_skill is one its background trains, and a build that names one names its background.
+    Returns one message per problem."""
+    raise NotImplementedError
+
+
 def check_effect_usage(data_files, module_data_files=None):
     """Gate 3 (docs/core/integrity.md): every core registry effect is referenced from a file outside the
     registry, or is marked reserved; a reserved effect must not be referenced."""
