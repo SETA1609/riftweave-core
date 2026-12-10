@@ -93,23 +93,43 @@ test('a condition is applied, its card opens to print, and it is removed; the se
   expect(replayed.matches).toBe(true);
 });
 
-test('a spell is learned and cast with a typed roll, an effect researched; the session replays', async ({ page, request }) => {
+test('a spell is learned on the spellbook page and cast from the sheet\'s list; the session replays (FE_S28_11)', async ({ page, request }) => {
   await createCharacter(page);
-  const book = page.getByRole('region', { name: 'Spellbook' });
-  const result = page.getByRole('region', { name: 'Result' });
-  await book.getByRole('combobox', { name: 'spell to learn' }).selectOption('fire_bolt');
-  await book.getByRole('button', { name: 'Learn' }).click();
-  await expect(book.getByRole('button', { name: 'Cast' })).toBeVisible();
+  const sheetBook = page.getByRole('region', { name: 'Spellbook' });
+  await expect(sheetBook.getByRole('button', { name: 'Learn' })).toHaveCount(0);
+  await expect(sheetBook.getByRole('button', { name: 'Research' })).toHaveCount(0);
+  await expect(sheetBook.getByLabel('d100')).toHaveCount(1);
+  await sheetBook.getByRole('link', { name: 'Open the spellbook' }).click();
+  await expect(page).toHaveURL(/#\/play\/spellbook$/);
+
+  const learn = page.getByRole('region', { name: 'Learn' });
+  await learn.getByRole('combobox', { name: 'spell to learn' }).selectOption('fire_bolt');
+  await learn.getByRole('button', { name: 'Learn' }).click();
+  await expect(page.getByRole('region', { name: 'Spellbook' }).locator('[data-spell="fire_bolt"]')).toBeVisible();
+
+  const research = page.getByRole('region', { name: 'Research' });
+  await research.getByRole('combobox', { name: 'effect' }).selectOption('core:effect/damage_frost');
+  await research.getByRole('button', { name: 'Research' }).click();
+  await expect(page.getByRole('region', { name: 'Result' })).toContainText('outcome');
+
+  const craft = page.getByRole('region', { name: 'Craft a spell' });
+  await craft.getByRole('combobox', { name: 'effect pool' }).selectOption('core:effect/damage_fire');
+  await craft.getByRole('button', { name: 'Add effect' }).click();
+  await expect(craft.getByLabel('effect 1')).toHaveValue('core:effect/damage_fire');
+  await craft.getByLabel('magnitude').fill('8');
+  await craft.getByRole('button', { name: 'Check the spell' }).click();
+  await expect(page.getByRole('region', { name: 'Cost' }).locator('rw-record')).toContainText('mana');
+
+  await page.goto('/#/play/character');
   const mana = page.locator('[data-pool="mp"] .figures');
   const before = await mana.textContent();
-  await book.getByLabel('d100').fill('5');
-  await book.getByRole('button', { name: 'Cast' }).click();
-  await expect(result).toContainText('cast');
+  const row = page.getByRole('region', { name: 'Spellbook' }).locator('[data-spell="fire_bolt"]');
+  await expect(row.locator('[data-mana]')).toContainText('MP');
+  await page.getByRole('region', { name: 'Spellbook' }).getByLabel('d100').fill('5');
+  await row.getByRole('button', { name: 'Cast' }).click();
+  await expect(page.getByRole('region', { name: 'Result' })).toContainText('cast');
   await expect(mana).not.toHaveText(before!);
-  await book.getByRole('combobox', { name: 'effect' }).selectOption('core:effect/damage_frost');
-  await book.getByRole('button', { name: 'Research' }).click();
-  await expect(result).toContainText('outcome');
-  await expect.poll(async () => (await savedSession(page)).log.map((step) => step.command)).toEqual(['spellcraft', 'casting', 'spellcraft']);
+  await expect.poll(async () => (await savedSession(page)).log.map((step) => step.command)).toEqual(['spellcraft', 'spellcraft', 'spellcraft', 'casting']);
   const replayed = await (await request.post(REPLAY, { data: { session: await savedSession(page) } })).json();
   expect(replayed.matches).toBe(true);
 });

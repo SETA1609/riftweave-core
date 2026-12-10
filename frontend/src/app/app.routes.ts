@@ -12,6 +12,7 @@ import { CombatSupport } from './combat-support/combat-support';
 import { GmWorld } from './gm-world/gm-world';
 import { FileImport } from './file-import';
 import { PlaySheet } from './play-sheet/play-sheet';
+import { SpellbookPage } from './play-sheet/spellbook-page';
 import { Playthrough } from './playthrough';
 import { Resolution } from './resolution';
 import { SavedGames } from './saved-games';
@@ -33,6 +34,7 @@ export const routes: Routes = [
   { path: 'play/character_creation', component: Creation, title: 'menu.character_creation' },
   { path: 'play/quick_sheet', component: Sheet, title: 'menu.quick_sheet', canDeactivate: [unsavedWorkGuard] },
   { path: 'play/character', component: PlaySheet, title: 'menu.character' },
+  { path: 'play/spellbook', component: SpellbookPage, title: 'menu.spellbook' },
   { path: 'play/skill_resolution', component: Resolution, title: 'menu.skill_resolution' },
   { path: 'play/spell_creation', component: Spells, title: 'menu.spell_creation' },
   { path: 'play/saved_games', component: SavedGames, title: 'menu.saved_games' },

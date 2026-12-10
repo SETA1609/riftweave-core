@@ -1,6 +1,6 @@
 // See spellbook.md.
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { API, type SessionStep, type StoredActor } from '../api';
+import { API, type Api, type AuthorResult, type SessionStep, type StoredActor } from '../api';
 import { rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
@@ -16,6 +16,16 @@ export const TARGETS = ['ranged', 'self', 'touch', 'area', 'world'] as const;
 export const EFFECT_PREFIX = 'core:effect/';
 export const FEATURE_PREFIX = 'core:feature/';
 const SKILL_SUFFIX = '_magic';
+
+export type SpellListRow = { readonly key: string; readonly label: string; readonly color: string; readonly mana: number | null };
+
+export function manaByKey(_answer: AuthorResult | null): Readonly<Record<string, number | null>> {
+  throw new Error('not implemented');
+}
+
+export function casterSkills(_api: Api, _actor: StoredActor, _color: string): Promise<Record<string, number>> {
+  throw new Error('not implemented');
+}
 
 type Entry = { key: string; ref: string; label: string; color: string };
 type Crafted = { effect: string; magnitude: number; target: string };
@@ -39,6 +49,7 @@ export class Spellbook {
   private readonly api = inject(API);
   readonly actor = input.required<unknown>();
   readonly busy = input(false);
+  readonly linked = input(true);
   readonly act = output<SessionStep>();
 
   readonly armors = plain(ARMOR);
@@ -57,6 +68,7 @@ export class Spellbook {
   private readonly spells = signal<readonly Entry[]>([]);
   private readonly effects = signal<readonly Entry[]>([]);
   private readonly caster = computed(() => this.actor() as Caster);
+  readonly rows = computed<readonly SpellListRow[]>(() => []);
 
   readonly known = computed(() => this.options(this.spells().filter((entry) => this.caster().spells?.includes(entry.key))));
   readonly unknown = computed(() => this.options(this.spells().filter((entry) => !this.caster().spells?.includes(entry.key))));
@@ -93,8 +105,8 @@ export class Spellbook {
     this.roll.set(rollD100());
   }
 
-  async cast(): Promise<void> {
-    const entry = this.spells().find((one) => one.key === this.picked());
+  async cast(key?: string): Promise<void> {
+    const entry = this.spells().find((one) => one.key === (key ?? this.picked()));
     if (!entry) return;
     await this.attempt(async () => {
       const actor = this.caster();

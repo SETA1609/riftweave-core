@@ -358,7 +358,7 @@ describe('the menus of backend/contract/menu.json', () => {
   });
 
   it('show the tools page and GM tools, with Back in the screen header (FE_S08_12)', () => {
-    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Saved games']);
+    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spellbook', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Saved games']);
     TestBed.resetTestingModule();
     expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Hazards, loot, and trade', 'Stances and support', 'Encounter tracker', 'Playthrough']);
   });

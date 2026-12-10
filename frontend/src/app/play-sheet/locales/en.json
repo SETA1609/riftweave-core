@@ -28,6 +28,8 @@
   "remove": "Remove",
   "print_card": "Print card",
   "spellbook": "Spellbook",
+  "open_spellbook": "Open the spellbook",
+  "craft_spell": "Craft a spell",
   "roll": "Roll",
   "cast": "Cast",
   "spell": "spell",
