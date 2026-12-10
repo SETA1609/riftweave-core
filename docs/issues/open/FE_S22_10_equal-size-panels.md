@@ -1,5 +1,5 @@
 #### FE_S22_10_equal-size-panels Panels of one size: the play sheet's cards fill columns, with a cap per row
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-12-09

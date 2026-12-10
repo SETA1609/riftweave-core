@@ -31,6 +31,10 @@
   --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 0.75rem; --space-lg: 1.25rem; --space-xl: 2rem;
   --space-1: var(--space-xs); --space-2: var(--space-sm); --space-3: 1rem; --space-4: 1.5rem;
   --gutter: 1rem; --page-margin: 1rem;
+  /* Panels of one size (rw-panel-grid): the width a column wants, the row height, and the most columns in a row. */
+  --panel-width: 20rem; --panel-height: 19rem; --panel-columns: 3;
+  /* A choice card and its "more" line (rw-choice-list). */
+  --choice-height: 10rem;
   --glow: 0 0 16px rgb(107 216 203 / 25%);
 
   /* The names the components use, on the guide's values. */
@@ -105,6 +109,10 @@ rw-select-field, rw-number-field, rw-text-field { display: inline-block; vertica
 .card { border: 1px solid var(--outline-variant); border-radius: var(--radius); background: var(--surface-container-low); }
 .card-header { margin: 0; padding: var(--space-2) var(--space-3); font: var(--headline-md); background: var(--surface-container); border-bottom: 1px solid var(--outline-variant); border-radius: var(--radius) var(--radius) 0 0; }
 .card-body { padding: var(--space-3); }
+/* A child of a panel grid fills its cell and scrolls inside it; projected children are styled here, not in the component. */
+rw-panel-grid > * { display: block; box-sizing: border-box; height: 100%; min-height: 0; margin: 0; overflow-y: auto; }
+rw-panel-grid > [data-tall] { grid-row: span 2; }
+rw-panel-grid .card { box-sizing: border-box; min-height: 100%; }
 
 .alert { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius); }
 .alert-danger { color: var(--danger); background: var(--danger-bg); border-color: var(--danger); }

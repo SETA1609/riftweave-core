@@ -273,6 +273,10 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   exception: its comments stay in it, beside the checks they explain, and it has no sibling. First done for the i18n files (FE_S11_01); the rest of `frontend/` moves in
   FE_S00_08_sibling-docs-for-code.
 
+### Panels of one size
+
+Owner request, 2026-12-09 (FE_S22_10). Cards that sit side by side are one size, from the grid, not from each page. `rw-panel-grid` fills equal columns (`--panel-width`, at most `--panel-columns` a row, one column under 768px) with rows `--panel-height` tall; a card with more content scrolls inside its cell, and one marked `data-tall` (the spellbook) spans two rows. A creation step's choice list (`rw-choice-list`) gives every row `--choice-height`, the card fills it and clamps a long description to four lines, and the "more" link sits in its own line under the card. The three sizes are tokens in `styles.css`; no page sets a size of its own. [A]
+
 ## The app context
 
 `AppContext` (`src/app/context.ts`, generated with `ng generate service context`) is the one place a

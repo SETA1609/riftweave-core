@@ -8,8 +8,7 @@
     </div>
   </rw-card>
 
-  <div class="panes">
-    <div class="pane">
+  <rw-panel-grid>
       <rw-card [title]="'play_sheet.status' | t">
         @for (condition of conditions(); track condition.key) {
           <rw-select-field [label]="(condition.key | conditionName) + ' ×' + condition.stacks" [options]="durationOptions()" [value]="durations()[condition.key] ?? ''" (valueChange)="setDuration(condition.key, $event)" />
@@ -29,9 +28,6 @@
           }
         </ul>
       </rw-card>
-    </div>
-
-    <div class="pane">
       <rw-card [title]="'play_sheet.rest' | t">
         <rw-select-field [label]="'play_sheet.occasion' | t" [options]="occasions" [(value)]="occasion" />
         <rw-select-field [label]="'play_sheet.meal' | t" [options]="meals()" [(value)]="meal" />
@@ -42,7 +38,7 @@
         <rw-number-field [label]="'play_sheet.turns' | t" [min]="0" [(value)]="turns" />
         <button type="button" class="btn btn-primary" [disabled]="busy() || !item()" (click)="use()">{{ 'play_sheet.use' | t }}</button>
       </rw-card>
-      <rw-spellbook [actor]="actor()" [busy]="busy()" (act)="play($event)" />
+      <rw-spellbook data-tall [actor]="actor()" [busy]="busy()" (act)="play($event)" />
       @if (changed(); as moved) {
         <rw-card [title]="'play_sheet.changes' | t">
           <ul class="changes">
@@ -57,8 +53,7 @@
       @if (result(); as shown) {
         <rw-card [title]="'play_sheet.result' | t"><rw-record [entries]="shown" /></rw-card>
       }
-    </div>
-  </div>
+  </rw-panel-grid>
 } @else {
   <p>{{ 'play_sheet.no_game' | t }} <a routerLink="/play/character_creation">{{ 'menu.character_creation' | t }}</a></p>
 }
