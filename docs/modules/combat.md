@@ -1,6 +1,6 @@
 # Combat
 
-Modified: 2026-12-09
+Modified: 2026-12-10
 
 Commentary on the combat rules: what they are for, how they fit together, and worked examples. It holds no rule of its own. Every rule here is owned by a file in `docs/core/`, has its numbers in `ruleset/data/`, and is pinned by a vector in `ruleset/tests/vectors/`. **If this file and `docs/core/` disagree, `docs/core/` wins** and this file is the bug.
 
@@ -56,7 +56,7 @@ The order of one attack is fixed in [docs/core/combat.md](../core/combat.md): on
 
 The defender rolls nothing. The attacker's d100 decides it all: a miss, a hit, or a success that lands inside the defender's band (owner, 2026-11-16, M3-27). The bands are the attacker's margin read against the defender's numbers:
 
-- **Evasion, always on.** The evasion rate is half the `evasion` skill. A success whose margin is under it is **evaded**: a single-target attack does nothing, an area attack is halved. Instant spells meet no band; their target makes the save the spell names.
+- **Evasion, always on.** The evasion rate is a quarter of the `evasion` skill, rounded down. A success whose margin is under it is **evaded**: a single-target attack does nothing, an area attack is halved. Instant spells meet no band; their target makes the save the spell names.
 - **A carried shield, always on.** Its DR adds to the armor DR against physical types: buckler DR 1, standard shield DR 2, tower shield DR 4 (covering an adjacent ally is the Guardian perk, GD_S05_03). No action, no roll.
 - **Dodge, a stance** (3 AP, until your next turn): the evasion rate doubles. An area attack in the band is still halved, not avoided.
 - **Block, a stance** (2 AP, reserved, refunded if nobody swings; needs a shield): a block band of half the `shields` skill sits under the evaded band, and a success in it is **blocked**: no damage. It stops physical types only; with Spell Ward a magic hit in the band still lands, less END × 2 % per tier (at most 50 %).
