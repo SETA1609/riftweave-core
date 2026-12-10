@@ -37,7 +37,7 @@
         },
         "test": {
           "builder": "@angular/build:unit-test",
-          "options": { "buildTarget": "riftweave:build", "tsConfig": "tsconfig.json", "runner": "vitest" }
+          "options": { "buildTarget": "riftweave:build", "tsConfig": "tsconfig.json", "runner": "vitest", "setupFiles": ["src/test-setup.ts"] }
         }
       }
     }
