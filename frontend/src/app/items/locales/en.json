@@ -1,0 +1,13 @@
+{
+  "caption": "Items",
+  "entry": "Item",
+  "close": "Close the item",
+  "not_found": "That item is not in the catalog.",
+  "column_label": "Item",
+  "column_kind": "Kind",
+  "column_slot": "Slot",
+  "column_material": "Material",
+  "column_phase": "Phase",
+  "column_tier": "Tier",
+  "column_price": "Price (cp)"
+}

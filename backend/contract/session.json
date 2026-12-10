@@ -1,7 +1,7 @@
 {
   "$schema": "./command.schema.json",
   "name": "session",
-  "summary": "Start, advance, or replay a run: a stored actor and a log of commands.",
+  "summary": "Start, advance, replay, or read a run: a stored actor and a log of commands, and the log read as entries a person reads.",
   "documentation": "docs/backend/sessions.md",
   "input_schema": {
     "type": "object",
@@ -11,7 +11,8 @@
         "enum": [
           "start",
           "step",
-          "replay"
+          "replay",
+          "log"
         ]
       },
       "start": {
@@ -22,6 +23,25 @@
       },
       "step": {
         "$ref": "common.json#/definitions/session_step"
+      },
+      "log_filter": {
+        "type": "object",
+        "description": "With log: keep only the entries that match every field given.",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "description": "Who acted, as an entry names it."
+          },
+          "kind": {
+            "$ref": "common.json#/definitions/log_kind"
+          },
+          "last": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only the last n entries, after the other filters."
+          }
+        },
+        "additionalProperties": false
       }
     },
     "required": [
@@ -42,6 +62,13 @@
       "matches": {
         "type": "boolean",
         "description": "On replay: whether the rebuilt actor equals the saved one."
+      },
+      "entries": {
+        "type": "array",
+        "description": "With log: one entry per step, in the log's order, after the filter.",
+        "items": {
+          "$ref": "common.json#/definitions/log_entry"
+        }
       }
     },
     "required": [

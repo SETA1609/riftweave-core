@@ -1,5 +1,6 @@
 #### BE_S30_01_game-log The game log: a readable line for every roll and step (backend)
-- Status: todo
+- Status: done
+- Merged: #598, 2026-12-10
 - Priority: high
 - Needs: —
 - Modified: 2026-12-06

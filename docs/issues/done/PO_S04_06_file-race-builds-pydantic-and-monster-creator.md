@@ -1,5 +1,6 @@
 #### PO_S04_06_file-race-builds-pydantic-and-monster-creator File the race builds, pydantic, and monster creator issues
-- Status: review
+- Status: done
+- Merged: #595, 2026-12-10
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-10

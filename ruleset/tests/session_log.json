@@ -1,0 +1,495 @@
+[
+  {
+    "name": "an attack, a skill check, a cast, an encounter's start and turn, and another step give one entry each",
+    "steps": [
+      {
+        "command": "combat",
+        "input": {
+          "attacker": {
+            "skill": 40,
+            "roll": 25,
+            "attributes": {
+              "lck": 5
+            }
+          },
+          "defender": {
+            "evasion_skill": 10,
+            "armor_dr": 0,
+            "hp": 30
+          },
+          "damage": {
+            "roll": 8,
+            "type": "slashing"
+          }
+        }
+      },
+      {
+        "command": "resolution",
+        "input": {
+          "actor": {
+            "skills": {
+              "blades": 65
+            },
+            "attributes": {
+              "lck": 6
+            }
+          },
+          "skill": "blades",
+          "roll": 4
+        }
+      },
+      {
+        "command": "casting",
+        "input": {
+          "spell": "fire_bolt",
+          "caster": {},
+          "roll": 30
+        }
+      },
+      {
+        "command": "encounter",
+        "input": {
+          "operation": "start",
+          "combatants": [
+            {
+              "id": "ana",
+              "initiative": 10,
+              "agi": 6,
+              "lck": 5
+            },
+            {
+              "id": "skeleton",
+              "initiative": 12,
+              "agi": 4,
+              "lck": 2
+            }
+          ]
+        }
+      },
+      {
+        "command": "encounter",
+        "input": {
+          "operation": "turn_end"
+        }
+      },
+      {
+        "command": "derived",
+        "input": {}
+      }
+    ],
+    "expect": [
+      {
+        "step": 0,
+        "actor": "actor",
+        "kind": "attack",
+        "command": "combat",
+        "message": "log.attack.hit",
+        "roll": 25,
+        "target": 40,
+        "outcome": "hit",
+        "values": {
+          "damage": 8,
+          "hp": 22,
+          "crit": false
+        }
+      },
+      {
+        "step": 1,
+        "actor": "actor",
+        "kind": "check",
+        "command": "resolution",
+        "message": "log.check.success",
+        "roll": 4,
+        "target": 65,
+        "outcome": "success",
+        "values": {
+          "skill": "blades",
+          "margin": 61
+        }
+      },
+      {
+        "step": 2,
+        "actor": "actor",
+        "kind": "cast",
+        "command": "casting",
+        "message": "log.cast.cast",
+        "roll": 30,
+        "target": 50,
+        "outcome": "cast",
+        "values": {
+          "spell": "fire_bolt",
+          "mana": 37
+        }
+      },
+      {
+        "step": 3,
+        "actor": "gm",
+        "kind": "turn",
+        "command": "encounter",
+        "message": "log.turn.start",
+        "outcome": "start",
+        "values": {
+          "round": 1,
+          "current": "skeleton"
+        }
+      },
+      {
+        "step": 4,
+        "actor": "skeleton",
+        "kind": "turn",
+        "command": "encounter",
+        "message": "log.turn.end",
+        "outcome": "end",
+        "values": {
+          "round": 1,
+          "current": "ana"
+        }
+      },
+      {
+        "step": 5,
+        "actor": "actor",
+        "kind": "step",
+        "command": "derived",
+        "message": "log.step",
+        "values": {}
+      }
+    ]
+  },
+  {
+    "name": "a step played as defender is the opponent's attack; a miss, a failed check, and a failed cast read as such",
+    "steps": [
+      {
+        "command": "combat",
+        "as": "defender",
+        "input": {
+          "attacker": {
+            "skill": 30,
+            "roll": 20,
+            "attributes": {
+              "lck": 1
+            }
+          },
+          "defender": {
+            "evasion_skill": 15,
+            "armor_dr": 1
+          },
+          "damage": {
+            "roll": 12,
+            "type": "bludgeoning"
+          }
+        }
+      },
+      {
+        "command": "combat",
+        "input": {
+          "attacker": {
+            "skill": 40,
+            "roll": 90,
+            "attributes": {
+              "lck": 5
+            }
+          },
+          "defender": {
+            "evasion_skill": 10,
+            "armor_dr": 0,
+            "hp": 30
+          },
+          "damage": {
+            "roll": 8,
+            "type": "slashing"
+          }
+        }
+      },
+      {
+        "command": "resolution",
+        "input": {
+          "actor": {
+            "skills": {
+              "blades": 30
+            },
+            "attributes": {
+              "lck": 4
+            }
+          },
+          "skill": "blades",
+          "roll": 70
+        }
+      },
+      {
+        "command": "casting",
+        "input": {
+          "spell": "fire_bolt",
+          "caster": {},
+          "roll": 95
+        }
+      }
+    ],
+    "expect": [
+      {
+        "step": 0,
+        "actor": "opponent",
+        "kind": "attack",
+        "command": "combat",
+        "message": "log.attack.hit",
+        "roll": 20,
+        "target": 30,
+        "outcome": "hit",
+        "values": {
+          "damage": 11,
+          "hp": 56,
+          "crit": false
+        }
+      },
+      {
+        "step": 1,
+        "actor": "actor",
+        "kind": "attack",
+        "command": "combat",
+        "message": "log.attack.miss",
+        "roll": 90,
+        "target": 40,
+        "outcome": "miss",
+        "values": {
+          "damage": 0,
+          "hp": 30,
+          "crit": false
+        }
+      },
+      {
+        "step": 2,
+        "actor": "actor",
+        "kind": "check",
+        "command": "resolution",
+        "message": "log.check.failure",
+        "roll": 70,
+        "target": 30,
+        "outcome": "failure",
+        "values": {
+          "skill": "blades"
+        }
+      },
+      {
+        "step": 3,
+        "actor": "actor",
+        "kind": "cast",
+        "command": "casting",
+        "message": "log.cast.failed",
+        "roll": 95,
+        "target": 50,
+        "outcome": "failed",
+        "values": {
+          "spell": "fire_bolt",
+          "mana": 37
+        }
+      }
+    ]
+  },
+  {
+    "name": "filter by kind: only the attacks",
+    "steps": [
+      {
+        "command": "combat",
+        "input": {
+          "attacker": {
+            "skill": 40,
+            "roll": 25,
+            "attributes": {
+              "lck": 5
+            }
+          },
+          "defender": {
+            "evasion_skill": 10,
+            "armor_dr": 0,
+            "hp": 30
+          },
+          "damage": {
+            "roll": 8,
+            "type": "slashing"
+          }
+        }
+      },
+      {
+        "command": "resolution",
+        "input": {
+          "actor": {
+            "skills": {
+              "blades": 65
+            },
+            "attributes": {
+              "lck": 6
+            }
+          },
+          "skill": "blades",
+          "roll": 4
+        }
+      },
+      {
+        "command": "casting",
+        "input": {
+          "spell": "fire_bolt",
+          "caster": {},
+          "roll": 30
+        }
+      },
+      {
+        "command": "encounter",
+        "input": {
+          "operation": "start",
+          "combatants": [
+            {
+              "id": "ana",
+              "initiative": 10,
+              "agi": 6,
+              "lck": 5
+            },
+            {
+              "id": "skeleton",
+              "initiative": 12,
+              "agi": 4,
+              "lck": 2
+            }
+          ]
+        }
+      },
+      {
+        "command": "encounter",
+        "input": {
+          "operation": "turn_end"
+        }
+      },
+      {
+        "command": "derived",
+        "input": {}
+      }
+    ],
+    "filter": {
+      "kind": "attack"
+    },
+    "expect": [
+      {
+        "step": 0,
+        "actor": "actor",
+        "kind": "attack",
+        "command": "combat",
+        "message": "log.attack.hit",
+        "roll": 25,
+        "target": 40,
+        "outcome": "hit",
+        "values": {
+          "damage": 8,
+          "hp": 22,
+          "crit": false
+        }
+      }
+    ]
+  },
+  {
+    "name": "filter by the last n: the last two entries",
+    "steps": [
+      {
+        "command": "combat",
+        "input": {
+          "attacker": {
+            "skill": 40,
+            "roll": 25,
+            "attributes": {
+              "lck": 5
+            }
+          },
+          "defender": {
+            "evasion_skill": 10,
+            "armor_dr": 0,
+            "hp": 30
+          },
+          "damage": {
+            "roll": 8,
+            "type": "slashing"
+          }
+        }
+      },
+      {
+        "command": "resolution",
+        "input": {
+          "actor": {
+            "skills": {
+              "blades": 65
+            },
+            "attributes": {
+              "lck": 6
+            }
+          },
+          "skill": "blades",
+          "roll": 4
+        }
+      },
+      {
+        "command": "casting",
+        "input": {
+          "spell": "fire_bolt",
+          "caster": {},
+          "roll": 30
+        }
+      },
+      {
+        "command": "encounter",
+        "input": {
+          "operation": "start",
+          "combatants": [
+            {
+              "id": "ana",
+              "initiative": 10,
+              "agi": 6,
+              "lck": 5
+            },
+            {
+              "id": "skeleton",
+              "initiative": 12,
+              "agi": 4,
+              "lck": 2
+            }
+          ]
+        }
+      },
+      {
+        "command": "encounter",
+        "input": {
+          "operation": "turn_end"
+        }
+      },
+      {
+        "command": "derived",
+        "input": {}
+      }
+    ],
+    "filter": {
+      "last": 2
+    },
+    "expect": [
+      {
+        "step": 4,
+        "actor": "skeleton",
+        "kind": "turn",
+        "command": "encounter",
+        "message": "log.turn.end",
+        "outcome": "end",
+        "values": {
+          "round": 1,
+          "current": "ana"
+        }
+      },
+      {
+        "step": 5,
+        "actor": "actor",
+        "kind": "step",
+        "command": "derived",
+        "message": "log.step",
+        "values": {}
+      }
+    ]
+  },
+  {
+    "name": "a session with no steps has no entries",
+    "steps": [],
+    "expect": []
+  }
+]

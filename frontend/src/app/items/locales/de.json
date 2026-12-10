@@ -1,0 +1,13 @@
+{
+  "caption": "Gegenstände",
+  "entry": "Gegenstand",
+  "close": "Gegenstand schließen",
+  "not_found": "Diesen Gegenstand gibt es im Katalog nicht.",
+  "column_label": "Gegenstand",
+  "column_kind": "Art",
+  "column_slot": "Platz",
+  "column_material": "Material",
+  "column_phase": "Phase",
+  "column_tier": "Stufe",
+  "column_price": "Preis (Kp)"
+}

@@ -1,0 +1,153 @@
+[
+  {
+    "name": "held: a ranked perk, a creation perk, and a race trait, each with what it emits at its rank",
+    "function": "progression",
+    "operation": "held",
+    "perks": {
+      "hardened_hide": 2,
+      "human_versatility": 1,
+      "gifted": 1
+    },
+    "expect": {
+      "held": [
+        {
+          "perk": "core:feature/gifted",
+          "label": "Gifted",
+          "type": "creation",
+          "rank": 1,
+          "modifiers": [
+            {
+              "target": "str",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "per",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "end",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "int",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "wil",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "agi",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "cha",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "lck",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            },
+            {
+              "target": "skill_point_pool",
+              "operation": "multiply",
+              "value": 0.9,
+              "source": "feature:gifted",
+              "origin": "core:origin/trained"
+            }
+          ]
+        },
+        {
+          "perk": "core:feature/hardened_hide",
+          "label": "Hardened Hide",
+          "type": "perk",
+          "rank": 2,
+          "modifiers": [
+            {
+              "target": "hp",
+              "operation": "add",
+              "value": 30,
+              "source": "feature:hardened_hide",
+              "origin": "core:origin/trained"
+            }
+          ]
+        },
+        {
+          "perk": "core:feature/human_versatility",
+          "label": "Versatility",
+          "type": "racial_trait",
+          "rank": 1,
+          "modifiers": [
+            {
+              "target": "tag_skills",
+              "operation": "add",
+              "value": 1,
+              "source": "feature:human_versatility",
+              "origin": "core:origin/innate"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "held: a multiply perk at rank 1 keeps its factor",
+    "function": "progression",
+    "operation": "held",
+    "perks": {
+      "field_medic": 1
+    },
+    "expect": {
+      "held": [
+        {
+          "perk": "core:feature/field_medic",
+          "label": "Field Medic",
+          "type": "perk",
+          "rank": 1,
+          "modifiers": [
+            {
+              "target": "medicine_healing",
+              "operation": "multiply",
+              "value": 1.5,
+              "source": "feature:field_medic",
+              "origin": "core:origin/trained"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "held: no perks held lists none",
+    "function": "progression",
+    "operation": "held",
+    "perks": {},
+    "expect": {
+      "held": []
+    }
+  }
+]

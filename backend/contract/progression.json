@@ -16,7 +16,8 @@
           "read_skill",
           "take_perk",
           "point_buy",
-          "options"
+          "options",
+          "held"
         ]
       },
       "level": {
@@ -80,7 +81,7 @@
           "type": "integer",
           "minimum": 1
         },
-        "description": "With take_perk: the perks held, key to rank."
+        "description": "With take_perk and options: the perks held, key to rank. With held: the perks, creation perks, and race traits to list, key to rank, as the stored actor holds them."
       },
       "perk": {
         "$ref": "common.json#/definitions/key",
@@ -351,6 +352,50 @@
             "perk",
             "rank",
             "unmet"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "held": {
+        "type": "array",
+        "description": "With held: each feature held, in key order, with the modifiers it emits at its rank (docs/core/progression.md#the-perks-a-character-holds).",
+        "items": {
+          "type": "object",
+          "properties": {
+            "perk": {
+              "type": "string",
+              "description": "The feature's ref, core:feature/<key>."
+            },
+            "label": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "perk",
+                "creation",
+                "racial_trait",
+                "universal"
+              ]
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "modifiers": {
+              "type": "array",
+              "description": "What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once.",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "perk",
+            "label",
+            "type",
+            "rank",
+            "modifiers"
           ],
           "additionalProperties": false
         }

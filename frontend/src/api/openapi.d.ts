@@ -585,7 +585,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Start, advance, or replay a run: a stored actor and a log of commands.
+         * Start, advance, replay, or read a run: a stored actor and a log of commands, and the log read as entries a person reads.
          * @description The rules are in docs/backend/sessions.md.
          */
         post: operations["session"];
@@ -886,6 +886,32 @@ export interface components {
             /** @description The player the mark is for; absent, the whole table. */
             player?: string;
         };
+        /** @description One step of a session's log as a person reads it (BE_S30_01, docs/backend/sessions.md#the-game-log). It is read from the step and its result, so it adds no state. */
+        log_entry: {
+            /** @description Who acted: actor (the session's own actor), opponent (the other side of a combat step played as defender), gm (an encounter's start), or the combatant id whose encounter turn ended. */
+            actor: string;
+            command: components["schemas"]["key"];
+            kind: components["schemas"]["log_kind"];
+            /** @description The locale key of the entry's words: log.<kind>.<outcome>, or log.step. */
+            message: string;
+            /** @description The step's outcome: combat's and casting's own, success or failure for a check, start or end for a turn. */
+            outcome?: string;
+            /** @description The d100 rolled, when the step had one. */
+            roll?: number;
+            /** @description The step's index in the session's log. */
+            step: number;
+            /** @description The number the roll had to meet, when the result names it. */
+            target?: number;
+            /** @description The numbers and names the words fill in. */
+            values: {
+                [key: string]: string | number | boolean;
+            };
+        };
+        /**
+         * @description What a log entry tells (docs/backend/sessions.md#the-game-log): an attack (combat), a skill check (resolution), a cast (casting), an encounter turn (encounter), or any other step.
+         * @enum {string}
+         */
+        log_kind: "attack" | "check" | "cast" | "turn" | "step";
         modifiers: components["schemas"]["ruleset_modifier"][];
         /** @description One character in a session's party: its sync fields as loaded, the actor as loaded, and the actor now. */
         party_member: {
@@ -3873,10 +3899,10 @@ export interface operations {
                     luck_roll?: number;
                     mp_roll?: number;
                     /** @enum {string} */
-                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options";
+                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options" | "held";
                     /** @description With take_perk: the perk to take, a key in features/core.json. */
                     perk?: components["schemas"]["key"];
-                    /** @description With take_perk: the perks held, key to rank. */
+                    /** @description With take_perk and options: the perks held, key to rank. With held: the perks, creation perks, and race traits to list, key to rank, as the stored actor holds them. */
                     perks?: {
                         [key: string]: number;
                     };
@@ -3906,6 +3932,17 @@ export interface operations {
                             mp: number;
                             sp: number;
                         };
+                        /** @description With held: each feature held, in key order, with the modifiers it emits at its rank (docs/core/progression.md#the-perks-a-character-holds). */
+                        held?: {
+                            label: string;
+                            /** @description What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once. */
+                            modifiers: Record<string, never>[];
+                            /** @description The feature's ref, core:feature/<key>. */
+                            perk: string;
+                            rank: number;
+                            /** @enum {string} */
+                            type: "perk" | "creation" | "racial_trait" | "universal";
+                        }[];
                         /** @description With spend: the points not spent. With point_buy: creation.attribute_points minus spent. */
                         left?: number;
                         level?: number;
@@ -4225,8 +4262,16 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    /** @description With log: keep only the entries that match every field given. */
+                    log_filter?: {
+                        /** @description Who acted, as an entry names it. */
+                        actor?: string;
+                        kind?: components["schemas"]["log_kind"];
+                        /** @description Only the last n entries, after the other filters. */
+                        last?: number;
+                    };
                     /** @enum {string} */
-                    operation: "start" | "step" | "replay";
+                    operation: "start" | "step" | "replay" | "log";
                     session?: components["schemas"]["session"];
                     start?: components["schemas"]["stored_actor"];
                     step?: components["schemas"]["session_step"];
@@ -4241,6 +4286,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
@@ -4729,6 +4776,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
@@ -4797,6 +4846,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
@@ -4866,6 +4917,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
