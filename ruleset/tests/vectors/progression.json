@@ -2138,5 +2138,134 @@
         }
       ]
     }
+  },
+  {
+    "name": "options: a met and an unmet perk, with the points and tag skills",
+    "operation": "options",
+    "actor": {
+      "attributes": {
+        "str": 7,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 5,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 12,
+      "skills": {
+        "unarmed": 65
+      }
+    },
+    "perks": {
+      "brawler": 1,
+      "hardened_hide": 3
+    },
+    "points": 4,
+    "tags": [
+      "unarmed",
+      "blades",
+      "athletics"
+    ],
+    "keys": [
+      "iron_fist",
+      "hardened_hide"
+    ],
+    "expect": {
+      "skill_points": 4,
+      "tag_skills": [
+        "unarmed",
+        "blades",
+        "athletics"
+      ],
+      "options": [
+        {
+          "perk": "iron_fist",
+          "taken": true,
+          "rank": 1,
+          "unmet": []
+        },
+        {
+          "perk": "hardened_hide",
+          "taken": false,
+          "rank": 3,
+          "unmet": [
+            {
+              "needs": "rank",
+              "max": 3,
+              "has": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "options: a perk above the level lists its unmet level, as take_perk words it",
+    "operation": "options",
+    "actor": {
+      "attributes": {
+        "str": 7,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 5,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 3,
+      "skills": {
+        "unarmed": 65
+      }
+    },
+    "perks": {
+      "brawler": 1
+    },
+    "keys": [
+      "iron_fist"
+    ],
+    "expect": {
+      "skill_points": 0,
+      "tag_skills": [],
+      "options": [
+        {
+          "perk": "iron_fist",
+          "taken": false,
+          "rank": 0,
+          "unmet": [
+            {
+              "needs": "level",
+              "min": 12,
+              "has": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "options: a key that is not a perk is refused",
+    "operation": "options",
+    "actor": {
+      "attributes": {
+        "str": 7,
+        "per": 6,
+        "end": 6,
+        "int": 5,
+        "wil": 4,
+        "agi": 5,
+        "cha": 4,
+        "lck": 5
+      },
+      "level": 3
+    },
+    "keys": [
+      "nope"
+    ],
+    "expect": {
+      "error": "perk \"nope\" is not defined"
+    }
   }
 ]

@@ -1,7 +1,7 @@
 {
   "$schema": "./command.schema.json",
   "name": "progression",
-  "summary": "XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, and checking a creation point-buy.",
+  "summary": "XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.",
   "documentation": "docs/core/progression.md",
   "input_schema": {
     "type": "object",
@@ -15,7 +15,8 @@
           "spend",
           "read_skill",
           "take_perk",
-          "point_buy"
+          "point_buy",
+          "options"
         ]
       },
       "level": {
@@ -50,7 +51,8 @@
       },
       "points": {
         "type": "integer",
-        "minimum": 0
+        "minimum": 0,
+        "description": "With spend: the points to spend. With options: the unspent skill points, answered back."
       },
       "group": {
         "type": "string",
@@ -83,6 +85,20 @@
       "perk": {
         "$ref": "common.json#/definitions/key",
         "description": "With take_perk: the perk to take, a key in features/core.json."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "common.json#/definitions/key"
+        },
+        "description": "With options: the actor's tag skills, answered back."
+      },
+      "keys": {
+        "type": "array",
+        "items": {
+          "$ref": "common.json#/definitions/key"
+        },
+        "description": "With options: the perks to check, in this order; every perk in data order when left out."
       }
     },
     "additionalProperties": false,
@@ -110,7 +126,8 @@
         "type": "integer"
       },
       "skill_points": {
-        "type": "integer"
+        "type": "integer",
+        "description": "With level_up: the points a level-up gives. With options: the unspent points, the points given."
       },
       "perks": {
         "type": "integer"
@@ -208,12 +225,16 @@
             },
             "allow_properties": {
               "type": "array",
-              "items": { "type": "string" },
+              "items": {
+                "type": "string"
+              },
               "description": "A weapon requirement: the properties the weapon must carry."
             },
             "deny_properties": {
               "type": "array",
-              "items": { "type": "string" },
+              "items": {
+                "type": "string"
+              },
               "description": "A weapon requirement: the properties the weapon must not carry."
             },
             "min": {
@@ -229,6 +250,107 @@
           },
           "required": [
             "needs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tag_skills": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "With options: the tag skills given."
+      },
+      "options": {
+        "type": "array",
+        "description": "With options: each perk as take_perk words it (taken says whether the next rank is open; rank is the next rank when taken, else the rank held).",
+        "items": {
+          "type": "object",
+          "properties": {
+            "taken": {
+              "type": "boolean"
+            },
+            "perk": {
+              "type": "string"
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unmet": {
+              "type": "array",
+              "description": "With take_perk: each requirement that fails, empty when taken.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "needs": {
+                    "type": "string",
+                    "enum": [
+                      "rank",
+                      "level",
+                      "attribute",
+                      "skill",
+                      "perk",
+                      "weapon",
+                      "not_excluded"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "description": "The attribute or perk key; with not_excluded, the held perk that excludes this one."
+                  },
+                  "keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "The skills of a skill requirement; one of them must reach min."
+                  },
+                  "skill": {
+                    "type": "string",
+                    "description": "A weapon requirement: the skill key of the weapon the perk needs."
+                  },
+                  "family": {
+                    "type": "string",
+                    "description": "A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families)."
+                  },
+                  "allow_properties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "A weapon requirement: the properties the weapon must carry."
+                  },
+                  "deny_properties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "A weapon requirement: the properties the weapon must not carry."
+                  },
+                  "min": {
+                    "type": "integer"
+                  },
+                  "max": {
+                    "type": "integer",
+                    "description": "A rank requirement: the perk's ranks."
+                  },
+                  "has": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "needs"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "taken",
+            "perk",
+            "rank",
+            "unmet"
           ],
           "additionalProperties": false
         }

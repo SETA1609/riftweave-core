@@ -1537,6 +1537,8 @@ def run_progression(vector):
         return read_skill(vector["actor"], vector["read"], vector.get("groups"))
     if op == "take_perk":
         return take_perk(vector["actor"], vector.get("perks") or {}, vector["perk"])
+    if op == "options":
+        return perk_options(vector["actor"], vector.get("perks") or {}, vector.get("points", 0), vector.get("tags", []), vector.get("keys"))
     raise ValueError(f"progression operation {op!r} is not defined")
 
 
@@ -1575,6 +1577,20 @@ def weapon_fits(wanted, skill, properties):
     requirement or a family row: the skill, every allowed property, and none denied."""
     carried = set(properties)
     return skill == wanted["skill"] and set(wanted.get("allow_properties", [])) <= carried and not set(wanted.get("deny_properties", [])) & carried
+
+
+def perk_options(actor, held, points, tags, keys=None):
+    """What a character can take at a level up (docs/core/progression.md#what-is-open): the unspent
+    skill points, the tag skills, and each perk (the `keys` given, else every perk in data order) as
+    take_perk words it. A creation draft is the same call at level 1."""
+    perks = keys if keys is not None else [row["key"] for row in load_data("features/core.json")["features"] if row["type"] == "perk"]
+    options = []
+    for key in perks:
+        checked = take_perk(actor, held, key)
+        if "error" in checked:
+            return checked
+        options.append(checked)
+    return {"skill_points": points, "tag_skills": tags, "options": options}
 
 
 def take_perk(actor, held, key):

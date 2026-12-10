@@ -505,7 +505,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, and checking a creation point-buy.
+         * XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.
          * @description The rules are in docs/core/progression.md.
          */
         post: operations["progression"];
@@ -3734,23 +3734,28 @@ export interface operations {
                     hp_roll?: number;
                     /** @description With spend: the skill bought. The command does not read it; a session fills `skill` and `tagged` from this skill and adds the ranks to it (docs/backend/sessions.md). */
                     key?: components["schemas"]["key"];
+                    /** @description With options: the perks to check, in this order; every perk in data order when left out. */
+                    keys?: components["schemas"]["key"][];
                     level?: number;
                     luck_roll?: number;
                     mp_roll?: number;
                     /** @enum {string} */
-                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy";
+                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options";
                     /** @description With take_perk: the perk to take, a key in features/core.json. */
                     perk?: components["schemas"]["key"];
                     /** @description With take_perk: the perks held, key to rank. */
                     perks?: {
                         [key: string]: number;
                     };
+                    /** @description With spend: the points to spend. With options: the unspent skill points, answered back. */
                     points?: number;
                     /** @description With read_skill: the skill key to read. */
                     read?: string;
                     skill?: number;
                     sp_roll?: number;
                     tagged?: boolean;
+                    /** @description With options: the actor's tag skills, answered back. */
+                    tags?: components["schemas"]["key"][];
                     xp?: number;
                 };
             };
@@ -3771,6 +3776,33 @@ export interface operations {
                         /** @description With spend: the points not spent. With point_buy: creation.attribute_points minus spent. */
                         left?: number;
                         level?: number;
+                        /** @description With options: each perk as take_perk words it (taken says whether the next rank is open; rank is the next rank when taken, else the rank held). */
+                        options?: {
+                            perk: string;
+                            rank: number;
+                            taken: boolean;
+                            /** @description With take_perk: each requirement that fails, empty when taken. */
+                            unmet: {
+                                /** @description A weapon requirement: the properties the weapon must carry. */
+                                allow_properties?: string[];
+                                /** @description A weapon requirement: the properties the weapon must not carry. */
+                                deny_properties?: string[];
+                                /** @description A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families). */
+                                family?: string;
+                                has?: number;
+                                /** @description The attribute or perk key; with not_excluded, the held perk that excludes this one. */
+                                key?: string;
+                                /** @description The skills of a skill requirement; one of them must reach min. */
+                                keys?: string[];
+                                /** @description A rank requirement: the perk's ranks. */
+                                max?: number;
+                                min?: number;
+                                /** @enum {string} */
+                                needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
+                                /** @description A weapon requirement: the skill key of the weapon the perk needs. */
+                                skill?: string;
+                            }[];
+                        }[];
                         /** @description With take_perk: the perk checked. */
                         perk?: string;
                         perks?: number;
@@ -3779,9 +3811,12 @@ export interface operations {
                         ranks?: number;
                         /** @enum {string} */
                         read_from?: "sheet" | "group" | "start";
+                        /** @description With level_up: the points a level-up gives. With options: the unspent points, the points given. */
                         skill_points?: number;
                         /** @description With spend: the points spent. With point_buy: the attribute points spent above creation.attribute_start, less the points freed by attributes under it. */
                         spent?: number;
+                        /** @description With options: the tag skills given. */
+                        tag_skills?: string[];
                         taken?: boolean;
                         /** @description With take_perk: each requirement that fails, empty when taken. */
                         unmet?: {

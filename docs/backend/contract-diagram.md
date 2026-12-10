@@ -823,7 +823,7 @@ classDiagram
 
 ## progression
 
-XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, and checking a creation point-buy.
+XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, and checking a creation point-buy.
 
 ```mermaid
 classDiagram
@@ -833,6 +833,7 @@ classDiagram
         object groups
         integer hp_roll
         key key
+        List~key~ keys
         integer level
         integer luck_roll
         integer mp_roll
@@ -844,12 +845,14 @@ classDiagram
         integer skill
         integer sp_roll
         boolean tagged
+        List~key~ tags
         integer xp
     }
     class progression_result {
         object gain
         integer left
         integer level
+        List~object~ options
         string perk
         integer perks
         integer rank
@@ -857,6 +860,7 @@ classDiagram
         enum read_from
         integer skill_points
         integer spent
+        List~string~ tag_skills
         boolean taken
         List~object~ unmet
         integer value

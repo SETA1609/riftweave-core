@@ -1,5 +1,5 @@
 #### BE_S08_24_player-level-up-options What a character can take at a level up (backend)
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: APP-27, APP-30
 - Was: split from BE_S08_01_player-session-cli (APP-31)
