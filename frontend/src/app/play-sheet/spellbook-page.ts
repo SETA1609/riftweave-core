@@ -14,7 +14,7 @@ import { NumberField } from '../ui/number-field';
 import { PanelGrid } from '../ui/panel-grid';
 import { RecordView } from '../ui/record';
 import { SelectField, type Option } from '../ui/select-field';
-import { Spellbook, casterSkills } from './spellbook';
+import { COMMAND, Spellbook, casterSkills } from './spellbook';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -22,7 +22,6 @@ import spellsDe from '../../locales/spells/de.json';
 import spellsEn from '../../locales/spells/en.json';
 import spellsEs from '../../locales/spells/es.json';
 
-export const COMMAND = { Spellcraft: 'spellcraft' } as const;
 export const SPELLCRAFT = { Learn: 'learn', Research: 'research', Craft: 'craft' } as const;
 export const EFFECT_PREFIX = 'core:effect/';
 const SPELL_PREFIX = 'core:spell/';
