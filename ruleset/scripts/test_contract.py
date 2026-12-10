@@ -143,9 +143,16 @@ class TestTheFileEnvelope(unittest.TestCase):
         return list(validator(schema, path, load_store()).iter_errors(fixture))
 
     def test_a_fixture_of_each_kind_validates(self):
-        for name in ("character.riftweave.json", "character-synced.riftweave.json", "session.riftweave.json", "spell.riftweave.json", "missing-module.riftweave.json"):
+        for name in ("character.riftweave.json", "character-synced.riftweave.json", "session.riftweave.json", "spell.riftweave.json", "build.riftweave.json", "missing-module.riftweave.json"):
             with self.subTest(fixture=name):
                 self.assertEqual(self.check(name), [])
+
+    def test_a_build_file_with_an_unknown_path_is_refused(self):
+        path = CONTRACT_DIR / "file.json"
+        check = validator(json.loads(path.read_text()), path, load_store())
+        build = json.loads((self.FIXTURES / "build.riftweave.json").read_text())
+        self.assertTrue(check.is_valid(build))
+        self.assertFalse(check.is_valid({**build, "data": {**build["data"], "path": "nope"}}))
 
     def test_the_invalid_fixture_is_refused(self):
         self.assertNotEqual(self.check("invalid.riftweave.json"), [])

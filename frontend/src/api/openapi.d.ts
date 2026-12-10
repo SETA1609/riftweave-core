@@ -155,6 +155,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/build": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suggested builds: list them (core, enabled modules, and builds from files) with their problems, and make a character from one at a level, replaying its level-ups through the progression rules.
+         * @description The rules are in docs/backend/builds.md.
+         */
+        post: operations["build"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/casting": {
         parameters: {
             query?: never;
@@ -1118,6 +1138,8 @@ export interface components {
         /** @description What a session stores for its actor (docs/core/state.md#the-stored-actor). Maximum pools and derived stats are computed, not stored. */
         stored_actor: {
             attributes: components["schemas"]["attributes"];
+            /** @description The key of the suggested build the character was made from (BE_S07_05, docs/backend/builds.md), only to show its perk first at a level-up; left out when none. */
+            build_key?: components["schemas"]["key"];
             /** @description Coins, in copper. */
             coins?: number;
             conditions: {
@@ -1829,6 +1851,117 @@ export interface operations {
                          * @enum {string}
                          */
                         level?: "unknown" | "seen" | "known";
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    build: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description With apply: the key of a build in the data (core or an enabled module). */
+                    build?: components["schemas"]["key"];
+                    /** @description With list: builds from files, listed after the data's, each with its problems. With apply: exactly one, applied in place of build, and refused when it has a problem. */
+                    custom?: Record<string, never>[];
+                    /** @description With apply: the player's choices, as creation takes them: name, sex, race, background, and the starting perks; tag_skills are added after the build's suggested_tag_skills (a human tags 4). The build's attributes and creation perks replace the draft's points and creation_perks. */
+                    draft?: components["schemas"]["creation_draft"];
+                    /** @description With apply: the level to reach, from progression start_level (the default) to max_level. */
+                    level?: number;
+                    /** @enum {string} */
+                    operation: "list" | "apply";
+                    /**
+                     * @description With list: only the builds of this path.
+                     * @enum {string}
+                     */
+                    path?: "melee" | "magic" | "ranged" | "hybrid";
+                    /** @description With apply: the rolls of each level, the first entry for level 1. A missing entry or field rolls 0, the lowest, as the builds are checked. Level 1 reads only luck_roll. */
+                    rolls?: {
+                        hp_roll?: number;
+                        luck_roll?: number;
+                        mp_roll?: number;
+                        sp_roll?: number;
+                    }[];
+                    /** @description With list: only the builds of this sub-path. */
+                    sub_path?: components["schemas"]["key"];
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description With apply: the character at the level reached, with build_key. */
+                        actor?: components["schemas"]["stored_actor"];
+                        /** @description With list: the data's builds in data order (core, then each module), then the custom ones in the order given. */
+                        builds?: {
+                            /** @description The build row as the data or the file holds it; the data of a build file. */
+                            build: Record<string, never>;
+                            /** @description core, the id of the module that adds it, or custom. */
+                            from: string;
+                            /** @description A core build's page and anchor under docs/modules/builds/; left out for any other. */
+                            page?: string;
+                            /** @description Empty for a legal build. Else the creation steps a draft of it fails, at level 1, or the first level it cannot reach at the lowest rolls with no race and no background. */
+                            problems: {
+                                level: number;
+                                message: string;
+                            }[];
+                        }[];
+                        /** @description With apply: the character's name. */
+                        name?: string;
+                        /** @description With apply: null when the level asked for was reached; else the level that could not be reached and why. The actor is then at the level before it. */
+                        stopped?: null | {
+                            level: number;
+                            message: string;
+                        };
+                        /** @description With apply: the skill points the priorities left unspent at the level reached. */
+                        unspent_points?: number;
                     };
                 };
             };
