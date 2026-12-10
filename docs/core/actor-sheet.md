@@ -13,6 +13,7 @@ hp      floor(derived hp before perks × monster_hp_multiplier[role]), at least 
 skill   the row's skills[key], when written
         else start = skill_start(associated_ability) = 5 + attribute * 2
              a combat or magic skill: min(skill_cap, start + per_level * level)
+             the row's trained_skill: + trained_skill_bonus, before the cap
              any other skill: start
 ```
 
@@ -44,6 +45,17 @@ skill   the row's skills[key], when written
   monster fought at `start` at every level, about 25 to 35, while a player's main skill
   reaches 100 by level 5 to 8; the M5-18 agent runs lost none of 240 fights
   ([M5-18](../decisions/M5-18.md)). [A]
+- **The trained skill.** A row may name its `trained_skill`, a skill ref; that skill, when
+  unwritten, reads `start + per_level × level + trained_skill_bonus` (`progression/core.json`,
+  20), capped at `skill_cap`, before the perks. A written skill is the author's value and takes
+  no bonus. A player gets the same bonus on the skill its background trains
+  ([backgrounds.md](../modules/backgrounds.md#the-trained-skill)), so a level 1 player and a
+  level 1 monster start from one rule (GD_S01_10). A monster's trained skill is its **main
+  attack skill**: its first attack's skill (a natural weapon's is `unarmed`, a carried weapon's
+  is its row's `skill`), or, with no attack, its first spell's `<color>_magic`; a row with
+  neither has none (`monster_reference.main_attack_skill`). The `monster_sheet` command takes
+  `trained_skill` in `BE_S01_11_trained-skill-creation-command`; until then the Python reference
+  applies it and `test_trained_skill.py` pins it. [A]
 - **Perks.** A row's `perks` (M3-15) emit their modifiers at their rank, as a player's do
   ([progression.md](../modules/progression.md#perks-and-traits)), and the sheet applies them: each
   derived stat takes the modifiers on its key (HP after the role multiplier, so Hardened Hide's

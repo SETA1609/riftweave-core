@@ -97,7 +97,7 @@
         },
         "monster_skill_growth": {
           "type": "object",
-          "description": "What a monster's unwritten fighting skills gain per level above 1, capped at skill_cap; a skill whose category is not listed stays at skill_start (docs/core/actor-sheet.md).",
+          "description": "What a monster's unwritten fighting skills gain per level, the first one included, capped at skill_cap; a skill whose category is not listed stays at skill_start (docs/core/actor-sheet.md).",
           "properties": {
             "per_level": { "type": "integer", "minimum": 0 },
             "categories": {
@@ -110,6 +110,11 @@
           },
           "required": ["per_level", "categories"],
           "additionalProperties": false
+        },
+        "trained_skill_bonus": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "What the trained skill adds at the start: a character's, picked from its background's trained_skills, and a monster's main attack skill (docs/core/actor-sheet.md#the-trained-skill)."
         },
         "monster_hp_multiplier": {
           "type": "object",
