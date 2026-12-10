@@ -7,7 +7,6 @@
   "column_kind": "Tipo",
   "column_slot": "Ranura",
   "column_material": "Material",
-  "column_phase": "Fase",
   "column_tier": "Nivel",
   "column_price": "Precio (pc)"
 }

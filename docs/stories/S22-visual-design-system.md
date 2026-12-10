@@ -22,6 +22,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S22_10_equal-size-panels` | FE | Panels of one size: the play sheet's cards fill columns, with a cap per row | — | FE_S22_02_design-tokens-and-fonts |
 | `PO_S22_10_file-equal-size-panels` | PO | File the equal-size panels issue | — | — |
 | `FE_S22_11_wuxing-words-in-the-module` | FE | Every wuxing word and screen part in the module folder, loaded only when the module is on | — | FE_S22_03_color-and-phase-badges |
+| `FE_S22_13_items-phase-behind-the-module` | FE | The item lookup shows the phase only with the wuxing module on | — | FE_S22_11_wuxing-words-in-the-module, FE_S08_04_item-lookup-page |
 | `PO_S22_11_equal-size-choice-cards` | PO | Add the creation flow's cards to the equal-size panels issue | — | — |
 | `PO_S22_12_file-wuxing-words-in-the-module` | PO | File the wuxing words issue | — | — |
 

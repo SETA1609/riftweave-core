@@ -18,7 +18,9 @@ test('the item lookup lists every item kind, filters by kind and price, and open
 
   await page.locator('input[data-filter-min="price_copper"]').fill('1000');
   await page.locator('input[data-filter-max="price_copper"]').fill('5000');
-  const prices = await rows.locator('td:nth-child(7)').allTextContents();
+  // The price column found by its heading: the phase column before it shows only with wuxing on (FE_S22_13).
+  const headings = (await page.locator('rw-data-table thead tr:first-child th').allTextContents()).map((text) => text.trim());
+  const prices = await rows.locator(`td:nth-child(${headings.findIndex((heading) => heading.startsWith('Price')) + 1})`).allTextContents();
   expect(prices.length).toBeGreaterThan(0);
   for (const price of prices) {
     expect(Number(price)).toBeGreaterThanOrEqual(1000);

@@ -6,6 +6,7 @@ import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from '../api';
 import { routes } from '../app.routes';
+import { AppContext } from '../context';
 import { SAVE_STORE, memoryStore } from '../saves';
 import { ITEM_FIELD, Items, itemColumns, itemRow, type Listed } from './items';
 
@@ -79,18 +80,33 @@ describe('the item lookup (FE_S08_04)', () => {
     expect('slot' in iron).toBe(false);
   });
 
-  it('heads the columns in order with the translated words', () => {
-    const columns = itemColumns((key) => `<${key}>`);
+  it('heads the columns in order with the translated words, the phase in the wuxing module\'s word', () => {
+    const columns = itemColumns((key) => `<${key}>`, true);
     expect(columns.map((column) => column.field)).toEqual([ITEM_FIELD.Label, ITEM_FIELD.Kind, ITEM_FIELD.Slot, ITEM_FIELD.Material, ITEM_FIELD.Phase, ITEM_FIELD.Tier, ITEM_FIELD.Price]);
     expect(columns.map((column) => column.label)).toEqual([
       '<items.column_label>',
       '<items.column_kind>',
       '<items.column_slot>',
       '<items.column_material>',
-      '<items.column_phase>',
+      '<wuxing.phase>',
       '<items.column_tier>',
       '<items.column_price>',
     ]);
+  });
+
+  it('has no phase column with the wuxing module off (FE_S22_13)', () => {
+    const columns = itemColumns((key) => `<${key}>`, false);
+    expect(columns.map((column) => column.field)).toEqual([ITEM_FIELD.Label, ITEM_FIELD.Kind, ITEM_FIELD.Slot, ITEM_FIELD.Material, ITEM_FIELD.Tier, ITEM_FIELD.Price]);
+  });
+
+  it('shows the phase column and an opened item\'s phase only with the wuxing module on (FE_S22_13)', async () => {
+    const off = await opened('core:material/iron');
+    expect(off.page.columns().some((column) => column.field === ITEM_FIELD.Phase)).toBe(false);
+    expect(off.page.details().some((detail) => detail.field === 'phase')).toBe(false);
+    const context = TestBed.inject(AppContext);
+    context.file.set({ ...context.file(), modules: ['wuxing'] });
+    expect(off.page.columns().some((column) => column.field === ITEM_FIELD.Phase)).toBe(true);
+    expect(off.page.details().some((detail) => detail.field === 'phase')).toBe(true);
   });
 
   it('lists every item collection the catalog has in one table, and asks for no other collection', async () => {
@@ -101,10 +117,12 @@ describe('the item lookup (FE_S08_04)', () => {
     expect(page.rows().map((row) => row.label)).toEqual(['Dagger', 'Longbow', 'Helmet', 'Silver Ring', 'Iron', 'Flame Blade']);
     expect(cells(element, 0)).toEqual(['Dagger', 'Longbow', 'Helmet', 'Silver Ring', 'Iron', 'Flame Blade']);
     expect(cells(element, 1)).toEqual(['Weapons', 'Weapons', 'Armor', 'Accessories', 'Materials', 'Crafted items']);
-    expect(Array.from(element.querySelectorAll('rw-data-table thead th')).map((th) => th.textContent!.trim())).toEqual(['Item', 'Kind', 'Slot', 'Material', 'Phase', 'Tier', 'Price (cp)']);
+    expect(Array.from(element.querySelectorAll('rw-data-table thead th')).map((th) => th.textContent!.trim())).toEqual(['Item', 'Kind', 'Slot', 'Material', 'Tier', 'Price (cp)']);
   });
 
-  it('filters by kind and by phase with the table filters', async () => {
+  it('filters by kind and, with the wuxing module on, by phase with the table filters', async () => {
+    const context = TestBed.inject(AppContext);
+    context.file.set({ ...context.file(), modules: ['wuxing'] });
     const { fixture, element } = await opened();
     const kind = element.querySelector<HTMLSelectElement>('select[data-filter="kind"]')!;
     kind.value = 'Weapons';
