@@ -1,1 +1,36 @@
-<!-- not implemented -->
+@if (error()) {
+  <rw-alert [message]="error()" />
+}
+
+<div class="layout" [class.with-entry]="opened() !== null">
+  <rw-data-table [columns]="columns()" [rows]="rows()" [caption]="caption | t" (open)="openRow($event)" />
+
+  @if (opened(); as item) {
+    <rw-card [title]="'items.entry' | t">
+      <article data-entry>
+        <h3>{{ item.label }}</h3>
+        <p class="ref"><code>{{ item.ref }}</code> · {{ item.listed.source }}</p>
+        @if (description()) {
+          <p>{{ description() }}</p>
+        }
+        <dl>
+          @for (detail of details(); track detail.field) {
+            <dt>{{ detail.field }}</dt>
+            <dd>
+              @for (piece of detail.pieces; track $index) {
+                @if (piece.link; as link) {
+                  <a [routerLink]="path" [queryParams]="{ collection: link.collection, entry: link.entry }" [attr.data-ref]="piece.ref">{{ piece.text }}</a>
+                } @else {
+                  <span>{{ piece.text }}</span>
+                }
+              }
+            </dd>
+          }
+        </dl>
+        <a [routerLink]="path">{{ 'items.close' | t }}</a>
+      </article>
+    </rw-card>
+  } @else if (entry()) {
+    <rw-alert kind="info" [message]="'items.not_found' | t" />
+  }
+</div>
