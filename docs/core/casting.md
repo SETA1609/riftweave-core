@@ -138,9 +138,22 @@ research  caster.known, caster.skills, caster.attributes.lck, effect (a ref), op
           outcome  learned, failed, or refused (with reason); known after it
           days, cost  research.days and research.cost once rolled, spent whatever the roll;
                    0 and null when refused
+list      caster.spells (keys), caster.known, caster.skills, modifiers
+          spells   per spell, in caster.spells order: spell (ref), color, level,
+                   ap    cast AP by level after the modifiers on cast (actions.md#cast-ap-by-level)
+                   mana  the paid cost (#paid-cost) for this caster's <color>_magic and modifiers
+                   cast_threshold  round(spell cost), as craft gives it
+          known    caster.known
+          an undefined spell, or a color the caster has no skill in, is an error, as in casting
 ```
 
-The color is the effect's own, or `color` when the effect has none. The vectors are in
+The color is the effect's own, or `color` when the effect has none. `list` reads nothing a cast
+does not: its `ap` and `mana` are what `casting` returns and spends for the same caster and
+modifiers, so a sheet can show a spell's price before the cast (BE_S08_26). In a session, the
+`spellcraft` step fills `caster` from the stored actor for `learn`, `research`, and `list`
+(spells, known effects, skills, attributes, and the actor's modifiers), and a `research` that
+`learned` writes its `known` to the actor's `known_effects`, so it replays and exports with the
+session ([sessions.md](../backend/sessions.md)). The vectors are in
 `ruleset/tests/vectors/spellcraft.json`. [A]
 
 ## Paid cost

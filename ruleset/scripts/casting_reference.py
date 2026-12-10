@@ -456,4 +456,34 @@ def run_spellcraft(vector):
         return {"outcome": "learned" if learned else "failed", "reason": None, "check": check,
                 "known": sorted(set(known) | ({ref} if learned else set())),
                 "days": research["days"], "cost": dict(research["cost"])}
+    if op == "list":
+        return list_spells(vector)
     return {"error": f'spellcraft op "{op}" is not defined'}
+
+
+def list_spells(vector):
+    """The caster's spells with what each costs this caster (docs/core/casting.md#spellcraft): the cast
+    AP and the paid cost, as `casting` computes and spends them, and the cast threshold."""
+    caster = vector["caster"]
+    spells = load_data("spells/core.json")["spells"]
+    rules = load_data("casting/core.json")["casting"]
+    modifiers = vector.get("modifiers", [])
+    listed = []
+    for key in caster.get("spells", []):
+        try:
+            spell = spell_row(spells, key)
+        except LookupError as error:
+            return {"error": str(error)}
+        skill = f"{spell['color']}_magic"
+        if skill not in caster.get("skills", {}):
+            return {"error": f"casting {spell['key']} needs {skill}"}
+        authored = spell_cost(spell)
+        listed.append({
+            "spell": f"core:spell/{spell['key']}",
+            "color": spell["color"],
+            "level": spell["level"],
+            "ap": cast_ap(spell, modifiers, rules),
+            "mana": paid_cost(authored, caster["skills"][skill], modifiers, rules),
+            "cast_threshold": authored,
+        })
+    return {"spells": listed, "known": caster.get("known", [])}

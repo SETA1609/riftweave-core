@@ -489,27 +489,57 @@ func writeProgression(actor *stored.Actor, _ *SessionStep, input, result map[str
 // effectRefPrefix is how a stored actor's known effect key reads as a ref.
 const effectRefPrefix = "core:effect/"
 
-func fillSpellcraft(_ *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
-	if input["operation"] != operationLearn {
+// Spellcraft operations a session reads from the actor, and the research outcome that teaches.
+const (
+	operationResearch = "research"
+	operationList     = "list"
+	outcomeLearned    = "learned"
+)
+
+// sessionSpellcraftReads are the spellcraft operations whose caster a session fills from the actor.
+var sessionSpellcraftReads = []any{operationLearn, operationResearch, operationList}
+
+func fillSpellcraft(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
+	operation := input["operation"]
+	if !slices.Contains(sessionSpellcraftReads, operation) {
 		return nil
 	}
 	known := make([]any, 0, len(actor.KnownEffects))
 	for _, key := range actor.KnownEffects {
 		known = append(known, effectRefPrefix+key)
 	}
-	setDefault(section(input, "caster"), "known", known)
+	caster := section(input, "caster")
+	setDefault(caster, "known", known)
+	if operation == operationLearn {
+		return nil
+	}
+	setDefault(caster, "skills", actor.Skills)
+	setDefault(caster, "attributes", actor.Attributes)
+	setDefault(input, "modifiers", actorModifiers(ruleset, actor))
+	if operation == operationList {
+		setDefault(caster, "spells", append([]string{}, actor.Spells...))
+	}
 	return nil
 }
 
 func writeSpellcraft(actor *stored.Actor, _ *SessionStep, input, result map[string]any) {
-	if input["operation"] != operationLearn {
-		return
+	switch input["operation"] {
+	case operationLearn:
+		spell, _ := input["spell"].(string)
+		spell = spell[strings.LastIndex(spell, "/")+1:]
+		if !slices.Contains(actor.Spells, spell) {
+			actor.Spells = append(actor.Spells, spell)
+		}
+		writeKnownEffects(actor, result)
+	case operationResearch:
+		if result["outcome"] == outcomeLearned {
+			writeKnownEffects(actor, result)
+		}
 	}
-	spell, _ := input["spell"].(string)
-	spell = spell[strings.LastIndex(spell, "/")+1:]
-	if !slices.Contains(actor.Spells, spell) {
-		actor.Spells = append(actor.Spells, spell)
-	}
+}
+
+// writeKnownEffects sets the actor's known effects to the result's known refs, as bare keys.
+func writeKnownEffects(actor *stored.Actor, result map[string]any) {
 	known, _ := result["known"].([]any)
 	actor.KnownEffects = make([]string, 0, len(known))
 	for _, ref := range known {
