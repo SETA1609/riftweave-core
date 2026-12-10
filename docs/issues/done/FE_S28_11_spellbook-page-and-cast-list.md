@@ -1,5 +1,6 @@
 #### FE_S28_11_spellbook-page-and-cast-list A spell list with a cast button on the play sheet, and a spellbook page for the rest
-- Status: review
+- Status: done
+- Merged: #600, 2026-12-10
 - Priority: medium
 - Needs: FE_S28_04_spellbook-cast-and-learn, FE_S09_02_spell-editor-page
 - Modified: 2026-12-10
