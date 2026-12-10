@@ -1,0 +1,13 @@
+#### PO_S04_06_file-race-builds-pydantic-and-monster-creator File the race builds, pydantic, and monster creator issues
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-10
+- Do: Owner request, 2026-12-10: some example builds should be made for other races (a blaster elf, a gunslinger dwarf) to catch how the other races behave, and pydantic should come to the Python side later. Owner, 2026-12-10, with new mockups for the bestiary and the monster creator: the monster or NPC creator reuses character creation's components with fewer guardrails (no perk cap: a monster's strength is the GM's decision), and a guideline later only says whether a monster is balanced.
+  - **Filed:** `GD_S04_05_builds-for-other-races` (S04), `DE_S02_06_pydantic-models-in-python` (S02), and `GD_S20_11_monster-balance-guideline` (S20), with rows in their stories.
+  - **Updated:** `FE_S22_08_bestiary-design` (the table and modal mockups), `FE_S20_04_custom-monster-editor-page` (character creation's parts, no perk cap, the balance note, the creator mockups), and `BE_S20_03_custom-monster-editor-cli` (a monster outside its band is noted, never refused).
+  - **Mockups:** six HTML files in `docs/design/mockups/` (the bestiary table, the stat block modal, and the monster creator, at 1280px and 375px), listed in `docs/design/README.md`.
+- Keys: the three issues, their story rows, and the six mockups
+- Files: ~18 (docs/issues/open/, docs/stories/S02, S04, and S20, docs/design/mockups/, docs/design/README.md, changes/)
+- See: docs/issues/open/GD_S04_05_builds-for-other-races.md, docs/issues/open/DE_S02_06_pydantic-models-in-python.md, docs/issues/open/GD_S20_11_monster-balance-guideline.md
+- Done when: the three issues are filed, one file each, with a row in their stories; the three updated issues and the design README point to the new mockups.

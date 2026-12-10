@@ -1,0 +1,15 @@
+#### DE_S02_06_pydantic-models-in-python Typed models in the Python scripts with pydantic
+- Status: todo
+- Priority: low
+- Needs: —
+- Modified: 2026-12-10
+- Do: Owner request, 2026-12-10: introduce pydantic in the Python side later, so the scripts read and write typed models instead of loose dicts.
+  - **Today** [V 2026-12-10, `ruleset/requirements.txt` has only `jsonschema`]: the Python reference (`kernel_reference.py`), the build checker (`build_reference.py`), and the scripts pass dicts, read fields with `.get` and defaults, and build results by hand. A missing or misspelled field reads as a default instead of failing, while the Go core decodes typed structs and refuses an unknown field. The Python and Go twins can drift in shape without a test noticing until a vector covers the field.
+  - **What pydantic covers** [A]: a command's input and result, and the rows the scripts read (a build, a race, a feature), as models: unknown fields refused, types checked, defaults in one place. It checks shape, not rules; a rule that differs between the twins (the `derived` reading of attributes, BE_S07_05's decision) still needs a vector.
+  - **Where to start** [U]: one module first (the `build` command's input and result, or `creation`), measured against the JSON Schema that already defines it; whether models are written by hand or generated from `backend/contract/*.json` and `ruleset/schemas/*.json` (for example with `datamodel-code-generator`), so one schema stays the source, is decided in the spec step.
+  - **Kept:** `jsonschema` stays the validator of the data (`validate.py`, draft-07, `docs/theory/json-schema.md`); pydantic does not replace the schemas [A].
+  - A pinned version in `ruleset/requirements.txt` and the toolchain container (`container/Dockerfile`); the Apache-2.0 tooling license covers it (pydantic is MIT).
+- Keys: `pydantic` in `ruleset/requirements.txt`; the first typed models
+- Files: ~6 (ruleset/requirements.txt, ruleset/scripts/ models for the first command, the script that uses them and its test, docs/theory/ or docs/core/ note on the models, docs/decisions/DE_S02_06_pydantic-models-in-python.md, changes/DE_S02_06_pydantic-models-in-python.md)
+- See: ruleset/scripts/kernel_reference.py, ruleset/scripts/build_reference.py, docs/theory/json-schema.md, docs/decisions/BE_S07_05_character-from-build-cli.md
+- Done when: pydantic is pinned, one command's input and result in the Python reference are pydantic models that refuse an unknown field and a wrong type, the vectors of that command pass unchanged, and the decision says how the next modules follow.

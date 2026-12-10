@@ -12,7 +12,7 @@
     Each change shows the stat block `monster_sheet` gives, so the GM sees HP, to-hit, and evasion move as they edit.
   - **Saving:** the monster goes into the custom monster list as a `monster` file (the envelope of docs/backend/files.md, with `rules_version` and modules), which exports and imports like a character.
   - **The agent CLI:** `riftweave monster new|edit|list|export|import` with JSON in and out.
-  - **Refusals:** a file the GD rules refuse (an unknown perk, two templates in one slot) is refused with its problems; a monster outside its role's balance band is saved with a note [A].
+  - **Refusals:** a file the GD rules refuse (an unknown perk, two templates in one slot) is refused with its problems; a monster outside its role's balance band is saved with a note, never refused: a monster has no perk cap, and how strong it is, is the GM's decision (owner, 2026-12-10; the note is `GD_S20_11_monster-balance-guideline`).
 - Keys: `riftweave monster` commands; the editor screen
 - Files: ~10 (backend/cmd/riftweave/monsters.go and its test, the monster MCP tools and their test, backend/cmd/riftweave/main.go, backend/contract/file.json, docs/backend/cli.md, docs/backend/files.md, docs/decisions/BE_S20_03_custom-monster-editor-cli.md, changes/BE_S20_03_custom-monster-editor-cli.md)
 - See: docs/issues/open/BE_S09_07_custom-monster-print.md, docs/backend/files.md, docs/core/actor-sheet.md

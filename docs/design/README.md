@@ -31,6 +31,12 @@ They are not a 1:1 target, and their game content is invented (owner, 2026-11-23
 | [character-sheet-mobile](mockups/character-sheet-mobile.png) ([html](mockups/character-sheet-mobile.html)) | The sheet at 360px: one column, a bottom dock | FE_S22_06 |
 | [spell-editor](mockups/spell-editor.png) ([html](mockups/spell-editor.html)) | The spell editor: effect library, effect stack, live cost and card | FE_S22_07 |
 | [bestiary](mockups/bestiary.png) ([html](mockups/bestiary.html)) | The bestiary: roster and filters, the stat block, the attack resolver | FE_S22_08 |
+| [bestiary-directory-desktop](mockups/bestiary-directory-desktop.html) (html only) | The bestiary at 1280px as a table with tier filters, a row opening the stat block in a modal | FE_S22_08 |
+| [bestiary-directory-mobile](mockups/bestiary-directory-mobile.html) (html only) | The same at 375px | FE_S22_08 |
+| [monster-overview-desktop](mockups/monster-overview-desktop.html) (html only) | The stat block modal at 1280px: pools, targets, actions and phases, Export, Add to encounter, Open the monster page | FE_S22_08 |
+| [monster-overview-mobile](mockups/monster-overview-mobile.html) (html only) | The same at 375px | FE_S22_08 |
+| [monster-creator-desktop](mockups/monster-creator-desktop.html) (html only) | The monster creator at 1280px: four steps and a live stat block | FE_S20_04 |
+| [monster-creator-mobile](mockups/monster-creator-mobile.html) (html only) | The same at 375px | FE_S20_04 |
 | [character-sheet-print](mockups/character-sheet-print.html) (html only) | The sheet printed on A4, ink-light | FE_S22_09 |
 | [monster-print](mockups/monster-print.png) ([html](mockups/monster-print.html)) | A stat block printed on A4, ink-light | FE_S22_09 |
 | [navbar-desktop](mockups/navbar-desktop.png) ([html](mockups/navbar-desktop.html)) | The navbar at 1280px, closed | FE_S08_23 |

@@ -1,0 +1,14 @@
+#### GD_S20_11_monster-balance-guideline A guideline that says whether a custom monster is balanced, never a limit
+- Status: todo
+- Priority: low
+- Needs: GD_S20_02_custom-monster-rules
+- Modified: 2026-12-10
+- Do: Owner decision, 2026-12-10: a custom monster has fewer guardrails than a character. It has **no perk cap**, no attribute cap, and no prerequisites; how strong it is, is the GM's decision. Later, a guideline only **says** whether the monster is balanced for its level and role. This answers GD_S20_02's open question (refuse a monster far outside its band, or only note it): only note it.
+  - **What it reads** [A]: the monster's computed stat block (`monster_sheet`) against the balance bands (`ruleset/data/balance/core.json`, `docs/core/balance.md`) for its level and role: HP, damage per turn, to-hit, evasion, DR, and AP.
+  - **What it says:** one verdict, `balanced`, `under`, or `over`, with each stat outside its band and by how much, as plain text a GM can read [A]. Nothing is refused, saved differently, or hidden because of it.
+  - **The bands for monster roles** (minion, elite, boss, or the roles the bestiary already uses) are written in `docs/core/balance.md` if the current bands do not cover them [U]; the core bestiary of GD_S14_01 and GD_S14_02 is the check that a core monster reads `balanced`.
+  - Shown by the monster creator (FE_S20_04) beside the stat block and returned by the editor's commands (BE_S20_03); the command it lives in is decided in the spec step [U].
+- Keys: the balance verdict of a monster; monster role bands in `balance/core.json` if needed
+- Files: ~6 (docs/core/balance.md, ruleset/data/balance/core.json and its schema if the bands grow, ruleset/tests/vectors/ for the verdict, docs/decisions/GD_S20_11_monster-balance-guideline.md, changes/GD_S20_11_monster-balance-guideline.md)
+- See: docs/core/balance.md, docs/issues/done/GD_S20_02_custom-monster-rules.md, docs/issues/open/BE_S20_03_custom-monster-editor-cli.md, docs/issues/open/FE_S20_04_custom-monster-editor-page.md
+- Done when: a vector gives the verdict for a core monster (`balanced`), one far over its band (`over`, with the stats named), and one under; the rule says a verdict never refuses a monster; the tests pass.
