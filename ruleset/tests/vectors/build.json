@@ -1302,10 +1302,10 @@
           "sp": 0
         },
         "resources": {
-          "hp": 75,
-          "mp": 34,
-          "sp": 47,
-          "ap": 3
+          "ap": 4,
+          "hp": 83,
+          "mp": 42,
+          "sp": 52
         },
         "conditions": [],
         "modifiers": [],
@@ -1411,10 +1411,10 @@
           "sp": 0
         },
         "resources": {
-          "hp": 99,
-          "mp": 42,
-          "sp": 60,
-          "ap": 4
+          "ap": 5,
+          "hp": 107,
+          "mp": 50,
+          "sp": 65
         },
         "conditions": [],
         "modifiers": [],
@@ -1546,10 +1546,10 @@
           "sp": 0
         },
         "resources": {
-          "hp": 121,
-          "mp": 115,
-          "sp": 60,
-          "ap": 3
+          "ap": 3,
+          "hp": 129,
+          "mp": 131,
+          "sp": 65
         },
         "conditions": [],
         "modifiers": [],
@@ -1661,10 +1661,10 @@
           "sp": 0
         },
         "resources": {
-          "hp": 137,
-          "mp": 42,
-          "sp": 65,
-          "ap": 3
+          "ap": 3,
+          "hp": 145,
+          "mp": 50,
+          "sp": 70
         },
         "conditions": [],
         "modifiers": [],

@@ -8,25 +8,25 @@ import (
 
 // Every core build, applied at levels 1, 5, and 10 to a human scout with athletics as the fourth
 // tag skill, reaches its level with no stop (BE_S07_05's done-when). The numbers are the
-// prototype's, computed from the rules.
+// prototype's; the pools read each attribute after its own modifiers (docs/core/derived.md).
 var everyCoreBuild = []struct {
 	key     string
 	hp      [3]int64
 	unspent [3]int64
 	perks   [3]int
 }{
-	{"shield_bearer", [3]int64{75, 106, 126}, [3]int64{0, 0, 0}, [3]int{4, 8, 10}},
-	{"two_handed", [3]int64{75, 121, 156}, [3]int64{0, 0, 0}, [3]int{4, 7, 11}},
-	{"fencer", [3]int64{67, 83, 118}, [3]int64{0, 0, 0}, [3]int{4, 8, 13}},
-	{"blaster", [3]int64{67, 98, 118}, [3]int64{0, 0, 0}, [3]int{4, 7, 10}},
-	{"summoner", [3]int64{67, 98, 118}, [3]int64{0, 0, 0}, [3]int{4, 6, 10}},
-	{"support", [3]int64{51, 97, 117}, [3]int64{0, 0, 0}, [3]int{4, 6, 11}},
-	{"magic_swordsman", [3]int64{67, 98, 118}, [3]int64{0, 0, 0}, [3]int{4, 7, 11}},
-	{"archer", [3]int64{59, 75, 95}, [3]int64{0, 0, 0}, [3]int{4, 8, 13}},
-	{"arbalist", [3]int64{75, 121, 141}, [3]int64{0, 0, 0}, [3]int{4, 7, 11}},
-	{"gunslinger", [3]int64{59, 75, 95}, [3]int64{0, 0, 0}, [3]int{4, 8, 13}},
-	{"arcane_trickster", [3]int64{51, 67, 87}, [3]int64{0, 0, 1}, [3]int{4, 6, 11}},
-	{"ranger", [3]int64{67, 98, 148}, [3]int64{0, 0, 0}, [3]int{4, 8, 11}},
+	{"shield_bearer", [3]int64{83, 114, 134}, [3]int64{0, 0, 0}, [3]int{4, 8, 10}},
+	{"two_handed", [3]int64{83, 129, 164}, [3]int64{0, 0, 0}, [3]int{4, 7, 11}},
+	{"fencer", [3]int64{75, 91, 126}, [3]int64{0, 0, 0}, [3]int{4, 8, 13}},
+	{"blaster", [3]int64{75, 106, 126}, [3]int64{0, 0, 0}, [3]int{4, 7, 10}},
+	{"summoner", [3]int64{75, 106, 126}, [3]int64{0, 0, 0}, [3]int{4, 6, 10}},
+	{"support", [3]int64{59, 105, 125}, [3]int64{0, 0, 0}, [3]int{4, 6, 11}},
+	{"magic_swordsman", [3]int64{75, 106, 126}, [3]int64{0, 0, 0}, [3]int{4, 7, 11}},
+	{"archer", [3]int64{67, 83, 103}, [3]int64{0, 0, 0}, [3]int{4, 8, 13}},
+	{"arbalist", [3]int64{83, 129, 149}, [3]int64{0, 0, 0}, [3]int{4, 7, 11}},
+	{"gunslinger", [3]int64{67, 83, 103}, [3]int64{0, 0, 0}, [3]int{4, 8, 13}},
+	{"arcane_trickster", [3]int64{59, 75, 95}, [3]int64{0, 0, 1}, [3]int{4, 6, 11}},
+	{"ranger", [3]int64{83, 114, 164}, [3]int64{0, 0, 0}, [3]int{4, 8, 11}},
 }
 
 type appliedBuild struct {
