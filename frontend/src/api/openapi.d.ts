@@ -3740,10 +3740,10 @@ export interface operations {
                     luck_roll?: number;
                     mp_roll?: number;
                     /** @enum {string} */
-                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options";
+                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options" | "held";
                     /** @description With take_perk: the perk to take, a key in features/core.json. */
                     perk?: components["schemas"]["key"];
-                    /** @description With take_perk: the perks held, key to rank. */
+                    /** @description With take_perk and options: the perks held, key to rank. With held: the perks, creation perks, and race traits to list, key to rank, as the stored actor holds them. */
                     perks?: {
                         [key: string]: number;
                     };
@@ -3773,6 +3773,17 @@ export interface operations {
                             mp: number;
                             sp: number;
                         };
+                        /** @description With held: each feature held, in key order, with the modifiers it emits at its rank (docs/core/progression.md#the-perks-a-character-holds). */
+                        held?: {
+                            label: string;
+                            /** @description What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once. */
+                            modifiers: Record<string, never>[];
+                            /** @description The feature's ref, core:feature/<key>. */
+                            perk: string;
+                            rank: number;
+                            /** @enum {string} */
+                            type: "perk" | "creation" | "racial_trait" | "universal";
+                        }[];
                         /** @description With spend: the points not spent. With point_buy: creation.attribute_points minus spent. */
                         left?: number;
                         level?: number;
