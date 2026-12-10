@@ -1,5 +1,6 @@
 #### FE_S22_13_items-phase-behind-the-module The item lookup shows the phase only with the wuxing module on
-- Status: review
+- Status: done
+- Merged: #603, 2026-12-10
 - Priority: medium
 - Needs: FE_S22_11_wuxing-words-in-the-module, FE_S08_04_item-lookup-page
 - Modified: 2026-12-10
