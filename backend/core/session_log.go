@@ -3,6 +3,7 @@ package core
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"slices"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
@@ -259,7 +260,7 @@ func copyFields(values, from map[string]any, keys ...string) {
 		if !present {
 			continue
 		}
-		if amount, number := value.(float64); number {
+		if amount, number := value.(float64); number && amount == math.Trunc(amount) {
 			values[key] = int64(amount)
 			continue
 		}
