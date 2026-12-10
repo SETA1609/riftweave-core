@@ -40,6 +40,7 @@ The other fields are the input the function reads. They are listed per function 
 | `modifiers` | `value` of `target`, `modifiers`, optional `elapsed_turns`, `removed_sources`, `summoning` (whether a summon is out), `packet` (`amount`, `tag`) | `value`, `flags`, `packet` (the amount after resist) |
 | `conditions` | optional `base` (target values), `modifiers` (the actor's own), `conditions` (active key and stacks), `events` (`effect` refs or `remove` refs, in order) | `conditions` (key and stacks), `flags`, `values` (one per `base` target) |
 | `actions` | `actor.attributes`, `actions` (a list of action keys) | `pool`, `cost`, `stamina` (`cost` × `stamina_per_ap`) |
+| `action_menu` | `actor` (`attributes`, `perks`, `spells`, `flags`), `loadout` (`main`, `off`, optional `main_skill`, `off_skill`, `weapon_properties`), `ap`, optional `stamina`, `mana`, `summons`, `turn_start`, `modifiers` | `entries` (`key`, `kind`, `ap`, `stamina`, optional `mana`, `attack`, `available`, `why`), `end_turn` (`held`, `guard`), or `error` |
 | `economy` | `operation`: `convert` (`cost`) or `trade` (`side` buy or sell, `merchant`, `item_cost`, optional `value_percent`, optional `barter` with `skill_value` and `roll`) | `cp`; or `base_cp`, `shift`, `percent`, `price_cp` |
 | `rest` | `occasion` (a key in `ruleset/data/rest/core.json`), `actor.attributes`, `actor.level`, `modifiers`, `current` (hp, mp, stamina, ap, optional toxicity), `max.stamina`, `conditions` (key and duration), optional `running` (`ticks`, `modifiers`) and `meal` | the resources after the rest, and `conditions` (the keys left), `running` after the food row and the meal, `refused` |
 | `loot` | `table` (a key) or `monster` (a ref), `rolls` (one d100 per chance roll and per table roll, in row order), optional looter `actor.attributes.lck` and `modifiers` (on `loot_roll`) | `table` (a table input) or `tables` (the tables a monster rolled), `items` (item, quantity, and `material` if a row set one), `coins_cp`, `value_cp` (coins plus items at list price), `budget_cp` (at the table's or the monster's level), `looter_shift`, or `error` |
@@ -90,6 +91,7 @@ Every kernel function and the vector file that covers it. The test reads this ta
 | `modifiers` | `modifiers.json` | covered |
 | `conditions` | `conditions.json` | covered |
 | `actions` | `actions.json` | covered |
+| `action_menu` | `action_menu.json` | covered |
 | `economy` | `economy.json` | covered |
 | `rest` | `rest.json` | covered |
 | `combat` | `combat.json` | covered |
