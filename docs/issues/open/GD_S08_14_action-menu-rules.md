@@ -1,5 +1,5 @@
 #### GD_S08_14_action-menu-rules What a character can do on their turn, and what it costs: the action menu rules
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: GD_S05_01_loadout-attacks-melee-ladders, GD_S05_02_fighting-stances, GD_S05_03_defense-perk-ladders, GD_S05_04_trip-and-disarm
 - Modified: 2026-11-19
