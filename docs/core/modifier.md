@@ -123,5 +123,6 @@ A condition is a row in `ruleset/data/conditions/core.json`: a named bundle of m
 3. **Remove** drops the condition and every modifier with its source, all stacks at once. [A]
 4. **A remove event** (`remove: <key>`) ends a condition with no removing effect: `prone` ends when the actor stands up, an action the caller resolves. [A]
 5. The actor's values are then the base values with every live condition's modifiers, in the order above.
+6. **How long it lasts** is recorded when the condition lands: an apply event may carry `duration` and `count`, and `conditions` answers `held` (`{ key: { duration, count } }`) beside the stacks, so a page shows "Invisibility, 3 turns" with no second lookup ([rest.md](rest.md#how-long-a-condition-lasts)). [A]
 
 A condition's rules are its `modifiers` and its `combat` block, the same in both modes; it has no per-mode prose (M3-11). The `combat` fields are not modifiers yet and are left to the issue that turns them into rows (M3-03). [V 2026-11-12]

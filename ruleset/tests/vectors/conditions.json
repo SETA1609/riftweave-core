@@ -1001,5 +1001,135 @@
         "checks": -20
       }
     }
+  },
+  {
+    "name": "apply with a duration of turns and a count: the held condition keeps both",
+    "events": [
+      {
+        "effect": "core:effect/blind",
+        "duration": "turns",
+        "count": 3
+      }
+    ],
+    "expect": {
+      "conditions": {
+        "blinded": 1
+      },
+      "held": {
+        "blinded": {
+          "duration": "turns",
+          "count": 3
+        }
+      },
+      "flags": [
+        "blinded"
+      ]
+    }
+  },
+  {
+    "name": "apply with no duration: permanent, as before",
+    "events": [
+      {
+        "effect": "core:effect/blind"
+      }
+    ],
+    "expect": {
+      "conditions": {
+        "blinded": 1
+      },
+      "held": {
+        "blinded": {
+          "duration": "permanent"
+        }
+      }
+    }
+  },
+  {
+    "name": "apply with a duration that has no count: while_equipped",
+    "events": [
+      {
+        "effect": "core:effect/blind",
+        "duration": "while_equipped"
+      }
+    ],
+    "expect": {
+      "held": {
+        "blinded": {
+          "duration": "while_equipped"
+        }
+      }
+    }
+  },
+  {
+    "name": "turns needs a count",
+    "events": [
+      {
+        "effect": "core:effect/blind",
+        "duration": "turns"
+      }
+    ],
+    "expect": {
+      "error": "a duration of turns needs a count"
+    }
+  },
+  {
+    "name": "a permanent condition takes no count",
+    "events": [
+      {
+        "effect": "core:effect/blind",
+        "duration": "permanent",
+        "count": 2
+      }
+    ],
+    "expect": {
+      "error": "a duration of permanent takes no count"
+    }
+  },
+  {
+    "name": "a held condition is carried, and a removal drops it",
+    "conditions": {
+      "blinded": 1,
+      "poisoned": 1
+    },
+    "held": {
+      "blinded": {
+        "duration": "turns",
+        "count": 2
+      },
+      "poisoned": {
+        "duration": "uses",
+        "count": 1
+      }
+    },
+    "events": [
+      {
+        "remove": "core:condition/poisoned"
+      }
+    ],
+    "expect": {
+      "conditions": {
+        "blinded": 1
+      },
+      "held": {
+        "blinded": {
+          "duration": "turns",
+          "count": 2
+        }
+      }
+    }
+  },
+  {
+    "name": "a condition held with no recorded duration reads permanent",
+    "conditions": {
+      "blinded": 1
+    },
+    "events": [],
+    "expect": {
+      "held": {
+        "blinded": {
+          "duration": "permanent"
+        }
+      }
+    }
   }
 ]

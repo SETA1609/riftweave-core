@@ -1,5 +1,5 @@
 #### BE_S28_13_condition-duration-on-apply A condition holds its duration from the moment it is applied
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S28_03_conditions-panel
 - Modified: 2026-12-09

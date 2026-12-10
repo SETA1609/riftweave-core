@@ -510,5 +510,137 @@
         "potion_stamina"
       ]
     }
+  },
+  {
+    "occasion": "long_rest",
+    "actor": {
+      "attributes": {
+        "end": 6,
+        "int": 5,
+        "agi": 6
+      },
+      "level": 1
+    },
+    "current": {
+      "hp": 1,
+      "mp": 0,
+      "stamina": 0,
+      "ap": 1
+    },
+    "max": {
+      "stamina": 57
+    },
+    "name": "long rest with held durations and no conditions input: turns and uses clear, the rest stay",
+    "held": {
+      "blinded": {
+        "duration": "turns",
+        "count": 3
+      },
+      "poisoned": {
+        "duration": "uses",
+        "count": 1
+      },
+      "cursed": {
+        "duration": "permanent"
+      },
+      "shielded": {
+        "duration": "while_equipped"
+      }
+    },
+    "expect": {
+      "conditions": [
+        "cursed",
+        "shielded"
+      ],
+      "held": {
+        "cursed": {
+          "duration": "permanent"
+        },
+        "shielded": {
+          "duration": "while_equipped"
+        }
+      }
+    }
+  },
+  {
+    "occasion": "short_rest",
+    "actor": {
+      "attributes": {
+        "end": 6,
+        "int": 5,
+        "agi": 6
+      },
+      "level": 1
+    },
+    "current": {
+      "hp": 1,
+      "mp": 0,
+      "stamina": 0,
+      "ap": 1
+    },
+    "max": {
+      "stamina": 57
+    },
+    "name": "short rest clears nothing, whatever the held durations",
+    "held": {
+      "blinded": {
+        "duration": "turns",
+        "count": 3
+      }
+    },
+    "expect": {
+      "conditions": [
+        "blinded"
+      ],
+      "held": {
+        "blinded": {
+          "duration": "turns",
+          "count": 3
+        }
+      }
+    }
+  },
+  {
+    "occasion": "long_rest",
+    "actor": {
+      "attributes": {
+        "end": 6,
+        "int": 5,
+        "agi": 6
+      },
+      "level": 1
+    },
+    "current": {
+      "hp": 1,
+      "mp": 0,
+      "stamina": 0,
+      "ap": 1
+    },
+    "max": {
+      "stamina": 57
+    },
+    "name": "the caller's conditions list overrides a held duration",
+    "held": {
+      "blinded": {
+        "duration": "turns",
+        "count": 3
+      }
+    },
+    "conditions": [
+      {
+        "key": "blinded",
+        "duration": "permanent"
+      }
+    ],
+    "expect": {
+      "conditions": [
+        "blinded"
+      ],
+      "held": {
+        "blinded": {
+          "duration": "permanent"
+        }
+      }
+    }
   }
 ]

@@ -4,9 +4,11 @@
 package rest
 
 import (
+	"maps"
 	"slices"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
+	"github.com/SETA1609/riftweave-core/backend/internal/condition"
 	"github.com/SETA1609/riftweave-core/backend/internal/consume"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/derived"
@@ -17,6 +19,22 @@ import (
 type Condition struct {
 	Key      string `json:"key"`
 	Duration string `json:"duration"`
+}
+
+// heldOrder is the keys of the held conditions, then the listed ones, each once, in the order they came.
+func heldOrder(input Input) []string {
+	var keys []string = slices.AppendSeq([]string{}, slices.Values(slices.Sorted(maps.Keys(input.Held))))
+	for _, listed := range input.Conditions {
+		if !slices.Contains(keys, listed.Key) {
+			keys = append(keys, listed.Key)
+		}
+	}
+	return keys
+}
+
+// clearDurations drops every held condition whose duration is one of those a rest clears.
+func clearDurations(lasting map[string]condition.Held, durations []string) {
+	maps.DeleteFunc(lasting, func(_ string, kept condition.Held) bool { return slices.Contains(durations, kept.Duration) })
 }
 
 // Resources are the numbers a rest changes. Toxicity is nil when the input names none.
@@ -37,9 +55,11 @@ type Input struct {
 	Maximum   struct {
 		Stamina int64 `json:"stamina"`
 	} `json:"max"`
-	Conditions []Condition `json:"conditions"`
-	Running    Running     `json:"running"`
-	Meal       string      `json:"meal"` // a food eaten during the rest (docs/core/rest.md#food-at-rest)
+	// Held is what each held condition lasts; Conditions overrides it per key (docs/core/rest.md#how-long-a-condition-lasts).
+	Held       map[string]condition.Held `json:"held"`
+	Conditions []Condition               `json:"conditions"`
+	Running    Running                   `json:"running"`
+	Meal       string                    `json:"meal"` // a food eaten during the rest (docs/core/rest.md#food-at-rest)
 }
 
 // Running is the effects running on the actor, as `consume` returns them.
@@ -52,9 +72,10 @@ type Running struct {
 // occasion's food row and the meal, and a meal refused because it is not food.
 type Result struct {
 	Resources
-	Conditions []string `json:"conditions"`
-	Running    Running  `json:"running"`
-	Refused    []string `json:"refused"`
+	Conditions []string                  `json:"conditions"`
+	Held       map[string]condition.Held `json:"held"`
+	Running    Running                   `json:"running"`
+	Refused    []string                  `json:"refused"`
 }
 
 // foodOrigin is the origin of every food effect; the `food` row clears it.
@@ -89,7 +110,14 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		return stats[statIndex], nil
 	}
 	var result Result = Result{Resources: input.Current, Refused: []string{}}
-	var conditions []Condition = input.Conditions
+	var lasting map[string]condition.Held = maps.Clone(input.Held)
+	if lasting == nil {
+		lasting = map[string]condition.Held{}
+	}
+	var order []string = heldOrder(input)
+	for _, listed := range input.Conditions {
+		lasting[listed.Key] = condition.Held{Duration: listed.Duration}
+	}
 	var clearFood bool
 	for _, recovery := range occasion.Recovery {
 		if recovery.Resource == "food" {
@@ -98,9 +126,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		}
 		if recovery.Resource == "conditions" {
 			if recovery.Mode == "clear" {
-				conditions = slices.DeleteFunc(slices.Clone(conditions), func(condition Condition) bool {
-					return slices.Contains(recovery.Durations, condition.Duration)
-				})
+				clearDurations(lasting, recovery.Durations)
 			}
 			continue
 		}
@@ -136,10 +162,8 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 			*resourceValue = min(limit, *resourceValue+limit*recovery.Numerator/recovery.Denominator)
 		}
 	}
-	result.Conditions = make([]string, len(conditions))
-	for index, condition := range conditions {
-		result.Conditions[index] = condition.Key
-	}
+	result.Held = lasting
+	result.Conditions = slices.DeleteFunc(order, func(key string) bool { _, kept := lasting[key]; return !kept })
 	// Food at rest: the occasion's food row, then the meal by the consume rules.
 	var ticks []consume.Tick = slices.Clone(input.Running.Ticks)
 	var held []consume.Held = slices.Clone(input.Running.Modifiers)
