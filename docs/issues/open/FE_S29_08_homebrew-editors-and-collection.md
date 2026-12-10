@@ -2,8 +2,8 @@
 - Status: todo
 - Priority: medium
 - Needs: BE_S29_07_homebrew-author-and-module-files
-- Modified: 2026-12-06
-- Do: An editor per kind (item, perk, race, background), laid out as the spell editor is, each running `author check` on every change; "my homebrew" lists the custom rows of every kind, with export of a chosen set as a module file and import of one, which then shows on the modules page.
+- Modified: 2026-12-10
+- Do: An editor per kind (item, perk, race, background), laid out as the spell editor is, each running `author check` on every change; "my homebrew" lists the custom rows of every kind, with export of a chosen set as a module file and import of one, which then shows on the modules page. An imported or made module opens from the modules page into its rows, which are edited and exported again as a new version of that module (owner, 2026-12-10) [A].
 - Keys: the `homebrew` routes; the collection page
 - Files: ~16 (frontend/src/app/homebrew/ editors and specs, the collection page, api.ts, app.routes.ts, the menu entry, locales, frontend/e2e/homebrew.spec.ts, docs/backend/frontend.md)
 - See: frontend/src/app/spells.ts
