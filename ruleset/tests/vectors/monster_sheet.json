@@ -761,5 +761,60 @@
     "expect": {
       "error": "perk \"no_such_perk\" is not defined"
     }
+  },
+  {
+    "name": "trained: a monster's trained skill starts 20 higher, its other skills do not (BE_S01_11)",
+    "monster": {
+      "attributes": {
+        "str": 5,
+        "per": 4,
+        "end": 4,
+        "int": 3,
+        "wil": 3,
+        "agi": 5,
+        "cha": 2,
+        "lck": 3
+      },
+      "level": 1,
+      "trained_skill": "core:skill/blades"
+    },
+    "read_skills": [
+      "blades",
+      "bows"
+    ],
+    "expect": {
+      "skills": {
+        "blades": 52,
+        "bows": 30
+      }
+    }
+  },
+  {
+    "name": "trained: a written skill takes no trained bonus (BE_S01_11)",
+    "monster": {
+      "attributes": {
+        "str": 5,
+        "per": 4,
+        "end": 4,
+        "int": 3,
+        "wil": 3,
+        "agi": 5,
+        "cha": 2,
+        "lck": 3
+      },
+      "level": 1,
+      "skills": {
+        "blades": 90
+      },
+      "trained_skill": "core:skill/blades"
+    },
+    "read_skills": [
+      "blades"
+    ],
+    "expect": {
+      "skills": {
+        "blades": 90
+      }
+    }
   }
 ]

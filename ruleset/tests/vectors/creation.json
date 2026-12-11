@@ -637,7 +637,8 @@
           "step": "background",
           "group": "origin",
           "fields": [
-            "background"
+            "background",
+            "trained_skill"
           ]
         },
         {
@@ -1740,6 +1741,477 @@
         "initiative": 4,
         "toxicity_limit": 65
       }
+    }
+  },
+  {
+    "name": "check: a scout trained in bows starts bows 20 higher, every other skill as before (BE_S01_11)",
+    "operation": "check",
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "points": {
+        "str": 2,
+        "per": 1,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": 0,
+        "lck": 2
+      },
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/small_frame"
+      ],
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows"
+      ],
+      "trained_skill": "core:skill/bows"
+    },
+    "expect": {
+      "complete": true,
+      "problems": [],
+      "skills": {
+        "blades": 19,
+        "blunt": 19,
+        "piercing": 19,
+        "unarmed": 19,
+        "shields": 21,
+        "red_magic": 13,
+        "orange_magic": 13,
+        "yellow_magic": 13,
+        "green_magic": 13,
+        "blue_magic": 13,
+        "indigo_magic": 13,
+        "violet_magic": 13,
+        "white_magic": 13,
+        "black_magic": 13,
+        "stealth": 29,
+        "lockpick": 19,
+        "sleight_of_hand": 19,
+        "persuasion": 13,
+        "deception": 13,
+        "intimidation": 13,
+        "lore": 13,
+        "investigation": 13,
+        "insight": 15,
+        "survival": 27,
+        "animal_handling": 15,
+        "medicine": 13,
+        "athletics": 19,
+        "repair": 13,
+        "alchemy": 13,
+        "blacksmithing": 19,
+        "crafting": 13,
+        "enchanting": 13,
+        "engineering": 13,
+        "building": 19,
+        "farming": 21,
+        "bows": 43,
+        "crossbows": 15,
+        "guns": 15,
+        "throwing_weapons": 15,
+        "light_armor": 19,
+        "medium_armor": 21,
+        "heavy_armor": 19,
+        "unarmored": 19,
+        "evasion": 19
+      }
+    }
+  },
+  {
+    "name": "check: a trained skill the background does not train is a problem of the background step (BE_S01_11)",
+    "operation": "check",
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "points": {
+        "str": 2,
+        "per": 1,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": 0,
+        "lck": 2
+      },
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/small_frame"
+      ],
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows"
+      ],
+      "trained_skill": "core:skill/guns"
+    },
+    "expect": {
+      "complete": false,
+      "problems": [
+        {
+          "step": "background",
+          "message": "trained skill \"core:skill/guns\" is not trained by the chosen background"
+        }
+      ]
+    }
+  },
+  {
+    "name": "finish: the trained skill's start is stored on the actor (BE_S01_11)",
+    "operation": "finish",
+    "draft": {
+      "name": "Brunna",
+      "sex": "female",
+      "race": "core:race/hill_dwarf",
+      "points": {
+        "str": 2,
+        "per": 1,
+        "end": 2,
+        "int": 0,
+        "wil": 0,
+        "agi": 3,
+        "cha": 0,
+        "lck": 2
+      },
+      "background": "core:background/scout",
+      "creation_perks": [
+        "core:feature/small_frame"
+      ],
+      "tag_skills": [
+        "core:skill/survival",
+        "core:skill/stealth",
+        "core:skill/bows"
+      ],
+      "trained_skill": "core:skill/bows"
+    },
+    "expect": {
+      "actor": {
+        "sex": "female",
+        "attributes": {
+          "str": 7,
+          "per": 5,
+          "end": 8,
+          "int": 4,
+          "wil": 5,
+          "agi": 6,
+          "cha": 4,
+          "lck": 6
+        },
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "blades": 19,
+          "blunt": 19,
+          "piercing": 19,
+          "unarmed": 19,
+          "shields": 21,
+          "red_magic": 13,
+          "orange_magic": 13,
+          "yellow_magic": 13,
+          "green_magic": 13,
+          "blue_magic": 13,
+          "indigo_magic": 13,
+          "violet_magic": 13,
+          "white_magic": 13,
+          "black_magic": 13,
+          "stealth": 29,
+          "lockpick": 19,
+          "sleight_of_hand": 19,
+          "persuasion": 13,
+          "deception": 13,
+          "intimidation": 13,
+          "lore": 13,
+          "investigation": 13,
+          "insight": 15,
+          "survival": 27,
+          "animal_handling": 15,
+          "medicine": 13,
+          "athletics": 19,
+          "repair": 13,
+          "alchemy": 13,
+          "blacksmithing": 19,
+          "crafting": 13,
+          "enchanting": 13,
+          "engineering": 13,
+          "building": 19,
+          "farming": 21,
+          "bows": 43,
+          "crossbows": 15,
+          "guns": 15,
+          "throwing_weapons": 15,
+          "light_armor": 19,
+          "medium_armor": 21,
+          "heavy_armor": 19,
+          "unarmored": 19,
+          "evasion": 19
+        },
+        "tags": [
+          "survival",
+          "stealth",
+          "bows"
+        ],
+        "growth": {
+          "hp": 0,
+          "mp": 0,
+          "sp": 0
+        },
+        "resources": {
+          "hp": 83,
+          "mp": 34,
+          "sp": 52,
+          "ap": 4
+        },
+        "conditions": [],
+        "modifiers": [],
+        "flags": [],
+        "perks": {
+          "dwarf_darkvision": 1,
+          "dwarf_resilience": 1,
+          "dwarf_stoneworker": 1,
+          "hill_dwarf_toughness": 1,
+          "small_frame": 1
+        },
+        "spells": [],
+        "known_effects": [],
+        "inventory": [],
+        "equipped": {}
+      }
+    }
+  },
+  {
+    "name": "rules: each background lists the skills it trains, one of which the player picks (BE_S01_11)",
+    "operation": "rules",
+    "expect": {
+      "backgrounds": [
+        {
+          "background": "core:background/scout",
+          "label": "Scout",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/survival",
+              "bonus": 12
+            },
+            {
+              "skill": "core:skill/stealth",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/bows",
+              "bonus": 8
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/survival",
+            "core:skill/stealth",
+            "core:skill/bows"
+          ],
+          "trained_skills": [
+            "core:skill/bows",
+            "core:skill/throwing_weapons",
+            "core:skill/piercing"
+          ]
+        },
+        {
+          "background": "core:background/former_soldier",
+          "label": "Former Soldier",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/shields",
+              "bonus": 12
+            },
+            {
+              "skill": "core:skill/blades",
+              "bonus": 10
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/shields",
+            "core:skill/blades",
+            "core:skill/athletics"
+          ],
+          "trained_skills": [
+            "core:skill/blades",
+            "core:skill/blunt",
+            "core:skill/crossbows"
+          ]
+        },
+        {
+          "background": "core:background/hedge_witch",
+          "label": "Hedge Witch",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/green_magic",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/medicine",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/lore",
+              "bonus": 8
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/green_magic",
+            "core:skill/medicine",
+            "core:skill/survival"
+          ],
+          "trained_skills": [
+            "core:skill/green_magic",
+            "core:skill/orange_magic",
+            "core:skill/black_magic"
+          ]
+        },
+        {
+          "background": "core:background/street_urchin",
+          "label": "Street Urchin",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/stealth",
+              "bonus": 12
+            },
+            {
+              "skill": "core:skill/lockpick",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/sleight_of_hand",
+              "bonus": 8
+            },
+            {
+              "skill": "core:skill/deception",
+              "bonus": 6
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/stealth",
+            "core:skill/lockpick",
+            "core:skill/deception"
+          ],
+          "trained_skills": [
+            "core:skill/unarmed",
+            "core:skill/piercing",
+            "core:skill/throwing_weapons"
+          ]
+        },
+        {
+          "background": "core:background/noble_scion",
+          "label": "Noble Scion",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/persuasion",
+              "bonus": 12
+            },
+            {
+              "skill": "core:skill/insight",
+              "bonus": 8
+            },
+            {
+              "skill": "core:skill/lore",
+              "bonus": 6
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/persuasion",
+            "core:skill/deception",
+            "core:skill/investigation"
+          ],
+          "trained_skills": [
+            "core:skill/blades",
+            "core:skill/guns",
+            "core:skill/yellow_magic"
+          ]
+        },
+        {
+          "background": "core:background/arcane_apprentice",
+          "label": "Arcane Apprentice",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/red_magic",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/lore",
+              "bonus": 12
+            },
+            {
+              "skill": "core:skill/investigation",
+              "bonus": 6
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/red_magic",
+            "core:skill/lore",
+            "core:skill/investigation"
+          ],
+          "trained_skills": [
+            "core:skill/red_magic",
+            "core:skill/blue_magic",
+            "core:skill/indigo_magic"
+          ]
+        },
+        {
+          "background": "core:background/wilderness_hunter",
+          "label": "Wilderness Hunter",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/survival",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/bows",
+              "bonus": 12
+            },
+            {
+              "skill": "core:skill/stealth",
+              "bonus": 8
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/bows",
+            "core:skill/survival",
+            "core:skill/stealth"
+          ],
+          "trained_skills": [
+            "core:skill/bows",
+            "core:skill/guns",
+            "core:skill/crossbows"
+          ]
+        },
+        {
+          "background": "core:background/itinerant_priest",
+          "label": "Itinerant Priest",
+          "skill_bonuses": [
+            {
+              "skill": "core:skill/white_magic",
+              "bonus": 10
+            },
+            {
+              "skill": "core:skill/persuasion",
+              "bonus": 8
+            },
+            {
+              "skill": "core:skill/lore",
+              "bonus": 8
+            }
+          ],
+          "suggested_tag_skills": [
+            "core:skill/white_magic",
+            "core:skill/persuasion",
+            "core:skill/insight"
+          ],
+          "trained_skills": [
+            "core:skill/white_magic",
+            "core:skill/violet_magic",
+            "core:skill/blunt"
+          ]
+        }
+      ]
     }
   }
 ]
