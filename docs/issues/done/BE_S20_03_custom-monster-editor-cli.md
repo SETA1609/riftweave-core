@@ -1,5 +1,6 @@
 #### BE_S20_03_custom-monster-editor-cli Build and save a custom monster in the CLI and the TUI (backend)
-- Status: review
+- Status: done
+- Merged: #620, 2026-12-11
 - Priority: high
 - Needs: GD_S20_02_custom-monster-rules, BE_S09_07_custom-monster-print
 - Modified: 2026-11-23
