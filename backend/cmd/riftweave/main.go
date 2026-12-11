@@ -16,6 +16,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
+	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/monsters"
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/play"
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
@@ -39,6 +40,7 @@ const (
 	subcommandExport     = "export"
 	subcommandImport     = "import"
 	subcommandCharacters = "characters"
+	subcommandMonster    = "monster"
 	subcommandPlay       = "play"
 	subcommandMCP        = "mcp"
 )
@@ -84,6 +86,7 @@ const usage = `usage: riftweave [--data <dir>] <command> [file]
        riftweave export <character|session|spell|monster> [file]
        riftweave import <file> [--enable-modules | --accept-loss]
        riftweave characters <list | show | export | import | duplicate | delete | party> ...
+       riftweave monster <new | edit | show | list | export | import> ...
 
 A command reads one JSON object from the file, or from stdin, and writes its result to
 stdout. Errors are JSON on stderr. Exit 0 ok, 1 rule error, 2 bad input, 3 no ruleset.
@@ -140,6 +143,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(s
 		return exportCommand(args[1:], dataFlag, stdin, stdout, stderr, getenv)
 	case subcommandImport:
 		return importCommand(args[1:], dataFlag, stdout, stderr, getenv)
+	case subcommandMonster:
+		return monsterCommand(args[1:], dataFlag, stdin, stdout, stderr, getenv)
 	case subcommandCharacters:
 		return charactersEntry(args[1:], dataFlag, stdout, stderr, getenv)
 	case subcommandPlay:
@@ -226,6 +231,10 @@ func serveMCP(dataFlag string, devFlag bool, stdin io.Reader, stdout, stderr io.
 			if library, err := libraryFor(checkerFor(opened.Run, directory), directory, file, getenv); err == nil {
 				server.UseProfiles(profileStore{library})
 			}
+		}
+		// The monster tools need this device's monster list (BE_S20_03).
+		if library, err := monsterLibraryFor(opened, directory, getenv); err == nil {
+			server.UseMonsters(monsters.Tools{Library: library})
 		}
 	}
 	if err := server.Serve(stdin, stdout); err != nil {

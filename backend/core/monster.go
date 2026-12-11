@@ -2,6 +2,7 @@ package core
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -23,6 +24,8 @@ const (
 	unarmedSkill     = "unarmed"
 	evasionSkill     = "evasion"
 	npcTitle         = "NPCs"
+	// naturalWeaponPrefix names a natural weapon, which attacks with unarmed.
+	naturalWeaponPrefix = "core:natural_weapon/"
 )
 
 // The reference categories whose rows are equipment, not an indexed collection.
@@ -258,4 +261,59 @@ func runBestiary(ruleset *data.Ruleset, input bestiary.Input) (bestiary.Output, 
 		input.Own = append(input.Own, bestiary.Own{Ref: ref, Row: composed})
 	}
 	return bestiary.Run(ruleset, input)
+}
+
+// CheckedMonster is a GM's monster row checked for the editor (BE_S20_03): the row composed
+// through its base and templates, its stat block as monster_sheet gives it (evasion and each
+// attack's skill read), and, when it does not check, the problems in place of both.
+type CheckedMonster struct {
+	Composed map[string]any `json:"composed,omitempty"`
+	Sheet    map[string]any `json:"sheet,omitempty"`
+	Problems []string       `json:"problems,omitempty"`
+}
+
+// CustomMonster composes and checks a written monster row, as print and bestiary do, and gives
+// its stat block. A row with problems is not an error: its problems are the result.
+func (core *Core) CustomMonster(written json.RawMessage) (CheckedMonster, error) {
+	composed, err := customMonster(core.rules, written)
+	var refused *monsterProblemsError
+	if errors.As(err, &refused) {
+		return CheckedMonster{Problems: refused.problems}, nil
+	}
+	if err != nil {
+		return CheckedMonster{}, err
+	}
+	encoded, err := json.Marshal(composed)
+	if err != nil {
+		return CheckedMonster{}, err
+	}
+	var row printMonster
+	if err := json.Unmarshal(encoded, &row); err != nil {
+		return CheckedMonster{}, err
+	}
+	var read []any = []any{evasionSkill}
+	for _, attack := range row.Attacks {
+		var skill string = unarmedSkill
+		if !strings.HasPrefix(attack.Weapon, naturalWeaponPrefix) {
+			item, known := core.rules.Items[attack.Weapon]
+			if !known || item.WeaponSkill == "" {
+				return CheckedMonster{Problems: []string{fmt.Sprintf("attack %q: %s is no weapon", attack.Key, attack.Weapon)}}, nil
+			}
+			skill = item.WeaponSkill
+		}
+		if !slices.Contains(read, any(skill)) {
+			read = append(read, skill)
+		}
+	}
+	sheet, err := run(core.rules, "monster_sheet", map[string]any{"monster": map[string]any{
+		"attributes": row.Attributes, "skills": row.Skills, "level": row.Level, "role": row.Role, "perks": row.Perks, "maneuvers": row.Maneuvers,
+	}, "read_skills": read})
+	if err != nil {
+		var ruleError *RuleError
+		if errors.As(err, &ruleError) {
+			return CheckedMonster{Problems: []string{ruleError.Message}}, nil
+		}
+		return CheckedMonster{}, err
+	}
+	return CheckedMonster{Composed: composed, Sheet: sheet}, nil
 }

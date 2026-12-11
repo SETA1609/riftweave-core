@@ -61,6 +61,17 @@ result. The session lives only as long as the process.
 | `profile_select` | `character_id` | `{profile}`; an id the list lacks is an error result |
 | `profile_clear` | none | `{profile: null}` |
 
+**Monster tools** exist with the device's monster list, as `riftweave mcp` has it
+([files.md](files.md#the-monster-list), BE_S20_03):
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `monster_new` | `key`, `from` (a creature type or a core monster) | `{monster, composed, sheet}` |
+| `monster_save` | `monster`, a row (`key`, `base`, `overrides`) | `{monster, composed, sheet}`, or an error with the problems |
+| `monster_list` | none | `{monsters: [{key, label, level, role}]}` |
+| `monster_export` | `key` | the monster file |
+| `monster_import` | `file`, a monster file | `{monster, composed, sheet}` |
+
 With them, `session_start` may leave out `start` and starts from the profile's character, or is an
 error result when none is selected. [V 2026-11-29, `go test ./cmd/riftweave ./mcp`]
 
