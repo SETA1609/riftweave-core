@@ -1,5 +1,6 @@
 #### PO_S08_31_file-arena-issues File the arena issues
-- Status: review
+- Status: done
+- Merged: #616, 2026-12-11
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-11
