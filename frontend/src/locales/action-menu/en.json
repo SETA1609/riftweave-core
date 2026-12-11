@@ -1,0 +1,23 @@
+{
+  "title": "Action menu",
+  "main_hand": "Main hand",
+  "off_hand": "Off hand",
+  "ap_bar": "AP left",
+  "ap_left": "{{left}} / {{pool}} AP",
+  "mana_left": "Mana {{mana}}",
+  "cost_ap": "{{ap}} AP",
+  "cost_mana": "{{mana}} MP",
+  "empty": "The menu could not be read.",
+  "kind_action": "Actions",
+  "kind_attack": "Attacks",
+  "kind_maneuver": "Maneuvers",
+  "kind_stance": "Stances",
+  "kind_spell": "Spells",
+  "kind_order": "Orders",
+  "why_loadout": "The hands hold the wrong things",
+  "why_condition": "A condition stops it",
+  "why_no_summon": "No summon is out",
+  "why_ap": "Not enough AP",
+  "why_mana": "Not enough mana",
+  "why_stamina": "Not enough stamina"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Aktionsmenü",
+  "main_hand": "Haupthand",
+  "off_hand": "Nebenhand",
+  "ap_bar": "Übrige AP",
+  "ap_left": "{{left}} / {{pool}} AP",
+  "mana_left": "Mana {{mana}}",
+  "cost_ap": "{{ap}} AP",
+  "cost_mana": "{{mana}} MP",
+  "empty": "Das Menü konnte nicht gelesen werden.",
+  "kind_action": "Aktionen",
+  "kind_attack": "Angriffe",
+  "kind_maneuver": "Manöver",
+  "kind_stance": "Haltungen",
+  "kind_spell": "Zauber",
+  "kind_order": "Befehle",
+  "why_loadout": "Die Hände halten das Falsche",
+  "why_condition": "Ein Zustand verhindert es",
+  "why_no_summon": "Keine Beschwörung ist da",
+  "why_ap": "Nicht genug AP",
+  "why_mana": "Nicht genug Mana",
+  "why_stamina": "Nicht genug Ausdauer"
+}

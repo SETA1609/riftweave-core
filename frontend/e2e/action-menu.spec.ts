@@ -7,7 +7,9 @@ const API = 'http://127.0.0.1:8080/v1/commands/action_menu';
 
 test('a turn: the menu, an attack, then the menu again with less AP and the full attack disabled', async ({ page, request }) => {
   await createCharacter(page);
+  await page.waitForURL(/play\/character$/);
   await page.goto('/#/play/encounter_tracker');
+  await expect(page.getByRole('region', { name: 'Combatants' })).toBeVisible();
   await page.getByRole('button', { name: 'Add character' }).click();
   await page.getByLabel('name', { exact: true }).fill('Dummy');
   await page.getByLabel('initiative', { exact: true }).fill('0');

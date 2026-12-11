@@ -1,6 +1,7 @@
 // See encounter.md.
 import { Component, computed, inject, signal } from '@angular/core';
-import { API, type EncounterInput, type EncounterResult, type MonsterSheetInput, type Session, type SessionStep, type StoredActor } from '../api';
+import { API, type ActionMenuInput, type EncounterInput, type EncounterResult, type MonsterSheetInput, type Session, type SessionStep, type StoredActor } from '../api';
+import { ActionMenu, menuPerks, type Picked } from '../action-menu';
 import { Characters } from '../characters';
 import { Saves, rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
@@ -28,6 +29,8 @@ export const TIE_REFUSAL = 'roll off again';
 export type Source = (typeof SOURCE)[keyof typeof SOURCE];
 export type Combatant = { id: string; source: Source; initiative: number; agi: number; lck: number; surprise: boolean; hp: number; mp: number; ap: number; rolls: number[] };
 export type Fight = EncounterResult;
+/** What action_menu reads of a saved character: attributes, perks, spells (BE_S08_15). */
+export type MenuActor = ActionMenuInput['actor'];
 type Pools = { initiative?: number; hp?: number; mp?: number; ap?: number };
 
 /** An id not yet in the fight: the name, or the name and the next free number. */
@@ -63,7 +66,7 @@ function attribute(attributes: unknown, key: string): number {
 }
 
 @Component({
-  imports: [Alert, Card, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [ActionMenu, Alert, Card, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-encounter',
   styleUrl: './encounter.css',
   templateUrl: './encounter.html',
@@ -78,6 +81,10 @@ export class Encounter {
   readonly characters = inject(Characters);
 
   readonly combatants = signal<Combatant[]>([]);
+  /** The saved characters' menu actors, by combatant id: only a character has an action menu on its turn. */
+  readonly menuActors = signal<Record<string, MenuActor>>({});
+  /** The AP the actor on turn has left, set to its pool whenever a new turn opens. */
+  readonly turnAp = signal(0);
   readonly fight = signal<Fight | null>(null);
   readonly error = signal('');
   readonly pickedCharacter = signal('');
@@ -97,6 +104,13 @@ export class Encounter {
     const byId = new Map(this.combatants().map((combatant) => [combatant.id, combatant]));
     return fight.encounter.order.map((id, index) => ({ id, index, combatant: byId.get(id) ?? null, acted: fight.encounter.acted.includes(id), current: index === fight.encounter.turn }));
   });
+  /** The actor on turn and its pool, when it is a character with an action menu. */
+  readonly turnMenu = computed(() => {
+    const id = this.fight()?.current.id;
+    const actor = id === undefined ? undefined : this.menuActors()[id];
+    const combatant = this.combatants().find((one) => one.id === id);
+    return actor && combatant ? { id: id as string, actor, pool: combatant.ap } : null;
+  });
   /** The first turn's partial AP pool, for the actions command (docs/core/actions.md#pool). */
   readonly turnStart = computed(() => this.fight()?.current.start ?? null);
 
@@ -113,8 +127,10 @@ export class Encounter {
     }
   }
 
-  private add(name: string, source: Source, values: Omit<Combatant, 'id' | 'source' | 'surprise' | 'rolls'>): void {
-    this.combatants.update((all) => [...all, { id: uniqueId(name, all.map((one) => one.id)), source, surprise: false, rolls: [], ...values }]);
+  private add(name: string, source: Source, values: Omit<Combatant, 'id' | 'source' | 'surprise' | 'rolls'>): string {
+    const id = uniqueId(name, this.combatants().map((one) => one.id));
+    this.combatants.update((all) => [...all, { id, source, surprise: false, rolls: [], ...values }]);
+    return id;
   }
 
   /** A saved character, with its initiative and pools from the derived command and its current resources. */
@@ -134,7 +150,9 @@ export class Encounter {
     const derived = (await this.call(() => this.api.derived({ attributes: actor.attributes, level: actor.level } as never))) as Pools | null;
     if (!derived) return;
     const resources = (actor as { resources?: Pools }).resources ?? {};
-    this.add(name, SOURCE.Character, {
+    const held = actor as { perks?: Record<string, number>; spells?: string[] };
+    const menuActor: MenuActor = { attributes: actor.attributes, perks: menuPerks(held.perks), spells: held.spells ?? [] };
+    const id = this.add(name, SOURCE.Character, {
       initiative: derived.initiative ?? 0,
       agi: attribute(actor.attributes, 'agi'),
       lck: attribute(actor.attributes, 'lck'),
@@ -142,6 +160,7 @@ export class Encounter {
       mp: resources.mp ?? derived.mp ?? 0,
       ap: resources.ap ?? derived.ap ?? 0,
     });
+    this.menuActors.update((all) => ({ ...all, [id]: menuActor }));
   }
 
   /** A monster by key or ref, with its initiative and pools from monster_sheet. */
@@ -173,6 +192,15 @@ export class Encounter {
 
   remove(id: string): void {
     this.combatants.update((all) => all.filter((one) => one.id !== id));
+    this.menuActors.update(({ [id]: _removed, ...rest }) => rest);
+  }
+
+  /** A pick from the action menu: noted in the game in play as a step of the turn, where there is one. */
+  async picked(actor: MenuActor, entry: Picked): Promise<void> {
+    const session = this.session();
+    if (!session) return;
+    const answer = await this.call(() => this.api.step(session, { command: 'actions', input: { actor: { attributes: actor.attributes }, actions: [entry.key] } as unknown as SessionStep['input'] }));
+    if (answer) await this.saves.record(answer.session);
   }
 
   update(id: string, field: 'surprise' | 'hp' | 'mp' | 'ap', value: boolean | number): void {
@@ -187,6 +215,7 @@ export class Encounter {
       const fight = await this.run(startInput(combatants));
       if (fight) {
         this.fight.set(fight);
+        this.openTurn();
         return;
       }
       if (!this.error().includes(TIE_REFUSAL)) return;
@@ -199,7 +228,15 @@ export class Encounter {
     const fight = this.fight();
     if (!fight) return;
     const next = await this.run({ operation: ENCOUNTER.TurnEnd, encounter: fight.encounter });
-    if (next) this.fight.set(next);
+    if (next) {
+      this.fight.set(next);
+      this.openTurn();
+    }
+  }
+
+  /** A turn opens with the actor's whole pool. */
+  private openTurn(): void {
+    this.turnAp.set(this.turnMenu()?.pool ?? 0);
   }
 
   /** A new fight with the same combatants. */

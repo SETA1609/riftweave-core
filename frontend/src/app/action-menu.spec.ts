@@ -3,7 +3,7 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from './api';
-import { ActionMenu } from './action-menu';
+import { ActionMenu, menuPerks } from './action-menu';
 
 const MENU = (ap: number) => ({
   entries: [
@@ -84,5 +84,10 @@ describe('the action menu panel', () => {
     expect(element.querySelector('[data-ap-left]')!.textContent!.trim()).toBe('2 / 5 AP');
     expect((asked.at(-1) as { ap: number }).ap).toBe(2);
     expect((element.querySelector('[data-entry="full_attack"]') as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('turns a stored actor\'s perks, a key to a rank, into the refs the menu reads', () => {
+    expect(menuPerks({ small_frame: 1, fencers_measure: 2 })).toEqual([{ perk: 'core:feature/small_frame', rank: 1 }, { perk: 'core:feature/fencers_measure', rank: 2 }]);
+    expect(menuPerks(undefined)).toEqual([]);
   });
 });

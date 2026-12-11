@@ -89,4 +89,9 @@
     <p data-next>{{ 'encounter.next' | t: { id: shown.next } }}</p>
     <button type="button" class="btn btn-primary" (click)="endTurn()">{{ 'encounter.end_turn' | t }}</button>
   </rw-card>
+  @if (turnMenu(); as turn) {
+    <rw-card [title]="'action_menu.title' | t">
+      <rw-action-menu [actor]="turn.actor" [pool]="turn.pool" [(ap)]="turnAp" (picked)="picked(turn.actor, $event)" />
+    </rw-card>
+  }
 }
