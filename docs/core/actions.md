@@ -380,5 +380,6 @@ What it lists, by `kind`:
   defined, is an error.
 
 The Python reference is `run_action_menu` in `kernel_reference.py`; the vectors are in
-`ruleset/tests/vectors/action_menu.json`. Go runs every vector file, so this lands with or after
-`BE_S08_15_action-menu-command-cli`, which adds the command.
+`ruleset/tests/vectors/action_menu.json`. The `action_menu` command (BE_S08_15,
+`backend/internal/actionmenu`) runs the same vectors in Go through every transport: the agent
+CLI (`riftweave action_menu`), HTTP, WebAssembly, and its MCP tool. [V 2026-12-11]
