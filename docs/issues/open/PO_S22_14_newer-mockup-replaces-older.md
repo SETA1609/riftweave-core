@@ -1,0 +1,14 @@
+#### PO_S22_14_newer-mockup-replaces-older A newer mockup replaces the older one of the same screen
+- Status: review
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-11
+- Do: Owner request, 2026-12-11: deprecate the old bestiary mockup; a newer mockup of the same element always overwrites the older one.
+  - **The rule**, in `docs/design/README.md`: a newer mockup of the same screen or element replaces the older one. The older one is deleted in the same change, and its table row goes; git history keeps it. Pages already built after it keep working.
+  - **The bestiary:** `mockups/bestiary.png` and `bestiary.html` (the roster and stat block side by side) are deleted. `bestiary-directory-*` and `monster-overview-*` (2026-12-10) are the bestiary's mockups.
+  - **FE_S22_08** follows them: the roster is a table, and a row opens the stat block in a modal at every width. Its Do, Files, See and Done when say so, and the old open question (side by side or modal at 1280px) is settled.
+  - **Pointers:** the notes of the three pages laid out after the older mockup (attack panels, combat support, GM world) say it has been replaced. Done issues stay as written.
+- Keys: the rule in the design guide; the changed issue
+- Files: ~10 (docs/design/README.md, docs/design/mockups/bestiary.*, docs/issues/open/FE_S22_08_bestiary-design.md, three frontend .md notes, docs/stories/S22-visual-design-system.md, docs/decisions/, changes/)
+- See: docs/design/README.md, docs/issues/open/FE_S22_08_bestiary-design.md
+- Done when: the older bestiary mockup is gone, no open issue, decision or code note cites it, the design guide states the rule, and FE_S22_08 asks for the table and the modal.

@@ -2,7 +2,7 @@
 
 Modified: 2026-12-04
 
-`rw-combat-support` (FE_S28_06), the route `play/combat_support` under GM tools: the commands a table needs around an attack. Laid out as the bestiary mockup's two panes: the blocks listed on the left, the picked one on the right; one column on a phone. Nothing is saved to a game, and no rule is here.
+`rw-combat-support` (FE_S28_06), the route `play/combat_support` under GM tools: the commands a table needs around an attack. Laid out as the older bestiary mockup's two panes (since replaced, PO_S22_14): the blocks listed on the left, the picked one on the right; one column on a phone. Nothing is saved to a game, and no rule is here.
 
 | Block | Command | Inputs |
 | --- | --- | --- |
