@@ -44,8 +44,8 @@
       "loadout": {
         "type": "object",
         "properties": {
-          "main": { "$ref": "../../ruleset/schemas/schema.json#/definitions/mainHand" },
-          "off": { "$ref": "../../ruleset/schemas/schema.json#/definitions/offHand" },
+          "main": { "type": "string", "description": "A main hand of schema.json's mainHand; one no attack_sequences row covers is a rule error." },
+          "off": { "type": "string", "description": "An off hand of schema.json's offHand." },
           "main_skill": { "$ref": "../../ruleset/schemas/schema.json#/definitions/skillRef" },
           "off_skill": { "$ref": "../../ruleset/schemas/schema.json#/definitions/skillRef" },
           "weapon_properties": {
