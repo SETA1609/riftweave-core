@@ -462,3 +462,53 @@ func TestTheMonsterToolsBuildSaveAndListACustomMonster(t *testing.T) {
 		t.Fatalf("monster_export: %v", exported)
 	}
 }
+
+// The GM grants a template in a session and takes it off again (BE_S20_08): the sheet changes while
+// it is held and is the one before once it comes off; a player's take by the rules is refused.
+func TestATemplateComesOnAndOffInASession(t *testing.T) {
+	served, _ := server(t, false)
+	if _, isError := tool(t, served, "session_start", map[string]any{"start": storedActor(t)}); isError {
+		t.Fatal("session_start failed")
+	}
+	step := func(command string, input map[string]any) (map[string]any, bool) {
+		t.Helper()
+		result, isError := tool(t, served, "session_step", map[string]any{"step": map[string]any{"command": command, "input": input}})
+		if isError {
+			return nil, true
+		}
+		return result.(map[string]any), false
+	}
+	sheet := func() any {
+		t.Helper()
+		result, isError := step("derived", map[string]any{})
+		if isError {
+			t.Fatal("derived failed")
+		}
+		return result["result"]
+	}
+	const revenant = "core:character_template/revenant"
+	var before any = sheet()
+	if _, isError := step("character_template", map[string]any{"operation": "take", "template": revenant, "by": "player"}); !isError {
+		t.Fatal("a player's take by the rules is refused")
+	}
+	taken, isError := step("character_template", map[string]any{"operation": "take", "template": revenant, "by": "gm"})
+	if isError {
+		t.Fatal("the GM's grant failed")
+	}
+	held, _ := taken["actor"].(map[string]any)["templates"].([]any)
+	if len(held) != 1 || held[0].(map[string]any)["how"] != "granted" {
+		t.Fatalf("the actor holds %v, want revenant granted", held)
+	}
+	if reflect.DeepEqual(sheet(), before) {
+		t.Fatal("the sheet does not change while the template is held")
+	}
+	if _, isError := step("character_template", map[string]any{"operation": "remove", "template": revenant}); isError {
+		t.Fatal("remove failed")
+	}
+	if after := sheet(); !reflect.DeepEqual(after, before) {
+		t.Fatalf("after removing the template the sheet is %v, want %v", after, before)
+	}
+	if replayed, _ := tool(t, served, "session_replay", map[string]any{}); replayed.(map[string]any)["matches"] != true {
+		t.Fatalf("replay %v", replayed)
+	}
+}
