@@ -104,3 +104,27 @@ func TestTwoAutoSidesFightToTheEndWithEveryLedgerSpentAndReplay(t *testing.T) {
 		t.Errorf("a step after the end: %v", refused)
 	}
 }
+
+// An arena is a session's state: its steps fill the fight from the session, and a replay rebuilds
+// the same fight from the log, seed and all (BE_S08_32).
+func TestAnArenaSavesAndReplaysThroughASession(t *testing.T) {
+	opened := open(t)
+	var session any = sessionCall(t, opened, map[string]any{"operation": "start", "start": startingActor()})["session"]
+	steps := []map[string]any{
+		{"command": "arena", "input": map[string]any{"operation": "start", "seed": 7, "combatants": []any{
+			arenaFighter("fencer", "party", 12, "manual"), arenaFighter("bandit", "foes", 9, "auto")}}},
+		{"command": "arena", "input": map[string]any{"operation": "act", "entry": "attack"}},
+		{"command": "arena", "input": map[string]any{"operation": "turn_end", "pass": true}},
+	}
+	for _, step := range steps {
+		session = sessionCall(t, opened, map[string]any{"operation": "step", "session": session, "step": step})["session"]
+	}
+	state := session.(map[string]any)["arena"].(map[string]any)
+	if len(state["ledger"].([]any)) != 2 {
+		t.Fatalf("the ledger after a passed turn and the bandit's own: %v", state["ledger"])
+	}
+	replayed := sessionCall(t, opened, map[string]any{"operation": "replay", "session": session})
+	if !reflect.DeepEqual(replayed["session"].(map[string]any)["arena"], state) {
+		t.Errorf("a replay must rebuild the same arena")
+	}
+}
