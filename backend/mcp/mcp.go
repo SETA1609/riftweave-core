@@ -49,6 +49,42 @@ type Server struct {
 	tools    []Tool
 	session  json.RawMessage
 	profiles Profiles
+	monsters Monsters
+}
+
+// Monsters is a GM's own monster list (BE_S20_03, docs/backend/files.md#the-monster-list). Each
+// returns the JSON the tool returns.
+type Monsters interface {
+	New(key, from string) (json.RawMessage, error)
+	Save(monster json.RawMessage) (json.RawMessage, error)
+	List() (json.RawMessage, error)
+	Export(key string) (json.RawMessage, error)
+	Import(file json.RawMessage) (json.RawMessage, error)
+}
+
+// The monster tools, served only with a monster list.
+const (
+	toolMonsterNew    = "monster_new"
+	toolMonsterSave   = "monster_save"
+	toolMonsterList   = "monster_list"
+	toolMonsterExport = "monster_export"
+	toolMonsterImport = "monster_import"
+)
+
+// MonsterTools are the tools UseMonsters adds.
+var MonsterTools = []string{toolMonsterNew, toolMonsterSave, toolMonsterList, toolMonsterExport, toolMonsterImport}
+
+// UseMonsters serves the monster tools over this list.
+func (server *Server) UseMonsters(monsters Monsters) {
+	server.monsters = monsters
+	var key = map[string]any{"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+	server.tools = append(server.tools,
+		Tool{toolMonsterNew, "Start a GM's own monster from a creature type or a core monster (from), save it under key, and show its stat block.", object(map[string]any{"key": key, "from": map[string]any{"type": "string"}}, "key", "from")},
+		Tool{toolMonsterSave, "Check a monster row (key, base, overrides) and save it, replacing the one with its key; the result is the row, composed, and its stat block as monster_sheet gives it. A row with problems is refused with them and not saved. No player limit applies.", object(map[string]any{"monster": map[string]any{"type": "object"}}, "monster")},
+		Tool{toolMonsterList, "The GM's monsters: key, label, level, and role; one that no longer checks with its problem.", object(map[string]any{})},
+		Tool{toolMonsterExport, "A saved monster as a monster file (docs/backend/files.md).", object(map[string]any{"key": key}, "key")},
+		Tool{toolMonsterImport, "Read a monster file and save its monster, replacing the one with its key.", object(map[string]any{"file": map[string]any{"type": "object"}}, "file")},
+	)
 }
 
 // Profiles is a device's profile, the current character of a single player (BE_S25_04,
@@ -418,6 +454,21 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 		return server.profiles.Select(id)
 	case toolProfileClear:
 		return server.profiles.Clear()
+	case toolMonsterNew:
+		var key, from string
+		_ = json.Unmarshal(arguments["key"], &key)
+		_ = json.Unmarshal(arguments["from"], &from)
+		return server.monsters.New(key, from)
+	case toolMonsterSave:
+		return server.monsters.Save(arguments["monster"])
+	case toolMonsterList:
+		return server.monsters.List()
+	case toolMonsterExport:
+		var key string
+		_ = json.Unmarshal(arguments["key"], &key)
+		return server.monsters.Export(key)
+	case toolMonsterImport:
+		return server.monsters.Import(arguments["file"])
 	case toolSessionStart:
 		var start json.RawMessage = arguments["start"]
 		if start == nil && server.profiles != nil {
