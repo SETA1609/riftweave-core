@@ -106,7 +106,12 @@ class TestContractModels(unittest.TestCase):
             self.assertTrue(vectors)
             for vector in vectors:
                 with self.subTest(command=command, vector=vector["name"]):
-                    result_model.model_validate(run_vector(command, vector))
+                    result = run_vector(command, vector)
+                    if "error" in result:
+                        # A refusal has the shared error shape (common.json), which test_contract.py checks.
+                        self.assertEqual(list(result), ["error"])
+                    else:
+                        result_model.model_validate(result)
 
 
 if __name__ == "__main__":
