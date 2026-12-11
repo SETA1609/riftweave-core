@@ -2,7 +2,7 @@
 
 Author: SETA1609
 
-Modified: 2026-11-23
+Modified: 2026-12-10
 
 One budget. Costs live in `ruleset/data/actions/core.json`. A turn spends AP. A real-time client spends stamina for the same actions, at a fixed rate. There is no bonus action and no reaction slot.
 
@@ -320,3 +320,66 @@ AP at a table    = stamina restored / stamina_per_ap, rounded down
   fight.
 
 [A] for `stamina_per_ap` 5. [V 2026-11-12, `actions` and `consume` vectors]
+
+## The action menu
+
+What an actor can do on its turn, and what each costs, as one list (GD_S08_14). The kernel
+function `action_menu` reads the actor (attributes, perks, known spells, flags from conditions),
+its loadout, the AP left, the current stamina and mana, the active summons, and whether the turn
+has just started; it lists every action the actor holds. It decides nothing: picking an entry
+is the caller's next command (`attack_sequence`, `combat`, `casting`, `stance`, ...).
+
+```
+input   actor     { attributes, perks: [ref], spells: [ref], flags: [key] }
+        loadout   { main, off, optional main_skill, off_skill, weapon_properties }
+        ap        AP left this turn
+        stamina   optional; mana optional
+        summons   active summons, a count (default 0)
+        turn_start true at the start of the actor's own turn (a stance is free then)
+        modifiers optional, on top of the perks' own
+output  entries   [{ key, kind, ap, stamina, mana?, attack?, available, why? }]
+        end_turn  { held, guard }   the AP held and the guard if the turn ends now
+```
+
+What it lists, by `kind`:
+
+| Kind | Entries | AP |
+| --- | --- | --- |
+| `action` | every row of `actions/core.json` except the loadout attacks, `cast`, and `command`; `aimed` is the attack's AP plus its own | the row's `cost` |
+| `attack` | `attack`, `jab`, `full_attack`, and `circle_cut` | the loadout's row of `attack_sequences/core.json`: `ap`, the jab's `ap`, and `ap + min_extra_ap` for the full attack and the circle cut (the least they spend; they spend every AP left) |
+| `maneuver` | each maneuver a held perk unlocks, with its `attack` penalty | `maneuver_cost` with the loadout |
+| `stance` | each fighting stance a held perk unlocks | `turn_start_ap` (0) at the start of the turn, `mid_turn_ap` (1) later |
+| `spell` | each known spell, with its `mana` (the spell's cost from its effects) | the cast AP band of its level (`casting/core.json`), after the modifiers on `cast`, at least `minimum` |
+| `order` | `command`, when a held perk carries a `command` block | the `command` row's cost |
+
+- **A perk changes a cost** with `add` on the entry's key, as in `actions`, never below 0:
+  Sidestep shows dodge at 2. A spell takes the modifiers on `cast`, a maneuver none of its own.
+- **Stamina** is the AP times `stamina_per_ap`, the real-time cost of the same entry.
+- **Not unlocked means not listed** [A]: `circle_cut` needs a perk that grants
+  `can_circle_cut`, a maneuver or a stance a perk that unlocks it, `command` a perk with a
+  `command` block. The menu is the character's own. Whether locked entries should show, with
+  the perk that unlocks them, is open.
+- **Why not.** An entry the actor holds but cannot take now has `available: false` and a
+  `why`, the first that applies, in this order:
+
+  | `why` | When |
+  | --- | --- |
+  | `loadout` | the hands do not fit: a jab with no off-hand weapon (the row has no `jab`), a circle cut without a `circle_cut.main` weapon, a block without a shield or buckler in the off hand, a stance its `stance_misfit` refuses, a maneuver whose `ranges` miss the loadout's range (ranged when the main hand is in `ranged_hands`) or whose `weapon_properties` the loadout's do not meet |
+  | `condition` | `stand_up` without the `prone` flag |
+  | `no_summon` | `command` with no summon out |
+  | `ap` | the AP left is under the entry's AP |
+  | `mana` | a spell whose mana is more than the mana given |
+  | `stamina` | the stamina given is under the entry's stamina |
+
+  An available entry has no `why`.
+- **Order:** by `kind` in the table's order, then the order of `actions/core.json`, then by
+  key [A].
+- **Ending the turn:** `end_turn.held` is the AP left and `end_turn.guard` is
+  `held × guard_per_ap` ([held AP](#held-ap)), so the player sees what passing buys.
+- A loadout no row of `attack_sequences/core.json` covers, or a perk or spell that is not
+  defined, is an error.
+
+The Python reference is `run_action_menu` in `kernel_reference.py`; the vectors are in
+`ruleset/tests/vectors/action_menu.json`. The `action_menu` command (BE_S08_15,
+`backend/internal/actionmenu`) runs the same vectors in Go through every transport: the agent
+CLI (`riftweave action_menu`), HTTP, WebAssembly, and its MCP tool. [V 2026-12-11]

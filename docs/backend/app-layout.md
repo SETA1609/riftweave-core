@@ -64,7 +64,9 @@ In the Angular app the main menu is the home page at `/`, Start is `/play`, a to
 ## Start: the tools
 
 - **GM tools** holds the attack screen (`combat`) and, with APP-34, the offline encounter
-  tracker.
+  tracker. On a turn, the action menu (`action_menu`, [actions.md](../core/actions.md#the-action-menu))
+  lists what the actor can do and what it costs; an agent asks for it through its MCP tool, and
+  the web page is FE_S08_16.
 - **Character creation** is the step-by-step flow of the `creation` command in the web app (FE_S25_05, [creation.md](creation.md#the-flow)). The web app's **Quick sheet** is eight attributes and a level, run through `derived`.
 - **Skill resolution** is one d100 check through `resolution`: the skill and its value, LCK, a
   target modifier (an `add` on the skill, source `situation:gm`), and the roll. A blank roll is

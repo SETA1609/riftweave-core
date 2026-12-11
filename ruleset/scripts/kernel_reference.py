@@ -9,13 +9,14 @@ of each runner are listed in docs/core/vectors.md.
 import importlib
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 
 from pydantic import ValidationError
 
 import contract_models
 from bestiary_reference import run_bestiary
-from casting_reference import run_casting, run_spellcraft
+from casting_reference import cast_ap, run_casting, run_spellcraft, spell_cost, spell_row
 from creation_reference import run_creation
 from hazard_reference import run_hazard
 from loot_reference import run_loot
@@ -337,6 +338,250 @@ def run_formula(vector):
         expression = load_data(f"formulas/{vector['formula']}.json")["expression"]
     attributes = vector.get("actor", {}).get("attributes", {})
     return {"value": evaluate_formula(expression, attributes, vector.get("variables"))}
+
+
+KIND_ACTION = "action"
+KIND_ATTACK = "attack"
+KIND_MANEUVER = "maneuver"
+KIND_STANCE = "stance"
+KIND_SPELL = "spell"
+KIND_ORDER = "order"
+KINDS = (KIND_ACTION, KIND_ATTACK, KIND_MANEUVER, KIND_STANCE, KIND_SPELL, KIND_ORDER)
+UNLOCK_KINDS = {KIND_MANEUVER: KIND_MANEUVER, KIND_STANCE: KIND_STANCE}  # the unlock ref's category is the kind
+
+WHY_LOADOUT = "loadout"
+WHY_CONDITION = "condition"
+WHY_NO_SUMMON = "no_summon"
+WHY_AP = "ap"
+WHY_MANA = "mana"
+WHY_STAMINA = "stamina"
+
+KEY_ATTACK = "attack"
+KEY_JAB = "jab"
+KEY_FULL_ATTACK = "full_attack"
+KEY_CIRCLE_CUT = "circle_cut"
+KEY_CAST = "cast"
+KEY_COMMAND = "command"
+KEY_BLOCK = "block"
+KEY_STAND_UP = "stand_up"
+ACTION_EXCLUDED = (KEY_ATTACK, KEY_JAB, KEY_FULL_ATTACK, KEY_CIRCLE_CUT, KEY_CAST, KEY_COMMAND)
+FLAG_PRONE = "prone"
+GRANT_CIRCLE_CUT = "can_circle_cut"
+BLOCK_OFF_HANDS = ("shield", "buckler")
+RANGE_MELEE = "melee"
+RANGE_RANGED = "ranged"
+
+
+@dataclass
+class ActionMenu:
+    """The inputs and the data rows one action menu is built from (docs/core/actions.md#the-action-menu)."""
+
+    loadout: dict
+    sequence: dict
+    ap: int
+    stamina: object
+    mana: object
+    summons: int
+    turn_start: bool
+    flags: set
+    modifiers: list
+    actions: list
+    costs: dict
+    per_ap: int
+    guard_per_ap: int
+    maneuvers: list
+    stances: list
+    spells: list
+    stance_rules: dict
+    cast_rules: dict
+    extra_ap: int
+    circle_cut_main: list
+    ranged_hands: list
+    grants_circle_cut: bool
+    commands: bool
+
+
+def _named(rows, key, what):
+    if key not in rows:
+        raise LookupError(f'{what} "{key}" is not defined')
+    return rows[key]
+
+
+def _build_menu(vector, sequence):
+    """Read the actor's perks, spells, and the rows the menu needs; LookupError for an undefined one."""
+    import validate  # validate resolves spell bases (a spell may be a template); it does not import this module
+
+    actions = load_data("actions/core.json")
+    attacks = load_data("attack_sequences/core.json")
+    actor = vector["actor"]
+    features = {row["key"]: row for row in load_data("features/core.json")["features"]}
+    held = []
+    for ref, rank in held_refs(actor.get("perks")) or []:
+        key = ref.rsplit("/", 1)[-1]
+        if key not in features:
+            raise LookupError(f'perk "{ref}" is not defined')
+        held.append((features[key], rank))
+    perk_modifiers = [m for feature, rank in held for m in emit_perk(feature, rank)]
+    unlocked = {KIND_MANEUVER: set(), KIND_STANCE: set()}
+    for feature, rank in held:
+        for ref in feature.get("unlocks", []):
+            category, key = ref.removeprefix("core:").split("/", 1)
+            if category in UNLOCK_KINDS and rank >= feature.get("unlocks_at_rank", {}).get(ref, 1):
+                unlocked[UNLOCK_KINDS[category]].add(key)
+    maneuver_rows = {row["key"]: row for row in load_data("maneuvers/core.json")["maneuvers"]}
+    stances = load_data("stances/core.json")
+    stance_rows = {row["key"]: row for row in stances["stances"]}
+    spell_rows = validate.load_spells(DATA_DIR / "spells/core.json")["spells"]
+    spells = [spell_row(spell_rows, ref.rsplit("/", 1)[-1]) for ref in actor.get("spells", [])]
+    modifiers = perk_modifiers + vector.get("modifiers", [])
+    return ActionMenu(
+        loadout=vector["loadout"],
+        sequence=sequence,
+        ap=vector["ap"],
+        stamina=vector.get("stamina"),
+        mana=vector.get("mana"),
+        summons=vector.get("summons", 0),
+        turn_start=vector.get("turn_start", False),
+        flags=set(actor.get("flags", [])),
+        modifiers=modifiers,
+        actions=actions["actions"],
+        costs={row["key"]: row["cost"] for row in actions["actions"]},
+        per_ap=actions["stamina_per_ap"],
+        guard_per_ap=actions["pool"]["guard_per_ap"],
+        maneuvers=[_named(maneuver_rows, key, "maneuver") for key in sorted(unlocked[KIND_MANEUVER])],
+        stances=[_named(stance_rows, key, "stance") for key in sorted(unlocked[KIND_STANCE])],
+        spells=sorted(spells, key=lambda row: row["key"]),
+        stance_rules=stances["rules"],
+        cast_rules=load_data("casting/core.json")["casting"],
+        extra_ap=attacks["full_attack"]["min_extra_ap"],
+        circle_cut_main=attacks["circle_cut"]["main"],
+        ranged_hands=attacks["ranged_hands"],
+        grants_circle_cut=GRANT_CIRCLE_CUT in granted_flags(modifiers),
+        commands=any("command" in feature for feature, _ in held),
+    )
+
+
+def _costed(menu, key, base):
+    """An entry's AP: its base after the modifiers on its own key, never below 0."""
+    return max(apply_modifiers(base, [m for m in menu.modifiers if m["target"] == key]), 0)
+
+
+def _menu_entry(menu, key, kind, ap, gates=(), spell_mana=None, **extra):
+    """One entry. The gates are (why, failed) pairs checked first, in order; then the AP left, the
+    mana given (spells), and the stamina given. The first that applies is the why."""
+    stamina = ap * menu.per_ap
+    tests = [*gates, (WHY_AP, ap > menu.ap)]
+    if spell_mana is not None:
+        tests.append((WHY_MANA, menu.mana is not None and spell_mana > menu.mana))
+        extra["mana"] = spell_mana
+    if menu.stamina is not None:
+        tests.append((WHY_STAMINA, stamina > menu.stamina))
+    why = next((reason for reason, failed in tests if failed), None)
+    entry = {"key": key, "kind": kind, "ap": ap, "stamina": stamina, **extra, "available": why is None}
+    if why is not None:
+        entry["why"] = why
+    return entry
+
+
+def _no_gates(menu):
+    return ()
+
+
+ACTION_GATES = {
+    KEY_BLOCK: lambda menu: ((WHY_LOADOUT, menu.loadout["off"] not in BLOCK_OFF_HANDS),),
+    KEY_STAND_UP: lambda menu: ((WHY_CONDITION, FLAG_PRONE not in menu.flags),),
+}
+
+
+def _action_entries(menu):
+    entries = []
+    for row in menu.actions:
+        key = row["key"]
+        if key in ACTION_EXCLUDED:
+            continue
+        # aimed is the attack's AP plus its own (adds_to: attack).
+        base = menu.sequence["ap"] + row["cost"] if row.get("adds_to") == KEY_ATTACK else row["cost"]
+        gates = ACTION_GATES.get(key, _no_gates)(menu)
+        entries.append(_menu_entry(menu, key, KIND_ACTION, _costed(menu, key, base), gates))
+    return entries
+
+
+def _attack_entries(menu):
+    sequence, jab = menu.sequence, menu.sequence.get("jab")
+    full = sequence["ap"] + menu.extra_ap
+    specs = [
+        (KEY_ATTACK, sequence["ap"], ()),
+        (KEY_JAB, jab["ap"] if jab else menu.costs[KEY_JAB], ((WHY_LOADOUT, jab is None),)),
+        (KEY_FULL_ATTACK, full, ()),
+    ]
+    if menu.grants_circle_cut:
+        specs.append((KEY_CIRCLE_CUT, full, ((WHY_LOADOUT, menu.loadout["main"] not in menu.circle_cut_main),)))
+    return [_menu_entry(menu, key, KIND_ATTACK, _costed(menu, key, base), gates) for key, base, gates in specs]
+
+
+def _maneuver_entries(menu):
+    range_ = RANGE_RANGED if menu.loadout["main"] in menu.ranged_hands else RANGE_MELEE
+    entries = []
+    for row in menu.maneuvers:
+        wanted = row.get("weapon_properties")
+        held_properties = set(menu.loadout.get("weapon_properties", []))
+        misfit = range_ not in row.get("ranges", [range_]) or bool(wanted) and not set(wanted) & held_properties
+        ap, _ = maneuver_cost(row, menu.loadout)
+        entries.append(_menu_entry(menu, row["key"], KIND_MANEUVER, ap, ((WHY_LOADOUT, misfit),), attack=row.get("attack", 0)))
+    return entries
+
+
+def _stance_entries(menu):
+    ap = menu.stance_rules["turn_start_ap"] if menu.turn_start else menu.stance_rules["mid_turn_ap"]
+    return [
+        _menu_entry(menu, row["key"], KIND_STANCE, ap, ((WHY_LOADOUT, stance_misfit(row, menu.loadout) is not None),))
+        for row in menu.stances
+    ]
+
+
+def _spell_entries(menu):
+    return [
+        _menu_entry(menu, row["key"], KIND_SPELL, cast_ap(row, menu.modifiers, menu.cast_rules), spell_mana=spell_cost(row))
+        for row in menu.spells
+    ]
+
+
+def _order_entries(menu):
+    if not menu.commands:
+        return []
+    gates = ((WHY_NO_SUMMON, menu.summons < 1),)
+    return [_menu_entry(menu, KEY_COMMAND, KIND_ORDER, _costed(menu, KEY_COMMAND, menu.costs[KEY_COMMAND]), gates)]
+
+
+BUILDERS = {
+    KIND_ACTION: _action_entries,
+    KIND_ATTACK: _attack_entries,
+    KIND_MANEUVER: _maneuver_entries,
+    KIND_STANCE: _stance_entries,
+    KIND_SPELL: _spell_entries,
+    KIND_ORDER: _order_entries,
+}
+
+
+def run_action_menu(vector):
+    """What the actor can do on its turn and what each costs (docs/core/actions.md#the-action-menu):
+    entries by kind (action, attack, maneuver, stance, spell, order), each with ap, stamina, mana
+    for a spell, attack for a maneuver, available, and a why when it is not; and end_turn."""
+    loadout = vector["loadout"]
+    sequence = attack_sequence_of(loadout)
+    if sequence is None:
+        return {"error": no_sequence_error(loadout)}
+    try:
+        menu = _build_menu(vector, sequence)
+    except LookupError as error:
+        return {"error": str(error)}
+    entries = [entry for kind in KINDS for entry in BUILDERS[kind](menu)]
+    position = {row["key"]: index for index, row in enumerate(menu.actions)}
+    entries.sort(key=lambda e: (KINDS.index(e["kind"]), position.get(e["key"], len(position)), e["key"]))
+    return {
+        "entries": entries,
+        "end_turn": {"held": menu.ap, "guard": menu.ap * menu.guard_per_ap},
+    }
 
 
 def run_actions(vector):
@@ -2445,6 +2690,7 @@ RUNNERS = {
     "ammunition": run_ammunition,
     "attack_sequence": run_attack_sequence,
     "stance": run_stance,
+    "action_menu": run_action_menu,
     "loot": run_loot,
     "hazard": run_hazard,
     "casting": run_casting,

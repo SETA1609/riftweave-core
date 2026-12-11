@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/action_menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * What an actor can do on its turn and what each costs: every action, attack, maneuver, stance, spell, and order it holds, with its AP, stamina, and mana, and why one is not available now.
+         * @description The rules are in docs/core/actions.md.
+         */
+        post: operations["action_menu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/actions": {
         parameters: {
             query?: never;
@@ -1284,6 +1304,128 @@ export interface operations {
                         name: string;
                         summary: string;
                     }[];
+                };
+            };
+        };
+    };
+    action_menu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    actor: {
+                        attributes?: components["schemas"]["attributes"];
+                        /** @description Flags from conditions (prone lets the actor stand up). */
+                        flags?: components["schemas"]["key"][];
+                        /** @description The actor's perks: a ref held at rank 1, or { perk, rank }. Their modifiers change costs; their unlocks give maneuvers and stances; a command block gives the order; a grant of can_circle_cut gives the circle cut. */
+                        perks?: (components["schemas"]["ruleset_featureRef"] | {
+                            perk: components["schemas"]["ruleset_featureRef"];
+                            rank?: number;
+                        })[];
+                        /** @description The known spells, as core:spell refs. */
+                        spells?: components["schemas"]["ref"][];
+                    };
+                    /** @description The AP left this turn. */
+                    ap: number;
+                    /** @description What the hands hold; the row of attack_sequences/core.json that covers it prices the attacks. */
+                    loadout: {
+                        /** @description A main hand of schema.json's mainHand; one no attack_sequences row covers is a rule error. */
+                        main: string;
+                        main_skill?: components["schemas"]["ruleset_skillRef"];
+                        /** @description An off hand of schema.json's offHand. */
+                        off: string;
+                        off_skill?: components["schemas"]["ruleset_skillRef"];
+                        /** @description The main-hand weapon's properties, which a maneuver may need. */
+                        weapon_properties?: components["schemas"]["key"][];
+                    };
+                    /** @description The mana left; without it no spell is out for mana. */
+                    mana?: number;
+                    /** @description Modifiers on top of the perks' own; an add on an entry's key changes its AP, never below 0. */
+                    modifiers?: components["schemas"]["modifiers"];
+                    /** @description The stamina left; without it no entry is out for stamina. */
+                    stamina?: number;
+                    /** @description The active summons; an order needs one. Default 0. */
+                    summons?: number;
+                    /** @description The actor's own turn has just started: a stance costs stances.rules.turn_start_ap, else mid_turn_ap. */
+                    turn_start?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        end_turn: {
+                            /** @description The evasion that held AP gives until the next turn: held times pool.guard_per_ap. */
+                            guard: number;
+                            /** @description The AP held if the turn ends now. */
+                            held: number;
+                        };
+                        /** @description Every entry the actor holds, by kind (action, attack, maneuver, stance, spell, order), then actions/core.json order, then key. */
+                        entries: {
+                            ap: number;
+                            /** @description A maneuver's attack modifier. */
+                            attack?: number;
+                            available: boolean;
+                            key: string;
+                            /** @enum {string} */
+                            kind: "action" | "attack" | "maneuver" | "stance" | "spell" | "order";
+                            /** @description A spell's mana from its effects. */
+                            mana?: number;
+                            /** @description The AP times stamina_per_ap: the same entry in real time. */
+                            stamina: number;
+                            /**
+                             * @description Why the entry cannot be taken now: the first that applies, in this order. Only when available is false.
+                             * @enum {string}
+                             */
+                            why?: "loadout" | "condition" | "no_summon" | "ap" | "mana" | "stamina";
+                        }[];
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
                 };
             };
         };

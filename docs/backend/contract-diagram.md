@@ -7,7 +7,7 @@ Run `python ruleset/scripts/contract_diagram.py --write` after a contract change
 `test_contract_diagram.py` fails until the page matches. What the contract is:
 [README.md](README.md#commands) and [contract.md](../core/contract.md).
 
-33 commands. Each is a class diagram of its input and its result; a field whose type is
+34 commands. Each is a class diagram of its input and its result; a field whose type is
 a shared type of `common.json` links to it, and the shared types are drawn once, below.
 
 ## Shared types
@@ -192,6 +192,28 @@ flowchart LR
     dev["dev"]
     actor -- "fills: nothing" --> dev
     dev -- "writes back: what the operation names (dev-mode.md); only with --dev" --> actor
+```
+
+## action_menu
+
+What an actor can do on its turn and what each costs: every action, attack, maneuver, stance, spell, and order it holds, with its AP, stamina, and mana, and why one is not available now.
+
+```mermaid
+classDiagram
+    class action_menu_input {
+        object actor
+        integer ap
+        object loadout
+        integer mana
+        modifiers modifiers
+        integer stamina
+        integer summons
+        boolean turn_start
+    }
+    class action_menu_result {
+        object end_turn
+        List~object~ entries
+    }
 ```
 
 ## actions

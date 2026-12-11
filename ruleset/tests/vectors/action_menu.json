@@ -1,0 +1,1518 @@
+[
+  {
+    "name": "a one-handed fighter at 5 AP: the actions and the loadout attacks, the jab out of reach",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 5,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": true
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        }
+      ],
+      "end_turn": {
+        "held": 5,
+        "guard": 25
+      }
+    }
+  },
+  {
+    "name": "Sidestep shows dodge at 2",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [
+        "core:feature/sidestep"
+      ],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 5,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": true
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        }
+      ],
+      "end_turn": {
+        "held": 5,
+        "guard": 25
+      }
+    }
+  },
+  {
+    "name": "two light weapons: attack 3 and a jab of 2",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "light",
+      "off": "light_weapon"
+    },
+    "ap": 5,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": true
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        }
+      ],
+      "end_turn": {
+        "held": 5,
+        "guard": 25
+      }
+    }
+  },
+  {
+    "name": "a full attack with 3 AP left is out for ap",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 3,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": false,
+          "why": "ap"
+        }
+      ],
+      "end_turn": {
+        "held": 3,
+        "guard": 15
+      }
+    }
+  },
+  {
+    "name": "Wind-Up unlocks Heavy Swing; Arrow Storm does not fit a melee loadout",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [
+        "core:feature/wind_up",
+        "core:feature/arrow_storm"
+      ],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 5,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": true
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        },
+        {
+          "key": "arrow_storm",
+          "kind": "maneuver",
+          "ap": 5,
+          "stamina": 25,
+          "attack": -20,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "heavy_swing",
+          "kind": "maneuver",
+          "ap": 4,
+          "stamina": 20,
+          "attack": -10,
+          "available": true
+        }
+      ],
+      "end_turn": {
+        "held": 5,
+        "guard": 25
+      }
+    }
+  },
+  {
+    "name": "a stance mid-turn costs 1; with a shield it does not fit",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [
+        "core:feature/fencers_measure"
+      ],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "shield",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 5,
+    "turn_start": false,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": true
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        },
+        {
+          "key": "fencers_measure",
+          "kind": "stance",
+          "ap": 1,
+          "stamina": 5,
+          "available": false,
+          "why": "loadout"
+        }
+      ],
+      "end_turn": {
+        "held": 5,
+        "guard": 25
+      }
+    }
+  },
+  {
+    "name": "spells at their cast AP, one short of mana; Quick Caster takes 1 off",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [
+        "core:feature/quick_caster"
+      ],
+      "spells": [
+        "core:spell/fire_bolt",
+        "core:spell/meteor"
+      ],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 5,
+    "turn_start": true,
+    "mana": 20,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": true
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        },
+        {
+          "key": "fire_bolt",
+          "kind": "spell",
+          "ap": 1,
+          "stamina": 5,
+          "mana": 6,
+          "available": true
+        },
+        {
+          "key": "meteor",
+          "kind": "spell",
+          "ap": 3,
+          "stamina": 15,
+          "mana": 94,
+          "available": false,
+          "why": "mana"
+        }
+      ],
+      "end_turn": {
+        "held": 5,
+        "guard": 25
+      }
+    }
+  },
+  {
+    "name": "an order with no summon out; stand up while prone",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [
+        "core:feature/field_command"
+      ],
+      "spells": [],
+      "flags": [
+        "prone"
+      ]
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 2,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "command",
+          "kind": "order",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "no_summon"
+        }
+      ],
+      "end_turn": {
+        "held": 2,
+        "guard": 10
+      }
+    }
+  },
+  {
+    "name": "too little stamina for anything over 1 AP",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "one_handed",
+      "off": "empty",
+      "main_skill": "core:skill/blades"
+    },
+    "ap": 4,
+    "turn_start": true,
+    "stamina": 5,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": false,
+          "why": "stamina"
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "stamina"
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "stamina"
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "stamina"
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": false,
+          "why": "stamina"
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": false,
+          "why": "stamina"
+        }
+      ],
+      "end_turn": {
+        "held": 4,
+        "guard": 20
+      }
+    }
+  },
+  {
+    "name": "Circle Cut with a two-handed weapon",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [
+        "core:feature/circle_cut"
+      ],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "two_handed",
+      "off": "two_handed"
+    },
+    "ap": 4,
+    "turn_start": true,
+    "expect": {
+      "entries": [
+        {
+          "key": "move",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "disengage",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "dodge",
+          "kind": "action",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "item",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "block",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "aimed",
+          "kind": "action",
+          "ap": 5,
+          "stamina": 25,
+          "available": false,
+          "why": "ap"
+        },
+        {
+          "key": "reload",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "draw",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "sheathe",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "drop",
+          "kind": "action",
+          "ap": 0,
+          "stamina": 0,
+          "available": true
+        },
+        {
+          "key": "swap",
+          "kind": "action",
+          "ap": 1,
+          "stamina": 5,
+          "available": true
+        },
+        {
+          "key": "stand_up",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "condition"
+        },
+        {
+          "key": "inspire",
+          "kind": "action",
+          "ap": 2,
+          "stamina": 10,
+          "available": true
+        },
+        {
+          "key": "attack",
+          "kind": "attack",
+          "ap": 3,
+          "stamina": 15,
+          "available": true
+        },
+        {
+          "key": "jab",
+          "kind": "attack",
+          "ap": 2,
+          "stamina": 10,
+          "available": false,
+          "why": "loadout"
+        },
+        {
+          "key": "full_attack",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        },
+        {
+          "key": "circle_cut",
+          "kind": "attack",
+          "ap": 4,
+          "stamina": 20,
+          "available": true
+        }
+      ],
+      "end_turn": {
+        "held": 4,
+        "guard": 20
+      }
+    }
+  },
+  {
+    "name": "a loadout no row covers",
+    "actor": {
+      "attributes": {
+        "agi": 5
+      },
+      "perks": [],
+      "spells": [],
+      "flags": []
+    },
+    "loadout": {
+      "main": "nothing",
+      "off": "empty"
+    },
+    "ap": 5,
+    "turn_start": true,
+    "expect": {
+      "error": "no attack sequence fits main hand \"nothing\" and off hand \"empty\""
+    }
+  }
+]
