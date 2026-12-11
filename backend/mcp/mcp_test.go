@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/files"
+	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/monsters"
 	"github.com/SETA1609/riftweave-core/backend/core"
 )
 
@@ -407,5 +409,56 @@ func TestTheActionMenuWalksATurn(t *testing.T) {
 	}
 	if held := menu.(map[string]any)["end_turn"].(map[string]any)["held"]; held != 5-spent {
 		t.Fatalf("end_turn.held is %v, want %v", held, 5-spent)
+	}
+}
+
+// A GM builds a monster past every player limit with the monster tools, saves it, lists it, and
+// its stat block is monster_sheet's; a monster with problems is refused with them (BE_S20_03).
+func TestTheMonsterToolsBuildSaveAndListACustomMonster(t *testing.T) {
+	plain, _ := server(t, false)
+	for _, name := range MonsterTools {
+		if slices.Contains(toolNames(t, plain), name) {
+			t.Errorf("%s is listed with no monster list", name)
+		}
+	}
+	served, opened := server(t, false)
+	served.UseMonsters(monsters.Tools{Library: monsters.Library{Directory: t.TempDir(), Core: opened, RulesVersion: core.RulesVersion,
+		Checker: files.Checker{Run: opened.Run, Schemas: os.DirFS(filepath.Join(repo, "ruleset", "schemas"))}}})
+	if made, isError := tool(t, served, "monster_new", map[string]any{"key": "pit_brute", "from": "core:creature_type/humanoid"}); isError {
+		t.Fatalf("monster_new: %v", made)
+	}
+	row := map[string]any{"key": "pit_brute", "base": "core:creature_type/humanoid", "overrides": map[string]any{
+		"label": "Pit Brute", "description": "Fights for coin in the pits.", "level": 6, "role": "boss",
+		"attributes": map[string]any{"str": 14, "end": 13, "agi": 11},
+		"perks":      []any{map[string]any{"perk": "core:feature/hardened_hide", "rank": 3}},
+	}}
+	saved, isError := tool(t, served, "monster_save", map[string]any{"monster": row})
+	if isError {
+		t.Fatalf("monster_save: %v", saved)
+	}
+	composed := saved.(map[string]any)["composed"].(map[string]any)
+	block := saved.(map[string]any)["sheet"].(map[string]any)
+	var read []any
+	for key := range block["skills"].(map[string]any) {
+		read = append(read, key)
+	}
+	sheet, isError := tool(t, served, "monster_sheet", map[string]any{"monster": map[string]any{
+		"attributes": composed["attributes"], "skills": composed["skills"], "level": composed["level"],
+		"role": composed["role"], "perks": composed["perks"], "maneuvers": composed["maneuvers"],
+	}, "read_skills": read})
+	if isError || !reflect.DeepEqual(sheet, block) {
+		t.Fatalf("the stat block is %v, monster_sheet gives %v", block, sheet)
+	}
+	listed, _ := tool(t, served, "monster_list", map[string]any{})
+	if entries := listed.(map[string]any)["monsters"].([]any); len(entries) != 1 || entries[0].(map[string]any)["key"] != "pit_brute" {
+		t.Fatalf("monster_list: %v", listed)
+	}
+	row["overrides"].(map[string]any)["perks"] = []any{map[string]any{"perk": "core:feature/no_such_perk"}}
+	if refused, isError := tool(t, served, "monster_save", map[string]any{"monster": row}); !isError || !strings.Contains(refused.(map[string]any)["error"].(string), "no_such_perk") {
+		t.Fatalf("a monster with problems is refused with them: %v", refused)
+	}
+	exported, isError := tool(t, served, "monster_export", map[string]any{"key": "pit_brute"})
+	if isError || exported.(map[string]any)["riftweave"] != "monster" {
+		t.Fatalf("monster_export: %v", exported)
 	}
 }
