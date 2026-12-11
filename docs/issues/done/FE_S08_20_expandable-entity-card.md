@@ -1,5 +1,6 @@
 #### FE_S08_20_expandable-entity-card A list card that expands to show a character or a monster (frontend)
-- Status: review
+- Status: done
+- Merged: #621, 2026-12-11
 - Priority: medium
 - Needs: BE_S08_19_character-portrait, FE_S08_06_bestiary-page
 - Modified: 2026-11-29
