@@ -46,6 +46,7 @@ classDiagram
         ref race
         string sex
         List~ref~ tag_skills
+        ref trained_skill
     }
     class encounter {
         List~string~ acted

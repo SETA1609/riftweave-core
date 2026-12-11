@@ -236,6 +236,9 @@ type MonsterRow struct {
 	} `json:"perks"`
 	// Maneuvers are the ones the row lists (M3-24); its perks may unlock more (GD_S05_04).
 	Maneuvers []string `json:"maneuvers"`
+	// TrainedSkill is the main attack skill: it starts trained_skill_bonus higher; a written
+	// skill takes none (GD_S01_10, BE_S01_11).
+	TrainedSkill string `json:"trained_skill"`
 }
 
 // maneuversAndRiders are the row's maneuvers, listed or unlocked by its perks, sorted, and
@@ -394,6 +397,9 @@ func RunMonsterSheet(ruleset *data.Ruleset, input MonsterSheetInput) (map[string
 				level = *row.Level
 			}
 			start = min(ruleset.Progression.SkillCap, start+growth.PerLevel*level)
+		}
+		if row.TrainedSkill != "" && key == row.TrainedSkill[strings.LastIndex(row.TrainedSkill, "/")+1:] {
+			start = min(ruleset.Progression.SkillCap, start+ruleset.Progression.TrainedSkillBonus)
 		}
 		value, err := modifier.Value(start, modifier.Target(perks, key), ruleset.Origins, 0, nil)
 		if err != nil {

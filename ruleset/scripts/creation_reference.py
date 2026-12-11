@@ -29,7 +29,7 @@ FLOW = (
     (STEP_NAME, GROUP_WHO, (STEP_NAME,)),
     (STEP_SEX, GROUP_WHO, (STEP_SEX,)),
     (STEP_RACE, GROUP_ORIGIN, (STEP_RACE,)),
-    (STEP_BACKGROUND, GROUP_ORIGIN, (STEP_BACKGROUND,)),
+    (STEP_BACKGROUND, GROUP_ORIGIN, (STEP_BACKGROUND, FIELD_TRAINED_SKILL)),
     (STEP_CREATION_PERKS, GROUP_ABILITIES, (STEP_CREATION_PERKS,)),
     (STEP_ATTRIBUTES, GROUP_ABILITIES, (FIELD_POINTS,)),
     (STEP_TAG_SKILLS, GROUP_ABILITIES, (STEP_TAG_SKILLS,)),
@@ -97,7 +97,7 @@ def run_rules(vector):  # noqa: ARG001  (every runner takes the vector)
         "races": race_rows,
         "backgrounds": [
             {"background": f"core:background/{row['key']}", "label": row["label"], "skill_bonuses": row.get("skill_bonuses", []),
-             "suggested_tag_skills": row.get("suggested_tag_skills", [])}
+             "suggested_tag_skills": row.get("suggested_tag_skills", []), "trained_skills": row.get("trained_skills", [])}
             for row in load_data("backgrounds/core.json")["backgrounds"]
         ],
         "creation_perks": [

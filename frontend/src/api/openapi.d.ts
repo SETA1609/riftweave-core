@@ -853,6 +853,8 @@ export interface components {
             /** @description A key of progression's creation.sexes (GD_S25_02). */
             sex?: string;
             tag_skills?: components["schemas"]["ref"][];
+            /** @description The skill the background trains, one of its trained_skills: it starts progression's trained_skill_bonus higher (BE_S01_11, docs/modules/backgrounds.md#the-trained-skill). */
+            trained_skill?: components["schemas"]["ref"];
         };
         d100: number;
         /** @description A fight the GM runs (BE_S08_07, docs/backend/sessions.md#encounters): the initiative order, whose turn it is, the round, who has acted, and the ambushers of a surprise round. encounter steps change it, and a replay rebuilds it from the log. */
@@ -3008,6 +3010,8 @@ export interface operations {
                                 skill: components["schemas"]["ref"];
                             }[];
                             suggested_tag_skills: components["schemas"]["ref"][];
+                            /** @description The skills this background trains; the draft's trained_skill is one of them (BE_S01_11). */
+                            trained_skills: components["schemas"]["ref"][];
                         }[];
                         /** @description With check: every step is filled and legal. */
                         complete?: boolean;
@@ -3710,6 +3714,8 @@ export interface operations {
                          */
                         role?: "standard" | "boss" | "minion";
                         skills?: components["schemas"]["skills"];
+                        /** @description The monster's main attack skill: it starts progression's trained_skill_bonus higher, as a player's trained skill does; a written skill takes none (BE_S01_11, docs/core/actor-sheet.md#the-trained-skill). */
+                        trained_skill?: components["schemas"]["ref"];
                     };
                     read_skills?: components["schemas"]["key"][];
                 };

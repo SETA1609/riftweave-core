@@ -242,9 +242,11 @@ type Sex struct {
 }
 
 type Progression struct {
-	StartLevel        int64           `json:"start_level"`
-	MaximumLevel      int64           `json:"max_level"`
-	SkillCap          int64           `json:"skill_cap"`
+	StartLevel   int64 `json:"start_level"`
+	MaximumLevel int64 `json:"max_level"`
+	SkillCap     int64 `json:"skill_cap"`
+	// TrainedSkillBonus is what a trained skill starts above its start (GD_S01_10).
+	TrainedSkillBonus int64           `json:"trained_skill_bonus"`
 	ExperienceToReach formula.Program `json:"xp_to_reach"`
 	SkillPoints       formula.Program `json:"skill_points"`
 	PoolRollMaximum   formula.Program `json:"pool_roll_max"`
@@ -798,6 +800,8 @@ type Background struct {
 		Bonus int64  `json:"bonus"`
 	} `json:"skill_bonuses"`
 	SuggestedTagSkills []string `json:"suggested_tag_skills"`
+	// TrainedSkills are the skills the background trains; the player picks one (GD_S01_10).
+	TrainedSkills []string `json:"trained_skills"`
 }
 
 // Command is a perk's command object: the AP an ordered summon adds to its next turn, whether

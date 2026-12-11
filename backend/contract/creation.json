@@ -204,13 +204,21 @@
               "items": {
                 "$ref": "common.json#/definitions/ref"
               }
+            },
+            "trained_skills": {
+              "type": "array",
+              "description": "The skills this background trains; the draft's trained_skill is one of them (BE_S01_11).",
+              "items": {
+                "$ref": "common.json#/definitions/ref"
+              }
             }
           },
           "required": [
             "background",
             "label",
             "skill_bonuses",
-            "suggested_tag_skills"
+            "suggested_tag_skills",
+            "trained_skills"
           ],
           "additionalProperties": false
         }

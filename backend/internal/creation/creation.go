@@ -64,6 +64,7 @@ const (
 	fieldSex           = "sex"
 	fieldRace          = "race"
 	fieldBackground    = "background"
+	fieldTrainedSkill  = "trained_skill" // the skill the background trains (BE_S01_11)
 	fieldCreationPerks = "creation_perks"
 	fieldPoints        = "points"
 	fieldTagSkills     = "tag_skills"
@@ -82,7 +83,7 @@ var flow = []FlowStep{
 	{StepName, GroupWho, []string{fieldName}},
 	{StepSex, GroupWho, []string{fieldSex}},
 	{StepRace, GroupOrigin, []string{fieldRace}},
-	{StepBackground, GroupOrigin, []string{fieldBackground}},
+	{StepBackground, GroupOrigin, []string{fieldBackground, fieldTrainedSkill}},
 	{StepCreationPerks, GroupAbilities, []string{fieldCreationPerks}},
 	{StepAttributes, GroupAbilities, []string{fieldPoints}},
 	{StepTagSkills, GroupAbilities, []string{fieldTagSkills}},
@@ -127,6 +128,7 @@ type Draft struct {
 	Race          *string          `json:"race,omitempty"`
 	Points        map[string]int64 `json:"points,omitempty"`
 	Background    *string          `json:"background,omitempty"`
+	TrainedSkill  *string          `json:"trained_skill,omitempty"`
 	CreationPerks []string         `json:"creation_perks,omitempty"`
 	TagSkills     []string         `json:"tag_skills,omitempty"`
 	Perks         []string         `json:"perks,omitempty"`
@@ -144,6 +146,8 @@ func (draft *Draft) has(field string) bool {
 		return draft.Race != nil
 	case fieldBackground:
 		return draft.Background != nil
+	case fieldTrainedSkill:
+		return draft.TrainedSkill != nil
 	case fieldCreationPerks:
 		return draft.CreationPerks != nil
 	case fieldPoints:
@@ -275,6 +279,7 @@ type backgroundRule struct {
 		Bonus int64  `json:"bonus"`
 	} `json:"skill_bonuses"`
 	SuggestedTagSkills []string `json:"suggested_tag_skills"`
+	TrainedSkills      []string `json:"trained_skills"`
 }
 
 type perkRule struct {
@@ -336,7 +341,7 @@ func rules(ruleset *data.Ruleset) Rules {
 	}
 	for _, background := range ruleset.Backgrounds.Rows() {
 		var row backgroundRule = backgroundRule{Background: "core:" + CategoryBackground + "/" + background.Key, Label: background.Label,
-			SkillBonuses: background.SkillBonuses, SuggestedTagSkills: background.SuggestedTagSkills}
+			SkillBonuses: background.SkillBonuses, SuggestedTagSkills: background.SuggestedTagSkills, TrainedSkills: background.TrainedSkills}
 		if row.SkillBonuses == nil {
 			row.SkillBonuses = []struct {
 				Skill string `json:"skill"`
@@ -345,6 +350,9 @@ func rules(ruleset *data.Ruleset) Rules {
 		}
 		if row.SuggestedTagSkills == nil {
 			row.SuggestedTagSkills = []string{}
+		}
+		if row.TrainedSkills == nil {
+			row.TrainedSkills = []string{}
 		}
 		result.Backgrounds = append(result.Backgrounds, row)
 	}
@@ -609,6 +617,7 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 		}
 		skills[skill.Key] = start + bonuses[skill.Key]
 	}
+	trainSkill(ruleset, &draft, background, skills, &problems)
 	var level int64 = ruleset.Progression.StartLevel
 	// The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
 	mostStarting, err := value(creation.StartingPerks, modifiers, targetStartingPerks)
@@ -746,4 +755,20 @@ func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {
 		Conditions: []stored.Condition{}, Modifiers: []stored.ActiveModifier{}, Flags: []string{}, Perks: perks,
 		Spells: []string{}, KnownEffects: []string{}, Inventory: []stored.ItemInstance{}, Equipped: map[string]int64{},
 	}}, nil
+}
+
+// trainSkill gives the draft's trained skill progression's trained_skill_bonus, when the chosen
+// background trains it; one it does not train is a problem of the background step
+// (docs/modules/backgrounds.md#the-trained-skill).
+func trainSkill(ruleset *data.Ruleset, draft *Draft, background *data.Background, skills map[string]int64, problems *[]Problem) {
+	if draft.TrainedSkill == nil {
+		return
+	}
+	var trained string = *draft.TrainedSkill
+	var key string = trained[strings.LastIndex(trained, "/")+1:]
+	if background != nil && slices.ContainsFunc(background.TrainedSkills, func(ref string) bool { return ref[strings.LastIndex(ref, "/")+1:] == key }) {
+		skills[key] += ruleset.Progression.TrainedSkillBonus
+		return
+	}
+	*problems = append(*problems, Problem{StepBackground, fmt.Sprintf("trained skill %q is not trained by the chosen background", trained)})
 }

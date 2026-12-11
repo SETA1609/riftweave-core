@@ -308,6 +308,7 @@ class Background(BaseModel):
     label: str
     skill_bonuses: list[SkillBonus]
     suggested_tag_skills: list[Ref]
+    trained_skills: list[Ref] = Field(..., description="The skills this background trains; the draft's trained_skill is one of them (BE_S01_11).")
 
 
 class CreationPerk(BaseModel):
@@ -337,6 +338,7 @@ class CreationDraft(BaseModel):
     points: dict[str, int] | None = Field(None, description='Points spent per attribute key; negative when one is lowered under the start, which frees points.')
     background: Ref | None = None
     creation_perks: list[Ref] | None = None
+    trained_skill: Ref | None = None
     tag_skills: list[Ref] | None = None
     sex: str | None = Field(None, description="A key of progression's creation.sexes (GD_S25_02).")
     perks: list[Ref] | None = Field(None, description='The starting perks (BE_S25_03): normal perks whose prerequisites the draft meets, up to starting_perks.')

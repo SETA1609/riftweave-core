@@ -50,6 +50,10 @@
               "$ref": "common.json#/definitions/ref"
             },
             "description": "The maneuvers the row lists (M3-24)."
+          },
+          "trained_skill": {
+            "$ref": "common.json#/definitions/ref",
+            "description": "The monster's main attack skill: it starts progression's trained_skill_bonus higher, as a player's trained skill does; a written skill takes none (BE_S01_11, docs/core/actor-sheet.md#the-trained-skill)."
           }
         }
       },
