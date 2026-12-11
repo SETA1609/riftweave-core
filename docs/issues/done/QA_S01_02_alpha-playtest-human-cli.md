@@ -1,5 +1,6 @@
 #### QA_S01_02_alpha-playtest-human-cli Alpha playtest through the human CLI
-- Status: review
+- Status: done
+- Merged: #610, 2026-12-11
 - Priority: high
 - Needs: M2-01, M2-06, M3-02, M3-06, M4-03, M5-04, APP-04, APP-05, APP-08
 - Was: M5-18
