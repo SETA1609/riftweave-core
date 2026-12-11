@@ -1,5 +1,6 @@
 #### PO_S22_14_newer-mockup-replaces-older A newer mockup replaces the older one of the same screen
-- Status: review
+- Status: done
+- Merged: #622, 2026-12-11
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-11
