@@ -2,6 +2,7 @@
 import { KeyValuePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { API, type BestiaryInput, type CatalogInput, type KnowledgeMark, type MonsterSheetInput, type MonsterSheetResult, type Session, type SessionStep } from '../api';
+import { RouterLink } from '@angular/router';
 import { AppContext } from '../context';
 import { Saves, rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
@@ -15,6 +16,9 @@ import { TextField } from '../ui/text-field';
 import { I18n } from '../i18n';
 import { WUXING_MODULE, loadWuxingWords } from '../modules/wuxing/load-words';
 import { IfModule } from '../ui/if-module';
+import entityDe from '../../locales/entity/de.json';
+import entityEn from '../../locales/entity/en.json';
+import entityEs from '../../locales/entity/es.json';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -38,6 +42,19 @@ export type Entry = { monster: string; label: string; description: string; size:
 export type Filter = { text: string; type: string; phase: string; levelMin: number; levelMax: number };
 export type MonsterRow = Record<string, unknown> & { label?: string; level?: number; size?: string; phase?: string; tags?: string[] };
 export type Opened = { entry: Entry; row: MonsterRow | null; sheet: MonsterSheetResult | null };
+
+export const CORE_PREFIX = 'core.';
+export const MONSTER_REF = 'core:monster/';
+
+/** The monster's ref from the URL: `core.skeleton` is `core:monster/skeleton`; a full ref, URL-encoded, is itself. */
+export function refOf(param: string): string {
+  return param.includes(':') ? param : param.startsWith(CORE_PREFIX) ? `${MONSTER_REF}${param.slice(CORE_PREFIX.length)}` : `${MONSTER_REF}${param}`;
+}
+
+/** The URL segment for a monster's ref: the inverse of `refOf` for core monsters. */
+export function paramOf(ref: string): string {
+  return ref.startsWith(MONSTER_REF) ? `${CORE_PREFIX}${ref.slice(MONSTER_REF.length)}` : ref;
+}
 
 export const NO_FILTER: Filter = { text: '', type: '', phase: '', levelMin: 0, levelMax: 0 };
 
@@ -78,7 +95,7 @@ export function playersOf(knowledge: readonly KnowledgeMark[]): string[] {
 }
 
 @Component({
-  imports: [Alert, Card, IfModule, RecordView, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, IfModule, RecordView, KeyValuePipe, NumberField, RouterLink, SelectField, TextField, TranslatePipe],
   selector: 'rw-bestiary',
   styleUrl: './bestiary.css',
   templateUrl: './bestiary.html',
@@ -87,6 +104,7 @@ export class Bestiary {
   constructor() {
     const i18n = inject(I18n);
     i18n.register('bestiary', { en, de, es });
+    i18n.register('entity', { en: entityEn, de: entityDe, es: entityEs });
     // The phase filter and column are wuxing words: fetched only once the module is on.
     effect(() => {
       if (this.context.modules().includes(WUXING_MODULE)) void loadWuxingWords(i18n);
@@ -96,6 +114,7 @@ export class Bestiary {
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   readonly context = inject(AppContext);
+  readonly paramOf = paramOf;
 
   readonly filter = signal<Filter>({ ...NO_FILTER });
   readonly rows = signal<Map<string, MonsterRow>>(new Map());

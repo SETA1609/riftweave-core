@@ -4,8 +4,10 @@
 import type { Routes } from '@angular/router';
 import { Attack } from './attack';
 import { Bestiary } from './bestiary/bestiary';
+import { MonsterPage } from './bestiary/monster-page';
 import { Compendium } from './compendium/compendium';
 import { Encounter } from './encounter/encounter';
+import { CharacterPage } from './character-page';
 import { CharacterList } from './character-list';
 import { Creation } from './creation/creation';
 import { CombatSupport } from './combat-support/combat-support';
@@ -26,6 +28,7 @@ import { unsavedWorkGuard } from './unsaved-work-guard';
 export const routes: Routes = [
   { path: '', component: MenuGrid, data: { parent: 'main' }, title: 'Riftweave' },
   { path: 'characters', component: CharacterList, title: 'menu.characters' },
+  { path: 'characters/:id', component: CharacterPage, title: 'menu.characters' },
   { path: 'settings', component: SettingsScreens, data: { section: 'settings' }, title: 'menu.settings' },
   { path: 'modules', component: SettingsScreens, data: { section: 'modules' }, title: 'menu.modules' },
   { path: 'network', component: SettingsScreens, data: { section: 'network' }, title: 'menu.network' },
@@ -43,6 +46,7 @@ export const routes: Routes = [
   { path: 'play/gm_world', component: GmWorld, title: 'menu.gm_world' },
   { path: 'play/combat_support', component: CombatSupport, title: 'menu.combat_support' },
   { path: 'play/bestiary', component: Bestiary, title: 'menu.bestiary' },
+  { path: 'play/bestiary/:monster', component: MonsterPage, title: 'menu.bestiary' },
   { path: 'play/compendium', component: Compendium, title: 'menu.compendium' },
   { path: 'play/items', component: Items, title: 'menu.items' },
   { path: 'play/playthrough', component: Playthrough, title: 'menu.playthrough' },

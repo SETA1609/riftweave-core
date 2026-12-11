@@ -765,7 +765,7 @@ describe('the screen header (FE_S08_12)', () => {
 describe('the bestiary (FE_S08_06)', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
   });
 
   async function opened() {
@@ -865,7 +865,7 @@ describe('the bestiary (FE_S08_06)', () => {
 describe('the stat grid on the pages (FE_S25_09)', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
   });
 
   it('shows the derived stats of the sheet as stat tiles, not as a key-value list', async () => {

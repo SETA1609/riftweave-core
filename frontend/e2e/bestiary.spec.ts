@@ -60,12 +60,12 @@ test('a monster has a page: it opens from the list, loads by its URL, hides what
   await page.getByRole('link', { name: 'Back' }).click();
   await expect(page).toHaveURL(/#\/play\/bestiary$/);
 
-  // With the box on, the table sees only what the GM marked: the page names the monster and shows no sheet.
+  // With the box on, the table sees only what the GM marked: the page does not name the monster and shows no sheet.
   await page.goto('/#/settings');
   await page.getByLabel('Players see only the monsters they know').check();
   await page.goto('/#/play/bestiary/core.skeleton');
-  await page.getByLabel('viewer').selectOption('table');
-  await expect(page.getByRole('heading', { name: 'Skeleton', level: 2 })).toBeVisible();
+  await page.getByLabel('view as').selectOption('table');
+  await expect(page.getByRole('heading', { name: 'Unknown monster', level: 2 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Sheet' })).toHaveCount(0);
   await expect(page.getByText('The table has not been shown this monster')).toBeVisible();
 
