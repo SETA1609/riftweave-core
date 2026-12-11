@@ -1,0 +1,21 @@
+#### GD_S01_15_flat-background-bonuses Backgrounds give flat bonuses to at least three skills, with no trained-skill choice
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-11
+- Do: Owner decision, 2026-12-11 (PO_S01_17): GD_S01_10's trained skill (pick one of a background's `trained_skills` for +20) is too many labels for one idea. A background just gives flat bonuses to at least three skills, so those start higher than the rest; weapon variety comes from more backgrounds (GD_S01_16), not from a choice.
+  - **Remove the trained skill everywhere:**
+    - `trained_skills` from `background.schema.json` and `backgrounds/core.json`;
+    - `trained_skill_bonus` from `progression.schema.json` and `progression/core.json`;
+    - `trained_skill` from `build.schema.json`, `builds/core.json` and the monster sheet input;
+    - its code in `creation_reference.py`, `kernel_reference.py` and `validate.py`, and `test_trained_skill.py`;
+    - the vectors that pin it, and its text in `docs/modules/backgrounds.md`, `docs/core/actor-sheet.md` and `docs/core/data-model-diagram.md`.
+    - The build vectors also run in Go, so `backend/internal/build/build.go` drops its field in the same PR.
+  - **At least three flat bonuses:** `skill_bonuses` gets `minItems: 3` in the schema. The former soldier, which has two today, gets a third (athletics is a natural fit).
+  - **Monsters:** no trained skill. A GM writes a monster's skills, and the main attack skill keeps the start its level gives.
+  - **The size of the bonus:** today's bonuses are +6 to +12. GD_S01_10 raised one fighting skill by +20 because the level 1 review (`docs/playtests/level-one-review.md`) found level 1 characters too weak to fight. Decide here whether each background's main skill takes a larger flat bonus to keep that start [U]; GD_S01_13 retunes level 1 after this lands.
+  - The builds that named a trained skill keep their background; any build that loses its fighting skill names a background from GD_S01_16 once that lands.
+- Keys: `skill_bonuses` with at least three entries; no `trained_skills`, `trained_skill_bonus`, or `trained_skill`
+- Files: ~16 (ruleset/schemas/background.schema.json, progression.schema.json, build.schema.json, ruleset/data/backgrounds/core.json, progression/core.json, builds/core.json, ruleset/scripts/creation_reference.py, kernel_reference.py, validate.py, test_trained_skill.py, ruleset/tests/vectors/build.json and the others that pin it, backend/internal/build/build.go, docs/modules/backgrounds.md, docs/core/actor-sheet.md, docs/core/data-model-diagram.md, docs/decisions/GD_S01_15_flat-background-bonuses.md)
+- See: docs/issues/done/GD_S01_10_background-trained-skill.md, docs/decisions/GD_S01_10_background-trained-skill.md, docs/playtests/level-one-review.md
+- Done when: no file outside `docs/issues/done/` and `docs/decisions/` names a trained skill; every background has at least three skill bonuses and the schema refuses fewer; `validate.py`, the Python tests and `go test ./...` pass.
