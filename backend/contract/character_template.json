@@ -1,0 +1,38 @@
+{
+  "$schema": "./command.schema.json",
+  "name": "character_template",
+  "summary": "Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per slot always holds.",
+  "documentation": "docs/core/templates.md",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation": { "type": "string", "enum": ["take", "remove"] },
+      "templates": {
+        "type": "array",
+        "items": { "$ref": "common.json#/definitions/held_template" },
+        "description": "The templates held before; a session fills them from its actor. Default none."
+      },
+      "template": { "type": "string", "pattern": "^core:character_template/[a-z0-9_]+$", "description": "The template to take on or remove." },
+      "by": {
+        "type": "string",
+        "enum": ["gm", "player"],
+        "description": "Who takes it on: the GM grants one through a story or a game event; a player cannot by the rules. Needed for take."
+      },
+      "outside_rules": { "type": "boolean", "description": "Take it anyway, as the app's checkbox for a supposed character: held as outside_rules. It lifts only the grant rule; one per slot still holds." }
+    },
+    "additionalProperties": false,
+    "required": ["operation", "template"]
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "templates": {
+        "type": "array",
+        "items": { "$ref": "common.json#/definitions/held_template" },
+        "description": "The templates held after, in the order taken; a session writes them to its actor."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["templates"]
+  }
+}
