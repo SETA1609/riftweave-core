@@ -1,6 +1,6 @@
 # Playtests
 
-Modified: 2026-11-15
+Modified: 2026-12-10
 
 ## M5-18 agent runs (2026-11-12)
 
@@ -107,3 +107,38 @@ What the table says:
 A pass band is the owner's call. Proposed [A]: a recommended character wins 60 to 90 percent of level 1 fights, loses at most 10 percent, and finishes in 8 rounds or fewer. By that band the shield-bearer, two-handed, arbalist, and gunslinger builds are in, the blaster is above it, and the fencer and the support build are below it. Those are findings for GD_S01_04 (pacing) or a new issue; no rule changed here.
 
 The review of these results, the owner's decisions of 2026-12-10, and the issues they filed: [level-one-review.md](level-one-review.md).
+
+## Alpha agent pass (QA_S01_02, 2026-12-10)
+
+The owner settled on 2026-12-10 that the terminal app is retired and an agent plays the agent CLI,
+so this rerun of the M5-18 driver is the alpha pass; a person tests the web app, and an agent will
+later test it through WebMCP (story S32). The command is the same as above. Two driver fixes came
+first: a spell's mana is now computed (DE_S02_05), so the driver prices a spell with
+`casting_reference.spell_cost`; and a cast now hands the `casting` command its `target` (HP,
+resist, evasion, attributes, the insight skill, and a save roll), so the command applies the
+damage through the combat steps and the driver no longer does it by hand (M3-18).
+
+All eight sessions reach level 30 and replay to the same actor [V 2026-12-10, the driver's replay
+check on each file].
+
+| Build | Won / fled / lost | Monster hit rate | Player hit or cast rate | Skill at the cap, by level | Steps | Replays |
+| --- | --- | --- | --- | --- | --- | --- |
+| Archer (`ranged_bows`) | 13 / 17 / 0 | 73% | 67% | bows 8, evasion 13, light_armor 26, stealth 17 | 1030 | yes |
+| Black and orange mage (`caster_black_orange`) | 14 / 16 / 0 | 73% | 93% | black_magic 6, evasion 10, orange_magic 8 | 1030 | yes |
+| Blades fighter (`melee_blades`) | 8 / 22 / 0 | 75% | 64% | athletics 27, blades 8, evasion 14, heavy_armor 17 | 1070 | yes |
+| Blue and green mage (`caster_blue_green`) | 26 / 4 / 0 | 73% | 87% | blue_magic 5, evasion 10, green_magic 8 | 761 | yes |
+| Red mage (`caster_red`) | 26 / 4 / 0 | 81% | 93% | evasion 8, lore 10, red_magic 6 | 710 | yes |
+| Spellblade (`hybrid_blades_red`) | 11 / 19 / 0 | 76% | 71% | blades 7, evasion 13, medium_armor 20, red_magic 10 | 1104 | yes |
+| White and violet mage (`caster_white_violet`) | 25 / 5 / 0 | 73% | 90% | evasion 11, violet_magic 9, white_magic 6 | 820 | yes |
+| Yellow and indigo mage (`caster_yellow_indigo`) | 10 / 20 / 0 | 74% | 87% | evasion 10, indigo_magic 8, yellow_magic 5 | 1021 | yes |
+
+### Findings
+
+| Finding | Filed as |
+| --- | --- |
+| No fight of 240 was lost, though monsters now hit 73 to 81 percent of their attacks (M5-18: 24 to 32; the quarter evasion band, GD_S01_09, and the level 1 pool, GD_S01_08). The driver strikes once a round, gives no build armor, gear, or background, and rests to full before every fight; the same gaps the level 1 review found in its own driver. | [QA_S01_07](../issues/open/QA_S01_07_driver-plays-the-rules.md), [level 1 review](level-one-review.md) |
+| Weapon builds leave 17 to 22 of 30 fights unfinished after 12 rounds; casters 4 to 20. Main skills still reach 100 by level 5 to 9, and weapon damage does not grow. | [GD_S01_04](../issues/open/GD_S01_04_skill-damage-pacing.md) |
+| 25 of 232 level-ups had no eligible perk for the build (M5-18: 94). 118 of 185 perks were never taken, and 81 name only targets no rule reads yet (`pending`). | [GD_S01_03](../issues/open/GD_S01_03_perk-throughput-veto.md), through the perk table in the [decision record](../decisions/QA_S01_02_alpha-playtest-human-cli.md) |
+| The driver had stopped running (a spell's `cost.mana` was removed in DE_S02_05) and nothing noticed: no test runs it. | decision, no change |
+
+No run produced a result that contradicts a vector, so no new vector came from these runs.
