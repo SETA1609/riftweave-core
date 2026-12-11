@@ -1,5 +1,6 @@
 #### DE_S02_07_pydantic-models-for-creation Typed models for the creation command in Python
-- Status: review
+- Status: done
+- Merged: #615, 2026-12-11
 - Priority: low
 - Needs: DE_S02_06_pydantic-models-in-python
 - Modified: 2026-12-11
