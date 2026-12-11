@@ -235,6 +235,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/character_template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per slot always holds.
+         * @description The rules are in docs/core/templates.md.
+         */
+        post: operations["character_template"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/combat": {
         parameters: {
             query?: never;
@@ -2419,6 +2439,83 @@ export interface operations {
                             /** @description core, or the id of the module the row comes from. */
                             source: string;
                         }[];
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    character_template: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Who takes it on: the GM grants one through a story or a game event; a player cannot by the rules. Needed for take.
+                     * @enum {string}
+                     */
+                    by?: "gm" | "player";
+                    /** @enum {string} */
+                    operation: "take" | "remove";
+                    /** @description Take it anyway, as the app's checkbox for a supposed character: held as outside_rules. It lifts only the grant rule; one per slot still holds. */
+                    outside_rules?: boolean;
+                    /** @description The template to take on or remove. */
+                    template: string;
+                    /** @description The templates held before; a session fills them from its actor. Default none. */
+                    templates?: components["schemas"]["held_template"][];
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description The templates held after, in the order taken; a session writes them to its actor. */
+                        templates: components["schemas"]["held_template"][];
                     };
                 };
             };

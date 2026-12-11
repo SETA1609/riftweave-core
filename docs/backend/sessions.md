@@ -143,6 +143,7 @@ A field the step names wins; the session fills only what is missing. [A]
 | `spellcraft` | for `learn`, `caster.known` (the effects the actor knows) | `learn` adds the spell to `spells` and sets `known_effects` to `known` |
 | `consume` | `current`, `max` | HP, MP, SP |
 | `conditions` | `conditions` | the conditions and flags |
+| `character_template` | `templates` (the templates held) | `templates`: the held list after a `take` or a `remove` (BE_S20_08) |
 | `dev` | nothing | what the operation names ([dev-mode.md](dev-mode.md)); only with `--dev` |
 
 ### What the actor brings to a step (APP-13)
