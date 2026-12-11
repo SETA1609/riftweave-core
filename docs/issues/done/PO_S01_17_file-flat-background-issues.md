@@ -1,5 +1,6 @@
 #### PO_S01_17_file-flat-background-issues Replace the trained skill with flat background bonuses and weapon backgrounds
-- Status: review
+- Status: done
+- Merged: #623, 2026-12-11
 - Priority: high
 - Needs: —
 - Modified: 2026-12-11
