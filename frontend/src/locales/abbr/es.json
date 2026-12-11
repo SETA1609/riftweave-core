@@ -12,6 +12,7 @@
   "d100": "d100",
   "hp": "PV",
   "mp": "PM",
+  "sp": "PR",
   "ap": "PA",
   "carry": "carga",
   "initiative": "inic",

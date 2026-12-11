@@ -1,0 +1,116 @@
+.entity {
+  border: 1px solid var(--rw-border, currentColor);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--rw-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.thumb {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--rw-surface-2, transparent);
+}
+
+.numbers {
+  display: inline-flex;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  opacity: 0.7;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-start: 0.75rem;
+}
+
+.portrait {
+  inline-size: min(256px, 100%);
+  block-size: auto;
+  border-radius: 0.5rem;
+}
+
+.facts {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.facts h3 {
+  margin-block: 0.5rem 0.25rem;
+  font-size: 1rem;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  gap: 0.35rem;
+}
+
+dt {
+  opacity: 0.7;
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.tag {
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: 0 0.5rem;
+  font-size: 0.875rem;
+}

@@ -12,6 +12,7 @@
   "d100": "d100",
   "hp": "LP",
   "mp": "MP",
+  "sp": "AU",
   "ap": "AP",
   "carry": "Traglast",
   "initiative": "Ini",

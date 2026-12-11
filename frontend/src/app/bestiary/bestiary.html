@@ -42,7 +42,7 @@
     <tbody>
       @for (entry of entries(); track entry.monster) {
         <tr [attr.data-monster]="entry.monster">
-          <td><button type="button" class="name" (click)="open(entry)">{{ entry.label }}</button></td>
+          <td><button type="button" class="name" [attr.aria-expanded]="isOpen(entry)" (click)="toggle(entry)">{{ entry.label }}</button></td>
           <td>{{ shown(entry, 'level') }}</td>
           <td>{{ entry.size }}</td>
           <td *rwIfModule="'wuxing'">{{ shown(entry, 'phase') }}</td>
@@ -64,6 +64,40 @@
             </td>
           }
         </tr>
+        @if (opened(); as shown) {
+          @if (shown.entry.monster === entry.monster) {
+            <tr class="detail">
+              <td [attr.colspan]="columns()">
+                <rw-entity-card
+                  [name]="shown.entry.label"
+                  [level]="shown.row?.level ?? null"
+                  [icon]="iconOf(shown)"
+                  [numbers]="numbers(shown)"
+                  [pools]="pools(shown)"
+                  [attributes]="attributes(shown)"
+                  [skills]="skills(shown)"
+                  [tags]="shown.row?.tags ?? []"
+                  [open]="true"
+                  (toggled)="close()"
+                >
+                  <p>{{ shown.entry.description }}</p>
+                  <p>{{ 'bestiary.size' | t }}: {{ shown.entry.size }}</p>
+                  @if (shown.row?.phase; as phase) {
+                    <p *rwIfModule="'wuxing'" class="phase">{{ 'wuxing.phase' | t }}: {{ phase }}</p>
+                  }
+                  @if (shown.sheet; as sheet) {
+                    <h3>{{ 'bestiary.sheet' | t }}</h3>
+                    <rw-record [entries]="$any(sheet)" />
+                  }
+                  @if (shown.row; as row) {
+                    <h3>{{ 'bestiary.row' | t }}</h3>
+                    <rw-record [entries]="row" />
+                  }
+                </rw-entity-card>
+              </td>
+            </tr>
+          }
+        }
       } @empty {
         <tr><td [attr.colspan]="columns()">{{ 'bestiary.none' | t }}</td></tr>
       }
@@ -73,18 +107,3 @@
     <p class="lore">{{ (check.success ? 'bestiary.lore_success' : 'bestiary.lore_failure') | t: { target: check.target } }}</p>
   }
 </rw-card>
-
-@if (opened(); as shown) {
-  <rw-card [title]="shown.entry.label">
-    <p>{{ shown.entry.description }}</p>
-    <p>{{ 'bestiary.size' | t }}: {{ shown.entry.size }}</p>
-    @if (shown.sheet; as sheet) {
-      <h3>{{ 'bestiary.sheet' | t }}</h3>
-      <rw-record [entries]="$any(sheet)" />
-    }
-    @if (shown.row; as row) {
-      <h3>{{ 'bestiary.row' | t }}</h3>
-      <rw-record [entries]="row" />
-    }
-  </rw-card>
-}

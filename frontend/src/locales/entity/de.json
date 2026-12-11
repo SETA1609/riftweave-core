@@ -1,0 +1,8 @@
+{
+  "level": "Stufe {{level}}",
+  "pools": "Vorräte",
+  "attributes": "Attribute",
+  "skills": "Fertigkeiten",
+  "tags": "Merkmale",
+  "portrait_of": "Porträt von {{name}}"
+}

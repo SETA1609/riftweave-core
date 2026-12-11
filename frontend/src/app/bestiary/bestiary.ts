@@ -8,6 +8,8 @@ import { TranslatePipe } from '../translate-pipe';
 import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
+import { EntityCard, type EntityNumber } from '../ui/entity-card';
+import { type IconDefinition, faDragon, faDroplet, faFire, faGhost, faLeaf, faPaw, faRobot, faSkull, faUser } from '@fortawesome/free-solid-svg-icons';
 import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
@@ -33,6 +35,13 @@ export const TABLE_VIEWER = 'table';
 export const SHEET_FIELDS = ['attributes', 'skills', 'level', 'role', 'perks', 'maneuvers'] as const;
 
 export type Level = (typeof LEVELS)[number];
+
+/** A monster card's icon by its creature type (its first tag), and the attributes in the sheet's order. */
+const CREATURE_ICONS: Readonly<Record<string, IconDefinition>> = {
+  beast: faPaw, construct: faRobot, elemental: faFire, familiar: faGhost, humanoid: faUser, ooze: faDroplet, plant: faLeaf, undead: faSkull,
+};
+const ATTRIBUTES = ['str', 'per', 'end', 'int', 'wil', 'agi', 'cha', 'lck'] as const;
+const SHOWN_SKILLS = 6;
 export type Entry = { monster: string; label: string; description: string; size: string; knowledge: Level; shows?: string; players?: Record<string, Level> };
 /** The filter form; a level bound of 0 is no bound. */
 export type Filter = { text: string; type: string; phase: string; levelMin: number; levelMax: number };
@@ -78,7 +87,7 @@ export function playersOf(knowledge: readonly KnowledgeMark[]): string[] {
 }
 
 @Component({
-  imports: [Alert, Card, IfModule, RecordView, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, EntityCard, IfModule, RecordView, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-bestiary',
   styleUrl: './bestiary.css',
   templateUrl: './bestiary.html',
@@ -212,6 +221,47 @@ export class Bestiary {
     const row = (got?.row?.row ?? this.rows().get(entry.monster) ?? null) as MonsterRow | null;
     const sheet = row ? await this.call(() => this.api.monsterSheet(sheetInput(row))) : null;
     this.opened.set({ entry, row: inTurns(row) as MonsterRow | null, sheet: inTurns(sheet) as MonsterSheetResult | null });
+  }
+
+  isOpen(entry: Entry): boolean {
+    return this.opened()?.entry.monster === entry.monster;
+  }
+
+  /** A name opens its card in place, closing the one open; the open one's name closes it. */
+  async toggle(entry: Entry): Promise<void> {
+    if (this.isOpen(entry)) this.close();
+    else await this.open(entry);
+  }
+
+  close(): void {
+    this.opened.set(null);
+  }
+
+  iconOf(shown: Opened): IconDefinition {
+    return CREATURE_ICONS[shown.row?.tags?.[0] ?? ''] ?? faDragon;
+  }
+
+  /** The card's numbers come only from what the view revealed: a monster not shown in full has none. */
+  numbers(shown: Opened): EntityNumber[] | null {
+    const sheet = shown.sheet as Record<string, unknown> | null;
+    return sheet ? (['hp', 'ap', 'initiative'] as const).map((field) => ({ label: `abbr.${field}`, value: sheet[field] as number })) : null;
+  }
+
+  pools(shown: Opened): EntityNumber[] | null {
+    const sheet = shown.sheet as Record<string, unknown> | null;
+    return sheet ? (['hp', 'mp', 'sp'] as const).map((field) => ({ label: `abbr.${field}`, value: sheet[field] as number })) : null;
+  }
+
+  attributes(shown: Opened): EntityNumber[] | null {
+    const values = shown.row?.['attributes'] as Record<string, number> | undefined;
+    return values ? ATTRIBUTES.filter((key) => key in values).map((key) => ({ label: `abbr.${key}`, value: values[key] })) : null;
+  }
+
+  skills(shown: Opened): EntityNumber[] | null {
+    const values = (shown.sheet as { skills?: Record<string, number> } | null)?.skills;
+    return values
+      ? Object.entries(values).sort(([a, x], [b, y]) => y - x || a.localeCompare(b)).slice(0, SHOWN_SKILLS).map(([key, value]) => ({ label: key.replaceAll('_', ' '), value }))
+      : null;
   }
 
   /** What a list row shows of a field: the row's value when the entry shows in full, else a question mark. */

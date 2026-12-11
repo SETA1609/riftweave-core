@@ -6,8 +6,8 @@ const fixture = '../ruleset/tests/fixtures/files/character-synced.riftweave.json
 
 test('a saved character asks for persistent storage, and settings shows the storage state (FE_S27_02)', async ({ page }) => {
   await page.goto('/#/characters');
-  await page.locator('input[type=file]').setInputFiles(fixture);
-  await expect(page.getByRole('row', { name: /Mira Vell/ })).toBeVisible();
+  await page.locator('.drop input[type=file]').setInputFiles(fixture);
+  await expect(page.locator('rw-entity-card').filter({ hasText: /Mira Vell/ })).toBeVisible();
 
   await page.goto('/#/settings');
   const storage = page.locator('[data-storage]');
