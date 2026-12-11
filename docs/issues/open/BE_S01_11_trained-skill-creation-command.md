@@ -1,5 +1,5 @@
 #### BE_S01_11_trained-skill-creation-command Take the trained skill in the creation command (backend)
-- Status: doing
+- Status: review
 - Priority: medium-high
 - Needs: GD_S01_10_background-trained-skill
 - Modified: 2026-12-10

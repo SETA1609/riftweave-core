@@ -232,7 +232,7 @@ resources:
         status: new
       - method: PUT
         path: /v1/creation/drafts/{id}/steps/{step}
-        does: set one step (name, sex, race, background, creation_perks, points, tag_skills, perks)
+        does: set one step (name, sex, race, background and its trained_skill, creation_perks, points, tag_skills, perks)
         gives: the draft and its check
         command: creation check
         status: new

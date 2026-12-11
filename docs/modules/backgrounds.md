@@ -88,9 +88,10 @@ start     skill_start(attribute) + background skill_bonus + trained_skill_bonus 
 - **Where it comes from.** RuneQuest builds weapon skills from homeland and occupation; Fallout
   starts combat skills high through base plus tag. Sources in the
   [level 1 review](../playtests/level-one-review.md). [A: the size, 20]
-- The `creation` command takes the choice in `BE_S01_11_trained-skill-creation-command`, and
-  the creation flow in `FE_S01_12_trained-skill-creation-step`; until then the Python
-  reference (`creation_reference.py`) applies it and `test_trained_skill.py` pins it.
+- The `creation` command takes the choice as the draft's `trained_skill`, on the background step,
+  and its `rules` list each background's `trained_skills` (BE_S01_11); the `creation` vectors pin
+  it in Python and Go. [V 2026-12-11] The creation flow in the app follows in
+  `FE_S01_12_trained-skill-creation-step`.
 
 ## Suggestions & Catalog
 

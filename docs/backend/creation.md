@@ -13,14 +13,14 @@ The Python reference is `ruleset/scripts/creation_reference.py` and the Go core
 
 | Operation | Input | Result |
 | --- | --- | --- |
-| `rules` | none | `creation` (progression's numbers, `tag_skills`, `starting_perks`, and `sexes`), `flow`, `abilities`, `races` (every race but templates, with its ability modifiers summed with its parent's and its traits), `backgrounds`, `creation_perks`, `skills` |
+| `rules` | none | `creation` (progression's numbers, `tag_skills`, `starting_perks`, and `sexes`), `flow`, `abilities`, `races` (every race but templates, with its ability modifiers summed with its parent's and its traits), `backgrounds` (each with its `trained_skills`, BE_S01_11), `creation_perks`, `skills` |
 | `check` | `draft` | `complete`, `problems` (`step`, `message`, in flow order), `steps`, `next`, `points_left`, `attributes`, `skills`, `derived` |
 | `finish` | `draft` | `name` and `actor`, a [stored actor](../core/state.md#the-stored-actor), or a rule error that lists the check's messages |
 
 ## The draft
 
-Any steps, in any order: `name`, `sex`, `race`, `background`, `creation_perks`, `points`,
-`tag_skills`, and `perks`. `points` is the points spent per attribute, not a total, so a form only
+Any steps, in any order: `name`, `sex`, `race`, `background`, `trained_skill`, `creation_perks`,
+`points`, `tag_skills`, and `perks`. `points` is the points spent per attribute, not a total, so a form only
 adds and removes: an attribute is `attribute_start` (4) plus its points, from `attribute_min` (1)
 to `attribute_max` (10), and the points spent may not pass `attribute_points` (10). A negative
 entry lowers an attribute under the start and frees points (GD_S07_07). All the numbers are
@@ -36,7 +36,7 @@ The order of the steps is a rule, so it lives in the command and the page draws 
 | 1 | `name` | `who` | `name` | it is missing or blank |
 | 2 | `sex` | `who` | `sex` | it is missing, or not one of `creation.sexes` (`male`, `female`) |
 | 3 | `race` | `origin` | `race` | it is missing, not defined, or a template |
-| 4 | `background` | `origin` | `background` | it is missing or not defined |
+| 4 | `background` | `origin` | `background`, `trained_skill` | it is missing or not defined; or the trained skill is not one of its `trained_skills` |
 | 5 | `creation_perks` | `abilities` | `creation_perks` | one is not defined, not a creation perk, or chosen twice; or there are more than `creation_perks_max` |
 | 6 | `attributes` | `abilities` | `points` | an attribute is over the maximum or under the minimum before race, or under the minimum after race and perks; more points are spent than there are; or points are left |
 | 7 | `tag_skills` | `abilities` | `tag_skills` | one is not defined or chosen twice; or there are not exactly `tag_skills` |
@@ -86,7 +86,10 @@ The limits read the starting modifiers: a race trait or a creation perk that `ad
 
 `attributes` is the sheet: the points, the race's ability modifiers, then the race traits'
 and creation perks' modifiers at rank 1. `skills` is each skill's start from those attributes
-plus the background's bonuses. `derived` is the derived stats at the start level with the same
+plus the background's bonuses, and the trained skill's `trained_skill_bonus` (20) when the
+background trains it ([the trained skill](../modules/backgrounds.md#the-trained-skill), BE_S01_11);
+the stored actor keeps those starts. The trained skill is optional: a draft without one is
+complete [A]. `derived` is the derived stats at the start level with the same
 modifiers, and those of each starting perk taken (BE_S25_10): the maxima are what a session reports,
 so a stored pool never passes them.
 

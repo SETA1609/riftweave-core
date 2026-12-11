@@ -54,8 +54,7 @@ skill   the row's skills[key], when written
   attack skill**: its first attack's skill (a natural weapon's is `unarmed`, a carried weapon's
   is its row's `skill`), or, with no attack, its first spell's `<color>_magic`; a row with
   neither has none (`monster_reference.main_attack_skill`). The `monster_sheet` command takes
-  `trained_skill` in `BE_S01_11_trained-skill-creation-command`; until then the Python reference
-  applies it and `test_trained_skill.py` pins it. [A]
+  `trained_skill` (BE_S01_11); the `monster_sheet` vectors pin it in Python and Go. [V 2026-12-11]
 - **Perks.** A row's `perks` (M3-15) emit their modifiers at their rank, as a player's do
   ([progression.md](../modules/progression.md#perks-and-traits)), and the sheet applies them: each
   derived stat takes the modifiers on its key (HP after the role multiplier, so Hardened Hide's
