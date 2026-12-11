@@ -27,6 +27,8 @@
               "core:feature/gifted",
               "core:feature/beast_phobia"
             ],
+            "background": "core:background/former_soldier",
+            "trained_skill": "core:skill/blades",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",
@@ -159,6 +161,8 @@
               "core:feature/gifted",
               "core:feature/beast_phobia"
             ],
+            "background": "core:background/former_soldier",
+            "trained_skill": "core:skill/blunt",
             "suggested_tag_skills": [
               "core:skill/blunt",
               "core:skill/heavy_armor",
@@ -279,6 +283,8 @@
               "core:feature/gifted",
               "core:feature/small_frame"
             ],
+            "background": "core:background/noble_scion",
+            "trained_skill": "core:skill/blades",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/evasion",
@@ -414,6 +420,8 @@
               "core:feature/gifted",
               "core:feature/iron_allergy"
             ],
+            "background": "core:background/hedge_witch",
+            "trained_skill": "core:skill/orange_magic",
             "suggested_tag_skills": [
               "core:skill/orange_magic",
               "core:skill/black_magic",
@@ -702,6 +710,8 @@
               "core:feature/gifted",
               "core:feature/beast_phobia"
             ],
+            "background": "core:background/former_soldier",
+            "trained_skill": "core:skill/blades",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",

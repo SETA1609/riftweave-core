@@ -19,7 +19,7 @@
           "skill": "core:skill/bows",
           "bonus": 8
         }
-      ],
+      ], "trained_skills": ["core:skill/bows", "core:skill/throwing_weapons", "core:skill/piercing"],
       "starting_equipment": [
         {
           "item": "core:weapon/shortbow",
@@ -63,7 +63,7 @@
           "skill": "core:skill/blades",
           "bonus": 10
         }
-      ],
+      ], "trained_skills": ["core:skill/blades", "core:skill/blunt", "core:skill/crossbows"],
       "starting_equipment": [
         {
           "item": "core:weapon/light_crossbow",
@@ -112,7 +112,7 @@
           "skill": "core:skill/lore",
           "bonus": 8
         }
-      ],
+      ], "trained_skills": ["core:skill/green_magic", "core:skill/orange_magic", "core:skill/black_magic"],
       "starting_equipment": [
         {
           "item": "core:weapon/quarterstaff",
@@ -162,7 +162,7 @@
           "skill": "core:skill/deception",
           "bonus": 6
         }
-      ],
+      ], "trained_skills": ["core:skill/unarmed", "core:skill/piercing", "core:skill/throwing_weapons"],
       "starting_equipment": [
         {
           "item": "core:weapon/dagger",
@@ -203,7 +203,7 @@
           "skill": "core:skill/lore",
           "bonus": 6
         }
-      ],
+      ], "trained_skills": ["core:skill/blades", "core:skill/guns", "core:skill/yellow_magic"],
       "wealth_bonus": 75,
       "suggested_tag_skills": [
         "core:skill/persuasion",
@@ -234,7 +234,7 @@
           "skill": "core:skill/investigation",
           "bonus": 6
         }
-      ],
+      ], "trained_skills": ["core:skill/red_magic", "core:skill/blue_magic", "core:skill/indigo_magic"],
       "starting_equipment": [
         {
           "item": "core:weapon/quarterstaff",
@@ -273,7 +273,7 @@
           "skill": "core:skill/stealth",
           "bonus": 8
         }
-      ],
+      ], "trained_skills": ["core:skill/bows", "core:skill/guns", "core:skill/crossbows"],
       "starting_equipment": [
         {
           "item": "core:weapon/longbow",
@@ -321,7 +321,7 @@
           "skill": "core:skill/lore",
           "bonus": 8
         }
-      ],
+      ], "trained_skills": ["core:skill/white_magic", "core:skill/violet_magic", "core:skill/blunt"],
       "starting_equipment": [
         {
           "item": "core:weapon/quarterstaff",

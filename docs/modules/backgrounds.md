@@ -26,6 +26,7 @@ A background lives in `data/backgrounds/core.json` and is validated by `backgrou
 - `id` (integer), `key`, `label`, `description`, optional `source` — standard (new ID convention).
 - `category` — loose string for grouping (wilderness, military, arcane, criminal, noble, religious, scholarly, merchant, etc.). Not mechanically enforced.
 - `skill_bonuses` — array of `{ skill, bonus }`. The `bonus` (typically 6–12) is added once at creation after the normal attribute-seeded base is calculated. These are permanent starting ranks.
+- `trained_skills` — two or three skill refs (`core:skill/<key>`), each a `combat` or `magic` skill: the fighting skills this background can train. The player picks one at creation ([the trained skill](#the-trained-skill)).
 - `starting_equipment` — array of `{ item, quantity? }`. Item references use the namespaced format `core:<category>/<key>` (e.g. `core:weapon/shortsword`, `core:armor/leather_jerkin`, `core:consumable/potion_minor_healing`). Bare keys are also accepted. The engine is responsible for actually adding the items to the character's inventory.
 - `starting_spells` — array of spell refs (namespaced `core:spell/<key>`) the character knows from day one. Useful for low-magic or tradition-based casters. The character still needs the governing `<color>_magic` skill to cast them reliably.
 - `granted_features` — array of feature/perk refs (namespaced `core:feature/<key>`) granted automatically (in addition to any chosen creation perks or racial traits). Use sparingly; most backgrounds express their benefit through skills + gear rather than full perks.
@@ -51,6 +52,45 @@ Recommended creation order (see [`character-creation.md`](./character-creation.m
 5. Pick 3 tag skills (4 for humans)
 6. Compute bases + spend level-1 pool (respecting 2:1 / 1:1)
 7. ...derive, gear, element, etc.
+
+### The trained skill
+
+A level 1 character is ready to fight through its background, not through a flat raise of every
+combat skill (owner, 2026-12-10, from the [level 1 review](../playtests/level-one-review.md)).
+Each background lists two or three `trained_skills`; the player picks one, and it starts
+`trained_skill_bonus` (`progression/core.json`, 20) above its start, on top of the background's
+`skill_bonuses`. The other fighting skills stay at their start, so specialising stays a choice.
+A monster has no background: its main attack skill takes the same bonus
+([actor-sheet.md](../core/actor-sheet.md#the-trained-skill)), so both start from one rule.
+
+```
+trained   one of background.trained_skills, chosen at creation
+start     skill_start(attribute) + background skill_bonus + trained_skill_bonus   (20)
+```
+
+| Background | Trains |
+| --- | --- |
+| Scout | bows, throwing weapons, piercing |
+| Former soldier | blades, blunt, crossbows |
+| Hedge witch | green, orange, black magic |
+| Street urchin | unarmed, piercing, throwing weapons |
+| Noble scion | blades, guns, yellow magic |
+| Arcane apprentice | red, blue, indigo magic |
+| Wilderness hunter | bows, guns, crossbows |
+| Itinerant priest | white, violet magic, blunt |
+
+- **Every weapon skill and every color has a background.** The weapon skills are the members of
+  the `melee` and `ranged` skill groups; the colors are the `magic` skills. `validate.py` fails
+  when one has no background, and when a background trains a skill that is not `combat` or
+  `magic`. [V 2026-12-10]
+- **The builds name theirs.** Each suggested build names a `background` and a `trained_skill`
+  from its list (`builds/core.json`); `validate.py` checks the pair. [V 2026-12-10]
+- **Where it comes from.** RuneQuest builds weapon skills from homeland and occupation; Fallout
+  starts combat skills high through base plus tag. Sources in the
+  [level 1 review](../playtests/level-one-review.md). [A: the size, 20]
+- The `creation` command takes the choice in `BE_S01_11_trained-skill-creation-command`, and
+  the creation flow in `FE_S01_12_trained-skill-creation-step`; until then the Python
+  reference (`creation_reference.py`) applies it and `test_trained_skill.py` pins it.
 
 ## Suggestions & Catalog
 

@@ -654,6 +654,58 @@ def check_skill_groups(data_files):
     return errors
 
 
+# Trained skill vocabulary (check_trained_skills).
+COMBAT_CATEGORY, MAGIC_CATEGORY = "combat", "magic"
+TRAINABLE_CATEGORIES = (COMBAT_CATEGORY, MAGIC_CATEGORY)
+MELEE_GROUP, RANGED_GROUP = "melee", "ranged"
+
+
+def check_trained_skills(data_files):
+    """The trained skill (docs/modules/backgrounds.md#the-trained-skill): each background's
+    trained_skills are core skills of category combat or magic; every member of the melee and
+    ranged skill groups and every magic skill is trained by at least one background; a build's
+    trained_skill is one its background trains, and a build that names one names its background.
+    Returns one message per problem."""
+    skills, groups, backgrounds, builds, errors = {}, {}, {}, [], []
+    for fp in data_files:
+        data = _load_json_file(fp)
+        if not isinstance(data, dict):
+            continue
+        for row in data.get("skills") or []:
+            skills[row["key"]] = row
+        for group in data.get("skill_groups") or []:
+            groups[group["key"]] = [ref.rsplit("/", 1)[-1] for ref in group.get("skills", [])]
+        for row in data.get("backgrounds") or []:
+            backgrounds[row["key"]] = row
+        builds.extend(data.get("builds") or [])
+
+    trained = set()
+    for background in backgrounds.values():
+        for ref in background.get("trained_skills", []):
+            key = ref.rsplit("/", 1)[-1]
+            trained.add(key)
+            if skills.get(key, {}).get("category") not in TRAINABLE_CATEGORIES:
+                errors.append(f"background {background['key']} trains {key}, which is not a known combat or magic skill")
+
+    must_train = set(groups.get(MELEE_GROUP, [])) | set(groups.get(RANGED_GROUP, []))
+    must_train |= {key for key, row in skills.items() if row.get("category") == MAGIC_CATEGORY}
+    for key in sorted(must_train - trained):
+        errors.append(f"skill {key} is trained by no background")
+
+    for build in builds:
+        if "trained_skill" not in build:
+            continue
+        skill = build["trained_skill"].rsplit("/", 1)[-1]
+        if "background" not in build:
+            errors.append(f"build {build['key']} trains {skill} but names no background")
+            continue
+        background_key = build["background"].rsplit("/", 1)[-1]
+        background_skills = {ref.rsplit("/", 1)[-1] for ref in backgrounds.get(background_key, {}).get("trained_skills", [])}
+        if skill not in background_skills:
+            errors.append(f"build {build['key']} trains {skill}, which its background {background_key} does not train")
+    return errors
+
+
 def check_effect_usage(data_files, module_data_files=None):
     """Gate 3 (docs/core/integrity.md): every core registry effect is referenced from a file outside the
     registry, or is marked reserved; a reserved effect must not be referenced."""
@@ -2596,6 +2648,7 @@ def main():
         ("references (every core: ref resolves)", check_all_references(data_files, module_data_files)),
         ("effects (used or reserved)", check_effect_usage(data_files, module_data_files)),
         ("skill groups (every skill in one)", check_skill_groups(data_files)),
+        ("trained skills (backgrounds and builds)", check_trained_skills(data_files)),
         ("effect parameters", check_effect_parameters(data_files, module_data_files)),
         ("modifier targets (each names one row)", check_modifier_targets(data_files, module_data_files, collect_vector_files())),
         ("one type per field (first normal form)", check_one_type_per_field(collect_all_data_files())),

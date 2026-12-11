@@ -45,6 +45,14 @@
             "additionalProperties": false
           }
         },
+        "trained_skills": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "$ref": "schema.json#/definitions/skillRef" },
+          "description": "The fighting skills this background can train: two or three combat or magic skills. The player picks one at creation, and it starts trained_skill_bonus (progression/core.json) above its start, on top of skill_bonuses (docs/modules/backgrounds.md#the-trained-skill)."
+        },
         "starting_equipment": {
           "type": "array",
           "description": "Items granted at creation. Prefer namespaced equipment refs (core:weapon/shortsword, core:armor/leather_jerkin, core:consumable/potion_minor_healing). Legacy numeric ids are still accepted during transition. Quantities default to 1 if omitted.",
