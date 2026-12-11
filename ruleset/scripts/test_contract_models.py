@@ -1,8 +1,8 @@
-"""DE_S02_06: the Python reference reads typed models generated from the command contract.
+"""DE_S02_06, DE_S02_07: the Python reference reads typed models generated from the command contract.
 
 The committed models are what contract_models.py gives, a bundle points nowhere outside itself, and the
-reference refuses a derived input with an unknown field or a wrong type while every derived vector's
-result fits the result model.
+reference refuses a derived or creation input with an unknown field or a wrong type while every vector's
+result of those commands fits the result model.
 """
 import importlib
 import json
@@ -43,6 +43,11 @@ class TestContractModels(unittest.TestCase):
         self.assertEqual(contract_models.model_name("derived", "input"), "DerivedInput")
         self.assertEqual(contract_models.model_name("derived", "result"), "DerivedResult")
 
+    def test_creation_is_a_generated_command(self):
+        self.assertIn("creation", contract_models.COMMANDS)
+        self.assertEqual(contract_models.model_name("creation", "input"), "CreationInput")
+        self.assertEqual(contract_models.model_name("creation", "result"), "CreationResult")
+
     def test_a_bundle_holds_no_ref_outside_itself(self):
         for command in contract_models.COMMANDS:
             with self.subTest(command=command):
@@ -77,15 +82,36 @@ class TestContractModels(unittest.TestCase):
         self.assertIn("error", result)
         self.assertIn("actor.level", result["error"])
 
-    def test_every_derived_vector_result_fits_the_result_model(self):
-        result_model = getattr(importlib.import_module("models.derived"), contract_models.model_name("derived", "result"))
-        loaded = json.loads((ROOT / "ruleset" / "tests" / "vectors" / "derived.json").read_text())
-        # A vector file holds one vector object or a list of them, as test_vectors.py reads it.
-        vectors = loaded if isinstance(loaded, list) else [loaded]
-        self.assertTrue(vectors)
-        for vector in vectors:
-            with self.subTest(vector=vector["name"]):
-                result_model.model_validate(run_vector("derived", vector))
+    def test_the_reference_refuses_a_creation_draft_with_an_unknown_step(self):
+        result = run_vector("creation", {"operation": "check", "draft": {"tag_skill": []}})
+        self.assertIn("error", result)
+        self.assertIn("tag_skill", result["error"])
+
+    def test_the_reference_refuses_a_creation_operation_that_is_not_defined(self):
+        result = run_vector("creation", {"operation": "chek"})
+        self.assertIn("error", result)
+        self.assertIn("operation", result["error"])
+
+    def test_the_reference_refuses_a_creation_step_of_the_wrong_type(self):
+        result = run_vector("creation", {"operation": "check", "draft": {"points": {"str": "2"}}})
+        self.assertIn("error", result)
+        self.assertIn("draft.points.str", result["error"])
+
+    def test_every_vector_result_fits_the_result_model(self):
+        for command in ("derived", "creation"):
+            result_model = getattr(importlib.import_module(f"models.{command}"), contract_models.model_name(command, "result"))
+            loaded = json.loads((ROOT / "ruleset" / "tests" / "vectors" / f"{command}.json").read_text())
+            # A vector file holds one vector object or a list of them, as test_vectors.py reads it.
+            vectors = loaded if isinstance(loaded, list) else [loaded]
+            self.assertTrue(vectors)
+            for vector in vectors:
+                with self.subTest(command=command, vector=vector["name"]):
+                    result = run_vector(command, vector)
+                    if "error" in result:
+                        # A refusal has the shared error shape (common.json), which test_contract.py checks.
+                        self.assertEqual(list(result), ["error"])
+                    else:
+                        result_model.model_validate(result)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # JSON Schema, and why the ruleset is checked by it
 
-Modified: 2026-12-10
+Modified: 2026-12-11
 
 Background for the rule that every data file names a schema and passes it. It covers what JSON
 Schema is, why a ruleset that ships as data needs it, how a validator applies a schema and follows
@@ -186,7 +186,7 @@ The Python reference reads a command's input through pydantic models generated f
 
 - **Generated, never written:** `ruleset/scripts/contract_models.py` bundles a command's `input_schema` and `result_schema` from `backend/contract/<command>.json`, with every definition they reach in `common.json` and `ruleset/schemas/schema.json`, into one draft-07 schema, and runs `datamodel-code-generator` on it. `python ruleset/scripts/contract_models.py --write` rewrites `ruleset/scripts/models/<command>.py`; `test_contract_models.py` fails until the committed models match. The schemas stay the source, and `jsonschema` stays the validator of the data.
 - **What it checks:** `run_vector` validates a vector's input, less its harness keys (`name`, `expect`, `function`), with the command's input model, in strict JSON mode: an unknown field, a missing required field, or `"3"` for an integer is refused with an `error` naming the field. It checks shape, not rules; a rule that differs between the twins still needs a vector.
-- **Which commands:** `COMMANDS` in `contract_models.py`, `derived` first. Adding a command is one name in that tuple and `--write`; its vectors must still pass unchanged.
+- **Which commands:** `COMMANDS` in `contract_models.py`: `derived` (DE_S02_06), then `creation` (DE_S02_07); `build` and `progression` follow, one issue each. Adding a command is one name in that tuple and `--write`; its vectors must still pass unchanged.
 - **Pinned:** `pydantic` and `datamodel-code-generator` are pinned exactly in `ruleset/requirements.txt`, and the generator runs without a formatter, so the generated text depends only on the pinned version.
 
 ## Where draft-07 surprises
