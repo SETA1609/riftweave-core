@@ -360,3 +360,52 @@ func TestThePrintToolRefusesAndPrintsACustomMonster(t *testing.T) {
 		t.Errorf("a monster with problems is refused: %v", refused)
 	}
 }
+
+// An agent plays a turn through the action menu (BE_S08_15): the menu at 5 AP, an attack that
+// spends the loadout's attack AP, then the menu at the AP left, where the full attack is out for ap.
+func TestTheActionMenuWalksATurn(t *testing.T) {
+	served, _ := server(t, false)
+	var loadout = map[string]any{"main": "one_handed", "off": "empty", "main_skill": "core:skill/blades"}
+	var actor = map[string]any{"attributes": map[string]any{"agi": 5}, "perks": []any{}, "spells": []any{}, "flags": []any{}}
+	entry := func(menu any, key string) map[string]any {
+		t.Helper()
+		for _, raw := range menu.(map[string]any)["entries"].([]any) {
+			if row := raw.(map[string]any); row["key"] == key {
+				return row
+			}
+		}
+		t.Fatalf("no %s entry in %v", key, menu)
+		return nil
+	}
+	menu, isError := tool(t, served, "action_menu", map[string]any{"actor": actor, "loadout": loadout, "ap": 5, "turn_start": true})
+	if isError {
+		t.Fatalf("action_menu: %v", menu)
+	}
+	if full := entry(menu, "full_attack"); full["available"] != true {
+		t.Fatalf("at 5 AP the full attack is available: %v", full)
+	}
+	var attackAP float64 = entry(menu, "attack")["ap"].(float64)
+	struck, isError := tool(t, served, "attack_sequence", map[string]any{
+		"action": "attack", "loadout": loadout, "ap": 5,
+		"attacker": map[string]any{"skill": 60, "attributes": map[string]any{"lck": 0}},
+		"foes":     []any{map[string]any{"evasion_skill": 20, "armor_dr": 2, "hp": 30}},
+		"damage":   map[string]any{"type": "slashing"}, "rolls": []any{map[string]any{"attack": 30, "damage": 6}},
+	})
+	if isError {
+		t.Fatalf("attack_sequence: %v", struck)
+	}
+	var spent float64 = struck.(map[string]any)["ap"].(float64)
+	if spent != attackAP {
+		t.Fatalf("the attack spent %v AP, the menu said %v", spent, attackAP)
+	}
+	menu, isError = tool(t, served, "action_menu", map[string]any{"actor": actor, "loadout": loadout, "ap": 5 - spent})
+	if isError {
+		t.Fatalf("action_menu: %v", menu)
+	}
+	if full := entry(menu, "full_attack"); full["available"] != false || full["why"] != "ap" {
+		t.Fatalf("after the attack the full attack is out for ap: %v", full)
+	}
+	if held := menu.(map[string]any)["end_turn"].(map[string]any)["held"]; held != 5-spent {
+		t.Fatalf("end_turn.held is %v, want %v", held, 5-spent)
+	}
+}

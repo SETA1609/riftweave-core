@@ -1,0 +1,110 @@
+{
+  "$schema": "./command.schema.json",
+  "name": "action_menu",
+  "summary": "What an actor can do on its turn and what each costs: every action, attack, maneuver, stance, spell, and order it holds, with its AP, stamina, and mana, and why one is not available now.",
+  "documentation": "docs/core/actions.md",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "actor": {
+        "type": "object",
+        "properties": {
+          "attributes": { "$ref": "common.json#/definitions/attributes" },
+          "perks": {
+            "type": "array",
+            "description": "The actor's perks: a ref held at rank 1, or { perk, rank }. Their modifiers change costs; their unlocks give maneuvers and stances; a command block gives the order; a grant of can_circle_cut gives the circle cut.",
+            "items": {
+              "anyOf": [
+                { "$ref": "../../ruleset/schemas/schema.json#/definitions/featureRef" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "perk": { "$ref": "../../ruleset/schemas/schema.json#/definitions/featureRef" },
+                    "rank": { "type": "integer", "minimum": 1 }
+                  },
+                  "required": ["perk"],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "spells": {
+            "type": "array",
+            "items": { "$ref": "common.json#/definitions/ref" },
+            "description": "The known spells, as core:spell refs."
+          },
+          "flags": {
+            "type": "array",
+            "items": { "$ref": "common.json#/definitions/key" },
+            "description": "Flags from conditions (prone lets the actor stand up)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "loadout": {
+        "type": "object",
+        "properties": {
+          "main": { "$ref": "../../ruleset/schemas/schema.json#/definitions/mainHand" },
+          "off": { "$ref": "../../ruleset/schemas/schema.json#/definitions/offHand" },
+          "main_skill": { "$ref": "../../ruleset/schemas/schema.json#/definitions/skillRef" },
+          "off_skill": { "$ref": "../../ruleset/schemas/schema.json#/definitions/skillRef" },
+          "weapon_properties": {
+            "type": "array",
+            "items": { "$ref": "common.json#/definitions/key" },
+            "description": "The main-hand weapon's properties, which a maneuver may need."
+          }
+        },
+        "required": ["main", "off"],
+        "additionalProperties": false,
+        "description": "What the hands hold; the row of attack_sequences/core.json that covers it prices the attacks."
+      },
+      "ap": { "type": "integer", "minimum": 0, "description": "The AP left this turn." },
+      "stamina": { "type": "integer", "minimum": 0, "description": "The stamina left; without it no entry is out for stamina." },
+      "mana": { "type": "integer", "minimum": 0, "description": "The mana left; without it no spell is out for mana." },
+      "summons": { "type": "integer", "minimum": 0, "description": "The active summons; an order needs one. Default 0." },
+      "turn_start": { "type": "boolean", "description": "The actor's own turn has just started: a stance costs stances.rules.turn_start_ap, else mid_turn_ap." },
+      "modifiers": { "$ref": "common.json#/definitions/modifiers", "description": "Modifiers on top of the perks' own; an add on an entry's key changes its AP, never below 0." }
+    },
+    "additionalProperties": false,
+    "required": ["actor", "loadout", "ap"]
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "description": "Every entry the actor holds, by kind (action, attack, maneuver, stance, spell, order), then actions/core.json order, then key.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": { "type": "string" },
+            "kind": { "type": "string", "enum": ["action", "attack", "maneuver", "stance", "spell", "order"] },
+            "ap": { "type": "integer", "minimum": 0 },
+            "stamina": { "type": "integer", "minimum": 0, "description": "The AP times stamina_per_ap: the same entry in real time." },
+            "mana": { "type": "integer", "minimum": 0, "description": "A spell's mana from its effects." },
+            "attack": { "type": "integer", "description": "A maneuver's attack modifier." },
+            "available": { "type": "boolean" },
+            "why": {
+              "type": "string",
+              "enum": ["loadout", "condition", "no_summon", "ap", "mana", "stamina"],
+              "description": "Why the entry cannot be taken now: the first that applies, in this order. Only when available is false."
+            }
+          },
+          "required": ["key", "kind", "ap", "stamina", "available"],
+          "additionalProperties": false
+        }
+      },
+      "end_turn": {
+        "type": "object",
+        "properties": {
+          "held": { "type": "integer", "minimum": 0, "description": "The AP held if the turn ends now." },
+          "guard": { "type": "integer", "minimum": 0, "description": "The evasion that held AP gives until the next turn: held times pool.guard_per_ap." }
+        },
+        "required": ["held", "guard"],
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false,
+    "required": ["entries", "end_turn"]
+  }
+}
