@@ -1,8 +1,8 @@
 #### GD_S01_13_level-one-damage-and-cost Make level 1 mobs dangerous and price level 1 spells
 - Status: todo
 - Priority: high
-- Needs: QA_S01_07_driver-plays-the-rules, GD_S01_08_monster-level-one-pool, GD_S01_09_evasion-quarter-band, GD_S01_10_background-trained-skill
-- Modified: 2026-12-10
+- Needs: QA_S01_07_driver-plays-the-rules, GD_S01_08_monster-level-one-pool, GD_S01_09_evasion-quarter-band, GD_S01_10_background-trained-skill, GD_S01_15_flat-background-bonuses
+- Modified: 2026-12-11
 - Do: From the QA_S01_05 review ([docs/playtests/level-one-review.md](../../playtests/level-one-review.md)), on the numbers of the QA_S01_07 rerun.
   - **Damage against HP:** a level 1 character has 55 to 81 HP against a mob's 1d6, so it cannot lose, whatever the hit chance. In the review's simulation only damage near a fifth of the character's HP per hit lands in the band (45 HP against 2d6 + 2: 76 percent won, 15 lost). Owner's call between two levers, decided in this issue's PR: lower the `hp` row's `per_point` from 8 to 5 (END 7: 50 instead of 71; preferred in the review), or raise monster damage through the monsters' effects or a damage bonus by role. First take what QA_S01_07 found about `damage_force` on a monster's attack.
   - **Spell cost:** INT sets the skill pool, the magic skill's start, and MP (8 × INT); `fire_bolt` (8 damage) costs about 1 MP from about 80 [V 2026-12-10]. Lower `mp` `per_point` (8 → 4) or raise `spell_cost.magnitude_factor` (0.1 → about 0.4). INT keeps its part in the skill pool.

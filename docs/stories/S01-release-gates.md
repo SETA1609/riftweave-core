@@ -22,8 +22,11 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S01_10_background-trained-skill` | GD | Every background trains one fighting skill, and so does every monster | — | GD_S01_08_monster-level-one-pool |
 | `BE_S01_11_trained-skill-creation-command` | BE | Take the trained skill in the creation command (backend) | — | GD_S01_10_background-trained-skill |
 | `FE_S01_12_trained-skill-creation-step` | FE | Pick the trained skill on the background step (frontend) | — | BE_S01_11_trained-skill-creation-command |
-| `GD_S01_13_level-one-damage-and-cost` | GD | Make level 1 mobs dangerous and price level 1 spells | — | QA_S01_07_driver-plays-the-rules, GD_S01_08_monster-level-one-pool, GD_S01_09_evasion-quarter-band, GD_S01_10_background-trained-skill |
-| `QA_S01_14_level-one-agent-human-pass` | QA | Play the level 1 fight as an agent through MCP and as a person in the app | — | GD_S01_13_level-one-damage-and-cost, FE_S01_12_trained-skill-creation-step, FE_S08_16_action-menu-page, FE_S29_06_encounter-builder-page |
+| `GD_S01_13_level-one-damage-and-cost` | GD | Make level 1 mobs dangerous and price level 1 spells | — | QA_S01_07_driver-plays-the-rules, GD_S01_08_monster-level-one-pool, GD_S01_09_evasion-quarter-band, GD_S01_10_background-trained-skill, GD_S01_15_flat-background-bonuses |
+| `QA_S01_14_level-one-agent-human-pass` | QA | Play the level 1 fight as an agent through MCP and as a person in the app | — | GD_S01_13_level-one-damage-and-cost, GD_S01_16_weapon-backgrounds, FE_S08_16_action-menu-page, FE_S29_06_encounter-builder-page |
+| `GD_S01_15_flat-background-bonuses` | GD | Backgrounds give flat bonuses to at least three skills, with no trained-skill choice | — | — |
+| `GD_S01_16_weapon-backgrounds` | GD | A background for every weapon skill | — | GD_S01_15_flat-background-bonuses |
+| `PO_S01_17_file-flat-background-issues` | PO | Replace the trained skill with flat background bonuses and weapon backgrounds | — | — |
 
 **GitHub:** story [#259](https://github.com/SETA1609/riftweave-core/issues/259); tasks [`PO_S01_01_licensing-audit-tag-v1` #278](https://github.com/SETA1609/riftweave-core/issues/278), [`QA_S01_02_alpha-playtest-human-cli` #279](https://github.com/SETA1609/riftweave-core/issues/279), [`GD_S01_03_perk-throughput-veto` #280](https://github.com/SETA1609/riftweave-core/issues/280), [`GD_S01_04_skill-damage-pacing` #281](https://github.com/SETA1609/riftweave-core/issues/281).
 

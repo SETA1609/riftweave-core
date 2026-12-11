@@ -1,0 +1,13 @@
+#### PO_S01_17_file-flat-background-issues Replace the trained skill with flat background bonuses and weapon backgrounds
+- Status: review
+- Priority: high
+- Needs: —
+- Modified: 2026-12-11
+- Do: Owner decision, 2026-12-11: no trained-skill choice. A background gives flat bonuses to at least three skills; weapon variety comes from a background per weapon or a hybrid one.
+  - **Dropped:** `BE_S01_11_trained-skill-creation-command` (its PR #617 closed without merging) and `FE_S01_12_trained-skill-creation-step`, each with a one-line reason.
+  - **Filed:** `GD_S01_15_flat-background-bonuses` removes the trained skill from backgrounds, builds, and monsters, and requires three bonuses. `GD_S01_16_weapon-backgrounds` adds six hybrid backgrounds, so every weapon skill has one.
+  - **Repointed:** QA_S01_14 needs GD_S01_16 instead of FE_S01_12, and GD_S01_13 also needs GD_S01_15, since the bonus size changes level 1.
+- Keys: the two new issues; the two dropped ones
+- Files: ~9 (docs/issues/open/, docs/stories/S01-*.md, docs/decisions/, changes/)
+- See: docs/issues/done/GD_S01_10_background-trained-skill.md
+- Done when: the two issues are filed, BE_S01_11 and FE_S01_12 are dropped, and no open issue needs a dropped one.
