@@ -98,6 +98,15 @@
     }
   },
   {
+    "name": "take: who takes it on is needed",
+    "operation": "take",
+    "templates": [],
+    "template": "core:character_template/revenant",
+    "expect": {
+      "error": "take needs by: gm or player"
+    }
+  },
+  {
     "name": "remove: the template comes off",
     "operation": "remove",
     "templates": [

@@ -276,6 +276,38 @@ def with_templates(vector):
     return {**vector, "actor": {**vector["actor"], "attributes": attributes}, "modifiers": modifiers}
 
 
+TEMPLATE_TAKE, TEMPLATE_REMOVE = "take", "remove"
+TEMPLATE_BY_PLAYER = "player"
+HOW_GRANTED, HOW_OUTSIDE_RULES = "granted", "outside_rules"
+
+
+def run_character_template(vector):
+    """Take on or remove a character template (docs/core/templates.md#taking-one-on): the GM
+    grants one; a player takes one only outside the rules; one per slot holds either way."""
+    rows = {TEMPLATE_PREFIX + row["key"]: row for row in load_data("character_templates/core.json")["character_templates"]}
+    held = list(vector.get("templates", []))
+    ref = vector["template"]
+    refs = [entry["template"] for entry in held]
+    if vector["operation"] == TEMPLATE_REMOVE:
+        if ref not in refs:
+            return {"error": f"{ref} is not held"}
+        return {"templates": [entry for entry in held if entry["template"] != ref]}
+    if ref not in rows:
+        return {"error": f"{ref} is not a character template"}
+    if ref in refs:
+        return {"error": f"{ref} is already held"}
+    if "by" not in vector:
+        return {"error": "take needs by: gm or player"}
+    outside = vector.get("outside_rules", False)
+    if vector["by"] == TEMPLATE_BY_PLAYER and not outside:
+        return {"error": "a player cannot take a template by the rules: the GM grants it, or it is taken outside the rules"}
+    slot = rows[ref]["slot"]
+    for other in refs:
+        if other in rows and rows[other]["slot"] == slot:
+            return {"error": f"the {slot} slot is taken by {other}"}
+    return {"templates": held + [{"template": ref, "how": HOW_OUTSIDE_RULES if outside else HOW_GRANTED}]}
+
+
 def run_derived(vector):
     try:
         vector = with_templates(vector)
@@ -2691,6 +2723,7 @@ RUNNERS = {
     "attack_sequence": run_attack_sequence,
     "stance": run_stance,
     "action_menu": run_action_menu,
+    "character_template": run_character_template,
     "loot": run_loot,
     "hazard": run_hazard,
     "casting": run_casting,
