@@ -1,7 +1,6 @@
 // The app layout (docs/backend/app-layout.md): the home page, the tools page, and every route,
 // with the menus built from backend/contract/menu.json and the pending entries disabled.
 import { expect, test, type Page } from '@playwright/test';
-import { entry } from './helpers';
 
 const menu = (page: Page, name: string) => page.getByRole('navigation', { name });
 
@@ -84,7 +83,7 @@ test('character creation asks before leaving with changes no character was made 
 
 test('every tool route renders', async ({ page }) => {
   const screens: [string, string][] = [
-    ['character_creation', 'Discard draft'], ['quick_sheet', 'Compute stats'], ['skill_resolution', 'Resolve'], ['saved_games', 'Open file'],
+    ['character_creation', 'Discard draft'], ['quick_sheet', 'Compute stats'], ['skill_resolution', 'Roll d100'], ['saved_games', 'Open file'],
     ['attack', 'Resolve'], ['playthrough', 'Run the playthrough'], ['spell_creation', 'Load'],
   ];
   for (const [route, button] of screens) {
@@ -93,26 +92,24 @@ test('every tool route renders', async ({ page }) => {
   }
 });
 
-test('skill resolution resolves a check', async ({ page }) => {
+test('skill resolution resolves a check through rw-roll-target (FE_S22_04)', async ({ page }) => {
   await page.goto('/#/play/skill_resolution');
   await page.getByLabel('value', { exact: true }).fill('50');
-  await page.getByLabel('d100', { exact: true }).fill('33');
-  await page.getByRole('button', { name: 'Resolve' }).click();
-  const check = page.getByRole('region', { name: 'Check' });
-  await expect(entry(check, 'target')).toContainText('50');
-  await expect(entry(check, 'margin')).toContainText('17');
+  await page.getByLabel('physical roll').fill('33');
+  await page.getByRole('button', { name: 'Use this roll' }).click();
+  await expect(page.locator('[data-target]')).toHaveText('≤ 50%');
+  await expect(page.locator('[data-margin]')).toContainText('17');
+  await expect(page.locator('[data-tag]')).toHaveText('PASS');
 });
 
-test('roll for me rolls a d100 for the check, sent as its input (QA_S23_04)', async ({ page }) => {
+test('roll d100 rolls for the check and sends it as its input (QA_S23_04)', async ({ page }) => {
   await page.goto('/#/play/skill_resolution');
   await page.getByLabel('value', { exact: true }).fill('50');
-  await page.getByRole('button', { name: 'roll for me' }).click();
-  const rolled = Number(await page.getByLabel('d100', { exact: true }).inputValue());
+  await page.getByRole('button', { name: 'Roll d100' }).click();
+  const rolled = Number((await page.locator('[data-roll]').textContent())!.match(/\d+/)![0]);
   expect(rolled).toBeGreaterThanOrEqual(1);
   expect(rolled).toBeLessThanOrEqual(100);
-  await page.getByRole('button', { name: 'Resolve' }).click();
-  const check = page.getByRole('region', { name: 'Check' });
-  await expect(entry(check, 'target')).toContainText('50');
+  await expect(page.locator('[data-target]')).toHaveText('≤ 50%');
 });
 
 test('settings, modules, and network are kept in the settings file', async ({ page }) => {

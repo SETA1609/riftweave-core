@@ -3,11 +3,5 @@
   <rw-number-field [label]="'resolution.value' | t" [(value)]="value" />
   <rw-number-field [label]="'abbr.LCK' | t" [(value)]="luck" />
   <rw-number-field [label]="'resolution.modifier' | t" [(value)]="bonus" />
-  <rw-number-field [label]="'abbr.d100' | t" [min]="1" [max]="100" [(value)]="roll" />
-  <button type="button" class="btn btn-outline btn-sm" (click)="rollForMe()">{{ 'resolution.roll_for_me' | t }}</button>
-  <button type="button" class="btn btn-primary" (click)="resolve()">{{ 'resolution.resolve' | t }}</button>
-  <rw-alert [message]="error()" />
 </rw-card>
-@if (result(); as shown) {
-  <rw-card [title]="'resolution.check' | t"><rw-record [entries]="$any(shown)" /></rw-card>
-}
+<rw-card [title]="'resolution.check' | t"><rw-roll-target [request]="request()" /></rw-card>
