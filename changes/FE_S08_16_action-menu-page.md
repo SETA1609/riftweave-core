@@ -1,0 +1,2 @@
+### FE_S08_16_action-menu-page What a character can do on their turn, and what it costs: the action menu in the app (frontend)
+- Added: the action menu panel, `rw-action-menu`: the entries `action_menu` lists, by kind, with their AP and mana, the AP left as a bar, an entry that is not available disabled with its reason in words, and a pick that takes its AP off and asks the menu again. The encounter tracker shows it on a saved character's turn.
