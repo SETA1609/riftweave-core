@@ -1,5 +1,6 @@
 #### BE_S08_15_action-menu-command-cli What a character can do on their turn, and what it costs: the action menu command and the CLI screen (backend)
-- Status: review
+- Status: done
+- Merged: #618, 2026-12-11
 - Priority: medium
 - Needs: GD_S08_14_action-menu-rules, BE_S08_07_encounter-tracker-cli
 - Modified: 2026-11-23
