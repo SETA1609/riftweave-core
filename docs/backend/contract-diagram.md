@@ -7,7 +7,7 @@ Run `python ruleset/scripts/contract_diagram.py --write` after a contract change
 `test_contract_diagram.py` fails until the page matches. What the contract is:
 [README.md](README.md#commands) and [contract.md](../core/contract.md).
 
-34 commands. Each is a class diagram of its input and its result; a field whose type is
+35 commands. Each is a class diagram of its input and its result; a field whose type is
 a shared type of `common.json` links to it, and the shared types are drawn once, below.
 
 ## Shared types
@@ -22,6 +22,38 @@ classDiagram
         integer level
         skills skills
         object weapon
+    }
+    class ap_ledger_turn {
+        List~object~ actions
+        integer ap_end
+        integer ap_start
+        string id
+        integer round
+        enum verdict
+    }
+    class arena {
+        List~object~ combatants
+        integer draws
+        encounter encounter
+        List~ap_ledger_turn~ ledger
+        integer seed
+        object turn
+        enum winner
+    }
+    class arena_combatant {
+        integer agi
+        integer ap
+        object attacker
+        enum control
+        object damage
+        object defender
+        string dice
+        integer hp
+        string id
+        integer initiative
+        integer lck
+        object menu
+        enum side
     }
     class attributes {
     }
@@ -103,6 +135,7 @@ classDiagram
     }
     class session {
         stored_actor actor
+        arena arena
         object bestiary
         boolean dev
         encounter encounter
@@ -142,9 +175,12 @@ classDiagram
     }
     actor --> attributes : attributes
     actor --> skills : skills
+    arena --> ap_ledger_turn : ledger
+    arena --> encounter : encounter
     party_member --> character : character
     party_member --> stored_actor : actor
     party_member --> stored_actor : start
+    session --> arena : arena
     session --> encounter : encounter
     session --> party_member : party
     session --> session_step : log
@@ -260,6 +296,32 @@ classDiagram
     class ammunition_result {
         object recovered
     }
+```
+
+## arena
+
+Playtest a fight one turn at a time: pick menu entries, end the turn, and read every turn's AP in a ledger. Every roll comes from the seed, so a run replays.
+
+```mermaid
+classDiagram
+    class arena_input {
+        arena arena
+        List~arena_combatant~ combatants
+        string entry
+        enum operation
+        boolean pass
+        integer seed
+    }
+    class arena_result {
+        object action
+        arena arena
+        object current
+    }
+    class arena
+    class arena_combatant
+    arena_input --> arena : arena
+    arena_input --> arena_combatant : combatants
+    arena_result --> arena : arena
 ```
 
 ## attack_sequence

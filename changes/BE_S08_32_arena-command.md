@@ -1,0 +1,2 @@
+### BE_S08_32_arena-command An arena: one character against a monster, turn by turn, with every round's AP accounted for (backend)
+- Added: the `arena` command in Go and Python, through the agent CLI, HTTP, WebAssembly, MCP, and as a session step: a fight over `encounter`, `action_menu`, and `attack_sequence`, with every roll drawn from a seed so a run replays, an AP ledger per turn (`spent`, `held`, `passed`), and `auto` sides that play their own turns.

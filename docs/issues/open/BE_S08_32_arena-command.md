@@ -1,5 +1,5 @@
 #### BE_S08_32_arena-command An arena: one character against a monster, turn by turn, with every round's AP accounted for (backend)
-- Status: doing
+- Status: review
 - Priority: medium
 - Needs: BE_S08_15_action-menu-command-cli
 - Modified: 2026-12-11
