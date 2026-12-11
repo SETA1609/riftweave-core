@@ -854,7 +854,7 @@ describe('the bestiary (FE_S08_06)', () => {
       ['monster_sheet', { monster: { attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, level: 1 } }],
     ]);
     fixture.detectChanges();
-    expect(element.querySelector('rw-entity-card')!.textContent).toContain('hp');
+    expect(element.querySelector('[aria-label="Skeleton"]')!.textContent).toContain('hp');
     sent.length = 0;
     await page.open(page.entries()[1]);
     expect(sent).toEqual([]);

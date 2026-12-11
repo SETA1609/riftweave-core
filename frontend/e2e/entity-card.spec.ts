@@ -1,7 +1,7 @@
-// The expandable entity card (FE_S08_20, docs/backend/frontend.md): a saved character or a monster in
-// its list opens in place to its portrait and stats, one card at a time. A picked image becomes a
+// The expandable entity card (FE_S08_20, docs/backend/frontend.md): a saved character in the list
+// opens in place to its portrait and stats, one card at a time. A picked image becomes a
 // character's portrait, scaled to 256×256 WebP, and survives a reload, an export, and an import.
-// A monster's card shows only what the bestiary's view reveals.
+// The bestiary's stat block is a modal from the newer mockups (FE_S22_08), not this card.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -9,7 +9,7 @@ const fixture = '../ruleset/tests/fixtures/files/character-synced.riftweave.json
 /** A 2×2 red PNG: any image the browser decodes. */
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP4z8AARAwQCgAf7gP9i18U1AAAAABJRU5ErkJggg==', 'base64');
 
-/** The card of a character or a monster, by its name. */
+/** The card of a character, by its name. */
 function card(page: Page, name: string) {
   return page.locator('rw-entity-card').filter({ has: page.getByRole('button', { name, exact: true }) });
 }
@@ -40,6 +40,8 @@ test('a saved character opens in place with its stats, and one card is open at a
   await expect(mira.getByRole('heading', { name: 'Attributes' })).toBeVisible();
   await expect(mira.getByRole('heading', { name: 'Skills' })).toBeVisible();
   await expect(mira.locator('.pools')).toContainText('MP');
+  // The web app has no stamina pool (FE_S25_12).
+  await expect(mira.locator('.pools')).not.toContainText('SP');
 
   // Opening the copy, with the keyboard, closes the first.
   await copy.getByRole('button', { name: 'Mira Vell (copy)', exact: true }).focus();
@@ -77,23 +79,4 @@ test('a picked image becomes the portrait and survives a reload, an export, and 
   await expect(card(page, 'Mira Vell')).toHaveCount(0);
   await page.locator('.drop input[type=file]').setInputFiles({ name: 'mira.riftweave.json', mimeType: 'application/json', buffer: Buffer.from(exported) });
   await expect(card(page, 'Mira Vell').locator('img.thumb')).toHaveAttribute('src', /^data:image\/webp;base64,/);
-});
-
-test('a monster card in the bestiary shows only what the player view reveals', async ({ page }) => {
-  await page.goto('/#/play/bestiary');
-  const skeleton = card(page, 'Skeleton');
-  await page.locator('tbody tr[data-monster]').filter({ hasText: 'Skeleton' }).getByRole('button', { name: 'Skeleton', exact: true }).click();
-  await expect(skeleton.getByRole('button', { name: 'Skeleton', exact: true })).toHaveAttribute('aria-expanded', 'true');
-  await expect(skeleton.locator('.numbers')).toContainText('HP');
-  await expect(skeleton.getByRole('heading', { name: 'Attributes' })).toBeVisible();
-  await expect(skeleton.locator('.thumb svg')).toBeVisible();
-
-  // Marked seen, on a player's view with the box on: the name and size only, no numbers.
-  await page.locator('tbody tr[data-monster]').filter({ hasText: 'Skeleton' }).getByRole('button', { name: 'Mark seen: Skeleton' }).click();
-  await page.getByLabel('view as').selectOption('table');
-  await page.getByLabel('Players see only the monsters they know').check();
-  await page.locator('tbody tr[data-monster]').filter({ hasText: 'Skeleton' }).getByRole('button', { name: 'Skeleton', exact: true }).click();
-  await expect(skeleton.getByRole('button', { name: 'Skeleton', exact: true })).toHaveAttribute('aria-expanded', 'true');
-  await expect(skeleton.locator('.numbers')).toHaveCount(0);
-  await expect(skeleton.getByRole('heading', { name: 'Attributes' })).toHaveCount(0);
 });

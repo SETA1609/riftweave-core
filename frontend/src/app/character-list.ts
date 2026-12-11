@@ -92,7 +92,7 @@ export class CharacterList {
   }
 
   pools(saved: SavedCharacter): EntityNumber[] | null {
-    return numbersOf(this.derived().get(saved.character.id)?.result, ['hp', 'mp', 'sp']);
+    return numbersOf(this.derived().get(saved.character.id)?.result, ['hp', 'mp']);
   }
 
   attributes(saved: SavedCharacter): EntityNumber[] {
