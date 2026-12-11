@@ -48,3 +48,29 @@ test('with the box on, a player sees only what the GM marked, and a seen monster
   await expect(row(page, 'Bandit')).toBeVisible();
   await expect(row(page, 'Bandit').locator('.mark')).toHaveText('unknown');
 });
+
+test('a monster has a page: it opens from the list, loads by its URL, hides what the players do not know, and an unknown key is not found (FE_S08_21)', async ({ page }) => {
+  await page.goto('/#/play/bestiary');
+  await row(page, 'Skeleton').getByRole('button', { name: 'Skeleton', exact: true }).click();
+  await page.getByRole('link', { name: 'Open the page' }).click();
+  await expect(page).toHaveURL(/#\/play\/bestiary\/core\.skeleton$/);
+  await expect(page.getByRole('heading', { name: 'Skeleton', level: 2 })).toBeVisible();
+  await expect(entry(page.getByRole('region', { name: 'Sheet' }), 'hp')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page).toHaveURL(/#\/play\/bestiary$/);
+
+  // With the box on, the table sees only what the GM marked: the page names the monster and shows no sheet.
+  await page.goto('/#/settings');
+  await page.getByLabel('Players see only the monsters they know').check();
+  await page.goto('/#/play/bestiary/core.skeleton');
+  await page.getByLabel('viewer').selectOption('table');
+  await expect(page.getByRole('heading', { name: 'Skeleton', level: 2 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Sheet' })).toHaveCount(0);
+  await expect(page.getByText('The table has not been shown this monster')).toBeVisible();
+
+  await page.goto('/#/play/bestiary/core.no_such_monster');
+  await expect(page.getByText('Not found')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to the list' }).click();
+  await expect(page).toHaveURL(/#\/play\/bestiary$/);
+});
