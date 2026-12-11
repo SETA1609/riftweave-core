@@ -215,7 +215,7 @@ test('the spell editor loads fire_bolt, flags a broken ref as you type, and down
 test('switching the language changes the play and character screens without a reload (FE_S11_04)', async ({ page }) => {
   const screens: [string, string, string][] = [
     ['/#/play/quick_sheet', 'Compute stats', 'Werte berechnen'],
-    ['/#/play/skill_resolution', 'roll for me', 'für mich würfeln'],
+    ['/#/play/skill_resolution', 'Roll d100', 'W100 würfeln'],
     ['/#/play/attack', 'Defender', 'Verteidiger'],
     ['/#/play/saved_games', 'Download a backup to keep a game safe', 'Lade eine Sicherung herunter'],
     ['/#/characters', 'Import a character file', 'Charakterdatei importieren'],
