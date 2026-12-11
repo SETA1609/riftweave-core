@@ -1,0 +1,15 @@
+#### BE_S08_32_arena-command An arena: one character against a monster, turn by turn, with every round's AP accounted for (backend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S08_15_action-menu-command-cli
+- Modified: 2026-12-11
+- Do: Owner request, 2026-12-11: a place to playtest combat one turn at a time, outside a campaign. The arena is a session over the encounter tracker's steps (`BE_S08_07`), the action menu (`BE_S08_15`), and the commands that already resolve a turn (`attack_sequence`, `casting`, `actions`); it adds no rule.
+  - **Start:** a stored actor (or a saved character) against one or more monsters by key with counts, and a seed. The initiative order and each side's first-turn pool come from `encounter_start` (`docs/core/actions.md#pool`).
+  - **A turn:** the actor on turn picks entries from its action menu; each pick runs the command that resolves it and spends its AP. The turn ends with `turn_end`.
+  - **The monster's turn:** `control: manual` (the driver picks for it, as for the character) or `control: auto` [A]: it spends its full AP on its own attacks by a fixed order (the first entry of its attack list it can afford), its rolls from the seed, so a run replays. Whether monsters need a written turn rule is a GD question; the decision records it [U].
+  - **The AP ledger:** each turn records the AP the actor had at its start, every action with its AP cost, and the AP left at its end, with a verdict: `spent` (no AP left, or less than the cheapest available entry costs), `held` (AP held by a rule, S19), or `unspent` (an affordable entry was left). `turn_end` with an affordable entry left needs `pass: true` and records the verdict `passed`, so a playtest sees it.
+  - **The end:** one side at 0 HP ends the fight; the result gives the winner, the rounds, and each round's ledger.
+- Keys: `arena` (command), `arena_start`, `arena_turn_end`, the `ap_ledger` shape and its verdicts (`spent`, `held`, `passed`, `unspent`)
+- Files: ~12 (backend/contract/arena.json, common.json, backend/internal/arena/arena.go, arena_test.go, backend/core/core.go, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/arena.json, docs/backend/sessions.md, the contract diagram, frontend/src/api/openapi.d.ts, docs/decisions/BE_S08_32_arena-command.md, changes/BE_S08_32_arena-command.md)
+- See: docs/core/actions.md, docs/core/combat.md#attacks-by-loadout, backend/contract/encounter.json, backend/contract/attack_sequence.json, docs/issues/done/BE_S08_07_encounter-tracker-cli.md, docs/issues/open/BE_S08_15_action-menu-command-cli.md
+- Done when: vectors run a level 1 fencer against a bandit to the end with a fixed seed, every round's ledger `spent` on both sides, and a turn ended early with `pass: true` recorded as `passed`, the same in Python and Go through every transport; a run replays byte for byte.
