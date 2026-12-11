@@ -1,0 +1,13 @@
+#### BE_S08_33_arena-mcp-tools Fight in the arena from MCP: held arena tools and the AP audit (backend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S08_32_arena-command
+- Modified: 2026-12-11
+- Do: Owner request, 2026-12-11: an agent fights in the arena turn by turn and checks the AP each round. The `arena` command gets its generated tool like every command (`docs/backend/mcp.md#tools`); this adds held tools, as the session tools do, so the agent passes nothing it already gave.
+  - **Held tools:** `arena_start` (actor, monsters, seed, `control`), `arena_menu` (the action menu of the actor on turn, with the AP left), `arena_act` (one menu entry and its targets; the result and the new AP left), `arena_end_turn` (optional `pass`), and `arena_state` (HP, SP, mana, conditions, round, whose turn).
+  - **`arena_audit`:** the AP ledger of every round so far, and `ok: false` with the round, the actor, and the affordable entries left when a turn's verdict is `unspent`. An agent calls it after every round.
+  - **Save and replay:** an arena saves and replays through `session_save` and `session_replay`, unchanged.
+- Keys: the `arena_*` MCP tools, `arena_audit`
+- Files: ~7 (backend/internal/mcp/arena.go, arena_test.go, backend/internal/mcp/server.go, docs/backend/mcp.md, docs/backend/sessions.md, docs/decisions/BE_S08_33_arena-mcp-tools.md, changes/BE_S08_33_arena-mcp-tools.md)
+- See: docs/backend/mcp.md, docs/issues/open/BE_S08_32_arena-command.md
+- Done when: an MCP test fights a fight to the end through the held tools, `arena_audit` is `ok` after every round, and a turn ended with AP left and an affordable entry, without `pass`, is refused; the saved session replays.
