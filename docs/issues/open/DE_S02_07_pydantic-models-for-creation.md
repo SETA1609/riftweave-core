@@ -1,0 +1,13 @@
+#### DE_S02_07_pydantic-models-for-creation Typed models for the creation command in Python
+- Status: todo
+- Priority: low
+- Needs: DE_S02_06_pydantic-models-in-python
+- Modified: 2026-12-11
+- Do: Second module of the pydantic models in the Python scripts; DE_S02_06's decision names the order, one command per issue: `creation`, then `build`, then `progression`.
+  - **Today** [V 2026-12-11, `ruleset/scripts/contract_models.py` has `COMMANDS = ("derived",)`]: `creation_reference.py` reads a draft with `.get` and defaults, so a misspelled draft step (`tag_skill` for `tag_skills`) reads as an absent step instead of failing, while the Go core refuses an unknown field.
+  - **What changes** [A]: `creation` joins `COMMANDS`; `--write` generates `ruleset/scripts/models/creation.py` from `backend/contract/creation.json`, with `creation_draft` and the stored actor reached through `common.json`; `run_vector` checks a creation vector's input strictly, as it does for `derived`. Models check shape, not rules: `creation_reference.py` keeps every rule.
+  - **Kept:** the creation vectors pass unchanged. A vector a model refuses is a vector or schema bug, fixed only when it is clearly one and recorded in the decision; otherwise the issue stops and says why.
+- Keys: `creation` in `COMMANDS`; `ruleset/scripts/models/creation.py`
+- Files: ~6 (ruleset/scripts/contract_models.py, ruleset/scripts/models/creation.py, ruleset/scripts/test_contract_models.py, docs/theory/json-schema.md, docs/decisions/DE_S02_07_pydantic-models-for-creation.md, changes/DE_S02_07_pydantic-models-for-creation.md)
+- See: backend/contract/creation.json, ruleset/scripts/creation_reference.py, docs/backend/creation.md, docs/decisions/DE_S02_06_pydantic-models-in-python.md
+- Done when: `creation` is a generated command, the Python reference refuses a creation input with an unknown field or a wrong type, every creation vector passes unchanged and its result fits the result model, and the decision records any schema or vector fix.

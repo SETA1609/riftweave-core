@@ -16,6 +16,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `DE_S02_04_descriptions-without-numbers` | DE | Third normal form: a description does not restate its numbers | M5-75 | DE_S02_02_second-normal-form |
 | `DE_S02_05_spell-mana-computed` | DE | Third normal form: a spell's mana is computed, and every reader shows the number | | BE_S08_10_compendium-catalog-cli |
 | `DE_S02_06_pydantic-models-in-python` | DE | Typed models in the Python scripts with pydantic | — | — |
+| `DE_S02_07_pydantic-models-for-creation` | DE | Typed models for the creation command in Python | — | DE_S02_06_pydantic-models-in-python |
 
 **GitHub:** story [#260](https://github.com/SETA1609/riftweave-core/issues/260); tasks [`DE_S02_01_one-property-casing` #282](https://github.com/SETA1609/riftweave-core/issues/282), [`DE_S02_02_second-normal-form` #283](https://github.com/SETA1609/riftweave-core/issues/283), [`DE_S02_03_monster-hp-computed` #284](https://github.com/SETA1609/riftweave-core/issues/284), [`DE_S02_04_descriptions-without-numbers` #285](https://github.com/SETA1609/riftweave-core/issues/285).
 
