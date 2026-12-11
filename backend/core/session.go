@@ -238,14 +238,15 @@ type sessionAdapter struct {
 // sessionAdapters is the one table of what each command reads from and writes to the actor
 // (docs/backend/sessions.md). Adding a command to sessions is one entry here.
 var sessionAdapters = map[string]sessionAdapter{
-	"derived":     {fill: fillDerived},
-	"combat":      {fill: fillCombat, write: writeCombat},
-	"rest":        {fill: fillRest, write: writeRest},
-	"casting":     {fill: fillCasting, write: writeCasting},
-	"progression": {fill: fillProgression, write: writeProgression},
-	"consume":     {fill: fillConsume, write: writeConsume},
-	"conditions":  {fill: fillConditions, write: writeConditions},
-	"spellcraft":  {fill: fillSpellcraft, write: writeSpellcraft},
+	"derived":            {fill: fillDerived},
+	"combat":             {fill: fillCombat, write: writeCombat},
+	"rest":               {fill: fillRest, write: writeRest},
+	"casting":            {fill: fillCasting, write: writeCasting},
+	"progression":        {fill: fillProgression, write: writeProgression},
+	"consume":            {fill: fillConsume, write: writeConsume},
+	"conditions":         {fill: fillConditions, write: writeConditions},
+	"spellcraft":         {fill: fillSpellcraft, write: writeSpellcraft},
+	"character_template": {fill: fillTemplates, write: writeTemplates},
 }
 
 func fillDerived(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
@@ -589,6 +590,28 @@ func writeConditions(actor *stored.Actor, _ *SessionStep, _, result map[string]a
 	actor.Flags = []string{}
 	for _, flag := range flags {
 		actor.Flags = append(actor.Flags, flag.(string))
+	}
+}
+
+// fillTemplates gives character_template the templates the actor holds (BE_S20_08).
+func fillTemplates(_ *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
+	var held []stored.HeldTemplate = actor.Templates
+	if held == nil {
+		held = []stored.HeldTemplate{}
+	}
+	setDefault(input, "templates", encodedValue(held))
+	return nil
+}
+
+// writeTemplates keeps the templates held after a take or a remove; none leaves the field out.
+func writeTemplates(actor *stored.Actor, _ *SessionStep, _, result map[string]any) {
+	listed, _ := result["templates"].([]any)
+	actor.Templates = nil
+	for _, raw := range listed {
+		entry, _ := raw.(map[string]any)
+		template, _ := entry["template"].(string)
+		how, _ := entry["how"].(string)
+		actor.Templates = append(actor.Templates, stored.HeldTemplate{Template: template, How: how})
 	}
 }
 
