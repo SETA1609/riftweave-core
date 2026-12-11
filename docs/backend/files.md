@@ -215,3 +215,33 @@ riftweave characters unselect                                clear it: {profile:
 reason. Over MCP the same are `profile_get`, `profile_select`, and `profile_clear`
 ([mcp.md](mcp.md#tools)).
 
+## The monster list
+
+A GM's own monsters (BE_S20_03), one written row per key, in `monsters/` beside the settings
+file. A row is a monster as `monsters/core.json` writes one: a `key`, a `base` (a creature type or
+a core monster), and `overrides` ([actor-sheet.md](../core/actor-sheet.md#a-custom-monster)).
+
+- **Checked before it is kept:** the core composes the row through its base and templates and
+  checks it as `print` and `bestiary` do (`core.CustomMonster`): every reference, the schema, the
+  maximum level, and the skill cap. A row with problems is refused with all of them and nothing is
+  saved. No player limit applies: no point-buy, no attribute cap, perks at any rank.
+- **Every save shows the stat block:** the row as written, `composed`, and `sheet`, the
+  `monster_sheet` result with evasion and each attack's skill read, as the printed block shows them.
+- **Starting one:** from a creature type (a blank humanoid by default) or a core monster, with
+  its label from the key; one from a core monster starts at that monster's level.
+- **Files:** a monster exports as a `monster` file (the envelope above) and imports on another
+  device; a file that names a module this device does not load is refused. [A] A balance note for
+  a monster outside its role's band waits for `GD_S20_11_monster-balance-guideline`.
+
+```
+riftweave monster new <key> [--from core:creature_type/<key> | core:monster/<key>]
+riftweave monster edit [file]          a row from the file or stdin, checked and saved: {monster, composed, sheet}
+riftweave monster show <key>           the saved row checked again
+riftweave monster list                 [{key, label, level, role}], or a key's problem
+riftweave monster export <key> [file]  the monster file
+riftweave monster import <file>        save the file's monster
+```
+
+A refused row exits 1 with `{error, problems}` on stderr. Over MCP the same are `monster_new`,
+`monster_save`, `monster_list`, `monster_export`, and `monster_import` ([mcp.md](mcp.md#tools)).
+

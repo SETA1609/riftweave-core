@@ -125,11 +125,13 @@ func (library Library) New(key, from string) (Checked, error) {
 	}
 	type overrides struct {
 		Label       string `json:"label"`
-		Description string `json:"description"`
+		Description string `json:"description,omitempty"`
 		Level       *int64 `json:"level,omitempty"`
 	}
-	var start overrides = overrides{Label: strings.Join(words, " "), Description: newDescription}
-	if strings.HasPrefix(from, monsterPrefix) {
+	var start overrides = overrides{Label: strings.Join(words, " ")}
+	if strings.HasPrefix(from, creatureTypePrefix) {
+		start.Description = newDescription
+	} else {
 		// A monster derived from a core monster states its level; it starts at the core one's.
 		if start.Level, err = library.coreLevel(from); err != nil {
 			return Checked{}, err

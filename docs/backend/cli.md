@@ -62,6 +62,8 @@ checks one before it applies and prints `{kind, data, warnings}` ([files.md](fil
 character list and a session's party ([files.md](files.md#the-character-list), BE_S07_03).
 `riftweave characters <select | current | unselect>` is the profile, the current character a
 `session` start with no actor begins from ([files.md](files.md#the-profile), BE_S25_04).
+`riftweave monster <new | edit | show | list | export | import>` is the GM's own monsters, each
+saved with its stat block ([files.md](files.md#the-monster-list), BE_S20_03).
 
 ## Human mode
 
