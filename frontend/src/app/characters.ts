@@ -31,6 +31,13 @@ export interface CharacterSync {
   revision: number;
   changed_by: Author;
   changed_at: string;
+  portrait?: Portrait;
+}
+
+/** A character's picture (common.json#/definitions/character, BE_S08_19): at most 256 KiB, in base64. */
+export interface Portrait {
+  media_type: 'image/webp' | 'image/png' | 'image/jpeg';
+  data: string;
 }
 
 /** One saved character: its sync fields, its stored actor, and the rules and modules it was saved with. */
@@ -186,7 +193,7 @@ type SyncState = (typeof SYNC)[keyof typeof SYNC];
 
 /** Whether two sides hold the same character: the same name and actor. Who and when are not content. */
 function sameContent(left: SavedCharacter, right: SavedCharacter): boolean {
-  return left.character.name === right.character.name && encodeFile(makeFile(CHARACTER, left.data, '')) === encodeFile(makeFile(CHARACTER, right.data, ''));
+  return left.character.name === right.character.name && left.character.portrait?.data === right.character.portrait?.data && encodeFile(makeFile(CHARACTER, left.data, '')) === encodeFile(makeFile(CHARACTER, right.data, ''));
 }
 
 function request<T>(call: IDBRequest<T>): Promise<T> {
@@ -466,6 +473,15 @@ export class Characters {
     await this.load();
     const saved = this.find(id);
     const character: CharacterSync = { id: crypto.randomUUID(), name: `${saved.character.name} (copy)`, revision: 1, changed_by: changedBy, changed_at: this.now() };
+    await this.put({ ...saved, character });
+    return character;
+  }
+
+  /** Set or replace a character's portrait (FE_S08_20): a change, so the revision goes up. */
+  async setPortrait(id: string, portrait: Portrait, changedBy: Author = AUTHOR.Player): Promise<CharacterSync> {
+    await this.load();
+    const saved = this.find(id);
+    const character: CharacterSync = { ...saved.character, portrait, revision: saved.character.revision + 1, changed_by: changedBy, changed_at: this.now() };
     await this.put({ ...saved, character });
     return character;
   }

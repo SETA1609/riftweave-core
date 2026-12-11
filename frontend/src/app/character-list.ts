@@ -1,10 +1,13 @@
 // The character list (FE_S07_04, docs/backend/files.md#the-character-list): the characters saved in
 // this browser with who changed them last, and the hand-off between a player and the GM as files.
 // An import follows the sync rule; a lower revision is refused and a diverged one asks, in the page.
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { DatePipe } from '@angular/common';
 import { AUTHOR, Characters, OUTCOME, SIDE, type ImportReport, type SavedCharacter, type Side } from './characters';
-import { API } from './api';
+import { API, type Api } from './api';
+import { portraitFrom, portraitSource } from './portrait';
+import { EntityCard, type EntityNumber } from './ui/entity-card';
 import { PRINT_STATE, download, printPage, sheetPrint, type PrintState } from './files';
 import { I18n, type Said } from './i18n';
 import { TranslatePipe } from './translate-pipe';
@@ -19,8 +22,19 @@ function asIs(text: string): Said {
   return { key: 'characters.as_is', values: { text } };
 }
 
+type Derived = Awaited<ReturnType<Api['derived']>>;
+
+/** The attributes in the sheet's order, and how many skills a card shows. */
+const ATTRIBUTES = ['str', 'per', 'end', 'int', 'wil', 'agi', 'cha', 'lck'] as const;
+const SHOWN_SKILLS = 6;
+
+/** The numbers of a derived result under their abbreviations. */
+function numbersOf(derived: Derived | undefined, fields: readonly (keyof Derived)[]): EntityNumber[] | null {
+  return derived ? fields.map((field) => ({ label: `abbr.${field}`, value: derived[field] as number })) : null;
+}
+
 @Component({
-  imports: [DatePipe, Alert, Card, TranslatePipe],
+  imports: [DatePipe, Alert, Card, EntityCard, TranslatePipe],
   selector: 'rw-character-list',
   styleUrl: './character-list.css',
   templateUrl: './character-list.html',
@@ -39,10 +53,68 @@ export class CharacterList {
   readonly notes = signal('');
   /** A diverged import waiting for the person to keep one side, and the file it came from. */
   readonly diverged = signal<{ report: ImportReport; text: string } | null>(null);
+  /** The one card open (FE_S08_20), by the character's id. */
+  readonly opened = signal<string | null>(null);
+  /** Each character's derived stats from the core, at the revision they were worked out for. */
+  readonly derived = signal<ReadonlyMap<string, { revision: number; result: Derived }>>(new Map());
+  readonly silhouette = faUser;
 
   constructor() {
     inject(I18n).register('characters', { en, de, es });
     void this.characters.load().catch((failure: unknown) => this.error.set(asIs(String(failure))));
+    effect(() => {
+      for (const saved of this.characters.list()) {
+        if (this.derived().get(saved.character.id)?.revision !== saved.character.revision) void this.derive(saved);
+      }
+    });
+  }
+
+  private async derive(saved: SavedCharacter): Promise<void> {
+    const { id, revision } = saved.character;
+    try {
+      const result = await this.api.derived({ attributes: saved.data.attributes, level: saved.data.level } as never);
+      this.derived.update((known) => new Map(known).set(id, { revision, result }));
+    } catch (failure) {
+      this.error.set(asIs(failure instanceof Error ? failure.message : String(failure)));
+    }
+  }
+
+  toggle(id: string): void {
+    this.opened.update((open) => (open === id ? null : id));
+  }
+
+  portrait(saved: SavedCharacter): string | null {
+    return portraitSource(saved.character.portrait);
+  }
+
+  numbers(saved: SavedCharacter): EntityNumber[] | null {
+    return numbersOf(this.derived().get(saved.character.id)?.result, ['hp', 'ap', 'initiative']);
+  }
+
+  pools(saved: SavedCharacter): EntityNumber[] | null {
+    return numbersOf(this.derived().get(saved.character.id)?.result, ['hp', 'mp']);
+  }
+
+  attributes(saved: SavedCharacter): EntityNumber[] {
+    const values = saved.data.attributes as Record<string, number>;
+    return ATTRIBUTES.filter((key) => key in values).map((key) => ({ label: `abbr.${key}`, value: values[key] }));
+  }
+
+  /** The tag skills first, then the highest. */
+  skills(saved: SavedCharacter): EntityNumber[] {
+    const tagged = new Set<string>((saved.data.tags as string[] | undefined) ?? []);
+    return Object.entries((saved.data.skills as Record<string, number> | undefined) ?? {})
+      .sort(([a, x], [b, y]) => Number(tagged.has(b)) - Number(tagged.has(a)) || y - x || a.localeCompare(b))
+      .slice(0, SHOWN_SKILLS)
+      .map(([key, value]) => ({ label: key.replaceAll('_', ' '), value }));
+  }
+
+  /** A picked image becomes the character's portrait, scaled to 256×256 WebP before it is stored. */
+  async pickPortrait(saved: SavedCharacter, event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) await this.run(async () => void (await this.characters.setPortrait(saved.character.id, await portraitFrom(file))), file.name);
   }
 
   level(saved: SavedCharacter): number {

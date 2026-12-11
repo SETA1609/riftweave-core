@@ -3,26 +3,37 @@
   @if (characters.list().length === 0) {
     <p>{{ 'characters.none' | t }}</p>
   } @else {
-    <table class="table">
-      <thead><tr><th>{{ 'characters.name' | t }}</th><th>{{ 'characters.level' | t }}</th><th>{{ 'characters.revision' | t }}</th><th>{{ 'characters.last_change' | t }}</th><th></th></tr></thead>
-      <tbody>
-        @for (saved of characters.list(); track saved.character.id) {
-          <tr>
-            <td>{{ saved.character.name }}</td>
-            <td>{{ level(saved) }}</td>
-            <td>{{ 'characters.revision_n' | t: { revision: saved.character.revision } }}</td>
-            <td>{{ (saved.character.changed_by === author.Gm ? 'characters.changed_by_gm' : 'characters.changed_by_player') | t: { when: (saved.character.changed_at | date: 'medium') ?? '' } }}</td>
-            <td class="actions">
-              <button type="button" class="btn btn-outline btn-sm" (click)="exportFile(saved)">{{ 'characters.export' | t }}</button>
-              <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Current)">{{ 'characters.print' | t }}</button>
-              <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Fresh)">{{ 'characters.print_fresh' | t }}</button>
-              <button type="button" class="btn btn-outline btn-sm" (click)="duplicate(saved)">{{ 'characters.duplicate' | t }}</button>
-              <button type="button" class="btn btn-outline btn-sm" (click)="remove(saved)">{{ 'characters.delete' | t }}</button>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <ul class="entities">
+      @for (saved of characters.list(); track saved.character.id) {
+        <li>
+          <rw-entity-card
+            [name]="saved.character.name"
+            [level]="level(saved)"
+            [portrait]="portrait(saved)"
+            [icon]="silhouette"
+            [numbers]="numbers(saved)"
+            [pools]="pools(saved)"
+            [attributes]="attributes(saved)"
+            [skills]="skills(saved)"
+            [open]="opened() === saved.character.id"
+            (toggled)="toggle(saved.character.id)"
+          >
+            <div meta>
+              <span class="revision">{{ 'characters.revision_n' | t: { revision: saved.character.revision } }}</span>
+              <span class="changed">{{ (saved.character.changed_by === author.Gm ? 'characters.changed_by_gm' : 'characters.changed_by_player') | t: { when: (saved.character.changed_at | date: 'medium') ?? '' } }}</span>
+              <span class="actions">
+                <button type="button" class="btn btn-outline btn-sm" (click)="exportFile(saved)">{{ 'characters.export' | t }}</button>
+                <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Current)">{{ 'characters.print' | t }}</button>
+                <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Fresh)">{{ 'characters.print_fresh' | t }}</button>
+                <button type="button" class="btn btn-outline btn-sm" (click)="duplicate(saved)">{{ 'characters.duplicate' | t }}</button>
+                <button type="button" class="btn btn-outline btn-sm" (click)="remove(saved)">{{ 'characters.delete' | t }}</button>
+              </span>
+            </div>
+            <label class="btn btn-outline btn-sm pick">{{ 'characters.set_portrait' | t }} <input type="file" accept="image/*" (change)="pickPortrait(saved, $event)" /></label>
+          </rw-entity-card>
+        </li>
+      }
+    </ul>
   }
   <div class="drop">
     <label class="btn btn-primary">{{ 'characters.import' | t }} <input type="file" accept=".json,application/json" (change)="pick($event)" /></label>

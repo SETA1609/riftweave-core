@@ -1,0 +1,8 @@
+{
+  "level": "nivel {{level}}",
+  "pools": "Reservas",
+  "attributes": "Atributos",
+  "skills": "Habilidades",
+  "tags": "Rasgos",
+  "portrait_of": "Retrato de {{name}}"
+}

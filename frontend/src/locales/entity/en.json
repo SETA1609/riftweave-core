@@ -1,0 +1,8 @@
+{
+  "level": "level {{level}}",
+  "pools": "Pools",
+  "attributes": "Attributes",
+  "skills": "Skills",
+  "tags": "Tags",
+  "portrait_of": "Portrait of {{name}}"
+}

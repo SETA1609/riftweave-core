@@ -121,7 +121,9 @@ the file between a GM and a player:
   revision; at the same revision, a different portrait is `diverged`, as a different name or
   actor is. A duplicate keeps it. [V 2026-11-29, `go test ./cmd/riftweave`]
 - Monsters have none in core: the ruleset ships no art, so a monster shows an icon for its
-  creature type (FE_S08_20).
+  creature type (FE_S22_08).
+- In the browser a player picks any image on the character's card; it is cropped to its centre
+  and scaled to 256×256 WebP before it is stored (`frontend/src/app/portrait.ts`, FE_S08_20).
 
 ### The sync rule
 
