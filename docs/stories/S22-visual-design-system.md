@@ -25,5 +25,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S22_13_items-phase-behind-the-module` | FE | The item lookup shows the phase only with the wuxing module on | — | FE_S22_11_wuxing-words-in-the-module, FE_S08_04_item-lookup-page |
 | `PO_S22_11_equal-size-choice-cards` | PO | Add the creation flow's cards to the equal-size panels issue | — | — |
 | `PO_S22_12_file-wuxing-words-in-the-module` | PO | File the wuxing words issue | — | — |
+| `PO_S22_14_newer-mockup-replaces-older` | PO | A newer mockup replaces the older one of the same screen; the bestiary's stat block becomes a modal | — | — |
 
 **Done when:** every issue above is done; the app renders in the guide's look in dark and light mode with the network off; the sheet, spell editor, and bestiary follow their mockups' layout at 1280px and 375px; the sheet and a monster print on one A4 page each.

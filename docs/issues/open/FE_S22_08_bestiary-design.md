@@ -2,14 +2,14 @@
 - Status: todo
 - Priority: low
 - Needs: FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters
-- Modified: 2026-12-10
-- Do: Restyle the bestiary of FE_S08_06 as in the bestiary mockup, with no change to what the GM reveals to players:
-  - **Left:** search, role and phase filters, and the roster as compact cards (name, level, HP, AP, initiative).
-  - **Right, the stat block:** name and tags, HP as `rw-resource-meter` with quick steps, AP, attributes with their targets, defenses, phase affinities as `rw-phase-badge`, then attacks (each with its AP cost, damage, target, and a roll through `rw-roll-target`), reactions, and traits.
+- Modified: 2026-12-11
+- Do: Restyle the bestiary of FE_S08_06 as in the bestiary mockups of 2026-12-10, with no change to what the GM reveals to players. The older side-by-side mockup is gone (PO_S22_14):
+  - **The roster, a table** (`bestiary-directory-desktop.html` and `-mobile.html`): name, level, creature type, HP, the monster's role, and an action; a search, role and phase filters, and a **Create monster** button to the monster creator (FE_S20_04). At 375px the table becomes one row per monster, as the mobile mockup lays it out.
+  - **A row opens the stat block in a modal** at every width (`monster-overview-desktop.html` and `-mobile.html`; owner, 2026-12-11): a native `<dialog>` opened with `showModal()`, so focus stays inside, Escape closes it, and focus returns to the row. It shows the name and tags, HP as `rw-resource-meter`, AP, the attributes with their d100 targets, the phase affinities as `rw-phase-badge`, then the attacks (each with its AP cost, damage, and target, and a roll through `rw-roll-target`), reactions, and traits; and the buttons **Export JSON**, **Add to encounter** (the encounter tracker), and **Open the monster page** (FE_S08_21; hidden until that page exists). The body can reuse `rw-entity-card`'s (FE_S08_20).
   - **Module blocks:** the phase filter and the phase affinities show only with `wuxing` enabled (`*rwIfModule`, docs/design/README.md#module-blocks).
-  - A field the GM has not revealed stays hidden on a player's screen, as FE_S08_06 decides.
-  - **Newer mockups, 2026-12-10** (owner): `bestiary-directory-desktop.html` and `-mobile.html` show the roster as a **table** (name, tier, type, HP, defenses, an action), with a search and tier filter buttons and a **Create monster** button to the monster creator (FE_S20_04); a row opens the stat block in a **modal** (`monster-overview-desktop.html` and `-mobile.html`): the pools, the d100 targets, the attacks and traits, and **Export JSON**, **Add to encounter** (the encounter tracker), and **Open the monster page** (FE_S08_21). They replace the side-by-side layout above where the two differ [A]; which one the 1280px screen uses is decided in the spec step [U]. Their words (VIT, Guard, Threat Rating, Rift Save, the tiers Minion, Elite, Apex Boss) are invented: the page shows the core's (HP, DR, level, the monster's role, its saves), as the design README says.
-- Keys: locale keys for the new labels in en, de, and es
-- Files: ~8 (frontend/src/app/bestiary/*.ts, .html, .css, .md, frontend/src/locales/en.json, de.json, es.json, frontend/e2e/bestiary.spec.ts)
-- See: docs/design/mockups/bestiary.png, docs/design/mockups/bestiary-directory-desktop.html, docs/design/mockups/monster-overview-desktop.html
-- Done when: the bestiary shows the roster and the stat block side by side at 1280px and stacked at 375px; an attack rolls through the core; the bestiary specs pass unchanged.
+  - **What is revealed:** a field the GM has not revealed stays hidden on a player's screen, in the table and in the modal, as FE_S08_06 decides; the modal shows only what the bestiary's `view` returns.
+  - **The core's words:** the mockups' VIT, Guard, Threat Rating, Rift Save, and the tiers Minion, Elite, and Apex Boss are invented; the page shows the core's (HP, level, the monster's role, its saves). The web app shows no stamina (FE_S25_12).
+- Keys: the stat block modal; locale keys for the new labels in en, de, and es
+- Files: ~12 (frontend/src/app/bestiary/*.ts, .html, .css, .md, the stat block modal's .ts, .html, .css, .md, frontend/src/locales/en.json, de.json, es.json, frontend/e2e/bestiary.spec.ts)
+- See: docs/design/mockups/bestiary-directory-desktop.html, docs/design/mockups/bestiary-directory-mobile.html, docs/design/mockups/monster-overview-desktop.html, docs/design/mockups/monster-overview-mobile.html, docs/design/README.md
+- Done when: at 1280px and at 375px the bestiary is the table with its filters, and a row opens the stat block in a modal that keeps focus, closes on Escape, and returns focus to the row; on a player's view the table and the modal hide what is not revealed; an attack rolls through the core; Add to encounter puts the monster in the tracker; the Vitest and Playwright specs pass over both transports.
