@@ -5,8 +5,13 @@ import { expect, test, type Page } from '@playwright/test';
 
 const fixture = '../ruleset/tests/fixtures/files/character-synced.riftweave.json';
 
+/** A saved character's card, by its name. */
+function character(page: Page, name: RegExp) {
+  return page.locator('rw-entity-card').filter({ hasText: name });
+}
+
 async function importText(page: Page, name: string, text: string): Promise<void> {
-  await page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
+  await page.locator('.drop input[type=file]').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
 }
 
 /** The fixture with its sync fields changed. */
@@ -21,8 +26,8 @@ test('the character list imports, exports, and follows the sync rule (FE_S07_04)
   await page.getByRole('navigation', { name: 'Riftweave' }).getByRole('link', { name: 'Characters' }).click();
   await expect(page.getByRole('region', { name: 'Characters' })).toBeVisible();
 
-  await page.locator('input[type=file]').setInputFiles(fixture);
-  const row = page.getByRole('row', { name: /Mira Vell/ });
+  await page.locator('.drop input[type=file]').setInputFiles(fixture);
+  const row = character(page, /Mira Vell/);
   await expect(row).toContainText('revision 3');
 
   const downloading = page.waitForEvent('download');
@@ -32,7 +37,7 @@ test('the character list imports, exports, and follows the sync rule (FE_S07_04)
   expect(await readFile(await file.path(), 'utf8')).toBe(await readFile(fixture, 'utf8'));
 
   await importText(page, 'from-the-gm.riftweave.json', await edited({ revision: 4, changed_by: 'gm' }));
-  await expect(page.getByRole('row', { name: /Mira Vell/ })).toContainText('revision 4');
+  await expect(character(page, /Mira Vell/)).toContainText('revision 4');
 
   await importText(page, 'old.riftweave.json', await edited({ revision: 2 }));
   await expect(page.getByText('revision 2 is older than the saved revision 4; nothing changed')).toBeVisible();
@@ -40,5 +45,5 @@ test('the character list imports, exports, and follows the sync rule (FE_S07_04)
   await importText(page, 'other.riftweave.json', await edited({ revision: 4, name: 'Mira the Bold' }));
   await expect(page.getByText('both sides changed revision 4; keep the saved or the incoming one')).toBeVisible();
   await page.getByRole('button', { name: 'Keep the incoming one' }).click();
-  await expect(page.getByRole('row', { name: /Mira the Bold/ })).toBeVisible();
+  await expect(character(page, /Mira the Bold/)).toBeVisible();
 });
