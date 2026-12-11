@@ -115,6 +115,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/arena": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Playtest a fight one turn at a time: pick menu entries, end the turn, and read every turn's AP in a ledger. Every roll comes from the seed, so a run replays.
+         * @description The rules are in docs/backend/sessions.md.
+         */
+        post: operations["arena"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/attack_sequence": {
         parameters: {
             query?: never;
@@ -802,6 +822,87 @@ export interface components {
                 skill: string;
             };
         };
+        /** @description One turn's AP (BE_S08_32): what the actor had, every action with its cost, what was left, and the verdict. */
+        ap_ledger_turn: {
+            actions: {
+                ap: number;
+                entry: string;
+            }[];
+            ap_end: number;
+            ap_start: number;
+            id: string;
+            round: number;
+            /**
+             * @description spent: no AP left, or no entry costing AP can be taken; held: AP left that the rules hold (S19); passed: an affordable entry was left and the turn ended with pass: true; unspent: an affordable entry was left (the arena refuses that end, so a stored ledger holds none).
+             * @enum {string}
+             */
+            verdict: "spent" | "held" | "passed" | "unspent";
+        };
+        /** @description A fight in the arena (BE_S08_32, docs/backend/sessions.md#the-arena): the seed and its draw count, the encounter, each fighter, the turn open now, the ledger, and the winner once there is one. */
+        arena: {
+            combatants: {
+                ap: number;
+                attacker: Record<string, never>;
+                /** @enum {string} */
+                control: "manual" | "auto";
+                damage: Record<string, never>;
+                defender: Record<string, never>;
+                dice: string;
+                hp: number;
+                hp_max: number;
+                id: string;
+                menu: Record<string, never>;
+                /** @enum {string} */
+                side: "party" | "foes";
+            }[];
+            /** @description The rolls drawn so far; the next is draw draws + 1. */
+            draws: number;
+            encounter: components["schemas"]["encounter"];
+            ledger: components["schemas"]["ap_ledger_turn"][];
+            seed: number;
+            /** @description The turn open now: its actor, the AP it began with, the AP left, and the actions taken. */
+            turn: {
+                actions: {
+                    ap: number;
+                    entry: string;
+                }[];
+                ap: number;
+                ap_start: number;
+                id: string;
+            };
+            /**
+             * @description Absent while the fight runs; draw after 50 rounds.
+             * @enum {string}
+             */
+            winner?: "party" | "foes" | "draw";
+        };
+        /** @description One fighter in the arena (BE_S08_32): who it is, its side, how its turn is played, and the numbers the menu, the attacks, and the defence read. */
+        arena_combatant: {
+            agi: number;
+            /** @description The AP pool each turn starts with (docs/core/actions.md#pool). */
+            ap: number;
+            /** @description The attack_sequence attacker. */
+            attacker: Record<string, never>;
+            /**
+             * @description manual: the driver picks every entry; auto: the arena takes the first attack its AP covers until none is left. Default manual.
+             * @enum {string}
+             */
+            control?: "manual" | "auto";
+            /** @description The attack_sequence damage: type and ability. */
+            damage: Record<string, never>;
+            /** @description The combat defender this fighter is when it is a foe of a strike: evasion_skill, armor_dr, and the rest, without hp. */
+            defender: Record<string, never>;
+            /** @description The damage roll, NdS; each die is a draw. */
+            dice: string;
+            hp: number;
+            id: string;
+            initiative: number;
+            lck: number;
+            /** @description The action_menu input without ap and turn_start: actor, loadout, and optional stamina, mana, summons, modifiers. */
+            menu: Record<string, never>;
+            /** @enum {string} */
+            side: "party" | "foes";
+        };
         /** @description Attribute values by ability key; a missing attribute reads as 0. */
         attributes: {
             [key: string]: number;
@@ -1147,6 +1248,8 @@ export interface components {
         /** @description One run: a starting actor, a log of commands, and the current snapshot (docs/core/state.md). */
         session: {
             actor: components["schemas"]["stored_actor"];
+            /** @description The playtest fight (BE_S08_32): arena steps change it, and a replay rebuilds it from the log. */
+            arena?: components["schemas"]["arena"];
             /** @description What the players know of each monster (BE_S08_05, docs/backend/bestiary.md): bestiary reveal steps change it, and a replay rebuilds it from the log. */
             bestiary?: {
                 knowledge: components["schemas"]["knowledge_mark"][];
@@ -1553,6 +1656,96 @@ export interface operations {
                         /** @description By kind: the fired rounds times the kind's share in combat/ammunition.json, rounded down. */
                         recovered: {
                             [key: string]: number;
+                        };
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    arena: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description With act and turn_end: the fight; a session step fills it from the session. */
+                    arena?: components["schemas"]["arena"];
+                    /** @description With start: every fighter, both sides; initiatives must not tie. */
+                    combatants?: components["schemas"]["arena_combatant"][];
+                    /** @description With act: the menu entry to take. The arena resolves the attack entries (attack, jab, full_attack, circle_cut). */
+                    entry?: string;
+                    /** @enum {string} */
+                    operation: "start" | "act" | "turn_end";
+                    /** @description With turn_end: end the turn with an affordable entry left; recorded as passed. Default false. */
+                    pass?: boolean;
+                    /** @description With start: the seed every roll is drawn from. */
+                    seed?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description With act: what the entry did. */
+                        action?: {
+                            /** @description The AP it spent. */
+                            ap: number;
+                            entry: string;
+                            /** @description The HP the foes lost. */
+                            lost: number;
+                            /** @description attack_sequence's strikes. */
+                            strikes: Record<string, never>[];
+                        };
+                        arena: components["schemas"]["arena"];
+                        /** @description Whose turn it is and the AP they have left. Absent once the fight is over. */
+                        current?: {
+                            ap: number;
+                            id: string;
                         };
                     };
                 };
