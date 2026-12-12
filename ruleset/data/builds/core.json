@@ -10,7 +10,6 @@
       "attributes": {"str": 7, "per": 6, "end": 7, "int": 4, "wil": 5, "agi": 5, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
       "background": "core:background/former_soldier",
-      "trained_skill": "core:skill/blades",
       "suggested_tag_skills": ["core:skill/blades", "core:skill/shields", "core:skill/heavy_armor"],
       "skill_priorities": [
         {"skill": "core:skill/shields", "to": 30},
@@ -72,7 +71,6 @@
       "attributes": {"str": 8, "per": 6, "end": 7, "int": 4, "wil": 5, "agi": 4, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
       "background": "core:background/former_soldier",
-      "trained_skill": "core:skill/blunt",
       "suggested_tag_skills": ["core:skill/blunt", "core:skill/heavy_armor", "core:skill/intimidation"],
       "skill_priorities": [
         {"skill": "core:skill/blades", "to": 40},
@@ -131,7 +129,6 @@
       "attributes": {"str": 6, "per": 6, "end": 6, "int": 4, "wil": 4, "agi": 8, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
       "background": "core:background/noble_scion",
-      "trained_skill": "core:skill/blades",
       "suggested_tag_skills": ["core:skill/blades", "core:skill/evasion", "core:skill/light_armor"],
       "skill_priorities": [
         {"skill": "core:skill/evasion", "to": 30},
@@ -191,7 +188,6 @@
       "attributes": {"str": 4, "per": 5, "end": 6, "int": 8, "wil": 7, "agi": 4, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/iron_allergy"],
       "background": "core:background/arcane_apprentice",
-      "trained_skill": "core:skill/red_magic",
       "suggested_tag_skills": ["core:skill/red_magic", "core:skill/indigo_magic", "core:skill/evasion"],
       "skill_priorities": [
         {"skill": "core:skill/red_magic", "to": 50},
@@ -256,7 +252,6 @@
       "attributes": {"str": 4, "per": 4, "end": 6, "int": 7, "wil": 6, "agi": 4, "cha": 7, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/iron_allergy"],
       "background": "core:background/hedge_witch",
-      "trained_skill": "core:skill/orange_magic",
       "suggested_tag_skills": ["core:skill/orange_magic", "core:skill/black_magic", "core:skill/evasion"],
       "skill_priorities": [
         {"skill": "core:skill/orange_magic", "to": 50},
@@ -321,7 +316,6 @@
       "attributes": {"str": 4, "per": 5, "end": 4, "int": 6, "wil": 7, "agi": 4, "cha": 8, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/undead_phobia"],
       "background": "core:background/itinerant_priest",
-      "trained_skill": "core:skill/white_magic",
       "suggested_tag_skills": ["core:skill/green_magic", "core:skill/white_magic", "core:skill/persuasion"],
       "skill_priorities": [
         {"skill": "core:skill/green_magic", "to": 50},
@@ -387,7 +381,6 @@
       "attributes": {"str": 7, "per": 4, "end": 6, "int": 7, "wil": 4, "agi": 6, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/iron_allergy"],
       "background": "core:background/noble_scion",
-      "trained_skill": "core:skill/blades",
       "suggested_tag_skills": ["core:skill/blades", "core:skill/red_magic", "core:skill/light_armor"],
       "skill_priorities": [
         {"skill": "core:skill/blades", "to": 40},
@@ -454,7 +447,6 @@
       "attributes": {"str": 5, "per": 8, "end": 5, "int": 5, "wil": 4, "agi": 7, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
       "background": "core:background/scout",
-      "trained_skill": "core:skill/bows",
       "suggested_tag_skills": ["core:skill/bows", "core:skill/evasion", "core:skill/light_armor"],
       "skill_priorities": [
         {"skill": "core:skill/bows", "to": 40},
@@ -523,7 +515,6 @@
       "attributes": {"str": 6, "per": 8, "end": 7, "int": 4, "wil": 5, "agi": 4, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
       "background": "core:background/former_soldier",
-      "trained_skill": "core:skill/crossbows",
       "suggested_tag_skills": ["core:skill/crossbows", "core:skill/medium_armor", "core:skill/shields"],
       "skill_priorities": [
         {"skill": "core:skill/crossbows", "to": 40},
@@ -589,7 +580,6 @@
       "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
       "weapon": {"skill": "core:skill/guns", "carries": ["ammunition", "loading", "light"]},
       "background": "core:background/wilderness_hunter",
-      "trained_skill": "core:skill/guns",
       "suggested_tag_skills": ["core:skill/guns", "core:skill/evasion", "core:skill/light_armor"],
       "skill_priorities": [
         {"skill": "core:skill/guns", "to": 40},
@@ -656,7 +646,6 @@
       "attributes": {"str": 4, "per": 7, "end": 4, "int": 7, "wil": 4, "agi": 8, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/iron_allergy"],
       "background": "core:background/scout",
-      "trained_skill": "core:skill/bows",
       "suggested_tag_skills": ["core:skill/bows", "core:skill/yellow_magic", "core:skill/stealth"],
       "skill_priorities": [
         {"skill": "core:skill/bows", "to": 40},
@@ -724,7 +713,6 @@
       "attributes": {"str": 6, "per": 7, "end": 6, "int": 4, "wil": 5, "agi": 6, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/leather_allergy"],
       "background": "core:background/wilderness_hunter",
-      "trained_skill": "core:skill/bows",
       "suggested_tag_skills": ["core:skill/bows", "core:skill/blades", "core:skill/survival"],
       "skill_priorities": [
         {"skill": "core:skill/bows", "to": 40},

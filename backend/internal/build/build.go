@@ -100,7 +100,6 @@ type Plan struct {
 	CreationPerks      []string          `json:"creation_perks"`
 	Weapon             *Weapon           `json:"weapon,omitempty"`
 	Background         string            `json:"background,omitempty"`
-	TrainedSkill       string            `json:"trained_skill,omitempty"`
 	SuggestedTagSkills []string          `json:"suggested_tag_skills"`
 	SkillPriorities    []Priority        `json:"skill_priorities"`
 	Spells             []string          `json:"spells,omitempty"`

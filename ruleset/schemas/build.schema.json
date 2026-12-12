@@ -55,10 +55,6 @@
           "pattern": "^core:background/[a-z_][a-z0-9_]*$",
           "description": "The background the build starts from."
         },
-        "trained_skill": {
-          "$ref": "schema.json#/definitions/skillRef",
-          "description": "The skill the build trains through its background; one of the background's trained_skills."
-        },
         "suggested_tag_skills": {
           "type": "array",
           "minItems": 3,

@@ -26,6 +26,7 @@
         },
         "skill_bonuses": {
           "type": "array",
+          "minItems": 3,
           "description": "One-time flat bonuses added to the normal skill base (5 + associated_ability × 2) at character creation. These do not count against the level-1 skill point pool and do not affect tag skill ratios.",
           "items": {
             "type": "object",
@@ -44,14 +45,6 @@
             "required": ["skill", "bonus"],
             "additionalProperties": false
           }
-        },
-        "trained_skills": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 3,
-          "uniqueItems": true,
-          "items": { "$ref": "schema.json#/definitions/skillRef" },
-          "description": "The fighting skills this background can train: two or three combat or magic skills. The player picks one at creation, and it starts trained_skill_bonus (progression/core.json) above its start, on top of skill_bonuses (docs/modules/backgrounds.md#the-trained-skill)."
         },
         "starting_equipment": {
           "type": "array",

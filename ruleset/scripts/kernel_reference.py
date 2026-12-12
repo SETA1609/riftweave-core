@@ -2022,8 +2022,6 @@ def run_monster_sheet(vector):
     growth = progression.get("monster_skill_growth", {"per_level": 0, "categories": []})
     level = row.get("level", 1)
     written = row.get("skills", {})
-    trained = row.get("trained_skill")
-    trained_key = trained.rsplit("/", 1)[-1] if trained else None
     skills = {}
     for key in vector.get("read_skills", []):
         if key in written:
@@ -2032,8 +2030,6 @@ def run_monster_sheet(vector):
             start = evaluate_formula(progression["skill_start"], {}, {"attribute": attributes.get(rows[key]["associated_ability"], 0)})
             if rows[key]["category"] in growth["categories"]:
                 start = min(progression["skill_cap"], start + growth["per_level"] * level)
-            if key == trained_key:
-                start = min(progression["skill_cap"], start + progression["trained_skill_bonus"])
             skills[key] = start
         if key in skills:
             skills[key] = apply_modifiers(skills[key], [m for m in perk_modifiers if m["target"] == key])
