@@ -75,7 +75,7 @@ A monster has no background, and its skills are what its row writes
 
 ## Suggestions & Catalog
 
-Here are concrete, ready-to-use backgrounds plus additional ideas for expansion. The initial data set implements the first eight.
+Here are concrete, ready-to-use backgrounds plus additional ideas for expansion. The initial data set implements the first eight; GD_S01_16 adds six weapon backgrounds, so every combat weapon skill is raised by one (blades, blunt, piercing, unarmed, shields, bows, crossbows, guns, throwing weapons).
 
 ### Implemented (in `data/backgrounds/core.json`)
 
@@ -89,6 +89,12 @@ Here are concrete, ready-to-use backgrounds plus additional ideas for expansion.
 | `arcane_apprentice`| arcane     | Red Magic +10, Lore +12, Investigation +6 + *Fire Bolt* + *Ward* + staff | Collegiate or tower apprentice      |
 | `wilderness_hunter`| wilderness | Survival +10, Bows +12, Stealth +8 + longbow + leather + handaxe | Bounty hunter / trapper             |
 | `itinerant_priest`| religious   | White Magic +10, Persuasion +8, Lore +8 + *Mend Wounds* + *Blessing* + staff + potions | Wandering holy person               |
+| `pit_fighter`     | military    | Unarmed +12, Athletics +10, Intimidation +8 + brass knuckles + potion | Cage or arena brawler               |
+| `town_watch`      | military    | Blunt +12, Shields +10, Investigation +8 + mace + shield | City guard / constable              |
+| `gunner`          | military    | Guns +12, Engineering +10, Repair +8 + flintlock pistol + rations | Powder-and-shot soldier             |
+| `caravan_guard`   | military    | Crossbows +12, Animal Handling +10, Survival +8 + light crossbow + rations | Road guard / escort                 |
+| `knife_thrower`   | criminal    | Throwing Weapons +12, Sleight of Hand +10, Athletics +8 + throwing knife + dagger | Carnival act / back-alley thrower   |
+| `duellist`        | military    | Piercing +12, Deception +10, Insight +8 + rapier + dagger | Gentleman's blade / duelling second |
 
 ### Additional Strong Suggestions (not yet in data)
 
