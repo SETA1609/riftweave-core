@@ -4,7 +4,7 @@
 - Needs: BE_S29_09_templates-and-overrides-authored, FE_S29_08_homebrew-editors-and-collection
 - Modified: 2026-12-10
 - Do: Owner request, 2026-12-10: the browser half of BE_S29_09, beside the homebrew editors of FE_S29_08.
-  - **A template editor:** the slot and what the template adds to attributes, skills, pools, and perks, built from the character creation and monster creator parts (FE_S20_04), running `author check` on every change.
+  - **A template editor:** the slot (a character template is a `nature` one, in a family) and what the template adds to attributes, skills, pools, and perks, built from the character creation and monster creator parts (FE_S20_04), running `author check` on every change.
   - **Override from the compendium:** a core row's page (FE_S08_21) has **Override**, which opens that kind's editor on a copy of the row; the saved override shows what differs from the core row.
   - **Saved and exported:** templates and overrides are in "my homebrew" with the other kinds, each saved, exported, and imported alone, and chosen into a module export (FE_S29_08).
 - Keys: the template editor route; Override on a row's page

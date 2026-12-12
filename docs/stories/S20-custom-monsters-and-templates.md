@@ -21,5 +21,9 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S20_08_templates-on-a-character-cli` | BE | Take on and remove a template on a saved character (backend) | — | GD_S20_05_character-template-model |
 | `FE_S20_09_templates-on-the-sheet-page` | FE | A character's templates on the sheet in the app (frontend) | — | BE_S20_08_templates-on-a-character-cli |
 | `GD_S20_11_monster-balance-guideline` | GD | A guideline that says whether a custom monster is balanced, never a limit | — | GD_S20_02_custom-monster-rules |
+| `BE_S20_12_custom-monster-template-choice` | BE | A custom monster picks its templates and its base, and lists the options (backend) | — | BE_S20_14_template-slot-naming-backend |
+| `GD_S20_13_template-slot-naming` | GD | One name for templates: a template is named by its slot (ruleset) | — | — |
+| `BE_S20_14_template-slot-naming-backend` | BE | One name for templates in the core, the contract, and the MCP tools (backend) | — | GD_S20_13_template-slot-naming |
+| `PO_S20_15_file-template-naming-issues` | PO | File the template naming issues and update the issues that use the old words | — | — |
 
 **Done when:** every issue above is done; a GM saves a custom monster built past a player's caps and its stat block matches `monster_sheet`; a character takes on the lich and a werewolf template and drops one again, and its sheet matches the `derived` vectors each time.

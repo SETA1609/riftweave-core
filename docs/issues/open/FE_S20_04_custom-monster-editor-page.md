@@ -1,10 +1,10 @@
 #### FE_S20_04_custom-monster-editor-page Build and save a custom monster in the app (frontend)
 - Status: todo
 - Priority: high
-- Needs: BE_S20_03_custom-monster-editor-cli, FE_S09_08_custom-monster-page
+- Needs: BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page
 - Modified: 2026-12-10
 - Do: Owner request, 2026-11-20: the browser half of the custom monster editor (`BE_S20_03_custom-monster-editor-cli`), over the same commands, in the API and the WebAssembly app.
-  - **The editor page:** start from blank, a creature type, or a core monster, then edit the level, role, attributes, skills, perks, attacks, resistances, and templates, with no player limits.
+  - **The editor page:** start from blank, a creature type, or a core monster, then edit the level, role, attributes, skills, perks, attacks, resistances, and templates, with no player limits. The editor picks its base, its templates (one per slot), and its overrides from `monster options` (BE_S20_12_custom-monster-template-choice).
   - **Live stat block:** the stat block from `monster_sheet` updates as the GM edits.
   - **Saving and sharing:** save to the custom monster list, and export or import a monster file.
   - **Holds no rule:** every number comes from the core; problems show as text.
