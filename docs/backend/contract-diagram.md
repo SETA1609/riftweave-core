@@ -7,7 +7,7 @@ Run `python ruleset/scripts/contract_diagram.py --write` after a contract change
 `test_contract_diagram.py` fails until the page matches. What the contract is:
 [README.md](README.md#commands) and [contract.md](../core/contract.md).
 
-34 commands. Each is a class diagram of its input and its result; a field whose type is
+35 commands. Each is a class diagram of its input and its result; a field whose type is
 a shared type of `common.json` links to it, and the shared types are drawn once, below.
 
 ## Shared types
@@ -189,6 +189,9 @@ flowchart LR
     conditions["conditions"]
     actor -- "fills: conditions" --> conditions
     conditions -- "writes back: the conditions and flags" --> actor
+    character_template["character_template"]
+    actor -- "fills: templates (the templates held)" --> character_template
+    character_template -- "writes back: templates: the held list after a take or a remove (BE_S20_08)" --> actor
     dev["dev"]
     actor -- "fills: nothing" --> dev
     dev -- "writes back: what the operation names (dev-mode.md); only with --dev" --> actor
@@ -443,6 +446,27 @@ classDiagram
         object row
         List~object~ rows
     }
+```
+
+## character_template
+
+Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per slot always holds.
+
+```mermaid
+classDiagram
+    class character_template_input {
+        enum by
+        enum operation
+        boolean outside_rules
+        string template
+        List~held_template~ templates
+    }
+    class character_template_result {
+        List~held_template~ templates
+    }
+    class held_template
+    character_template_input --> held_template : templates
+    character_template_result --> held_template : templates
 ```
 
 ## combat
