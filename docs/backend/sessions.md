@@ -120,6 +120,51 @@ refused            an id twice; a tie the rolls do not break
   steps of its session. The terminal app has no tracker. [V 2026-11-27, `app.spec.ts` and
   `e2e/encounter.spec.ts` against the Go command, over both transports]
 
+## The arena
+
+Owner request, 2026-12-11 (BE_S08_32): a place to playtest a fight one turn at a time, outside a
+campaign, with every turn's AP written down. The `arena` command is a fight over three commands
+that already exist: `encounter` (who is on turn), `action_menu` (what the actor may take and what
+it costs), and `attack_sequence` (what an attack does). It adds no rule. As a session step it is
+state beside the encounter (`session.arena`), so a fight saves and replays from its log.
+
+| `operation` | Input | What it does |
+| --- | --- | --- |
+| `start` | `seed`, `combatants` | Orders the fighters with `encounter`, opens the first turn at that fighter's pool, and plays every `auto` turn up to the first `manual` one. |
+| `act` | `arena`, `entry` | Takes one menu entry of the actor on turn: refused unless the menu lists it and it is available (the refusal gives `why`); then spends its AP. |
+| `turn_end` | `arena`, optional `pass` | Closes the turn in the ledger, opens the next living fighter's, and plays `auto` turns. |
+
+- **A fighter** (`common.json#/definitions/arena_combatant`) brings what the three commands read:
+  its `side` (`party` or `foes`), `control` (`manual` by default, or `auto`), its initiative, AGI
+  and LCK, the `ap` pool a turn starts with, `hp`, the action menu's `menu` input (without `ap`),
+  the `attacker` and `damage` of `attack_sequence`, a `dice` expression (`1d6`), and the `defender`
+  numbers a foe's strike reads. Building these from a stored actor or a monster key is a later
+  step (the decision records it). [A]
+- **Rolls come from the seed.** The roll after `draws` rolls is SplitMix64 at
+  `seed + (draws + 1) * 0x9E3779B97F4A7C15`, reduced to `1 + value mod sides`: a d100 for the
+  attack, then each damage die. An attack draws for the most strikes one entry can make and keeps
+  only the strikes made, so `draws` goes up by the rolls those used. The state carries `seed` and
+  `draws`, so a step needs no hidden generator and a run replays byte for byte.
+- **Entries the arena resolves** are the attack kind: `attack`, `jab`, `full_attack`, and
+  `circle_cut`. Other kinds are refused by name for now. [A]
+- **The AP ledger.** Each turn records `ap_start`, every action with its AP, `ap_end`, and a
+  verdict:
+
+| `verdict` | When |
+| --- | --- |
+| `spent` | No AP is left, or no entry that costs AP can be taken. |
+| `held` | AP is left, no entry can be taken, and a rule holds it (`action_menu`'s `end_turn.held`). |
+| `passed` | An entry that costs AP could be taken, and the turn ended with `pass: true`. |
+| `unspent` | The same without `pass`. The arena refuses that end and names the entry, so a stored ledger holds none; an audit reads the refusal. |
+
+  An entry that costs 0 AP (drop) never keeps a turn open.
+- **An `auto` fighter** takes the first available attack of the menu that costs AP, again and
+  again, then ends its turn. If an entry is still affordable it ends with `pass: true`, so the
+  ledger shows `passed` where its pool did not divide into attacks. Whether monsters need a
+  written turn rule is a GD question. [U]
+- **The end.** A fight ends when a side has no fighter above 0 HP: `winner` is the other side.
+  After 50 rounds it ends as `draw`. A step after the end is refused. A fighter at 0 HP is skipped.
+
 ## The rules version
 
 `rules_version` names the rules a session ran on. `start` records the core's `RulesVersion`

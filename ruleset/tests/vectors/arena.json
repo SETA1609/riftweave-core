@@ -1,0 +1,1831 @@
+[
+  {
+    "name": "start, both auto: a level 1 fencer and a bandit fight to the end on seed 7; every turn's ledger is spent",
+    "operation": "start",
+    "seed": 7,
+    "combatants": [
+      {
+        "id": "fencer",
+        "side": "party",
+        "control": "auto",
+        "initiative": 12,
+        "agi": 5,
+        "lck": 5,
+        "ap": 4,
+        "hp": 14,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "agi": 5
+            }
+          },
+          "loadout": {
+            "main": "light",
+            "off": "empty"
+          }
+        },
+        "attacker": {
+          "skill": 60,
+          "attributes": {
+            "lck": 0
+          }
+        },
+        "damage": {
+          "type": "slashing"
+        },
+        "dice": "1d6",
+        "defender": {
+          "evasion_skill": 20,
+          "armor_dr": 1
+        }
+      },
+      {
+        "id": "bandit",
+        "side": "foes",
+        "control": "auto",
+        "initiative": 9,
+        "agi": 5,
+        "lck": 5,
+        "ap": 4,
+        "hp": 14,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "agi": 5
+            }
+          },
+          "loadout": {
+            "main": "light",
+            "off": "empty"
+          }
+        },
+        "attacker": {
+          "skill": 60,
+          "attributes": {
+            "lck": 0
+          }
+        },
+        "damage": {
+          "type": "slashing"
+        },
+        "dice": "1d6",
+        "defender": {
+          "evasion_skill": 20,
+          "armor_dr": 1
+        }
+      }
+    ],
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 36,
+        "encounter": {
+          "round": 5,
+          "order": [
+            "fencer",
+            "bandit"
+          ],
+          "turn": 0,
+          "acted": [
+            "fencer",
+            "bandit"
+          ],
+          "surprise": []
+        },
+        "ledger": [
+          {
+            "round": 1,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 1,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 2,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 2,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 3,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 3,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 4,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 4,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          }
+        ],
+        "combatants": [
+          {
+            "id": "fencer",
+            "side": "party",
+            "control": "auto",
+            "hp": 1,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          },
+          {
+            "id": "bandit",
+            "side": "foes",
+            "control": "auto",
+            "hp": 0,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          }
+        ],
+        "turn": {
+          "id": "fencer",
+          "ap_start": 4,
+          "ap": 0,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ]
+        },
+        "winner": "party"
+      }
+    }
+  },
+  {
+    "name": "start, both auto, seed 8: another seed, another fight",
+    "operation": "start",
+    "seed": 8,
+    "combatants": [
+      {
+        "id": "fencer",
+        "side": "party",
+        "control": "auto",
+        "initiative": 12,
+        "agi": 5,
+        "lck": 5,
+        "ap": 4,
+        "hp": 14,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "agi": 5
+            }
+          },
+          "loadout": {
+            "main": "light",
+            "off": "empty"
+          }
+        },
+        "attacker": {
+          "skill": 60,
+          "attributes": {
+            "lck": 0
+          }
+        },
+        "damage": {
+          "type": "slashing"
+        },
+        "dice": "1d6",
+        "defender": {
+          "evasion_skill": 20,
+          "armor_dr": 1
+        }
+      },
+      {
+        "id": "bandit",
+        "side": "foes",
+        "control": "auto",
+        "initiative": 9,
+        "agi": 5,
+        "lck": 5,
+        "ap": 4,
+        "hp": 14,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "agi": 5
+            }
+          },
+          "loadout": {
+            "main": "light",
+            "off": "empty"
+          }
+        },
+        "attacker": {
+          "skill": 60,
+          "attributes": {
+            "lck": 0
+          }
+        },
+        "damage": {
+          "type": "slashing"
+        },
+        "dice": "1d6",
+        "defender": {
+          "evasion_skill": 20,
+          "armor_dr": 1
+        }
+      }
+    ],
+    "expect": {
+      "arena": {
+        "seed": 8,
+        "draws": 12,
+        "encounter": {
+          "round": 2,
+          "order": [
+            "fencer",
+            "bandit"
+          ],
+          "turn": 0,
+          "acted": [
+            "fencer",
+            "bandit"
+          ],
+          "surprise": []
+        },
+        "ledger": [
+          {
+            "round": 1,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 1,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          }
+        ],
+        "combatants": [
+          {
+            "id": "fencer",
+            "side": "party",
+            "control": "auto",
+            "hp": 13,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          },
+          {
+            "id": "bandit",
+            "side": "foes",
+            "control": "auto",
+            "hp": 0,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          }
+        ],
+        "turn": {
+          "id": "fencer",
+          "ap_start": 4,
+          "ap": 0,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ]
+        },
+        "winner": "party"
+      }
+    }
+  },
+  {
+    "name": "start, the fencer manual: it is on turn with its four AP",
+    "operation": "start",
+    "seed": 7,
+    "combatants": [
+      {
+        "id": "fencer",
+        "side": "party",
+        "control": "manual",
+        "initiative": 12,
+        "agi": 5,
+        "lck": 5,
+        "ap": 4,
+        "hp": 14,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "agi": 5
+            }
+          },
+          "loadout": {
+            "main": "light",
+            "off": "empty"
+          }
+        },
+        "attacker": {
+          "skill": 60,
+          "attributes": {
+            "lck": 0
+          }
+        },
+        "damage": {
+          "type": "slashing"
+        },
+        "dice": "1d6",
+        "defender": {
+          "evasion_skill": 20,
+          "armor_dr": 1
+        }
+      },
+      {
+        "id": "bandit",
+        "side": "foes",
+        "control": "auto",
+        "initiative": 9,
+        "agi": 5,
+        "lck": 5,
+        "ap": 4,
+        "hp": 14,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "agi": 5
+            }
+          },
+          "loadout": {
+            "main": "light",
+            "off": "empty"
+          }
+        },
+        "attacker": {
+          "skill": 60,
+          "attributes": {
+            "lck": 0
+          }
+        },
+        "damage": {
+          "type": "slashing"
+        },
+        "dice": "1d6",
+        "defender": {
+          "evasion_skill": 20,
+          "armor_dr": 1
+        }
+      }
+    ],
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 0,
+        "encounter": {
+          "round": 1,
+          "order": [
+            "fencer",
+            "bandit"
+          ],
+          "turn": 0,
+          "acted": [],
+          "surprise": []
+        },
+        "ledger": [],
+        "combatants": [
+          {
+            "id": "fencer",
+            "side": "party",
+            "control": "manual",
+            "hp": 14,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          },
+          {
+            "id": "bandit",
+            "side": "foes",
+            "control": "auto",
+            "hp": 14,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          }
+        ],
+        "turn": {
+          "id": "fencer",
+          "ap_start": 4,
+          "ap": 4,
+          "actions": []
+        }
+      },
+      "current": {
+        "id": "fencer",
+        "ap": 4
+      }
+    }
+  },
+  {
+    "name": "act, an attack spends 2 AP and draws one attack roll and one damage roll",
+    "operation": "act",
+    "arena": {
+      "seed": 7,
+      "draws": 0,
+      "encounter": {
+        "round": 1,
+        "order": [
+          "fencer",
+          "bandit"
+        ],
+        "turn": 0,
+        "acted": [],
+        "surprise": []
+      },
+      "ledger": [],
+      "combatants": [
+        {
+          "id": "fencer",
+          "side": "party",
+          "control": "manual",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        },
+        {
+          "id": "bandit",
+          "side": "foes",
+          "control": "auto",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        }
+      ],
+      "turn": {
+        "id": "fencer",
+        "ap_start": 4,
+        "ap": 4,
+        "actions": []
+      }
+    },
+    "entry": "attack",
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 2,
+        "encounter": {
+          "round": 1,
+          "order": [
+            "fencer",
+            "bandit"
+          ],
+          "turn": 0,
+          "acted": [],
+          "surprise": []
+        },
+        "ledger": [],
+        "combatants": [
+          {
+            "id": "fencer",
+            "side": "party",
+            "control": "manual",
+            "hp": 14,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          },
+          {
+            "id": "bandit",
+            "side": "foes",
+            "control": "auto",
+            "hp": 14,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          }
+        ],
+        "turn": {
+          "id": "fencer",
+          "ap_start": 4,
+          "ap": 2,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ]
+        }
+      },
+      "action": {
+        "entry": "attack",
+        "ap": 2,
+        "lost": 0,
+        "strikes": [
+          {
+            "hand": "main",
+            "foe": 0,
+            "attack": 0,
+            "outcome": "miss",
+            "target": 60,
+            "margin": null,
+            "crit": false,
+            "damage": 0,
+            "hp": 14,
+            "carried": false,
+            "free": false,
+            "scissor": false
+          }
+        ]
+      },
+      "current": {
+        "id": "fencer",
+        "ap": 2
+      }
+    }
+  },
+  {
+    "name": "act, a jab with a light weapon is not available: loadout",
+    "operation": "act",
+    "arena": {
+      "seed": 7,
+      "draws": 0,
+      "encounter": {
+        "round": 1,
+        "order": [
+          "fencer",
+          "bandit"
+        ],
+        "turn": 0,
+        "acted": [],
+        "surprise": []
+      },
+      "ledger": [],
+      "combatants": [
+        {
+          "id": "fencer",
+          "side": "party",
+          "control": "manual",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        },
+        {
+          "id": "bandit",
+          "side": "foes",
+          "control": "auto",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        }
+      ],
+      "turn": {
+        "id": "fencer",
+        "ap_start": 4,
+        "ap": 4,
+        "actions": []
+      }
+    },
+    "entry": "jab",
+    "expect": {
+      "error": "\"jab\" is not available to fencer: loadout"
+    }
+  },
+  {
+    "name": "turn_end, with 2 AP and an attack left, needs pass",
+    "operation": "turn_end",
+    "arena": {
+      "seed": 7,
+      "draws": 2,
+      "encounter": {
+        "round": 1,
+        "order": [
+          "fencer",
+          "bandit"
+        ],
+        "turn": 0,
+        "acted": [],
+        "surprise": []
+      },
+      "ledger": [],
+      "combatants": [
+        {
+          "id": "fencer",
+          "side": "party",
+          "control": "manual",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        },
+        {
+          "id": "bandit",
+          "side": "foes",
+          "control": "auto",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        }
+      ],
+      "turn": {
+        "id": "fencer",
+        "ap_start": 4,
+        "ap": 2,
+        "actions": [
+          {
+            "entry": "attack",
+            "ap": 2
+          }
+        ]
+      }
+    },
+    "expect": {
+      "error": "fencer has 2 AP and can still take move (1 AP): end the turn with pass: true"
+    }
+  },
+  {
+    "name": "turn_end with pass: the ledger says passed, the auto bandit plays its turn, the fencer is on turn in round 2",
+    "operation": "turn_end",
+    "arena": {
+      "seed": 7,
+      "draws": 2,
+      "encounter": {
+        "round": 1,
+        "order": [
+          "fencer",
+          "bandit"
+        ],
+        "turn": 0,
+        "acted": [],
+        "surprise": []
+      },
+      "ledger": [],
+      "combatants": [
+        {
+          "id": "fencer",
+          "side": "party",
+          "control": "manual",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        },
+        {
+          "id": "bandit",
+          "side": "foes",
+          "control": "auto",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        }
+      ],
+      "turn": {
+        "id": "fencer",
+        "ap_start": 4,
+        "ap": 2,
+        "actions": [
+          {
+            "entry": "attack",
+            "ap": 2
+          }
+        ]
+      }
+    },
+    "pass": true,
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 6,
+        "encounter": {
+          "round": 2,
+          "order": [
+            "fencer",
+            "bandit"
+          ],
+          "turn": 0,
+          "acted": [
+            "fencer",
+            "bandit"
+          ],
+          "surprise": []
+        },
+        "ledger": [
+          {
+            "round": 1,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 2,
+            "verdict": "passed"
+          },
+          {
+            "round": 1,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          }
+        ],
+        "combatants": [
+          {
+            "id": "fencer",
+            "side": "party",
+            "control": "manual",
+            "hp": 11,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          },
+          {
+            "id": "bandit",
+            "side": "foes",
+            "control": "auto",
+            "hp": 14,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          }
+        ],
+        "turn": {
+          "id": "fencer",
+          "ap_start": 4,
+          "ap": 4,
+          "actions": []
+        }
+      },
+      "current": {
+        "id": "fencer",
+        "ap": 4
+      }
+    }
+  },
+  {
+    "name": "turn_end with no AP left: spent, no pass needed",
+    "operation": "turn_end",
+    "arena": {
+      "seed": 7,
+      "draws": 4,
+      "encounter": {
+        "round": 1,
+        "order": [
+          "fencer",
+          "bandit"
+        ],
+        "turn": 0,
+        "acted": [],
+        "surprise": []
+      },
+      "ledger": [],
+      "combatants": [
+        {
+          "id": "fencer",
+          "side": "party",
+          "control": "manual",
+          "hp": 14,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        },
+        {
+          "id": "bandit",
+          "side": "foes",
+          "control": "auto",
+          "hp": 11,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        }
+      ],
+      "turn": {
+        "id": "fencer",
+        "ap_start": 4,
+        "ap": 0,
+        "actions": [
+          {
+            "entry": "attack",
+            "ap": 2
+          },
+          {
+            "entry": "attack",
+            "ap": 2
+          }
+        ]
+      }
+    },
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 8,
+        "encounter": {
+          "round": 2,
+          "order": [
+            "fencer",
+            "bandit"
+          ],
+          "turn": 0,
+          "acted": [
+            "fencer",
+            "bandit"
+          ],
+          "surprise": []
+        },
+        "ledger": [
+          {
+            "round": 1,
+            "id": "fencer",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 1,
+            "id": "bandit",
+            "ap_start": 4,
+            "actions": [
+              {
+                "entry": "attack",
+                "ap": 2
+              },
+              {
+                "entry": "attack",
+                "ap": 2
+              }
+            ],
+            "ap_end": 0,
+            "verdict": "spent"
+          }
+        ],
+        "combatants": [
+          {
+            "id": "fencer",
+            "side": "party",
+            "control": "manual",
+            "hp": 14,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          },
+          {
+            "id": "bandit",
+            "side": "foes",
+            "control": "auto",
+            "hp": 11,
+            "hp_max": 14,
+            "ap": 4,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "agi": 5
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty"
+              }
+            },
+            "attacker": {
+              "skill": 60,
+              "attributes": {
+                "lck": 0
+              }
+            },
+            "damage": {
+              "type": "slashing"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 20,
+              "armor_dr": 1
+            }
+          }
+        ],
+        "turn": {
+          "id": "fencer",
+          "ap_start": 4,
+          "ap": 4,
+          "actions": []
+        }
+      },
+      "current": {
+        "id": "fencer",
+        "ap": 4
+      }
+    }
+  },
+  {
+    "name": "act after the fight is over is refused",
+    "operation": "act",
+    "arena": {
+      "seed": 7,
+      "draws": 36,
+      "encounter": {
+        "round": 5,
+        "order": [
+          "fencer",
+          "bandit"
+        ],
+        "turn": 0,
+        "acted": [
+          "fencer",
+          "bandit"
+        ],
+        "surprise": []
+      },
+      "ledger": [
+        {
+          "round": 1,
+          "id": "fencer",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 1,
+          "id": "bandit",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 2,
+          "id": "fencer",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 2,
+          "id": "bandit",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 3,
+          "id": "fencer",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 3,
+          "id": "bandit",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 4,
+          "id": "fencer",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        },
+        {
+          "round": 4,
+          "id": "bandit",
+          "ap_start": 4,
+          "actions": [
+            {
+              "entry": "attack",
+              "ap": 2
+            },
+            {
+              "entry": "attack",
+              "ap": 2
+            }
+          ],
+          "ap_end": 0,
+          "verdict": "spent"
+        }
+      ],
+      "combatants": [
+        {
+          "id": "fencer",
+          "side": "party",
+          "control": "auto",
+          "hp": 1,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        },
+        {
+          "id": "bandit",
+          "side": "foes",
+          "control": "auto",
+          "hp": 0,
+          "hp_max": 14,
+          "ap": 4,
+          "menu": {
+            "actor": {
+              "attributes": {
+                "agi": 5
+              }
+            },
+            "loadout": {
+              "main": "light",
+              "off": "empty"
+            }
+          },
+          "attacker": {
+            "skill": 60,
+            "attributes": {
+              "lck": 0
+            }
+          },
+          "damage": {
+            "type": "slashing"
+          },
+          "dice": "1d6",
+          "defender": {
+            "evasion_skill": 20,
+            "armor_dr": 1
+          }
+        }
+      ],
+      "turn": {
+        "id": "fencer",
+        "ap_start": 4,
+        "ap": 0,
+        "actions": [
+          {
+            "entry": "attack",
+            "ap": 2
+          },
+          {
+            "entry": "attack",
+            "ap": 2
+          }
+        ]
+      },
+      "winner": "party"
+    },
+    "entry": "attack",
+    "expect": {
+      "error": "the fight is over"
+    }
+  }
+]

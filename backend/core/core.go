@@ -20,6 +20,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/actionmenu"
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/ammunition"
+	"github.com/SETA1609/riftweave-core/backend/internal/arena"
 	"github.com/SETA1609/riftweave-core/backend/internal/attack"
 	"github.com/SETA1609/riftweave-core/backend/internal/build"
 	"github.com/SETA1609/riftweave-core/backend/internal/casting"
@@ -115,6 +116,7 @@ var commands map[string]commandHandler = map[string]commandHandler{
 	"combat":             bind(combat.Run),
 	"attack_sequence":    bind(attack.Run),
 	"stance":             bind(stance.Run),
+	"arena":              bind(arena.Run),
 	"action_menu":        bind(actionmenu.Run),
 	"character_template": bind(charactertemplate.Run),
 	"loot":               bind(loot.Run),
