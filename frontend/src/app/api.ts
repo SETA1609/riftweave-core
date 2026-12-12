@@ -30,6 +30,8 @@ export type AmmunitionInput = Input<'/v1/commands/ammunition'>;
 export type ActionsInput = Input<'/v1/commands/actions'>;
 export type EncounterInput = Input<'/v1/commands/encounter'>;
 export type EncounterResult = Output<'/v1/commands/encounter'>;
+export type ActionMenuInput = Input<'/v1/commands/action_menu'>;
+export type ActionMenuResult = Output<'/v1/commands/action_menu'>;
 export type AuthorInput = Input<'/v1/commands/author'>;
 export type AuthorResult = Output<'/v1/commands/author'>;
 export type CatalogInput = Input<'/v1/commands/catalog'>;
@@ -120,6 +122,8 @@ export function createApi(over: Transport | string) {
     resolution: (input: ResolutionInput) => post('/v1/commands/resolution', input),
     /** Start a fight's initiative order, or end the current turn (the encounter command, BE_S08_07). */
     encounter: (input: EncounterInput) => post('/v1/commands/encounter', input),
+    /** What an actor can do on its turn and what each costs (the action_menu command, BE_S08_15). */
+    actionMenu: (input: ActionMenuInput) => post('/v1/commands/action_menu', input),
     /** A printable page from the data (APP-11): its title and self-contained HTML. */
     print: (input: PrintInput) => post('/v1/commands/print', input),
     creation: (input: Input<'/v1/commands/creation'>) => post('/v1/commands/creation', input),

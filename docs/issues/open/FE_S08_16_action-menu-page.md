@@ -1,5 +1,5 @@
 #### FE_S08_16_action-menu-page What a character can do on their turn, and what it costs: the action menu in the app (frontend)
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: BE_S08_15_action-menu-command-cli, FE_S08_08_encounter-tracker-page
 - Modified: 2026-11-19

@@ -1,0 +1,35 @@
+<div class="menu">
+  <div class="meters">
+    <progress class="bar" [value]="ap()" [max]="pool()" [attr.aria-label]="'action_menu.ap_bar' | t"></progress>
+    <span class="left" data-ap-left>{{ 'action_menu.ap_left' | t: { left: ap(), pool: pool() } }}</span>
+    @if (mana() !== null) {
+      <span class="mana">{{ 'action_menu.mana_left' | t: { mana: mana() ?? 0 } }}</span>
+    }
+  </div>
+  <div class="hands">
+    <rw-select-field [label]="'action_menu.main_hand' | t" [options]="mainOptions" [(value)]="main" />
+    <rw-select-field [label]="'action_menu.off_hand' | t" [options]="offOptions" [(value)]="off" />
+  </div>
+  @for (group of groups(); track group.kind) {
+    <div class="group" [attr.data-kind]="group.kind">
+      <h3>{{ 'action_menu.kind_' + group.kind | t }}</h3>
+      <ul class="entries">
+        @for (entry of group.entries; track entry.key) {
+          <li>
+            <button type="button" class="entry" [attr.data-entry]="entry.key" [disabled]="!entry.available" (click)="pick(entry)">
+              <span class="name">{{ entry.key.replaceAll('_', ' ') }}</span>
+              <span class="cost">{{ 'action_menu.cost_ap' | t: { ap: entry.ap } }}</span>
+              @if (entry.mana !== undefined) {
+                <span class="cost">{{ 'action_menu.cost_mana' | t: { mana: entry.mana } }}</span>
+              }
+              @if (!entry.available && entry.why) {
+                <span class="why">{{ 'action_menu.why_' + entry.why | t }}</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+  <rw-alert [message]="error()" />
+</div>
