@@ -1,0 +1,12 @@
+#### FE_S25_15_profile-store-write Select and clear the current character in the web app (frontend)
+- Status: todo
+- Priority: high
+- Needs: BE_S25_04_current-character-profile
+- Modified: 2026-12-12
+- Do: found while starting FE_S25_06: the web app's character store reads the profile (`CharacterStore.profile()`) but nothing writes it, so "select as the profile" has no store method. `Characters` gains `select(id)` and `unselect()`, and `current` as a signal.
+  - **The store:** `select` writes `{character_id, selected_at}` under the one key `current` in the `profile` store; `unselect` deletes it; deleting the selected character clears it (the transaction in `characters.ts` already does). The in-memory store keeps it too, so the specs can.
+  - **The roster** (FE_S25_06) and the profile switcher (FE_S25_07) read `Characters.current`, and write through these two methods.
+- Keys: `Characters.select`, `unselect`, `current`
+- Files: ~5 (frontend/src/app/characters.ts, characters.md, characters.spec.ts, docs/decisions/FE_S25_15_profile-store-write.md, changes/FE_S25_15_profile-store-write.md)
+- See: docs/theory/indexeddb.md, docs/backend/files.md#the-profile
+- Done when: a Vitest spec selects a character and reads it back, selects another and sees the first replaced, unselects, and deletes the selected character and sees the profile cleared, over the in-memory and the IndexedDB store.
