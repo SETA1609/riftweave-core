@@ -256,7 +256,7 @@ describe('the summary store (FE_S27_04)', () => {
 // over the in-memory store and over IndexedDB alike.
 describe.each([
   ['the in-memory store', () => memoryCharacterStore()],
-  ['IndexedDB', () => indexedDbCharacterStore(CHARACTERS_DATABASE.name, { factory: new IDBFactory() as never, status: { report: () => undefined } })],
+  ['IndexedDB', () => indexedDbCharacterStore(CHARACTERS_DATABASE.name, { factory: new IDBFactory() as never, status: { updatedElsewhere: { set: () => undefined }, blocked: { set: () => undefined } } as never })],
 ])('the current character over %s (FE_S25_15)', (_name, open) => {
   let store: CharacterStore;
   let characters: Characters;
