@@ -131,7 +131,8 @@ COLLECTION_CATEGORIES = {
     "hazards": "hazard",
     "checks": "check",
     "natural_weapons": "natural_weapon",
-    "monster_templates": "monster_template",
+    "monster_templates": "template",
+    "character_templates": "template",
     "skill_groups": "skill_group",
     "weapon_families": "weapon_family",
     "summon_bonuses": "summon_bonus",
@@ -2187,11 +2188,19 @@ def character_template_problems(rows, skills):
     return problems
 
 
+def template_key_problems(character_rows, monster_rows):
+    """GD_S20_13 (docs/core/templates.md#the-names): a template ref is core:template/<key> for both
+    tables, so a key two tables share would name two rows."""
+    shared = sorted({row["key"] for row in character_rows} & {row["key"] for row in monster_rows})
+    return [f"template {key} is a key of both the character and the monster templates" for key in shared]
+
+
 def check_character_templates():
     """The character template gate on the core rows."""
     rows = json.loads((DATA_DIR / "character_templates" / "core.json").read_text())["character_templates"]
     skills = {"core:skill/" + row["key"] for row in json.loads((DATA_DIR / "skills" / "core.json").read_text())["skills"]}
-    return character_template_problems(rows, skills)
+    monsters = json.loads(MONSTER_TEMPLATES_FILE.read_text())["monster_templates"]
+    return character_template_problems(rows, skills) + template_key_problems(rows, monsters)
 
 
 GRENADE_TYPE = "grenade"

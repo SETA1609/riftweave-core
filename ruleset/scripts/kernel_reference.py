@@ -246,13 +246,13 @@ def run_resolution(vector):
 AP_TARGET = "ap"
 
 
-TEMPLATE_PREFIX = "core:character_template/"
+TEMPLATE_PREFIX = "core:template/"
 
 
 def with_templates(vector):
     """The actor's held character templates applied (docs/core/templates.md): attributes added,
     then the templates' modifiers and their granted perks' modifiers joined to modifiers. Two in
-    one slot raise ValueError."""
+    one family raise ValueError."""
     held = vector.get("templates", [])
     if not held:
         return vector
@@ -260,14 +260,14 @@ def with_templates(vector):
     features = {row["key"]: row for row in load_data("features/core.json")["features"]}
     attributes = dict(vector["actor"].get("attributes", {}))
     modifiers = list(vector.get("modifiers", []))
-    slots = {}
+    families = {}
     for entry in held:
         row = rows.get(entry["template"])
         if row is None:
             raise ValueError(f"{entry['template']} is not a character template")
-        if row["slot"] in slots:
-            raise ValueError(f"{slots[row['slot']]} and {row['key']} share the {row['slot']} slot")
-        slots[row["slot"]] = row["key"]
+        if row["family"] in families:
+            raise ValueError(f"{families[row['family']]} and {row['key']} share the {row['family']} family")
+        families[row["family"]] = row["key"]
         for ability, value in row["attributes"].items():
             attributes[ability] = attributes.get(ability, 0) + value
         modifiers += row["modifiers"]

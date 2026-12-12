@@ -13,7 +13,8 @@
           "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
           "label": { "type": "string" },
           "description": { "type": "string" },
-          "slot": { "type": "string", "enum": ["undeath", "lycanthropy"], "description": "One held template per slot." },
+          "slot": { "type": "string", "enum": ["element", "power", "nature"], "description": "The slot a template fills, as a monster template's (docs/core/templates.md#the-names); a character's are nature templates held at run time." },
+          "family": { "type": "string", "enum": ["undeath", "lycanthropy"], "description": "One held template per family." },
           "prerequisite": {
             "type": "object",
             "properties": {
@@ -30,7 +31,7 @@
           "creature_type": { "$ref": "schema.json#/definitions/creatureTypeRef", "description": "What the character also counts as (a bane, turn undead, a condition immunity)." },
           "source": { "$ref": "schema.json#/definitions/sourceRef" }
         },
-        "required": ["key", "label", "description", "slot", "attributes", "skills", "modifiers", "perks"],
+        "required": ["key", "label", "description", "slot", "family", "attributes", "skills", "modifiers", "perks"],
         "additionalProperties": false
       }
     }

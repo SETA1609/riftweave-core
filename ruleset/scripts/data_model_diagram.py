@@ -42,7 +42,7 @@ COLLECTION_OF = {
     "weapon": "equipment", "armor": "equipment", "consumable": "equipment", "accessory": "equipment",
     "gear": "equipment", "weapon_base": "equipment", "armor_base": "equipment", "accessory_base": "equipment",
     "creature_type": "monsters", "summon_bonus": "summon_bonuses", "crafted_item": "crafted_items",
-    "monster_template": "monster_templates", "natural_weapon": "natural_weapons", "skill_group": "skill_groups",
+    "template": "monster_templates", "natural_weapon": "natural_weapons", "skill_group": "skill_groups",
     "weapon_family": "weapon_families",
 }
 SKIPPED_SCHEMAS = {"module.manifest.schema.json", "schema.json"}

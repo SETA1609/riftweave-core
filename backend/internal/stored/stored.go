@@ -81,10 +81,7 @@ type Actor struct {
 }
 
 // HeldTemplate is a held character template: its ref, and how it came (granted or outside_rules).
-type HeldTemplate struct {
-	Template string `json:"template"`
-	How      string `json:"how"`
-}
+type HeldTemplate = derived.HeldTemplate
 
 // Input is the `stored_actor` command's input: an actor to check, or a new one to make.
 type Input struct {

@@ -47,7 +47,7 @@ class HeldTemplate(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
-    template: constr(pattern=r'^core:character_template/[a-z0-9_]+$')
+    template: constr(pattern=r'^core:template/[a-z0-9_]+$')
     how: How
 
 

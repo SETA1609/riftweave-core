@@ -1,6 +1,6 @@
 # Composition
 
-Modified: 2026-11-18
+Modified: 2026-12-12
 
 Many rows are built from parts instead of written out: a monster from a creature type and
 templates, a weapon from a base and a material's overrides. There is one way to do it. Any new
@@ -12,10 +12,14 @@ Every family that builds on a base is drawn, from the schemas and the data, in
 ```
 row = compose(base, layers, overrides)
 1  start     a copy of the base
-2  layers    each layer changes the copy, in order (a template)
+2  layers    each layer changes the copy, in order (a template, one per slot)
 3  overrides each field of overrides lands on top
 4  identity  key, id, and source come from the row itself, never from a part
 ```
+
+A **base** is what the row is and is never a template; a **template** is a layer, named by its slot
+(`element`, `power`, `nature`, `minion`), the same for a monster and a character
+([templates.md](templates.md#the-names)); an **override** is the row's own `overrides`, which land last.
 
 ## How an override lands
 
