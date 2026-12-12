@@ -210,13 +210,13 @@ func reference(name string) map[string]any { return map[string]any{"$ref": defsP
 
 // sessionTools hold one game session between calls (docs/backend/mcp.md#tools).
 func sessionTools(dev bool) []Tool {
-	var tools = []Tool{
+	var tools = append(arenaToolList(), []Tool{
 		{toolSessionStart, "Start a session from a stored actor and hold it.", object(map[string]any{"start": reference("stored_actor")}, "start")},
 		{toolSessionStep, "Run one step of the held session; returns the command's result and the actor after it.", object(map[string]any{"step": reference("session_step")}, "step")},
 		{toolSessionSave, "The held session, as the session command returns it, to save as JSON.", object(map[string]any{})},
 		{toolSessionLoad, "Hold a saved session.", object(map[string]any{"session": reference("session")}, "session")},
 		{toolSessionReplay, "Rebuild the held session from its start and log; matches says whether it equals the saved actor.", object(map[string]any{})},
-	}
+	}...)
 	if dev {
 		tools = append(tools, Tool{toolSessionDev, "Run one dev operation on the held session (docs/backend/dev-mode.md); returns the actor after it.",
 			map[string]any{"type": "object", "properties": map[string]any{"operation": map[string]any{"type": "string"}}, "required": []string{"operation"}}})
@@ -502,6 +502,8 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 			return nil, errNoSession
 		}
 		return server.session, nil
+	case toolArenaStart, toolArenaMenu, toolArenaAct, toolArenaEndTurn, toolArenaState, toolArenaAudit:
+		return server.callArena(name, arguments)
 	case toolSessionStep, toolSessionReplay, toolSessionDev:
 		if server.session == nil {
 			return nil, errNoSession
