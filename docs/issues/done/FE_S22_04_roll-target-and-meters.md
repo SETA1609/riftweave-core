@@ -1,5 +1,6 @@
 #### FE_S22_04_roll-target-and-meters The roll target, the resource meter, and the stepper
-- Status: review
+- Status: done
+- Merged: #626, 2026-12-12
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-11-23
