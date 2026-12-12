@@ -4,7 +4,7 @@
 - Needs: BE_S20_14_template-slot-naming-backend
 - Modified: 2026-12-12
 - Do: Owner request, 2026-12-12: a custom monster should be able to choose a template for its base, or be a base itself, and choose its overrides.
-  - **Templates:** `monster new` takes `--template <slot>=<key>` (one per slot: `element`, `power`, `nature`, `minion`), and the MCP `monster_new` takes `templates` (a list of `core:template/<slot>/<key>`). They are layered under the monster's own overrides, which land last (docs/core/composition.md).
+  - **Templates:** `monster new` takes `--template <slot>=<key>` (one per slot: `element`, `power`, `nature`, `minion`), and the MCP `monster_new` takes `templates` (a list of `core:template/<key>`). They are layered under the monster's own overrides, which land last (docs/core/composition.md).
   - **Itself a base:** a saved custom monster can be the `base` of another custom monster (`custom:monster/<key>`), with the same layers and overrides on top; a cycle is refused with the chain in the message. [A]
   - **Overrides:** the fields a custom monster changes on its base are listed back (`monster show` marks each as inherited, templated, or overridden), and `--override <field>=<value>` adds one.
   - **The options:** `monster options` lists, for a base, the slots and the templates that fit it, and the fields an override may change; the MCP `monster_options` gives the same list, so an agent and the editor page (FE_S20_04) pick from the same answer.
