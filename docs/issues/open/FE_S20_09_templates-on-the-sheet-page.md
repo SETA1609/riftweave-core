@@ -1,9 +1,9 @@
 #### FE_S20_09_templates-on-the-sheet-page A character's templates on the sheet in the app (frontend)
 - Status: todo
 - Priority: medium
-- Needs: BE_S20_08_templates-on-a-character-cli
+- Needs: BE_S20_08_templates-on-a-character-cli, BE_S20_14_template-slot-naming-backend
 - Modified: 2026-11-20
-- Do: Owner request, 2026-11-20: the browser half of character templates (`BE_S20_08_templates-on-a-character-cli`).
+- Do: Owner request, 2026-11-20: the browser half of character templates, which are `nature` templates held at run time (GD_S20_13_template-slot-naming) (`BE_S20_08_templates-on-a-character-cli`).
   - **On the sheet:** the character sheet shows its templates, each with what it adds: attributes, skills, pools, perks, tags, and drawbacks. Every number that a template changes shows where it came from, as perks do.
   - **Changing them:** take on, remove, and (for a werebeast) change form.
   - **Outside the rules:** taking a template sits behind a checkbox, off by default, labelled as building outside the rules (in the rules a template is the GM's grant from a story or game event). A template taken that way is marked on the sheet.
