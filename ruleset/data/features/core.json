@@ -3648,7 +3648,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/dire"
+        "core:template/dire"
       ],
       "modifiers": [
         {
@@ -3684,7 +3684,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/elder"
+        "core:template/elder"
       ],
       "modifiers": [
         {
@@ -3720,7 +3720,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/ancient"
+        "core:template/ancient"
       ],
       "modifiers": [
         {
@@ -3952,7 +3952,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/demonic"
+        "core:template/demonic"
       ],
       "modifiers": [
         {
@@ -3988,7 +3988,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/angelic"
+        "core:template/angelic"
       ],
       "modifiers": [
         {
@@ -4024,7 +4024,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/otherworldly"
+        "core:template/otherworldly"
       ],
       "modifiers": [
         {

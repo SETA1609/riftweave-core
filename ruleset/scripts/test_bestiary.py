@@ -230,7 +230,7 @@ class TestTemplatesAndGeneratedMonsters(unittest.TestCase):
         perks = features()
         for key in ("dire", "elder", "ancient", "demonic", "angelic", "otherworldly"):
             with self.subTest(template=key):
-                self.assertEqual(perks[f"summon_{key}"]["unlocks"], [f"core:monster_template/{key}"])
+                self.assertEqual(perks[f"summon_{key}"]["unlocks"], [f"core:template/{key}"])
 
     def test_the_highest_power_rung_overrides_the_lower_whatever_the_order(self):
         bought = ["core:feature/summon_elder", "core:feature/summon_demonic", "core:feature/summon_dire"]

@@ -28,7 +28,7 @@ class TestCharacterTemplates(unittest.TestCase):
     def test_the_core_templates_pass(self):
         self.assertEqual(validate.check_character_templates(), [])
         rows = json.loads((DATA / "character_templates" / "core.json").read_text())["character_templates"]
-        self.assertEqual({row["key"]: row["slot"] for row in rows}, {"revenant": "undeath", "ghoul": "undeath"})
+        self.assertEqual({row["key"]: row["family"] for row in rows}, {"revenant": "undeath", "ghoul": "undeath"})
 
 
 if __name__ == "__main__":
