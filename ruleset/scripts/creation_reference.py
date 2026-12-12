@@ -22,8 +22,6 @@ STEP_CREATION_PERKS, STEP_ATTRIBUTES, STEP_TAG_SKILLS, STEP_PERKS, STEP_REVIEW =
     "creation_perks", "attributes", "tag_skills", "perks", "review")
 GROUP_WHO, GROUP_ORIGIN, GROUP_ABILITIES, GROUP_PERKS, GROUP_REVIEW = "who", "origin", "abilities", "perks", "review"
 FIELD_POINTS = "points"
-# The draft's trained skill, which the chosen background must train (docs/modules/backgrounds.md#the-trained-skill).
-FIELD_TRAINED_SKILL = "trained_skill"
 # Each step's group and the draft fields it sets.
 FLOW = (
     (STEP_NAME, GROUP_WHO, (STEP_NAME,)),
@@ -225,17 +223,6 @@ def run_check(vector):
         row["key"]: evaluate_formula(progression["skill_start"], {}, {"attribute": attributes[row["associated_ability"]]}) + bonuses.get(row["key"], 0)
         for row in skills
     }
-    if FIELD_TRAINED_SKILL in draft:
-        trained = draft[FIELD_TRAINED_SKILL]
-        trained_key = trained.rsplit("/", 1)[-1] if isinstance(trained, str) else None
-        listed = set()
-        if background is not None:
-            listed = {ref.rsplit("/", 1)[-1] for ref in backgrounds[background].get("trained_skills", [])}
-        if trained_key in listed:
-            starting[trained_key] += progression["trained_skill_bonus"]
-        else:
-            problems.append({"step": STEP_BACKGROUND, "message": f'trained skill "{trained}" is not trained by the chosen background'})
-
     # The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
     most_starting = apply_modifiers(rules["starting_perks"], [m for m in modifiers if m["target"] == TARGET_STARTING_PERKS])
     starting_perks = _chosen(draft.get(STEP_PERKS, []), FEATURE, FEATURE, lambda key: key in features, problems, STEP_PERKS)

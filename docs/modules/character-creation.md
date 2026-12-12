@@ -365,16 +365,16 @@ AGI 5, then the dwarf's +1 STR, +2 END, −1 AGI). Tag skills `blunt`, `block`,
 <!-- characters:borin -->
 | Level | XP | Perk taken | Pool | `athletics` | `blunt` | `shields` | HP | MP | AP | Carry | Init |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0 | — | 19 | 24 | 27 | 39 | 83 | 42 | 3 | 95 | 5 |
-| 2 | 900 | `hardened_hide` | 17 | 27 | 37 | 43 | 102 | 44 | 3 | 95 | 5 |
-| 3 | 2700 | `hardened_hide` (rank 2) | 21 | 37 | 48 | 43 | 121 | 46 | 3 | 95 | 5 |
-| 4 | 5400 | `pack_mule` | 18 | 37 | 58 | 51 | 125 | 48 | 3 | 120 | 5 |
-| 5 | 9000 | `fates_reprieve` | 20 | 47 | 58 | 61 | 129 | 50 | 3 | 120 | 5 |
-| 6 | 13500 | `crushing_blow` | 16 | 47 | 58 | 61 | 133 | 52 | 3 | 120 | 5 |
-| 7 | 18900 | `hardened_hide` (rank 3) | 22 | 47 | 70 | 71 | 152 | 54 | 3 | 120 | 5 |
-| 8 | 25200 | `iron_stomach` | 18 | 65 | 70 | 71 | 156 | 56 | 3 | 120 | 5 |
-| 9 | 32400 | `shield_wall` | 19 | 65 | 80 | 80 | 160 | 58 | 3 | 120 | 5 |
-| 10 | 40500 | `scavenger` | 17 | 76 | 80 | 80 | 164 | 60 | 3 | 120 | 5 |
+| 1 | 0 | — | 19 | 32 | 27 | 39 | 83 | 42 | 3 | 95 | 5 |
+| 2 | 900 | `hardened_hide` | 17 | 35 | 37 | 43 | 102 | 44 | 3 | 95 | 5 |
+| 3 | 2700 | `hardened_hide` (rank 2) | 21 | 45 | 48 | 43 | 121 | 46 | 3 | 95 | 5 |
+| 4 | 5400 | `pack_mule` | 18 | 45 | 58 | 51 | 125 | 48 | 3 | 120 | 5 |
+| 5 | 9000 | `fates_reprieve` | 20 | 55 | 58 | 61 | 129 | 50 | 3 | 120 | 5 |
+| 6 | 13500 | `crushing_blow` | 16 | 55 | 58 | 61 | 133 | 52 | 3 | 120 | 5 |
+| 7 | 18900 | `hardened_hide` (rank 3) | 22 | 55 | 70 | 71 | 152 | 54 | 3 | 120 | 5 |
+| 8 | 25200 | `iron_stomach` | 18 | 73 | 70 | 71 | 156 | 56 | 3 | 120 | 5 |
+| 9 | 32400 | `shield_wall` | 19 | 73 | 80 | 80 | 160 | 58 | 3 | 120 | 5 |
+| 10 | 40500 | `scavenger` | 17 | 84 | 80 | 80 | 164 | 60 | 3 | 120 | 5 |
 
 Gear by level 10: `light_crossbow`, `standard_shield`, `longsword`, `mace`, `chainmail`, `helmet`, `breastplate`, `warhammer`.
 Spells by level 10: none.

@@ -111,11 +111,6 @@
           "required": ["per_level", "categories"],
           "additionalProperties": false
         },
-        "trained_skill_bonus": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "What the trained skill adds at the start: a character's, picked from its background's trained_skills, and a monster's main attack skill (docs/core/actor-sheet.md#the-trained-skill)."
-        },
         "monster_hp_multiplier": {
           "type": "object",
           "description": "A monster's HP is the player formula (derived/core.json, the hp row) before perks, times its role's multiplier, rounded down, at least 1 (docs/core/actor-sheet.md, DE_S02_03).",

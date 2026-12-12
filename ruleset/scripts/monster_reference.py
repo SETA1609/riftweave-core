@@ -108,22 +108,6 @@ def monster_attacks(monster):
     return [] if damaging_effects(monster) else [dict(SLAM)]
 
 
-def main_attack_skill(monster):
-    """The skill key (bare, e.g. "blades") the monster's trained skill bonus goes to
-    (docs/core/actor-sheet.md#the-trained-skill): its first attack's skill (monster_attacks; a
-    natural weapon's is unarmed, a carried weapon's is its row's skill), else its first spell's
-    <color>_magic, else None."""
-    attacks = monster_attacks(monster)
-    if attacks:
-        return attack_skill(attacks[0])
-    spells = monster.get("spells") or []
-    if spells:
-        spell_key = spells[0].rsplit("/", 1)[-1]
-        row = next(row for row in _load("spells/core.json")["spells"] if row["key"] == spell_key)
-        return f"{row['color']}_magic"
-    return None
-
-
 def feature_attack_dice(feature, size):
     """A feature's natural weapon dice, moved by the actor's size as a creature's are."""
     return attack_dice({"size": size}, {"weapon": feature["natural_weapon"]})

@@ -28,7 +28,6 @@
               "core:feature/beast_phobia"
             ],
             "background": "core:background/former_soldier",
-            "trained_skill": "core:skill/blades",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",
@@ -162,7 +161,6 @@
               "core:feature/beast_phobia"
             ],
             "background": "core:background/former_soldier",
-            "trained_skill": "core:skill/blunt",
             "suggested_tag_skills": [
               "core:skill/blunt",
               "core:skill/heavy_armor",
@@ -284,7 +282,6 @@
               "core:feature/small_frame"
             ],
             "background": "core:background/noble_scion",
-            "trained_skill": "core:skill/blades",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/evasion",
@@ -421,7 +418,6 @@
               "core:feature/iron_allergy"
             ],
             "background": "core:background/hedge_witch",
-            "trained_skill": "core:skill/orange_magic",
             "suggested_tag_skills": [
               "core:skill/orange_magic",
               "core:skill/black_magic",
@@ -711,7 +707,6 @@
               "core:feature/beast_phobia"
             ],
             "background": "core:background/former_soldier",
-            "trained_skill": "core:skill/blades",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",
@@ -1281,7 +1276,7 @@
           "survival": 19,
           "animal_handling": 17,
           "medicine": 15,
-          "athletics": 23,
+          "athletics": 31,
           "repair": 15,
           "alchemy": 15,
           "blacksmithing": 23,
@@ -1641,7 +1636,7 @@
           "survival": 19,
           "animal_handling": 19,
           "medicine": 15,
-          "athletics": 27,
+          "athletics": 35,
           "repair": 15,
           "alchemy": 15,
           "blacksmithing": 27,
