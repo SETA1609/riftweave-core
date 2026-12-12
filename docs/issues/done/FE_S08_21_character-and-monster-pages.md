@@ -1,5 +1,6 @@
 #### FE_S08_21_character-and-monster-pages A page for one character and one monster (frontend)
-- Status: review
+- Status: done
+- Merged: #627, 2026-12-12
 - Priority: medium
 - Needs: FE_S08_20_expandable-entity-card
 - Modified: 2026-11-29
