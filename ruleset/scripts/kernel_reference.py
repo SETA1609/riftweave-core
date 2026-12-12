@@ -283,7 +283,7 @@ HOW_GRANTED, HOW_OUTSIDE_RULES = "granted", "outside_rules"
 
 def run_character_template(vector):
     """Take on or remove a character template (docs/core/templates.md#taking-one-on): the GM
-    grants one; a player takes one only outside the rules; one per slot holds either way."""
+    grants one; a player takes one only outside the rules; one per family holds either way."""
     rows = {TEMPLATE_PREFIX + row["key"]: row for row in load_data("character_templates/core.json")["character_templates"]}
     held = list(vector.get("templates", []))
     ref = vector["template"]
@@ -301,10 +301,10 @@ def run_character_template(vector):
     outside = vector.get("outside_rules", False)
     if vector["by"] == TEMPLATE_BY_PLAYER and not outside:
         return {"error": "a player cannot take a template by the rules: the GM grants it, or it is taken outside the rules"}
-    slot = rows[ref]["slot"]
+    family = rows[ref]["family"]
     for other in refs:
-        if other in rows and rows[other]["slot"] == slot:
-            return {"error": f"the {slot} slot is taken by {other}"}
+        if other in rows and rows[other]["family"] == family:
+            return {"error": f"the {family} family is held by {other}"}
     return {"templates": held + [{"template": ref, "how": HOW_OUTSIDE_RULES if outside else HOW_GRANTED}]}
 
 

@@ -3,12 +3,12 @@
     "name": "take: the GM grants a template, held as granted",
     "operation": "take",
     "templates": [],
-    "template": "core:character_template/revenant",
+    "template": "core:template/revenant",
     "by": "gm",
     "expect": {
       "templates": [
         {
-          "template": "core:character_template/revenant",
+          "template": "core:template/revenant",
           "how": "granted"
         }
       ]
@@ -18,7 +18,7 @@
     "name": "take: a player cannot take one by the rules",
     "operation": "take",
     "templates": [],
-    "template": "core:character_template/revenant",
+    "template": "core:template/revenant",
     "by": "player",
     "expect": {
       "error": "a player cannot take a template by the rules: the GM grants it, or it is taken outside the rules"
@@ -28,13 +28,13 @@
     "name": "take: a player takes one outside the rules, held as outside_rules",
     "operation": "take",
     "templates": [],
-    "template": "core:character_template/revenant",
+    "template": "core:template/revenant",
     "by": "player",
     "outside_rules": true,
     "expect": {
       "templates": [
         {
-          "template": "core:character_template/revenant",
+          "template": "core:template/revenant",
           "how": "outside_rules"
         }
       ]
@@ -44,32 +44,32 @@
     "name": "take: the GM marks a take outside the rules",
     "operation": "take",
     "templates": [],
-    "template": "core:character_template/ghoul",
+    "template": "core:template/ghoul",
     "by": "gm",
     "outside_rules": true,
     "expect": {
       "templates": [
         {
-          "template": "core:character_template/ghoul",
+          "template": "core:template/ghoul",
           "how": "outside_rules"
         }
       ]
     }
   },
   {
-    "name": "take: one per slot, even outside the rules",
+    "name": "take: one per family, even outside the rules",
     "operation": "take",
     "templates": [
       {
-        "template": "core:character_template/revenant",
+        "template": "core:template/revenant",
         "how": "granted"
       }
     ],
-    "template": "core:character_template/ghoul",
+    "template": "core:template/ghoul",
     "by": "player",
     "outside_rules": true,
     "expect": {
-      "error": "the undeath slot is taken by core:character_template/revenant"
+      "error": "the undeath family is held by core:template/revenant"
     }
   },
   {
@@ -77,31 +77,31 @@
     "operation": "take",
     "templates": [
       {
-        "template": "core:character_template/revenant",
+        "template": "core:template/revenant",
         "how": "granted"
       }
     ],
-    "template": "core:character_template/revenant",
+    "template": "core:template/revenant",
     "by": "gm",
     "expect": {
-      "error": "core:character_template/revenant is already held"
+      "error": "core:template/revenant is already held"
     }
   },
   {
-    "name": "take: a ref that is no character template",
+    "name": "take: a ref that is no template",
     "operation": "take",
     "templates": [],
-    "template": "core:character_template/lich",
+    "template": "core:template/lich",
     "by": "gm",
     "expect": {
-      "error": "core:character_template/lich is not a character template"
+      "error": "core:template/lich is not a character template"
     }
   },
   {
     "name": "take: who takes it on is needed",
     "operation": "take",
     "templates": [],
-    "template": "core:character_template/revenant",
+    "template": "core:template/revenant",
     "expect": {
       "error": "take needs by: gm or player"
     }
@@ -111,11 +111,11 @@
     "operation": "remove",
     "templates": [
       {
-        "template": "core:character_template/revenant",
+        "template": "core:template/revenant",
         "how": "outside_rules"
       }
     ],
-    "template": "core:character_template/revenant",
+    "template": "core:template/revenant",
     "expect": {
       "templates": []
     }
@@ -125,13 +125,13 @@
     "operation": "remove",
     "templates": [
       {
-        "template": "core:character_template/revenant",
+        "template": "core:template/revenant",
         "how": "granted"
       }
     ],
-    "template": "core:character_template/ghoul",
+    "template": "core:template/ghoul",
     "expect": {
-      "error": "core:character_template/ghoul is not held"
+      "error": "core:template/ghoul is not held"
     }
   }
 ]

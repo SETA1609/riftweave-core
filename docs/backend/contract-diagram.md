@@ -450,7 +450,7 @@ classDiagram
 
 ## character_template
 
-Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per slot always holds.
+Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per family always holds.
 
 ```mermaid
 classDiagram

@@ -1,6 +1,6 @@
 // Package charactertemplate is the `character_template` command (docs/core/templates.md#taking-one-on):
 // take on or remove a held character template. The GM grants one; a player takes one only outside
-// the rules; one per slot holds either way. The Python twin is run_character_template in
+// the rules; one per family holds either way. The Python twin is run_character_template in
 // ruleset/scripts/kernel_reference.py.
 package charactertemplate
 
@@ -36,7 +36,7 @@ const (
 	HowOutsideRules = "outside_rules"
 )
 
-const templatePrefix = "core:character_template/"
+const templatePrefix = "core:template/"
 
 // Input is the `character_template` command's input.
 type Input struct {
@@ -86,8 +86,8 @@ func take(ruleset *data.Ruleset, input *Input, held []derived.HeldTemplate) (Res
 		return Result{}, errors.New("a player cannot take a template by the rules: the GM grants it, or it is taken outside the rules")
 	}
 	for _, entry := range held {
-		if other, ok := row(ruleset, entry.Template); ok && other.Slot == template.Slot {
-			return Result{}, fmt.Errorf("the %s slot is taken by %s", template.Slot, entry.Template)
+		if other, ok := row(ruleset, entry.Template); ok && other.Family == template.Family {
+			return Result{}, fmt.Errorf("the %s family is held by %s", template.Family, entry.Template)
 		}
 	}
 	var how string = HowGranted

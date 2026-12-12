@@ -33,7 +33,7 @@ a held template   { template, how }   how: granted (a GM's story or game event) 
   level-up choice, and the GM grants it through a story or a game event (`how: granted`). The app
   has a checkbox, off by default, to take one anyway, for a supposed character (an NPC, a
   one-shot, a what-if build): `how: outside_rules`, so the sheet shows the character was built
-  outside the rules. The checkbox lifts only the grant rule; one per slot still holds. [A]
+  outside the rules. The checkbox lifts only the grant rule; one per family still holds. [A]
 - **Validation:** `validate.py` checks that every ref resolves (skills, perks, the creature type),
   that every modifier is innate, and that each slot is one of the slots above. [A]
 - **Cost:** a template costs nothing by itself; a row may carry its price as drawbacks (negative
@@ -79,8 +79,8 @@ output  templates   the held list after, in the order taken
 ```
 
 - **take** is refused, in this order, when the ref is no template, when it is already
-  held, when `by` is missing, when a player takes one without `outside_rules`, and when its slot
-  is taken. The GM's take is held as `granted`; a take with `outside_rules` as `outside_rules`,
+  held, when `by` is missing, when a player takes one without `outside_rules`, and when its family
+  is already held. The GM's take is held as `granted`; a take with `outside_rules` as `outside_rules`,
   by the GM or a player. [V 2026-12-11, `character_template.json` in Python and Go]
 - **remove** takes a held template off; one not held is refused. Without it, `derived` gives the
   sheet the character had before. [V 2026-12-11, an MCP session test]
