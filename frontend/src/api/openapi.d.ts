@@ -245,7 +245,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per slot always holds.
+         * Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per family always holds.
          * @description The rules are in docs/core/templates.md.
          */
         post: operations["character_template"];
@@ -2497,7 +2497,7 @@ export interface operations {
                     by?: "gm" | "player";
                     /** @enum {string} */
                     operation: "take" | "remove";
-                    /** @description Take it anyway, as the app's checkbox for a supposed character: held as outside_rules. It lifts only the grant rule; one per slot still holds. */
+                    /** @description Take it anyway, as the app's checkbox for a supposed character: held as outside_rules. It lifts only the grant rule; one per family still holds. */
                     outside_rules?: boolean;
                     /** @description The template to take on or remove. */
                     template: string;
