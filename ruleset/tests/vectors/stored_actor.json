@@ -756,7 +756,7 @@
       },
       "templates": [
         {
-          "template": "core:character_template/revenant",
+          "template": "core:template/revenant",
           "how": "outside_rules"
         }
       ]
@@ -842,7 +842,7 @@
         },
         "templates": [
           {
-            "template": "core:character_template/revenant",
+            "template": "core:template/revenant",
             "how": "outside_rules"
           }
         ]
