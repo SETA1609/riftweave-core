@@ -2325,6 +2325,192 @@ def run_encounter(vector):
     return encounter_view(state)
 
 
+# The arena (BE_S08_32, docs/backend/sessions.md#the-arena): a fight turn by turn over encounter,
+# action_menu, and attack_sequence. It adds no rule: it holds the pools, draws every roll from a
+# seed, and writes each turn's AP into a ledger.
+ARENA_START = "start"
+ARENA_ACT = "act"
+ARENA_TURN_END = "turn_end"
+ARENA_AUTO = "auto"
+ARENA_MASK = (1 << 64) - 1
+ARENA_GAMMA = 0x9E3779B97F4A7C15
+ARENA_MIX_ONE = 0xBF58476D1CE4E5B9
+ARENA_MIX_TWO = 0x94D049BB133111EB
+ARENA_MAX_ROUNDS = 50
+ARENA_STRIKES_DRAWN = 8
+ARENA_DRAW = "draw"
+KIND_ATTACK = "attack"
+VERDICT_SPENT = "spent"
+VERDICT_HELD = "held"
+VERDICT_PASSED = "passed"
+VERDICT_UNSPENT = "unspent"
+
+
+def arena_draw(arena, sides):
+    """The next roll, 1 to sides: SplitMix64 at the seed plus the draw count, so a step needs no
+    hidden generator and a replay is the same."""
+    arena["draws"] += 1
+    value = (arena["seed"] + arena["draws"] * ARENA_GAMMA) & ARENA_MASK
+    value = ((value ^ (value >> 30)) * ARENA_MIX_ONE) & ARENA_MASK
+    value = ((value ^ (value >> 27)) * ARENA_MIX_TWO) & ARENA_MASK
+    return 1 + (value ^ (value >> 31)) % sides
+
+
+def arena_rolls(arena, dice):
+    """The attack and damage rolls of up to ARENA_STRIKES_DRAWN strikes, drawn on a copy: only the
+    strikes made are kept, by the draws they used."""
+    scratch = {"seed": arena["seed"], "draws": arena["draws"]}
+    count, sides = (int(part) for part in dice.split("d"))
+    rolls = []
+    for _ in range(ARENA_STRIKES_DRAWN):
+        attack = arena_draw(scratch, 100)
+        rolls.append({"attack": attack, "damage": sum(arena_draw(scratch, sides) for _ in range(count))})
+    return rolls
+
+
+def arena_combatant(arena, key):
+    return next(combatant for combatant in arena["combatants"] if combatant["id"] == key)
+
+
+def arena_menu(arena, combatant, ap):
+    return run_action_menu({**combatant["menu"], "ap": ap, "turn_start": True})
+
+
+def arena_turn(arena, key):
+    combatant = arena_combatant(arena, key)
+    return {"id": key, "ap_start": combatant["ap"], "ap": combatant["ap"], "actions": []}
+
+
+def arena_view(arena, **rest):
+    view = {"arena": arena, **rest}
+    if "winner" not in arena:
+        view["current"] = {"id": arena["turn"]["id"], "ap": arena["turn"]["ap"]}
+    return view
+
+
+def arena_opponents(arena, combatant):
+    return [other for other in arena["combatants"] if other["side"] != combatant["side"] and other["hp"] > 0]
+
+
+def arena_winner(arena):
+    for side in {combatant["side"] for combatant in arena["combatants"]}:
+        if not any(other["hp"] > 0 for other in arena["combatants"] if other["side"] != side):
+            return side
+    return None
+
+
+def arena_act(arena, entry_key):
+    """One menu entry of the actor on turn: refused unless it is available, then its strikes run
+    through attack_sequence on the rolls the seed gives, and its AP is spent."""
+    turn = arena["turn"]
+    actor = arena_combatant(arena, turn["id"])
+    menu = arena_menu(arena, actor, turn["ap"])
+    entry = next((candidate for candidate in menu["entries"] if candidate["key"] == entry_key), None)
+    if entry is None:
+        return {"error": f'"{entry_key}" is not in the menu of {actor["id"]}'}
+    if not entry["available"]:
+        return {"error": f'"{entry_key}" is not available to {actor["id"]}: {entry["why"]}'}
+    if entry["kind"] != KIND_ATTACK:
+        return {"error": f'the arena resolves attacks; "{entry_key}" is a {entry["kind"]}'}
+    foes = arena_opponents(arena, actor)
+    result = run_attack_sequence({
+        "action": entry_key, "loadout": actor["menu"]["loadout"], "ap": turn["ap"], "attacker": actor["attacker"],
+        "foes": [{**foe["defender"], "hp": foe["hp"]} for foe in foes], "damage": actor["damage"],
+        "rolls": arena_rolls(arena, actor["dice"])})
+    if "error" in result:
+        return result
+    arena["draws"] += 2 * len(result["strikes"])
+    for foe, hp in zip(foes, result["hp"]):
+        foe["hp"] = hp
+    turn["actions"].append({"entry": entry_key, "ap": result["ap"]})
+    turn["ap"] -= result["ap"]
+    winner = arena_winner(arena)
+    if winner:
+        arena["winner"] = winner
+    return {"entry": entry_key, "ap": result["ap"], "lost": result["lost"], "strikes": result["strikes"]}
+
+
+def arena_end_turn(arena, passing):
+    """Close the actor's turn in the ledger: spent, held, or unspent (an affordable entry is left,
+    which needs pass: true and is then passed); then the next living actor's turn opens."""
+    turn = arena["turn"]
+    actor = arena_combatant(arena, turn["id"])
+    menu = arena_menu(arena, actor, turn["ap"])
+    left = [entry for entry in menu["entries"] if entry["available"] and entry["ap"] > 0]
+    if left and not passing:
+        return {"error": f'{actor["id"]} has {turn["ap"]} AP and can still take {left[0]["key"]} ({left[0]["ap"]} AP): end the turn with pass: true'}
+    if left:
+        verdict = VERDICT_PASSED
+    elif turn["ap"] > 0 and menu["end_turn"]["held"] > 0:
+        verdict = VERDICT_HELD
+    else:
+        verdict = VERDICT_SPENT
+    arena["ledger"].append({
+        "round": arena["encounter"]["round"], "id": turn["id"], "ap_start": turn["ap_start"],
+        "actions": turn["actions"], "ap_end": turn["ap"], "verdict": verdict})
+    encounter = arena["encounter"]
+    while True:
+        encounter = advance(encounter)
+        if arena_combatant(arena, encounter["order"][encounter["turn"]])["hp"] > 0:
+            break
+    arena["encounter"] = encounter
+    if encounter["round"] > ARENA_MAX_ROUNDS:
+        arena["winner"] = ARENA_DRAW
+        return None
+    arena["turn"] = arena_turn(arena, encounter["order"][encounter["turn"]])
+    return None
+
+
+def arena_play_auto(arena):
+    """Every auto actor on turn takes the first attack its AP covers until none is left, then ends
+    its turn, until a manual actor is on turn or the fight is over."""
+    while "winner" not in arena and arena_combatant(arena, arena["turn"]["id"])["control"] == ARENA_AUTO:
+        actor = arena_combatant(arena, arena["turn"]["id"])
+        while "winner" not in arena:
+            menu = arena_menu(arena, actor, arena["turn"]["ap"])
+            pick = next((e for e in menu["entries"] if e["kind"] == KIND_ATTACK and e["available"] and e["ap"] > 0), None)
+            if pick is None:
+                break
+            if "error" in arena_act(arena, pick["key"]):
+                break
+        if "winner" not in arena:
+            arena_end_turn(arena, True)
+
+
+def run_arena(vector):
+    """The arena command: start a fight, take one menu entry, or end the turn; an auto side plays
+    its own turns in the same call."""
+    operation = vector["operation"]
+    if operation == ARENA_START:
+        combatants = [{**c, "hp_max": c["hp"], "control": c.get("control", "manual")} for c in vector["combatants"]]
+        started = run_encounter({"operation": ENCOUNTER_START, "combatants": [
+            {key: c[key] for key in ("id", "initiative", "agi", "lck")} for c in combatants]})
+        if "error" in started:
+            return started
+        arena = {"seed": vector["seed"], "draws": 0, "encounter": started["encounter"], "ledger": [], "combatants": [
+            {"id": c["id"], "side": c["side"], "control": c["control"], "hp": c["hp"], "hp_max": c["hp_max"], "ap": c["ap"],
+             "menu": c["menu"], "attacker": c["attacker"], "damage": c["damage"], "dice": c["dice"], "defender": c["defender"]}
+            for c in combatants]}
+        arena["turn"] = arena_turn(arena, started["current"]["id"])
+        arena_play_auto(arena)
+        return arena_view(arena)
+    arena = json.loads(json.dumps(vector["arena"]))
+    if "winner" in arena:
+        return {"error": "the fight is over"}
+    if operation == ARENA_ACT:
+        done = arena_act(arena, vector["entry"])
+        if "error" in done:
+            return done
+        return arena_view(arena, action=done)
+    if operation == ARENA_TURN_END:
+        refused = arena_end_turn(arena, vector.get("pass", False))
+        if refused:
+            return refused
+        arena_play_auto(arena)
+        return arena_view(arena)
+    return {"error": f'arena operation "{operation}" is not defined'}
+
+
 EVENT_MOVE = "move"
 EVENT_ATTACK = "attack"
 HAND_GUN = "hand_gun"
@@ -2691,6 +2877,7 @@ RUNNERS = {
     "attack_sequence": run_attack_sequence,
     "stance": run_stance,
     "action_menu": run_action_menu,
+    "arena": run_arena,
     "loot": run_loot,
     "hazard": run_hazard,
     "casting": run_casting,

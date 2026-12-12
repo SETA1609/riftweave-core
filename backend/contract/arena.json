@@ -1,0 +1,46 @@
+{
+  "$schema": "./command.schema.json",
+  "name": "arena",
+  "summary": "Playtest a fight one turn at a time: pick menu entries, end the turn, and read every turn's AP in a ledger. Every roll comes from the seed, so a run replays.",
+  "documentation": "docs/backend/sessions.md",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation": { "type": "string", "enum": ["start", "act", "turn_end"] },
+      "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "With start: the seed every roll is drawn from." },
+      "combatants": { "type": "array", "minItems": 2, "items": { "$ref": "common.json#/definitions/arena_combatant" }, "description": "With start: every fighter, both sides; initiatives must not tie." },
+      "arena": { "$ref": "common.json#/definitions/arena", "description": "With act and turn_end: the fight; a session step fills it from the session." },
+      "entry": { "type": "string", "description": "With act: the menu entry to take. The arena resolves the attack entries (attack, jab, full_attack, circle_cut)." },
+      "pass": { "type": "boolean", "description": "With turn_end: end the turn with an affordable entry left; recorded as passed. Default false." }
+    },
+    "required": ["operation"],
+    "additionalProperties": false
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "arena": { "$ref": "common.json#/definitions/arena" },
+      "current": {
+        "type": "object",
+        "description": "Whose turn it is and the AP they have left. Absent once the fight is over.",
+        "properties": { "id": { "type": "string" }, "ap": { "type": "integer", "minimum": 0 } },
+        "required": ["id", "ap"],
+        "additionalProperties": false
+      },
+      "action": {
+        "type": "object",
+        "description": "With act: what the entry did.",
+        "properties": {
+          "entry": { "type": "string" },
+          "ap": { "type": "integer", "minimum": 0, "description": "The AP it spent." },
+          "lost": { "type": "integer", "description": "The HP the foes lost." },
+          "strikes": { "type": "array", "items": { "type": "object" }, "description": "attack_sequence's strikes." }
+        },
+        "required": ["entry", "ap", "lost", "strikes"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["arena"],
+    "additionalProperties": false
+  }
+}

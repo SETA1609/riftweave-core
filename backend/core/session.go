@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/SETA1609/riftweave-core/backend/internal/arena"
 	"github.com/SETA1609/riftweave-core/backend/internal/bestiary"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/encounter"
@@ -45,6 +46,9 @@ type Session struct {
 	// Encounter is the fight the GM runs (docs/backend/sessions.md#encounters): encounter steps
 	// change it, and a replay rebuilds it from the log.
 	Encounter *encounter.State `json:"encounter,omitempty"`
+	// Arena is the playtest fight (docs/backend/sessions.md#the-arena): arena steps change it, and a
+	// replay rebuilds it from the log, seed and all.
+	Arena *arena.State `json:"arena,omitempty"`
 }
 
 // SessionBestiary is the bestiary's marks in a session.
@@ -160,7 +164,7 @@ func runSession(ruleset *data.Ruleset, input sessionInput) (sessionResult, error
 			}
 		}
 		var matches bool = reflect.DeepEqual(encodedValue(session.Actor), encodedValue(rebuilt.Actor))
-		session.Actor, session.Bestiary, session.Encounter = rebuilt.Actor, rebuilt.Bestiary, rebuilt.Encounter
+		session.Actor, session.Bestiary, session.Encounter, session.Arena = rebuilt.Actor, rebuilt.Bestiary, rebuilt.Encounter, rebuilt.Arena
 		session.RulesVersion = RulesVersion // rebuilt under these rules, whatever the save said
 		return sessionResult{Session: session, Matches: &matches}, nil
 	case operationLog:
@@ -610,6 +614,7 @@ type sessionStateAdapter struct {
 var sessionStateAdapters = map[string]sessionStateAdapter{
 	"bestiary":  {fill: fillBestiary, write: writeBestiary},
 	"encounter": {fill: fillEncounter, write: writeEncounter},
+	"arena":     {fill: fillArena, write: writeArena},
 }
 
 // fillEncounter gives a turn_end step the session's fight.
@@ -625,6 +630,22 @@ func writeEncounter(session *Session, result map[string]any) {
 	body, _ := json.Marshal(result["encounter"])
 	if json.Unmarshal(body, &state) == nil {
 		session.Encounter = &state
+	}
+}
+
+// fillArena gives an act or turn_end step the session's arena.
+func fillArena(session *Session, input map[string]any) {
+	if session.Arena != nil {
+		setDefault(input, "arena", encodedValue(session.Arena))
+	}
+}
+
+// writeArena keeps the fight the step returns.
+func writeArena(session *Session, result map[string]any) {
+	var state arena.State
+	body, _ := json.Marshal(result["arena"])
+	if json.Unmarshal(body, &state) == nil {
+		session.Arena = &state
 	}
 }
 
