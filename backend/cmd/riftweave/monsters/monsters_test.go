@@ -156,7 +156,7 @@ func TestNewTakesTemplatesAndOverridesAndSaysWhereEachFieldCameFrom(t *testing.T
 	if !reflect.DeepEqual(row.Templates, []string{"fire", "elder"}) || row.Overrides["label"] != "Ember Wolf" {
 		t.Fatalf("saved %s", made.Monster)
 	}
-	if made.Sources["label"] != SourceOverridden || made.Sources["resist"] != SourceTemplated || made.Sources["role"] != SourceInherited {
+	if made.Sources["label"] != SourceOverridden || made.Sources["resist"] != SourceTemplated || made.Sources["size"] != SourceInherited {
 		t.Fatalf("where each field came from: %v", made.Sources)
 	}
 	for _, refused := range [][]string{{"element=fire", "element=frost"}, {"element=elder"}, {"nature=nothing"}, {"fire"}, {"rank=fire"}} {

@@ -12,11 +12,22 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/files"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/monster"
+)
+
+// The template slots, and where a field of a checked monster came from (BE_S20_12).
+const (
+	SlotElement      = "element"
+	SlotNature       = "nature"
+	SourceOverridden = monster.SourceOverridden
+	SourceTemplated  = monster.SourceTemplated
+	SourceInherited  = monster.SourceInherited
 )
 
 // The suffix of a saved monster's file, and the label a new monster starts with when none is given.
@@ -24,10 +35,15 @@ const (
 	fileSuffix         = ".json"
 	newDescription     = "A GM's own monster."
 	labelField         = "label"
+	descriptionField   = "description"
 	roleField          = "role"
 	levelField         = "level"
 	creatureTypePrefix = "core:creature_type/"
 	monsterPrefix      = "core:monster/"
+	customPrefix       = monster.CustomPrefix
+	templateRefPrefix  = "core:template/"
+	templateSeparator  = "="
+	probeKey           = "options_probe"
 	commandCatalog     = "catalog"
 	catalogGet         = "get"
 	catalogMonsters    = "monsters"
@@ -47,9 +63,20 @@ type Library struct {
 
 // Checked is a saved monster: the row as written, composed, and its stat block.
 type Checked struct {
-	Monster  json.RawMessage `json:"monster"`
-	Composed map[string]any  `json:"composed"`
-	Sheet    map[string]any  `json:"sheet"`
+	Monster  json.RawMessage   `json:"monster"`
+	Composed map[string]any    `json:"composed"`
+	Sources  map[string]string `json:"sources"`
+	Sheet    map[string]any    `json:"sheet"`
+}
+
+// Start is a new monster: a key, what it is built on (a creature type, a core monster, or a saved
+// custom one as custom:monster/<key>), the templates it takes as slot=key (one per slot), and the
+// overrides it states, each field with its JSON value.
+type Start struct {
+	Key       string
+	From      string
+	Templates []string
+	Overrides map[string]json.RawMessage
 }
 
 // Entry is one row of the list.
@@ -92,7 +119,11 @@ func (library Library) Check(written json.RawMessage) (Checked, error) {
 	if _, err := library.path(head.Key); err != nil {
 		return Checked{}, &ProblemsError{Key: head.Key, Problems: []string{err.Error()}}
 	}
-	checked, err := library.Core.CustomMonster(written)
+	bases, err := library.bases()
+	if err != nil {
+		return Checked{}, err
+	}
+	checked, err := library.Core.CustomMonster(written, bases)
 	if err != nil {
 		return Checked{}, err
 	}
@@ -103,49 +134,188 @@ func (library Library) Check(written json.RawMessage) (Checked, error) {
 	if err := json.Compact(&compact, written); err != nil {
 		return Checked{}, err
 	}
-	return Checked{Monster: compact.Bytes(), Composed: checked.Composed, Sheet: checked.Sheet}, nil
+	return Checked{Monster: compact.Bytes(), Composed: checked.Composed, Sources: checked.Sources, Sheet: checked.Sheet}, nil
 }
 
 // New starts a monster from a creature type or a core monster and saves it. A key already saved
 // is refused.
 func (library Library) New(key, from string) (Checked, error) {
-	path, err := library.path(key)
+	return library.NewWith(Start{Key: key, From: from})
+}
+
+// NewWith starts a monster as the start says, checks it, and saves it; a refused one is not saved.
+func (library Library) NewWith(start Start) (Checked, error) {
+	path, err := library.path(start.Key)
 	if err != nil {
 		return Checked{}, err
 	}
 	if _, err := os.Stat(path); err == nil {
-		return Checked{}, fmt.Errorf("monster %q is already saved", key)
+		return Checked{}, fmt.Errorf("monster %q is already saved", start.Key)
 	}
-	if !strings.HasPrefix(from, creatureTypePrefix) && !strings.HasPrefix(from, monsterPrefix) {
-		return Checked{}, fmt.Errorf("a monster starts from a core:creature_type or a core:monster, not %q", from)
+	overrides, err := library.startOverrides(start.Key, start.From)
+	if err != nil {
+		return Checked{}, err
 	}
+	for field, value := range start.Overrides {
+		overrides[field] = value
+	}
+	var row struct {
+		Key       string         `json:"key"`
+		Base      string         `json:"base"`
+		Templates []string       `json:"templates,omitempty"`
+		Overrides map[string]any `json:"overrides"`
+	} = struct {
+		Key       string         `json:"key"`
+		Base      string         `json:"base"`
+		Templates []string       `json:"templates,omitempty"`
+		Overrides map[string]any `json:"overrides"`
+	}{Key: start.Key, Base: start.From, Overrides: overrides}
+	if len(start.Templates) > 0 {
+		options, err := library.Options(start.From)
+		if err != nil {
+			return Checked{}, err
+		}
+		if row.Templates, err = templateKeys(start.Templates, options); err != nil {
+			return Checked{}, err
+		}
+	}
+	encoded, err := json.Marshal(row)
+	if err != nil {
+		return Checked{}, err
+	}
+	return library.Save(encoded)
+}
+
+// startOverrides are the overrides a new monster starts with: a label from its key, and a level
+// where it is derived from another monster (a derived monster states its level), or a description
+// where it starts from a creature type.
+func (library Library) startOverrides(key, from string) (map[string]any, error) {
 	var words []string = strings.Split(key, "_")
 	for index, word := range words {
 		words[index] = strings.ToUpper(word[:1]) + word[1:]
 	}
-	type overrides struct {
-		Label       string `json:"label"`
-		Description string `json:"description,omitempty"`
-		Level       *int64 `json:"level,omitempty"`
+	var start map[string]any = map[string]any{labelField: strings.Join(words, " ")}
+	var err error
+	var level *int64
+	switch {
+	case strings.HasPrefix(from, creatureTypePrefix):
+		start[descriptionField] = newDescription
+	case strings.HasPrefix(from, monsterPrefix):
+		level, err = library.coreLevel(from)
+	case strings.HasPrefix(from, customPrefix):
+		level, err = library.customLevel(strings.TrimPrefix(from, customPrefix))
+	default:
+		return nil, fmt.Errorf("a monster starts from a core:creature_type, a core:monster, or a saved custom:monster, not %q", from)
 	}
-	var start overrides = overrides{Label: strings.Join(words, " ")}
-	if strings.HasPrefix(from, creatureTypePrefix) {
-		start.Description = newDescription
-	} else {
-		// A monster derived from a core monster states its level; it starts at the core one's.
-		if start.Level, err = library.coreLevel(from); err != nil {
-			return Checked{}, err
+	if err != nil {
+		return nil, err
+	}
+	if level != nil {
+		start[levelField] = *level
+	}
+	return start, nil
+}
+
+// customLevel is a saved custom monster's level, composed.
+func (library Library) customLevel(key string) (*int64, error) {
+	checked, err := library.Show(key)
+	if err != nil {
+		return nil, fmt.Errorf("%s%s: %v", customPrefix, key, err)
+	}
+	if level, ok := checked.Composed[levelField].(float64); ok {
+		var stated int64 = int64(level)
+		return &stated, nil
+	}
+	return nil, nil
+}
+
+// templateKeys read the choices as slot=key (a core:template/<key> ref is read as the key it
+// names), each a template that fits its slot, one per slot, as the base leaves them.
+func templateKeys(chosen []string, options core.MonsterOptions) ([]string, error) {
+	var keys []string
+	var slots = map[string]bool{}
+	for _, choice := range chosen {
+		slot, key, found := strings.Cut(choice, templateSeparator)
+		if !found {
+			slot, key = "", strings.TrimPrefix(choice, templateRefPrefix)
+			if key == choice {
+				return nil, fmt.Errorf("a template is chosen as slot=key or core:template/<key>, not %q", choice)
+			}
+		}
+		var fits string
+		for offered, templates := range options.Slots {
+			if slot != "" && offered != slot {
+				continue
+			}
+			if slices.ContainsFunc(templates, func(template monster.Template) bool { return template.Key == key }) {
+				fits = offered
+			}
+		}
+		if fits == "" {
+			if taken, filled := options.Filled[slot]; filled {
+				return nil, fmt.Errorf("the base already fills the %s slot with %s", slot, taken)
+			}
+			return nil, fmt.Errorf("%s is no template that fits %s", key, cmpOr(slot, "any open slot"))
+		}
+		if slots[fits] {
+			return nil, fmt.Errorf("two templates are both in the %s slot", fits)
+		}
+		slots[fits] = true
+		keys = append(keys, key)
+	}
+	return keys, nil
+}
+
+func cmpOr(value, fallback string) string {
+	if value == "" {
+		return fallback
+	}
+	return value
+}
+
+// Options are the choices a new monster has on a base: the slots still open with the templates
+// that fit, the slots the base fills, and the fields an override may change.
+func (library Library) Options(from string) (core.MonsterOptions, error) {
+	overrides, err := library.startOverrides(probeKey, from)
+	if err != nil {
+		return core.MonsterOptions{}, err
+	}
+	probe, err := json.Marshal(map[string]any{"key": probeKey, "base": from, "overrides": overrides})
+	if err != nil {
+		return core.MonsterOptions{}, err
+	}
+	bases, err := library.bases()
+	if err != nil {
+		return core.MonsterOptions{}, err
+	}
+	options, err := library.Core.MonsterOptions(probe, bases)
+	if err != nil {
+		var refused interface{ Error() string } = err
+		return core.MonsterOptions{}, fmt.Errorf("%s: %v", from, refused)
+	}
+	return options, nil
+}
+
+// bases are the saved monsters by key, as the rows a custom base is found in.
+func (library Library) bases() (map[string]json.RawMessage, error) {
+	found, err := os.ReadDir(library.Directory)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var rows map[string]json.RawMessage = map[string]json.RawMessage{}
+	for _, item := range found {
+		key, isMonster := strings.CutSuffix(item.Name(), fileSuffix)
+		if item.IsDir() || !isMonster || !keyPattern.MatchString(key) {
+			continue
+		}
+		if written, err := library.Get(key); err == nil {
+			rows[key] = written
 		}
 	}
-	row, err := json.Marshal(struct {
-		Key       string    `json:"key"`
-		Base      string    `json:"base"`
-		Overrides overrides `json:"overrides"`
-	}{key, from, start})
-	if err != nil {
-		return Checked{}, err
-	}
-	return library.Save(row)
+	return rows, nil
 }
 
 // coreLevel is a core monster's level, as the catalog gives it.
@@ -278,8 +448,16 @@ func (library Library) Import(content []byte) (Checked, error) {
 // Tools is the list as the MCP monster tools read it: each method returns the tool's JSON.
 type Tools struct{ Library Library }
 
-func (tools Tools) New(key, from string) (json.RawMessage, error) {
-	return encoded(tools.Library.New(key, from))
+func (tools Tools) New(key, from string, templates []string, overrides map[string]json.RawMessage) (json.RawMessage, error) {
+	return encoded(tools.Library.NewWith(Start{Key: key, From: from, Templates: templates, Overrides: overrides}))
+}
+
+func (tools Tools) Options(from string) (json.RawMessage, error) {
+	options, err := tools.Library.Options(from)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(options)
 }
 
 func (tools Tools) Save(written json.RawMessage) (json.RawMessage, error) {
