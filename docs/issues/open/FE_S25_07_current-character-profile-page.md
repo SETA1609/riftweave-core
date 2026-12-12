@@ -1,7 +1,7 @@
 #### FE_S25_07_current-character-profile-page Play as the current character (frontend)
 - Status: todo
 - Priority: high
-- Needs: BE_S25_04_current-character-profile, FE_S25_06_character-roster-page
+- Needs: BE_S25_04_current-character-profile, FE_S25_06_character-roster-page, FE_S25_15_profile-store-write
 - Modified: 2026-11-24
 - Do: Owner request, 2026-11-24: later a single player selects the profile, and the profile is the current selected character.
   - **Selecting:** from the roster (FE_S25_06), from the end of the creation flow (FE_S25_05), or from a switcher in the header, which shows the current character's name and level and lists the others. The profile is kept in IndexedDB beside the character list, as `common.json#/definitions/profile`.
