@@ -535,7 +535,6 @@ func list(items []object) []any {
 	return result
 }
 
-
 // Template is a template a row may take: its key, label, and slot.
 type Template struct {
 	Key   string `json:"key"`
