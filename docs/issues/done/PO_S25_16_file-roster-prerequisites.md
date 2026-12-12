@@ -1,5 +1,6 @@
 #### PO_S25_16_file-roster-prerequisites File what the roster needs: race and background on the actor, and a profile write
-- Status: review
+- Status: done
+- Merged: #632, 2026-12-12
 - Priority: high
 - Needs: —
 - Modified: 2026-12-12
