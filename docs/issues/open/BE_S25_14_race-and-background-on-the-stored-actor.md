@@ -1,0 +1,14 @@
+#### BE_S25_14_race-and-background-on-the-stored-actor A stored actor keeps its race and its background (backend)
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-12
+- Do: found while starting FE_S25_06 (the roster): its card shows race and background and filters on race, but `common.json#/definitions/stored_actor` has neither field, so the character list (`character_summaries`) can never fill them. A stored actor names the race and the background it was made with.
+  - **The stored actor:** gains `race` and `background` (typed refs `core:race/<key>`, `core:background/<key>`), optional, so a character made before this has neither and its summary leaves them out, as the summary already does. [A]
+  - **The creation flow** (`creation` steps, BE_S25_03) writes them into the actor it makes, and `build` does the same for a build's race and background.
+  - **Files:** a character file with neither still imports and exports; one with them keeps them through the sync rule.
+  - **Docs:** docs/core/state.md#the-stored-actor and docs/backend/files.md#the-character-list say the summary reads them.
+- Keys: stored actor `race`, `background`
+- Files: ~12 (backend/contract/common.json, backend/internal/stored/stored.go, backend/internal/creation, backend/internal/build/build.go, ruleset/scripts/kernel_reference.py, creation_reference.py, ruleset/tests/vectors/stored_actor.json, creation.json, docs/core/state.md, docs/backend/files.md, docs/decisions/BE_S25_14_race-and-background-on-the-stored-actor.md, changes/BE_S25_14_race-and-background-on-the-stored-actor.md)
+- See: docs/issues/open/FE_S25_06_character-roster-page.md, docs/backend/files.md#the-character-list
+- Done when: the creation vectors give an actor with its race and background; a stored actor without them still checks; a character file keeps both through an export and an import, in Python and Go.
