@@ -136,7 +136,7 @@ def apply_damage(spell, effects, check, vector, caster):
     from kernel_reference import apply_modifiers, run_combat  # kernel_reference imports this module
 
     types = {row["key"] for row in load_data("combat/damage_types.json")["damage_types"]}
-    templates = {f"core:monster_template/{row['key']}": row for row in load_data("monsters/templates.json")["monster_templates"]}
+    templates = {f"core:template/{row['key']}": row for row in load_data("monsters/templates.json")["monster_templates"]}
     elements = {templates[ref].get("damage_type") for ref in caster.get("summon_templates", []) if ref in templates}
     bonded = apply_modifiers(0, [m for m in vector.get("modifiers", []) if m["target"] == "bonded_element_damage"])
     target = vector["target"]

@@ -5,7 +5,8 @@
       "key": "revenant",
       "label": "Revenant",
       "description": "Back from the grave by a will that would not rest: tougher and stronger, colder to others, and hard to poison or sicken. An example of the template model; the lich and the vampire come in their own issue.",
-      "slot": "undeath",
+      "slot": "nature",
+      "family": "undeath",
       "attributes": {
         "end": 2,
         "str": 1,
@@ -49,7 +50,8 @@
       "key": "ghoul",
       "label": "Ghoul",
       "description": "A hunger that outlived death: quicker and hardier, with a nose for the dead. A second example in the undeath slot, so the one-per-slot rule has two rows to refuse.",
-      "slot": "undeath",
+      "slot": "nature",
+      "family": "undeath",
       "attributes": {
         "agi": 1,
         "end": 1

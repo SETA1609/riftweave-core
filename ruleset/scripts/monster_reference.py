@@ -19,7 +19,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 NATURAL_PREFIX = "core:natural_weapon/"
 WEAPON_PREFIX = "core:weapon/"
 FEATURE_PREFIX = "core:feature/"
-TEMPLATE_PREFIX = "core:monster_template/"
+TEMPLATE_PREFIX = "core:template/"
 MONSTER_PREFIX = "core:monster/"
 
 

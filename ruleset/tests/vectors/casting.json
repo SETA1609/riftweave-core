@@ -2516,7 +2516,7 @@
         "core:summon/elemental"
       ],
       "summon_templates": [
-        "core:monster_template/fire"
+        "core:template/fire"
       ]
     },
     "modifiers": [
@@ -2562,7 +2562,7 @@
         "core:summon/elemental"
       ],
       "summon_templates": [
-        "core:monster_template/frost"
+        "core:template/frost"
       ]
     },
     "modifiers": [
