@@ -21,8 +21,10 @@ const (
 	basesFolder   = "monsters/bases/"
 )
 
-// The two kinds of base a row names.
+// The kinds of base a row names: a core monster, a creature type, and a GM's own monster
+// (BE_S20_12), which the caller hands to Compose.
 const (
+	CustomPrefix       = "custom:monster/"
 	monsterPrefix      = "core:monster/"
 	creatureTypePrefix = "core:creature_type/"
 	damagePrefix       = "damage_"
@@ -75,18 +77,32 @@ type composed struct {
 type composer struct {
 	files     fs.FS
 	core      map[string]object
+	custom    map[string]object
 	templates map[string]object
 	problems  []string
 }
 
-// Compose is the flat row of one written monster row, or every reason it does not compose.
-func Compose(files fs.FS, row map[string]any) (map[string]any, []string) {
-	var made composer = composer{files: files, core: byKey(files, coreFile, "monsters"), templates: byKey(files, templatesFile, "monster_templates")}
-	result, ok := made.resolve(row, nil)
-	if !ok || len(made.problems) > 0 {
-		return nil, made.problems
+// Composed is the flat row of a written monster row, and the template of each slot it fills, its
+// base's and its own.
+type Composed struct {
+	Row    map[string]any
+	Filled map[string]string
+}
+
+// Compose is the flat row of one written monster row, or every reason it does not compose. A row
+// whose base is a GM's own monster (custom:monster/<key>) finds it in custom, by key.
+func Compose(files fs.FS, row map[string]any, custom map[string]map[string]any) (Composed, []string) {
+	var made composer = composer{files: files, core: byKey(files, coreFile, "monsters"), custom: custom, templates: byKey(files, templatesFile, "monster_templates")}
+	// The row's own key starts the chain, so a monster that is its own base, however far round, is a cycle.
+	var chain []string
+	if key, _ := row[fieldKey].(string); key != "" && custom != nil {
+		chain = []string{CustomPrefix + key}
 	}
-	return result.row, nil
+	result, ok := made.resolve(row, chain)
+	if !ok || len(made.problems) > 0 {
+		return Composed{}, made.problems
+	}
+	return Composed{Row: result.row, Filled: result.filled}, nil
 }
 
 func byKey(files fs.FS, file, wrapper string) map[string]object {
@@ -124,6 +140,9 @@ func (made *composer) resolve(entry object, chain []string) (composed, bool) {
 	}
 	var start composed
 	parentKey, derived := strings.CutPrefix(baseRef, monsterPrefix)
+	if strings.HasPrefix(baseRef, CustomPrefix) {
+		parentKey, derived = baseRef, true
+	}
 	if derived {
 		start, ok = made.derive(key, parentKey, overrides, chain)
 	} else {
@@ -163,8 +182,13 @@ func (made *composer) derive(key, parentKey string, overrides object, chain []st
 		return made.refuse("monster '%s': base monster cycle %s", key, strings.Join(append(chain, parentKey), " -> "))
 	}
 	parent, known := made.core[parentKey]
+	var name string = monsterPrefix + parentKey
+	if custom, isCustom := strings.CutPrefix(parentKey, CustomPrefix); isCustom {
+		parent, known = made.custom[custom]
+		name = parentKey
+	}
 	if !known {
-		return made.refuse("monster '%s': base monster '%s%s' does not exist", key, monsterPrefix, parentKey)
+		return made.refuse("monster '%s': base monster '%s' does not exist", key, name)
 	}
 	level, stated := overrides[fieldLevel].(float64)
 	if !stated {
@@ -509,4 +533,59 @@ func list(items []object) []any {
 		result[index] = item
 	}
 	return result
+}
+
+
+// Template is a template a row may take: its key, label, and slot.
+type Template struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+	Slot  string `json:"slot"`
+}
+
+// Templates are the monster templates by slot, in the order the slots apply and then by key.
+func Templates(files fs.FS) map[string][]Template {
+	var found map[string][]Template = map[string][]Template{}
+	for key, row := range byKey(files, templatesFile, "monster_templates") {
+		slot, _ := row["slot"].(string)
+		if slot == "" {
+			slot = defaultSlot
+		}
+		label, _ := row[fieldLabel].(string)
+		found[slot] = append(found[slot], Template{Key: key, Label: label, Slot: slot})
+	}
+	for slot := range found {
+		slices.SortFunc(found[slot], func(left, right Template) int { return strings.Compare(left.Key, right.Key) })
+	}
+	return found
+}
+
+// The places a field of a composed row comes from.
+const (
+	SourceOverridden = "overridden"
+	SourceTemplated  = "templated"
+	SourceInherited  = "inherited"
+)
+
+// Sources say, for each field of the composed row, whether the row's own overrides set it, a
+// template it holds (its base's too) changed it, or it is what the base gives.
+func Sources(files fs.FS, row, composed object, filled map[string]string) map[string]string {
+	var templates map[string]object = byKey(files, templatesFile, "monster_templates")
+	overrides, _ := row[fieldOverrides].(object)
+	var sources map[string]string = map[string]string{}
+	for field := range composed {
+		if field == fieldKey {
+			continue
+		}
+		sources[field] = SourceInherited
+		for _, name := range filled {
+			if _, has := templates[name][field]; has {
+				sources[field] = SourceTemplated
+			}
+		}
+		if _, has := overrides[field]; has {
+			sources[field] = SourceOverridden
+		}
+	}
+	return sources
 }

@@ -46,9 +46,23 @@ func (refused *monsterProblemsError) Error() string {
 // customMonster composes a written monster row and checks it as validate.py checks a monster:
 // its references, its base and templates, the schema, and the maximum level.
 func customMonster(ruleset *data.Ruleset, written json.RawMessage) (map[string]any, error) {
+	composed, err := composeCustom(ruleset, written, nil)
+	return composed.Row, err
+}
+
+// composeCustom is customMonster with the GM's other monsters, by key, for a row whose base is
+// one of them (BE_S20_12), and the template slots the row fills.
+func composeCustom(ruleset *data.Ruleset, written json.RawMessage, bases map[string]json.RawMessage) (monster.Composed, error) {
 	var row map[string]any
 	if err := json.Unmarshal(written, &row); err != nil {
-		return nil, &monsterProblemsError{problems: []string{"the row is not a JSON object"}}
+		return monster.Composed{}, &monsterProblemsError{problems: []string{"the row is not a JSON object"}}
+	}
+	var custom map[string]map[string]any = map[string]map[string]any{}
+	for name, encoded := range bases {
+		var base map[string]any
+		if json.Unmarshal(encoded, &base) == nil {
+			custom[name] = base
+		}
 	}
 	key, _ := row["key"].(string)
 	var problems []string
@@ -65,20 +79,20 @@ func customMonster(ruleset *data.Ruleset, written json.RawMessage) (map[string]a
 			problems = append(problems, fmt.Sprintf("%s: %s names no row", strings.TrimPrefix(path, "/"), value))
 		}
 	})
-	composed, refusals := monster.Compose(ruleset.Files, row)
+	composed, refusals := monster.Compose(ruleset.Files, row, custom)
 	problems = append(problems, refusals...)
 	if len(refusals) == 0 {
-		invalid, err := schemaProblems(ruleset, composed)
+		invalid, err := schemaProblems(ruleset, composed.Row)
 		if err != nil {
-			return nil, err
+			return monster.Composed{}, err
 		}
 		problems = append(problems, invalid...)
-		if level, _ := composed["level"].(float64); int64(level) > ruleset.Progression.MaximumLevel {
+		if level, _ := composed.Row["level"].(float64); int64(level) > ruleset.Progression.MaximumLevel {
 			problems = append(problems, fmt.Sprintf("level %v is over the maximum level %d", level, ruleset.Progression.MaximumLevel))
 		}
 	}
 	if len(problems) > 0 {
-		return nil, &monsterProblemsError{key: key, problems: problems}
+		return monster.Composed{}, &monsterProblemsError{key: key, problems: problems}
 	}
 	return composed, nil
 }
@@ -267,15 +281,20 @@ func runBestiary(ruleset *data.Ruleset, input bestiary.Input) (bestiary.Output, 
 // through its base and templates, its stat block as monster_sheet gives it (evasion and each
 // attack's skill read), and, when it does not check, the problems in place of both.
 type CheckedMonster struct {
-	Composed map[string]any `json:"composed,omitempty"`
-	Sheet    map[string]any `json:"sheet,omitempty"`
-	Problems []string       `json:"problems,omitempty"`
+	Composed map[string]any    `json:"composed,omitempty"`
+	Sources  map[string]string `json:"sources,omitempty"`
+	Filled   map[string]string `json:"filled,omitempty"`
+	Sheet    map[string]any    `json:"sheet,omitempty"`
+	Problems []string          `json:"problems,omitempty"`
 }
 
 // CustomMonster composes and checks a written monster row, as print and bestiary do, and gives
 // its stat block. A row with problems is not an error: its problems are the result.
-func (core *Core) CustomMonster(written json.RawMessage) (CheckedMonster, error) {
-	composed, err := customMonster(core.rules, written)
+//
+// A row whose base is another of the GM's monsters (custom:monster/<key>) finds it in bases.
+func (core *Core) CustomMonster(written json.RawMessage, bases map[string]json.RawMessage) (CheckedMonster, error) {
+	made, err := composeCustom(core.rules, written, bases)
+	var composed map[string]any = made.Row
 	var refused *monsterProblemsError
 	if errors.As(err, &refused) {
 		return CheckedMonster{Problems: refused.problems}, nil
@@ -315,5 +334,44 @@ func (core *Core) CustomMonster(written json.RawMessage) (CheckedMonster, error)
 		}
 		return CheckedMonster{}, err
 	}
-	return CheckedMonster{Composed: composed, Sheet: sheet}, nil
+	var head map[string]any
+	_ = json.Unmarshal(written, &head)
+	return CheckedMonster{Composed: composed, Sheet: sheet, Filled: made.Filled, Sources: monster.Sources(core.rules.Files, head, composed, made.Filled)}, nil
+}
+
+// MonsterOptions are the choices a custom monster has on a base (BE_S20_12): the template slots a
+// row may still fill with the templates that fit them, the slots the base fills already, and the
+// fields an override may change.
+type MonsterOptions struct {
+	Filled    map[string]string             `json:"filled"`
+	Slots     map[string][]monster.Template `json:"slots"`
+	Overrides []string                      `json:"overrides"`
+}
+
+// the fields a monster row's overrides never change: its identity and its own composition.
+var fixedFields = []string{"id", "key", "base", "source", "templates", "overrides"}
+
+// MonsterOptions lists the options of a probe row (key, base, and the level it states), the base
+// composed as it would be saved.
+func (core *Core) MonsterOptions(probe json.RawMessage, bases map[string]json.RawMessage) (MonsterOptions, error) {
+	made, err := composeCustom(core.rules, probe, bases)
+	if err != nil {
+		return MonsterOptions{}, err
+	}
+	var options MonsterOptions = MonsterOptions{Filled: made.Filled, Slots: map[string][]monster.Template{}}
+	if options.Filled == nil {
+		options.Filled = map[string]string{}
+	}
+	for slot, templates := range monster.Templates(core.rules.Files) {
+		if _, taken := options.Filled[slot]; !taken {
+			options.Slots[slot] = templates
+		}
+	}
+	for field := range made.Row {
+		if !slices.Contains(fixedFields, field) {
+			options.Overrides = append(options.Overrides, field)
+		}
+	}
+	slices.Sort(options.Overrides)
+	return options, nil
 }

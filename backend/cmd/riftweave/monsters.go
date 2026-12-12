@@ -1,11 +1,13 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/monsters"
 	"github.com/SETA1609/riftweave-core/backend/core"
@@ -13,19 +15,23 @@ import (
 
 // The words after `monster`, and its flag (BE_S20_03, docs/backend/cli.md#monsters).
 const (
-	monsterNew    = "new"
-	monsterEdit   = "edit"
-	monsterShow   = "show"
-	monsterList   = "list"
-	monsterExport = "export"
-	monsterImport = "import"
-	flagFrom      = "--from"
+	monsterNew     = "new"
+	monsterEdit    = "edit"
+	monsterShow    = "show"
+	monsterList    = "list"
+	monsterExport  = "export"
+	monsterImport  = "import"
+	monsterOptions = "options"
+	flagFrom       = "--from"
+	flagTemplate   = "--template"
+	flagOverride   = "--override"
+	listSeparator  = ","
 	// defaultMonsterStart is where `monster new` starts without --from: a blank humanoid. [A]
 	defaultMonsterStart = "core:creature_type/humanoid"
 )
 
-const monstersUsage = `monster new <key> [--from core:creature_type/<key> | core:monster/<key>] | edit [file] | show <key>
-monster list | export <key> [file] | import <file>`
+const monstersUsage = `monster new <key> [--from core:creature_type/<key> | core:monster/<key> | custom:monster/<key>] [--template slot=key,slot=key] [--override '{"field": value}'] | edit [file] | show <key>
+monster options <from> | list | export <key> [file] | import <file>`
 
 // monstersDirectory is the GM's monster list, beside the settings file.
 func monstersDirectory(getenv func(string) string) (string, error) {
@@ -69,7 +75,7 @@ func monsterCommand(args []string, dataFlag string, stdin io.Reader, stdout, std
 	if err != nil {
 		return fail(stderr, exitInput, "%v", err)
 	}
-	positional, options, err := flagValues(args[1:], []string{flagFrom}, nil)
+	positional, options, err := flagValues(args[1:], []string{flagFrom, flagTemplate, flagOverride}, nil)
 	if err != nil {
 		return fail(stderr, exitInput, "%v", err)
 	}
@@ -92,7 +98,18 @@ func monsterCommand(args []string, dataFlag string, stdin io.Reader, stdout, std
 		if given, ok := options[flagFrom]; ok {
 			from = given
 		}
-		return report(library.New(positional[0], from))
+		var start monsters.Start = monsters.Start{Key: positional[0], From: from}
+		if given, ok := options[flagTemplate]; ok {
+			start.Templates = strings.Split(given, listSeparator)
+		}
+		if given, ok := options[flagOverride]; ok {
+			if err := json.Unmarshal([]byte(given), &start.Overrides); err != nil {
+				return fail(stderr, exitInput, "%s is not a JSON object of fields: %v", flagOverride, err)
+			}
+		}
+		return report(library.NewWith(start))
+	case args[0] == monsterOptions && wants(1, 1):
+		return report(library.Options(positional[0]))
 	case args[0] == monsterEdit && wants(0, 1):
 		var written []byte
 		if len(positional) == 1 && positional[0] != stdinArgument {

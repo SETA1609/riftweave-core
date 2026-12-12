@@ -55,7 +55,8 @@ type Server struct {
 // Monsters is a GM's own monster list (BE_S20_03, docs/backend/files.md#the-monster-list). Each
 // returns the JSON the tool returns.
 type Monsters interface {
-	New(key, from string) (json.RawMessage, error)
+	New(key, from string, templates []string, overrides map[string]json.RawMessage) (json.RawMessage, error)
+	Options(from string) (json.RawMessage, error)
 	Save(monster json.RawMessage) (json.RawMessage, error)
 	List() (json.RawMessage, error)
 	Export(key string) (json.RawMessage, error)
@@ -64,22 +65,24 @@ type Monsters interface {
 
 // The monster tools, served only with a monster list.
 const (
-	toolMonsterNew    = "monster_new"
-	toolMonsterSave   = "monster_save"
-	toolMonsterList   = "monster_list"
-	toolMonsterExport = "monster_export"
-	toolMonsterImport = "monster_import"
+	toolMonsterNew     = "monster_new"
+	toolMonsterOptions = "monster_options"
+	toolMonsterSave    = "monster_save"
+	toolMonsterList    = "monster_list"
+	toolMonsterExport  = "monster_export"
+	toolMonsterImport  = "monster_import"
 )
 
 // MonsterTools are the tools UseMonsters adds.
-var MonsterTools = []string{toolMonsterNew, toolMonsterSave, toolMonsterList, toolMonsterExport, toolMonsterImport}
+var MonsterTools = []string{toolMonsterNew, toolMonsterOptions, toolMonsterSave, toolMonsterList, toolMonsterExport, toolMonsterImport}
 
 // UseMonsters serves the monster tools over this list.
 func (server *Server) UseMonsters(monsters Monsters) {
 	server.monsters = monsters
 	var key = map[string]any{"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
 	server.tools = append(server.tools,
-		Tool{toolMonsterNew, "Start a GM's own monster from a creature type or a core monster (from), save it under key, and show its stat block.", object(map[string]any{"key": key, "from": map[string]any{"type": "string"}}, "key", "from")},
+		Tool{toolMonsterNew, "Start a GM's own monster from a creature type, a core monster, or a saved custom monster (from: custom:monster/<key>), take templates (slot=key, one per slot) and overrides (fields of the row), save it under key, and show its stat block and where each field came from (overridden, templated, or inherited).", object(map[string]any{"key": key, "from": map[string]any{"type": "string"}, "templates": map[string]any{"type": "array", "items": map[string]any{"type": "string"}}, "overrides": map[string]any{"type": "object"}}, "key", "from")},
+		Tool{toolMonsterOptions, "What a custom monster may choose on a base (from): the template slots still open with the templates that fit each, the slots the base fills already, and the fields an override may change.", object(map[string]any{"from": map[string]any{"type": "string"}}, "from")},
 		Tool{toolMonsterSave, "Check a monster row (key, base, overrides) and save it, replacing the one with its key; the result is the row, composed, and its stat block as monster_sheet gives it. A row with problems is refused with them and not saved. No player limit applies.", object(map[string]any{"monster": map[string]any{"type": "object"}}, "monster")},
 		Tool{toolMonsterList, "The GM's monsters: key, label, level, and role; one that no longer checks with its problem.", object(map[string]any{})},
 		Tool{toolMonsterExport, "A saved monster as a monster file (docs/backend/files.md).", object(map[string]any{"key": key}, "key")},
@@ -456,9 +459,17 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 		return server.profiles.Clear()
 	case toolMonsterNew:
 		var key, from string
+		var templates []string
+		var overrides map[string]json.RawMessage
 		_ = json.Unmarshal(arguments["key"], &key)
 		_ = json.Unmarshal(arguments["from"], &from)
-		return server.monsters.New(key, from)
+		_ = json.Unmarshal(arguments["templates"], &templates)
+		_ = json.Unmarshal(arguments["overrides"], &overrides)
+		return server.monsters.New(key, from, templates, overrides)
+	case toolMonsterOptions:
+		var from string
+		_ = json.Unmarshal(arguments["from"], &from)
+		return server.monsters.Options(from)
 	case toolMonsterSave:
 		return server.monsters.Save(arguments["monster"])
 	case toolMonsterList:

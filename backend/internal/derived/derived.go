@@ -32,27 +32,45 @@ type HeldTemplate struct {
 	How      string `json:"how"`
 }
 
-// templatePrefix is the ref prefix of a character template.
-const templatePrefix = "core:character_template/"
+// templatePrefix is the ref prefix of a template, a monster's or a character's (GD_S20_13).
+const templatePrefix = "core:template/"
+
+// legacyTemplatePrefix is the ref prefix a character template had before GD_S20_13; a saved
+// character that holds one reads as the new ref.
+const legacyTemplatePrefix = "core:character_template/"
+
+// UnmarshalJSON reads a held template, an old ref as the new one.
+func (held *HeldTemplate) UnmarshalJSON(encoded []byte) error {
+	type plain HeldTemplate
+	var read plain
+	if err := json.Unmarshal(encoded, &read); err != nil {
+		return err
+	}
+	if strings.HasPrefix(read.Template, legacyTemplatePrefix) {
+		read.Template = templatePrefix + strings.TrimPrefix(read.Template, legacyTemplatePrefix)
+	}
+	*held = HeldTemplate(read)
+	return nil
+}
 
 // WithTemplates applies held character templates: their attributes add to the actor's, and their
-// modifiers and their granted perks' modifiers at rank join the modifiers. Two in one slot are an
+// modifiers and their granted perks' modifiers at rank join the modifiers. Two in one family are an
 // error (docs/core/templates.md).
 func WithTemplates(ruleset *data.Ruleset, character actor.Actor, modifiers []modifier.Modifier, held []HeldTemplate) (actor.Actor, []modifier.Modifier, error) {
 	if len(held) == 0 {
 		return character, modifiers, nil
 	}
 	var joined []modifier.Modifier = slices.Clone(modifiers)
-	var slots map[string]string = map[string]string{}
+	var families map[string]string = map[string]string{}
 	for _, entry := range held {
 		template, found := ruleset.CharacterTemplates.Get(strings.TrimPrefix(entry.Template, templatePrefix))
 		if !found || !strings.HasPrefix(entry.Template, templatePrefix) {
 			return actor.Actor{}, nil, fmt.Errorf("%s is not a character template", entry.Template)
 		}
-		if other, taken := slots[template.Slot]; taken {
-			return actor.Actor{}, nil, fmt.Errorf("%s and %s share the %s slot", other, template.Key, template.Slot)
+		if other, taken := families[template.Family]; taken {
+			return actor.Actor{}, nil, fmt.Errorf("%s and %s share the %s family", other, template.Key, template.Family)
 		}
-		slots[template.Slot] = template.Key
+		families[template.Family] = template.Key
 		for _, key := range slices.Sorted(maps.Keys(template.Attributes)) {
 			ability, known := actor.ByKey(key)
 			if !known {

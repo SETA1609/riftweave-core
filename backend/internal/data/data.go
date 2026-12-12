@@ -516,10 +516,11 @@ func (ruleset *Ruleset) CheckManeuver(maneuver *Maneuver, command ManeuverComman
 }
 
 // CharacterTemplate is a template a character takes on in play (docs/core/templates.md): what it
-// adds on top of the character, one per slot.
+// adds on top of the character, one per family.
 type CharacterTemplate struct {
 	Key        string              `json:"key"`
 	Slot       string              `json:"slot"`
+	Family     string              `json:"family"`
 	Attributes map[string]int64    `json:"attributes"`
 	Skills     map[string]int64    `json:"skills"`
 	Modifiers  []modifier.Modifier `json:"modifiers"`
@@ -1802,7 +1803,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 	loader.read("monsters/templates.json", &templates)
 	ruleset.TemplateDamage = map[string]string{}
 	for _, template := range templates.Templates {
-		ruleset.TemplateDamage["core:monster_template/"+template.Key] = template.DamageType
+		ruleset.TemplateDamage["core:template/"+template.Key] = template.DamageType
 	}
 	var templateLoot map[string][]DropRow = map[string][]DropRow{}
 	for _, template := range templates.Templates {
