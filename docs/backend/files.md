@@ -1,6 +1,6 @@
 # Files
 
-Modified: 2026-12-04
+Modified: 2026-12-12
 
 Anything a person makes in one app can be exported as a file and imported into the other
 (APP-30). One envelope holds every kind, defined once in
@@ -101,6 +101,14 @@ A character file carries its **sync fields** in `character`, beside `data`
   importing side (`player` unless told `gm`). [A]
 - A duplicate is a new character: a new id, revision 1, the name plus " (copy)". Exporting
   changes nothing, so the revision stays.
+
+### Held templates
+
+A character file keeps its held templates in the stored actor's `templates`, each a ref
+`core:template/<key>` and how it came (`granted` or `outside_rules`). A file saved before
+GD_S20_13 holds them as `core:character_template/<key>`; it is read as the new ref and written as
+the new one, so an old file keeps working and is rewritten on its next save
+([templates.md](../core/templates.md#the-names)). [V 2026-12-12, `template_ref_test.go`]
 
 ### The portrait
 

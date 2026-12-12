@@ -1,5 +1,5 @@
 #### BE_S20_14_template-slot-naming-backend One name for templates in the core, the contract, and the MCP tools (backend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: GD_S20_13_template-slot-naming
 - Modified: 2026-12-12
