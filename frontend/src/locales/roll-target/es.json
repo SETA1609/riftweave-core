@@ -1,0 +1,15 @@
+{
+  "target": "Objetivo",
+  "base": "Base",
+  "modifiers": "Modificadores",
+  "situations": "Situación",
+  "roll": "Tirar d100",
+  "manual": "tirada física",
+  "use_manual": "Usar esta tirada",
+  "rolled": "Salió {{roll}}",
+  "margin": "margen {{margin}}",
+  "tag_pass": "ÉXITO",
+  "tag_fail": "FALLO",
+  "tag_crit": "CRÍTICO",
+  "tag_fumble": "PIFIA"
+}

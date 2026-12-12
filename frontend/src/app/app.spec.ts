@@ -1,6 +1,7 @@
 // The reusable components and the screens built from them (docs/backend/frontend.md#conventions):
 // each component binds its value as a signal, and each screen sends the API the same input as before.
 import { Component, signal, type Type } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API } from './api';
@@ -18,6 +19,7 @@ import { provideRouter } from '@angular/router';
 import { switchableTransport, type Transport } from './api';
 import { routes } from './app.routes';
 import { Resolution } from './resolution';
+import { RollTarget } from './ui/roll-target';
 import { MODULE_IDS, SettingsScreens } from './settings-screens';
 import { MENU, MenuGrid, pathOf } from './ui/menu-grid';
 import { ScreenHeader, escapeIsTaken, keyOf, parentPath } from './ui/screen-header';
@@ -431,18 +433,20 @@ describe('the settings screens', () => {
 });
 
 describe('skill resolution', () => {
-  it('sends the skill, its value, LCK, the modifier, and the roll to resolution', async () => {
+  it('sends the skill, its value, LCK, the modifier, and the roll to resolution through the roll target', async () => {
     const fixture = TestBed.createComponent(Resolution);
     fixture.detectChanges();
     fixture.componentInstance.bonus.set(10);
-    fixture.componentInstance.roll.set(33);
-    await fixture.componentInstance.resolve();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    sent.length = 0;
+    await fixture.debugElement.query(By.directive(RollTarget)).componentInstance.roll(33);
     expect(sent).toEqual([{ command: 'resolution', input: {
       actor: { skills: { lockpick: 40 }, attributes: { lck: 5 } }, skill: 'lockpick',
       modifiers: [{ target: 'lockpick', operation: 'add', value: 10, source: 'situation:gm' }], roll: 33,
     } }]);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('margin');
+    expect((fixture.nativeElement as HTMLElement).querySelector('[data-roll]')!.textContent).toContain('33');
   });
 });
 

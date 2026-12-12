@@ -1,0 +1,15 @@
+.block { display: grid; gap: var(--space-3); }
+.target-line { display: flex; align-items: baseline; gap: var(--space-3); margin: 0; }
+.caption { font: var(--label-md); text-transform: uppercase; color: var(--muted); }
+.target { font: var(--headline-xl); font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--primary); }
+.breakdown { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; font: var(--body-sm); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.breakdown span { color: var(--muted); }
+.situations, .rolls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); }
+.situations .btn[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); }
+.result { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); margin: 0; }
+.rolled { font: var(--headline-md); font-family: var(--font-heading); }
+.margin { font: var(--label-lg); color: var(--muted); }
+.tag { font: var(--label-lg); padding: var(--space-1) var(--space-2); border: 1px solid currentColor; border-radius: var(--radius); }
+.tag[data-outcome="pass"], .tag[data-outcome="crit"] { color: var(--primary); }
+.tag[data-outcome="fail"], .tag[data-outcome="fumble"] { color: var(--danger); }
+.error { color: var(--danger); margin: 0; }

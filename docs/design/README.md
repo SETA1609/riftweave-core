@@ -179,7 +179,8 @@ Shared components in `src/app/ui/`, each in its own issue:
   modifier small beside it, situational modifier buttons, a roll button, and the result tagged
   `CRIT`, `PASS`, `FAIL`, or `FUMBLE` from the core's tags, with the margin.
 - **Resource meter** `rw-resource-meter` and **stepper** `rw-stepper` (FE_S22_04): a bar with the
-  exact fraction (`48 / 52`), and −/+ buttons of at least 36×36px.
+  exact fraction (`48 / 52`), and −/+ buttons of at least 36×36px. `rw-pool-bar` is the same bar
+  without a model; the play sheet moves to the meter when it needs a stepper beside it.
 
 ## Module blocks
 

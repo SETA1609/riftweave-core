@@ -1,0 +1,2 @@
+### FE_S22_04_roll-target-and-meters The roll target, the resource meter, and the stepper
+- Added: `rw-roll-target` (the target from the core, the base and each modifier with its source, situational modifier buttons, a roll and a physical roll, and the roll, margin, and `CRIT`, `PASS`, `FAIL`, or `FUMBLE` tag the core gives), `rw-resource-meter` (a bar and its exact fraction, with a model), and `rw-stepper` (− and + buttons of at least 36px, larger steps, and the arrow, page, Home, and End keys). The skill resolution screen rolls through the roll target.

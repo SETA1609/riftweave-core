@@ -1,0 +1,34 @@
+<div class="block">
+  <p class="target-line"><span class="caption">{{ 'roll_target.target' | t }}</span>
+    <span class="target" data-target>{{ target() === null ? '–' : '≤ ' + target() + '%' }}</span></p>
+  <ul class="breakdown">
+    <li data-base><span>{{ 'roll_target.base' | t }}</span> {{ base() }}</li>
+    @for (modifier of shown(); track $index) {
+      <li data-modifier><span>{{ modifier.source }}</span> {{ modifier.value > 0 ? '+' : '' }}{{ modifier.value }}</li>
+    }
+  </ul>
+  @if (situational().length) {
+    <div class="situations" role="group" [attr.aria-label]="'roll_target.situations' | t">
+      @for (one of situational(); track one.key) {
+        <button type="button" class="btn btn-outline btn-sm" [attr.data-situation]="one.key" [attr.aria-pressed]="isActive(one.key)" (click)="toggle(one.key)">{{ one.label }} {{ one.value > 0 ? '+' : '' }}{{ one.value }}</button>
+      }
+    </div>
+  }
+  <div class="rolls">
+    <button type="button" class="btn btn-primary" data-roll-button (click)="roll()">{{ 'roll_target.roll' | t }}</button>
+    <rw-number-field [label]="'roll_target.manual' | t" [min]="1" [max]="100" [(value)]="manual" />
+    <button type="button" class="btn btn-outline btn-sm" (click)="roll(manual())">{{ 'roll_target.use_manual' | t }}</button>
+  </div>
+  @if (rolled(); as result) {
+    <p class="result" role="status">
+      <span class="rolled" data-roll>{{ 'roll_target.rolled' | t: { roll: result.roll } }}</span>
+      @if (result.margin !== null && result.margin !== undefined) {
+        <span class="margin" data-margin>{{ 'roll_target.margin' | t: { margin: result.margin } }}</span>
+      }
+      <span class="tag" [attr.data-outcome]="outcome()" data-tag>{{ 'roll_target.tag_' + outcome() | t }}</span>
+    </p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+</div>

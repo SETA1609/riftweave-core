@@ -1,0 +1,9 @@
+@if (bigStep(); as big) {
+  <button type="button" class="btn btn-outline step" [attr.aria-label]="label() + ' −' + big" [disabled]="atMin()" (click)="change(-big)">−{{ big }}</button>
+}
+<button type="button" class="btn btn-outline step" [attr.aria-label]="label() + ' −'" [disabled]="atMin()" (click)="change(-step())">−</button>
+<span class="value" role="spinbutton" tabindex="0" [attr.aria-label]="label()" [attr.aria-valuenow]="value()" [attr.aria-valuemin]="min()" [attr.aria-valuemax]="max()" (keydown)="key($event)">{{ value() }}</span>
+<button type="button" class="btn btn-outline step" [attr.aria-label]="label() + ' +'" [disabled]="atMax()" (click)="change(step())">+</button>
+@if (bigStep(); as big) {
+  <button type="button" class="btn btn-outline step" [attr.aria-label]="label() + ' +' + big" [disabled]="atMax()" (click)="change(big)">+{{ big }}</button>
+}

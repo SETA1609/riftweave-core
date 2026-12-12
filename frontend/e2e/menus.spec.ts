@@ -1,7 +1,6 @@
 // The app layout (docs/backend/app-layout.md): the home page, the tools page, and every route,
 // with the menus built from backend/contract/menu.json and the pending entries disabled.
-import { expect, test, type Page } from '@playwright/test';
-import { entry } from './helpers';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 
 const menu = (page: Page, name: string) => page.getByRole('navigation', { name });
 
@@ -84,7 +83,7 @@ test('character creation asks before leaving with changes no character was made 
 
 test('every tool route renders', async ({ page }) => {
   const screens: [string, string][] = [
-    ['character_creation', 'Discard draft'], ['quick_sheet', 'Compute stats'], ['skill_resolution', 'Resolve'], ['saved_games', 'Open file'],
+    ['character_creation', 'Discard draft'], ['quick_sheet', 'Compute stats'], ['skill_resolution', 'Roll d100'], ['saved_games', 'Open file'],
     ['attack', 'Resolve'], ['playthrough', 'Run the playthrough'], ['spell_creation', 'Load'],
   ];
   for (const [route, button] of screens) {
@@ -93,26 +92,24 @@ test('every tool route renders', async ({ page }) => {
   }
 });
 
-test('skill resolution resolves a check', async ({ page }) => {
+test('skill resolution resolves a check through rw-roll-target (FE_S22_04)', async ({ page }) => {
   await page.goto('/#/play/skill_resolution');
   await page.getByLabel('value', { exact: true }).fill('50');
-  await page.getByLabel('d100', { exact: true }).fill('33');
-  await page.getByRole('button', { name: 'Resolve' }).click();
-  const check = page.getByRole('region', { name: 'Check' });
-  await expect(entry(check, 'target')).toContainText('50');
-  await expect(entry(check, 'margin')).toContainText('17');
+  await page.getByLabel('physical roll').fill('33');
+  await page.getByRole('button', { name: 'Use this roll' }).click();
+  await expect(page.locator('[data-target]')).toHaveText('≤ 50%');
+  await expect(page.locator('[data-margin]')).toContainText('17');
+  await expect(page.locator('[data-tag]')).toHaveText('PASS');
 });
 
-test('roll for me rolls a d100 for the check, sent as its input (QA_S23_04)', async ({ page }) => {
+test('roll d100 rolls for the check and sends it as its input (QA_S23_04)', async ({ page }) => {
   await page.goto('/#/play/skill_resolution');
   await page.getByLabel('value', { exact: true }).fill('50');
-  await page.getByRole('button', { name: 'roll for me' }).click();
-  const rolled = Number(await page.getByLabel('d100', { exact: true }).inputValue());
+  await page.getByRole('button', { name: 'Roll d100' }).click();
+  const rolled = Number((await page.locator('[data-roll]').textContent())!.match(/\d+/)![0]);
   expect(rolled).toBeGreaterThanOrEqual(1);
   expect(rolled).toBeLessThanOrEqual(100);
-  await page.getByRole('button', { name: 'Resolve' }).click();
-  const check = page.getByRole('region', { name: 'Check' });
-  await expect(entry(check, 'target')).toContainText('50');
+  await expect(page.locator('[data-target]')).toHaveText('≤ 50%');
 });
 
 test('settings, modules, and network are kept in the settings file', async ({ page }) => {
@@ -135,4 +132,39 @@ test('settings, modules, and network are kept in the settings file', async ({ pa
   await expect(page.getByText('Commands now go to the server.')).toBeVisible();
   await page.getByLabel('Offline: the core in the page').check();
   await expect(page.getByText('Offline: the core in the page.')).toBeVisible();
+});
+
+// The skill resolution screen rolls through rw-roll-target (FE_S22_04): the target is the core's, and the
+// roll, the margin, and the tag shown are what the core answers for the same roll.
+const RESOLUTION_API = 'http://127.0.0.1:8080/v1/commands/resolution';
+const TAGS: Record<string, string> = { crit: 'CRIT', fumble: 'FUMBLE' };
+
+async function core(request: APIRequestContext, value: number, roll: number) {
+  const answer = await request.post(RESOLUTION_API, { data: { actor: { skills: { lockpick: value }, attributes: { lck: 5 } }, skill: 'lockpick', modifiers: [], roll } });
+  return answer.json() as Promise<{ target: number; success: boolean; margin: number | null; tags: string[] }>;
+}
+
+const tagOf = (result: { success: boolean; tags: string[] }) => TAGS[result.tags.find((tag) => TAGS[tag]) ?? ''] ?? (result.success ? 'PASS' : 'FAIL');
+
+test('the target is the core\'s, and a roll shows the roll, the margin, and the core\'s tag', async ({ page, request }) => {
+  await page.goto('/#/play/skill_resolution');
+  const expected = await core(request, 40, 50);
+  await expect(page.locator('[data-target]')).toHaveText(`≤ ${expected.target}%`);
+  await page.getByLabel('value', { exact: true }).fill('55');
+  await expect(page.locator('[data-target]')).toHaveText('≤ 55%');
+
+  await page.getByRole('button', { name: 'Roll d100' }).click();
+  await expect(page.locator('[data-roll]')).toBeVisible();
+  const rolled = Number((await page.locator('[data-roll]').textContent())!.match(/\d+/)![0]);
+  const go = await core(request, 55, rolled);
+  await expect(page.locator('[data-tag]')).toHaveText(tagOf(go));
+  if (go.margin !== null) await expect(page.locator('[data-margin]')).toContainText(String(go.margin));
+});
+
+test('a physical roll is used as it is', async ({ page, request }) => {
+  await page.goto('/#/play/skill_resolution');
+  await page.getByLabel('physical roll').fill('100');
+  await page.getByRole('button', { name: 'Use this roll' }).click();
+  await expect(page.locator('[data-roll]')).toContainText('100');
+  await expect(page.locator('[data-tag]')).toHaveText(tagOf(await core(request, 40, 100)));
 });
