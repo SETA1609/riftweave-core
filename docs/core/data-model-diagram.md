@@ -36,7 +36,6 @@ erDiagram
         string starting_equipment_item FK
         string starting_spells FK
         string suggested_tag_skills FK
-        string trained_skills FK
     }
     BALANCE_CHECKS {
         string key PK
@@ -51,7 +50,6 @@ erDiagram
         string skill_priorities_skill FK
         string spells FK
         string suggested_tag_skills FK
-        string trained_skill FK
         string weapon_skill FK
     }
     CALLED_SHOTS {
@@ -273,10 +271,10 @@ erDiagram
         string skill FK
     }
     BACKGROUNDS }o--|| EQUIPMENT : "starting_equipment[].item"
-    BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[], trained_skills[]"
+    BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[]"
     BACKGROUNDS }o--|| SPELLS : "starting_spells[]"
     BUILDS }o--|| FEATURES : "creation_perks[], perks_by_level{}"
-    BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[], trained_skill, weapon.skill"
+    BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[], weapon.skill"
     BUILDS }o--|| SPELLS : "spells[]"
     CALLED_SHOTS }o--|| CONDITIONS : "riders[].condition"
     CHARACTER_TEMPLATES }o--|| FEATURES : "perks[].perk, prerequisite.perks[].perk"
@@ -368,7 +366,6 @@ erDiagram
         string starting_equipment_item FK
         string starting_spells FK
         string suggested_tag_skills FK
-        string trained_skills FK
     }
     CHARACTERS {
         string key PK
@@ -442,7 +439,7 @@ erDiagram
         string key PK
     }
     BACKGROUNDS }o--|| EQUIPMENT : "starting_equipment[].item"
-    BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[], trained_skills[]"
+    BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[]"
     BACKGROUNDS }o--|| SPELLS : "starting_spells[]"
     CHARACTERS }o--|| BACKGROUNDS : "background"
     CHARACTERS }o--|| EQUIPMENT : "levels[].gear[]"

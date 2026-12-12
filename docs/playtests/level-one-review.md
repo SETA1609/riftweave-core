@@ -16,7 +16,7 @@ In 1,600 fights no level 1 character lost; weapon builds hit 17 to 35 percent, m
 ## Decisions (owner, 2026-12-10)
 
 - **The evasion band is a quarter of Evasion** ([GD_S01_09](../issues/open/GD_S01_09_evasion-quarter-band.md)). The half band fails at both ends (see [the endgame](#evasion-at-the-endgame)).
-- **Level 1 readiness comes from the background** ([GD_S01_10](../issues/open/GD_S01_10_background-trained-skill.md)): each background trains one fighting skill at +20, and a monster's main attack skill gets the same. This replaces a flat raise of every combat skill.
+- **Level 1 readiness comes from the background** (replaced 2026-12-11 by flat bonuses on at least three skills, with no trained-skill choice: [GD_S01_15](../issues/open/GD_S01_15_flat-background-bonuses.md)) ([GD_S01_10](../issues/open/GD_S01_10_background-trained-skill.md)): each background trains one fighting skill at +20, and a monster's main attack skill gets the same. This replaces a flat raise of every combat skill.
 - **Fights are level-matched; role and count set the threat.** The pass test is one level 1 character against one boss-role mob, and against two standard mobs. The pass band: 65 to 85 percent won, 5 to 20 percent lost, 8 rounds or fewer, a round being the full AP spent ([QA_S01_07](../issues/open/QA_S01_07_driver-plays-the-rules.md)). Fighting higher-level monsters is not the baseline (see [why](#why-not-fight-up)).
 - **The fight is checked by the driver, by an agent through MCP, and by a person in the app**, once MCP, the tooling, and the web app cover it ([QA_S01_14](../issues/open/QA_S01_14_level-one-agent-human-pass.md)).
 - **Open, the owner's call in GD_S01_13:** lower player HP per END, or raise monster damage.

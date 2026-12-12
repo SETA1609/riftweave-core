@@ -1,5 +1,5 @@
 #### GD_S01_15_flat-background-bonuses Backgrounds give flat bonuses to at least three skills, with no trained-skill choice
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-11
