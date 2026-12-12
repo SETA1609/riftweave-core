@@ -462,3 +462,29 @@ func TestTheMonsterToolsBuildSaveAndListACustomMonster(t *testing.T) {
 		t.Fatalf("monster_export: %v", exported)
 	}
 }
+
+// An agent picks a custom monster's templates and its base through the tools, and monster_options
+// lists the same choices the library does (BE_S20_12).
+func TestTheMonsterToolsTakeTemplatesAndABaseAndListTheOptions(t *testing.T) {
+	served, opened := server(t, false)
+	served.UseMonsters(monsters.Tools{Library: monsters.Library{Directory: t.TempDir(), Core: opened, RulesVersion: core.RulesVersion,
+		Checker: files.Checker{Run: opened.Run, Schemas: os.DirFS(filepath.Join(repo, "ruleset", "schemas"))}}})
+	made, isError := tool(t, served, "monster_new", map[string]any{"key": "ember_wolf", "from": "core:monster/wolf",
+		"templates": []any{"core:template/fire", "power=elder"}, "overrides": map[string]any{"label": "Ember Wolf"}})
+	if isError {
+		t.Fatalf("monster_new with templates: %v", made)
+	}
+	if sources := made.(map[string]any)["sources"].(map[string]any); sources["label"] != "overridden" || sources["resist"] != "templated" {
+		t.Fatalf("where each field came from: %v", sources)
+	}
+	if _, isError := tool(t, served, "monster_new", map[string]any{"key": "alpha_ember", "from": "custom:monster/ember_wolf"}); isError {
+		t.Fatal("a custom monster is a base")
+	}
+	options, isError := tool(t, served, "monster_options", map[string]any{"from": "custom:monster/ember_wolf"})
+	if isError || options.(map[string]any)["filled"].(map[string]any)["element"] != "fire" {
+		t.Fatalf("monster_options: %v", options)
+	}
+	if refused, isError := tool(t, served, "monster_new", map[string]any{"key": "two_fires", "from": "custom:monster/ember_wolf", "templates": []any{"element=frost"}}); !isError {
+		t.Fatalf("a second element template is refused: %v", refused)
+	}
+}

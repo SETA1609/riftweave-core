@@ -39,3 +39,21 @@ func TestTheMonsterCommandsRoundTripAMonsterFile(t *testing.T) {
 		t.Fatalf("monster show after import: %v", shown)
 	}
 }
+
+// The agent CLI picks a custom monster's templates, overrides, and base, and lists the options
+// (BE_S20_12).
+func TestTheMonsterCommandsTakeTemplatesOverridesAndACustomBase(t *testing.T) {
+	gm := newDevice(t)
+	made := reportOf(t, gm.must("monster", "new", "ember_wolf", "--from", "core:monster/wolf", "--template", "element=fire,power=elder", "--override", `{"label": "Ember Wolf"}`))
+	if sources := made["sources"].(map[string]any); sources["label"] != "overridden" || sources["resist"] != "templated" {
+		t.Fatalf("where each field came from: %v", sources)
+	}
+	if code, _, stderr := gm.run("", "monster", "new", "twice_lit", "--from", "custom:monster/ember_wolf", "--template", "element=frost"); code != exitInput && code != exitRule || !strings.Contains(stderr, "element") {
+		t.Fatalf("a second element template is refused, naming the slot: exit %d %s", code, stderr)
+	}
+	reportOf(t, gm.must("monster", "new", "alpha_ember", "--from", "custom:monster/ember_wolf"))
+	options := reportOf(t, gm.must("monster", "options", "custom:monster/ember_wolf"))
+	if options["filled"].(map[string]any)["element"] != "fire" || options["slots"].(map[string]any)["nature"] == nil {
+		t.Fatalf("monster options: %v", options)
+	}
+}

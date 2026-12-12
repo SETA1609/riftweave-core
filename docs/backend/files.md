@@ -242,7 +242,9 @@ a core monster), and `overrides` ([actor-sheet.md](../core/actor-sheet.md#a-cust
   a monster outside its role's band waits for `GD_S20_11_monster-balance-guideline`.
 
 ```
-riftweave monster new <key> [--from core:creature_type/<key> | core:monster/<key>]
+riftweave monster new <key> [--from core:creature_type/<key> | core:monster/<key> | custom:monster/<key>]
+                    [--template slot=key,slot=key] [--override '{"field": value}']
+riftweave monster options <from>       the open slots with their templates, the filled slots, and the fields an override may change
 riftweave monster edit [file]          a row from the file or stdin, checked and saved: {monster, composed, sheet}
 riftweave monster show <key>           the saved row checked again
 riftweave monster list                 [{key, label, level, role}], or a key's problem
@@ -251,5 +253,22 @@ riftweave monster import <file>        save the file's monster
 ```
 
 A refused row exits 1 with `{error, problems}` on stderr. Over MCP the same are `monster_new`,
-`monster_save`, `monster_list`, `monster_export`, and `monster_import` ([mcp.md](mcp.md#tools)).
+`monster_options`, `monster_save`, `monster_list`, `monster_export`, and `monster_import`
+([mcp.md](mcp.md#tools)).
+
+**Templates, a base, and overrides** (BE_S20_12): a monster is composed as a base, then its templates, then its own
+overrides ([composition.md](../core/composition.md)), and a new one chooses each.
+
+- **Templates** are written `slot=key` (`element=fire`, `power=elder`), one per slot; a core
+  `core:template/<key>` ref names a key too. A template that does not fit its slot, two in one slot, and a slot the
+  base already fills are refused. They are saved as the row's `templates`, and the overrides land last.
+- **A custom monster is a base:** `--from custom:monster/<key>` starts from a saved one, with its
+  templates and overrides, and its level (a derived monster states its own). The base must be saved; a
+  monster that is its own base, however far round, is refused with the chain. A file that names a custom base
+  imports only where that base is saved.
+- **Where a field came from:** every save answers `sources`, each field of the composed row as
+  `overridden` (the row's overrides), `templated` (a template, its base's too), or `inherited`.
+- **Options:** `monster options <from>` is the answer an editor picks from: `slots` (open slots, each with
+  the templates that fit: key, label, slot), `filled` (the slots the base fills, with their template), and
+  `overrides` (the fields an override may change). [V 2026-12-12, `monsters_test.go`, `mcp_test.go`]
 
