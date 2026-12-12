@@ -1,5 +1,5 @@
 #### FE_S25_15_profile-store-write Select and clear the current character in the web app (frontend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: BE_S25_04_current-character-profile
 - Modified: 2026-12-12
