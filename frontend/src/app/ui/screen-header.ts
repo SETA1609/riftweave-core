@@ -49,7 +49,12 @@ export class ScreenHeader {
   readonly url = toSignal(this.router.events.pipe(filter((event) => event instanceof NavigationEnd), map((event) => event.urlAfterRedirects)), { initialValue: this.router.url });
   readonly key = computed(() => keyOf(this.url()));
   readonly back = computed(() => parentPath(this.url()));
-  readonly titleKey = computed(() => `menu.${this.key()}`);
+  /** The menu's name for the screen; a page for one entity (a character, a monster) is titled by its list. */
+  readonly titleKey = computed(() => {
+    const key = this.key();
+    const listed = MENU.some((one) => one.key === key) || key === START_KEY;
+    return `menu.${listed ? key : keyOf(this.back() ?? MAIN_PATH)}`;
+  });
 
   escape(event: Event): void {
     const back = this.back();

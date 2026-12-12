@@ -4,5 +4,15 @@
   "attributes": "Atributos",
   "skills": "Habilidades",
   "tags": "Rasgos",
-  "portrait_of": "Retrato de {{name}}"
+  "portrait_of": "Retrato de {{name}}",
+  "not_found": "No encontrado",
+  "not_found_text": "Ningún {{what}} tiene este id o clave.",
+  "back_to_list": "Volver a la lista",
+  "open_page": "Abrir la página",
+  "play_as": "Jugar como",
+  "sheet": "Hoja",
+  "unseen": "La mesa aún no ha visto este monstruo.",
+  "what_character": "personaje",
+  "what_monster": "monstruo",
+  "unknown": "Monstruo desconocido"
 }

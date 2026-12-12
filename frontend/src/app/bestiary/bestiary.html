@@ -78,6 +78,7 @@
   <rw-card [title]="shown.entry.label">
     <p>{{ shown.entry.description }}</p>
     <p>{{ 'bestiary.size' | t }}: {{ shown.entry.size }}</p>
+    <a class="btn btn-outline btn-sm" [routerLink]="['/play/bestiary', paramOf(shown.entry.monster)]">{{ 'entity.open_page' | t }}</a>
     @if (shown.sheet; as sheet) {
       <h3>{{ 'bestiary.sheet' | t }}</h3>
       <rw-record [entries]="$any(sheet)" />

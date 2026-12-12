@@ -1,0 +1,2 @@
+### FE_S08_21_character-and-monster-pages A page for one character and one monster (frontend)
+- Added: a page for one saved character (`/characters/:id`: its card, its sheet, and Play as) and one monster (`/play/bestiary/:monster`: its card, sheet, attacks, reactions, and loot as far as the viewer may see them), each reached by "Open the page" or by its URL, with "Not found" for an id or key that is not there.

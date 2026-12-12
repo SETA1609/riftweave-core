@@ -22,6 +22,7 @@
               <span class="revision">{{ 'characters.revision_n' | t: { revision: saved.character.revision } }}</span>
               <span class="changed">{{ (saved.character.changed_by === author.Gm ? 'characters.changed_by_gm' : 'characters.changed_by_player') | t: { when: (saved.character.changed_at | date: 'medium') ?? '' } }}</span>
               <span class="actions">
+                <a class="btn btn-outline btn-sm" [routerLink]="['/characters', saved.character.id]">{{ 'entity.open_page' | t }}</a>
                 <button type="button" class="btn btn-outline btn-sm" (click)="exportFile(saved)">{{ 'characters.export' | t }}</button>
                 <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Current)">{{ 'characters.print' | t }}</button>
                 <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Fresh)">{{ 'characters.print_fresh' | t }}</button>

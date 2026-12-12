@@ -47,3 +47,26 @@ test('the character list imports, exports, and follows the sync rule (FE_S07_04)
   await page.getByRole('button', { name: 'Keep the incoming one' }).click();
   await expect(character(page, /Mira the Bold/)).toBeVisible();
 });
+
+test('"Open the page" goes to the character, the URL loads it by itself, and an unknown id is not found (FE_S08_21)', async ({ page }) => {
+  const id = JSON.parse(await readFile(fixture, 'utf8')).character.id as string;
+  await page.goto('/#/characters');
+  await page.locator('.drop input[type=file]').setInputFiles(fixture);
+  await character(page, /Mira Vell/).getByRole('link', { name: 'Open the page' }).click();
+  await expect(page).toHaveURL(new RegExp(`#/characters/${id}$`));
+  await expect(page.getByRole('heading', { name: 'Mira Vell', level: 2 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Sheet' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play as' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page).toHaveURL(/#\/characters$/);
+
+  await page.goto(`/#/characters/${id}`);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Mira Vell', level: 2 })).toBeVisible();
+
+  await page.goto('/#/characters/00000000-0000-0000-0000-000000000000');
+  await expect(page.getByText('Not found')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to the list' }).click();
+  await expect(page).toHaveURL(/#\/characters$/);
+});

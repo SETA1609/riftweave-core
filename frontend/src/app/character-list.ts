@@ -4,6 +4,7 @@
 import { Component, effect, inject, signal } from '@angular/core';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { AUTHOR, Characters, OUTCOME, SIDE, type ImportReport, type SavedCharacter, type Side } from './characters';
 import { API, type Api } from './api';
 import { portraitFrom, portraitSource } from './portrait';
@@ -13,6 +14,9 @@ import { I18n, type Said } from './i18n';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
+import entityDe from '../locales/entity/de.json';
+import entityEn from '../locales/entity/en.json';
+import entityEs from '../locales/entity/es.json';
 import de from '../locales/characters/de.json';
 import en from '../locales/characters/en.json';
 import es from '../locales/characters/es.json';
@@ -34,7 +38,7 @@ function numbersOf(derived: Derived | undefined, fields: readonly (keyof Derived
 }
 
 @Component({
-  imports: [DatePipe, Alert, Card, EntityCard, TranslatePipe],
+  imports: [DatePipe, Alert, Card, EntityCard, RouterLink, TranslatePipe],
   selector: 'rw-character-list',
   styleUrl: './character-list.css',
   templateUrl: './character-list.html',
@@ -61,6 +65,7 @@ export class CharacterList {
 
   constructor() {
     inject(I18n).register('characters', { en, de, es });
+    inject(I18n).register('entity', { en: entityEn, de: entityDe, es: entityEs });
     void this.characters.load().catch((failure: unknown) => this.error.set(asIs(String(failure))));
     effect(() => {
       for (const saved of this.characters.list()) {

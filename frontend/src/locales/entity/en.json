@@ -4,5 +4,15 @@
   "attributes": "Attributes",
   "skills": "Skills",
   "tags": "Tags",
-  "portrait_of": "Portrait of {{name}}"
+  "portrait_of": "Portrait of {{name}}",
+  "not_found": "Not found",
+  "not_found_text": "No {{what}} has this id or key.",
+  "back_to_list": "Back to the list",
+  "open_page": "Open the page",
+  "play_as": "Play as",
+  "sheet": "Sheet",
+  "unseen": "The table has not been shown this monster.",
+  "what_character": "character",
+  "what_monster": "monster",
+  "unknown": "Unknown monster"
 }

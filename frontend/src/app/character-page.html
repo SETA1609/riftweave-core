@@ -1,0 +1,24 @@
+@if (missing()) {
+  <rw-card [title]="'entity.not_found' | t">
+    <p>{{ 'entity.not_found_text' | t: { what: ('entity.what_character' | t) } }}</p>
+    <a class="btn btn-outline" routerLink="/characters">{{ 'entity.back_to_list' | t }}</a>
+  </rw-card>
+} @else if (saved(); as saved) {
+  <rw-card [title]="saved.character.name">
+    <rw-entity-card
+      [name]="saved.character.name"
+      [level]="saved.data.level"
+      [portrait]="portrait()"
+      [icon]="silhouette"
+      [numbers]="numbers()"
+      [pools]="pools()"
+      [attributes]="attributes()"
+      [open]="true"
+    />
+    <div class="actions">
+      <button type="button" class="btn btn-primary" (click)="playAs()">{{ 'entity.play_as' | t }}</button>
+    </div>
+    <rw-alert [message]="error()" />
+  </rw-card>
+  <rw-card [title]="'entity.sheet' | t"><rw-record [entries]="sheet()" /></rw-card>
+}
