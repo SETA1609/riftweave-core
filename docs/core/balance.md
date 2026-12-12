@@ -21,6 +21,7 @@ Each check is a row with a `mode`:
 | `instant_toxicity_above_over_time` | the toxicity formula at the same total, instant and over time | the instant value is higher |
 | `stock_potion_below_magic` | every drink that restores a pool, against a Potion of Mana spent on the best spell restoring that pool, paid at `magic_skill` (50) | the drink restores less per point of toxicity |
 | `scroll_price` | every scroll's price against its spell's mana | at least `scroll_gp_per_mana` (5) gold per mana |
+| `template_power` | each character template, as a baseline character (every attribute 5) with and without it, at the levels of `template_power.levels` (5, 10, 20) | none of HP, MP, or SP reaches `max_ratio` (2.0) times what it was; a gate (GD_S20_06) |
 
 - **`gate`** fails CI on a finding; **`warn`** lists it and passes. A check starts as `warn` while the data is known to be outside it, and becomes `gate` when the data is fixed, so the move from warning to gate is one word in data. [A]
 - **Accepted.** A finding the owner accepts is a row in `accepted` with its check, its subject, and a reason. It is listed and never fails. A light weapon (dagger, sling) below the dice band is one. [A]
