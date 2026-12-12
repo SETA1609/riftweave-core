@@ -3,12 +3,13 @@
 Owner request, 2026-11-20 (GD_S20_05). A character can take on a **template** later in play, such
 as a lich, a vampire, or a werebeast. A template improves the base: it adds attributes, skills,
 pools, and perks on top of what the character already is, and it comes off again. It is a row of
-`ruleset/data/character_templates/core.json` (`core:character_template/<key>`), with its own
+`ruleset/data/character_templates/core.json` (`core:template/<key>`), with its own
 schema, `character_template.schema.json`.
 
 ```
 template      key, label, description
-  slot        one template per slot: undeath (lich, vampire, revenant), lycanthropy (werebeasts)
+  slot        nature (element and power as well, where a row needs them): the slot it fills, as a monster's
+  family      one held template per family: undeath (lich, vampire, revenant), lycanthropy (werebeasts)
   prerequisite?  { level, perks[] }, as a perk's
   attributes  { ability: n }   added to the attribute; a missing one counts 0, and the sum may pass 10
   skills      { core:skill/<key>: n }   added to the skill, where a sheet reads it
@@ -26,7 +27,7 @@ a held template   { template, how }   how: granted (a GM's story or game event) 
   folded into its attributes. The `derived` command takes `templates` and adds each one's
   attributes, then its modifiers and its perks' modifiers at their ranks, to the sheet. Without
   them the sheet is what it was: removing a template removes everything it gave. [A]
-- **One per slot:** two held templates in one slot are refused, by `derived` and when a stored
+- **One per family:** two held templates in one family are refused, by `derived` and when a stored
   actor is checked. [A]
 - **Who may take one** (owner, 2026-11-20): by the rules a player cannot pick a template; it is no
   level-up choice, and the GM grants it through a story or a game event (`how: granted`). The app
@@ -37,6 +38,30 @@ a held template   { template, how }   how: granted (a GM's story or game event) 
   that every modifier is innate, and that each slot is one of the slots above. [A]
 - **Cost:** a template costs nothing by itself; a row may carry its price as drawbacks (negative
   modifiers, a vulnerability). Whether one should also cost XP or a perk pick is open. [U]
+
+## The names
+
+GD_S20_13: a **base** is what a row is (a creature type, a race, a monster, an equipment base) and is
+never called a template. A **template** is a layer on a base, named by the **slot** it fills; an
+**override** is the row's own `overrides` object, which lands last, and is not a kind of template.
+
+| Slot | Answers | Examples |
+| --- | --- | --- |
+| `element` | what it is made of | fire, frost, storm, acid, venom |
+| `power` | how mighty it is | dire, elder, ancient |
+| `nature` | what it became | demonic, angelic, revenant, lich, vampire, werewolf |
+| `minion` | a lesser copy (monsters only) | minion |
+
+- **One ref:** `core:template/<key>` for a monster's template and a character's alike. The slot is a
+  field of the row, not a part of the ref, and a key is unique across both tables
+  (`validate.py` fails a key they share), so a later issue can let a monster row name a character
+  template. [A]
+- **A character's template is a `nature` template held at run time.** The two differ in when they
+  apply, not in what they are: a monster's is composed once, when the row is built; a character's is
+  held on the stored actor and applied by `derived`, so it comes off again. Only a character's may add a
+  creature type.
+- **`undeath` and `lycanthropy` are families,** the groups in which one template is held at a time.
+  A vampire and a werewolf are different families, so they may be held together, as before. [A]
 
 ## Monster templates stay separate
 

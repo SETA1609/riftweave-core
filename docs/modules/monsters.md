@@ -1,6 +1,6 @@
 # Monsters — Base + Override System
 
-Modified: 2026-11-21
+Modified: 2026-12-12
 
 ## Purpose
 
@@ -131,6 +131,9 @@ computed = max(1, round(base_attr + per_level * (level - base_level)))
 A monster's attribute has no maximum. 10 is a player's cap at character creation only, and a
 player's perks and bonuses pass it too, so a level-30 monster built on a level-4 base keeps
 growing. The minimum of 1 stays. [V 2026-11-12, `test_bestiary.py`]
+
+The ref is `core:template/<key>`, the same as a character template's, and a template is named by its
+slot ([templates.md](../core/templates.md#the-names)).
 
 `growth` also holds `damage_per_level`, 0.25 for every creature type [A]. A monster above its
 row's level adds `round(damage_per_level × Δlevel)` to each attack's damage (`damage.bonus`) and
@@ -277,7 +280,7 @@ weaker than a summoned wolf at the same level, whatever goes on top. Summons sta
 uncraftable: a spell names rows, and only a GM or dev adds a new type.
 
 **Power and nature come from perks.** A perk names what it unlocks in `unlocks`, a list of
-refs (`core:monster_template/dire`), because a modifier holds only a number.
+refs (`core:template/dire`), because a modifier holds only a number.
 
 - **Power is a ladder.** `summon_dire`, then `summon_elder` (needs `summon_dire`), then
   `summon_ancient` (needs `summon_elder`), by ordinary perk prerequisites. All the rungs stay
