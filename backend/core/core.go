@@ -24,6 +24,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/build"
 	"github.com/SETA1609/riftweave-core/backend/internal/casting"
 	"github.com/SETA1609/riftweave-core/backend/internal/catalog"
+	"github.com/SETA1609/riftweave-core/backend/internal/charactertemplate"
 	"github.com/SETA1609/riftweave-core/backend/internal/combat"
 	"github.com/SETA1609/riftweave-core/backend/internal/commandsummons"
 	"github.com/SETA1609/riftweave-core/backend/internal/condition"
@@ -98,36 +99,37 @@ func bind[Input, Output any](run func(*data.Ruleset, Input) (Output, error)) com
 
 // commands is the registry, keyed by the command and vector function name.
 var commands map[string]commandHandler = map[string]commandHandler{
-	"resolution":      bind(resolution.Run),
-	"derived":         bind(derived.Run),
-	"actions":         bind(derived.RunActions),
-	"creation":        bind(creation.Run),
-	"monster_sheet":   bind(derived.RunMonsterSheet),
-	"formula":         bind(runFormula),
-	"modifiers":       bind(runModifiers),
-	"conditions":      bind(condition.Run),
-	"wuxing":          bind(wuxing.Run),
-	"economy":         bind(economy.Run),
-	"rest":            bind(rest.Run),
-	"consume":         bind(consume.Run),
-	"stored_actor":    bind(stored.Run),
-	"combat":          bind(combat.Run),
-	"attack_sequence": bind(attack.Run),
-	"stance":          bind(stance.Run),
-	"action_menu":     bind(actionmenu.Run),
-	"loot":            bind(loot.Run),
-	"hazard":          bind(hazard.Run),
-	"share":           bind(share.Run),
-	"command_summons": bind(commandsummons.Run),
-	"casting":         bind(casting.Run),
-	"spellcraft":      bind(spellcraft.Run),
-	"progression":     bind(progression.Run),
-	"catalog":         bind(catalog.Run),
-	"ammunition":      bind(ammunition.Run),
-	"overwatch":       bind(overwatch.Run),
-	"bestiary":        bind(runBestiary),
-	"encounter":       bind(encounter.Run),
-	"build":           bind(build.Run),
+	"resolution":         bind(resolution.Run),
+	"derived":            bind(derived.Run),
+	"actions":            bind(derived.RunActions),
+	"creation":           bind(creation.Run),
+	"monster_sheet":      bind(derived.RunMonsterSheet),
+	"formula":            bind(runFormula),
+	"modifiers":          bind(runModifiers),
+	"conditions":         bind(condition.Run),
+	"wuxing":             bind(wuxing.Run),
+	"economy":            bind(economy.Run),
+	"rest":               bind(rest.Run),
+	"consume":            bind(consume.Run),
+	"stored_actor":       bind(stored.Run),
+	"combat":             bind(combat.Run),
+	"attack_sequence":    bind(attack.Run),
+	"stance":             bind(stance.Run),
+	"action_menu":        bind(actionmenu.Run),
+	"character_template": bind(charactertemplate.Run),
+	"loot":               bind(loot.Run),
+	"hazard":             bind(hazard.Run),
+	"share":              bind(share.Run),
+	"command_summons":    bind(commandsummons.Run),
+	"casting":            bind(casting.Run),
+	"spellcraft":         bind(spellcraft.Run),
+	"progression":        bind(progression.Run),
+	"catalog":            bind(catalog.Run),
+	"ammunition":         bind(ammunition.Run),
+	"overwatch":          bind(overwatch.Run),
+	"bestiary":           bind(runBestiary),
+	"encounter":          bind(encounter.Run),
+	"build":              bind(build.Run),
 }
 
 // Core is an opened ruleset.

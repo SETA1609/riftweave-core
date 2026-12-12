@@ -1,5 +1,5 @@
 #### BE_S20_08_templates-on-a-character-cli Take on and remove a template on a saved character (backend)
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: GD_S20_05_character-template-model
 - Modified: 2026-11-23
