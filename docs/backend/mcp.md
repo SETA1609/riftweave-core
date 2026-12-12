@@ -52,6 +52,19 @@ session back each time ([sessions.md](sessions.md)):
 A session tool other than `session_start` and `session_load` with no session held is an error
 result. The session lives only as long as the process.
 
+**Arena tools** run the `arena` command ([sessions.md](sessions.md#the-arena)) over the held session, so an agent fights turn by turn and passes nothing it already gave (BE_S08_33). They need a held session; the arena lives in it, so `session_save` and `session_replay` save and replay a fight unchanged:
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `arena_start` | `seed`, `combatants`, optional `control` (the default for a fighter that names none) | the command's `{arena, current}`; every `auto` turn up to the first `manual` one is played |
+| `arena_menu` | none | `{id, ap, entries}`: the actor on turn, its AP left, and its `action_menu` entries |
+| `arena_act` | `entry` | the command's result and `ap`, the AP left |
+| `arena_end_turn` | optional `pass` | the command's result; an affordable entry left without `pass` is refused, as the command refuses it |
+| `arena_state` | none | `{round, turn, winner?, fighters}`: each fighter's `id`, `side`, `control`, `hp`, and `hp_max` |
+| `arena_audit` | none | `{ok, ledger}`; `ok` is false, with `unspent: {round, id, affordable}`, when a ledger turn's verdict is `unspent` |
+
+An agent calls `arena_audit` after every round. A refused end of turn is not in the ledger (the command refuses it), so the audit reads the ledger the command kept; the refusal itself is the tool's error result. [V 2026-12-12, `go test ./mcp`]
+
 **Profile tools** exist when the server has the device's character list, as `riftweave mcp` does
 ([files.md](files.md#the-profile), BE_S25_04); the HTTP server's core has none:
 
