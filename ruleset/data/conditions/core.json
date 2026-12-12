@@ -923,6 +923,22 @@
           "source": "condition:overdosed"
         }
       ]
+    },
+    {
+      "key": "sunlight_weakness",
+      "label": "Sunlight Weakness",
+      "description": "Bright sunlight burns a vampire: its skin smokes and blisters, and it is hindered, -10 on every attack roll, while the sun is on it. No engine applies it yet; a caller applies it.",
+      "applied_by": [],
+      "removed_by": [],
+      "modifiers": [
+        {
+          "target": "attack_roll",
+          "operation": "add",
+          "value": -10,
+          "duration": "while_applied",
+          "source": "condition:sunlight_weakness"
+        }
+      ]
     }
   ]
 }

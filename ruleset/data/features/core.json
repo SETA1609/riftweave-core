@@ -6673,6 +6673,97 @@
           "origin": "core:origin/trained"
         }
       ]
+    },
+    {
+      "key": "phylactery",
+      "label": "Phylactery",
+      "description": "Your soul is bound to a vessel, a phylactery kept hidden. When your body is destroyed, you return after a time, unless the vessel is destroyed first.",
+      "type": "perk",
+      "category": "magic",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "phylactery_return",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:phylactery",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "vampiric_bite",
+      "label": "Vampiric Bite",
+      "description": "Your bite drains blood: each bite that lands drains hit points from the target and heals you by the same amount. Engine not yet built; the drain is a pending modifier.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "vampiric_drain",
+          "operation": "add",
+          "value": 100,
+          "source": "feature:vampiric_bite",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "fed_regeneration",
+      "label": "Fed Regeneration",
+      "description": "You regenerate hit points each turn while fed, that is after a recent meal of blood from a living foe, and not otherwise. Engine not yet built; the regeneration is a pending modifier.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "fed_hp_regen",
+          "operation": "add",
+          "value": 2,
+          "source": "feature:fed_regeneration",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "night_sight",
+      "label": "Night Sight",
+      "description": "You can see in dim light as if it were bright light, and in darkness as if it were dim light, out to 12 units.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "darkvision",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:night_sight",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "darkvision_range",
+          "operation": "add",
+          "value": 12,
+          "source": "feature:night_sight",
+          "origin": "core:origin/trained"
+        }
+      ]
     }
   ]
 }
