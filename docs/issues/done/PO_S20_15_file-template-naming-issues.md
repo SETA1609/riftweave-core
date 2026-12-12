@@ -1,5 +1,6 @@
 #### PO_S20_15_file-template-naming-issues File the template naming issues and update the issues that use the old words
-- Status: review
+- Status: done
+- Merged: #628, 2026-12-12
 - Priority: high
 - Needs: —
 - Modified: 2026-12-12
