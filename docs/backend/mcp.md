@@ -66,7 +66,8 @@ result. The session lives only as long as the process.
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
-| `monster_new` | `key`, `from` (a creature type or a core monster) | `{monster, composed, sheet}` |
+| `monster_new` | `key`, `from` (a creature type, a core monster, or `custom:monster/<key>`), `templates` (`slot=key`), `overrides` | `{monster, composed, sources, sheet}` |
+| `monster_options` | `from` | `{filled, slots, overrides}`: what a monster may choose on that base |
 | `monster_save` | `monster`, a row (`key`, `base`, `overrides`) | `{monster, composed, sheet}`, or an error with the problems |
 | `monster_list` | none | `{monsters: [{key, label, level, role}]}` |
 | `monster_export` | `key` | the monster file |
