@@ -1,11 +1,11 @@
 // The character list (FE_S07_04, docs/backend/files.md#the-character-list): the characters saved in
 // this browser with who changed them last, and the hand-off between a player and the GM as files.
 // An import follows the sync rule; a lower revision is refused and a diverged one asks, in the page.
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, PendingTasks, computed, effect, inject, signal } from '@angular/core';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { AUTHOR, Characters, OUTCOME, SIDE, type ImportReport, type SavedCharacter, type Side } from './characters';
+import { AUTHOR, Characters, OUTCOME, SIDE, SUMMARY_SORT, type ImportReport, type SavedCharacter, type Side, type SummarySort } from './characters';
 import { API, type Api } from './api';
 import { portraitFrom, portraitSource } from './portrait';
 import { EntityCard, type EntityNumber } from './ui/entity-card';
@@ -14,6 +14,11 @@ import { I18n, type Said } from './i18n';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
+import { TextField } from './ui/text-field';
+import { NumberField } from './ui/number-field';
+import { SelectField } from './ui/select-field';
+import { type Option } from './ui/select-field';
+import { NO_ROSTER_FILTER, refWord, rosterOptions, rosterRows, type RosterField, type RosterFilter } from './roster';
 import entityDe from '../locales/entity/de.json';
 import entityEn from '../locales/entity/en.json';
 import entityEs from '../locales/entity/es.json';
@@ -32,13 +37,20 @@ type Derived = Awaited<ReturnType<Api['derived']>>;
 const ATTRIBUTES = ['str', 'per', 'end', 'int', 'wil', 'agi', 'cha', 'lck'] as const;
 const SHOWN_SKILLS = 6;
 
+/** The locale key of each sort's name in the filter bar. */
+const SORT_LABEL: Record<SummarySort, string> = {
+  [SUMMARY_SORT.Name]: 'characters.sort_name',
+  [SUMMARY_SORT.Level]: 'characters.sort_level',
+  [SUMMARY_SORT.ChangedAt]: 'characters.sort_changed',
+};
+
 /** The numbers of a derived result under their abbreviations. */
 function numbersOf(derived: Derived | undefined, fields: readonly (keyof Derived)[]): EntityNumber[] | null {
   return derived ? fields.map((field) => ({ label: `abbr.${field}`, value: derived[field] as number })) : null;
 }
 
 @Component({
-  imports: [DatePipe, Alert, Card, EntityCard, RouterLink, TranslatePipe],
+  imports: [DatePipe, Alert, Card, EntityCard, NumberField, RouterLink, SelectField, TextField, TranslatePipe],
   selector: 'rw-character-list',
   styleUrl: './character-list.css',
   templateUrl: './character-list.html',
@@ -62,11 +74,27 @@ export class CharacterList {
   /** Each character's derived stats from the core, at the revision they were worked out for. */
   readonly derived = signal<ReadonlyMap<string, { revision: number; result: Derived }>>(new Map());
   readonly silhouette = faUser;
+  readonly refWord = refWord;
+  private readonly i18n = inject(I18n);
+  /** Loads and writes count as pending work, so a test (and the page's own change detection) waits for them. */
+  private readonly pending = inject(PendingTasks);
+  /** The roster's filter and sort (FE_S25_06), and the one character whose delete is being asked about. */
+  readonly filter = signal<RosterFilter>(NO_ROSTER_FILTER);
+  readonly sort = signal<SummarySort>(SUMMARY_SORT.Name);
+  readonly confirming = signal<string | null>(null);
+  /** The cards shown: the saved characters that pass the filter, in the sort's order. */
+  readonly rows = computed(() => rosterRows(this.characters.list(), this.filter(), this.sort()));
+  readonly raceOptions = computed(() => this.optionsOf('race'));
+  readonly backgroundOptions = computed(() => this.optionsOf('background'));
+  readonly sortOptions = computed((): Option[] => {
+    this.i18n.language();
+    return Object.values(SUMMARY_SORT).map((value) => ({ value, label: this.i18n.translate(SORT_LABEL[value]) }));
+  });
 
   constructor() {
     inject(I18n).register('characters', { en, de, es });
     inject(I18n).register('entity', { en: entityEn, de: entityDe, es: entityEs });
-    void this.characters.load().catch((failure: unknown) => this.error.set(asIs(String(failure))));
+    void this.track(() => this.characters.load()).catch((failure: unknown) => this.error.set(asIs(String(failure))));
     effect(() => {
       for (const saved of this.characters.list()) {
         if (this.derived().get(saved.character.id)?.revision !== saved.character.revision) void this.derive(saved);
@@ -82,6 +110,42 @@ export class CharacterList {
     } catch (failure) {
       this.error.set(asIs(failure instanceof Error ? failure.message : String(failure)));
     }
+  }
+
+  /** One field of the filter form changes; the others keep their values. */
+  setFilter<K extends keyof RosterFilter>(key: K, value: RosterFilter[K]): void {
+    this.filter.update((current) => ({ ...current, [key]: value }));
+  }
+
+  /** The sort picker gives one of SUMMARY_SORT's values as text. */
+  setSort(value: string): void {
+    this.sort.set(value as SummarySort);
+  }
+
+  /** The options of a ref field: "Any" first (value ''), then each ref the characters have, worded by refWord. */
+  private optionsOf(field: RosterField): Option[] {
+    this.i18n.language();
+    return [{ value: '', label: this.i18n.translate('characters.any') }, ...rosterOptions(this.characters.list(), field).map((ref) => ({ value: ref, label: refWord(ref) }))];
+  }
+
+  isCurrent(saved: SavedCharacter): boolean {
+    return this.characters.current()?.character_id === saved.character.id;
+  }
+
+  /** Makes the character the profile (the current character). */
+  async selectProfile(saved: SavedCharacter): Promise<void> {
+    await this.run(() => this.characters.select(saved.character.id), saved.character.name);
+  }
+
+  /** Asks before a delete: one card at a time. */
+  askDelete(saved: SavedCharacter): void {
+    this.confirming.set(saved.character.id);
+  }
+
+  /** The confirmed delete: removes the character and closes the question. */
+  async confirmRemove(saved: SavedCharacter): Promise<void> {
+    await this.remove(saved);
+    this.confirming.set(null);
   }
 
   toggle(id: string): void {
@@ -192,12 +256,22 @@ export class CharacterList {
     }, name);
   }
 
+  /** Work that a test, and the page's stability, waits for until it has finished. */
+  private async track<T>(work: () => Promise<T>): Promise<T> {
+    const done = this.pending.add();
+    try {
+      return await work();
+    } finally {
+      done();
+    }
+  }
+
   private async run(action: () => Promise<void>, name = ''): Promise<void> {
     this.error.set(null);
     this.notice.set(null);
     this.notes.set('');
     try {
-      await action();
+      await this.track(action);
     } catch (failure) {
       const message = failure instanceof Error ? failure.message : String(failure);
       this.error.set(name ? { key: 'characters.failed', values: { name, reason: message } } : asIs(message));
