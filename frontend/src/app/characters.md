@@ -22,6 +22,15 @@ a player's browser and a GM's CLI and back without either side merging anything.
 - **1 to 2** creates the other three stores and builds a summary for every saved character, in the
   upgrade's own transaction, so a reload never sees characters without summaries.
 
+## The current character
+
+`profile` holds one record under the fixed key `current`. `Characters.select(id)` checks the id is
+saved (it throws `no saved character` otherwise, and writes nothing), then writes `character_id` and
+`selected_at` through `select`; a second select replaces the first, so there is only ever one.
+`unselect()` deletes the key. `Characters.current` is a signal that `load()` refreshes from the
+store, so it reads back after a reload, and `remove(id)` clears the profile in the same transaction
+when it names that character (FE_S25_15).
+
 ## Writes
 
 Saving, importing, and deleting are one transaction over every store they change: a put writes
