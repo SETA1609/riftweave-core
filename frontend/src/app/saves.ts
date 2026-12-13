@@ -1,10 +1,11 @@
 // Saves in the browser (docs/backend/frontend.md#saves): every session step is written to IndexedDB
 // before the next one runs, and a backup file is the session JSON itself, so it replays in the
 // agent CLI (`riftweave session`, operation replay) and through the API. localStorage is not used:
-// it is small, and it blocks the page.
+// it is small, and it blocks the page. The log is append-only: a save is a header in `saves`, and each
+// step is one record in `steps`, keyed [save id, index] (FE_S27_03, saves.md).
 import { InjectionToken, Service, inject, signal } from '@angular/core';
 import { API, type Session } from './api';
-import { StorageStatus, openDatabase, withMemory, type OpenOptions } from './storage';
+import { StorageStatus, openDatabase, type OpenOptions } from './storage';
 
 /** One saved game: the session and what the list shows of it. Dates are ISO strings. */
 export interface SaveRecord {
@@ -65,6 +66,36 @@ export function rollD100(): number {
   return 1 + (value % 100);
 }
 
+/** The saves' database and the version this build opens it at. */
+export const SAVES_DATABASE = { name: 'riftweave', version: 2 } as const;
+/** The store of one header per save, keyed by `id`. */
+const SAVES = 'saves';
+/** The store of one record per step, keyed [save id, index] (FE_S27_03). */
+export const STEPS_STORE = 'steps';
+/** The index of `saves` on `changed_at`. */
+export const SAVES_BY_CHANGED_AT = 'changed_at';
+/** The key path of `steps`: a step's key is [save id, index]. */
+const STEP_KEY_PATH = ['save_id', 'index'] as const;
+/** The index of `steps` on the save id: one save's steps, in index order, with no key range. */
+const STEPS_BY_SAVE = 'save_id';
+/** The session field that holds the steps. */
+const LOG = 'log';
+
+type Entry = Session['log'][number];
+
+/** A save as the `saves` store holds it: its header, the step count, and when it last changed. */
+interface Header extends SaveRecord {
+  steps: number;
+  changed_at: string;
+}
+
+/** One step as the `steps` store holds it. */
+interface StepRow {
+  save_id: string;
+  index: number;
+  entry: Entry;
+}
+
 function request<T>(call: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     call.onsuccess = () => resolve(call.result);
@@ -72,66 +103,232 @@ function request<T>(call: IDBRequest<T>): Promise<T> {
   });
 }
 
-/** The saves' database and the version this build opens it at. */
-export const SAVES_DATABASE = { name: 'riftweave', version: 2 } as const;
-const SAVES = 'saves';
-/** The store of one record per step, keyed [save id, index] (FE_S27_03). */
-export const STEPS_STORE = 'steps';
-/** The index of `saves` on `changed_at`. */
-export const SAVES_BY_CHANGED_AT = 'changed_at';
+/** Resolves when the transaction commits; rejects when it aborts. */
+function completion(transaction: IDBTransaction): Promise<void> {
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
+  });
+}
+
+/** The session with its log replaced; the keys keep their order, so the JSON is the same. */
+function withLog(session: Session, log: Entry[]): Session {
+  return Object.fromEntries(Object.entries(session).map(([key, value]) => [key, key === LOG ? log : value])) as Session;
+}
+
+/** The header a save is stored as: its session without the log, the count, and the change time. */
+function toHeader(record: SaveRecord, steps: number): Header {
+  return { ...record, session: withLog(record.session, []), steps, changed_at: record.last_played };
+}
+
+/** A stored header and its steps' entries joined back into the record it was put as. */
+function fullOf(header: Header, log: Entry[]): SaveRecord {
+  const { steps: _steps, changed_at: _changed, ...record } = header;
+  return { ...record, session: withLog(record.session, log) };
+}
+
+/** A save as a list entry: no log, and the count of steps it holds. */
+function headerOf(record: SaveRecord): SaveRecord {
+  return { ...record, session: withLog(record.session, []), steps: record.session.log.length };
+}
+
+function stepRow(id: string, index: number, entry: Entry): StepRow {
+  return { save_id: id, index, entry };
+}
+
+/** A save's steps in index order, read through the index on the save id. */
+function stepsOf(id: string, steps: IDBObjectStore): Promise<StepRow[]> {
+  return request(steps.index(STEPS_BY_SAVE).getAll(id) as IDBRequest<StepRow[]>);
+}
+
+function sameEntry(stored: Entry | undefined, entry: Entry): boolean {
+  return JSON.stringify(stored) === JSON.stringify(entry);
+}
+
+/** Write a save in the open transaction over both stores. A log that grew writes its new steps, and the
+ * last stored step, to check it did not change; a log that did not grow is compared step by step and
+ * only the steps that differ are written; the steps past a shorter log are deleted. */
+async function writeSave(saves: IDBObjectStore, steps: IDBObjectStore, record: SaveRecord): Promise<void> {
+  const log = record.session.log;
+  const count = log.length;
+  const header = await request(saves.get(record.id) as IDBRequest<Header | undefined>);
+  const stored = header?.steps ?? 0;
+  if (count > stored) {
+    if (stored > 0) {
+      const last = await request(steps.get([record.id, stored - 1]) as IDBRequest<StepRow | undefined>);
+      if (!sameEntry(last?.entry, log[stored - 1])) {
+        steps.put(stepRow(record.id, stored - 1, log[stored - 1]));
+      }
+    }
+    for (let index = stored; index < count; index++) {
+      steps.put(stepRow(record.id, index, log[index]));
+    }
+  } else {
+    const rows = await stepsOf(record.id, steps);
+    log.forEach((entry, index) => {
+      if (!sameEntry(rows[index]?.entry, entry)) {
+        steps.put(stepRow(record.id, index, entry));
+      }
+    });
+    for (let index = count; index < stored; index++) {
+      steps.delete([record.id, index]);
+    }
+  }
+  saves.put(toHeader(record, count));
+}
+
+/** Move every save's log into `steps` and rewrite the save as a header, in the upgrade's transaction. */
+function moveLogs(transaction: IDBTransaction): void {
+  const saves = transaction.objectStore(SAVES);
+  const steps = transaction.objectStore(STEPS_STORE);
+  const cursor = saves.openCursor();
+  cursor.onsuccess = () => {
+    const current = cursor.result;
+    if (current === null) {
+      return;
+    }
+    const record = current.value as SaveRecord;
+    record.session.log.forEach((entry, index) => steps.put(stepRow(record.id, index, entry)));
+    current.update(toHeader(record, record.session.log.length));
+    current.continue();
+  };
+}
 
 /** Take the saves' database from the version it had to the newest, one case per step. */
-export function upgradeSaves(database: IDBDatabase, oldVersion: number): void {
+export function upgradeSaves(database: IDBDatabase, oldVersion: number, transaction: IDBTransaction): void {
   for (let version = oldVersion; version < SAVES_DATABASE.version; version++) {
     switch (version) {
       case 0:
         database.createObjectStore(SAVES, { keyPath: 'id' });
         break;
+      case 1:
+        database.createObjectStore(STEPS_STORE, { keyPath: [...STEP_KEY_PATH] }).createIndex(STEPS_BY_SAVE, STEP_KEY_PATH[0]);
+        transaction.objectStore(SAVES).createIndex(SAVES_BY_CHANGED_AT, 'changed_at');
+        moveLogs(transaction);
+        break;
     }
   }
 }
 
-/** The saves in IndexedDB, database `riftweave`, store `saves`, keyed by `id`. */
+/** The saves in IndexedDB, database `riftweave`: store `saves` by `id`, and store `steps` by [save id, index]. */
 export function indexedDbStore(name: string = SAVES_DATABASE.name, options: OpenOptions = {}): SaveStore {
   let opened: Promise<IDBDatabase> | null = null;
   const database = (): Promise<IDBDatabase> => {
     opened ??= openDatabase(options.factory ?? indexedDB, name, SAVES_DATABASE.version, upgradeSaves, options.status ?? new StorageStatus());
     return opened;
   };
-  const store = async (mode: IDBTransactionMode): Promise<IDBObjectStore> => (await database()).transaction(SAVES, mode).objectStore(SAVES);
-  const done = (objects: IDBObjectStore): Promise<void> =>
-    new Promise((resolve, reject) => {
-      objects.transaction.oncomplete = () => resolve();
-      objects.transaction.onerror = () => reject(objects.transaction.error);
-      objects.transaction.onabort = () => reject(objects.transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
-    });
-  return {
+  const transaction = async (stores: string | string[], mode: IDBTransactionMode): Promise<IDBTransaction> => (await database()).transaction(stores, mode);
+  const service: SaveStore = {
     async all() {
-      return request((await store('readonly')).getAll() as IDBRequest<SaveRecord[]>);
-    },
-    async put(record) {
-      const objects = await store('readwrite');
-      objects.put(record);
-      await done(objects);
-    },
-    async remove(id) {
-      const objects = await store('readwrite');
-      objects.delete(id);
-      await done(objects);
+      const headers = await service.list();
+      const records = await Promise.all(headers.map((header) => service.get(header.id)));
+      return records.filter((record): record is SaveRecord => record !== undefined);
     },
     async list() {
-      throw new Error('not implemented');
+      const headers = await request((await transaction(SAVES, 'readonly')).objectStore(SAVES).index(SAVES_BY_CHANGED_AT).getAll() as IDBRequest<Header[]>);
+      return headers.reverse().map((header) => ({ ...fullOf(header, []), steps: header.steps }));
     },
-    async get(_id) {
-      throw new Error('not implemented');
+    async get(id) {
+      const objects = await transaction([SAVES, STEPS_STORE], 'readonly');
+      const header = await request(objects.objectStore(SAVES).get(id) as IDBRequest<Header | undefined>);
+      if (header === undefined) {
+        return undefined;
+      }
+      const rows = await stepsOf(id, objects.objectStore(STEPS_STORE));
+      return fullOf(
+        header,
+        rows.map((row) => row.entry),
+      );
+    },
+    async put(record) {
+      const objects = await transaction([SAVES, STEPS_STORE], 'readwrite');
+      const finished = completion(objects);
+      finished.catch(() => undefined);
+      try {
+        await writeSave(objects.objectStore(SAVES), objects.objectStore(STEPS_STORE), record);
+      } catch (error) {
+        objects.abort();
+        await finished.catch(() => undefined);
+        throw error;
+      }
+      await finished;
+    },
+    async remove(id) {
+      const objects = await transaction([SAVES, STEPS_STORE], 'readwrite');
+      const finished = completion(objects);
+      finished.catch(() => undefined);
+      const steps = objects.objectStore(STEPS_STORE);
+      objects.objectStore(SAVES).delete(id);
+      const keys = await request(steps.index(STEPS_BY_SAVE).getAllKeys(id));
+      for (const key of keys) {
+        steps.delete(key);
+      }
+      await finished;
     },
   };
+  return service;
 }
 
 /** A store that keeps working from memory when storage does not (FE_S27_02) for the saves: a write that fails
- * is kept and reported, `list` and `get` serve it, and a read that fails returns what memory holds. */
-export function withMemorySaves(store: SaveStore, _status: Pick<StorageStatus, 'report'>): SaveStore {
-  return store;
+ * is kept and reported, `list` and `get` serve it, a read that fails returns what memory holds, and a remove
+ * that fails is remembered so the save no longer lists or gets. Memory wins over the database for the same id. */
+export function withMemorySaves(store: SaveStore, status: Pick<StorageStatus, 'report'>): SaveStore {
+  const kept = new Map<string, SaveRecord>();
+  const removed = new Set<string>();
+  const read = async <T>(call: () => Promise<T>, fallback: T): Promise<T> => {
+    try {
+      return await call();
+    } catch (error) {
+      status.report(error);
+      return fallback;
+    }
+  };
+  const service: SaveStore = {
+    async all() {
+      const headers = await service.list();
+      const records = await Promise.all(headers.map((header) => service.get(header.id)));
+      return records.filter((record): record is SaveRecord => record !== undefined);
+    },
+    async list() {
+      const headers = await read(() => store.list(), []);
+      const merged = new Map(headers.filter((header) => !removed.has(header.id)).map((header) => [header.id, header]));
+      for (const [id, record] of kept) {
+        merged.set(id, headerOf(structuredClone(record)));
+      }
+      return [...merged.values()].sort((a, b) => b.last_played.localeCompare(a.last_played));
+    },
+    async get(id) {
+      if (kept.has(id)) {
+        return structuredClone(kept.get(id));
+      }
+      if (removed.has(id)) {
+        return undefined;
+      }
+      return read(() => store.get(id), undefined);
+    },
+    async put(record) {
+      removed.delete(record.id);
+      try {
+        await store.put(record);
+        kept.delete(record.id);
+      } catch (error) {
+        kept.set(record.id, structuredClone(record));
+        status.report(error);
+      }
+    },
+    async remove(id) {
+      kept.delete(id);
+      try {
+        await store.remove(id);
+        removed.delete(id);
+      } catch (error) {
+        removed.add(id);
+        status.report(error);
+      }
+    },
+  };
+  return service;
 }
 
 /** Saves in memory, for the unit specs. */
@@ -145,7 +342,7 @@ export function memoryStore(): SaveStore & { records: Map<string, SaveRecord> } 
     list: async () =>
       [...records.values()]
         .sort((a, b) => b.last_played.localeCompare(a.last_played))
-        .map((record) => ({ ...structuredClone(record), session: { ...structuredClone(record.session), log: [] }, steps: record.session.log.length })),
+        .map((record) => headerOf(structuredClone(record))),
     get: async (id) => (records.has(id) ? structuredClone(records.get(id)) : undefined),
   };
 }
@@ -168,9 +365,9 @@ export class Saves {
   private readonly store = inject(SAVE_STORE);
   private readonly api = inject(API);
 
-  /** Every save, the latest played first. */
+  /** Every save, the latest played first, without their logs. */
   readonly list = signal<SaveRecord[]>([]);
-  /** The save in play: a reload resumes it. */
+  /** The save in play, in full: a reload resumes it. */
   readonly current = signal<SaveRecord | null>(null);
   private readonly storage = inject(StorageStatus);
   /** Whether the browser agreed to keep this site's storage; null before it is asked. */
@@ -178,9 +375,10 @@ export class Saves {
 
   /** Read the saves and resume the latest. */
   async load(): Promise<void> {
-    const all = (await this.store.all()).sort((a, b) => b.last_played.localeCompare(a.last_played));
-    this.list.set(all);
-    this.current.set(all[0] ?? null);
+    const headers = await this.store.list();
+    this.list.set(headers);
+    const latest = headers[0];
+    this.current.set(latest === undefined ? null : ((await this.store.get(latest.id)) ?? null));
   }
 
   /** A new save for a session that just started; it is in the store when this returns. */
@@ -208,8 +406,8 @@ export class Saves {
   }
 
   async resume(id: string): Promise<void> {
-    const record = this.list().find((save) => save.id === id) ?? null;
-    if (record !== null) {
+    const record = await this.store.get(id);
+    if (record !== undefined) {
       await this.write({ ...record, last_played: new Date().toISOString() });
     }
   }
@@ -220,19 +418,22 @@ export class Saves {
   }
 
   /** A save's session in full, the steps joined into its log (FE_S27_03). */
-  async session(_id: string): Promise<Session> {
-    throw new Error('not implemented');
+  async session(id: string): Promise<Session> {
+    const record = await this.store.get(id);
+    if (record === undefined) {
+      throw new Error(`no save ${id}`);
+    }
+    return record.session;
   }
 
   /** The backup file of a save: the session JSON itself. Marks the save as backed up. */
   async backup(id: string): Promise<{ name: string; text: string }> {
-    const record = this.list().find((save) => save.id === id);
+    const record = await this.store.get(id);
     if (record === undefined) {
       throw new Error(`no save ${id}`);
     }
     await this.store.put({ ...record, last_backup: new Date().toISOString() });
     await this.load();
-    this.current.set(this.list().find((save) => save.id === this.current()?.id) ?? this.current());
     return { name: backupName(record), text: `${JSON.stringify(record.session, null, 2)}\n` };
   }
 
@@ -272,6 +473,6 @@ export class Saves {
   private async write(record: SaveRecord): Promise<void> {
     await this.store.put(record);
     await this.load();
-    this.current.set(this.list().find((save) => save.id === record.id) ?? record);
+    this.current.set((await this.store.get(record.id)) ?? record);
   }
 }
