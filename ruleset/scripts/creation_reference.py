@@ -269,6 +269,8 @@ def run_finish(vector):
     stored, derived = checked["_stored"], checked["derived"]
     actor = {
         "sex": vector["draft"][STEP_SEX],
+        "race": vector["draft"][STEP_RACE],
+        "background": vector["draft"][STEP_BACKGROUND],
         "attributes": stored["attributes"],
         "level": load_data("progression/core.json")["progression"]["start_level"],
         "xp": 0,

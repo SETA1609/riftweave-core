@@ -192,6 +192,8 @@ type Check struct {
 // Actor is the stored actor a finish returns, with its empty lists written out.
 type Actor struct {
 	Sex          string                  `json:"sex"`
+	Race         string                  `json:"race"`
+	Background   string                  `json:"background"`
 	Attributes   map[string]int64        `json:"attributes"`
 	Level        int64                   `json:"level"`
 	XP           int64                   `json:"xp"`
@@ -741,6 +743,8 @@ func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {
 	var stats map[string]int64 = checked.Derived
 	return Finished{Name: strings.TrimSpace(*draft.Name), Actor: Actor{
 		Sex:        *draft.Sex,
+		Race:       *draft.Race,
+		Background: *draft.Background,
 		Attributes: parts.attributes, Level: ruleset.Progression.StartLevel, XP: 0, Skills: checked.Skills, Tags: parts.tags,
 		Resources:  stored.Resources{HitPoints: stats["hp"], ManaPoints: stats["mp"], Stamina: stats["sp"], ActionPoints: stats["ap"]},
 		Conditions: []stored.Condition{}, Modifiers: []stored.ActiveModifier{}, Flags: []string{}, Perks: perks,

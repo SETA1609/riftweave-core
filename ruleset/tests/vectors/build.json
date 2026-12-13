@@ -1237,6 +1237,8 @@
       "name": "Brunna",
       "actor": {
         "sex": "female",
+        "race": "core:race/human",
+        "background": "core:background/former_soldier",
         "attributes": {
           "str": 7,
           "per": 6,
@@ -1347,6 +1349,8 @@
       "name": "Brunna",
       "actor": {
         "sex": "female",
+        "race": "core:race/hill_dwarf",
+        "background": "core:background/scout",
         "attributes": {
           "str": 7,
           "per": 6,
@@ -1481,6 +1485,8 @@
       "name": "Brunna",
       "actor": {
         "sex": "female",
+        "race": "core:race/human",
+        "background": "core:background/arcane_apprentice",
         "attributes": {
           "str": 4,
           "per": 5,
@@ -1597,6 +1603,8 @@
       "name": "Brunna",
       "actor": {
         "sex": "female",
+        "race": "core:race/hill_dwarf",
+        "background": "core:background/former_soldier",
         "attributes": {
           "str": 9,
           "per": 6,

@@ -154,6 +154,7 @@ classDiagram
     }
     class stored_actor {
         attributes attributes
+        string background
         key build_key
         integer coins
         List~object~ conditions
@@ -165,6 +166,7 @@ classDiagram
         integer level
         List~object~ modifiers
         object perks
+        string race
         object resources
         enum sex
         skills skills

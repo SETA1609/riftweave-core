@@ -86,6 +86,8 @@ character file per character, named `<id>.riftweave.json`; the frontend in Index
 (database `riftweave-characters`, store `characters`, keyed by `character.id`; FE_S07_04). The list shows each character's name, level, last change, and
 who made it, and opens, exports, imports, duplicates, and deletes them.
 
+The stored actor names the `race` and the `background` it was made with (BE_S25_14); creation and `build` write them, and a character made before has neither, so its summary leaves them out. A summary reads them from the actor, so a roster can show and filter on them.
+
 A character file carries its **sync fields** in `character`, beside `data`
 (`common.json#/definitions/character`):
 

@@ -375,6 +375,8 @@ class StoredActor(BaseModel):
         extra='forbid',
     )
     sex: Sex | None = Field(None, description="The character's sex (GD_S25_02): male or female from creation.sexes, or none for a sexless creature type; left out in files made before BE_S25_03.")
+    race: constr(pattern=r'^core:race/[a-z0-9_]+$') | None = Field(None, description="The character's race, a core race ref (BE_S25_14); left out in files made before BE_S25_14.")
+    background: constr(pattern=r'^core:background/[a-z0-9_]+$') | None = Field(None, description="The character's background, a core background ref (BE_S25_14); left out in files made before BE_S25_14.")
     templates: list[HeldTemplate] | None = Field(None, description='The character templates held, at most one per slot (docs/core/templates.md); left out when none.')
     attributes: Attributes
     level: conint(ge=1)

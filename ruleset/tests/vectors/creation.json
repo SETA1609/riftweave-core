@@ -516,6 +516,8 @@
       "name": "Brunna",
       "actor": {
         "sex": "female",
+        "race": "core:race/hill_dwarf",
+        "background": "core:background/scout",
         "attributes": {
           "str": 7,
           "per": 5,
@@ -1345,6 +1347,8 @@
       "name": "Lira",
       "actor": {
         "sex": "female",
+        "race": "core:race/human",
+        "background": "core:background/scout",
         "attributes": {
           "str": 5,
           "per": 6,
