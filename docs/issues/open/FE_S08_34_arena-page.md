@@ -1,7 +1,7 @@
 #### FE_S08_34_arena-page Fight in the arena, turn by turn, in the app (frontend)
 - Status: todo
 - Priority: medium
-- Needs: BE_S08_32_arena-command, FE_S08_16_action-menu-page
+- Needs: BE_S08_32_arena-command, FE_S08_16_action-menu-page, BE_S08_36_arena-fighters-from-actor-and-monster
 - Modified: 2026-12-11
 - Do: Owner request, 2026-12-11: a person playtests a fight in the browser, the same arena an agent drives through MCP.
   - **Set up:** pick a saved character and one or more monsters from the bestiary with counts, a seed (shown, so the fight can be shared and replayed), and whether the monsters play themselves or the person plays them.

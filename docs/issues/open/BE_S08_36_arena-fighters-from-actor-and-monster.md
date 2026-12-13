@@ -1,0 +1,14 @@
+#### BE_S08_36_arena-fighters-from-actor-and-monster The arena builds its fighters from a stored actor and a monster key (backend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S08_32_arena-command
+- Modified: 2026-12-13
+- Do: found while starting FE_S08_34: `arena start` takes fully built fighters (`menu`, `attacker`, `damage`, `dice`, `defender`; `common.json#/definitions/arena_combatant`), and `docs/backend/sessions.md#the-arena` calls building them from a stored actor or a monster key "a later step". No issue files it. Without it the page, and an agent running a prose playtest (QA_S08_35), would have to work out a fighter's attack numbers and defence by hand, which is a rule. [V 2026-12-13: `docs/backend/sessions.md`, `backend/mcp/arena.go` takes `combatants` as given, BE_S08_33's decision]
+  - **The step:** `arena start` also accepts the two sides as who they are: `party`, a list of `{ actor, control?, loadout? }` with a stored actor (and the hands it wields, as `action_menu` asks), and `foes`, a list of `{ monster, count?, control? }` with a monster ref. The command builds each `arena_combatant` from the commands that already answer it: `derived` (hp, ap, initiative, agi, lck), `action_menu`'s input, `attack_sequence`'s attacker and damage for the loadout, `monster_sheet` for a monster, and `combat`'s defender. It adds no number of its own. The shape of `loadout` and how a monster's attack becomes `damage` and `dice` are settled in the spec step. [U]
+  - **Ids:** a fighter's id is the character's name, or the monster key with a number when there is more than one (`bandit-1`); initiatives that tie are broken in the spec step, since `encounter` refuses a tie. [U]
+  - **Both ways stay:** `combatants` as given still works, so a vector can pin a fighter by hand.
+  - **MCP and the page:** `arena_start` takes the same input; the page (FE_S08_34) and the playtests (QA_S08_35) use it.
+- Keys: `party` and `foes` on `arena start`
+- Files: ~14 (docs/backend/sessions.md, backend/contract/arena.json and common.json, backend/internal/arena/, backend/core/, backend/mcp/arena.go and its test, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/arena.json, docs/backend/mcp.md, docs/decisions/BE_S08_36_arena-fighters-from-actor-and-monster.md, changes/BE_S08_36_arena-fighters-from-actor-and-monster.md, this issue)
+- See: docs/backend/sessions.md#the-arena, docs/decisions/BE_S08_32_arena-command.md, docs/decisions/BE_S08_33_arena-mcp-tools.md
+- Done when: `arena start` with a stored actor and a bandit with a count of 2 returns an arena of three fighters whose `menu`, `attacker`, `damage`, `dice`, and `defender` equal what the existing commands give for them, in Python and Go; an unknown monster, an actor the menu cannot read, and a tied initiative are refused with words; the same input through the MCP tool gives the same arena; `validate.py`, the tests, and `go test ./...` pass.
