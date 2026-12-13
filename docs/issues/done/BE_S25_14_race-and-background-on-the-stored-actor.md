@@ -1,5 +1,6 @@
 #### BE_S25_14_race-and-background-on-the-stored-actor A stored actor keeps its race and its background (backend)
-- Status: review
+- Status: done
+- Merged: #634, 2026-12-13
 - Priority: high
 - Needs: —
 - Modified: 2026-12-12
