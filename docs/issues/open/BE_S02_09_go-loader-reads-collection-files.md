@@ -1,0 +1,11 @@
+#### BE_S02_09_go-loader-reads-collection-files The Go loader reads every file of a collection
+- Status: todo
+- Priority: medium
+- Needs: DE_S02_08_collection-in-many-files
+- Modified: 2026-12-13
+- Do: the Go loader names one file per collection (`table("skills/core.json", ...)` in `backend/internal/data/load.go`). Read the files of a collection's directory in file-name order, as `DE_S02_08` defines, and fill the same `Table[Row]`. Rows keep the order of the files, so every index in a table stays stable for a given set of files. The error for a duplicate key names both files. The module loader does the same for a module's collections.
+  - **Browser:** the WebAssembly build gets its data from the one bundle the core already reads [U: check how `scripts/build-wasm.sh` and the data endpoint pack the data], so a split source costs the page no extra fetches.
+- Keys: none
+- Files: ~6 (backend/internal/data/load.go, backend/internal/data/load_test.go, backend/internal/data/errors.go, docs/backend/files.md, docs/decisions/BE_S02_09_go-loader-reads-collection-files.md, changes/BE_S02_09_go-loader-reads-collection-files.md)
+- See: backend/internal/data/data.go (`Table`), ruleset/tests/vectors/collection_files.json
+- Done when: the `collection_files` vectors of `DE_S02_08` pass in Go; a collection of two files loads as one table in file order; the data loads unchanged for every collection still in `core.json`; `go vet ./...`, `go test ./...`, and the literals check pass.
