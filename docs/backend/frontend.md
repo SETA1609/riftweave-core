@@ -105,6 +105,10 @@ A player's games live in their browser (APP-16), in two layers. [V 2026-11-16, `
   save to IndexedDB (database `riftweave`, store `saves`) when a session starts and after every
   step, and the next step runs only once the write is done. A save is `{ id, name, rules_version,
   last_played, last_backup, session }`. The app resumes the latest save when it starts.
+  Since database version 2 (FE_S27_03) the store `saves` keeps the header (the session without its log,
+  the step count, `changed_at`) and the store `steps` one record per step, keyed `[save id, index]`, so an
+  autosave writes one step, not the whole log. The list reads headers only; a backup joins the steps back
+  into today's session JSON.
   `localStorage` is not used for saves: it is small, and it blocks the page.
 - **Opening, upgrades, other tabs, failures** (FE_S27_02, [storage.md](../../frontend/src/app/storage.md)):
   both databases open through `openDatabase` at the version their file names (`SAVES_DATABASE`,
