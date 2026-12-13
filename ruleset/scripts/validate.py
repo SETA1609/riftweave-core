@@ -23,6 +23,8 @@ from referencing.exceptions import NoSuchResource
 from referencing.jsonschema import DRAFT7
 from urllib.parse import unquote, urlparse
 
+import collection
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 SCHEMA_DIR = ROOT / "schemas"
@@ -209,12 +211,35 @@ def collect_data_files():
 KEYED_PER_FILE = frozenset({"equipment"})
 
 
+def _wrapper_or_none(path):
+    try:
+        return json.loads(path.read_text())
+    except ValueError:
+        return None
+
+
 def check_collection_files(data_dir=DATA_DIR):
     """Gate 10 (docs/core/integrity.md): the files of one collection share one keyspace.
 
-    Not implemented yet (DE_S02_08): returns the problems as strings.
-    """
-    raise NotImplementedError
+    A directory's collection is the array named like the directory; a file of the directory
+    counts when it is an object holding that array as a list. Two or more such files are merged
+    (collection.merge_collection); each problem is returned as a string (DE_S02_08)."""
+    problems = []
+    for directory in sorted(Path(data_dir).iterdir()):
+        if not directory.is_dir() or directory.name.startswith(".") or directory.name in KEYED_PER_FILE:
+            continue
+        files = []
+        for path in collection.collection_files(directory):
+            wrapper = _wrapper_or_none(path)
+            if isinstance(wrapper, dict) and isinstance(wrapper.get(directory.name), list):
+                files.append((path.name, wrapper))
+        if len(files) < 2:
+            continue
+        try:
+            collection.merge_collection(files, directory.name)
+        except collection.CollectionError as error:
+            problems.append(str(error))
+    return problems
 
 
 def collect_module_data_files():
@@ -1212,7 +1237,7 @@ def check_references(
     elif coll_name == "maneuvers":
         # A maneuver performs an action of actions/core.json; its effects declare the
         # maneuver channel (docs/core/actions.md#maneuvers).
-        action_keys = {a["key"] for a in json.loads((DATA_DIR / "actions" / "core.json").read_text())["actions"]}
+        action_keys = {a["key"] for a in collection.collection_rows(DATA_DIR / "actions", "actions")}
         for m in data.get("maneuvers", []):
             if not isinstance(m, dict):
                 continue
@@ -1643,8 +1668,15 @@ def resolve_spell_bases(data, errors):
 
 
 def load_spells(path):
-    """spells/core.json (or a module's spell file) with its spell bases resolved."""
-    data = json.loads(Path(path).read_text())
+    """spells/core.json (or a module's spell file, or a spells directory) with its spell bases
+    resolved. The core file of the data's spells directory reads every file of that directory."""
+    path = Path(path)
+    if path.is_dir():
+        data = {"spells": collection.collection_rows(path, "spells")}
+    else:
+        data = json.loads(path.read_text())
+        if path.name == "core.json" and path.parent.parent == DATA_DIR:
+            data["spells"] = collection.collection_rows(path.parent, "spells")
     errors = []
     resolve_spell_bases(data, errors)
     if errors:
@@ -1938,6 +1970,24 @@ def _resolve_equipment_bases(data, errors, fp):
         equipment[i] = merged
 
 
+def _resolve_in_collection(fp, data, array, resolve, errors):
+    """Resolve the bases of a collection file against every file of its directory (DE_S02_08):
+    a base may name a row of another file of the same collection. The file keeps its own rows."""
+    own = data.get(array)
+    directory = fp.parent
+    if not isinstance(own, list) or directory.name != array or directory.parent != DATA_DIR:
+        resolve(data, errors)
+        return
+    try:
+        whole = {array: collection.collection_rows(directory, array)}
+    except collection.CollectionError as error:
+        errors.append(str(error))
+        return
+    resolve(whole, errors)
+    resolved = {row.get("key"): row for row in whole[array] if isinstance(row, dict)}
+    data[array] = [resolved.get(row.get("key"), row) if isinstance(row, dict) else row for row in own]
+
+
 def _validate_single_data_file(
     fp,
     store,
@@ -1966,9 +2016,11 @@ def _validate_single_data_file(
     errors = []
     if isinstance(data, dict) and isinstance(data.get("equipment"), list):
         data["equipment"] = equipment_rows(fp, errors, data["equipment"])
-    _resolve_monster_bases(data, errors)
+    if isinstance(data, dict):
+        _resolve_in_collection(fp, data, "monsters", _resolve_monster_bases, errors)
     _resolve_equipment_bases(data, errors, fp)
-    resolve_spell_bases(data, errors)
+    if isinstance(data, dict):
+        _resolve_in_collection(fp, data, "spells", resolve_spell_bases, errors)
     if errors:
         return False, errors, rel
 
@@ -2158,8 +2210,8 @@ def template_key_problems(character_rows, monster_rows):
 
 def check_character_templates():
     """The character template gate on the core rows."""
-    rows = json.loads((DATA_DIR / "character_templates" / "core.json").read_text())["character_templates"]
-    skills = {"core:skill/" + row["key"] for row in json.loads((DATA_DIR / "skills" / "core.json").read_text())["skills"]}
+    rows = collection.collection_rows(DATA_DIR / "character_templates", "character_templates")
+    skills = {"core:skill/" + row["key"] for row in collection.collection_rows(DATA_DIR / "skills", "skills")}
     monsters = json.loads(MONSTER_TEMPLATES_FILE.read_text())["monster_templates"]
     return character_template_problems(rows, skills) + template_key_problems(rows, monsters)
 
@@ -2227,7 +2279,7 @@ def check_monster_hit_points(monsters=None, bases=None, templates=None, module_f
     monster_hp_multiplier (docs/modules/monsters.md#hit-points, DE_S02_03). Each argument
     defaults to the core data; returns the error list."""
     if monsters is None:
-        monsters = json.loads((DATA_DIR / "monsters" / "core.json").read_text())["monsters"]
+        monsters = collection.collection_rows(DATA_DIR / "monsters", "monsters")
     if bases is None:
         bases = _base_cache()
     if templates is None:
@@ -2255,7 +2307,7 @@ MONSTER_PERK_WARN_CATEGORIES = ("social", "utility")
 def check_monster_perks(monsters, templates):
     """Each monster's and template's perks (M3-15): a rank at most the perk's ranks (an error),
     and a social or utility perk (a warning). Returns (errors, warnings)."""
-    features = {row["key"]: row for row in json.loads((DATA_DIR / "features" / "core.json").read_text())["features"]}
+    features = {row["key"]: row for row in collection.collection_rows(DATA_DIR / "features", "features")}
     errors, warnings = [], []
     for kind, rows in (("monster", monsters), ("template", templates)):
         for row in rows:
@@ -2318,8 +2370,7 @@ def collect_weapons():
 
 def collect_weapon_families():
     """The rows of weapon_families/core.json by key."""
-    path = DATA_DIR / "weapon_families" / "core.json"
-    return {row["key"]: row for row in json.loads(path.read_text())["weapon_families"]} if path.exists() else {}
+    return {row["key"]: row for row in collection.collection_rows(DATA_DIR / "weapon_families", "weapon_families")}
 
 
 def check_weapon_prerequisites(features, weapons, families=None):
@@ -2630,7 +2681,7 @@ def main():
                 print(f"       {e}")
             failed += 1
 
-    composed = {"monsters": json.loads((DATA_DIR / "monsters" / "core.json").read_text())["monsters"]}
+    composed = {"monsters": collection.collection_rows(DATA_DIR / "monsters", "monsters")}
     _resolve_monster_bases(composed, [])
     template_rows = json.loads((DATA_DIR / "monsters" / "templates.json").read_text())["monster_templates"]
     perk_errors, perk_warnings = check_monster_perks(composed["monsters"], template_rows)
@@ -2671,8 +2722,8 @@ def main():
         failed += 1
 
     unlock_errors = check_maneuver_unlocks(
-        json.loads((DATA_DIR / "maneuvers" / "core.json").read_text())["maneuvers"],
-        json.loads((DATA_DIR / "features" / "core.json").read_text())["features"],
+        collection.collection_rows(DATA_DIR / "maneuvers", "maneuvers"),
+        collection.collection_rows(DATA_DIR / "features", "features"),
     )
     if unlock_errors:
         print("  \u2717  maneuvers (each unlocked by a perk)")
@@ -2680,7 +2731,7 @@ def main():
             print(f"       {e}")
         failed += 1
 
-    rider_errors = check_rider_perks(json.loads((DATA_DIR / "features" / "core.json").read_text())["features"])
+    rider_errors = check_rider_perks(collection.collection_rows(DATA_DIR / "features", "features"))
     if rider_errors:
         print("  \u2717  rider perks and exclusions (the unlock perk, excludes both ways)")
         for e in rider_errors:
@@ -2688,8 +2739,8 @@ def main():
         failed += 1
 
     stance_errors = check_stances(
-        json.loads((DATA_DIR / "stances" / "core.json").read_text())["stances"],
-        json.loads((DATA_DIR / "features" / "core.json").read_text())["features"],
+        collection.collection_rows(DATA_DIR / "stances", "stances"),
+        collection.collection_rows(DATA_DIR / "features", "features"),
     )
     if stance_errors:
         print("  \u2717  stances (each unlocked by a perk, martial and while applied)")
@@ -2704,9 +2755,9 @@ def main():
             print(f"       {e}")
         failed += 1
 
-    feature_rows = json.loads((DATA_DIR / "features" / "core.json").read_text())["features"]
+    feature_rows = collection.collection_rows(DATA_DIR / "features", "features")
     tier_errors = check_rank_levels(feature_rows) + check_build_tiers(
-        json.loads((DATA_DIR / "builds" / "core.json").read_text())["builds"], feature_rows
+        collection.collection_rows(DATA_DIR / "builds", "builds"), feature_rows
     ) + check_spell_ward_table(json.loads((DATA_DIR / "combat" / "pipeline.json").read_text())["pipeline"])
     if tier_errors:
         print("  \u2717  tiered perks (rank_levels, rank_values, builds, the spell ward table)")
@@ -2722,11 +2773,18 @@ def main():
         failed += 1
 
     sequence_errors = check_attack_sequences(
-        json.loads((DATA_DIR / "attack_sequences" / "core.json").read_text())["attack_sequences"]
+        collection.collection_rows(DATA_DIR / "attack_sequences", "attack_sequences")
     )
     if sequence_errors:
         print("  \u2717  attack sequences (one row per loadout)")
         for e in sequence_errors:
+            print(f"       {e}")
+        failed += 1
+
+    collection_errors = check_collection_files()
+    if collection_errors:
+        print("  \u2717  collection files (the files of one collection share one keyspace)")
+        for e in collection_errors:
             print(f"       {e}")
         failed += 1
 
