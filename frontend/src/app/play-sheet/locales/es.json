@@ -83,5 +83,14 @@
     "gained": "{{name}} ganado ({{stacks}})",
     "lost": "{{name}} desaparecido",
     "stacks": "{{name}} acumulaciones de {{from}} a {{to}}"
-  }
+  },
+  "templates": "Plantillas",
+  "template": "Plantilla",
+  "take_on": "Adoptar",
+  "outside_rules": "Construir fuera de las reglas",
+  "outside_rules_hint": "Según las reglas, el director de juego concede una plantilla por una historia o un suceso de la partida.",
+  "how_outside_rules": "Fuera de las reglas",
+  "how_granted": "Concedida por el director de juego",
+  "no_templates": "Sin plantillas",
+  "drawback": "desventaja"
 }

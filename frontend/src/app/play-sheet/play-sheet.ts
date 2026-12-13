@@ -15,6 +15,7 @@ import { SelectField, type Option } from '../ui/select-field';
 import rules from '../../../../ruleset/data/rest/core.json';
 import { PanelGrid } from '../ui/panel-grid';
 import { ConditionsPanel } from './conditions-panel';
+import { TemplatesPanel, type HeldTemplate } from './templates-panel';
 import { Spellbook } from './spellbook';
 import de from './locales/de.json';
 import en from './locales/en.json';
@@ -36,6 +37,7 @@ type Actor = {
   level: number;
   resources?: Pools;
   conditions?: readonly { key: string; stacks: number }[];
+  templates?: readonly { template: string; how: string }[];
   equipped?: Record<string, number>;
   inventory?: readonly { id: number; base: string }[];
 };
@@ -62,7 +64,7 @@ export function consumeStep(item: string, turns: number): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, PanelGrid, PoolBar, ConditionsPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PanelGrid, PoolBar, ConditionsPanel, TemplatesPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -90,6 +92,7 @@ export class PlaySheet {
   readonly actor = computed(() => (this.save()?.session.actor ?? null) as Actor | null);
   readonly pools = computed(() => POOLS.map((key) => ({ key, value: this.actor()?.resources?.[key] ?? 0, max: this.maxima()[key] ?? null, tone: POOL_TONES[key] })));
   readonly conditions = computed(() => this.actor()?.conditions ?? []);
+  readonly templates = computed(() => (this.actor()?.templates ?? []) as readonly HeldTemplate[]);
   readonly equipped = computed(() => {
     const actor = this.actor();
     const held = new Map((actor?.inventory ?? []).map((instance) => [instance.id, keyOfRef(instance.base)]));
