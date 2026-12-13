@@ -1307,6 +1307,8 @@ export interface components {
         /** @description What a session stores for its actor (docs/core/state.md#the-stored-actor). Maximum pools and derived stats are computed, not stored. */
         stored_actor: {
             attributes: components["schemas"]["attributes"];
+            /** @description The character's background, a core background ref (BE_S25_14); left out in files made before BE_S25_14. */
+            background?: string;
             /** @description The key of the suggested build the character was made from (BE_S07_05, docs/backend/builds.md), only to show its perk first at a level-up; left out when none. */
             build_key?: components["schemas"]["key"];
             /** @description Coins, in copper. */
@@ -1333,6 +1335,8 @@ export interface components {
             perks?: {
                 [key: string]: number;
             };
+            /** @description The character's race, a core race ref (BE_S25_14); left out in files made before BE_S25_14. */
+            race?: string;
             resources: {
                 ap: number;
                 hp: number;
@@ -2412,7 +2416,7 @@ export interface operations {
                          */
                         shield?: "none" | "buckler" | "standard" | "tower";
                         skills: components["schemas"]["skills"];
-                        /** @description The element templates of the caster's active summons (core:monster_template/<key>), which Elemental Kinship reads: one per active summon, in the same order as summons, so a dismissed summon's template goes with it (docs/core/casting.md#the-bonded-summoner). */
+                        /** @description The element templates of the caster's active summons (core:template/<key>), which Elemental Kinship reads: one per active summon, in the same order as summons, so a dismissed summon's template goes with it (docs/core/casting.md#the-bonded-summoner). */
                         summon_templates?: components["schemas"]["ref"][];
                         /** @description The caster's active summons, oldest first: one summon group ref per creature (docs/core/casting.md#summons). */
                         summons?: components["schemas"]["ref"][];
