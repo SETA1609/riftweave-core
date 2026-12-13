@@ -1,5 +1,6 @@
 #### PO_S00_12_file-collection-split-issues File the split of a collection into many files
-- Status: review
+- Status: done
+- Merged: #642, 2026-12-13
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-13
