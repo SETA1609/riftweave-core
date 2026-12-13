@@ -75,7 +75,8 @@ test('a picked image becomes the portrait and survives a reload, an export, and 
   }, file.character.portrait.data);
   expect(image).toEqual([256, 256]);
 
-  await card(page, 'Mira Vell').getByRole('button', { name: 'Delete' }).click();
+  await card(page, 'Mira Vell').getByRole('button', { name: 'Delete', exact: true }).click();
+  await card(page, 'Mira Vell').getByRole('button', { name: 'Yes, delete' }).click();
   await expect(card(page, 'Mira Vell')).toHaveCount(0);
   await page.locator('.drop input[type=file]').setInputFiles({ name: 'mira.riftweave.json', mimeType: 'application/json', buffer: Buffer.from(exported) });
   await expect(card(page, 'Mira Vell').locator('img.thumb')).toHaveAttribute('src', /^data:image\/webp;base64,/);

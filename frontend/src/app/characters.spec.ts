@@ -326,3 +326,20 @@ describe.each([
     expect(characters.current()?.character_id).toBe(second.character.id);
   });
 });
+
+describe.each([
+  ['the in-memory store', () => memoryCharacterStore()],
+])('removing the current character (FE_S25_06), over %s', (_name, make) => {
+  it('clears the profile with it, so the roster shows no current character', async () => {
+    const store = make();
+    TestBed.configureTestingModule({ providers: [{ provide: CHARACTER_STORE, useValue: store }, { provide: API, useValue: {} }] });
+    const characters = TestBed.inject(Characters);
+    await characters.create('Mira', { level: 1, attributes: {}, skills: {} } as never);
+    const [first] = characters.list();
+    await characters.select(first.character.id);
+    expect(characters.current()?.character_id).toBe(first.character.id);
+    await characters.remove(first.character.id);
+    expect(characters.current()).toBeUndefined();
+    expect(await store.profile()).toBeUndefined();
+  });
+});

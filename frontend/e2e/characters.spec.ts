@@ -70,3 +70,66 @@ test('"Open the page" goes to the character, the URL loads it by itself, and an 
   await page.getByRole('link', { name: 'Back to the list' }).click();
   await expect(page).toHaveURL(/#\/characters$/);
 });
+
+/** The fixture as another character: its own id and name, a level, a race, and a background. */
+async function asCharacter(id: string, name: string, level: number, race: string, background: string): Promise<string> {
+  const file = JSON.parse(await readFile(fixture, 'utf8'));
+  Object.assign(file.character, { id, name, revision: 1, changed_by: 'player' });
+  Object.assign(file.data, { level, race, background });
+  return JSON.stringify(file, null, 2) + '\n';
+}
+
+/** The names on the cards, in the order the page shows them; it waits until the page shows exactly these. */
+async function shown(page: Page, names: string[]): Promise<void> {
+  await expect(page.locator('rw-entity-card button.toggle')).toHaveText(names);
+}
+
+test('the roster: three characters, filtered by race and by name, sorted by level, one selected and then deleted (FE_S25_06)', async ({ page }) => {
+  await page.goto('/#/characters');
+  const people: [string, string, number, string, string][] = [
+    ['11111111-1111-4111-8111-111111111111', 'Mira Vell', 3, 'core:race/elf', 'core:background/scholar'],
+    ['22222222-2222-4222-8222-222222222222', 'Bran Ironhand', 7, 'core:race/dwarf', 'core:background/smith'],
+    ['33333333-3333-4333-8333-333333333333', 'Kaelen', 5, 'core:race/elf', 'core:background/smith'],
+  ];
+  for (const [id, name, level, race, background] of people) {
+    await importText(page, `${name}.riftweave.json`, await asCharacter(id, name, level, race, background));
+  }
+
+  await expect(page.locator('rw-entity-card')).toHaveCount(3);
+  await expect(character(page, /Mira Vell/)).toContainText('Elf');
+  await expect(character(page, /Bran Ironhand/)).toContainText('Dwarf');
+  await expect(page.locator('.count')).toContainText('Showing 3 of 3');
+
+  await page.getByLabel('Race').selectOption({ label: 'Elf' });
+  await shown(page, ['Kaelen', 'Mira Vell']);
+  await page.getByLabel('Race').selectOption({ label: 'Any' });
+  await page.getByLabel('Name', { exact: true }).fill('bran');
+  await shown(page, ['Bran Ironhand']);
+  await page.getByLabel('Name', { exact: true }).fill('');
+
+  await page.getByLabel('Sort by').selectOption({ label: 'Level' });
+  await shown(page, ['Bran Ironhand', 'Kaelen', 'Mira Vell']);
+
+  await character(page, /Kaelen/).getByRole('button', { name: 'Select as profile' }).click();
+  await expect(character(page, /Kaelen/).locator('.current-mark')).toHaveText('Current character');
+  await expect(page.locator('.current-mark')).toHaveCount(1);
+  await page.reload();
+  await expect(character(page, /Kaelen/).locator('.current-mark')).toBeVisible();
+
+  await character(page, /Kaelen/).getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(character(page, /Kaelen/)).toContainText('Delete Kaelen?');
+  await expect(page.locator('rw-entity-card')).toHaveCount(3);
+  await character(page, /Kaelen/).getByRole('button', { name: 'Yes, delete' }).click();
+  await expect(page.locator('rw-entity-card')).toHaveCount(2);
+  await expect(page.locator('.current-mark')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('rw-entity-card')).toHaveCount(2);
+  await expect(page.locator('.current-mark')).toHaveCount(0);
+});
+
+test('with no saved character the roster offers the creation flow (FE_S25_06)', async ({ page }) => {
+  await page.goto('/#/characters');
+  await expect(page.locator('rw-entity-card')).toHaveCount(0);
+  await page.getByRole('link', { name: 'New character' }).click();
+  await expect(page).toHaveURL(/#\/play\/character_creation$/);
+});
