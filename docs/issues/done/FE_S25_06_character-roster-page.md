@@ -1,5 +1,6 @@
 #### FE_S25_06_character-roster-page The character roster: saved characters tracked like the bestiary (frontend)
-- Status: review
+- Status: done
+- Merged: #644, 2026-12-13
 - Priority: high
 - Needs: BE_S25_04_current-character-profile, FE_S27_04_character-summary-store, FE_S08_20_expandable-entity-card, BE_S25_14_race-and-background-on-the-stored-actor, FE_S25_15_profile-store-write
 - Modified: 2026-11-29
