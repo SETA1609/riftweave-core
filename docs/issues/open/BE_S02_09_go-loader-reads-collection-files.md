@@ -7,5 +7,5 @@
   - **Browser:** the WebAssembly build gets its data from the one bundle the core already reads [U: check how `scripts/build-wasm.sh` and the data endpoint pack the data], so a split source costs the page no extra fetches.
 - Keys: none
 - Files: ~6 (backend/internal/data/load.go, backend/internal/data/load_test.go, backend/internal/data/errors.go, docs/backend/files.md, docs/decisions/BE_S02_09_go-loader-reads-collection-files.md, changes/BE_S02_09_go-loader-reads-collection-files.md)
-- See: backend/internal/data/data.go (`Table`), ruleset/tests/vectors/collection_files.json
-- Done when: the `collection_files` vectors of `DE_S02_08` pass in Go; a collection of two files loads as one table in file order; the data loads unchanged for every collection still in `core.json`; `go vet ./...`, `go test ./...`, and the literals check pass.
+- See: backend/internal/data/data.go (`Table`), ruleset/tests/fixtures/collections/cases.json
+- Done when: the cases of `ruleset/tests/fixtures/collections/cases.json` pass in Go (a collection is the array named like its directory; `equipment` is exempt); a collection of two files loads as one table in file order; the data loads unchanged for every collection still in `core.json`; `go vet ./...`, `go test ./...`, and the literals check pass.
