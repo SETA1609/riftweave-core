@@ -230,7 +230,7 @@ class TestTemplatesAndGeneratedMonsters(unittest.TestCase):
         perks = features()
         for key in ("dire", "elder", "ancient", "demonic", "angelic", "otherworldly"):
             with self.subTest(template=key):
-                self.assertEqual(perks[f"summon_{key}"]["unlocks"], [f"core:monster_template/{key}"])
+                self.assertEqual(perks[f"summon_{key}"]["unlocks"], [f"core:template/{key}"])
 
     def test_the_highest_power_rung_overrides_the_lower_whatever_the_order(self):
         bought = ["core:feature/summon_elder", "core:feature/summon_demonic", "core:feature/summon_dire"]
@@ -460,13 +460,13 @@ class TestMonsterSkillsKeepPace(unittest.TestCase):
         import kernel_reference
         progression = kernel_reference.load_data("progression/core.json")["progression"]
         average = {"int": 5, "lck": 5, "agi": 5}
-        # An average player: INT 5, LCK 5, every level's pool on one tag skill, an average luck roll.
+        # An average player: INT 5, LCK 5, every pool on one tag skill (creation's and each level-up's), an average luck roll.
         pool = kernel_reference.evaluate_formula(
             progression["skill_points"], average, {"luck_roll": average["lck"] / 2})
         start = kernel_reference.evaluate_formula(progression["skill_start"], {}, {"attribute": average["agi"]})
         for level in range(1, progression["max_level"] + 1):
             with self.subTest(level=level):
-                player = min(progression["skill_cap"], start + pool / progression["skill_cost"]["tag"] * (level - 1))
+                player = min(progression["skill_cap"], start + pool / progression["skill_cost"]["tag"] * level)
                 monster = kernel_reference.run_monster_sheet(
                     {"monster": {"attributes": average, "level": level}, "read_skills": ["evasion"]})
                 self.assertLessEqual(abs(player - monster["skills"]["evasion"]), 15)

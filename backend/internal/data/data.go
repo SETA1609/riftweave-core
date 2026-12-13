@@ -277,7 +277,7 @@ type Progression struct {
 	SkillGroupCost struct {
 		MembersPerStep int64 `json:"members_per_step"`
 	} `json:"skill_group_cost"`
-	// MonsterSkillGrowth is what a monster's unwritten fighting skills gain per level above 1
+	// MonsterSkillGrowth is what a monster's unwritten fighting skills gain per level, the first included
 	// (docs/core/actor-sheet.md).
 	MonsterSkillGrowth struct {
 		PerLevel   int64    `json:"per_level"`
@@ -318,6 +318,13 @@ type Pipeline struct {
 	// ManeuverSaveMultiplier times the weapon attribute is a maneuver attempt's DC before
 	// its save bonus (GD_S05_04).
 	ManeuverSaveMultiplier int64 `json:"maneuver_save_multiplier"`
+
+	// MovedHeavyAttack is added to the attack of a ranged shot with a heavy weapon after a move
+	// this turn (the longbow stands, GD_S17_07).
+	MovedHeavyAttack int64 `json:"moved_heavy_attack"`
+
+	// ScatterCone is the length in units of a scatter weapon's cone (GD_S17_08).
+	ScatterCone int64 `json:"scatter_cone"`
 }
 
 // DamageType is one row of combat/damage_types.json. Physical and Pierce are the pipeline's
@@ -411,6 +418,23 @@ type Maneuver struct {
 	Hold      bool `json:"hold"`
 	// Zone is Pinning Fire's zone; nil for the rest.
 	Zone *ManeuverZone `json:"zone"`
+	// Area is the zone an attack_sequence maneuver's strikes fall on (Arrow Storm, GD_S17_07): every
+	// creature in it takes at least one strike. RangeBand is the band it is made at; "": any.
+	Area      *ManeuverArea `json:"area"`
+	RangeBand string        `json:"range_band"`
+}
+
+// The attack range a ranged maneuver reads, the weapon property that sets the longbow apart, and
+// the long range band.
+const (
+	RangeRanged   = "ranged"
+	PropertyHeavy = "heavy"
+	BandLong      = "long"
+)
+
+// ManeuverArea is the radius of the zone a maneuver's strikes fall on.
+type ManeuverArea struct {
+	Radius int64 `json:"radius"`
 }
 
 // ManeuverCommand is the command a maneuver runs in.
@@ -492,10 +516,11 @@ func (ruleset *Ruleset) CheckManeuver(maneuver *Maneuver, command ManeuverComman
 }
 
 // CharacterTemplate is a template a character takes on in play (docs/core/templates.md): what it
-// adds on top of the character, one per slot.
+// adds on top of the character, one per family.
 type CharacterTemplate struct {
 	Key        string              `json:"key"`
 	Slot       string              `json:"slot"`
+	Family     string              `json:"family"`
 	Attributes map[string]int64    `json:"attributes"`
 	Skills     map[string]int64    `json:"skills"`
 	Modifiers  []modifier.Modifier `json:"modifiers"`
@@ -839,6 +864,39 @@ type Prerequisite struct {
 	Abilities map[string]int64   `json:"abilities"`
 	Skills    []SkillRequirement `json:"skills"`
 	Perks     []PerkRequirement  `json:"perks"`
+	// Weapon is the held weapon a perk needs, by skill and properties (GD_S17_07).
+	Weapon *WeaponRequirement `json:"weapon"`
+}
+
+// WeaponRequirement names the weapon a perk needs by its skill and properties, never by key:
+// the held weapon uses the skill, carries every Allow property, and none of the Deny ones. A
+// Family (a core:weapon_family ref, GD_S17_14) stands for the skill and properties of its row.
+type WeaponRequirement struct {
+	Family string   `json:"family"`
+	Skill  string   `json:"skill"`
+	Allow  []string `json:"allow_properties"`
+	Deny   []string `json:"deny_properties"`
+}
+
+// WeaponFamily is one row of weapon_families/core.json: a kind of weapon as a skill and
+// properties, computed from a weapon and never stored on it (GD_S17_14).
+type WeaponFamily struct {
+	Key   string   `json:"key"`
+	Skill string   `json:"skill"`
+	Allow []string `json:"allow_properties"`
+	Deny  []string `json:"deny_properties"`
+}
+
+// Fits reports whether a weapon of this skill (a core:skill ref) and these properties is in the
+// family: the skill, every allowed property, and none denied.
+func (family *WeaponFamily) Fits(skill string, properties []string) bool {
+	return skill == family.Skill && containsAll(properties, family.Allow) && !slices.ContainsFunc(family.Deny, func(denied string) bool {
+		return slices.Contains(properties, denied)
+	})
+}
+
+func containsAll(have, wanted []string) bool {
+	return !slices.ContainsFunc(wanted, func(property string) bool { return !slices.Contains(have, property) })
 }
 
 // PerkRequirement is a prerequisite perk { perk, rank }: held at that rank or above, 1 when the
@@ -1168,11 +1226,12 @@ type Ruleset struct {
 	Stances        Stances
 	Hazards        Table[Hazard]
 	Spells         Table[Spell]
-	Features       Table[Feature]     // features/core.json, for dev perks (docs/backend/dev-mode.md)
-	Races          Table[Race]        // races/core.json, for character creation (BE_S07_08)
-	Backgrounds    Table[Background]  // backgrounds/core.json, for character creation
-	SummonBonuses  Table[SummonBonus] // summons/bonuses.json, by ref core:summon_bonus/<key>
-	Effects        Table[Effect]      // by ref, core:effect/<key>
+	Features       Table[Feature]      // features/core.json, for dev perks (docs/backend/dev-mode.md)
+	Races          Table[Race]         // races/core.json, for character creation (BE_S07_08)
+	Backgrounds    Table[Background]   // backgrounds/core.json, for character creation
+	SummonBonuses  Table[SummonBonus]  // summons/bonuses.json, by ref core:summon_bonus/<key>
+	WeaponFamilies Table[WeaponFamily] // weapon_families/core.json, by ref core:weapon_family/<key>
+	Effects        Table[Effect]       // by ref, core:effect/<key>
 	Casting        Casting
 	Origins        modifier.OriginPolicies
 	OriginReplaces map[string]bool   // origin ref: its policy is `replace`
@@ -1744,7 +1803,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 	loader.read("monsters/templates.json", &templates)
 	ruleset.TemplateDamage = map[string]string{}
 	for _, template := range templates.Templates {
-		ruleset.TemplateDamage["core:monster_template/"+template.Key] = template.DamageType
+		ruleset.TemplateDamage["core:template/"+template.Key] = template.DamageType
 	}
 	var templateLoot map[string][]DropRow = map[string][]DropRow{}
 	for _, template := range templates.Templates {

@@ -27,9 +27,9 @@ TypeScript 5 as a peer, and Angular 22 needs TypeScript 6. [V 2026-11-14]
 `api.ts` sends every call through a transport: `httpTransport(baseUrl)` over openapi-fetch, or
 `wasmTransport(core)`, which maps the same paths onto the commands the server would run
 (`/v1/commands/<name>` to `<name>`, the session paths to `session` with their `operation`). The
-build chooses: angular.json `define`s `RIFTWEAVE_API`, `null` by default (WebAssembly) and `''` in
-the `api` configuration (the dev proxy). The server sends no CORS headers (api.md, Not covered), so
-`ng serve --configuration api` proxies `/v1` and `/openapi.json` to `127.0.0.1:8080`
+build chooses: its `Environment`'s `api` is `null` (WebAssembly) or `''` (the dev proxy or nginx;
+[Environments](#environments)). The server sends no CORS headers (api.md, Not covered), so
+`ng serve --configuration local-api` proxies `/v1` and `/openapi.json` to `127.0.0.1:8080`
 (`proxy.conf.json`).
 
 ## The core in the browser
@@ -134,6 +134,21 @@ A player's games live in their browser (APP-16), in two layers. [V 2026-11-16, `
   or a backup older than 7 days, is marked, and the screen says that saves live in this browser
   only.
 
+## Environments
+
+One typed `Environment` per build (FE_S18_02), swapped in by `fileReplacements`; the app reads it through the `ENVIRONMENT` token ([environment.md](../../frontend/src/environments/environment.md)).
+
+| Field | `local` (`ng serve`, WebAssembly) | `local-api` (`app.sh`) | `container` (`app-container.sh`) | `pages` |
+| --- | --- | --- | --- | --- |
+| `api` | `null` | `''` | `''` | `null` |
+| `dev` | `true` | `true` | `false` | `false` |
+| `serviceWorker` | `false` | `false` | `false` | `true` |
+| `rooms` | local Supabase | local Supabase | `null` | `null` until OPS_S18_03 |
+| `telemetry` | `local`, `localhost:4318` | `local`, `localhost:4318` | `off` | `off` |
+| `logLevel` | `debug` | `debug` | `info` | `warn` |
+
+`RIFTWEAVE_RULES_VERSION` is the one remaining `define`, set to the release tag on Pages. The `container` and `pages` configurations also swap `app/dev-console-loader.ts` for a no-op, so the dev console is not in their bundles.
+
 ## Tests
 
 `npm test` runs the specs (Vitest, through `@angular/build:unit-test`). The API specs run twice,
@@ -147,7 +162,7 @@ through each transport: a real `riftweave-server` at `RIFTWEAVE_API` (default
   app's attack call, and each result matches the vector's `expect`.
 
 `npm run e2e` runs the end-to-end specs (`e2e/*.spec.ts`, Playwright, Chromium) twice: the
-`chromium` project against the app served by `ng serve --configuration api` and its proxy, with a
+`chromium` project against the app served by `ng serve --configuration local-api` and its proxy, with a
 real `riftweave-server` behind it, and the `chromium-wasm` project against the default build on
 port 4300, with no proxy, where every call runs in the page. All three are started by
 `playwright.config.ts` unless one is already running, so `./scripts/app.sh` and CI reuse theirs.
@@ -215,6 +230,9 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
 - **Signals first.** State, derived values, inputs, outputs, and two-way bindings are signals
   (`signal`, `computed`, `input`, `output`, `model`). RxJS only where signals do not fit: streams,
   cancellation, debouncing, a Realtime or WebSocket feed.
+- **Turns only** (FE_S25_11). A page never shows or sends seconds: every answer or row of the core shown goes through `inTurns` (`src/app/turns.ts`, [turns.md](../../frontend/src/app/turns.md)), which shows `ceil(seconds / seconds_per_turn)`, `instant` for an instant effect. Seconds stay in the core and the data.
+- **Numbers as tiles** (FE_S25_09). A page shows a record of named values with `rw-record` (`src/app/ui/record.ts`): its numbers in `rw-stat-grid`, the rest in `rw-key-value-list`. The list alone stays for a record with no numbers and for the creator's own summaries.
+- **No stamina** (FE_S25_12). A table plays turns, so no page shows or sends `sp` (stamina): the encounter tracks hp, mp, and ap, and `rw-key-value-list` drops `sp` and `stamina` from any answer or stored actor it shows. The core keeps `sp` in `derived` and in a stored actor.
 - **Three files per component.** `name.ts`, `name.html`, `name.css`, joined with `templateUrl` and
   `styleUrl`. No inline `template` or `styles`.
 - **The design guide's look, in our own CSS** (FE_S22_02). No CSS framework, package, CDN, or
@@ -254,6 +272,14 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   with a `Modified:` line. Names and types should say the rest. A spec (`*.spec.ts`) is the
   exception: its comments stay in it, beside the checks they explain, and it has no sibling. First done for the i18n files (FE_S11_01); the rest of `frontend/` moves in
   FE_S00_08_sibling-docs-for-code.
+
+### Modules load on demand
+
+Owner request, 2026-12-09 (FE_S22_11). A module's screen parts and words live in `frontend/src/app/modules/<id>/`, and a page shows them through `*rwIfModule` ([if-module.md](../../frontend/src/app/ui/if-module.md)); nothing of a module is fetched while it is off. Its components sit inside `@defer`, so the compiler puts them in a chunk of their own (the combat-support phase block), and its words are a `words.ts` that a page fetches with the module's `load<Id>Words(i18n)` once the module is on (`I18n.registerLate`, which redraws the templates). A page keeps no word of a module in its own locale folder. Wuxing is the first: the phase block, the phase filter and column of the bestiary, and the `wuxing` area. `npm run check:chunks` after `ng build` fails when a module's marker word is in the main bundle; the Playwright servers run with `--no-hmr`, because the dev server's hot reload loads deferred blocks at once. A monster's `phase` stays in the data and in a row's detail: only the presentation is gated. [A]
+
+### Panels of one size
+
+Owner request, 2026-12-09 (FE_S22_10). Cards that sit side by side are one size, from the grid, not from each page. `rw-panel-grid` fills equal columns (`--panel-width`, at most `--panel-columns` a row, one column under 768px) with rows `--panel-height` tall; a card with more content scrolls inside its cell, and one marked `data-tall` (the spellbook) spans two rows. A creation step's choice list (`rw-choice-list`) gives every row `--choice-height`, the card fills it and clamps a long description to four lines, and the "more" link sits in its own line under the card. The three sizes are tokens in `styles.css`; no page sets a size of its own. [A]
 
 ## The app context
 

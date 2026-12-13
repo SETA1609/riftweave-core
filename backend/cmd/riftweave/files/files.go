@@ -23,7 +23,7 @@ import (
 
 // Kinds are the kinds of file the envelope carries. The settings file keeps its own format,
 // which already names its kind (APP-25, docs/backend/settings.md).
-var Kinds = []string{"character", "session", "spell"}
+var Kinds = []string{"character", "session", "spell", "monster"}
 
 // Module is a module a file was made with, or one this device loads: its manifest id and version.
 type Module struct {
@@ -78,6 +78,7 @@ const MaxPortraitBytes = 256 * 1024
 // The file kinds the code tells apart, as a file's `riftweave` field names them (docs/backend/files.md).
 const (
 	KindCharacter = "character"
+	KindMonster   = "monster"
 	KindSettings  = "settings"
 	KindSpell     = "spell"
 )
@@ -195,13 +196,16 @@ func compile(kind string, schemas fs.FS) (*jsonschema.Schema, error) {
 }
 
 // Check is the data of one kind against the contract: a character is a stored actor and a
-// session a session (common.json), and a spell is a row the author command accepts.
+// session a session (common.json), a spell is a row the author command accepts, and a monster one the print command prints.
 func Check(kind string, data json.RawMessage, checker Checker) error {
 	if !slices.Contains(Kinds, kind) {
 		return fmt.Errorf("%q is not a kind of file (%s)", kind, strings.Join(Kinds, ", "))
 	}
 	if kind == KindSpell {
 		return checkSpell(data, checker.Run)
+	}
+	if kind == KindMonster {
+		return checkMonster(data, checker.Run)
 	}
 	schema, err := compile(kind, checker.Schemas)
 	if err != nil {
@@ -213,6 +217,21 @@ func Check(kind string, data json.RawMessage, checker Checker) error {
 	}
 	if err := schema.Validate(instance); err != nil {
 		return fmt.Errorf("the %s does not match the contract: %v", kind, err)
+	}
+	return nil
+}
+
+// checkMonster composes and checks the row as the print command does (BE_S09_07).
+func checkMonster(data json.RawMessage, run Runner) error {
+	if run == nil {
+		return fmt.Errorf("a monster is checked by the print command, and no core is open")
+	}
+	input, err := json.Marshal(map[string]any{"kind": "monster", "custom": data})
+	if err != nil {
+		return fmt.Errorf("the monster is not JSON: %v", err)
+	}
+	if _, err := run("print", input); err != nil {
+		return fmt.Errorf("the monster does not check: %v", err)
 	}
 	return nil
 }

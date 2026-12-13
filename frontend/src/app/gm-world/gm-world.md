@@ -2,7 +2,7 @@
 
 Modified: 2026-12-04
 
-`rw-gm-world` (FE_S28_07), the route `play/gm_world` under GM tools: hazards, loot, and trade. Laid out as the bestiary mockup: a searchable roster on the left, the picked entry and its resolver on the right; one column on a phone. Nothing is saved to a game, and no rule is here: every number comes from the response.
+`rw-gm-world` (FE_S28_07), the route `play/gm_world` under GM tools: hazards, loot, and trade. Laid out as the older bestiary mockup (since replaced, PO_S22_14): a searchable roster on the left, the picked entry and its resolver on the right; one column on a phone. Nothing is saved to a game, and no rule is here: every number comes from the response.
 
 | Block | Command | Roster | Inputs |
 | --- | --- | --- | --- |

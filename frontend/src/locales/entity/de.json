@@ -1,0 +1,18 @@
+{
+  "level": "Stufe {{level}}",
+  "pools": "Vorräte",
+  "attributes": "Attribute",
+  "skills": "Fertigkeiten",
+  "tags": "Merkmale",
+  "portrait_of": "Porträt von {{name}}",
+  "not_found": "Nicht gefunden",
+  "not_found_text": "Kein {{what}} hat diese ID oder diesen Schlüssel.",
+  "back_to_list": "Zurück zur Liste",
+  "open_page": "Seite öffnen",
+  "play_as": "Spielen als",
+  "sheet": "Bogen",
+  "unseen": "Der Tisch hat dieses Monster noch nicht gesehen.",
+  "what_character": "Charakter",
+  "what_monster": "Monster",
+  "unknown": "Unbekanntes Monster"
+}

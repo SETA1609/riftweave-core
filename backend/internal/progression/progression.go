@@ -36,6 +36,9 @@ type Input struct {
 	Key   *string          `json:"key"`
 	Perks map[string]int64 `json:"perks"`
 	Perk  *string          `json:"perk"`
+	// Tags and Keys are for options: the tag skills answered back, and the perks to check (every perk when none).
+	Tags []string `json:"tags"`
+	Keys []string `json:"keys"`
 }
 
 // unmet is one requirement of a perk that fails.
@@ -48,6 +51,7 @@ const (
 	NeedsAttribute   Needs = "attribute"
 	NeedsSkill       Needs = "skill"
 	NeedsPerk        Needs = "perk"
+	NeedsWeapon      Needs = "weapon"
 	NeedsNotExcluded Needs = "not_excluded"
 )
 
@@ -58,6 +62,11 @@ type unmet struct {
 	Minimum *int64   `json:"min,omitempty"`
 	Maximum *int64   `json:"max,omitempty"`
 	Has     *int64   `json:"has,omitempty"`
+	// A weapon requirement: the skill key and the properties the held weapon must and must not carry.
+	Skill  string   `json:"skill,omitempty"`
+	Family string   `json:"family,omitempty"`
+	Allow  []string `json:"allow_properties,omitempty"`
+	Deny   []string `json:"deny_properties,omitempty"`
 }
 
 type perkResult struct {
@@ -81,7 +90,8 @@ type levelResult struct {
 	Level int64 `json:"level"`
 }
 
-type levelUpResult struct {
+// LevelUpResult is what level_up answers; the build command reads it (BE_S07_05).
+type LevelUpResult struct {
 	Gain        map[string]int64 `json:"gain"`
 	SkillPoints int64            `json:"skill_points"`
 	Perks       int64            `json:"perks"`
@@ -105,23 +115,7 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 	var rules *data.Progression = &ruleset.Progression
 	switch input.Operation {
 	case "xp":
-		if err := requireField(input.Operation, "level", input.Level != nil); err != nil {
-			return nil, err
-		}
-		total, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level})
-		if err != nil {
-			return nil, err
-		}
-		var result experienceResult = experienceResult{Total: total}
-		if *input.Level > rules.StartLevel {
-			previousTotal, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level - 1})
-			if err != nil {
-				return nil, err
-			}
-			var step int64 = total - previousTotal
-			result.Step = &step
-		}
-		return result, nil
+		return experienceFor(input, rules)
 	case "level":
 		if err := requireField(input.Operation, "xp", input.Experience != nil); err != nil {
 			return nil, err
@@ -171,7 +165,7 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		if err != nil {
 			return nil, err
 		}
-		return levelUpResult{SkillPoints: points, Perks: rules.PerksPerLevel, Gain: gain}, nil
+		return LevelUpResult{SkillPoints: points, Perks: rules.PerksPerLevel, Gain: gain}, nil
 	case "spend":
 		var allGiven bool = input.Skill != nil && input.Tagged != nil && input.Points != nil
 		if err := requireField(input.Operation, "skill, tagged and points", allGiven); err != nil {
@@ -210,6 +204,10 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 			return nil, err
 		}
 		return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
+	case operationOptions:
+		return perkOptions(ruleset, input)
+	case operationListPerks:
+		return listPerks(ruleset, input.Perks)
 	}
 	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation}
 }
@@ -288,7 +286,7 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 	if !exists {
 		return perkResult{}, &data.NotDefinedError{Kind: "perk", Key: key}
 	}
-	if feature.Type != "perk" {
+	if feature.Type != featurePerk {
 		return perkResult{}, fmt.Errorf("feature %q is not a perk", key)
 	}
 	var ranks int64 = feature.Ranks
@@ -357,6 +355,16 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 			failed = append(failed, entry)
 		}
 	}
+	// The held weapon, by skill and properties (GD_S17_07): no weapon in hand fails the entry.
+	if need.Weapon != nil {
+		refused, err := weaponUnmet(ruleset, sheet.Weapon, need.Weapon)
+		if err != nil {
+			return perkResult{}, err
+		}
+		if refused != nil {
+			failed = append(failed, *refused)
+		}
+	}
 	// A held perk that excludes this one, or that this one excludes, blocks it: the trip line
 	// blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).
 	var others []string = make([]string, 0, len(held))
@@ -373,4 +381,166 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 		return perkResult{Perk: key, Rank: rank, Unmet: failed}, nil
 	}
 	return perkResult{Taken: true, Perk: key, Rank: rank + 1, Unmet: failed}, nil
+}
+
+// weaponUnmet is the entry a held-weapon requirement fails with, nil when it is met. A family
+// (GD_S17_14) is read as the skill and properties of its row and named in the entry by its key.
+func weaponUnmet(ruleset *data.Ruleset, held *actor.Weapon, need *data.WeaponRequirement) (*unmet, error) {
+	if need.Family == "" {
+		if holds(held, need) {
+			return nil, nil
+		}
+		return &unmet{Needs: NeedsWeapon, Skill: refKey(need.Skill), Allow: need.Allow, Deny: need.Deny}, nil
+	}
+	family, err := ruleset.WeaponFamilies.Require("weapon family", need.Family)
+	if err != nil {
+		return nil, err
+	}
+	if holds(held, &data.WeaponRequirement{Skill: family.Skill, Allow: family.Allow, Deny: family.Deny}) {
+		return nil, nil
+	}
+	return &unmet{Needs: NeedsWeapon, Family: refKey(need.Family)}, nil
+}
+
+// holds reports whether the weapon in hand meets a weapon requirement: its skill, every property
+// the requirement lists, and none that it forbids. No weapon in hand meets none.
+func holds(held *actor.Weapon, need *data.WeaponRequirement) bool {
+	if held == nil || held.Skill != need.Skill {
+		return false
+	}
+	var carried map[string]bool = make(map[string]bool, len(held.Properties))
+	for _, property := range held.Properties {
+		carried[property] = true
+	}
+	for _, property := range need.Allow {
+		if !carried[property] {
+			return false
+		}
+	}
+	for _, property := range need.Deny {
+		if carried[property] {
+			return false
+		}
+	}
+	return true
+}
+
+// The options and list_perks operations, and the feature type of a perk.
+const (
+	operationOptions   = "options"
+	operationListPerks = "list_perks"
+	featurePerk        = "perk"
+	kindFeature        = "feature"
+)
+
+// optionsResult is what a character can take at a level up (docs/core/progression.md#what-is-open):
+// the unspent skill points and tag skills given, and each perk as takePerk words it.
+type optionsResult struct {
+	SkillPoints int64        `json:"skill_points"`
+	TagSkills   []string     `json:"tag_skills"`
+	Options     []perkResult `json:"options"`
+}
+
+// perkOptions checks the keys given, else every perk in data order, against the sheet. A creation
+// draft is the same call at level 1. It answers as kernel_reference.perk_options does.
+func perkOptions(ruleset *data.Ruleset, input Input) (optionsResult, error) {
+	if err := requireField(input.Operation, "actor", input.Actor != nil); err != nil {
+		return optionsResult{}, err
+	}
+	var keys []string = input.Keys
+	if keys == nil {
+		for _, feature := range ruleset.Features.Rows() {
+			if feature.Type == featurePerk {
+				keys = append(keys, feature.Key)
+			}
+		}
+	}
+	var result optionsResult = optionsResult{TagSkills: []string{}, Options: make([]perkResult, 0, len(keys))}
+	if input.Points != nil {
+		result.SkillPoints = *input.Points
+	}
+	if input.Tags != nil {
+		result.TagSkills = input.Tags
+	}
+	for _, key := range keys {
+		checked, err := takePerk(ruleset, input.Actor, input.Perks, key)
+		if err != nil {
+			return optionsResult{}, err
+		}
+		result.Options = append(result.Options, checked)
+	}
+	return result, nil
+}
+
+// experienceFor is the `xp` operation: the experience to reach a level, and the step from the one before.
+func experienceFor(input Input, rules *data.Progression) (any, error) {
+	if err := requireField(input.Operation, "level", input.Level != nil); err != nil {
+		return nil, err
+	}
+	total, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level})
+	if err != nil {
+		return nil, err
+	}
+	var result experienceResult = experienceResult{Total: total}
+	if *input.Level > rules.StartLevel {
+		previousTotal, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: *input.Level - 1})
+		if err != nil {
+			return nil, err
+		}
+		var step int64 = total - previousTotal
+		result.Step = &step
+	}
+	return result, nil
+}
+
+// perkItem is one of a character's perks, as `list_perks` lists it: its ref, label, type, rank,
+// and the modifiers it emits at that rank (data.Feature.EmitAt).
+type perkItem struct {
+	Perk      string           `json:"perk"`
+	Label     string           `json:"label"`
+	Type      string           `json:"type"`
+	Rank      int64            `json:"rank"`
+	Modifiers []map[string]any `json:"modifiers"`
+}
+
+// listPerksResult is the `list_perks` operation's answer.
+type listPerksResult struct {
+	Perks []perkItem `json:"perks"`
+}
+
+// listPerks lists a character's perks (perks, creation perks, race traits), key to rank, in key
+// order, each with what it emits at its rank (docs/core/progression.md#a-characters-perks).
+// A key that is not a feature is a NotDefinedError of kind feature. No perks is an empty list.
+// It answers as kernel_reference.list_perks does.
+func listPerks(ruleset *data.Ruleset, perks map[string]int64) (listPerksResult, error) {
+	var keys []string = make([]string, 0, len(perks))
+	for key := range perks {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	var result listPerksResult = listPerksResult{Perks: make([]perkItem, 0, len(keys))}
+	for _, key := range keys {
+		item, err := perkItemAt(ruleset, key, perks[key])
+		if err != nil {
+			return listPerksResult{}, err
+		}
+		result.Perks = append(result.Perks, item)
+	}
+	return result, nil
+}
+
+// perkItemAt is one of a character's perks by key and rank: its ref, label, type, and what it emits
+// at that rank.
+func perkItemAt(ruleset *data.Ruleset, key string, rank int64) (perkItem, error) {
+	feature, exists := ruleset.Features.Get(key)
+	if !exists {
+		return perkItem{}, &data.NotDefinedError{Kind: kindFeature, Key: key}
+	}
+	return perkItem{
+		Perk:      "core:feature/" + feature.Key,
+		Label:     feature.Label,
+		Type:      feature.Type,
+		Rank:      rank,
+		Modifiers: feature.EmitAt(rank),
+	}, nil
 }

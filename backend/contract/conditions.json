@@ -28,6 +28,9 @@
           "pattern": "^[a-z_][a-z0-9_]*$"
         }
       },
+      "held": {
+        "$ref": "common.json#/definitions/held_conditions"
+      },
       "events": {
         "type": "array",
         "items": {
@@ -37,6 +40,15 @@
               "properties": {
                 "effect": {
                   "$ref": "common.json#/definitions/ref"
+                },
+                "duration": {
+                  "$ref": "common.json#/definitions/condition_duration",
+                  "description": "How long the condition lasts; permanent when left out."
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Turns or uses, required for turns and uses and refused for the other durations."
                 }
               },
               "additionalProperties": false,
@@ -78,6 +90,9 @@
           "pattern": "^[a-z_][a-z0-9_]*$"
         }
       },
+      "held": {
+        "$ref": "common.json#/definitions/held_conditions"
+      },
       "flags": {
         "type": "array",
         "items": {
@@ -97,6 +112,7 @@
     "additionalProperties": false,
     "required": [
       "conditions",
+      "held",
       "flags",
       "values"
     ]

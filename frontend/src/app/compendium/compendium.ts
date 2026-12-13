@@ -8,6 +8,7 @@ import { I18n } from '../i18n';
 import { Saves } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
+import { inTurns } from '../turns';
 import { Card } from '../ui/card';
 import { DataTable, cellText, type Column, type Row } from '../ui/data-table';
 import de from './locales/de.json';
@@ -177,7 +178,7 @@ export class Compendium {
 
   private async list(name: string): Promise<void> {
     const listed = await this.call(() => this.api.catalog({ operation: CATALOG_OPERATION.List, collection: name } as CatalogInput));
-    const rows = (listed?.rows ?? []) as Listed[];
+    const rows = ((listed?.rows ?? []) as Listed[]).map((one) => ({ ...one, row: inTurns(one.row) as Row }));
     this.listed.update((all) => new Map(all).set(name, rows));
     if (name === MONSTERS && this.context.playersSeeOnlyKnown()) await this.view(rows);
   }

@@ -3,11 +3,10 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import combat from '../../ruleset/tests/vectors/combat.json' with { type: 'json' };
+import { createCharacter, inCard } from './helpers';
 
-/** The value cell of a key-value row, as rw-key-value-list prints it. */
-function cell(page: Page, card: string, key: string) {
-  return page.getByRole('region', { name: card }).getByRole('row', { name: new RegExp(`^${key}\\b`) }).getByRole('cell');
-}
+/** The value of an entry of a card: a stat tile for a number, a table cell for the rest (helpers.ts). */
+const cell = inCard;
 
 test('the sheet computes stats and creates a character', async ({ page }) => {
   await page.goto('/#/play/quick_sheet');
@@ -216,7 +215,7 @@ test('the spell editor loads fire_bolt, flags a broken ref as you type, and down
 test('switching the language changes the play and character screens without a reload (FE_S11_04)', async ({ page }) => {
   const screens: [string, string, string][] = [
     ['/#/play/quick_sheet', 'Compute stats', 'Werte berechnen'],
-    ['/#/play/skill_resolution', 'roll for me', 'für mich würfeln'],
+    ['/#/play/skill_resolution', 'Roll d100', 'W100 würfeln'],
     ['/#/play/attack', 'Defender', 'Verteidiger'],
     ['/#/play/saved_games', 'Download a backup to keep a game safe', 'Lade eine Sicherung herunter'],
     ['/#/characters', 'Import a character file', 'Charakterdatei importieren'],
@@ -316,9 +315,7 @@ for (const device of DEVICES) {
 }
 
 test('the game in play is a pill in the bar from 768px, and on a phone only in the open panel (FE_S08_23)', async ({ page }) => {
-  await page.goto('/#/play/character_creation');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
+  await createCharacter(page);
   const pill = page.locator('rw-navbar .navbar > .pill');
   await page.setViewportSize({ width: 768, height: 900 });
   await expect(pill).toBeVisible();

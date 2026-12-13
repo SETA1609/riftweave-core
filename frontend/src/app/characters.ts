@@ -31,6 +31,13 @@ export interface CharacterSync {
   revision: number;
   changed_by: Author;
   changed_at: string;
+  portrait?: Portrait;
+}
+
+/** A character's picture (common.json#/definitions/character, BE_S08_19): at most 256 KiB, in base64. */
+export interface Portrait {
+  media_type: 'image/webp' | 'image/png' | 'image/jpeg';
+  data: string;
 }
 
 /** One saved character: its sync fields, its stored actor, and the rules and modules it was saved with. */
@@ -115,6 +122,10 @@ export interface CharacterStore {
   remove(id: string): Promise<void>;
   summaries(query: SummaryQuery): Promise<SummaryPage>;
   profile(): Promise<Profile | undefined>;
+  /** Write the current character under the profile's one key (FE_S25_15). */
+  select(profile: Profile): Promise<void>;
+  /** Delete the current character (FE_S25_15). */
+  unselect(): Promise<void>;
   draft(): Promise<CreationDraft | undefined>;
   /** Keep the creation draft, or drop it with undefined. */
   saveDraft(draft: CreationDraft | undefined): Promise<void>;
@@ -186,7 +197,7 @@ type SyncState = (typeof SYNC)[keyof typeof SYNC];
 
 /** Whether two sides hold the same character: the same name and actor. Who and when are not content. */
 function sameContent(left: SavedCharacter, right: SavedCharacter): boolean {
-  return left.character.name === right.character.name && encodeFile(makeFile(CHARACTER, left.data, '')) === encodeFile(makeFile(CHARACTER, right.data, ''));
+  return left.character.name === right.character.name && left.character.portrait?.data === right.character.portrait?.data && encodeFile(makeFile(CHARACTER, left.data, '')) === encodeFile(makeFile(CHARACTER, right.data, ''));
 }
 
 function request<T>(call: IDBRequest<T>): Promise<T> {
@@ -313,6 +324,8 @@ export function indexedDbCharacterStore(name: string = CHARACTERS_DATABASE.name,
       return { summaries: filters(query) ? found.sort(bySort(query.sort ?? SUMMARY_SORT.Name)) : found, count };
     },
     profile: async () => request((await store(PROFILE)).get(PROFILE_KEY) as IDBRequest<Profile | undefined>),
+    select: (profile) => write([PROFILE], (transaction) => void transaction.objectStore(PROFILE).put(profile, PROFILE_KEY)),
+    unselect: () => write([PROFILE], (transaction) => void transaction.objectStore(PROFILE).delete(PROFILE_KEY)),
     draft: async () => request((await store(DRAFTS)).get(DRAFT_ID) as IDBRequest<CreationDraft | undefined>),
     saveDraft: (draft) =>
       write([DRAFTS], (transaction) => {
@@ -326,13 +339,19 @@ export function indexedDbCharacterStore(name: string = CHARACTERS_DATABASE.name,
 export function memoryCharacterStore(): CharacterStore {
   const records = new Map<string, SavedCharacter>();
   let kept: CreationDraft | undefined;
+  let current: Profile | undefined;
   return {
     all: async () => [...records.values()].map((saved) => structuredClone(saved)),
     get: async (id) => (records.has(id) ? structuredClone(records.get(id)) : undefined),
     put: async (saved) => void records.set(saved.character.id, structuredClone(saved)),
-    remove: async (id) => void records.delete(id),
+    remove: async (id) => {
+      records.delete(id);
+      if (current?.character_id === id) current = undefined;
+    },
     summaries: async (query) => querySummaries([...records.values()].map(summaryOf), query),
-    profile: async () => undefined,
+    profile: async () => structuredClone(current),
+    select: async (profile) => void (current = structuredClone(profile)),
+    unselect: async () => void (current = undefined),
     draft: async () => structuredClone(kept),
     saveDraft: async (draft) => void (kept = structuredClone(draft)),
   };
@@ -369,9 +388,27 @@ export class Characters {
 
   /** Every saved character, by name. */
   readonly list = signal<SavedCharacter[]>([]);
+  /** The current character, or undefined when none is selected (FE_S25_15). */
+  readonly current = signal<Profile | undefined>(undefined);
 
   async load(): Promise<void> {
     this.list.set((await this.store.all()).sort((a, b) => a.character.name.localeCompare(b.character.name) || a.character.id.localeCompare(b.character.id)));
+    this.current.set(await this.store.profile());
+  }
+
+  /** Make a saved character the current one; an id that is not saved throws and writes nothing. */
+  async select(id: string): Promise<void> {
+    await this.load();
+    this.find(id);
+    const profile: Profile = { character_id: id, selected_at: this.now() };
+    await this.store.select(profile);
+    this.current.set(profile);
+  }
+
+  /** No character is current afterwards. */
+  async unselect(): Promise<void> {
+    await this.store.unselect();
+    this.current.set(undefined);
   }
 
   private enabled(): string[] {
@@ -466,6 +503,15 @@ export class Characters {
     await this.load();
     const saved = this.find(id);
     const character: CharacterSync = { id: crypto.randomUUID(), name: `${saved.character.name} (copy)`, revision: 1, changed_by: changedBy, changed_at: this.now() };
+    await this.put({ ...saved, character });
+    return character;
+  }
+
+  /** Set or replace a character's portrait (FE_S08_20): a change, so the revision goes up. */
+  async setPortrait(id: string, portrait: Portrait, changedBy: Author = AUTHOR.Player): Promise<CharacterSync> {
+    await this.load();
+    const saved = this.find(id);
+    const character: CharacterSync = { ...saved.character, portrait, revision: saved.character.revision + 1, changed_by: changedBy, changed_at: this.now() };
     await this.put({ ...saved, character });
     return character;
   }

@@ -9,6 +9,6 @@
   <button type="button" class="btn btn-primary" (click)="price()">{{ 'attack_panels.price' | t }}</button>
   <rw-alert [message]="answer.error()" />
   @if (answer.result(); as shown) {
-    <rw-key-value-list [entries]="shown" />
+    <rw-record [entries]="shown" />
   }
 </rw-card>

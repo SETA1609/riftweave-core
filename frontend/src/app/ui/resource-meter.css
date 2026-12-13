@@ -1,0 +1,7 @@
+:host { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1); --pool: var(--color-red); }
+:host([data-tone="mana"]) { --pool: var(--color-blue); }
+:host([data-tone="action"]) { --pool: var(--tertiary); }
+.name { font: var(--label-md); text-transform: uppercase; color: var(--muted); }
+.figures { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; height: 0.5rem; background: var(--surface-container-high); border-radius: var(--radius); overflow: hidden; }
+.fill { height: 100%; background: var(--pool); border-radius: var(--radius); }

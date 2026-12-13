@@ -11,7 +11,7 @@ arrow runs from a prerequisite perk to the perk that needs it, labelled with the
 when more than 1. A rounded box is a prerequisite from another category. A ladder that stops
 early, or a perk nothing leads to, shows at a glance.
 
-150 perks: 73 on a ladder, 77 with no perk before or after them.
+189 perks: 100 on a ladder, 89 with no perk before or after them.
 
 ## Combat
 
@@ -23,6 +23,17 @@ graph LR
   hooking_blows["Hooking Blows<br/>Lv 8 · AGI 6"]
   bind_and_wrench["Bind and Wrench<br/>blades or blunt or piercing or unarmed 30 · STR 5"]
   wrenching_blows["Wrenching Blows<br/>Lv 8 · STR 6"]
+  two_on_the_string["Two on the String (ranks 2)<br/>Lv 6 · bows 40 · AGI 6"]
+  full_draw["Full Draw<br/>Lv 4 · bows 30 · STR 6"]
+  bodkin_point["Bodkin Point (ranks 3)<br/>Lv 8 · bows 50"]
+  arrow_storm["Arrow Storm<br/>Lv 12 · bows 60"]
+  far_mark["Far Mark<br/>Lv 18 · bows 50 · PER 8"]
+  heart_seeker["Heart Seeker<br/>Lv 24 · bows 70"]
+  loose_and_step["Loose and Step<br/>Lv 4 · bows 30 · AGI 6"]
+  quick_nock["Quick Nock<br/>Lv 8 · bows 50 · AGI 7"]
+  parting_shot["Parting Shot<br/>Lv 14 · bows 60"]
+  running_archer["Running Archer<br/>Lv 18 · bows 70 · AGI 8"]
+  three_on_the_string["Three on the String<br/>Lv 24 · bows 80"]
   low_aim["Low Aim<br/>bows or crossbows or guns or throwing_weapons 30 · PER 5"]
   hamstring_shots["Hamstring Shots<br/>Lv 8 · PER 6"]
   knuckle_shot["Knuckle Shot<br/>bows or crossbows or guns or throwing_weapons 30 · PER 5"]
@@ -42,6 +53,13 @@ graph LR
   sniper["Sniper<br/>Lv 18 · bows or crossbows or guns 70 · PER 8"]
   unstoppable["Unstoppable<br/>Lv 18 · heavy_armor 50 · END 8"]
   executioner["Executioner<br/>Lv 24 · STR 8"]
+  brace_of_pistols["Brace of Pistols<br/>Lv 4 · guns 30 · AGI 6"]
+  reversed_grip["Reversed Grip<br/>Lv 14"]
+  practiced_ramrod["Practiced Ramrod<br/>Lv 20 · AGI 8"]
+  shoulder_brace["Shoulder Brace<br/>Lv 6 · guns 40"]
+  through_and_through["Through and Through<br/>Lv 14"]
+  tight_choke["Tight Choke<br/>Lv 6 · guns 40"]
+  wide_mouth["Wide Mouth<br/>Lv 16"]
   shield_training["Shield Training (ranks 3)<br/>shields 30 · END 5"]
   spell_ward["Spell Ward (ranks 3)<br/>Lv 6 · shields 50 · WIL 6"]
   bulwark["Bulwark<br/>Lv 12 · shields 70 · END 7"]
@@ -50,8 +68,23 @@ graph LR
   unarmored_grace["Unarmored Grace (ranks 4)<br/>evasion 30 · AGI 6"]
   flowing_step["Flowing Step<br/>Lv 12"]
   riposte["Riposte<br/>Lv 12 · evasion 60 · AGI 7"]
+  lever_cock["Lever Cock<br/>Lv 4 · crossbows 30"]
+  bolt_and_board["Bolt and Board<br/>Lv 16"]
+  windlass_draw["Windlass Draw<br/>Lv 6 · crossbows 40 · STR 6"]
+  wide_burst["Wide Burst<br/>Lv 14"]
+  hand_to_throw["Hand to Throw<br/>Lv 4 · throwing_weapons 30 · AGI 6"]
+  knife_fan["Knife Fan<br/>Lv 8"]
+  skipping_edge["Skipping Edge<br/>Lv 14"]
+  lobbing_arm["Lobbing Arm<br/>Lv 6 · throwing_weapons 40"]
+  short_fuse["Short Fuse (ranks 2)<br/>Lv 10"]
   low_sweep --> hooking_blows
   bind_and_wrench --> wrenching_blows
+  full_draw --> arrow_storm
+  bodkin_point --> far_mark
+  far_mark --> heart_seeker
+  loose_and_step --> parting_shot
+  quick_nock --> running_archer
+  two_on_the_string -- rank 2 --> three_on_the_string
   low_aim --> hamstring_shots
   knuckle_shot --> stripping_shots
   hardened_hide(["Hardened Hide<br/>general"])
@@ -67,11 +100,20 @@ graph LR
   gap_finder --> sniper
   hardened_hide --> unstoppable
   full_weight --> executioner
+  brace_of_pistols --> reversed_grip
+  brace_of_pistols --> practiced_ramrod
+  shoulder_brace --> through_and_through
+  tight_choke --> wide_mouth
   shield_training --> spell_ward
   shield_training -- rank 2 --> bulwark
   sidestep --> armored_evasion
   unarmored_grace -- rank 2 --> flowing_step
   armored_evasion --> riposte
+  lever_cock --> bolt_and_board
+  windlass_draw --> wide_burst
+  hand_to_throw --> knife_fan
+  knife_fan --> skipping_edge
+  lobbing_arm --> short_fuse
 ```
 
 ## General
@@ -179,7 +221,6 @@ attributes, and level only.
 | Easy Stride | combat | light_armor 50 · AGI 7 |
 | Wind-Up | combat | STR 5 |
 | Snap Cut | combat | AGI 5 |
-| Two on the String | combat | Lv 6 · bows 40 · AGI 6 |
 | Still Hunter | combat | Lv 10 · bows or crossbows or guns 50 · PER 7 |
 | Heads Down | combat | Lv 8 · bows or crossbows or guns or throwing_weapons 40 |
 | Watchful Aim | combat | Lv 6 · bows or crossbows or guns or throwing_weapons 40 · PER 6 |
@@ -202,6 +243,11 @@ attributes, and level only.
 | Thrown Mastery | combat | Lv 12 · throwing_weapons 60 · AGI 7 |
 | Fast Reload | combat | Lv 6 · crossbows 50 · STR 5 |
 | Hip Shot | combat | Lv 12 · guns 60 · AGI 7 |
+| Barrel to the Ribs | combat | Lv 8 · guns 50 |
+| Ball Through Plate | combat | Lv 10 · guns 60 |
+| Powder Kick | combat | Lv 10 · STR 6 |
+| Breach Load | combat | Lv 20 |
+| Hot Loads | combat | Lv 12 · guns 50 |
 | Mana Flow | magic | Lv 6 · WIL 6 |
 | Mailed Casting | magic | Lv 6 · INT 6 · END 6 |
 | Ward Breaker | magic | Lv 12 · INT 7 |
@@ -248,3 +294,11 @@ attributes, and level only.
 | Boss Strike | combat | shields 30 · STR 5 |
 | Drilled Hands | combat | AGI 5 |
 | Watchful Blade | combat | Lv 6 · AGI 7 |
+| Shield Rest | combat | Lv 10 · shields 40 |
+| Quarrel Through Mail | combat | Lv 10 · crossbows 60 |
+| Magazine Drill | combat | Lv 12 · crossbows 50 |
+| Long Throw | combat | Lv 18 · PER 7 |
+| Phylactery | magic | — |
+| Vampiric Bite | combat | — |
+| Fed Regeneration | combat | — |
+| Night Sight | combat | — |

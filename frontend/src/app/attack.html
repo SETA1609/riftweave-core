@@ -25,7 +25,7 @@
   <rw-alert [message]="error()" />
 </rw-card>
 @if (steps(); as shown) {
-  <rw-card [title]="'attack.result' | t"><rw-key-value-list [entries]="shown" /></rw-card>
+  <rw-card [title]="'attack.result' | t"><rw-record [entries]="shown" /></rw-card>
 }
 <rw-attack-sequence [base]="base()" />
 <rw-ammunition />

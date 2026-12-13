@@ -238,3 +238,52 @@ All entries live in `ruleset/data/equipment/weapons.json`. The schema only enfor
 - **Five-Phase Interactions**: Material phase + weapon damage type interact via `modules/wuxing/data/wuxing.json`.
 
 This design keeps the core data clean and declarative while giving the crafting systems rich, explainable ways to generate weapon variations.
+
+## Bow lines (GD_S17_07)
+
+Two bow ladders, each to level 24, split by the one property that sets the longbow apart: `heavy`. A perk
+names its bow by that property (`prerequisite.weapon`, [progression](../core/progression.md#perks)), never by
+key, so the composite and improvised bows fall on the shortbow's side. [A]
+
+| Line | Perks (level) | What the line is |
+| --- | --- | --- |
+| War archer (`heavy` bow) | Full Draw (4), Bodkin Point (8 / 14 / 20), Arrow Storm (12), Far Mark (18), Heart Seeker (24) | stands and hits hard; −10 after a move |
+| Skirmisher (a bow without `heavy`) | Loose and Step (4), Quick Nock (8), Two on the String tier 2 (12), Parting Shot (14), Running Archer (18), Three on the String (24) | moves and shoots often |
+
+Gap Finder, Steady Aim, Sniper, Two on the String tier 1, and Still Hunter stay open to every bow.
+
+## Weapon families
+
+Owner request, 2026-12-09 (GD_S17_14). A perk that needs a pistol or a long gun names a **weapon family**, a row of `weapon_families/core.json`: a `skill` and the `allow_properties` and `deny_properties` a weapon carries. A weapon's family is **computed** from its skill and properties and never stored on a weapon row, so a fact is held once: a `family` column beside `skill` and `properties` would be a fact about two non-key fields, which third normal form forbids ([Kent 1983](https://www.bkent.net/Doc/simple5.htm): a non-key field is a fact about the key, the whole key, and nothing but the key).
+
+| Family | Skill | Properties |
+| --- | --- | --- |
+| `pistol` | guns | `light` |
+| `long_gun` | guns | `two_handed`, not `scatter` |
+| `blunderbuss` | guns | `scatter` |
+
+A bow, a crossbow, and a thrown weapon need no row: their skill (`bows`, `crossbows`, `throwing_weapons`) already names them [A]. The held-weapon prerequisite takes either form, `{ family }` or `{ skill, allow_properties, deny_properties }`; a refusal by a family names it: `{ "needs": "weapon", "family": "pistol" }`. `allow_properties` is the allowlist (a weapon carries every one, and may carry more) and `deny_properties` the exclude list (a weapon carries none); `long_gun` needs the second to keep the blunderbuss, which is also `two_handed`, out. The names are not `with`/`without` (they read as an exact match) and not `white`/`black` (those are magic colors). The name is `family`: `type` and `kind` already mean other things in the schemas.
+
+## Gun lines (GD_S17_08)
+
+Three gun lines, named by weapon properties as the bow lines are ([combat.md](../core/combat.md#scatter-weapons)): the **pistol** (a gun with `light`), the **long gun** (a two-handed gun without `scatter`), and the **blunderbuss** (`scatter`).
+
+| Line | Perks (level) |
+| --- | --- |
+| Pistol (the duelist) | Brace of Pistols (4), Barrel to the Ribs (8), Hip Shot (12, pistols only), Reversed Grip (14), Practiced Ramrod (20) |
+| Long gun (the marksman) | Shoulder Brace (6), Ball Through Plate (10 / 16 / 22), Through and Through (14), Still Hunter (shared) |
+| Blunderbuss (the breacher) | Tight Choke (6), Powder Kick (10), Wide Mouth (16), Breach Load (20) |
+
+Hot Loads (12) is open to every gun.
+
+## Crossbow and thrown lines (GD_S17_09)
+
+Owner request, 2026-11-18. The crossbow splits by hand: a **hand crossbow** is a `crossbows` weapon with `light`, a **heavy crossbow** one with `two_handed` (the crossbow, the light crossbow, the repeating crossbow); the two are rows of `weapon_families` that the perks name ([weapon families](#weapon-families)). The thrower has a line of its own. [A]
+
+| Line | Perks |
+| --- | --- |
+| Hand crossbow (the arbalist with a shield) | Lever Cock (4), Shield Rest (10), Bolt and Board (16) |
+| Heavy crossbow (the siege shot) | Windlass Draw (6), Quarrel Through Mail (10 / 16 / 22), Wide Burst (14), Magazine Drill (12) |
+| Thrown (the thrower) | Hand to Throw (4), Knife Fan (8), Lobbing Arm (6), Short Fuse (10 / 16), Thrown Mastery (12), Skipping Edge (14), Long Throw (18) |
+
+**Knife Fan** is a maneuver unlocked by its perk: one more AP, three light thrown weapons spent, a strike each at -20, at one target or up to three standing close together (`attack_sequence`, like Split Nock). **Windlass Draw** steps a heavy crossbow's damage die one up the dice ladder (the crossbow's 1d8 becomes 1d10). Hand to Throw, Knife Fan, and Skipping Edge need a thrown `throwing_weapons` weapon in hand. Windlass Draw and Lobbing Arm are read by the core ([combat.md](../core/combat.md#grenades)); the other numbers sit on `pending` modifier targets until a command reads them. [U]

@@ -1,0 +1,22 @@
+@if (state() === 'missing') {
+  <rw-card [title]="'entity.not_found' | t">
+    <p>{{ 'entity.not_found_text' | t: { what: ('entity.what_monster' | t) } }}</p>
+    <a class="btn btn-outline" routerLink="/play/bestiary">{{ 'entity.back_to_list' | t }}</a>
+  </rw-card>
+} @else if (state() === 'shown') {
+  <rw-card [title]="name() || ('entity.unknown' | t)">
+    <div class="viewer">
+      <rw-select-field [label]="'bestiary.viewer' | t" [options]="viewerOptions" [(value)]="viewer" />
+    </div>
+    <rw-entity-card [name]="name() || ('entity.unknown' | t)" [icon]="silhouette" [numbers]="numbers()" [open]="true" />
+    @if (!full()) {
+      <p class="unseen">{{ 'entity.unseen' | t }}</p>
+    }
+  </rw-card>
+  @if (sheet(); as shown) {
+    <rw-card [title]="'entity.sheet' | t"><rw-record [entries]="$any(shown)" /></rw-card>
+    @if (extra(); as parts) {
+      <rw-card [title]="'bestiary.sheet' | t"><rw-record [entries]="parts" /></rw-card>
+    }
+  }
+}

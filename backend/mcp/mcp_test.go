@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/files"
+	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/monsters"
 	"github.com/SETA1609/riftweave-core/backend/core"
 )
 
@@ -344,5 +346,195 @@ func TestTheProfileToolsOnlyWithAProfileStore(t *testing.T) {
 	started, isError := tool(t, served, "session_start", map[string]any{})
 	if isError || started.(map[string]any)["actor"] == nil {
 		t.Fatalf("session_start from the profile: %v", started)
+	}
+}
+
+func TestThePrintToolRefusesAndPrintsACustomMonster(t *testing.T) {
+	served, _ := server(t, false)
+	row := map[string]any{"key": "gate_captain", "base": "core:creature_type/humanoid",
+		"overrides": map[string]any{"label": "Gate Captain", "description": "Holds the north gate.", "level": 8}}
+	page, isError := tool(t, served, "print", map[string]any{"kind": "monster", "custom": row})
+	if isError || !strings.Contains(page.(map[string]any)["html"].(string), "Gate Captain") {
+		t.Fatalf("print: %v %v", isError, page)
+	}
+	row["base"] = "core:creature_type/no_such_type"
+	if refused, isError := tool(t, served, "print", map[string]any{"kind": "monster", "custom": row}); !isError {
+		t.Errorf("a monster with problems is refused: %v", refused)
+	}
+}
+
+// An agent plays a turn through the action menu (BE_S08_15): the menu at 5 AP, an attack that
+// spends the loadout's attack AP, then the menu at the AP left, where the full attack is out for ap.
+func TestTheActionMenuWalksATurn(t *testing.T) {
+	served, _ := server(t, false)
+	var loadout = map[string]any{"main": "one_handed", "off": "empty", "main_skill": "core:skill/blades"}
+	var actor = map[string]any{"attributes": map[string]any{"agi": 5}, "perks": []any{}, "spells": []any{}, "flags": []any{}}
+	entry := func(menu any, key string) map[string]any {
+		t.Helper()
+		for _, raw := range menu.(map[string]any)["entries"].([]any) {
+			if row := raw.(map[string]any); row["key"] == key {
+				return row
+			}
+		}
+		t.Fatalf("no %s entry in %v", key, menu)
+		return nil
+	}
+	menu, isError := tool(t, served, "action_menu", map[string]any{"actor": actor, "loadout": loadout, "ap": 5, "turn_start": true})
+	if isError {
+		t.Fatalf("action_menu: %v", menu)
+	}
+	if full := entry(menu, "full_attack"); full["available"] != true {
+		t.Fatalf("at 5 AP the full attack is available: %v", full)
+	}
+	var attackAP float64 = entry(menu, "attack")["ap"].(float64)
+	struck, isError := tool(t, served, "attack_sequence", map[string]any{
+		"action": "attack", "loadout": loadout, "ap": 5,
+		"attacker": map[string]any{"skill": 60, "attributes": map[string]any{"lck": 0}},
+		"foes":     []any{map[string]any{"evasion_skill": 20, "armor_dr": 2, "hp": 30}},
+		"damage":   map[string]any{"type": "slashing"}, "rolls": []any{map[string]any{"attack": 30, "damage": 6}},
+	})
+	if isError {
+		t.Fatalf("attack_sequence: %v", struck)
+	}
+	var spent float64 = struck.(map[string]any)["ap"].(float64)
+	if spent != attackAP {
+		t.Fatalf("the attack spent %v AP, the menu said %v", spent, attackAP)
+	}
+	menu, isError = tool(t, served, "action_menu", map[string]any{"actor": actor, "loadout": loadout, "ap": 5 - spent})
+	if isError {
+		t.Fatalf("action_menu: %v", menu)
+	}
+	if full := entry(menu, "full_attack"); full["available"] != false || full["why"] != "ap" {
+		t.Fatalf("after the attack the full attack is out for ap: %v", full)
+	}
+	if held := menu.(map[string]any)["end_turn"].(map[string]any)["held"]; held != 5-spent {
+		t.Fatalf("end_turn.held is %v, want %v", held, 5-spent)
+	}
+}
+
+// A GM builds a monster past every player limit with the monster tools, saves it, lists it, and
+// its stat block is monster_sheet's; a monster with problems is refused with them (BE_S20_03).
+func TestTheMonsterToolsBuildSaveAndListACustomMonster(t *testing.T) {
+	plain, _ := server(t, false)
+	for _, name := range MonsterTools {
+		if slices.Contains(toolNames(t, plain), name) {
+			t.Errorf("%s is listed with no monster list", name)
+		}
+	}
+	served, opened := server(t, false)
+	served.UseMonsters(monsters.Tools{Library: monsters.Library{Directory: t.TempDir(), Core: opened, RulesVersion: core.RulesVersion,
+		Checker: files.Checker{Run: opened.Run, Schemas: os.DirFS(filepath.Join(repo, "ruleset", "schemas"))}}})
+	if made, isError := tool(t, served, "monster_new", map[string]any{"key": "pit_brute", "from": "core:creature_type/humanoid"}); isError {
+		t.Fatalf("monster_new: %v", made)
+	}
+	row := map[string]any{"key": "pit_brute", "base": "core:creature_type/humanoid", "overrides": map[string]any{
+		"label": "Pit Brute", "description": "Fights for coin in the pits.", "level": 6, "role": "boss",
+		"attributes": map[string]any{"str": 14, "end": 13, "agi": 11},
+		"perks":      []any{map[string]any{"perk": "core:feature/hardened_hide", "rank": 3}},
+	}}
+	saved, isError := tool(t, served, "monster_save", map[string]any{"monster": row})
+	if isError {
+		t.Fatalf("monster_save: %v", saved)
+	}
+	composed := saved.(map[string]any)["composed"].(map[string]any)
+	block := saved.(map[string]any)["sheet"].(map[string]any)
+	var read []any
+	for key := range block["skills"].(map[string]any) {
+		read = append(read, key)
+	}
+	sheet, isError := tool(t, served, "monster_sheet", map[string]any{"monster": map[string]any{
+		"attributes": composed["attributes"], "skills": composed["skills"], "level": composed["level"],
+		"role": composed["role"], "perks": composed["perks"], "maneuvers": composed["maneuvers"],
+	}, "read_skills": read})
+	if isError || !reflect.DeepEqual(sheet, block) {
+		t.Fatalf("the stat block is %v, monster_sheet gives %v", block, sheet)
+	}
+	listed, _ := tool(t, served, "monster_list", map[string]any{})
+	if entries := listed.(map[string]any)["monsters"].([]any); len(entries) != 1 || entries[0].(map[string]any)["key"] != "pit_brute" {
+		t.Fatalf("monster_list: %v", listed)
+	}
+	row["overrides"].(map[string]any)["perks"] = []any{map[string]any{"perk": "core:feature/no_such_perk"}}
+	if refused, isError := tool(t, served, "monster_save", map[string]any{"monster": row}); !isError || !strings.Contains(refused.(map[string]any)["error"].(string), "no_such_perk") {
+		t.Fatalf("a monster with problems is refused with them: %v", refused)
+	}
+	exported, isError := tool(t, served, "monster_export", map[string]any{"key": "pit_brute"})
+	if isError || exported.(map[string]any)["riftweave"] != "monster" {
+		t.Fatalf("monster_export: %v", exported)
+	}
+}
+
+// An agent picks a custom monster's templates and its base through the tools, and monster_options
+// lists the same choices the library does (BE_S20_12).
+func TestTheMonsterToolsTakeTemplatesAndABaseAndListTheOptions(t *testing.T) {
+	served, opened := server(t, false)
+	served.UseMonsters(monsters.Tools{Library: monsters.Library{Directory: t.TempDir(), Core: opened, RulesVersion: core.RulesVersion,
+		Checker: files.Checker{Run: opened.Run, Schemas: os.DirFS(filepath.Join(repo, "ruleset", "schemas"))}}})
+	made, isError := tool(t, served, "monster_new", map[string]any{"key": "ember_wolf", "from": "core:monster/wolf",
+		"templates": []any{"core:template/fire", "power=elder"}, "overrides": map[string]any{"label": "Ember Wolf"}})
+	if isError {
+		t.Fatalf("monster_new with templates: %v", made)
+	}
+	if sources := made.(map[string]any)["sources"].(map[string]any); sources["label"] != "overridden" || sources["resist"] != "templated" {
+		t.Fatalf("where each field came from: %v", sources)
+	}
+	if _, isError := tool(t, served, "monster_new", map[string]any{"key": "alpha_ember", "from": "custom:monster/ember_wolf"}); isError {
+		t.Fatal("a custom monster is a base")
+	}
+	options, isError := tool(t, served, "monster_options", map[string]any{"from": "custom:monster/ember_wolf"})
+	if isError || options.(map[string]any)["filled"].(map[string]any)["element"] != "fire" {
+		t.Fatalf("monster_options: %v", options)
+	}
+	if refused, isError := tool(t, served, "monster_new", map[string]any{"key": "two_fires", "from": "custom:monster/ember_wolf", "templates": []any{"element=frost"}}); !isError {
+		t.Fatalf("a second element template is refused: %v", refused)
+	}
+}
+
+// The GM grants a template in a session and takes it off again (BE_S20_08): the sheet changes while
+// it is held and is the one before once it comes off; a player's take by the rules is refused.
+func TestATemplateComesOnAndOffInASession(t *testing.T) {
+	served, _ := server(t, false)
+	if _, isError := tool(t, served, "session_start", map[string]any{"start": storedActor(t)}); isError {
+		t.Fatal("session_start failed")
+	}
+	step := func(command string, input map[string]any) (map[string]any, bool) {
+		t.Helper()
+		result, isError := tool(t, served, "session_step", map[string]any{"step": map[string]any{"command": command, "input": input}})
+		if isError {
+			return nil, true
+		}
+		return result.(map[string]any), false
+	}
+	sheet := func() any {
+		t.Helper()
+		result, isError := step("derived", map[string]any{})
+		if isError {
+			t.Fatal("derived failed")
+		}
+		return result["result"]
+	}
+	const revenant = "core:template/revenant"
+	var before any = sheet()
+	if _, isError := step("character_template", map[string]any{"operation": "take", "template": revenant, "by": "player"}); !isError {
+		t.Fatal("a player's take by the rules is refused")
+	}
+	taken, isError := step("character_template", map[string]any{"operation": "take", "template": revenant, "by": "gm"})
+	if isError {
+		t.Fatal("the GM's grant failed")
+	}
+	held, _ := taken["actor"].(map[string]any)["templates"].([]any)
+	if len(held) != 1 || held[0].(map[string]any)["how"] != "granted" {
+		t.Fatalf("the actor holds %v, want revenant granted", held)
+	}
+	if reflect.DeepEqual(sheet(), before) {
+		t.Fatal("the sheet does not change while the template is held")
+	}
+	if _, isError := step("character_template", map[string]any{"operation": "remove", "template": revenant}); isError {
+		t.Fatal("remove failed")
+	}
+	if after := sheet(); !reflect.DeepEqual(after, before) {
+		t.Fatalf("after removing the template the sheet is %v, want %v", after, before)
+	}
+	if replayed, _ := tool(t, served, "session_replay", map[string]any{}); replayed.(map[string]any)["matches"] != true {
+		t.Fatalf("replay %v", replayed)
 	}
 }

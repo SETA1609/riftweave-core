@@ -3,7 +3,7 @@ import { Component, signal } from '@angular/core';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { TextField } from '../ui/text-field';
 import { NumberField } from '../ui/number-field';
 import { SelectField } from '../ui/select-field';
@@ -15,7 +15,7 @@ export const KINDS = ['move', 'attack'] as const;
 type Seen = { foe: number; kind: string; in_zone: boolean; in_range: boolean };
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-overwatch-block',
   styleUrl: '../attack-panels/panel.css',
   templateUrl: './overwatch-block.html',

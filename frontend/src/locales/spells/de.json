@@ -11,7 +11,7 @@
   "effects": "Effekte",
   "effect": "Effekt {{number}}",
   "magnitude": "Stärke",
-  "duration": "Dauer",
+  "duration": "Dauer (Runden)",
   "target": "Ziel",
   "radius": "Radius",
   "remove_effect": "Effekt entfernen",

@@ -6,7 +6,7 @@ import { API } from '../api';
 import { AppContext } from '../context';
 import { CombatSupport } from './combat-support';
 import { OverwatchBlock } from './overwatch-block';
-import { PhaseBlock } from './phase-block';
+import { PhaseBlock } from '../modules/wuxing/phase-block';
 import { ShareBlock } from './share-block';
 import { StanceBlock } from './stance-block';
 import { SummonsBlock } from './summons-block';

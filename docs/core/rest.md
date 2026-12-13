@@ -28,6 +28,19 @@ mode       full | fraction | none | clear | empty
 
 The maximum of `hp`, `mp`, and `ap` is the derived stat of the same key ([derived.md](derived.md)); a modifier on the derived stat moves the maximum and so the recovery. Stamina has no derived row yet (it stays in `docs/modules/character-creation.md`, action combat only), so the caller supplies its maximum. [A]
 
+## How long a condition lasts
+
+Owner request, 2026-12-09 (BE_S28_13). A condition's duration is set when it is applied, not when a rest asks. An apply event of `conditions` is `{ effect, duration, count }`:
+
+| `duration` | `count` | cleared by |
+| --- | --- | --- |
+| `turns`, `uses` | required, at least 1: the turns or uses left | a rest that clears that duration |
+| `while_equipped`, `while_applied`, `permanent` | refused | no rest here |
+
+Left out, `duration` is `permanent`: no effect row names a condition duration (`default_duration_type` is the stacking rule of fortify effects, a different thing). [V 2026-12-09, `effects/core.json`] A condition applied again keeps its duration unless the new event names one. `conditions` takes `held` and answers it (a condition carried with none recorded reads `permanent`); a removal drops its entry.
+
+`rest` takes the same `held` and clears by it, so a client that sends no `conditions` list clears what the held durations say. A `conditions` list (`{ key, duration }`) stays as an override: a condition listed there lasts the duration given, whatever `held` says. `rest` answers `held` with what is left. [A]
+
 ## Values
 
 | resource | `short_rest` | `long_rest` | `end_of_combat` |

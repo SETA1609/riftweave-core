@@ -1,0 +1,65 @@
+<section class="entity" [class.open]="open()" [attr.aria-labelledby]="id + '-name'">
+  <div class="head">
+    <button type="button" class="toggle" [attr.aria-expanded]="open()" [attr.aria-controls]="id + '-body'" (click)="toggled.emit()">
+      @if (portrait(); as source) {
+        <img class="thumb" [src]="source" alt="" width="48" height="48" />
+      } @else {
+        <span class="thumb" aria-hidden="true"><fa-icon [icon]="icon()" /></span>
+      }
+      <span class="name" [id]="id + '-name'">{{ name() }}</span>
+    </button>
+    @if (level() !== null) {
+      <span class="level">{{ 'entity.level' | t: { level: level() ?? '' } }}</span>
+    }
+    @if (numbers(); as shown) {
+      <span class="numbers">
+        @for (number of shown; track number.label) {
+          <span class="number"><span class="label">{{ number.label | t }}</span> {{ number.value }}</span>
+        }
+      </span>
+    }
+    <div class="meta"><ng-content select="[meta]" /></div>
+  </div>
+  @if (open()) {
+    <div class="body" [id]="id + '-body'">
+      @if (portrait(); as source) {
+        <img class="portrait" [src]="source" [alt]="'entity.portrait_of' | t: { name: name() }" width="256" height="256" />
+      }
+      <div class="facts">
+        @if (pools(); as shown) {
+          <h3>{{ 'entity.pools' | t }}</h3>
+          <dl class="pools">
+            @for (pool of shown; track pool.label) {
+              <div><dt>{{ pool.label | t }}</dt><dd>{{ pool.value }}</dd></div>
+            }
+          </dl>
+        }
+        @if (attributes(); as shown) {
+          <h3>{{ 'entity.attributes' | t }}</h3>
+          <dl class="attributes">
+            @for (attribute of shown; track attribute.label) {
+              <div><dt>{{ attribute.label | t }}</dt><dd>{{ attribute.value }}</dd></div>
+            }
+          </dl>
+        }
+        @if (skills(); as shown) {
+          <h3>{{ 'entity.skills' | t }}</h3>
+          <dl class="skills">
+            @for (skill of shown; track skill.label) {
+              <div><dt>{{ skill.label }}</dt><dd>{{ skill.value }}</dd></div>
+            }
+          </dl>
+        }
+        @if (tags().length > 0) {
+          <h3>{{ 'entity.tags' | t }}</h3>
+          <p class="tags">
+            @for (tag of tags(); track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </p>
+        }
+        <ng-content />
+      </div>
+    </div>
+  }
+</section>

@@ -7,7 +7,7 @@ Run `python ruleset/scripts/contract_diagram.py --write` after a contract change
 `test_contract_diagram.py` fails until the page matches. What the contract is:
 [README.md](README.md#commands) and [contract.md](../core/contract.md).
 
-32 commands. Each is a class diagram of its input and its result; a field whose type is
+36 commands. Each is a class diagram of its input and its result; a field whose type is
 a shared type of `common.json` links to it, and the shared types are drawn once, below.
 
 ## Shared types
@@ -21,6 +21,39 @@ classDiagram
         object growth
         integer level
         skills skills
+        object weapon
+    }
+    class ap_ledger_turn {
+        List~object~ actions
+        integer ap_end
+        integer ap_start
+        string id
+        integer round
+        enum verdict
+    }
+    class arena {
+        List~object~ combatants
+        integer draws
+        encounter encounter
+        List~ap_ledger_turn~ ledger
+        integer seed
+        object turn
+        enum winner
+    }
+    class arena_combatant {
+        integer agi
+        integer ap
+        object attacker
+        enum control
+        object damage
+        object defender
+        string dice
+        integer hp
+        string id
+        integer initiative
+        integer lck
+        object menu
+        enum side
     }
     class attributes {
     }
@@ -56,6 +89,8 @@ classDiagram
     class error {
         string error
     }
+    class held_conditions {
+    }
     class held_template {
         enum how
         string template
@@ -73,6 +108,17 @@ classDiagram
         string monster
         string player
     }
+    class log_entry {
+        string actor
+        key command
+        log_kind kind
+        string message
+        string outcome
+        integer roll
+        integer step
+        integer target
+        object values
+    }
     class party_member {
         stored_actor actor
         character character
@@ -89,6 +135,7 @@ classDiagram
     }
     class session {
         stored_actor actor
+        arena arena
         object bestiary
         boolean dev
         encounter encounter
@@ -107,6 +154,8 @@ classDiagram
     }
     class stored_actor {
         attributes attributes
+        string background
+        key build_key
         integer coins
         List~object~ conditions
         object equipped
@@ -117,6 +166,7 @@ classDiagram
         integer level
         List~object~ modifiers
         object perks
+        string race
         object resources
         enum sex
         skills skills
@@ -127,9 +177,12 @@ classDiagram
     }
     actor --> attributes : attributes
     actor --> skills : skills
+    arena --> ap_ledger_turn : ledger
+    arena --> encounter : encounter
     party_member --> character : character
     party_member --> stored_actor : actor
     party_member --> stored_actor : start
+    session --> arena : arena
     session --> encounter : encounter
     session --> party_member : party
     session --> session_step : log
@@ -174,9 +227,34 @@ flowchart LR
     conditions["conditions"]
     actor -- "fills: conditions" --> conditions
     conditions -- "writes back: the conditions and flags" --> actor
+    character_template["character_template"]
+    actor -- "fills: templates (the templates held)" --> character_template
+    character_template -- "writes back: templates: the held list after a take or a remove (BE_S20_08)" --> actor
     dev["dev"]
     actor -- "fills: nothing" --> dev
     dev -- "writes back: what the operation names (dev-mode.md); only with --dev" --> actor
+```
+
+## action_menu
+
+What an actor can do on its turn and what each costs: every action, attack, maneuver, stance, spell, and order it holds, with its AP, stamina, and mana, and why one is not available now.
+
+```mermaid
+classDiagram
+    class action_menu_input {
+        object actor
+        integer ap
+        object loadout
+        integer mana
+        modifiers modifiers
+        integer stamina
+        integer summons
+        boolean turn_start
+    }
+    class action_menu_result {
+        object end_turn
+        List~object~ entries
+    }
 ```
 
 ## actions
@@ -225,6 +303,32 @@ classDiagram
     }
 ```
 
+## arena
+
+Playtest a fight one turn at a time: pick menu entries, end the turn, and read every turn's AP in a ledger. Every roll comes from the seed, so a run replays.
+
+```mermaid
+classDiagram
+    class arena_input {
+        arena arena
+        List~arena_combatant~ combatants
+        string entry
+        enum operation
+        boolean pass
+        integer seed
+    }
+    class arena_result {
+        object action
+        arena arena
+        object current
+    }
+    class arena
+    class arena_combatant
+    arena_input --> arena : arena
+    arena_input --> arena_combatant : combatants
+    arena_result --> arena : arena
+```
+
 ## attack_sequence
 
 One attack action by loadout: the attack, the jab, the full attack, or the circle cut, each strike its own roll through the combat pipeline.
@@ -245,6 +349,7 @@ classDiagram
         key maneuver
         modifiers modifiers
         object off_damage
+        enum range_band
         integer reactions_used
         List~object~ rolls
         List~key~ situations
@@ -264,6 +369,7 @@ classDiagram
         integer stamina
         integer stopped
         List~object~ strikes
+        object zone
     }
 ```
 
@@ -297,6 +403,7 @@ Mark what the players know of each monster, and show the bestiary as the GM or a
 classDiagram
     class bestiary_input {
         object check
+        List~object~ custom
         List~knowledge_mark~ knowledge
         enum level
         string monster
@@ -314,6 +421,35 @@ classDiagram
     class knowledge_mark
     bestiary_input --> knowledge_mark : knowledge
     bestiary_result --> knowledge_mark : knowledge
+```
+
+## build
+
+Suggested builds: list them (core, enabled modules, and builds from files) with their problems, and make a character from one at a level, replaying its level-ups through the progression rules.
+
+```mermaid
+classDiagram
+    class build_input {
+        key build
+        List~object~ custom
+        creation_draft draft
+        integer level
+        enum operation
+        enum path
+        List~object~ rolls
+        key sub_path
+    }
+    class build_result {
+        stored_actor actor
+        List~object~ builds
+        string name
+        null_or_object stopped
+        integer unspent_points
+    }
+    class creation_draft
+    class stored_actor
+    build_input --> creation_draft : draft
+    build_result --> stored_actor : actor
 ```
 
 ## casting
@@ -376,6 +512,27 @@ classDiagram
     }
 ```
 
+## character_template
+
+Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per family always holds.
+
+```mermaid
+classDiagram
+    class character_template_input {
+        enum by
+        enum operation
+        boolean outside_rules
+        string template
+        List~held_template~ templates
+    }
+    class character_template_result {
+        List~held_template~ templates
+    }
+    class held_template
+    character_template_input --> held_template : templates
+    character_template_result --> held_template : templates
+```
+
 ## combat
 
 One attack from the roll to the HP lost: one attack roll read against the defender's evasion and block bands.
@@ -388,6 +545,8 @@ classDiagram
         object burst
         integer burst_distance
         key called_shot
+        boolean choke
+        integer cone_distance
         object damage
         object defender
         enum delivery
@@ -406,9 +565,12 @@ classDiagram
         integer ap
         integer block_rate
         boolean blocked
+        integer cone
         boolean counter
         boolean crit
         integer damage
+        integer dice_bonus
+        integer dice_step
         List~object~ effects
         boolean evaded
         integer evasion_rate
@@ -457,13 +619,18 @@ classDiagram
         object base
         object conditions
         List~object~ events
+        held_conditions held
         modifiers modifiers
     }
     class conditions_result {
         object conditions
         List~string~ flags
+        held_conditions held
         object values
     }
+    class held_conditions
+    conditions_input --> held_conditions : held
+    conditions_result --> held_conditions : held
 ```
 
 ## consume
@@ -781,17 +948,20 @@ classDiagram
 
 ## print
 
-A printable page from the data: a character sheet, a spell card, a monster stat block, or a condition card.
+A printable page from the data: a character sheet, spell cards, a monster stat block, NPC blocks, or a condition card.
 
 ```mermaid
 classDiagram
     class print_input {
         stored_actor actor
         key condition
+        object custom
         enum kind
         string label
         object monster
-        key spell
+        List~object~ npcs
+        key_or_object spell
+        List~key_or_object~ spells
         enum state
     }
     class print_result {
@@ -804,7 +974,7 @@ classDiagram
 
 ## progression
 
-XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, and checking a creation point-buy.
+XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, listing a character's perks, and checking a creation point-buy.
 
 ```mermaid
 classDiagram
@@ -814,6 +984,7 @@ classDiagram
         object groups
         integer hp_roll
         key key
+        List~key~ keys
         integer level
         integer luck_roll
         integer mp_roll
@@ -825,19 +996,22 @@ classDiagram
         integer skill
         integer sp_roll
         boolean tagged
+        List~key~ tags
         integer xp
     }
     class progression_result {
         object gain
         integer left
         integer level
+        List~object~ options
         string perk
-        integer perks
+        integer_or_List~object~ perks
         integer rank
         integer ranks
         enum read_from
         integer skill_points
         integer spent
+        List~string~ tag_skills
         boolean taken
         List~object~ unmet
         integer value
@@ -880,6 +1054,7 @@ classDiagram
         actor actor
         List~object~ conditions
         object current
+        held_conditions held
         object max
         key meal
         modifiers modifiers
@@ -889,6 +1064,7 @@ classDiagram
     class rest_result {
         integer ap
         List~key~ conditions
+        held_conditions held
         integer hp
         integer mp
         List~key~ refused
@@ -897,32 +1073,39 @@ classDiagram
         integer toxicity
     }
     class actor
+    class held_conditions
     rest_input --> actor : actor
+    rest_input --> held_conditions : held
+    rest_result --> held_conditions : held
 ```
 
 ## session
 
-Start, advance, or replay a run: a stored actor and a log of commands.
+Start, advance, replay, or read a run: a stored actor and a log of commands, and the log read as entries a person reads.
 
 ```mermaid
 classDiagram
     class session_input {
+        object log_filter
         enum operation
         session session
         stored_actor start
         session_step step
     }
     class session_result {
+        List~log_entry~ entries
         boolean matches
         object result
         session session
     }
+    class log_entry
     class session
     class session_step
     class stored_actor
     session_input --> session : session
     session_input --> session_step : step
     session_input --> stored_actor : start
+    session_result --> log_entry : entries
     session_result --> session : session
 ```
 
@@ -944,7 +1127,7 @@ classDiagram
 
 ## spellcraft
 
-Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, or research one effect.
+Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, research one effect, or list the caster's spells with what each costs them.
 
 ```mermaid
 classDiagram
@@ -969,6 +1152,7 @@ classDiagram
         null_or_enum reason
         List~object~ rejected
         boolean skill_ok
+        List~object~ spells
         List~ref~ taught
         boolean valid
     }

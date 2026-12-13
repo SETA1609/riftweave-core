@@ -10,7 +10,7 @@ internal/casting/casting.go Run 2
 internal/casting/casting.go rollSave 1
 internal/catalog/catalog.go collectionOf 1
 internal/catalog/catalog.go resolver.resolve 2
-internal/combat/combat.go Run 1
+internal/combat/combat.go attack 1
 internal/combat/combat.go bands 5
 internal/combat/combat.go landedWeaponEffects 1
 internal/combat/combat.go maneuverCost 2
@@ -40,7 +40,6 @@ internal/loot/loot.go roller.rollTable 2
 internal/modifier/modifier.go Live 2
 internal/modifier/modifier.go Summoning 1
 internal/progression/progression.go Run 7
-internal/progression/progression.go takePerk 1
 internal/rest/rest.go Run 14
 internal/settings/settings.go Parse 2
 internal/spellcraft/spellcraft.go Run 3

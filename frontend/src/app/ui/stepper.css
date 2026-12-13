@@ -1,0 +1,7 @@
+:host { display: inline-flex; align-items: center; gap: var(--space-1); }
+.step { min-width: 36px; min-height: 36px; padding: 0 var(--space-2); font-family: var(--font-mono); }
+.value { min-width: 3ch; padding: var(--space-1) var(--space-2); text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; border-radius: var(--radius); }
+.value:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .step { min-width: 44px; min-height: 44px; }
+}

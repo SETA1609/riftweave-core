@@ -1,0 +1,8 @@
+/* Equal columns capped per row, one row height; a child with more content scrolls inside it. */
+:host {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--panel-width), 100%), 1fr));
+  grid-auto-rows: var(--panel-height);
+  max-width: calc(var(--panel-columns) * var(--panel-width) + (var(--panel-columns) - 1) * var(--space-3));
+}

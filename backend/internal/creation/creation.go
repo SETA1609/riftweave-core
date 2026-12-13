@@ -192,6 +192,8 @@ type Check struct {
 // Actor is the stored actor a finish returns, with its empty lists written out.
 type Actor struct {
 	Sex          string                  `json:"sex"`
+	Race         string                  `json:"race"`
+	Background   string                  `json:"background"`
 	Attributes   map[string]int64        `json:"attributes"`
 	Level        int64                   `json:"level"`
 	XP           int64                   `json:"xp"`
@@ -394,8 +396,8 @@ type storedParts struct {
 	tags       []string
 }
 
-// unmetText is how one unmet prerequisite of a starting perk reads in a message.
-func unmetText(item progression.Unmet) string {
+// UnmetText is how one unmet prerequisite of a perk reads in a message (creation, build).
+func UnmetText(item progression.Unmet) string {
 	switch item.Needs {
 	case progression.NeedsRank:
 		return fmt.Sprintf("at most rank %d", *item.Maximum)
@@ -610,11 +612,6 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 		skills[skill.Key] = start + bonuses[skill.Key]
 	}
 	var level int64 = ruleset.Progression.StartLevel
-	stats, err := derived.Run(ruleset, derived.Input{Actor: actor.Actor{Attributes: rawSheet, Level: &level}, Modifiers: modifiers})
-	if err != nil {
-		return Check{}, storedParts{}, err
-	}
-
 	// The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
 	mostStarting, err := value(creation.StartingPerks, modifiers, targetStartingPerks)
 	if err != nil {
@@ -631,6 +628,12 @@ func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 	})
 	rows, next := statuses(&draft, problems, mostStarting)
 	held = append(held, met...)
+	// The derived maxima count the starting perks too, as a session emits every held perk again
+	// (BE_S25_10): a stored resource never passes the maximum a session reports.
+	stats, err := derivedWithStartingPerks(ruleset, actor.Actor{Attributes: rawSheet, Level: &level}, modifiers, met)
+	if err != nil {
+		return Check{}, storedParts{}, err
+	}
 	if held == nil {
 		held = []string{}
 	}
@@ -689,7 +692,7 @@ func startingPerks(ruleset *data.Ruleset, refs []string, most int64, sheet *acto
 		if !taken {
 			var texts []string = make([]string, 0, len(failed))
 			for _, item := range failed {
-				texts = append(texts, unmetText(item))
+				texts = append(texts, UnmetText(item))
 			}
 			*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("perk %q is not met: %s", "core:"+CategoryFeature+"/"+key, strings.Join(texts, ", "))})
 			continue
@@ -701,6 +704,24 @@ func startingPerks(ruleset *data.Ruleset, refs []string, most int64, sheet *acto
 		*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("at most %d starting perks, %d chosen", most, len(met))})
 	}
 	return met, nil
+}
+
+// derivedWithStartingPerks are the derived maxima under the modifiers a character starts with and
+// those of each starting perk it took, at rank 1.
+func derivedWithStartingPerks(ruleset *data.Ruleset, sheet actor.Actor, modifiers []modifier.Modifier, met []string) (map[string]int64, error) {
+	var counted []modifier.Modifier = slices.Clone(modifiers)
+	for _, key := range met {
+		feature, err := ruleset.Features.Require("feature", key)
+		if err != nil {
+			return nil, err
+		}
+		own, err := emitted(feature)
+		if err != nil {
+			return nil, err
+		}
+		counted = append(counted, own...)
+	}
+	return derived.Run(ruleset, derived.Input{Actor: sheet, Modifiers: counted})
 }
 
 func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {
@@ -722,6 +743,8 @@ func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {
 	var stats map[string]int64 = checked.Derived
 	return Finished{Name: strings.TrimSpace(*draft.Name), Actor: Actor{
 		Sex:        *draft.Sex,
+		Race:       *draft.Race,
+		Background: *draft.Background,
 		Attributes: parts.attributes, Level: ruleset.Progression.StartLevel, XP: 0, Skills: checked.Skills, Tags: parts.tags,
 		Resources:  stored.Resources{HitPoints: stats["hp"], ManaPoints: stats["mp"], Stamina: stats["sp"], ActionPoints: stats["ap"]},
 		Conditions: []stored.Condition{}, Modifiers: []stored.ActiveModifier{}, Flags: []string{}, Perks: perks,

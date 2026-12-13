@@ -20,6 +20,7 @@ type Caster struct {
 	Skills     map[string]int64 `json:"skills"`
 	Known      []string         `json:"known"` // effect refs
 	Attributes actor.Attributes `json:"attributes"`
+	Spells     []string         `json:"spells"` // list: the spell keys the caster knows
 }
 
 // Recipe is a crafted spell: one color and its applied effects.
@@ -71,6 +72,25 @@ type ResearchResult struct {
 	Days    int64              `json:"days"`
 }
 
+// operationList is the operation that lists the caster's spells with what each costs them.
+const operationList = "list"
+
+// ListedSpell is one of the caster's spells and what a cast of it costs this caster.
+type ListedSpell struct {
+	Spell         string `json:"spell"`
+	Color         string `json:"color"`
+	Level         int64  `json:"level"`
+	AP            int64  `json:"ap"`
+	Mana          int64  `json:"mana"`
+	CastThreshold int64  `json:"cast_threshold"`
+}
+
+// ListResult is the `list` operation: the spells in the caster's order, and the known effects as given.
+type ListResult struct {
+	Spells []ListedSpell `json:"spells"`
+	Known  []string      `json:"known"`
+}
+
 // Run is the `spellcraft` command.
 func Run(ruleset *data.Ruleset, input Input) (any, error) {
 	switch input.Operation {
@@ -88,6 +108,8 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		return learn(ruleset, &input.Caster, key)
 	case "research":
 		return research(ruleset, &input)
+	case operationList:
+		return list(ruleset, &input.Caster, input.Modifiers)
 	}
 	return nil, &data.NotDefinedError{Kind: "spellcraft operation", Key: input.Operation}
 }
@@ -194,6 +216,65 @@ func craft(ruleset *data.Ruleset, caster *Caster, recipe *Recipe) (CraftResult, 
 	result.Mana, result.CastThreshold, result.CraftThreshold = &mana, &mana, &craftThreshold
 	result.SkillOK = caster.Skills[recipe.Color+"_magic"] >= craftThreshold
 	result.Valid = result.SkillOK
+	return result, nil
+}
+
+// CastAP is a cast's AP by the spell's level after the modifiers on cast, never below the minimum
+// (docs/core/actions.md#cast-ap-by-level). `casting` spends it and `list` shows it.
+func CastAP(ruleset *data.Ruleset, level int64, modifiers []modifier.Modifier) (int64, error) {
+	ap, err := modifier.Value(ruleset.Casting.CastAP.For(level), modifier.Target(modifiers, "cast"), ruleset.Origins, 0, nil)
+	if err != nil {
+		return 0, err
+	}
+	return max(ap, ruleset.Casting.CastAP.Minimum), nil
+}
+
+// PaidCost is what the caster pays (docs/core/casting.md#paid-cost): the skill discount,
+// rounded up, then the modifiers on spell_cost by the kernel rules, at least 1. `casting` spends
+// it and `list` shows it.
+func PaidCost(ruleset *data.Ruleset, authored int64, skill int64, modifiers []modifier.Modifier) (int64, error) {
+	var rule *data.SkillDiscount = &ruleset.Casting.SkillDiscount
+	var discount float64 = min(float64(skill)/rule.Divisor, rule.Cap)
+	var discounted float64 = float64(authored) * (1 - discount)
+	var base int64 = int64(math.Ceil(math.Round(discounted*1e6) / 1e6))
+	value, err := modifier.Value(base, modifier.Target(modifiers, "spell_cost"), ruleset.Origins, 0, nil)
+	if err != nil {
+		return 0, err
+	}
+	return max(rule.MinimumPaid, value), nil
+}
+
+// list is each of the caster's spells in order, with its cast AP, its paid cost for the caster's
+// <color>_magic skill, and its cast threshold (the spell's cost), as craft gives it.
+func list(ruleset *data.Ruleset, caster *Caster, modifiers []modifier.Modifier) (ListResult, error) {
+	var result ListResult = ListResult{Spells: []ListedSpell{}, Known: caster.Known}
+	for _, key := range caster.Spells {
+		spell, err := ruleset.Spells.Require("spell", key)
+		if err != nil {
+			return ListResult{}, err
+		}
+		var skill string = spell.Color + "_magic"
+		skillValue, ok := caster.Skills[skill]
+		if !ok {
+			return ListResult{}, &data.MissingInputError{Subject: "casting " + spell.Key, Needs: skill}
+		}
+		authored, err := SpellMana(ruleset, spell)
+		if err != nil {
+			return ListResult{}, err
+		}
+		ap, err := CastAP(ruleset, spell.Level, modifiers)
+		if err != nil {
+			return ListResult{}, err
+		}
+		paid, err := PaidCost(ruleset, authored, skillValue, modifiers)
+		if err != nil {
+			return ListResult{}, err
+		}
+		result.Spells = append(result.Spells, ListedSpell{
+			Spell: "core:spell/" + spell.Key, Color: spell.Color, Level: spell.Level,
+			AP: ap, Mana: paid, CastThreshold: authored,
+		})
+	}
 	return result, nil
 }
 

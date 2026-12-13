@@ -13,7 +13,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `APP-30` | BE, FE | A file made in one app opens in the other | — | APP-16, APP-26 |
 | `BE_S07_03_character-list-cli` | BE | A character list, and characters travel between players and the GM as files (backend) | APP-33 | APP-30 |
 | `FE_S07_04_character-list-page` | FE | A character list, and characters travel between players and the GM as files (frontend) | APP-33 | BE_S07_03_character-list-cli, APP-30 |
-| `BE_S07_05_character-from-build-cli` | BE | A new character from a suggested build, in both apps (backend) | APP-38 | M5-47, BE_S08_01_player-session-cli, BE_S07_03_character-list-cli, BE_S07_08_character-creation-command |
+| `BE_S07_05_character-from-build-cli` | BE | A new character from a suggested build, in both apps (backend) | APP-38 | M5-47, BE_S08_24_player-level-up-options, BE_S07_03_character-list-cli, BE_S07_08_character-creation-command |
 | `FE_S07_06_character-from-build-page` | FE | A new character from a suggested build, in both apps (frontend) | APP-38 | BE_S07_05_character-from-build-cli, M5-47, FE_S08_02_player-session-page, FE_S07_04_character-list-page, FE_S25_05_creation-flow-page |
 | `GD_S07_07_creation-rules-as-data` | GD | The character creation numbers as data | — | — |
 | `BE_S07_08_character-creation-command` | BE | Character creation as one command that checks a draft step by step (backend) | — | GD_S07_07_creation-rules-as-data |

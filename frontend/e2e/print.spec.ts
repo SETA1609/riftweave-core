@@ -18,8 +18,8 @@ async function printed(page: Page, button: () => Promise<void>): Promise<Page> {
 test('the character list prints a wounded character as the session holds it, and fresh (FE_S09_04)', async ({ page }) => {
   const saved = JSON.parse(await readFile(fixture, 'utf8')) as { data: { resources: { hp: number }; skills: Record<string, number> } };
   await page.goto('/#/characters');
-  await page.locator('input[type=file]').setInputFiles(fixture);
-  const row = page.getByRole('row', { name: /Mira Vell/ });
+  await page.locator('.drop input[type=file]').setInputFiles(fixture);
+  const row = page.locator('rw-entity-card').filter({ hasText: /Mira Vell/ });
 
   const current = await printed(page, () => row.getByRole('button', { name: 'Print', exact: true }).click());
   await expect(current.locator('[data-current="hp"]')).toHaveText(String(saved.data.resources.hp));

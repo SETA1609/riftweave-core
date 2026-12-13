@@ -6,12 +6,17 @@ ruleset/data/, so a data change that breaks a rule fails a vector. The input and
 of each runner are listed in docs/core/vectors.md.
 """
 
+import importlib
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 
+from pydantic import ValidationError
+
+import contract_models
 from bestiary_reference import run_bestiary
-from casting_reference import run_casting, run_spellcraft
+from casting_reference import cast_ap, run_casting, run_spellcraft, spell_cost, spell_row
 from creation_reference import run_creation
 from hazard_reference import run_hazard
 from loot_reference import run_loot
@@ -156,22 +161,47 @@ def run_modifiers(vector):
     return result
 
 
+DURATION_PERMANENT = "permanent"
+COUNTED_DURATIONS = ("turns", "uses")
+DURATIONS = COUNTED_DURATIONS + ("while_equipped", "while_applied", DURATION_PERMANENT)
+
+
+def held_duration(event):
+    """The duration an apply event names: {duration, count}, or the error text (docs/core/rest.md#how-long-a-condition-lasts)."""
+    duration = event.get("duration", DURATION_PERMANENT)
+    if duration not in DURATIONS:
+        return f"{duration} is not a duration"
+    if duration in COUNTED_DURATIONS:
+        return {"duration": duration, "count": event["count"]} if "count" in event else f"a duration of {duration} needs a count"
+    return f"a duration of {duration} takes no count" if "count" in event else {"duration": duration}
+
+
 def run_conditions(vector):
     """Apply effect and remove events to an actor's conditions, then read its values and flags."""
     rows = {row["key"]: row for row in load_data("conditions/core.json")["conditions"]}
     active = dict(vector.get("conditions", {}))
+    # What each held condition lasts (docs/core/rest.md#how-long-a-condition-lasts): permanent when none is recorded.
+    held = {key: dict(vector.get("held", {}).get(key, {"duration": DURATION_PERMANENT})) for key in active}
     for event in vector.get("events", []):
         if "remove" in event:
-            active.pop(event["remove"].rsplit("/", 1)[-1], None)
+            key = event["remove"].rsplit("/", 1)[-1]
+            active.pop(key, None)
+            held.pop(key, None)
             continue
+        duration = held_duration(event)
+        if isinstance(duration, str):
+            return {"error": duration}
         effect = event["effect"]
         for key, row in rows.items():
             if effect in row.get("removed_by", []):
                 active.pop(key, None)
+                held.pop(key, None)
         for key, row in rows.items():
             if effect in row.get("applied_by", []):
                 cap = row.get("max_stacks", 1) if row.get("stacking") else 1
                 active[key] = min(active.get(key, 0) + 1, cap)
+                if "duration" in event or key not in held:
+                    held[key] = duration
     modifiers = list(vector.get("modifiers", []))
     for key in active:
         modifiers.extend(rows[key]["modifiers"])
@@ -179,7 +209,7 @@ def run_conditions(vector):
         target: apply_modifiers(base, [m for m in modifiers if m["target"] == target])
         for target, base in vector.get("base", {}).items()
     }
-    return {"conditions": dict(sorted(active.items())), "flags": granted_flags(modifiers), "values": values}
+    return {"conditions": dict(sorted(active.items())), "held": dict(sorted(held.items())), "flags": granted_flags(modifiers), "values": values}
 
 
 def run_resolution(vector):
@@ -216,13 +246,13 @@ def run_resolution(vector):
 AP_TARGET = "ap"
 
 
-TEMPLATE_PREFIX = "core:character_template/"
+TEMPLATE_PREFIX = "core:template/"
 
 
 def with_templates(vector):
     """The actor's held character templates applied (docs/core/templates.md): attributes added,
     then the templates' modifiers and their granted perks' modifiers joined to modifiers. Two in
-    one slot raise ValueError."""
+    one family raise ValueError."""
     held = vector.get("templates", [])
     if not held:
         return vector
@@ -230,20 +260,52 @@ def with_templates(vector):
     features = {row["key"]: row for row in load_data("features/core.json")["features"]}
     attributes = dict(vector["actor"].get("attributes", {}))
     modifiers = list(vector.get("modifiers", []))
-    slots = {}
+    families = {}
     for entry in held:
         row = rows.get(entry["template"])
         if row is None:
             raise ValueError(f"{entry['template']} is not a character template")
-        if row["slot"] in slots:
-            raise ValueError(f"{slots[row['slot']]} and {row['key']} share the {row['slot']} slot")
-        slots[row["slot"]] = row["key"]
+        if row["family"] in families:
+            raise ValueError(f"{families[row['family']]} and {row['key']} share the {row['family']} family")
+        families[row["family"]] = row["key"]
         for ability, value in row["attributes"].items():
             attributes[ability] = attributes.get(ability, 0) + value
         modifiers += row["modifiers"]
         for perk in row["perks"]:
             modifiers += emit_perk(features[perk["perk"].rsplit("/", 1)[-1]], perk.get("rank", 1))
     return {**vector, "actor": {**vector["actor"], "attributes": attributes}, "modifiers": modifiers}
+
+
+TEMPLATE_TAKE, TEMPLATE_REMOVE = "take", "remove"
+TEMPLATE_BY_PLAYER = "player"
+HOW_GRANTED, HOW_OUTSIDE_RULES = "granted", "outside_rules"
+
+
+def run_character_template(vector):
+    """Take on or remove a character template (docs/core/templates.md#taking-one-on): the GM
+    grants one; a player takes one only outside the rules; one per family holds either way."""
+    rows = {TEMPLATE_PREFIX + row["key"]: row for row in load_data("character_templates/core.json")["character_templates"]}
+    held = list(vector.get("templates", []))
+    ref = vector["template"]
+    refs = [entry["template"] for entry in held]
+    if vector["operation"] == TEMPLATE_REMOVE:
+        if ref not in refs:
+            return {"error": f"{ref} is not held"}
+        return {"templates": [entry for entry in held if entry["template"] != ref]}
+    if ref not in rows:
+        return {"error": f"{ref} is not a character template"}
+    if ref in refs:
+        return {"error": f"{ref} is already held"}
+    if "by" not in vector:
+        return {"error": "take needs by: gm or player"}
+    outside = vector.get("outside_rules", False)
+    if vector["by"] == TEMPLATE_BY_PLAYER and not outside:
+        return {"error": "a player cannot take a template by the rules: the GM grants it, or it is taken outside the rules"}
+    family = rows[ref]["family"]
+    for other in refs:
+        if other in rows and rows[other]["family"] == family:
+            return {"error": f"the {family} family is held by {other}"}
+    return {"templates": held + [{"template": ref, "how": HOW_OUTSIDE_RULES if outside else HOW_GRANTED}]}
 
 
 def run_derived(vector):
@@ -310,6 +372,250 @@ def run_formula(vector):
     return {"value": evaluate_formula(expression, attributes, vector.get("variables"))}
 
 
+KIND_ACTION = "action"
+KIND_ATTACK = "attack"
+KIND_MANEUVER = "maneuver"
+KIND_STANCE = "stance"
+KIND_SPELL = "spell"
+KIND_ORDER = "order"
+KINDS = (KIND_ACTION, KIND_ATTACK, KIND_MANEUVER, KIND_STANCE, KIND_SPELL, KIND_ORDER)
+UNLOCK_KINDS = {KIND_MANEUVER: KIND_MANEUVER, KIND_STANCE: KIND_STANCE}  # the unlock ref's category is the kind
+
+WHY_LOADOUT = "loadout"
+WHY_CONDITION = "condition"
+WHY_NO_SUMMON = "no_summon"
+WHY_AP = "ap"
+WHY_MANA = "mana"
+WHY_STAMINA = "stamina"
+
+KEY_ATTACK = "attack"
+KEY_JAB = "jab"
+KEY_FULL_ATTACK = "full_attack"
+KEY_CIRCLE_CUT = "circle_cut"
+KEY_CAST = "cast"
+KEY_COMMAND = "command"
+KEY_BLOCK = "block"
+KEY_STAND_UP = "stand_up"
+ACTION_EXCLUDED = (KEY_ATTACK, KEY_JAB, KEY_FULL_ATTACK, KEY_CIRCLE_CUT, KEY_CAST, KEY_COMMAND)
+FLAG_PRONE = "prone"
+GRANT_CIRCLE_CUT = "can_circle_cut"
+BLOCK_OFF_HANDS = ("shield", "buckler")
+RANGE_MELEE = "melee"
+RANGE_RANGED = "ranged"
+
+
+@dataclass
+class ActionMenu:
+    """The inputs and the data rows one action menu is built from (docs/core/actions.md#the-action-menu)."""
+
+    loadout: dict
+    sequence: dict
+    ap: int
+    stamina: object
+    mana: object
+    summons: int
+    turn_start: bool
+    flags: set
+    modifiers: list
+    actions: list
+    costs: dict
+    per_ap: int
+    guard_per_ap: int
+    maneuvers: list
+    stances: list
+    spells: list
+    stance_rules: dict
+    cast_rules: dict
+    extra_ap: int
+    circle_cut_main: list
+    ranged_hands: list
+    grants_circle_cut: bool
+    commands: bool
+
+
+def _named(rows, key, what):
+    if key not in rows:
+        raise LookupError(f'{what} "{key}" is not defined')
+    return rows[key]
+
+
+def _build_menu(vector, sequence):
+    """Read the actor's perks, spells, and the rows the menu needs; LookupError for an undefined one."""
+    import validate  # validate resolves spell bases (a spell may be a template); it does not import this module
+
+    actions = load_data("actions/core.json")
+    attacks = load_data("attack_sequences/core.json")
+    actor = vector["actor"]
+    features = {row["key"]: row for row in load_data("features/core.json")["features"]}
+    held = []
+    for ref, rank in held_refs(actor.get("perks")) or []:
+        key = ref.rsplit("/", 1)[-1]
+        if key not in features:
+            raise LookupError(f'perk "{ref}" is not defined')
+        held.append((features[key], rank))
+    perk_modifiers = [m for feature, rank in held for m in emit_perk(feature, rank)]
+    unlocked = {KIND_MANEUVER: set(), KIND_STANCE: set()}
+    for feature, rank in held:
+        for ref in feature.get("unlocks", []):
+            category, key = ref.removeprefix("core:").split("/", 1)
+            if category in UNLOCK_KINDS and rank >= feature.get("unlocks_at_rank", {}).get(ref, 1):
+                unlocked[UNLOCK_KINDS[category]].add(key)
+    maneuver_rows = {row["key"]: row for row in load_data("maneuvers/core.json")["maneuvers"]}
+    stances = load_data("stances/core.json")
+    stance_rows = {row["key"]: row for row in stances["stances"]}
+    spell_rows = validate.load_spells(DATA_DIR / "spells/core.json")["spells"]
+    spells = [spell_row(spell_rows, ref.rsplit("/", 1)[-1]) for ref in actor.get("spells", [])]
+    modifiers = perk_modifiers + vector.get("modifiers", [])
+    return ActionMenu(
+        loadout=vector["loadout"],
+        sequence=sequence,
+        ap=vector["ap"],
+        stamina=vector.get("stamina"),
+        mana=vector.get("mana"),
+        summons=vector.get("summons", 0),
+        turn_start=vector.get("turn_start", False),
+        flags=set(actor.get("flags", [])),
+        modifiers=modifiers,
+        actions=actions["actions"],
+        costs={row["key"]: row["cost"] for row in actions["actions"]},
+        per_ap=actions["stamina_per_ap"],
+        guard_per_ap=actions["pool"]["guard_per_ap"],
+        maneuvers=[_named(maneuver_rows, key, "maneuver") for key in sorted(unlocked[KIND_MANEUVER])],
+        stances=[_named(stance_rows, key, "stance") for key in sorted(unlocked[KIND_STANCE])],
+        spells=sorted(spells, key=lambda row: row["key"]),
+        stance_rules=stances["rules"],
+        cast_rules=load_data("casting/core.json")["casting"],
+        extra_ap=attacks["full_attack"]["min_extra_ap"],
+        circle_cut_main=attacks["circle_cut"]["main"],
+        ranged_hands=attacks["ranged_hands"],
+        grants_circle_cut=GRANT_CIRCLE_CUT in granted_flags(modifiers),
+        commands=any("command" in feature for feature, _ in held),
+    )
+
+
+def _costed(menu, key, base):
+    """An entry's AP: its base after the modifiers on its own key, never below 0."""
+    return max(apply_modifiers(base, [m for m in menu.modifiers if m["target"] == key]), 0)
+
+
+def _menu_entry(menu, key, kind, ap, gates=(), spell_mana=None, **extra):
+    """One entry. The gates are (why, failed) pairs checked first, in order; then the AP left, the
+    mana given (spells), and the stamina given. The first that applies is the why."""
+    stamina = ap * menu.per_ap
+    tests = [*gates, (WHY_AP, ap > menu.ap)]
+    if spell_mana is not None:
+        tests.append((WHY_MANA, menu.mana is not None and spell_mana > menu.mana))
+        extra["mana"] = spell_mana
+    if menu.stamina is not None:
+        tests.append((WHY_STAMINA, stamina > menu.stamina))
+    why = next((reason for reason, failed in tests if failed), None)
+    entry = {"key": key, "kind": kind, "ap": ap, "stamina": stamina, **extra, "available": why is None}
+    if why is not None:
+        entry["why"] = why
+    return entry
+
+
+def _no_gates(menu):
+    return ()
+
+
+ACTION_GATES = {
+    KEY_BLOCK: lambda menu: ((WHY_LOADOUT, menu.loadout["off"] not in BLOCK_OFF_HANDS),),
+    KEY_STAND_UP: lambda menu: ((WHY_CONDITION, FLAG_PRONE not in menu.flags),),
+}
+
+
+def _action_entries(menu):
+    entries = []
+    for row in menu.actions:
+        key = row["key"]
+        if key in ACTION_EXCLUDED:
+            continue
+        # aimed is the attack's AP plus its own (adds_to: attack).
+        base = menu.sequence["ap"] + row["cost"] if row.get("adds_to") == KEY_ATTACK else row["cost"]
+        gates = ACTION_GATES.get(key, _no_gates)(menu)
+        entries.append(_menu_entry(menu, key, KIND_ACTION, _costed(menu, key, base), gates))
+    return entries
+
+
+def _attack_entries(menu):
+    sequence, jab = menu.sequence, menu.sequence.get("jab")
+    full = sequence["ap"] + menu.extra_ap
+    specs = [
+        (KEY_ATTACK, sequence["ap"], ()),
+        (KEY_JAB, jab["ap"] if jab else menu.costs[KEY_JAB], ((WHY_LOADOUT, jab is None),)),
+        (KEY_FULL_ATTACK, full, ()),
+    ]
+    if menu.grants_circle_cut:
+        specs.append((KEY_CIRCLE_CUT, full, ((WHY_LOADOUT, menu.loadout["main"] not in menu.circle_cut_main),)))
+    return [_menu_entry(menu, key, KIND_ATTACK, _costed(menu, key, base), gates) for key, base, gates in specs]
+
+
+def _maneuver_entries(menu):
+    range_ = RANGE_RANGED if menu.loadout["main"] in menu.ranged_hands else RANGE_MELEE
+    entries = []
+    for row in menu.maneuvers:
+        wanted = row.get("weapon_properties")
+        held_properties = set(menu.loadout.get("weapon_properties", []))
+        misfit = range_ not in row.get("ranges", [range_]) or bool(wanted) and not set(wanted) & held_properties
+        ap, _ = maneuver_cost(row, menu.loadout)
+        entries.append(_menu_entry(menu, row["key"], KIND_MANEUVER, ap, ((WHY_LOADOUT, misfit),), attack=row.get("attack", 0)))
+    return entries
+
+
+def _stance_entries(menu):
+    ap = menu.stance_rules["turn_start_ap"] if menu.turn_start else menu.stance_rules["mid_turn_ap"]
+    return [
+        _menu_entry(menu, row["key"], KIND_STANCE, ap, ((WHY_LOADOUT, stance_misfit(row, menu.loadout) is not None),))
+        for row in menu.stances
+    ]
+
+
+def _spell_entries(menu):
+    return [
+        _menu_entry(menu, row["key"], KIND_SPELL, cast_ap(row, menu.modifiers, menu.cast_rules), spell_mana=spell_cost(row))
+        for row in menu.spells
+    ]
+
+
+def _order_entries(menu):
+    if not menu.commands:
+        return []
+    gates = ((WHY_NO_SUMMON, menu.summons < 1),)
+    return [_menu_entry(menu, KEY_COMMAND, KIND_ORDER, _costed(menu, KEY_COMMAND, menu.costs[KEY_COMMAND]), gates)]
+
+
+BUILDERS = {
+    KIND_ACTION: _action_entries,
+    KIND_ATTACK: _attack_entries,
+    KIND_MANEUVER: _maneuver_entries,
+    KIND_STANCE: _stance_entries,
+    KIND_SPELL: _spell_entries,
+    KIND_ORDER: _order_entries,
+}
+
+
+def run_action_menu(vector):
+    """What the actor can do on its turn and what each costs (docs/core/actions.md#the-action-menu):
+    entries by kind (action, attack, maneuver, stance, spell, order), each with ap, stamina, mana
+    for a spell, attack for a maneuver, available, and a why when it is not; and end_turn."""
+    loadout = vector["loadout"]
+    sequence = attack_sequence_of(loadout)
+    if sequence is None:
+        return {"error": no_sequence_error(loadout)}
+    try:
+        menu = _build_menu(vector, sequence)
+    except LookupError as error:
+        return {"error": str(error)}
+    entries = [entry for kind in KINDS for entry in BUILDERS[kind](menu)]
+    position = {row["key"]: index for index, row in enumerate(menu.actions)}
+    entries.sort(key=lambda e: (KINDS.index(e["kind"]), position.get(e["key"], len(position)), e["key"]))
+    return {
+        "entries": entries,
+        "end_turn": {"held": menu.ap, "guard": menu.ap * menu.guard_per_ap},
+    }
+
+
 def run_actions(vector):
     data = load_data("actions/core.json")
     pool_rules = data["pool"]
@@ -364,12 +670,13 @@ def run_rest(vector):
     maxima = run_derived(vector)
     maxima["stamina"] = vector.get("max", {}).get("stamina", 0)
     result = {resource: amount for resource, amount in vector["current"].items()}
-    conditions = vector.get("conditions", [])
+    # The held durations, with the caller's `conditions` list as an override (docs/core/rest.md#how-long-a-condition-lasts).
+    held = {**vector.get("held", {}), **{c["key"]: {"duration": c["duration"]} for c in vector.get("conditions", [])}}
     for row in occasion["recovery"]:
         resource, mode = row["resource"], row["mode"]
         if resource == "conditions":
             if mode == "clear":
-                conditions = [c for c in conditions if c["duration"] not in row["durations"]]
+                held = {key: kept for key, kept in held.items() if kept["duration"] not in row["durations"]}
         elif resource == "toxicity":
             if mode == "empty" and "toxicity" in result:
                 result["toxicity"] = 0
@@ -380,7 +687,8 @@ def run_rest(vector):
         elif mode == "fraction":
             gain = maxima[resource] * row["numerator"] // row["denominator"]
             result[resource] = min(maxima[resource], result[resource] + gain)
-    result["conditions"] = [c["key"] for c in conditions]
+    result["conditions"] = list(held)
+    result["held"] = held
     # Food at rest (docs/core/rest.md#food-at-rest): the occasion's food row, then the meal.
     running = vector.get("running", {})
     ticks, held = list(running.get("ticks", [])), list(running.get("modifiers", []))
@@ -610,12 +918,27 @@ def maneuver_cost(maneuver, loadout=None):
 
 FIRES = ("ammunition", "thrown")
 LOADING = "loading"
+HEAVY = "heavy"
+BAND_LONG = "long"
 NO_ROUNDS_LEFT = "the weapon has no rounds left"
 MUST_RELOAD = "the weapon must reload first"
 
 
 GRENADE_PREFIX = "core:consumable/"
 GRENADE_ALONE = "a grenade is thrown without a maneuver, a called shot, or ammunition"
+
+
+FLAG_LOBBING_ARM = "lobbing_arm"
+TARGET_THROWN_DAMAGE = "throwing_weapons_damage"
+
+
+def lobbed_damage(vector):
+    """Lobbing Arm (GD_S17_09): with the flag, the actor's thrown damage perks add to every grenade's
+    damage, the one place a grenade's fixed damage moves (docs/core/combat.md#grenades)."""
+    modifiers = vector.get("modifiers", [])
+    if FLAG_LOBBING_ARM not in granted_flags(modifiers):
+        return 0
+    return apply_modifiers(0, [m for m in modifiers if m["target"] == TARGET_THROWN_DAMAGE])
 
 
 def throw_grenade(vector):
@@ -649,7 +972,9 @@ def throw_grenade(vector):
             "counter": False, "stagger_ap": 0, "damage": 0, "hp": vector["defender"]["hp"], "effects": [],
         }
     thrown = {key: value for key, value in vector.items() if key not in ("grenade", "burst_distance")}
-    thrown = {**thrown, "delivery": "area", "damage": {**damage, "type": dealt["type"]}}
+    # The thrown damage perks act on the damage here, not on the attack roll.
+    own = [m for m in vector.get("modifiers", []) if m["target"] not in (FLAG_LOBBING_ARM, TARGET_THROWN_DAMAGE)]
+    thrown = {**thrown, "delivery": "area", "modifiers": own, "damage": {**damage, "roll": damage["roll"] + lobbed_damage(vector), "type": dealt["type"]}}
     result = strike(thrown)
     if "error" in result:
         return result
@@ -657,7 +982,69 @@ def throw_grenade(vector):
     return {**result, "effects": list(consumable.get("effects", [])) if landed else []}
 
 
+SCATTER = "scatter"
+FLAG_TIGHT_CHOKE = "tight_choke"
+TARGET_CONE_LENGTH = "scatter_cone_length"
+
+
+def with_scatter(vector):
+    """A scatter weapon's shot (docs/core/combat.md#scatter-weapons): an area attack along a cone,
+    one creature at a time. Returns (vector, early, extra): the vector to resolve, a result that
+    ends it (outside the cone, or an error), and the fields the result gains. None for a weapon
+    without `scatter`."""
+    if SCATTER not in vector["attacker"].get("weapon_properties", []):
+        return None
+    modifiers = vector.get("modifiers", [])
+    if vector.get("choke"):
+        if FLAG_TIGHT_CHOKE not in granted_flags(modifiers):
+            return vector, {"error": "choke needs the tight_choke flag"}, {}
+        return {**vector, "delivery": "single"}, None, {"dice_bonus": 1}
+    if vector.get("delivery", "area") != "area":
+        return vector, {"error": "a scatter weapon is an area attack"}, {}
+    length = apply_modifiers(load_data("combat/pipeline.json")["pipeline"]["scatter_cone"], [m for m in modifiers if m["target"] == TARGET_CONE_LENGTH])
+    if vector.get("cone_distance", 0) > length:
+        outside = {
+            "outcome": OUTSIDE, "target": 0, "margin": None, "crit": False, "evaded": False, "blocked": False,
+            "evasion_rate": 0, "block_rate": 0, "parry_rate": 0, "parried": False, "warded": False, "ward_percent": 0,
+            "counter": False, "stagger_ap": 0, "damage": 0, "hp": vector["defender"]["hp"], "cone": length,
+        }
+        return vector, outside, {}
+    return {**vector, "delivery": "area"}, None, {"cone": length}
+
+
+FLAG_WINDLASS_DRAW = "windlass_draw"
+FAMILY_WINDLASS = "core:weapon_family/heavy_crossbow"
+SKILL_PREFIX = "core:skill/"
+
+
+def stepped_die(vector):
+    """Windlass Draw (GD_S17_09): the damage die steps up one on the dice ladder (combat/dice_ladder.json)
+    with the flag and a weapon of the heavy crossbow family, and the caller rolls the die. Returns the
+    steps, or None."""
+    attacker = vector["attacker"]
+    held = attacker.get("weapon_skill")
+    if held is None or FLAG_WINDLASS_DRAW not in granted_flags(vector.get("modifiers", [])):
+        return None
+    return 1 if weapon_fits(weapon_family(FAMILY_WINDLASS), SKILL_PREFIX + held, attacker.get("weapon_properties", [])) else None
+
+
 def run_combat(vector):
+    """One attack (docs/core/combat.md). A scatter weapon fires a cone (docs/core/combat.md#scatter-weapons)."""
+    scattered = with_scatter(vector)
+    if scattered is None:
+        result = fire(vector)
+        steps = None if "error" in result or "grenade" in vector else stepped_die(vector)
+        return result if steps is None else {**result, "dice_step": steps}
+    shot, early, extra = scattered
+    if early is not None:
+        return early
+    # The cone's own modifiers are read here, not by the attack roll.
+    own = [m for m in shot.get("modifiers", []) if m["target"] not in (TARGET_CONE_LENGTH, FLAG_TIGHT_CHOKE)]
+    result = fire({**{key: value for key, value in shot.items() if key not in ("cone_distance", "choke", "modifiers")}, **({"modifiers": own} if own else {})})
+    return result if "error" in result else {**result, **extra}
+
+
+def fire(vector):
     """One attack (docs/core/combat.md). With `ammunition`, a weapon that fires or throws spends one
     round, and a loading weapon must hold one (docs/core/combat.md#ammunition). With `grenade`, the
     attack is a thrown grenade (docs/core/combat.md#grenades)."""
@@ -762,6 +1149,9 @@ def strike(vector):
     loadout = vector.get("loadout")
     if loadout is not None and attack_sequence_of(loadout) is None:
         return {"error": no_sequence_error(loadout)}
+    # The longbow stands and hits hard: a heavy ranged weapon shot after a move takes the penalty (GD_S17_07).
+    if vector.get("moved") and vector.get("range", "melee") == "ranged" and HEAVY in attacker.get("weapon_properties", []):
+        situation_mods.append({"target": "attack_roll", "operation": "add", "value": pipeline["moved_heavy_attack"], "source": "moved_heavy_bow"})
     if maneuver is not None and maneuver.get("attack", 0):
         situation_mods.append({"target": "attack_roll", "operation": "add", "value": maneuver["attack"], "source": f"maneuver:{maneuver['key']}"})
 
@@ -1000,9 +1390,22 @@ def sequence_maneuver(vector, plan, ap):
         raise ValueError("a maneuver is made with the attack action")
     if "loadouts" in row and vector["loadout"]["main"] not in row["loadouts"]:
         raise ValueError(f"{key} needs " + " or ".join(f"a {kind} main hand" for kind in row["loadouts"]))
+    properties = vector["attacker"].get("weapon_properties", [])
+    for wanted in row.get("weapon_properties", []):
+        if wanted not in properties:
+            raise ValueError(f"{key} needs a {wanted} weapon")
+    if "range_band" in row and vector.get("range_band") != row["range_band"]:
+        raise ValueError(f"{key} is made at {row['range_band']} range")
     cost = max(ap + row["ap"], 1)
     if vector.get("ap") is not None and vector["ap"] < cost:
         raise ValueError(f"{key} needs {cost} AP")
+    if row.get("spends_all") and vector.get("ap") is not None:
+        cost = vector["ap"]
+    if "area" in row:
+        # Every creature in the zone (each foe given) takes at least one strike.
+        missing = set(range(len(vector["foes"]))) - set(vector.get("targets", []))
+        if missing:
+            raise ValueError(f"{key} strikes every creature in the zone")
     return [("main", row.get("attack", 0))] * row.get("strikes", 1), cost
 
 
@@ -1257,6 +1660,9 @@ def run_attack_sequence(vector):
                 queue.append({"hand": hand, "attack": strike["attack"], "foe": others[0], "free": True, "carried": True})
     stamina = ap * load_data("actions/core.json")["stamina_per_ap"]
     result = {"action": action, "sequence": row["key"], "ap": ap, "stamina": stamina, "strikes": strikes, "hp": hp, "lost": lost}
+    zone = next((m["area"] for m in load_data("maneuvers/core.json")["maneuvers"] if m["key"] == vector.get("maneuver") and "area" in m), None)
+    if zone is not None:
+        result["zone"] = dict(zone)
     if "ammunition" in vector:
         left = {hand: {"rounds": rounds["rounds"], **({"loaded": rounds.get("loaded", False)} if loading[hand] else {})} for hand, rounds in counted.items()}
         result.update(ammunition=left, reloads=reloads, stopped=stopped)
@@ -1357,9 +1763,13 @@ def landed_weapon_effects(weapon_effects, damage_type, defender):
     return landed
 
 
+PROGRESSION_LIST_PERKS = "list_perks"
+
+
 def run_progression(vector):
     """XP and level, one level-up pool, spending a pool on one skill, reading a skill, taking a
-    perk, and checking a creation point-buy; `op` picks which."""
+    perk, listing what a level-up can take or a character's perks, and checking a creation
+    point-buy; `op` picks which."""
     rules = load_data("progression/core.json")["progression"]
     op = vector["operation"]
     if op == "xp":
@@ -1412,6 +1822,10 @@ def run_progression(vector):
         return read_skill(vector["actor"], vector["read"], vector.get("groups"))
     if op == "take_perk":
         return take_perk(vector["actor"], vector.get("perks") or {}, vector["perk"])
+    if op == PROGRESSION_LIST_PERKS:
+        return list_perks(vector.get("perks") or {})
+    if op == "options":
+        return perk_options(vector["actor"], vector.get("perks") or {}, vector.get("points", 0), vector.get("tags", []), vector.get("keys"))
     raise ValueError(f"progression operation {op!r} is not defined")
 
 
@@ -1437,6 +1851,33 @@ def point_buy(creation, attributes):
     if spent > points:
         return {"error": f"{spent} points spent, more than the {points} to distribute"}
     return {"spent": spent, "left": points - spent}
+
+
+def weapon_family(ref):
+    """The row of a weapon family ref (weapon_families/core.json): its skill and properties."""
+    rows = {f"core:weapon_family/{row['key']}": row for row in load_data("weapon_families/core.json")["weapon_families"]}
+    return rows[ref]
+
+
+def weapon_fits(wanted, skill, properties):
+    """Whether a weapon of this skill (a core:skill ref) and these properties meets a weapon
+    requirement or a family row: the skill, every allowed property, and none denied."""
+    carried = set(properties)
+    return skill == wanted["skill"] and set(wanted.get("allow_properties", [])) <= carried and not set(wanted.get("deny_properties", [])) & carried
+
+
+def perk_options(actor, held, points, tags, keys=None):
+    """What a character can take at a level up (docs/core/progression.md#what-is-open): the unspent
+    skill points, the tag skills, and each perk (the `keys` given, else every perk in data order) as
+    take_perk words it. A creation draft is the same call at level 1."""
+    perks = keys if keys is not None else [row["key"] for row in load_data("features/core.json")["features"] if row["type"] == "perk"]
+    options = []
+    for key in perks:
+        checked = take_perk(actor, held, key)
+        if "error" in checked:
+            return checked
+        options.append(checked)
+    return {"skill_points": points, "tag_skills": tags, "options": options}
 
 
 def take_perk(actor, held, key):
@@ -1479,6 +1920,19 @@ def take_perk(actor, held, key):
             entry = {"needs": "perk", "key": ref.rsplit("/", 1)[-1]}
             if wanted > 1:
                 entry.update({"min": wanted, "has": has})
+            unmet.append(entry)
+    # The held weapon, by skill and properties (GD_S17_07): no weapon in hand fails the entry.
+    named = need.get("weapon")
+    if named:
+        # A family (GD_S17_14) is read as the skill and properties of its row.
+        wanted = named if "family" not in named else weapon_family(named["family"])
+        held_weapon = actor.get("weapon") or {}
+        if not weapon_fits(wanted, held_weapon.get("skill"), held_weapon.get("properties", [])):
+            if "family" in named:
+                entry = {"needs": "weapon", "family": named["family"].rsplit("/", 1)[-1]}
+            else:
+                entry = {"needs": "weapon", "skill": wanted["skill"].rsplit("/", 1)[-1]}
+                entry.update({name: wanted[name] for name in ("allow_properties", "deny_properties") if name in wanted})
             unmet.append(entry)
     # A held perk that excludes this one, or that this one excludes, blocks it: the trip line
     # blocks the disarm line (docs/core/progression.md#excluded-perks, GD_S05_04).
@@ -1528,6 +1982,22 @@ def emit_perk(feature, rank):
             modifier["value"] = 1 + (modifier["value"] - 1) * rank
         emitted.append(modifier)
     return emitted
+
+
+def list_perks(perks):
+    """A character's perks, key to rank, in key order: each one's ref, label, type, rank, and
+    what it emits at that rank (docs/core/progression.md#a-characters-perks), as
+    {"perks": [...]}. A key that is not a feature answers {"error": 'feature "<key>" is not
+    defined'}, as the other runners answer a rule error."""
+    features = {row["key"]: row for row in load_data("features/core.json")["features"]}
+    items = []
+    for key in sorted(perks or {}):
+        feature = features.get(key)
+        if feature is None:
+            return {"error": f'feature "{key}" is not defined'}
+        rank = perks[key]
+        items.append({"perk": f"core:feature/{key}", "label": feature["label"], "type": feature["type"], "rank": rank, "modifiers": emit_perk(feature, rank)})
+    return {"perks": items}
 
 
 def held_perk_modifiers(perks):
@@ -1591,7 +2061,7 @@ def run_monster_sheet(vector):
         elif key in rows:
             start = evaluate_formula(progression["skill_start"], {}, {"attribute": attributes.get(rows[key]["associated_ability"], 0)})
             if rows[key]["category"] in growth["categories"]:
-                start = min(progression["skill_cap"], start + growth["per_level"] * (level - 1))
+                start = min(progression["skill_cap"], start + growth["per_level"] * level)
             skills[key] = start
         if key in skills:
             skills[key] = apply_modifiers(skills[key], [m for m in perk_modifiers if m["target"] == key])
@@ -1883,6 +2353,192 @@ def run_encounter(vector):
     return encounter_view(state)
 
 
+# The arena (BE_S08_32, docs/backend/sessions.md#the-arena): a fight turn by turn over encounter,
+# action_menu, and attack_sequence. It adds no rule: it holds the pools, draws every roll from a
+# seed, and writes each turn's AP into a ledger.
+ARENA_START = "start"
+ARENA_ACT = "act"
+ARENA_TURN_END = "turn_end"
+ARENA_AUTO = "auto"
+ARENA_MASK = (1 << 64) - 1
+ARENA_GAMMA = 0x9E3779B97F4A7C15
+ARENA_MIX_ONE = 0xBF58476D1CE4E5B9
+ARENA_MIX_TWO = 0x94D049BB133111EB
+ARENA_MAX_ROUNDS = 50
+ARENA_STRIKES_DRAWN = 8
+ARENA_DRAW = "draw"
+KIND_ATTACK = "attack"
+VERDICT_SPENT = "spent"
+VERDICT_HELD = "held"
+VERDICT_PASSED = "passed"
+VERDICT_UNSPENT = "unspent"
+
+
+def arena_draw(arena, sides):
+    """The next roll, 1 to sides: SplitMix64 at the seed plus the draw count, so a step needs no
+    hidden generator and a replay is the same."""
+    arena["draws"] += 1
+    value = (arena["seed"] + arena["draws"] * ARENA_GAMMA) & ARENA_MASK
+    value = ((value ^ (value >> 30)) * ARENA_MIX_ONE) & ARENA_MASK
+    value = ((value ^ (value >> 27)) * ARENA_MIX_TWO) & ARENA_MASK
+    return 1 + (value ^ (value >> 31)) % sides
+
+
+def arena_rolls(arena, dice):
+    """The attack and damage rolls of up to ARENA_STRIKES_DRAWN strikes, drawn on a copy: only the
+    strikes made are kept, by the draws they used."""
+    scratch = {"seed": arena["seed"], "draws": arena["draws"]}
+    count, sides = (int(part) for part in dice.split("d"))
+    rolls = []
+    for _ in range(ARENA_STRIKES_DRAWN):
+        attack = arena_draw(scratch, 100)
+        rolls.append({"attack": attack, "damage": sum(arena_draw(scratch, sides) for _ in range(count))})
+    return rolls
+
+
+def arena_combatant(arena, key):
+    return next(combatant for combatant in arena["combatants"] if combatant["id"] == key)
+
+
+def arena_menu(arena, combatant, ap):
+    return run_action_menu({**combatant["menu"], "ap": ap, "turn_start": True})
+
+
+def arena_turn(arena, key):
+    combatant = arena_combatant(arena, key)
+    return {"id": key, "ap_start": combatant["ap"], "ap": combatant["ap"], "actions": []}
+
+
+def arena_view(arena, **rest):
+    view = {"arena": arena, **rest}
+    if "winner" not in arena:
+        view["current"] = {"id": arena["turn"]["id"], "ap": arena["turn"]["ap"]}
+    return view
+
+
+def arena_opponents(arena, combatant):
+    return [other for other in arena["combatants"] if other["side"] != combatant["side"] and other["hp"] > 0]
+
+
+def arena_winner(arena):
+    for side in {combatant["side"] for combatant in arena["combatants"]}:
+        if not any(other["hp"] > 0 for other in arena["combatants"] if other["side"] != side):
+            return side
+    return None
+
+
+def arena_act(arena, entry_key):
+    """One menu entry of the actor on turn: refused unless it is available, then its strikes run
+    through attack_sequence on the rolls the seed gives, and its AP is spent."""
+    turn = arena["turn"]
+    actor = arena_combatant(arena, turn["id"])
+    menu = arena_menu(arena, actor, turn["ap"])
+    entry = next((candidate for candidate in menu["entries"] if candidate["key"] == entry_key), None)
+    if entry is None:
+        return {"error": f'"{entry_key}" is not in the menu of {actor["id"]}'}
+    if not entry["available"]:
+        return {"error": f'"{entry_key}" is not available to {actor["id"]}: {entry["why"]}'}
+    if entry["kind"] != KIND_ATTACK:
+        return {"error": f'the arena resolves attacks; "{entry_key}" is a {entry["kind"]}'}
+    foes = arena_opponents(arena, actor)
+    result = run_attack_sequence({
+        "action": entry_key, "loadout": actor["menu"]["loadout"], "ap": turn["ap"], "attacker": actor["attacker"],
+        "foes": [{**foe["defender"], "hp": foe["hp"]} for foe in foes], "damage": actor["damage"],
+        "rolls": arena_rolls(arena, actor["dice"])})
+    if "error" in result:
+        return result
+    arena["draws"] += 2 * len(result["strikes"])
+    for foe, hp in zip(foes, result["hp"]):
+        foe["hp"] = hp
+    turn["actions"].append({"entry": entry_key, "ap": result["ap"]})
+    turn["ap"] -= result["ap"]
+    winner = arena_winner(arena)
+    if winner:
+        arena["winner"] = winner
+    return {"entry": entry_key, "ap": result["ap"], "lost": result["lost"], "strikes": result["strikes"]}
+
+
+def arena_end_turn(arena, passing):
+    """Close the actor's turn in the ledger: spent, held, or unspent (an affordable entry is left,
+    which needs pass: true and is then passed); then the next living actor's turn opens."""
+    turn = arena["turn"]
+    actor = arena_combatant(arena, turn["id"])
+    menu = arena_menu(arena, actor, turn["ap"])
+    left = [entry for entry in menu["entries"] if entry["available"] and entry["ap"] > 0]
+    if left and not passing:
+        return {"error": f'{actor["id"]} has {turn["ap"]} AP and can still take {left[0]["key"]} ({left[0]["ap"]} AP): end the turn with pass: true'}
+    if left:
+        verdict = VERDICT_PASSED
+    elif turn["ap"] > 0 and menu["end_turn"]["held"] > 0:
+        verdict = VERDICT_HELD
+    else:
+        verdict = VERDICT_SPENT
+    arena["ledger"].append({
+        "round": arena["encounter"]["round"], "id": turn["id"], "ap_start": turn["ap_start"],
+        "actions": turn["actions"], "ap_end": turn["ap"], "verdict": verdict})
+    encounter = arena["encounter"]
+    while True:
+        encounter = advance(encounter)
+        if arena_combatant(arena, encounter["order"][encounter["turn"]])["hp"] > 0:
+            break
+    arena["encounter"] = encounter
+    if encounter["round"] > ARENA_MAX_ROUNDS:
+        arena["winner"] = ARENA_DRAW
+        return None
+    arena["turn"] = arena_turn(arena, encounter["order"][encounter["turn"]])
+    return None
+
+
+def arena_play_auto(arena):
+    """Every auto actor on turn takes the first attack its AP covers until none is left, then ends
+    its turn, until a manual actor is on turn or the fight is over."""
+    while "winner" not in arena and arena_combatant(arena, arena["turn"]["id"])["control"] == ARENA_AUTO:
+        actor = arena_combatant(arena, arena["turn"]["id"])
+        while "winner" not in arena:
+            menu = arena_menu(arena, actor, arena["turn"]["ap"])
+            pick = next((e for e in menu["entries"] if e["kind"] == KIND_ATTACK and e["available"] and e["ap"] > 0), None)
+            if pick is None:
+                break
+            if "error" in arena_act(arena, pick["key"]):
+                break
+        if "winner" not in arena:
+            arena_end_turn(arena, True)
+
+
+def run_arena(vector):
+    """The arena command: start a fight, take one menu entry, or end the turn; an auto side plays
+    its own turns in the same call."""
+    operation = vector["operation"]
+    if operation == ARENA_START:
+        combatants = [{**c, "hp_max": c["hp"], "control": c.get("control", "manual")} for c in vector["combatants"]]
+        started = run_encounter({"operation": ENCOUNTER_START, "combatants": [
+            {key: c[key] for key in ("id", "initiative", "agi", "lck")} for c in combatants]})
+        if "error" in started:
+            return started
+        arena = {"seed": vector["seed"], "draws": 0, "encounter": started["encounter"], "ledger": [], "combatants": [
+            {"id": c["id"], "side": c["side"], "control": c["control"], "hp": c["hp"], "hp_max": c["hp_max"], "ap": c["ap"],
+             "menu": c["menu"], "attacker": c["attacker"], "damage": c["damage"], "dice": c["dice"], "defender": c["defender"]}
+            for c in combatants]}
+        arena["turn"] = arena_turn(arena, started["current"]["id"])
+        arena_play_auto(arena)
+        return arena_view(arena)
+    arena = json.loads(json.dumps(vector["arena"]))
+    if "winner" in arena:
+        return {"error": "the fight is over"}
+    if operation == ARENA_ACT:
+        done = arena_act(arena, vector["entry"])
+        if "error" in done:
+            return done
+        return arena_view(arena, action=done)
+    if operation == ARENA_TURN_END:
+        refused = arena_end_turn(arena, vector.get("pass", False))
+        if refused:
+            return refused
+        arena_play_auto(arena)
+        return arena_view(arena)
+    return {"error": f'arena operation "{operation}" is not defined'}
+
+
 EVENT_MOVE = "move"
 EVENT_ATTACK = "attack"
 HAND_GUN = "hand_gun"
@@ -1941,6 +2597,294 @@ def run_overwatch(vector):
     return result
 
 
+# The build command (BE_S07_05, docs/backend/builds.md): list the suggested builds with their problems,
+# and make a character from one at a level by a creation draft and a replay of its level-ups.
+BUILD_OPERATION_LIST, BUILD_OPERATION_APPLY = "list", "apply"
+BUILD_FROM_CORE, BUILD_FROM_CUSTOM = "core", "custom"
+BUILD_PAGE_DIRECTORY = "docs/modules/builds/"
+BUILD_PATH_PAGES = {"melee": "melee.md", "magic": "magic.md", "ranged": "ranged.md", "hybrid": "hybrids.md"}
+# The creation steps a build's own draft answers for; the others (name, race, ...) are the player's.
+BUILD_CREATION_STEPS = ("creation_perks", "attributes", "tag_skills")
+BUILD_PLAYER_FIELDS = ("name", "sex", "race", "background")
+TARGET_SKILL_POINT_POOL, TARGET_STARTING_SKILL_POINTS = "skill_point_pool", "starting_skill_points"
+BUILD_ROLLS = ("luck_roll", "hp_roll", "mp_roll", "sp_roll")
+BUILD_POOLS = ("hp", "mp", "sp")
+BUILD_RESOURCE_POOLS = ("hp", "mp", "sp", "ap")
+BUILD_MESSAGE_NO_PERK = "the build names no perk"
+BUILD_MESSAGE_ONE_BUILD = "build apply takes build or one custom build"
+BUILD_MESSAGE_HAS_PROBLEMS = "the build has problems: "
+
+
+class BuildStop(Exception):
+    """A level the replay cannot reach; the message says why."""
+
+
+class BuildRuleError(Exception):
+    """A rule error that is the input's fault (a roll out of range), not a stop."""
+
+
+def _key(ref):
+    return ref.rsplit("/", 1)[-1]
+
+
+def _target(modifiers, target):
+    return [modifier for modifier in modifiers if modifier["target"] == target]
+
+
+def build_page(build):
+    """A core build's page and the anchor of its label's heading: docs/modules/builds/melee.md#shield-bearer."""
+    anchor = "".join(char for char in build["label"].lower() if char.isalnum() or char in " -_").replace(" ", "-")
+    return BUILD_PAGE_DIRECTORY + BUILD_PATH_PAGES[build["path"]] + "#" + anchor
+
+
+def build_draft(build, given=None):
+    """The player's draft (given, or none) with the build's points (each attribute minus
+    attribute_start), its creation_perks, and its tag_skills followed by the draft's; perks are the
+    draft's starting perks, [] when none."""
+    given = given or {}
+    start = load_data("progression/core.json")["progression"]["creation"]["attribute_start"]
+    draft = {field: given[field] for field in BUILD_PLAYER_FIELDS if field in given}
+    draft["points"] = {ability: value - start for ability, value in build["attributes"].items()}
+    draft["creation_perks"] = list(build.get("creation_perks", []))
+    draft["tag_skills"] = list(build.get("suggested_tag_skills", [])) + list(given.get("tag_skills", []))
+    draft["perks"] = list(given.get("perks", []))
+    return draft
+
+
+def build_perk_modifiers(perks):
+    """The modifiers of a character's perks ({key: rank}), each at its rank, by key in sorted order."""
+    features = {row["key"]: row for row in load_data("features/core.json")["features"]}
+    modifiers = []
+    for key in sorted(perks):
+        modifiers += emit_perk(features[key], perks[key])
+    return modifiers
+
+
+def spend_priorities(build, skills, tags, points):
+    """Spend points along skill_priorities in order, each skill up to min(to, skill_cap) at the tag or
+    normal cost; skills changes in place. Returns the points left."""
+    rules = load_data("progression/core.json")["progression"]
+    known = {row["key"] for row in load_data("skills/core.json")["skills"]}
+    for priority in build["skill_priorities"]:
+        key = _key(priority["skill"])
+        if key not in known:
+            raise BuildStop(f'skill "{key}" is not defined')
+        cost = rules["skill_cost"]["tag" if key in tags else "normal"]
+        ceiling = min(priority["to"], rules["skill_cap"])
+        value = skills[key]
+        while points >= cost and value < ceiling:
+            value += 1
+            points -= cost
+        skills[key] = value
+    return points
+
+
+def replay_build(build, state, level, rolls):
+    """Play start_level to level on state (attributes, skills, tags, perks, growth, carried, level),
+    committing a level only when it is reached. Returns {level, message} for the first level it
+    cannot reach, or None."""
+    rules = load_data("progression/core.json")["progression"]
+    for current in range(rules["start_level"], level + 1):
+        index = current - 1
+        roll = dict.fromkeys(BUILD_ROLLS, 0)
+        if 0 <= index < len(rolls):
+            roll.update({field: rolls[index].get(field, 0) for field in BUILD_ROLLS})
+        stopped = _replay_level(build, state, current, roll, rules)
+        if stopped:
+            return stopped
+    return None
+
+
+def _replay_level(build, state, level, roll, rules):
+    start = rules["start_level"]
+    perk_modifiers = build_perk_modifiers(state["perks"])
+    gained = run_progression({
+        "operation": "level_up",
+        "actor": {"attributes": state["attributes"]},
+        "luck_roll": roll["luck_roll"],
+        "hp_roll": roll["hp_roll"],
+        "mp_roll": roll["mp_roll"],
+        "sp_roll": roll["sp_roll"],
+    })
+    if "error" in gained:
+        raise BuildRuleError(gained["error"])
+    pool = apply_modifiers(gained["skill_points"], _target(perk_modifiers, TARGET_SKILL_POINT_POOL))
+    if level == start:
+        pool = apply_modifiers(pool, _target(perk_modifiers, TARGET_STARTING_SKILL_POINTS))
+    skills = dict(state["skills"])
+    try:
+        left = spend_priorities(build, skills, state["tags"], state["carried"] + max(pool, 0))
+    except BuildStop as stop:
+        return {"level": level, "message": str(stop)}
+    perks = dict(state["perks"])
+    if level != start:
+        stopped = _take_level_perk(build, state, level, skills, perks)
+        if stopped:
+            return stopped
+    state.update(skills=skills, perks=perks, carried=left, level=level)
+    for pool_name, value in zip(BUILD_POOLS, (roll["hp_roll"], roll["mp_roll"], roll["sp_roll"])):
+        state["growth"][pool_name] += value
+    return None
+
+
+def _take_level_perk(build, state, level, skills, perks):
+    """Take the perk the build names for a level (in perks, in place), or return the stop."""
+    ref = build["perks_by_level"].get(str(level))
+    if ref is None:
+        return {"level": level, "message": BUILD_MESSAGE_NO_PERK}
+    actor = {"attributes": state["attributes"], "level": level, "skills": skills}
+    if "weapon" in build:
+        actor["weapon"] = {"skill": build["weapon"]["skill"], "properties": build["weapon"]["carries"]}
+    taken = take_perk(actor, perks, _key(ref))
+    if "error" in taken:
+        return {"level": level, "message": taken["error"]}
+    if not taken["taken"]:
+        texts = ", ".join(_unmet_text(item) for item in taken["unmet"])
+        return {"level": level, "message": f'perk "{ref}" is not met: {texts}'}
+    perks[_key(ref)] = taken["rank"]
+    return None
+
+
+def _unmet_text(item):
+    import creation_reference
+
+    return creation_reference.UNMET_TEXT.get(item["needs"], lambda found: found["needs"])(item)
+
+
+def check_build(build):
+    """A build's problems ({level, message}): the build creation steps a draft of it fails, at level 1;
+    else the first level a replay to max_level cannot reach with no race, no background, every roll 0."""
+    import creation_reference
+
+    checked = creation_reference.run_check({"draft": build_draft(build)})
+    problems = [{"level": 1, "message": found["message"]} for found in checked["problems"] if found["step"] in BUILD_CREATION_STEPS]
+    if problems:
+        return problems
+    rules = load_data("progression/core.json")["progression"]
+    state = {
+        "attributes": checked["attributes"],
+        "skills": dict(checked["skills"]),
+        "tags": [_key(ref) for ref in build["suggested_tag_skills"]],
+        "perks": {_key(ref): 1 for ref in build.get("creation_perks", [])},
+        "growth": dict.fromkeys(BUILD_POOLS, 0),
+        "carried": 0,
+        "level": rules["start_level"],
+    }
+    stopped = replay_build(build, state, rules["max_level"], [])
+    return [stopped] if stopped else []
+
+
+def list_builds(vector):
+    """{builds: [{build, from, page (core only), problems}]}: core builds in data order, then
+    vector["custom"], filtered by path and sub_path."""
+    rows = [(build, BUILD_FROM_CORE) for build in load_data("builds/core.json")["builds"]]
+    rows += [(build, BUILD_FROM_CUSTOM) for build in vector.get("custom", [])]
+    path, sub_path = vector.get("path"), vector.get("sub_path")
+    builds = []
+    for build, source in rows:
+        if path is not None and build["path"] != path:
+            continue
+        if sub_path is not None and build["sub_path"] != sub_path:
+            continue
+        listed = {"build": build, "from": source, "problems": check_build(build)}
+        if source == BUILD_FROM_CORE:
+            listed["page"] = build_page(build)
+        builds.append(listed)
+    return {"builds": builds}
+
+
+def apply_build(vector):
+    """{name, actor (with build_key), unspent_points, stopped}: the data build of vector["build"], or the one
+    custom row (which must have no problems), made at vector["level"] from vector["draft"]."""
+    custom = vector.get("custom", [])
+    has_build = vector.get("build") is not None
+    if has_build == bool(custom) or len(custom) > 1:
+        return {"error": BUILD_MESSAGE_ONE_BUILD}
+    if has_build:
+        build = next((row for row in load_data("builds/core.json")["builds"] if row["key"] == vector["build"]), None)
+        if build is None:
+            return {"error": f'build "{vector["build"]}" is not defined'}
+    else:
+        build = custom[0]
+        problems = check_build(build)
+        if problems:
+            return {"error": BUILD_MESSAGE_HAS_PROBLEMS + "; ".join(f"level {found['level']}: {found['message']}" for found in problems)}
+    return _make_build(build, vector)
+
+
+def _make_build(build, vector):
+    """The character a build makes at the level: its creation finish, then the replay to the level."""
+    import creation_reference
+
+    rules = load_data("progression/core.json")["progression"]
+    start, maximum = rules["start_level"], rules["max_level"]
+    level = vector.get("level", start)
+    if not start <= level <= maximum:
+        return {"error": f"level {level} is not from {start} to {maximum}"}
+    draft = build_draft(build, vector.get("draft"))
+    finished = creation_reference.run_finish({"draft": draft})
+    if "error" in finished:
+        return finished
+    checked = creation_reference.run_check({"draft": draft})
+    made = finished["actor"]
+    state = {
+        "attributes": checked["attributes"],
+        "skills": dict(made["skills"]),
+        "tags": list(made["tags"]),
+        "perks": dict(made["perks"]),
+        "growth": dict.fromkeys(BUILD_POOLS, 0),
+        "carried": 0,
+        "level": start,
+    }
+    try:
+        stopped = replay_build(build, state, level, vector.get("rolls", []))
+    except BuildRuleError as error:
+        return {"error": str(error)}
+    if stopped and stopped["level"] == start:
+        return {"error": stopped["message"]}
+    return {
+        "name": finished["name"],
+        "actor": _built_actor(build, made, state, rules),
+        "unspent_points": state["carried"],
+        "stopped": stopped,
+    }
+
+
+def _built_actor(build, made, state, rules):
+    """The finished actor at the level the replay reached, with the build's key."""
+    level = state["level"]
+    modifiers = build_perk_modifiers(state["perks"])
+    # Each derived stat reads its attribute after that attribute's own modifiers (docs/core/derived.md).
+    attributes = {
+        ability: apply_modifiers(value, [m for m in modifiers if m.get("target") == ability])
+        for ability, value in made["attributes"].items()
+    }
+    derived = run_derived({
+        "actor": {"attributes": attributes, "level": level, "growth": state["growth"]},
+        "modifiers": modifiers,
+    })
+    return dict(
+        made,
+        level=level,
+        xp=evaluate_formula(rules["xp_to_reach"], {}, {"level": level}),
+        skills=state["skills"],
+        perks=state["perks"],
+        growth=dict(state["growth"]),
+        resources={pool: derived[pool] for pool in BUILD_RESOURCE_POOLS},
+        build_key=build["key"],
+    )
+
+
+BUILD_OPERATIONS = {BUILD_OPERATION_LIST: list_builds, BUILD_OPERATION_APPLY: apply_build}
+
+
+def run_build(vector):
+    run = BUILD_OPERATIONS.get(vector.get("operation"))
+    if run is None:
+        return {"error": f'build operation "{vector.get("operation")}" is not defined'}
+    return run(vector)
+
+
 RUNNERS = {
     "encounter": run_encounter,
     "overwatch": run_overwatch,
@@ -1960,6 +2904,9 @@ RUNNERS = {
     "ammunition": run_ammunition,
     "attack_sequence": run_attack_sequence,
     "stance": run_stance,
+    "action_menu": run_action_menu,
+    "character_template": run_character_template,
+    "arena": run_arena,
     "loot": run_loot,
     "hazard": run_hazard,
     "casting": run_casting,
@@ -1968,8 +2915,38 @@ RUNNERS = {
     "share": run_share,
     "command_summons": run_command_summons,
     "creation": run_creation,
+    "build": run_build,
 }
 
 
+# The vector keys that name the case rather than the input the command takes.
+HARNESS_KEYS = ("name", "expect", "function")
+MODEL_MODULES = {command: importlib.import_module(f"models.{command}") for command in contract_models.COMMANDS}
+INPUT_MODELS = {
+    command: getattr(MODEL_MODULES[command], contract_models.model_name(command, "input"))
+    for command in contract_models.COMMANDS
+}
+
+
+def check_input(function, vector):
+    """An error result when the vector's input does not fit the command's generated input model, else None."""
+    model = INPUT_MODELS.get(function)
+    if model is None:
+        return None
+    data = {key: value for key, value in vector.items() if key not in HARNESS_KEYS}
+    try:
+        # Strict JSON, as the Go core decodes it: "3" is not an integer there, so it is not one here.
+        model.model_validate_json(json.dumps(data), strict=True)
+    except ValidationError as error:
+        problems = "; ".join(
+            f"{'.'.join(str(part) for part in problem['loc'])}: {problem['msg']}" for problem in error.errors()
+        )
+        return {"error": f"{function} input is invalid: {problems}"}
+    return None
+
+
 def run_vector(function, vector):
+    refused = check_input(function, vector)
+    if refused is not None:
+        return refused
     return RUNNERS[function](vector)

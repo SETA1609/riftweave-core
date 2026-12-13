@@ -1,6 +1,6 @@
 # MCP server
 
-Modified: 2026-11-29
+Modified: 2026-12-10
 
 `riftweave mcp` is a third front end in the same binary (APP-09): a [Model Context
 Protocol](https://modelcontextprotocol.io) server on stdio, for an agent in an MCP client. Like
@@ -52,6 +52,19 @@ session back each time ([sessions.md](sessions.md)):
 A session tool other than `session_start` and `session_load` with no session held is an error
 result. The session lives only as long as the process.
 
+**Arena tools** run the `arena` command ([sessions.md](sessions.md#the-arena)) over the held session, so an agent fights turn by turn and passes nothing it already gave (BE_S08_33). They need a held session; the arena lives in it, so `session_save` and `session_replay` save and replay a fight unchanged:
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `arena_start` | `seed`, `combatants`, optional `control` (the default for a fighter that names none) | the command's `{arena, current}`; every `auto` turn up to the first `manual` one is played |
+| `arena_menu` | none | `{id, ap, entries}`: the actor on turn, its AP left, and its `action_menu` entries |
+| `arena_act` | `entry` | the command's result and `ap`, the AP left |
+| `arena_end_turn` | optional `pass` | the command's result; an affordable entry left without `pass` is refused, as the command refuses it |
+| `arena_state` | none | `{round, turn, winner?, fighters}`: each fighter's `id`, `side`, `control`, `hp`, and `hp_max` |
+| `arena_audit` | none | `{ok, ledger}`; `ok` is false, with `unspent: {round, id, affordable}`, when a ledger turn's verdict is `unspent` |
+
+An agent calls `arena_audit` after every round. A refused end of turn is not in the ledger (the command refuses it), so the audit reads the ledger the command kept; the refusal itself is the tool's error result. [V 2026-12-12, `go test ./mcp`]
+
 **Profile tools** exist when the server has the device's character list, as `riftweave mcp` does
 ([files.md](files.md#the-profile), BE_S25_04); the HTTP server's core has none:
 
@@ -60,6 +73,18 @@ result. The session lives only as long as the process.
 | `profile_get` | none | `{profile, character}`, the profile and its character's sync fields; `profile` is null when none is selected |
 | `profile_select` | `character_id` | `{profile}`; an id the list lacks is an error result |
 | `profile_clear` | none | `{profile: null}` |
+
+**Monster tools** exist with the device's monster list, as `riftweave mcp` has it
+([files.md](files.md#the-monster-list), BE_S20_03):
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `monster_new` | `key`, `from` (a creature type, a core monster, or `custom:monster/<key>`), `templates` (`slot=key`), `overrides` | `{monster, composed, sources, sheet}` |
+| `monster_options` | `from` | `{filled, slots, overrides}`: what a monster may choose on that base |
+| `monster_save` | `monster`, a row (`key`, `base`, `overrides`) | `{monster, composed, sheet}`, or an error with the problems |
+| `monster_list` | none | `{monsters: [{key, label, level, role}]}` |
+| `monster_export` | `key` | the monster file |
+| `monster_import` | `file`, a monster file | `{monster, composed, sheet}` |
 
 With them, `session_start` may leave out `start` and starts from the profile's character, or is an
 error result when none is selected. [V 2026-11-29, `go test ./cmd/riftweave ./mcp`]
@@ -75,3 +100,13 @@ tool. [V 2026-11-12, `go test ./mcp`]
 JSON with `core.Run`; it checks that every contract command is a tool with a standalone input
 schema, that a session persists across calls and saves to the JSON the `session` command builds
 from the same steps, and that the dev tools are absent without `--dev` and present with it.
+
+## Page tools (WebMCP)
+
+The web app will offer the same commands to an agent in the browser through WebMCP
+(story S32): `document.modelContext`, registered through Angular's experimental WebMCP
+providers, one tool per contract command with its `input_schema` and `result_schema`. Read-only
+commands run at once; a session step that changes a saved game waits for the person to confirm
+it in the page. The choices and their sources are in
+[FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the background in
+[theory/webmcp.md](../theory/webmcp.md); nothing is built yet.

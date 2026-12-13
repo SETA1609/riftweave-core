@@ -1,0 +1,132 @@
+{
+  "data": {
+    "attributes": {
+      "agi": 5,
+      "cha": 4,
+      "end": 7,
+      "int": 4,
+      "lck": 4,
+      "per": 6,
+      "str": 7,
+      "wil": 5
+    },
+    "creation_perks": [
+      "core:feature/gifted",
+      "core:feature/beast_phobia"
+    ],
+    "description": "A blade, a shield, and heavy plate: holds the line, blocks blows outright, and outlasts anything that cannot get past the shield.",
+    "key": "shield_bearer",
+    "label": "Shield-bearer",
+    "path": "melee",
+    "perks_by_level": {
+      "10": "core:feature/guardian",
+      "11": "core:feature/hardened_hide",
+      "12": "core:feature/bulwark",
+      "13": "core:feature/shield_training",
+      "14": "core:feature/shield_wall",
+      "15": "core:feature/boss_strike",
+      "16": "core:feature/guardian",
+      "17": "core:feature/heavy_armor_expert",
+      "18": "core:feature/spell_ward",
+      "19": "core:feature/boss_strike",
+      "2": "core:feature/hardened_hide",
+      "20": "core:feature/guardian",
+      "21": "core:feature/full_weight",
+      "22": "core:feature/carry_through",
+      "23": "core:feature/hardened_hide",
+      "24": "core:feature/spell_ward",
+      "25": "core:feature/unstoppable",
+      "26": "core:feature/catch_breath",
+      "27": "core:feature/berserker",
+      "28": "core:feature/survivor",
+      "29": "core:feature/ever_watchful",
+      "3": "core:feature/shield_training",
+      "30": "core:feature/intimidating_presence",
+      "4": "core:feature/shield_wall",
+      "5": "core:feature/boss_strike",
+      "6": "core:feature/spell_ward",
+      "7": "core:feature/shield_training",
+      "8": "core:feature/shield_wall",
+      "9": "core:feature/boss_strike"
+    },
+    "skill_priorities": [
+      {
+        "skill": "core:skill/shields",
+        "to": 30
+      },
+      {
+        "skill": "core:skill/blades",
+        "to": 40
+      },
+      {
+        "skill": "core:skill/shields",
+        "to": 50
+      },
+      {
+        "skill": "core:skill/blades",
+        "to": 50
+      },
+      {
+        "skill": "core:skill/heavy_armor",
+        "to": 60
+      },
+      {
+        "skill": "core:skill/shields",
+        "to": 70
+      },
+      {
+        "skill": "core:skill/blades",
+        "to": 80
+      },
+      {
+        "skill": "core:skill/intimidation",
+        "to": 40
+      },
+      {
+        "skill": "core:skill/evasion",
+        "to": 30
+      },
+      {
+        "skill": "core:skill/blades",
+        "to": 100
+      },
+      {
+        "skill": "core:skill/shields",
+        "to": 90
+      },
+      {
+        "skill": "core:skill/heavy_armor",
+        "to": 70
+      },
+      {
+        "skill": "core:skill/evasion",
+        "to": 50
+      },
+      {
+        "skill": "core:skill/intimidation",
+        "to": 60
+      },
+      {
+        "skill": "core:skill/unarmed",
+        "to": 30
+      },
+      {
+        "skill": "core:skill/shields",
+        "to": 100
+      },
+      {
+        "skill": "core:skill/heavy_armor",
+        "to": 100
+      }
+    ],
+    "sub_path": "shield_bearer",
+    "suggested_tag_skills": [
+      "core:skill/blades",
+      "core:skill/shields",
+      "core:skill/heavy_armor"
+    ]
+  },
+  "modules": [],
+  "riftweave": "build",
+  "rules_version": "0.1.0"
+}

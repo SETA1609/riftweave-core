@@ -18,7 +18,7 @@
     <button type="button" class="btn btn-primary" (click)="send()">{{ 'gm_world.send' | t }}</button>
     <rw-alert [message]="answer.error()" />
     @if (answer.result(); as shown) {
-      <div class="scroll" data-answer><rw-key-value-list [entries]="shown" /></div>
+      <div class="scroll" data-answer><rw-record [entries]="shown" /></div>
     }
     </div>
   </div>

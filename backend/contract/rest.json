@@ -51,8 +51,12 @@
         },
         "additionalProperties": false
       },
+      "held": {
+        "$ref": "common.json#/definitions/held_conditions"
+      },
       "conditions": {
         "type": "array",
+        "description": "An override of `held`: a condition listed here lasts the duration given, whatever `held` says.",
         "items": {
           "type": "object",
           "properties": {
@@ -168,6 +172,9 @@
           "$ref": "common.json#/definitions/key"
         }
       },
+      "held": {
+        "$ref": "common.json#/definitions/held_conditions"
+      },
       "toxicity": {
         "type": "integer",
         "minimum": 0
@@ -244,7 +251,8 @@
       "mp",
       "stamina",
       "ap",
-      "conditions"
+      "conditions",
+      "held"
     ]
   }
 }

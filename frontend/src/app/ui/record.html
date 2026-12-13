@@ -1,0 +1,6 @@
+@if (hasNumbers(shown())) {
+  <rw-stat-grid [entries]="shown() | numbers" />
+}
+@if (hasRest(shown())) {
+  <rw-key-value-list [entries]="shown() | notNumbers" />
+}

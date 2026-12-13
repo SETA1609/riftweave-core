@@ -131,8 +131,10 @@ COLLECTION_CATEGORIES = {
     "hazards": "hazard",
     "checks": "check",
     "natural_weapons": "natural_weapon",
-    "monster_templates": "monster_template",
+    "monster_templates": "template",
+    "character_templates": "template",
     "skill_groups": "skill_group",
+    "weapon_families": "weapon_family",
     "summon_bonuses": "summon_bonus",
     "maneuvers": "maneuver",
     "stances": "stance",
@@ -2134,11 +2136,19 @@ def character_template_problems(rows, skills):
     return problems
 
 
+def template_key_problems(character_rows, monster_rows):
+    """GD_S20_13 (docs/core/templates.md#the-names): a template ref is core:template/<key> for both
+    tables, so a key two tables share would name two rows."""
+    shared = sorted({row["key"] for row in character_rows} & {row["key"] for row in monster_rows})
+    return [f"template {key} is a key of both the character and the monster templates" for key in shared]
+
+
 def check_character_templates():
     """The character template gate on the core rows."""
     rows = json.loads((DATA_DIR / "character_templates" / "core.json").read_text())["character_templates"]
     skills = {"core:skill/" + row["key"] for row in json.loads((DATA_DIR / "skills" / "core.json").read_text())["skills"]}
-    return character_template_problems(rows, skills)
+    monsters = json.loads(MONSTER_TEMPLATES_FILE.read_text())["monster_templates"]
+    return character_template_problems(rows, skills) + template_key_problems(rows, monsters)
 
 
 GRENADE_TYPE = "grenade"
@@ -2284,6 +2294,51 @@ def check_rider_perks(features):
                 continue  # the reference check reports it
             if f"core:feature/{row['key']}" not in (other.get("excludes") or []):
                 errors.append(f"perk '{row['key']}': excludes {other['key']}, which does not exclude it back")
+    return errors
+
+
+def collect_weapons():
+    """The weapon object of every weapon base (equipment/bases/weapons): its skill and properties."""
+    base_dir = DATA_DIR / "equipment" / "bases" / "weapons"
+    return [json.loads(path.read_text())["weapon"] for path in sorted(base_dir.glob("*.json"))]
+
+
+def collect_weapon_families():
+    """The rows of weapon_families/core.json by key."""
+    path = DATA_DIR / "weapon_families" / "core.json"
+    return {row["key"]: row for row in json.loads(path.read_text())["weapon_families"]} if path.exists() else {}
+
+
+def check_weapon_prerequisites(features, weapons, families=None):
+    """A held-weapon prerequisite (GD_S17_07) names a skill some weapon uses and properties in
+    use: every `allow_properties` entry is carried by one weapon of the skill that carries them all,
+    and some weapon of the skill carries none of `deny_properties`, so the perk can be taken."""
+    errors = []
+    for row in features:
+        need = (row.get("prerequisite") or {}).get("weapon")
+        if not need:
+            continue
+        key = row.get("key")
+        if "family" in need:
+            named = need["family"].rsplit("/", 1)[-1]
+            if named not in (families or {}):
+                errors.append(f"perk '{key}': needs the weapon family '{named}', which is not defined")
+                continue
+            need = families[named]
+        skill = need["skill"]
+        of_skill = [w for w in weapons if w.get("skill") == skill]
+        if not of_skill:
+            errors.append(f"perk '{key}': needs a weapon of {skill}, which no weapon uses")
+            continue
+        fits = [
+            w
+            for w in of_skill
+            if set(need.get("allow_properties", [])) <= set(w.get("properties", []))
+            and not set(need.get("deny_properties", [])) & set(w.get("properties", []))
+        ]
+        if not fits:
+            wanted = ", ".join(need.get("allow_properties", []) + ["not " + p for p in need.get("deny_properties", [])])
+            errors.append(f"perk '{key}': needs a {skill} weapon that is {wanted}, and no weapon is")
     return errors
 
 
@@ -2643,6 +2698,13 @@ def main():
     if tier_errors:
         print("  \u2717  tiered perks (rank_levels, rank_values, builds, the spell ward table)")
         for e in tier_errors:
+            print(f"       {e}")
+        failed += 1
+
+    weapon_errors = check_weapon_prerequisites(feature_rows, collect_weapons(), collect_weapon_families())
+    if weapon_errors:
+        print("  \u2717  held-weapon prerequisites (a weapon property in use)")
+        for e in weapon_errors:
             print(f"       {e}")
         failed += 1
 

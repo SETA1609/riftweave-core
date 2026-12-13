@@ -1,0 +1,3 @@
+<rw-card [title]="'spells.cost' | t">
+  @if (cost(); as shown) { <rw-record [entries]="$any(shown)" /> } @else { <p data-no-cost>{{ 'spells.no_cost' | t }}</p> }
+</rw-card>

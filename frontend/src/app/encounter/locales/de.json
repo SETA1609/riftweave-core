@@ -25,6 +25,6 @@
   "start_combat": "erster Zug: der verringerte AP-Vorrat",
   "end_turn": "Zug beenden",
   "hp": "HP",
-  "sp": "SP",
-  "mp": "MP"
+  "mp": "MP",
+  "ap": "AP"
 }

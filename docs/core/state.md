@@ -44,6 +44,7 @@ rows. One schema says what an actor stores: `stored_actor` in `backend/contract/
 
 | Stored | Field |
 | --- | --- |
+| Who it was made as | `sex`, `race`, `background` (optional refs, `core:race/<key>`, `core:background/<key>`; BE_S25_14) |
 | Attributes, level, and experience | `attributes`, `level`, `xp` |
 | Skills and tag skills | `skills` (value by key), `tags` (skill keys) |
 | Growth from level-up rolls | `growth` (`hp`, `mp`, `sp`) |

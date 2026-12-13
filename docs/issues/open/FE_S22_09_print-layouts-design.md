@@ -11,5 +11,5 @@
   - Nothing on screen but the print button changes. The mockups' table aids are replaced by the core's own resolution summary, or left out [A].
 - Keys: none
 - Files: ~6 (frontend/src/print.css or the print pages' .css, frontend/angular.json, the print pages' .html, frontend/e2e/print.spec.ts)
-- See: docs/design/mockups/character-sheet-print.png, docs/design/mockups/monster-print.png
+- See: docs/design/mockups/character-sheet-print.html, docs/design/mockups/monster-print.png
 - Done when: printing a character and a monster to PDF gives one A4 page each, readable in greyscale; the print specs pass.

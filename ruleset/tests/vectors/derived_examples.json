@@ -167,7 +167,7 @@
     "name": "template: the derived.md example as a revenant (granted): END +2, STR +1, CHA -2, +10 HP and +10 SP innate, and Hardened Hide at rank 1 (+15 HP)",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:character_template/revenant", "how": "granted" }],
+    "templates": [{ "template": "core:template/revenant", "how": "granted" }],
     "expect": { "hp": 100, "mp": 34, "sp": 57, "ap": 4, "carry": 105, "initiative": 5, "toxicity_limit": 55 }
   },
   {
@@ -181,21 +181,49 @@
     "name": "template: one taken outside the rules applies the same; how only records it",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:character_template/revenant", "how": "outside_rules" }],
+    "templates": [{ "template": "core:template/revenant", "how": "outside_rules" }],
     "expect": { "hp": 100, "sp": 57 }
   },
   {
-    "name": "template: two templates in the undeath slot are refused",
+    "name": "template: two templates in the undeath family are refused",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:character_template/revenant", "how": "granted" }, { "template": "core:character_template/ghoul", "how": "outside_rules" }],
-    "expect": { "error": "revenant and ghoul share the undeath slot" }
+    "templates": [{ "template": "core:template/revenant", "how": "granted" }, { "template": "core:template/ghoul", "how": "outside_rules" }],
+    "expect": { "error": "revenant and ghoul share the undeath family" }
+  },
+  {
+    "name": "template: the same character as a lich: INT +3 and 20 MP more (58 + 20), the rest of the sheet as it was",
+    "function": "derived",
+    "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
+    "templates": [{ "template": "core:template/lich", "how": "granted" }],
+    "expect": { "hp": 59, "mp": 78, "sp": 37, "ap": 4, "carry": 95, "initiative": 5, "toxicity_limit": 45 }
+  },
+  {
+    "name": "template: the same character as a vampire: STR +2 (carry 115), AGI +2, 20 HP and 15 SP more",
+    "function": "derived",
+    "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
+    "templates": [{ "template": "core:template/vampire", "how": "granted" }],
+    "expect": { "hp": 79, "mp": 34, "sp": 52, "ap": 4, "carry": 115, "initiative": 5, "toxicity_limit": 45 }
+  },
+  {
+    "name": "template: a revenant and a lich share the undeath family: one is held",
+    "function": "derived",
+    "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
+    "templates": [{ "template": "core:template/revenant", "how": "granted" }, { "template": "core:template/lich", "how": "outside_rules" }],
+    "expect": { "error": "revenant and lich share the undeath family" }
+  },
+  {
+    "name": "template: a vampire and a lich share the undeath family too",
+    "function": "derived",
+    "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
+    "templates": [{ "template": "core:template/vampire", "how": "granted" }, { "template": "core:template/lich", "how": "granted" }],
+    "expect": { "error": "vampire and lich share the undeath family" }
   },
   {
     "name": "template: a template that is not defined is refused",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:character_template/nope", "how": "granted" }],
-    "expect": { "error": "core:character_template/nope is not a character template" }
+    "templates": [{ "template": "core:template/nope", "how": "granted" }],
+    "expect": { "error": "core:template/nope is not a character template" }
   }
 ]

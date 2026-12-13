@@ -1,0 +1,10 @@
+:host { display: inline-block; }
+.badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0.5rem; border: 1px solid var(--hue); border-radius: 999px; color: var(--hue); font: 600 0.75rem / 1.4 var(--font-body, inherit); }
+.dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--hue); }
+.value { font-variant-numeric: tabular-nums; }
+.badge.dimmed { --hue: var(--phase-dimmed); opacity: 0.7; }
+.badge[data-phase="wood"]:not(.dimmed) { --hue: var(--phase-wood); }
+.badge[data-phase="fire"]:not(.dimmed) { --hue: var(--phase-fire); }
+.badge[data-phase="earth"]:not(.dimmed) { --hue: var(--phase-earth); }
+.badge[data-phase="metal"]:not(.dimmed) { --hue: var(--phase-metal); }
+.badge[data-phase="water"]:not(.dimmed) { --hue: var(--phase-water); }

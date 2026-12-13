@@ -4,14 +4,14 @@ import { API, type ActionsInput } from '../api';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import table from '../../../../ruleset/data/actions/core.json';
 import { Attempt } from './attempt';
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, SelectField, TranslatePipe],
   selector: 'rw-ap-budget',
   styleUrl: './panel.css',
   templateUrl: './ap-budget.html',

@@ -43,6 +43,8 @@ For day-to-day work, the dev toolchain mounts your checkout (uv, plus docker or 
 
 See [tools/devops/README.md](tools/devops/README.md) for the shell, the agent container, and logs.
 
+To look at the traces, metrics, and logs of a local run, start `./scripts/observe.sh` and run `./scripts/app.sh --observe` ([observability.md](docs/backend/observability.md#local-stack)). Development only.
+
 ## How the data is organized
 
 - `ruleset/schemas/*.schema.json` — JSON Schema (draft-07) definitions.

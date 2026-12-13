@@ -1,6 +1,7 @@
 // The reusable components and the screens built from them (docs/backend/frontend.md#conventions):
 // each component binds its value as a signal, and each screen sends the API the same input as before.
 import { Component, signal, type Type } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API } from './api';
@@ -18,6 +19,7 @@ import { provideRouter } from '@angular/router';
 import { switchableTransport, type Transport } from './api';
 import { routes } from './app.routes';
 import { Resolution } from './resolution';
+import { RollTarget } from './ui/roll-target';
 import { MODULE_IDS, SettingsScreens } from './settings-screens';
 import { MENU, MenuGrid, pathOf } from './ui/menu-grid';
 import { ScreenHeader, escapeIsTaken, keyOf, parentPath } from './ui/screen-header';
@@ -236,8 +238,8 @@ describe('the screens', () => {
     fixture.detectChanges();
     const editor = fixture.componentInstance;
     await editor.load('fire_bolt');
-    editor.setEffect(0, 'effect', 'core:effect/no_such_effect');
-    editor.setEffect(0, 'magnitude', 10);
+    editor.setEffect(0, { ...editor.draft().effects[0], effect: 'core:effect/no_such_effect' });
+    editor.setEffect(0, { ...editor.draft().effects[0], magnitude: 10 });
     expect(editor.draft().effects).toEqual([{ effect: 'core:effect/no_such_effect', magnitude: 10, target: 'ranged' }]);
     expect(editor.draft().template).toBe(true);
     expect(editor.exportInput()).toEqual({ kind: 'spell', operation: 'check', spells: [editor.draft()], export: { shape: 'core' } });
@@ -358,7 +360,7 @@ describe('the menus of backend/contract/menu.json', () => {
   });
 
   it('show the tools page and GM tools, with Back in the screen header (FE_S08_12)', () => {
-    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Saved games']);
+    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spellbook', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Items', 'Saved games']);
     TestBed.resetTestingModule();
     expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Hazards, loot, and trade', 'Stances and support', 'Encounter tracker', 'Playthrough']);
   });
@@ -431,18 +433,20 @@ describe('the settings screens', () => {
 });
 
 describe('skill resolution', () => {
-  it('sends the skill, its value, LCK, the modifier, and the roll to resolution', async () => {
+  it('sends the skill, its value, LCK, the modifier, and the roll to resolution through the roll target', async () => {
     const fixture = TestBed.createComponent(Resolution);
     fixture.detectChanges();
     fixture.componentInstance.bonus.set(10);
-    fixture.componentInstance.roll.set(33);
-    await fixture.componentInstance.resolve();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    sent.length = 0;
+    await fixture.debugElement.query(By.directive(RollTarget)).componentInstance.roll(33);
     expect(sent).toEqual([{ command: 'resolution', input: {
       actor: { skills: { lockpick: 40 }, attributes: { lck: 5 } }, skill: 'lockpick',
       modifiers: [{ target: 'lockpick', operation: 'add', value: 10, source: 'situation:gm' }], roll: 33,
     } }]);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('margin');
+    expect((fixture.nativeElement as HTMLElement).querySelector('[data-roll]')!.textContent).toContain('33');
   });
 });
 
@@ -619,7 +623,7 @@ describe('the encounter tracker (FE_S08_08)', () => {
     expect(monsterRef('skeleton')).toBe('core:monster/skeleton');
     expect(monsterRef('module:wuxing/monster/fox')).toBe('module:wuxing/monster/fox');
     expect(startInput([
-      { id: 'Ana', source: 'table', initiative: 12, agi: 6, lck: 5, surprise: true, hp: 0, sp: 0, mp: 0, rolls: [40] },
+      { id: 'Ana', source: 'table', initiative: 12, agi: 6, lck: 5, surprise: true, hp: 0, mp: 0, ap: 0, rolls: [40] },
     ])).toEqual({ operation: 'start', combatants: [{ id: 'Ana', initiative: 12, agi: 6, lck: 5, rolls: [40], surprise: true }] });
   });
 
@@ -632,6 +636,17 @@ describe('the encounter tracker (FE_S08_08)', () => {
       ['monster_sheet', { monster: { attributes: { agi: 4, lck: 3 }, skills: { blades: 30 }, level: 1 } }],
     ]);
     expect(page.combatants().map(({ id, initiative, agi, lck, hp }) => [id, initiative, agi, lck, hp])).toEqual([['Skeleton', 9, 4, 3, 30], ['Ana', 12, 5, 5, 0]]);
+  });
+
+  it('track hp, mp, and ap only: no stamina column, and no sp on a combatant (FE_S25_12)', async () => {
+    const { fixture, page, element } = await opened();
+    await page.addMonster('skeleton');
+    atTable(page, 'Ana', 12);
+    fixture.detectChanges();
+    expect(page.combatants().map(({ id, hp, mp, ap }) => [id, hp, mp, ap])).toEqual([['Skeleton', 30, 5, 3], ['Ana', 0, 0, 0]]);
+    expect(page.combatants().every((one) => !('sp' in one))).toBe(true);
+    expect(Array.from(element.querySelectorAll('th')).map((cell) => cell.textContent!.trim())).toEqual(expect.arrayContaining(['HP', 'MP', 'AP']));
+    expect(element.textContent).not.toContain('SP');
   });
 
   it('start the fight with a roll-off kept in the step, then end turns round to round', async () => {
@@ -754,7 +769,7 @@ describe('the screen header (FE_S08_12)', () => {
 describe('the bestiary (FE_S08_06)', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
   });
 
   async function opened() {
@@ -779,7 +794,14 @@ describe('the bestiary (FE_S08_06)', () => {
     expect(playersOf([{ monster: 'm', level: 'seen' }, { monster: 'm', level: 'known', player: 'ben' }, { monster: 'n', level: 'seen', player: 'ana' }])).toEqual(['ana', 'ben']);
   });
 
+  it('show no phase column or filter while the wuxing module is off (FE_S22_11)', async () => {
+    const { element } = await opened();
+    expect(element.querySelectorAll('tbody tr[data-monster]')[0].textContent).not.toContain('metal');
+    expect(element.textContent).not.toContain('phase');
+  });
+
   it('list every monster on open and show it in the GM view with each mark', async () => {
+    TestBed.inject(AppContext).toggleModule('wuxing'); // the phase column is the wuxing module's
     const { element } = await opened();
     expect(sent.map((call) => call.input)).toEqual([
       { operation: 'list', collection: 'monsters' },
@@ -841,5 +863,34 @@ describe('the bestiary (FE_S08_06)', () => {
     await page.open(page.entries()[1]);
     expect(sent).toEqual([]);
     expect(page.opened()!.sheet).toBeNull();
+  });
+});
+
+describe('the stat grid on the pages (FE_S25_09)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
+  });
+
+  it('shows the derived stats of the sheet as stat tiles, not as a key-value list', async () => {
+    const fixture = TestBed.createComponent(Sheet);
+    fixture.detectChanges();
+    await fixture.componentInstance.compute();
+    fixture.detectChanges();
+    const card = (fixture.nativeElement as HTMLElement).querySelector('rw-card')!.parentElement!;
+    const tiles = Array.from(card.querySelectorAll('rw-stat-grid rw-stat-tile .label')).map((label) => label.textContent!.trim());
+    expect(tiles).toEqual(expect.arrayContaining(['hp', 'mp', 'ap']));
+    expect(card.querySelector('rw-key-value-list')).toBeNull();
+  });
+
+  it("shows a monster's sheet numbers as stat tiles and its skills and maneuvers as a list", async () => {
+    const fixture = TestBed.createComponent(Bestiary);
+    await fixture.componentInstance.ready;
+    await fixture.componentInstance.open({ monster: 'core:monster/skeleton', label: 'Skeleton', description: '', size: 'medium', knowledge: 'known', shows: 'full' } as never);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(Array.from(element.querySelectorAll('rw-stat-grid rw-stat-tile .label')).map((label) => label.textContent!.trim())).toEqual(expect.arrayContaining(['hp', 'mp', 'ap', 'carry', 'initiative']));
+    expect(element.querySelector('rw-key-value-list')!.textContent).toContain('skills');
+    expect(element.querySelector('rw-key-value-list')!.textContent).not.toContain('initiative');
   });
 });

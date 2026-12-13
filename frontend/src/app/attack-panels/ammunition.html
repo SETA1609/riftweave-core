@@ -7,6 +7,6 @@
   <button type="button" class="btn btn-primary" (click)="recover()">{{ 'attack_panels.recover' | t }}</button>
   <rw-alert [message]="answer.error()" />
   @if (answer.result()?.recovered; as recovered) {
-    <rw-key-value-list [entries]="recovered" />
+    <rw-record [entries]="recovered" />
   }
 </rw-card>

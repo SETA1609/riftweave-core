@@ -1,6 +1,6 @@
 # Files
 
-Modified: 2026-11-29
+Modified: 2026-12-12
 
 Anything a person makes in one app can be exported as a file and imported into the other
 (APP-30). One envelope holds every kind, defined once in
@@ -20,6 +20,8 @@ Anything a person makes in one app can be exported as a file and imported into t
 | `character` | a stored actor (`common.json#/definitions/stored_actor`), with its sync fields in `character` | character creation; the [character list](#the-character-list) |
 | `session` | a session (`common.json#/definitions/session`), the save of APP-16 | a saved game |
 | `spell` | a spell row as `spells/core.json` holds it, which the `author` command accepts (APP-10) | spell creation (APP-22) |
+| `monster` | a monster row as `monsters/core.json` holds it, which `print` composes and checks ([print.md](print.md#custom-monsters-and-npcs), BE_S09_07) | a GM, by hand until the editor (BE_S20_03) |
+| `build` | a build row as `builds/core.json` holds it (`build.schema.json#/definitions/build`), which `build list` checks and `build apply` makes a character from with `custom` ([builds.md](builds.md), BE_S07_05) | a GM or a player, by hand until the build page (FE_S07_06) |
 
 The **settings** file keeps its own format, which already names its kind (`"riftweave":
 "settings"`, [settings.md](settings.md)); an import that finds it hands it to the settings
@@ -45,7 +47,7 @@ next command as it is. [A]
 ## In the CLI
 
 ```
-riftweave export <character|session|spell> [file]          the data from the file or stdin, in the envelope, on stdout
+riftweave export <character|session|spell|monster> [file]  the data from the file or stdin, in the envelope, on stdout
 riftweave import <file>                                       check it, then print {"kind", "data", "warnings"}
 riftweave import <file> --enable-modules                      enable the missing modules in the settings file, then import
 riftweave import <file> --accept-loss                         import without the missing modules
@@ -65,6 +67,9 @@ panel's session. Adding ` --accept-loss` to the path goes on past a missing modu
 
 [V 2026-11-18, `files.spec.ts` and the end-to-end specs, run in CI]
 
+The web app does not import a `monster` file yet; it refuses it as an unknown kind until the
+custom monster page (`FE_S09_08`). [A]
+
 ## Fixtures
 
 `ruleset/tests/fixtures/files/` holds a file of each kind, one that names the factions module,
@@ -81,6 +86,8 @@ character file per character, named `<id>.riftweave.json`; the frontend in Index
 (database `riftweave-characters`, store `characters`, keyed by `character.id`; FE_S07_04). The list shows each character's name, level, last change, and
 who made it, and opens, exports, imports, duplicates, and deletes them.
 
+The stored actor names the `race` and the `background` it was made with (BE_S25_14); creation and `build` write them, and a character made before has neither, so its summary leaves them out. A summary reads them from the actor, so a roster can show and filter on them.
+
 A character file carries its **sync fields** in `character`, beside `data`
 (`common.json#/definitions/character`):
 
@@ -96,6 +103,14 @@ A character file carries its **sync fields** in `character`, beside `data`
   importing side (`player` unless told `gm`). [A]
 - A duplicate is a new character: a new id, revision 1, the name plus " (copy)". Exporting
   changes nothing, so the revision stays.
+
+### Held templates
+
+A character file keeps its held templates in the stored actor's `templates`, each a ref
+`core:template/<key>` and how it came (`granted` or `outside_rules`). A file saved before
+GD_S20_13 holds them as `core:character_template/<key>`; it is read as the new ref and written as
+the new one, so an old file keeps working and is rewritten on its next save
+([templates.md](../core/templates.md#the-names)). [V 2026-12-12, `template_ref_test.go`]
 
 ### The portrait
 
@@ -116,7 +131,9 @@ the file between a GM and a player:
   revision; at the same revision, a different portrait is `diverged`, as a different name or
   actor is. A duplicate keeps it. [V 2026-11-29, `go test ./cmd/riftweave`]
 - Monsters have none in core: the ruleset ships no art, so a monster shows an icon for its
-  creature type (FE_S08_20).
+  creature type (FE_S22_08).
+- In the browser a player picks any image on the character's card; it is cropped to its centre
+  and scaled to 256×256 WebP before it is stored (`frontend/src/app/portrait.ts`, FE_S08_20).
 
 ### The sync rule
 
@@ -207,4 +224,53 @@ riftweave characters unselect                                clear it: {profile:
 `characters current` with no profile, and `select` with an id the list lacks, exit 2 with the
 reason. Over MCP the same are `profile_get`, `profile_select`, and `profile_clear`
 ([mcp.md](mcp.md#tools)).
+
+## The monster list
+
+A GM's own monsters (BE_S20_03), one written row per key, in `monsters/` beside the settings
+file. A row is a monster as `monsters/core.json` writes one: a `key`, a `base` (a creature type or
+a core monster), and `overrides` ([actor-sheet.md](../core/actor-sheet.md#a-custom-monster)).
+
+- **Checked before it is kept:** the core composes the row through its base and templates and
+  checks it as `print` and `bestiary` do (`core.CustomMonster`): every reference, the schema, the
+  maximum level, and the skill cap. A row with problems is refused with all of them and nothing is
+  saved. No player limit applies: no point-buy, no attribute cap, perks at any rank.
+- **Every save shows the stat block:** the row as written, `composed`, and `sheet`, the
+  `monster_sheet` result with evasion and each attack's skill read, as the printed block shows them.
+- **Starting one:** from a creature type (a blank humanoid by default) or a core monster, with
+  its label from the key; one from a core monster starts at that monster's level.
+- **Files:** a monster exports as a `monster` file (the envelope above) and imports on another
+  device; a file that names a module this device does not load is refused. [A] A balance note for
+  a monster outside its role's band waits for `GD_S20_11_monster-balance-guideline`.
+
+```
+riftweave monster new <key> [--from core:creature_type/<key> | core:monster/<key> | custom:monster/<key>]
+                    [--template slot=key,slot=key] [--override '{"field": value}']
+riftweave monster options <from>       the open slots with their templates, the filled slots, and the fields an override may change
+riftweave monster edit [file]          a row from the file or stdin, checked and saved: {monster, composed, sheet}
+riftweave monster show <key>           the saved row checked again
+riftweave monster list                 [{key, label, level, role}], or a key's problem
+riftweave monster export <key> [file]  the monster file
+riftweave monster import <file>        save the file's monster
+```
+
+A refused row exits 1 with `{error, problems}` on stderr. Over MCP the same are `monster_new`,
+`monster_options`, `monster_save`, `monster_list`, `monster_export`, and `monster_import`
+([mcp.md](mcp.md#tools)).
+
+**Templates, a base, and overrides** (BE_S20_12): a monster is composed as a base, then its templates, then its own
+overrides ([composition.md](../core/composition.md)), and a new one chooses each.
+
+- **Templates** are written `slot=key` (`element=fire`, `power=elder`), one per slot; a core
+  `core:template/<key>` ref names a key too. A template that does not fit its slot, two in one slot, and a slot the
+  base already fills are refused. They are saved as the row's `templates`, and the overrides land last.
+- **A custom monster is a base:** `--from custom:monster/<key>` starts from a saved one, with its
+  templates and overrides, and its level (a derived monster states its own). The base must be saved; a
+  monster that is its own base, however far round, is refused with the chain. A file that names a custom base
+  imports only where that base is saved.
+- **Where a field came from:** every save answers `sources`, each field of the composed row as
+  `overridden` (the row's overrides), `templated` (a template, its base's too), or `inherited`.
+- **Options:** `monster options <from>` is the answer an editor picks from: `slots` (open slots, each with
+  the templates that fit: key, label, slot), `filled` (the slots the base fills, with their template), and
+  `overrides` (the fields an override may change). [V 2026-12-12, `monsters_test.go`, `mcp_test.go`]
 

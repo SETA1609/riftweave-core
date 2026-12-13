@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/action_menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * What an actor can do on its turn and what each costs: every action, attack, maneuver, stance, spell, and order it holds, with its AP, stamina, and mana, and why one is not available now.
+         * @description The rules are in docs/core/actions.md.
+         */
+        post: operations["action_menu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/actions": {
         parameters: {
             query?: never;
@@ -89,6 +109,26 @@ export interface paths {
          * @description The rules are in docs/core/combat.md.
          */
         post: operations["ammunition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/commands/arena": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Playtest a fight one turn at a time: pick menu entries, end the turn, and read every turn's AP in a ledger. Every roll comes from the seed, so a run replays.
+         * @description The rules are in docs/backend/sessions.md.
+         */
+        post: operations["arena"];
         delete?: never;
         options?: never;
         head?: never;
@@ -155,6 +195,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/build": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suggested builds: list them (core, enabled modules, and builds from files) with their problems, and make a character from one at a level, replaying its level-ups through the progression rules.
+         * @description The rules are in docs/backend/builds.md.
+         */
+        post: operations["build"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/casting": {
         parameters: {
             query?: never;
@@ -189,6 +249,26 @@ export interface paths {
          * @description The rules are in docs/backend/api.md.
          */
         post: operations["catalog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/commands/character_template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take on or remove a character template on a character: the GM grants one, a player takes one only outside the rules, and one per family always holds.
+         * @description The rules are in docs/core/templates.md.
+         */
+        post: operations["character_template"];
         delete?: never;
         options?: never;
         head?: never;
@@ -485,7 +565,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * A printable page from the data: a character sheet, a spell card, a monster stat block, or a condition card.
+         * A printable page from the data: a character sheet, spell cards, a monster stat block, NPC blocks, or a condition card.
          * @description The rules are in docs/backend/print.md.
          */
         post: operations["print"];
@@ -505,7 +585,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, and checking a creation point-buy.
+         * XP and level, a level-up pool, spending points on a skill or a skill group, reading a skill off a sheet, taking a perk, listing what a level-up can take, listing a character's perks, and checking a creation point-buy.
          * @description The rules are in docs/core/progression.md.
          */
         post: operations["progression"];
@@ -565,7 +645,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Start, advance, or replay a run: a stored actor and a log of commands.
+         * Start, advance, replay, or read a run: a stored actor and a log of commands, and the log read as entries a person reads.
          * @description The rules are in docs/backend/sessions.md.
          */
         post: operations["session"];
@@ -605,7 +685,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, or research one effect.
+         * Spell knowledge: check a crafted spell against the effects the caster knows, learn a spell's craftable effects, research one effect, or list the caster's spells with what each costs them.
          * @description The rules are in docs/core/casting.md.
          */
         post: operations["spellcraft"];
@@ -756,6 +836,92 @@ export interface components {
             };
             level?: number;
             skills?: components["schemas"]["skills"];
+            /** @description The weapon in hand, for a perk that needs one (take_perk, GD_S17_07): its skill and properties. */
+            weapon?: {
+                properties: string[];
+                skill: string;
+            };
+        };
+        /** @description One turn's AP (BE_S08_32): what the actor had, every action with its cost, what was left, and the verdict. */
+        ap_ledger_turn: {
+            actions: {
+                ap: number;
+                entry: string;
+            }[];
+            ap_end: number;
+            ap_start: number;
+            id: string;
+            round: number;
+            /**
+             * @description spent: no AP left, or no entry costing AP can be taken; held: AP left that the rules hold (S19); passed: an affordable entry was left and the turn ended with pass: true; unspent: an affordable entry was left (the arena refuses that end, so a stored ledger holds none).
+             * @enum {string}
+             */
+            verdict: "spent" | "held" | "passed" | "unspent";
+        };
+        /** @description A fight in the arena (BE_S08_32, docs/backend/sessions.md#the-arena): the seed and its draw count, the encounter, each fighter, the turn open now, the ledger, and the winner once there is one. */
+        arena: {
+            combatants: {
+                ap: number;
+                attacker: Record<string, never>;
+                /** @enum {string} */
+                control: "manual" | "auto";
+                damage: Record<string, never>;
+                defender: Record<string, never>;
+                dice: string;
+                hp: number;
+                hp_max: number;
+                id: string;
+                menu: Record<string, never>;
+                /** @enum {string} */
+                side: "party" | "foes";
+            }[];
+            /** @description The rolls drawn so far; the next is draw draws + 1. */
+            draws: number;
+            encounter: components["schemas"]["encounter"];
+            ledger: components["schemas"]["ap_ledger_turn"][];
+            seed: number;
+            /** @description The turn open now: its actor, the AP it began with, the AP left, and the actions taken. */
+            turn: {
+                actions: {
+                    ap: number;
+                    entry: string;
+                }[];
+                ap: number;
+                ap_start: number;
+                id: string;
+            };
+            /**
+             * @description Absent while the fight runs; draw after 50 rounds.
+             * @enum {string}
+             */
+            winner?: "party" | "foes" | "draw";
+        };
+        /** @description One fighter in the arena (BE_S08_32): who it is, its side, how its turn is played, and the numbers the menu, the attacks, and the defence read. */
+        arena_combatant: {
+            agi: number;
+            /** @description The AP pool each turn starts with (docs/core/actions.md#pool). */
+            ap: number;
+            /** @description The attack_sequence attacker. */
+            attacker: Record<string, never>;
+            /**
+             * @description manual: the driver picks every entry; auto: the arena takes the first attack its AP covers until none is left. Default manual.
+             * @enum {string}
+             */
+            control?: "manual" | "auto";
+            /** @description The attack_sequence damage: type and ability. */
+            damage: Record<string, never>;
+            /** @description The combat defender this fighter is when it is a foe of a strike: evasion_skill, armor_dr, and the rest, without hp. */
+            defender: Record<string, never>;
+            /** @description The damage roll, NdS; each die is a draw. */
+            dice: string;
+            hp: number;
+            id: string;
+            initiative: number;
+            lck: number;
+            /** @description The action_menu input without ap and turn_start: actor, loadout, and optional stamina, mana, summons, modifiers. */
+            menu: Record<string, never>;
+            /** @enum {string} */
+            side: "party" | "foes";
         };
         /** @description Attribute values by ability key; a missing attribute reads as 0. */
         attributes: {
@@ -786,6 +952,8 @@ export interface components {
             /** @description Raised by one on every change. */
             revision: number;
         };
+        /** @enum {unknown} */
+        condition_duration: "turns" | "uses" | "while_equipped" | "while_applied" | "permanent";
         cost: {
             quantity: number;
             /** @enum {string} */
@@ -825,6 +993,13 @@ export interface components {
         error: {
             error: string;
         };
+        /** @description What each held condition lasts: its duration type and, for turns and uses, the count left. A condition with none recorded is permanent (docs/core/rest.md#how-long-a-condition-lasts). */
+        held_conditions: {
+            [key: string]: {
+                count?: number;
+                duration: components["schemas"]["condition_duration"];
+            };
+        };
         /** @description A character template the actor holds (GD_S20_05, docs/core/templates.md), and how it came: granted by the GM's story or event, or taken outside the rules. */
         held_template: {
             /** @enum {string} */
@@ -852,6 +1027,32 @@ export interface components {
             /** @description The player the mark is for; absent, the whole table. */
             player?: string;
         };
+        /** @description One step of a session's log as a person reads it (BE_S30_01, docs/backend/sessions.md#the-game-log). It is read from the step and its result, so it adds no state. */
+        log_entry: {
+            /** @description Who acted: actor (the session's own actor), opponent (the other side of a combat step played as defender), gm (an encounter's start), or the combatant id whose encounter turn ended. */
+            actor: string;
+            command: components["schemas"]["key"];
+            kind: components["schemas"]["log_kind"];
+            /** @description The locale key of the entry's words: log.<kind>.<outcome>, or log.step. */
+            message: string;
+            /** @description The step's outcome: combat's and casting's own, success or failure for a check, start or end for a turn. */
+            outcome?: string;
+            /** @description The d100 rolled, when the step had one. */
+            roll?: number;
+            /** @description The step's index in the session's log. */
+            step: number;
+            /** @description The number the roll had to meet, when the result names it. */
+            target?: number;
+            /** @description The numbers and names the words fill in. */
+            values: {
+                [key: string]: string | number | boolean;
+            };
+        };
+        /**
+         * @description What a log entry tells (docs/backend/sessions.md#the-game-log): an attack (combat), a skill check (resolution), a cast (casting), an encounter turn (encounter), or any other step.
+         * @enum {string}
+         */
+        log_kind: "attack" | "check" | "cast" | "turn" | "step";
         modifiers: components["schemas"]["ruleset_modifier"][];
         /** @description One character in a session's party: its sync fields as loaded, the actor as loaded, and the actor now. */
         party_member: {
@@ -1057,9 +1258,18 @@ export interface components {
         ruleset_summonBonusRef: string;
         /** @description A reference to a summon group in summons/core.json (docs/modules/magic.md#summon-groups). */
         ruleset_summonRef: string;
+        /** @description A reference to a weapon family in weapon_families/core.json (docs/modules/weapons.md#weapon-families). */
+        ruleset_weaponFamilyRef: string;
+        /**
+         * @description A property of a weapon (the weapon `properties` in equipment): the one list that the weapon rows, a perk's held-weapon prerequisite, and a maneuver's weapon filter all draw from. scatter is a cone (docs/core/combat.md#scatter-weapons).
+         * @enum {string}
+         */
+        ruleset_weaponProperty: "ammunition" | "finesse" | "heavy" | "light" | "loading" | "scatter" | "thrown" | "two_handed" | "versatile";
         /** @description One run: a starting actor, a log of commands, and the current snapshot (docs/core/state.md). */
         session: {
             actor: components["schemas"]["stored_actor"];
+            /** @description The playtest fight (BE_S08_32): arena steps change it, and a replay rebuilds it from the log. */
+            arena?: components["schemas"]["arena"];
             /** @description What the players know of each monster (BE_S08_05, docs/backend/bestiary.md): bestiary reveal steps change it, and a replay rebuilds it from the log. */
             bestiary?: {
                 knowledge: components["schemas"]["knowledge_mark"][];
@@ -1097,6 +1307,8 @@ export interface components {
         /** @description What a session stores for its actor (docs/core/state.md#the-stored-actor). Maximum pools and derived stats are computed, not stored. */
         stored_actor: {
             attributes: components["schemas"]["attributes"];
+            /** @description The key of the suggested build the character was made from (BE_S07_05, docs/backend/builds.md), only to show its perk first at a level-up; left out when none. */
+            build_key?: components["schemas"]["key"];
             /** @description Coins, in copper. */
             coins?: number;
             conditions: {
@@ -1215,6 +1427,128 @@ export interface operations {
                         name: string;
                         summary: string;
                     }[];
+                };
+            };
+        };
+    };
+    action_menu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    actor: {
+                        attributes?: components["schemas"]["attributes"];
+                        /** @description Flags from conditions (prone lets the actor stand up). */
+                        flags?: components["schemas"]["key"][];
+                        /** @description The actor's perks: a ref held at rank 1, or { perk, rank }. Their modifiers change costs; their unlocks give maneuvers and stances; a command block gives the order; a grant of can_circle_cut gives the circle cut. */
+                        perks?: (components["schemas"]["ruleset_featureRef"] | {
+                            perk: components["schemas"]["ruleset_featureRef"];
+                            rank?: number;
+                        })[];
+                        /** @description The known spells, as core:spell refs. */
+                        spells?: components["schemas"]["ref"][];
+                    };
+                    /** @description The AP left this turn. */
+                    ap: number;
+                    /** @description What the hands hold; the row of attack_sequences/core.json that covers it prices the attacks. */
+                    loadout: {
+                        /** @description A main hand of schema.json's mainHand; one no attack_sequences row covers is a rule error. */
+                        main: string;
+                        main_skill?: components["schemas"]["ruleset_skillRef"];
+                        /** @description An off hand of schema.json's offHand. */
+                        off: string;
+                        off_skill?: components["schemas"]["ruleset_skillRef"];
+                        /** @description The main-hand weapon's properties, which a maneuver may need. */
+                        weapon_properties?: components["schemas"]["key"][];
+                    };
+                    /** @description The mana left; without it no spell is out for mana. */
+                    mana?: number;
+                    /** @description Modifiers on top of the perks' own; an add on an entry's key changes its AP, never below 0. */
+                    modifiers?: components["schemas"]["modifiers"];
+                    /** @description The stamina left; without it no entry is out for stamina. */
+                    stamina?: number;
+                    /** @description The active summons; an order needs one. Default 0. */
+                    summons?: number;
+                    /** @description The actor's own turn has just started: a stance costs stances.rules.turn_start_ap, else mid_turn_ap. */
+                    turn_start?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        end_turn: {
+                            /** @description The evasion that held AP gives until the next turn: held times pool.guard_per_ap. */
+                            guard: number;
+                            /** @description The AP held if the turn ends now. */
+                            held: number;
+                        };
+                        /** @description Every entry the actor holds, by kind (action, attack, maneuver, stance, spell, order), then actions/core.json order, then key. */
+                        entries: {
+                            ap: number;
+                            /** @description A maneuver's attack modifier. */
+                            attack?: number;
+                            available: boolean;
+                            key: string;
+                            /** @enum {string} */
+                            kind: "action" | "attack" | "maneuver" | "stance" | "spell" | "order";
+                            /** @description A spell's mana from its effects. */
+                            mana?: number;
+                            /** @description The AP times stamina_per_ap: the same entry in real time. */
+                            stamina: number;
+                            /**
+                             * @description Why the entry cannot be taken now: the first that applies, in this order. Only when available is false.
+                             * @enum {string}
+                             */
+                            why?: "loadout" | "condition" | "no_summon" | "ap" | "mana" | "stamina";
+                        }[];
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
                 };
             };
         };
@@ -1384,6 +1718,96 @@ export interface operations {
             };
         };
     };
+    arena: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description With act and turn_end: the fight; a session step fills it from the session. */
+                    arena?: components["schemas"]["arena"];
+                    /** @description With start: every fighter, both sides; initiatives must not tie. */
+                    combatants?: components["schemas"]["arena_combatant"][];
+                    /** @description With act: the menu entry to take. The arena resolves the attack entries (attack, jab, full_attack, circle_cut). */
+                    entry?: string;
+                    /** @enum {string} */
+                    operation: "start" | "act" | "turn_end";
+                    /** @description With turn_end: end the turn with an affordable entry left; recorded as passed. Default false. */
+                    pass?: boolean;
+                    /** @description With start: the seed every roll is drawn from. */
+                    seed?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description With act: what the entry did. */
+                        action?: {
+                            /** @description The AP it spent. */
+                            ap: number;
+                            entry: string;
+                            /** @description The HP the foes lost. */
+                            lost: number;
+                            /** @description attack_sequence's strikes. */
+                            strikes: Record<string, never>[];
+                        };
+                        arena: components["schemas"]["arena"];
+                        /** @description Whose turn it is and the AP they have left. Absent once the fight is over. */
+                        current?: {
+                            ap: number;
+                            id: string;
+                        };
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
     attack_sequence: {
         parameters: {
             query?: never;
@@ -1460,6 +1884,11 @@ export interface operations {
                         ability?: components["schemas"]["ruleset_ability"];
                         type: components["schemas"]["key"];
                     };
+                    /**
+                     * @description With a maneuver that names a range band (Arrow Storm, long): the band the attack is made at; any other band is refused (docs/core/actions.md#ranged-maneuvers).
+                     * @enum {string}
+                     */
+                    range_band?: "normal" | "long";
                     /** @description With opportunity: the reactions the attacker already used since its last turn. Default 0. */
                     reactions_used?: number;
                     /** @description One attack roll and one damage roll per strike made, in order; a lost strike takes none. */
@@ -1553,6 +1982,10 @@ export interface operations {
                             /** @description The weapon effects that landed, as combat's; listed only when the strike's hand has weapon effects. */
                             weapon_effects?: Record<string, never>[];
                         }[];
+                        /** @description A maneuver's area (Arrow Storm): the zone its strikes fell on, left out otherwise. */
+                        zone?: {
+                            radius: number;
+                        };
                     };
                 };
             };
@@ -1734,6 +2167,8 @@ export interface operations {
                         modifiers?: components["schemas"]["modifiers"];
                         roll: components["schemas"]["d100"];
                     };
+                    /** @description The GM's own monster rows, composed and checked first (BE_S09_07); each is custom:monster/<key>, listed after the monsters of a view. */
+                    custom?: Record<string, never>[];
                     /** @description The marks so far; a session fills them from its own. */
                     knowledge?: components["schemas"]["knowledge_mark"][];
                     /**
@@ -1797,6 +2232,117 @@ export interface operations {
                          * @enum {string}
                          */
                         level?: "unknown" | "seen" | "known";
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    build: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description With apply: the key of a build in the data (core or an enabled module). */
+                    build?: components["schemas"]["key"];
+                    /** @description With list: builds from files, listed after the data's, each with its problems. With apply: exactly one, applied in place of build, and refused when it has a problem. */
+                    custom?: Record<string, never>[];
+                    /** @description With apply: the player's choices, as creation takes them: name, sex, race, background, and the starting perks; tag_skills are added after the build's suggested_tag_skills (a human tags 4). The build's attributes and creation perks replace the draft's points and creation_perks. */
+                    draft?: components["schemas"]["creation_draft"];
+                    /** @description With apply: the level to reach, from progression start_level (the default) to max_level. */
+                    level?: number;
+                    /** @enum {string} */
+                    operation: "list" | "apply";
+                    /**
+                     * @description With list: only the builds of this path.
+                     * @enum {string}
+                     */
+                    path?: "melee" | "magic" | "ranged" | "hybrid";
+                    /** @description With apply: the rolls of each level, the first entry for level 1. A missing entry or field rolls 0, the lowest, as the builds are checked. Level 1 reads only luck_roll. */
+                    rolls?: {
+                        hp_roll?: number;
+                        luck_roll?: number;
+                        mp_roll?: number;
+                        sp_roll?: number;
+                    }[];
+                    /** @description With list: only the builds of this sub-path. */
+                    sub_path?: components["schemas"]["key"];
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description With apply: the character at the level reached, with build_key. */
+                        actor?: components["schemas"]["stored_actor"];
+                        /** @description With list: the data's builds in data order (core, then each module), then the custom ones in the order given. */
+                        builds?: {
+                            /** @description The build row as the data or the file holds it; the data of a build file. */
+                            build: Record<string, never>;
+                            /** @description core, the id of the module that adds it, or custom. */
+                            from: string;
+                            /** @description A core build's page and anchor under docs/modules/builds/; left out for any other. */
+                            page?: string;
+                            /** @description Empty for a legal build. Else the creation steps a draft of it fails, at level 1, or the first level it cannot reach at the lowest rolls with no race and no background. */
+                            problems: {
+                                level: number;
+                                message: string;
+                            }[];
+                        }[];
+                        /** @description With apply: the character's name. */
+                        name?: string;
+                        /** @description With apply: null when the level asked for was reached; else the level that could not be reached and why. The actor is then at the level before it. */
+                        stopped?: null | {
+                            level: number;
+                            message: string;
+                        };
+                        /** @description With apply: the skill points the priorities left unspent at the level reached. */
+                        unspent_points?: number;
                     };
                 };
             };
@@ -2026,7 +2572,7 @@ export interface operations {
                      * @description With list and get: the collection.
                      * @enum {string}
                      */
-                    collection?: "weapons" | "armor" | "accessories" | "consumables" | "gear" | "materials" | "gems" | "monsters" | "spells" | "features" | "races" | "backgrounds" | "skills" | "conditions" | "effects";
+                    collection?: "weapons" | "armor" | "accessories" | "consumables" | "gear" | "materials" | "gems" | "crafted_items" | "monsters" | "spells" | "features" | "races" | "backgrounds" | "skills" | "conditions" | "effects";
                     /** @description With list: a row matches every filter. */
                     filters?: {
                         /** @description The field's value, or an item of a list field. */
@@ -2127,6 +2673,83 @@ export interface operations {
             };
         };
     };
+    character_template: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Who takes it on: the GM grants one through a story or a game event; a player cannot by the rules. Needed for take.
+                     * @enum {string}
+                     */
+                    by?: "gm" | "player";
+                    /** @enum {string} */
+                    operation: "take" | "remove";
+                    /** @description Take it anyway, as the app's checkbox for a supposed character: held as outside_rules. It lifts only the grant rule; one per family still holds. */
+                    outside_rules?: boolean;
+                    /** @description The template to take on or remove. */
+                    template: string;
+                    /** @description The templates held before; a session fills them from its actor. Default none. */
+                    templates?: components["schemas"]["held_template"][];
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description The templates held after, in the order taken; a session writes them to its actor. */
+                        templates: components["schemas"]["held_template"][];
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
     combat: {
         parameters: {
             query?: never;
@@ -2158,6 +2781,8 @@ export interface operations {
                         weapon_effects?: Record<string, never>[];
                         /** @description The carried weapon's properties, which a maneuver may need. */
                         weapon_properties?: string[];
+                        /** @description The carried weapon's skill key (crossbows), which with weapon_properties names its weapon family; Windlass Draw steps the die of a heavy crossbow only (docs/modules/weapons.md#crossbow-and-thrown-lines-gd_s17_09). */
+                        weapon_skill?: components["schemas"]["key"];
                     };
                     /** @description With a bursting round: this defender is caught in the burst, not the shot's target. An area roll; distance over the round's burst_radius is outside; crit is the shot's, and doubles the burst's damage. */
                     burst?: {
@@ -2170,6 +2795,10 @@ export interface operations {
                     burst_distance?: number;
                     /** @description A called_shots key in ruleset/data/combat/situations.json. */
                     called_shot?: components["schemas"]["key"];
+                    /** @description With a scatter weapon and the tight_choke flag: a single target at +1 damage die, no cone (delivery single). */
+                    choke?: boolean;
+                    /** @description With a scatter weapon: units from the shooter along the cone to this defender; over the cone's length (scatter_cone plus the attacker's scatter_cone_length modifiers) the outcome is outside. Default 0 (docs/core/combat.md#scatter-weapons). */
+                    cone_distance?: number;
                     damage: {
                         /** @description The attacker attribute whose modifier adds to the roll. */
                         ability?: components["schemas"]["ruleset_ability"];
@@ -2249,10 +2878,16 @@ export interface operations {
                         /** @description The block stance's band, under the evasion band: a margin in it is blocked. */
                         block_rate: number;
                         blocked: boolean;
+                        /** @description A scatter shot: the cone's length in units. */
+                        cone?: number;
                         /** @description A riposte: the defender may make one attack at no AP cost. */
                         counter?: boolean;
                         crit: boolean;
                         damage: number;
+                        /** @description A choked scatter shot: damage dice added to the weapon's, rolled by the caller. */
+                        dice_bonus?: number;
+                        /** @description Windlass Draw: steps the damage die goes up the dice ladder (combat/dice_ladder.json), for a heavy crossbow; the caller rolls the stepped die. Left out otherwise. */
+                        dice_step?: number;
                         /** @description With a maneuver, a rider, a grenade, or a round with effects: its applied effects on a hit, empty on a miss or an evade. With a save, they land only when the defender fails it. */
                         effects?: Record<string, never>[];
                         evaded: boolean;
@@ -2439,10 +3074,15 @@ export interface operations {
                         [key: string]: number;
                     };
                     events: ({
+                        /** @description Turns or uses, required for turns and uses and refused for the other durations. */
+                        count?: number;
+                        /** @description How long the condition lasts; permanent when left out. */
+                        duration?: components["schemas"]["condition_duration"];
                         effect: components["schemas"]["ref"];
                     } | {
                         remove: components["schemas"]["ref"];
                     })[];
+                    held?: components["schemas"]["held_conditions"];
                     modifiers?: components["schemas"]["modifiers"];
                 };
             };
@@ -2459,6 +3099,7 @@ export interface operations {
                             [key: string]: number;
                         };
                         flags: string[];
+                        held: components["schemas"]["held_conditions"];
                         values: {
                             [key: string]: number;
                         };
@@ -3551,8 +4192,10 @@ export interface operations {
                     actor?: components["schemas"]["stored_actor"];
                     /** @description With condition: a key in conditions/core.json. */
                     condition?: components["schemas"]["key"];
+                    /** @description With monster, instead of monster: a row as a GM writes it (monsters/core.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems. */
+                    custom?: Record<string, never>;
                     /** @enum {string} */
-                    kind: "sheet" | "spell" | "monster" | "condition";
+                    kind: "sheet" | "spell" | "spells" | "monster" | "npc" | "condition";
                     /** @description With monster: the name printed at the top. */
                     label?: string;
                     /** @description With monster: a composed monster row, as monster_sheet takes it, with its attacks and resistances. */
@@ -3572,6 +4215,11 @@ export interface operations {
                         }[];
                         attributes?: components["schemas"]["attributes"];
                         level?: number;
+                        maneuvers?: string[];
+                        perks?: {
+                            perk: string;
+                            rank?: number;
+                        }[];
                         resist?: {
                             [key: string]: number;
                         };
@@ -3583,8 +4231,19 @@ export interface operations {
                         size?: string;
                         skills?: components["schemas"]["skills"];
                     };
-                    /** @description With spell: a key in spells/core.json. */
-                    spell?: components["schemas"]["key"];
+                    /** @description With npc: the characters to print as short stat blocks. */
+                    npcs?: {
+                        actor: components["schemas"]["stored_actor"];
+                        label?: string;
+                    }[];
+                    /** @description With spell: a key in spells/core.json, or a spell row, which is checked as author checks it and refused with its problems. */
+                    spell?: components["schemas"]["key"] | {
+                        [key: string]: unknown;
+                    };
+                    /** @description With spells: keys and rows, printed as one sheet of cards, nine to a page. */
+                    spells?: (components["schemas"]["key"] | {
+                        [key: string]: unknown;
+                    })[];
                     /**
                      * @description With sheet: current (the default) prints the resources left, the conditions, and the held modifiers; fresh prints full HP, mana, and stamina, with no condition or held modifier (BE_S09_03).
                      * @enum {string}
@@ -3666,23 +4325,28 @@ export interface operations {
                     hp_roll?: number;
                     /** @description With spend: the skill bought. The command does not read it; a session fills `skill` and `tagged` from this skill and adds the ranks to it (docs/backend/sessions.md). */
                     key?: components["schemas"]["key"];
+                    /** @description With options: the perks to check, in this order; every perk in data order when left out. */
+                    keys?: components["schemas"]["key"][];
                     level?: number;
                     luck_roll?: number;
                     mp_roll?: number;
                     /** @enum {string} */
-                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy";
+                    operation: "xp" | "level" | "level_up" | "spend" | "read_skill" | "take_perk" | "point_buy" | "options" | "list_perks";
                     /** @description With take_perk: the perk to take, a key in features/core.json. */
                     perk?: components["schemas"]["key"];
-                    /** @description With take_perk: the perks held, key to rank. */
+                    /** @description With take_perk and options: the character's perks, key to rank. With list_perks: the perks, creation perks, and race traits to list, key to rank, as the stored actor keeps them. */
                     perks?: {
                         [key: string]: number;
                     };
+                    /** @description With spend: the points to spend. With options: the unspent skill points, answered back. */
                     points?: number;
                     /** @description With read_skill: the skill key to read. */
                     read?: string;
                     skill?: number;
                     sp_roll?: number;
                     tagged?: boolean;
+                    /** @description With options: the actor's tag skills, answered back. */
+                    tags?: components["schemas"]["key"][];
                     xp?: number;
                 };
             };
@@ -3703,20 +4367,65 @@ export interface operations {
                         /** @description With spend: the points not spent. With point_buy: creation.attribute_points minus spent. */
                         left?: number;
                         level?: number;
+                        /** @description With options: each perk as take_perk words it (taken says whether the next rank is open; rank is the next rank when taken, else the rank held). */
+                        options?: {
+                            perk: string;
+                            rank: number;
+                            taken: boolean;
+                            /** @description With take_perk: each requirement that fails, empty when taken. */
+                            unmet: {
+                                /** @description A weapon requirement: the properties the weapon must carry. */
+                                allow_properties?: string[];
+                                /** @description A weapon requirement: the properties the weapon must not carry. */
+                                deny_properties?: string[];
+                                /** @description A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families). */
+                                family?: string;
+                                has?: number;
+                                /** @description The attribute or perk key; with not_excluded, the held perk that excludes this one. */
+                                key?: string;
+                                /** @description The skills of a skill requirement; one of them must reach min. */
+                                keys?: string[];
+                                /** @description A rank requirement: the perk's ranks. */
+                                max?: number;
+                                min?: number;
+                                /** @enum {string} */
+                                needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
+                                /** @description A weapon requirement: the skill key of the weapon the perk needs. */
+                                skill?: string;
+                            }[];
+                        }[];
                         /** @description With take_perk: the perk checked. */
                         perk?: string;
-                        perks?: number;
+                        perks?: number | {
+                            label: string;
+                            /** @description What the feature emits at the rank: an add at value x rank, a multiply of m at 1 + (m - 1) x rank, a rank_values target at that rank's value, a grant or a set once. */
+                            modifiers: Record<string, never>[];
+                            /** @description The feature's ref, core:feature/<key>. */
+                            perk: string;
+                            rank: number;
+                            /** @enum {string} */
+                            type: "perk" | "creation" | "racial_trait" | "universal";
+                        }[];
                         /** @description With take_perk: the new rank when taken, else the rank held (0 when not held). */
                         rank?: number;
                         ranks?: number;
                         /** @enum {string} */
                         read_from?: "sheet" | "group" | "start";
+                        /** @description With level_up: the points a level-up gives. With options: the unspent points, the points given. */
                         skill_points?: number;
                         /** @description With spend: the points spent. With point_buy: the attribute points spent above creation.attribute_start, less the points freed by attributes under it. */
                         spent?: number;
+                        /** @description With options: the tag skills given. */
+                        tag_skills?: string[];
                         taken?: boolean;
                         /** @description With take_perk: each requirement that fails, empty when taken. */
                         unmet?: {
+                            /** @description A weapon requirement: the properties the weapon must carry. */
+                            allow_properties?: string[];
+                            /** @description A weapon requirement: the properties the weapon must not carry. */
+                            deny_properties?: string[];
+                            /** @description A weapon requirement by family: the weapon family key the perk needs, in place of skill and the properties (docs/modules/weapons.md#weapon-families). */
+                            family?: string;
                             has?: number;
                             /** @description The attribute or perk key; with not_excluded, the held perk that excludes this one. */
                             key?: string;
@@ -3726,7 +4435,9 @@ export interface operations {
                             max?: number;
                             min?: number;
                             /** @enum {string} */
-                            needs: "rank" | "level" | "attribute" | "skill" | "perk" | "not_excluded";
+                            needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
+                            /** @description A weapon requirement: the skill key of the weapon the perk needs. */
+                            skill?: string;
                         }[];
                         value?: number;
                         xp_step?: number | null;
@@ -3853,6 +4564,7 @@ export interface operations {
             content: {
                 "application/json": {
                     actor: components["schemas"]["actor"];
+                    /** @description An override of `held`: a condition listed here lasts the duration given, whatever `held` says. */
                     conditions?: {
                         /** @enum {string} */
                         duration: "turns" | "uses" | "while_equipped" | "while_applied" | "permanent";
@@ -3865,6 +4577,7 @@ export interface operations {
                         stamina?: number;
                         toxicity?: number;
                     };
+                    held?: components["schemas"]["held_conditions"];
                     max?: {
                         stamina?: number;
                     };
@@ -3903,6 +4616,7 @@ export interface operations {
                     "application/json": {
                         ap: number;
                         conditions: components["schemas"]["key"][];
+                        held: components["schemas"]["held_conditions"];
                         hp: number;
                         mp: number;
                         /** @description A meal that is not food. */
@@ -3978,8 +4692,16 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    /** @description With log: keep only the entries that match every field given. */
+                    log_filter?: {
+                        /** @description Who acted, as an entry names it. */
+                        actor?: string;
+                        kind?: components["schemas"]["log_kind"];
+                        /** @description Only the last n entries, after the other filters. */
+                        last?: number;
+                    };
                     /** @enum {string} */
-                    operation: "start" | "step" | "replay";
+                    operation: "start" | "step" | "replay" | "log";
                     session?: components["schemas"]["session"];
                     start?: components["schemas"]["stored_actor"];
                     step?: components["schemas"]["session_step"];
@@ -3994,6 +4716,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
@@ -4134,6 +4858,8 @@ export interface operations {
                         /** @description The effect refs the caster knows. */
                         known: components["schemas"]["ref"][];
                         skills?: components["schemas"]["skills"];
+                        /** @description list: the spells the caster knows, by key (the stored actor's spells). */
+                        spells?: components["schemas"]["key"][];
                     };
                     /**
                      * @description research: the color to roll for an effect with none.
@@ -4144,7 +4870,7 @@ export interface operations {
                     effect?: components["schemas"]["ref"];
                     modifiers?: components["schemas"]["modifiers"];
                     /** @enum {string} */
-                    operation: "craft" | "learn" | "research";
+                    operation: "craft" | "learn" | "research" | "list";
                     roll?: components["schemas"]["d100"];
                     spell?: components["schemas"]["key"] | {
                         /** @enum {string} */
@@ -4183,6 +4909,15 @@ export interface operations {
                             reason: "channel" | "uncraftable" | "excluded_parameter" | "unknown" | "off_color";
                         }[];
                         skill_ok?: boolean;
+                        /** @description list: each of caster.spells in its order, with the AP and the mana a cast costs this caster (as casting computes them) and the cast threshold, the skill it needs at all. */
+                        spells?: {
+                            ap: number;
+                            cast_threshold: number;
+                            color: string;
+                            level: number;
+                            mana: number;
+                            spell: components["schemas"]["ref"];
+                        }[];
                         taught?: components["schemas"]["ref"][];
                         valid?: boolean;
                     };
@@ -4482,6 +5217,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
@@ -4550,6 +5287,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */
@@ -4619,6 +5358,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description With log: one entry per step, in the log's order, after the filter. */
+                        entries?: components["schemas"]["log_entry"][];
                         /** @description On replay: whether the rebuilt actor equals the saved one. */
                         matches?: boolean;
                         /** @description The step's command result. */

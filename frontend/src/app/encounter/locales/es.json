@@ -25,6 +25,6 @@
   "start_combat": "primer turno: la reserva parcial de PA",
   "end_turn": "Terminar turno",
   "hp": "HP",
-  "sp": "SP",
-  "mp": "MP"
+  "mp": "MP",
+  "ap": "PA"
 }

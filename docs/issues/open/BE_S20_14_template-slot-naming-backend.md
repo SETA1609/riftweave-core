@@ -1,0 +1,14 @@
+#### BE_S20_14_template-slot-naming-backend One name for templates in the core, the contract, and the MCP tools (backend)
+- Status: review
+- Priority: high
+- Needs: GD_S20_13_template-slot-naming
+- Modified: 2026-12-12
+- Do: Owner request, 2026-12-12: the backend half of `GD_S20_13_template-slot-naming`. The core, the contract, and the tools read and write `core:template/<key>`, and a character template's `family` rule replaces its old slot.
+  - **The core:** `derived` takes templates by the new ref and refuses two in one family; the monster composer and the casting summons read the new ref (`ruleset.TemplateDamage` is keyed by it); the Go literals check stays green.
+  - **The contract:** `templates` on the stored actor holds new refs; the held template keeps `how` (`granted` or `outside_rules`). `common.json`, `derived.json`, the generated diagram, and `openapi.d.ts` follow.
+  - **Files:** a character file that holds an old ref (`core:character_template/revenant`) is read as the new one on import and written as the new one, so saved characters keep working. [A]
+  - **The agent CLI and MCP:** the template tools take the new ref and still take a bare key of a nature template as a shorthand.
+- Keys: stored actor `templates` holding `core:template/<key>`; the old-ref read on import
+- Files: ~12 (backend/contract/common.json, derived.json, backend/internal/derived/derived.go, stored/stored.go, data/data.go, data/load.go, monster/compose.go, core/session.go, the MCP template tools and test, docs/backend/sessions.md, docs/decisions/BE_S20_14_template-slot-naming-backend.md, changes/BE_S20_14_template-slot-naming-backend.md)
+- See: docs/issues/open/GD_S20_13_template-slot-naming.md, docs/backend/files.md
+- Done when: every `derived` vector passes in Go with the new refs; a character file with an old ref imports and exports with the new one; the two-in-a-family refusal passes through every transport.

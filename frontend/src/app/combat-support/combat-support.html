@@ -1,6 +1,6 @@
 <ul class="blocks">
   @for (one of blocks(); track one.key) {
-    <li><button type="button" class="btn" [class.btn-primary]="shown() === one.key" [class.btn-outline]="shown() !== one.key" [attr.aria-pressed]="shown() === one.key" (click)="picked.set(one.key)">{{ 'combat_support.' + one.key | t }}</button></li>
+    <li><button type="button" class="btn" [class.btn-primary]="shown() === one.key" [class.btn-outline]="shown() !== one.key" [attr.aria-pressed]="shown() === one.key" (click)="picked.set(one.key)">{{ one.label | t }}</button></li>
   }
 </ul>
 <div class="pane">
@@ -9,6 +9,6 @@
     @case (block.Overwatch) { <rw-overwatch-block /> }
     @case (block.Summons) { <rw-summons-block /> }
     @case (block.Share) { <rw-share-block /> }
-    @case (block.Wuxing) { <rw-phase-block /> }
+    @case (block.Wuxing) { @defer { <rw-phase-block /> } }
   }
 </div>

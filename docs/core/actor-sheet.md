@@ -1,6 +1,6 @@
 # Actor sheet
 
-Modified: 2026-11-21
+Modified: 2026-12-10
 
 Players and monsters are one shape. Both are actors: attributes, a level, and skills, with
 derived stats computed by the same function ([derived.md](derived.md)). A monster row is the
@@ -12,7 +12,7 @@ stats   derived(attributes, level)         the same function a player uses
 hp      floor(derived hp before perks × monster_hp_multiplier[role]), at least 1, then the perks
 skill   the row's skills[key], when written
         else start = skill_start(associated_ability) = 5 + attribute * 2
-             a combat or magic skill: min(skill_cap, start + per_level * (level - 1))
+             a combat or magic skill: min(skill_cap, start + per_level * level)
              any other skill: start
 ```
 
@@ -35,15 +35,20 @@ skill   the row's skills[key], when written
   pool, so its unwritten fighting skills grow by level instead
   (`monster_skill_growth` in `progression/core.json`). A skill whose `category` is in its
   `categories` (`combat`, `magic`: the weapon skills, `evasion`, `block`, the armor skills, and
-  every `<color>_magic`) reads `start + per_level × (level − 1)`, capped at `skill_cap` (100),
+  every `<color>_magic`) reads `start + per_level × level`, capped at `skill_cap` (100),
   as a bought skill is. `per_level` is 17: an average actor's pool (INT 5, LCK 5:
   `5 + 5 × 2 + 2.5` on an average luck roll) spent on one tag skill at 1 point a rating, rounded
-  down, so a monster keeps pace with a player's main skill: within 15 points at every level from 1 to 30. [V 2026-11-14, `monster_sheet` vectors in Python and Go, `test_bestiary.py`] Other skills (stealth, social,
+  down, so a monster keeps pace with a player's main skill: within 15 points at every level from 1 to 30. A level counts one pool, the first one included: a level 1 player has spent the creation pool, so a level 1 monster has one `per_level` too, not the bare start (GD_S01_08; before, `level − 1` left a level 1 bandit at attack 11 and evasion 13 against tag skills of 27 to 38). [V 2026-12-10, `monster_sheet` vectors in Python and Go, `test_bestiary.py`] Other skills (stealth, social,
   knowledge, and the rest) stay at `start`: a monster does not train its lockpicking by
   fighting. A written skill is the author's value and does not grow. Before this rule a
   monster fought at `start` at every level, about 25 to 35, while a player's main skill
   reaches 100 by level 5 to 8; the M5-18 agent runs lost none of 240 fights
   ([M5-18](../decisions/M5-18.md)). [A]
+- **No trained skill.** A monster's skills are what its row writes; an unwritten combat or magic
+  skill reads `start + per_level × level` and nothing more, so a level 1 monster's main attack skill
+  keeps the start its level gives. A player's head start comes from the flat bonuses of its
+  background ([backgrounds.md](../modules/backgrounds.md#flat-bonuses)); a GM who wants a monster
+  better at its attack writes the skill. (GD_S01_15 replaced the trained skill of GD_S01_10.) [A]
 - **Perks.** A row's `perks` (M3-15) emit their modifiers at their rank, as a player's do
   ([progression.md](../modules/progression.md#perks-and-traits)), and the sheet applies them: each
   derived stat takes the modifiers on its key (HP after the role multiplier, so Hardened Hide's
@@ -87,8 +92,8 @@ written. [V 2026-11-21, `monster_sheet` vectors in Python and Go]
 **The custom monster check** (`custom_monster_problems` in `monster_reference.py`) returns every
 problem of a written row at once, as a list of sentences, the way `files.Check` reports a file:
 the schema, each unknown reference, two templates in one slot, the level, and a written skill
-over the cap. An empty list is a row `monster_sheet` computes. The Go check for the editor is
-BE_S20_03. [V 2026-11-21, `test_bestiary.py`]
+over the cap. An empty list is a row `monster_sheet` computes. The Go check is `backend/core/monster.go`
+(BE_S09_07). [V 2026-11-21, `test_bestiary.py`]
 
 **Balance is a note, not a refusal.** The balance report may read a custom monster outside its
 role's band; it shows that as a note. A GM's monster is the GM's call. [A]

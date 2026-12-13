@@ -1,0 +1,15 @@
+#### GD_S15_09_damage-type-triangle Damage-type triangle: the physical types beat and lose to each other
+- Status: todo
+- Priority: low
+- Needs: GD_S15_08_weapon-advantage-module, GD_S17_15_ammunition-holds-damage-type
+- Modified: 2026-12-09
+- Do: Owner decision, 2026-12-09: the weapon triangle (Fire Emblem's sword, axe, lance) is built on **damage type**, not on the weapon family or the skill. [Fire Emblem Wiki: the weapon triangle](https://fireemblemwiki.org/wiki/Weapon_Triangle).
+  - **A cycle table over the three physical damage types** (`category: physical` in `combat/damage_types.json`: slashing, piercing, bludgeoning), keyed `(attacker type, defender type)` with a multiplier, in the shape of the `wuxing.json` cycles. Elemental and energy types are outside it and neutral; the five phases already govern them.
+  - **Decide in the spec step:** (1) the **defender's side**: the defender's held weapon's type, the armor, or a creature trait, since monsters often hold no weapon; (2) how it sits with armor `resistances`, which already model type against type, so the triangle does not count one interaction twice; (3) who beats whom among the three types [U].
+  - **The attacker's type** is the round's for a ranged shot (GD_S17_15) and the weapon's for melee and thrown weapons.
+  - **GD_S15_08 overlaps:** it is a module keyed on the melee **skill** (blunt, blades, piercing). Decide whether this replaces it, or the module stays a skill-keyed example beside it; either way close the other in the decision file.
+  - **A consistency test:** every melee and thrown weapon's skill matches its `damage.type` (slashing to blades, bludgeoning to blunt, piercing to piercing, except as the data says), because a rule now reads the type. Ranged weapons are left out, as their type is the round's.
+- Keys: a triangle table keyed on `core:damage_type/<key>`, a rule for the defender's side
+- Files: ~12 (docs/core/combat.md, ruleset/schemas/, ruleset/data/combat/, ruleset/scripts/kernel_reference.py, ruleset/scripts/test_weapon_types.py, ruleset/tests/vectors/combat.json, docs/decisions/GD_S15_09_damage-type-triangle.md, changes/GD_S15_09_damage-type-triangle.md)
+- See: docs/issues/open/GD_S15_08_weapon-advantage-module.md, docs/modules/weapons.md, docs/modules/wuxing.md
+- Done when: vectors cover advantage, disadvantage, the same type, an elemental attack (neutral), and a ranged shot with an elemental round; the open questions above are answered in the decision file; the weapon-type test passes; the tests pass.

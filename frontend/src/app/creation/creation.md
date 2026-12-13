@@ -10,6 +10,7 @@ Modified: 2026-12-04
 - **Every change** runs `check`; an answer that arrives after a newer change is dropped.
 - **Choices** (`rw-choice-list`) come from `rules`, described by their `catalog` rows, each linking to its compendium entry. The limits are not enforced here: choosing too many is the core's message.
 - **Attributes** are `rw-point-stepper`s: + stops with no points left or at the maximum, − at the minimum, both numbers from `rules`. The number shown is the sheet's (`check.attributes`: points, race, and trait modifiers), the same as the side column; the limits read the base, start plus points.
+- **The side sheet** shows the attributes and the derived stats as `rw-stat-grid` tiles, the derived ones under their `abbr` names and without stamina (`sp`, for real-time games).
 - **Starting perks:** every `catalog` perk is checked as the draft's starting perk, eight at a time, when the step opens; the ones with no message are offered (`options.ts`). There is no command that lists them.
 - **The draft** and the open step are kept in the characters database's `drafts` store ([characters.md](../characters.md)), so a reload or leaving keeps them.
 - **Finish** calls `finish`, saves the character to the list, and drops the draft. Then: **Play as this character** starts a game with it and opens the play sheet; **Export character** downloads its file.

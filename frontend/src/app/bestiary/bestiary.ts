@@ -1,17 +1,24 @@
 // See bestiary.md.
 import { KeyValuePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { API, type BestiaryInput, type CatalogInput, type KnowledgeMark, type MonsterSheetInput, type MonsterSheetResult, type Session, type SessionStep } from '../api';
+import { RouterLink } from '@angular/router';
 import { AppContext } from '../context';
 import { Saves, rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
+import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
 import { TextField } from '../ui/text-field';
 import { I18n } from '../i18n';
+import { WUXING_MODULE, loadWuxingWords } from '../modules/wuxing/load-words';
+import { IfModule } from '../ui/if-module';
+import entityDe from '../../locales/entity/de.json';
+import entityEn from '../../locales/entity/en.json';
+import entityEs from '../../locales/entity/es.json';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
@@ -35,6 +42,19 @@ export type Entry = { monster: string; label: string; description: string; size:
 export type Filter = { text: string; type: string; phase: string; levelMin: number; levelMax: number };
 export type MonsterRow = Record<string, unknown> & { label?: string; level?: number; size?: string; phase?: string; tags?: string[] };
 export type Opened = { entry: Entry; row: MonsterRow | null; sheet: MonsterSheetResult | null };
+
+export const CORE_PREFIX = 'core.';
+export const MONSTER_REF = 'core:monster/';
+
+/** The monster's ref from the URL: `core.skeleton` is `core:monster/skeleton`; a full ref, URL-encoded, is itself. */
+export function refOf(param: string): string {
+  return param.includes(':') ? param : param.startsWith(CORE_PREFIX) ? `${MONSTER_REF}${param.slice(CORE_PREFIX.length)}` : `${MONSTER_REF}${param}`;
+}
+
+/** The URL segment for a monster's ref: the inverse of `refOf` for core monsters. */
+export function paramOf(ref: string): string {
+  return ref.startsWith(MONSTER_REF) ? `${CORE_PREFIX}${ref.slice(MONSTER_REF.length)}` : ref;
+}
 
 export const NO_FILTER: Filter = { text: '', type: '', phase: '', levelMin: 0, levelMax: 0 };
 
@@ -75,19 +95,26 @@ export function playersOf(knowledge: readonly KnowledgeMark[]): string[] {
 }
 
 @Component({
-  imports: [Alert, Card, KeyValueList, KeyValuePipe, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, IfModule, RecordView, KeyValuePipe, NumberField, RouterLink, SelectField, TextField, TranslatePipe],
   selector: 'rw-bestiary',
   styleUrl: './bestiary.css',
   templateUrl: './bestiary.html',
 })
 export class Bestiary {
   constructor() {
-    inject(I18n).register('bestiary', { en, de, es });
+    const i18n = inject(I18n);
+    i18n.register('bestiary', { en, de, es });
+    i18n.register('entity', { en: entityEn, de: entityDe, es: entityEs });
+    // The phase filter and column are wuxing words: fetched only once the module is on.
+    effect(() => {
+      if (this.context.modules().includes(WUXING_MODULE)) void loadWuxingWords(i18n);
+    });
   }
 
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   readonly context = inject(AppContext);
+  readonly paramOf = paramOf;
 
   readonly filter = signal<Filter>({ ...NO_FILTER });
   readonly rows = signal<Map<string, MonsterRow>>(new Map());
@@ -103,6 +130,8 @@ export class Bestiary {
   readonly session = computed<Session | null>(() => this.saves.current()?.session ?? null);
   readonly knowledge = computed<KnowledgeMark[]>(() => this.session()?.bestiary?.knowledge ?? this.unsaved());
   readonly isGm = computed(() => this.viewer() === GM_VIEWER);
+  /** The table's columns, for the empty row: the five core ones, the GM's two, and the phase while the wuxing module is on. */
+  readonly columns = computed(() => 5 + (this.isGm() ? 2 : 0) + (this.context.modules().includes(WUXING_MODULE) ? 1 : 0));
   readonly levelOptions: readonly Option[] = LEVELS.map((level) => ({ value: level, label: level }));
   readonly viewerOptions = computed<readonly Option[]>(() => [
     { value: GM_VIEWER, label: 'GM' },
@@ -201,7 +230,7 @@ export class Bestiary {
     const got = await this.call(() => this.api.catalog({ operation: CATALOG.Get, collection: MONSTERS, ref: entry.monster }));
     const row = (got?.row?.row ?? this.rows().get(entry.monster) ?? null) as MonsterRow | null;
     const sheet = row ? await this.call(() => this.api.monsterSheet(sheetInput(row))) : null;
-    this.opened.set({ entry, row, sheet });
+    this.opened.set({ entry, row: inTurns(row) as MonsterRow | null, sheet: inTurns(sheet) as MonsterSheetResult | null });
   }
 
   /** What a list row shows of a field: the row's value when the entry shows in full, else a question mark. */

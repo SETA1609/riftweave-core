@@ -1,6 +1,6 @@
 # Progression
 
-Modified: 2026-11-29
+Modified: 2026-12-10
 
 The numbers that turn experience into levels, skill points, and perks. They live in `ruleset/data/progression/core.json`; this file reads the tree. [`docs/modules/progression.md`](../modules/progression.md) keeps the commentary (why XP is event-driven, what breakthroughs add) and cites the data for every number. [A]
 
@@ -37,6 +37,7 @@ The numbers that turn experience into levels, skill points, and perks. They live
    - **attribute:** each attribute in `prerequisite.abilities` is at least its value (a missing attribute reads 0);
    - **skill:** for each entry `{ any_of, min }` of `prerequisite.skills`, one of the skills in `any_of` reads at least `min`, each read as `read_skill` reads it on a full sheet (a written value, else its start); a perk that needs one skill lists one (M5-70);
    - **perk:** each entry `{ perk, rank }` of `prerequisite.perks` is held at `rank` or more (1 when left out);
+   - **weapon:** `prerequisite.weapon` `{ skill, allow_properties, deny_properties }` or `{ family }` (a [weapon family](../modules/weapons.md#weapon-families)) names the weapon the actor holds by its skill and properties, never by key (GD_S17_07): `actor.weapon` `{ skill, properties }` must use that skill, carry every property in `allow_properties`, and none in `deny_properties`. A longbow perk needs `heavy`; a shortbow perk needs a bow without it. An actor with no `weapon` fails the entry. A weapon property that no weapon of that skill carries is a data error (`validate.py`). [A]
    - **not_excluded:** no held perk excludes this one, and this one excludes no held perk ([excluded perks](#excluded-perks)); each such held perk is listed by key, sorted.
 
    How many perks a level grants (`perks_per_level`) is counted by the caller, as the skill-point pool is. [A]
@@ -63,6 +64,41 @@ The rest of creation is named, not copied: the tag-skill count is `tag_skills` (
 8. **Creation perks.** A character takes 0 to `creation_perks_max` features of `type: creation`, at creation only. A modifier on `creation_perks` would raise the cap; no core row has one since *Ambition* moved to `starting_perks`, so the target is not in `modifier_targets` until one does (GD_S25_02). [A]
 9. **Starting perks.** A character takes 0 to `starting_perks` features of `type: perk` at creation, each one whose prerequisites it already meets, checked as `take_perk` checks a level-up perk. `starting_perks` is 0, raised by a modifier on the target `starting_perks`: a human's *Ambition* adds 1 (GD_S25_02). [A]
 10. **Sex.** A character is `male` or `female`, from `sexes`, kept on the stored actor as `sex`; a race or monster whose creature type is in `sexless_creature_types` reads `none` and is not asked. A template that makes the character count as one of those types lets the player switch to `none`, and its removal gives the old sex back. No rule reads `sex` ([character-creation.md](../modules/character-creation.md#sex)). [A]
+
+## What is open
+
+Owner request (BE_S08_24). `progression` with `operation: options` says what a character can take, so a page does not try every perk. It takes the `actor` (level, attributes, skills, held `weapon`), the perks held (`perks`), and optionally `points` (the unspent skill points), `tags` (the tag skills) and `keys` (the perks to check). It answers:
+
+```
+skill_points   points, as given (0 when left out)
+tag_skills     tags, as given (empty when left out)
+options        one entry per perk, in `keys` order, else every perk in data order:
+               { perk, taken, rank, unmet }, exactly what take_perk answers for it
+```
+
+`taken` says the next rank is open (`rank` is that rank); otherwise `rank` is the rank held and `unmet` says why, each as in rule 5. A key that is not a perk is refused as `take_perk` refuses it. A creation draft's eligible starting perks are the same call at level 1 with no perks held: the entries with `taken` true. The core keeps no state, so `points` and `tags` are echoed, not computed. The MCP tool is the command's own, generated from its contract. [A]
+
+## A character's perks
+
+Owner request (BE_S08_25, renamed in BE_S24_17). `progression` with `operation: list_perks` lists a
+character's perks, so a page shows each perk with what it does without working the ranks out
+itself. It takes `perks`, key to rank as the stored actor keeps them: perks, creation perks, and
+race traits alike. It answers:
+
+```
+perks  one entry per key, in key order:
+       { perk, label, type, rank, modifiers }
+       perk       core:feature/<key>
+       type       perk, creation, racial_trait, or universal
+       modifiers  what the feature emits at that rank, as a session adds them
+```
+
+The modifiers are emitted as [docs/modules/progression.md](../modules/progression.md#perks-and-traits)
+says, the same emission the session uses for the actor's modifiers: an `add` at value x rank, a
+`multiply` of m at 1 + (m - 1) x rank, a `rank_values` target at that rank's value, a `grant` or a
+`set` once. A key that is not a feature is refused (`feature "<key>" is not defined`). It reads and
+changes nothing, so it is not a session step. The MCP tool is the command's own. [V 2026-12-10,
+`list_perks.json` in Go over every transport and in Python]
 
 ## Ranks override
 

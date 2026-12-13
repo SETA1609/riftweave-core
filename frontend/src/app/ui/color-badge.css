@@ -1,0 +1,12 @@
+/* A glyph and a name in the color's hue: a 12% fill and a 1px border. */
+:host { display: inline-block; }
+.badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0.5rem; border: 1px solid var(--hue); border-radius: 999px; color: var(--hue); background: color-mix(in srgb, var(--hue) 12%, transparent); font: 600 0.75rem / 1.4 var(--font-body, inherit); text-transform: uppercase; letter-spacing: 0.04em; }
+.badge[data-color="red"] { --hue: var(--color-red); }
+.badge[data-color="orange"] { --hue: var(--color-orange); }
+.badge[data-color="yellow"] { --hue: var(--color-yellow); }
+.badge[data-color="green"] { --hue: var(--color-green); }
+.badge[data-color="blue"] { --hue: var(--color-blue); }
+.badge[data-color="indigo"] { --hue: var(--color-indigo); }
+.badge[data-color="violet"] { --hue: var(--color-violet); }
+.badge[data-color="white"] { --hue: var(--color-white); }
+.badge[data-color="black"] { --hue: var(--color-black); }

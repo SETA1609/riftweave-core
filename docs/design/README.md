@@ -1,6 +1,6 @@
 # Design guide
 
-Modified: 2026-12-04
+Modified: 2026-12-11
 
 How the Angular app looks: the colors, type, shapes, components, and layouts every screen
 uses (story [S22](../stories/S22-visual-design-system.md)). The guide is adapted from a set of
@@ -20,6 +20,12 @@ They are not a 1:1 target, and their game content is invented (owner, 2026-11-23
   [resolution.md](../core/resolution.md), the nine colors of `schema.json`, the data's own names.
 - **A panel with no rule behind it is left out**, not faked: no fate tokens, no "WASM latency"
   widget, no "arcane strain".
+- **A newer mockup replaces an older one of the same screen or element** (owner, 2026-12-11).
+  The older one is deleted in the same change, and its row leaves the table below; git history
+  keeps it. Issues, decisions, and code notes stop citing it. Pages already built after it keep
+  working; the next issue on that screen follows the newer one. The older bestiary mockup
+  (`bestiary.png`, the roster and the stat block side by side) gave way this way to
+  `bestiary-directory-*` and `monster-overview-*` (PO_S22_14).
 - **Tailwind is a source, not a dependency.** The HTML uses Tailwind's CDN, Google Fonts, and
   Material Symbols. The app uses none of them: the classes are rewritten as plain CSS (below),
   the fonts are bundled, and icons stay Font Awesome. Open the HTML only to read its classes; it
@@ -30,8 +36,13 @@ They are not a 1:1 target, and their game content is invented (owner, 2026-11-23
 | [character-sheet-desktop](mockups/character-sheet-desktop.png) ([html](mockups/character-sheet-desktop.html)) | The sheet at 1280px: three panes | FE_S22_06 |
 | [character-sheet-mobile](mockups/character-sheet-mobile.png) ([html](mockups/character-sheet-mobile.html)) | The sheet at 360px: one column, a bottom dock | FE_S22_06 |
 | [spell-editor](mockups/spell-editor.png) ([html](mockups/spell-editor.html)) | The spell editor: effect library, effect stack, live cost and card | FE_S22_07 |
-| [bestiary](mockups/bestiary.png) ([html](mockups/bestiary.html)) | The bestiary: roster and filters, the stat block, the attack resolver | FE_S22_08 |
-| [character-sheet-print](mockups/character-sheet-print.png) ([html](mockups/character-sheet-print.html)) | The sheet printed on A4, ink-light | FE_S22_09 |
+| [bestiary-directory-desktop](mockups/bestiary-directory-desktop.html) (html only) | The bestiary at 1280px as a table with tier filters, a row opening the stat block in a modal | FE_S22_08 |
+| [bestiary-directory-mobile](mockups/bestiary-directory-mobile.html) (html only) | The same at 375px | FE_S22_08 |
+| [monster-overview-desktop](mockups/monster-overview-desktop.html) (html only) | The stat block modal at 1280px: pools, targets, actions and phases, Export, Add to encounter, Open the monster page | FE_S22_08 |
+| [monster-overview-mobile](mockups/monster-overview-mobile.html) (html only) | The same at 375px | FE_S22_08 |
+| [monster-creator-desktop](mockups/monster-creator-desktop.html) (html only) | The monster creator at 1280px: four steps and a live stat block | FE_S20_04 |
+| [monster-creator-mobile](mockups/monster-creator-mobile.html) (html only) | The same at 375px | FE_S20_04 |
+| [character-sheet-print](mockups/character-sheet-print.html) (html only) | The sheet printed on A4, ink-light | FE_S22_09 |
 | [monster-print](mockups/monster-print.png) ([html](mockups/monster-print.html)) | A stat block printed on A4, ink-light | FE_S22_09 |
 | [navbar-desktop](mockups/navbar-desktop.png) ([html](mockups/navbar-desktop.html)) | The navbar at 1280px, closed | FE_S08_23 |
 | [navbar-menu-desktop](mockups/navbar-menu-desktop.png) ([html](mockups/navbar-menu-desktop.html)) | The navbar at 1280px, the menu popover open | FE_S08_23 |
@@ -168,7 +179,8 @@ Shared components in `src/app/ui/`, each in its own issue:
   modifier small beside it, situational modifier buttons, a roll button, and the result tagged
   `CRIT`, `PASS`, `FAIL`, or `FUMBLE` from the core's tags, with the margin.
 - **Resource meter** `rw-resource-meter` and **stepper** `rw-stepper` (FE_S22_04): a bar with the
-  exact fraction (`48 / 52`), and −/+ buttons of at least 36×36px.
+  exact fraction (`48 / 52`), and −/+ buttons of at least 36×36px. `rw-pool-bar` is the same bar
+  without a model; the play sheet moves to the meter when it needs a stepper beside it.
 
 ## Module blocks
 

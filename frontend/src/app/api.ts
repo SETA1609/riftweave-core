@@ -5,6 +5,7 @@
 import { InjectionToken, inject } from '@angular/core';
 import createClient from 'openapi-fetch';
 import type { components, paths } from '../api/openapi';
+import { ENVIRONMENT } from './environment';
 import { AppContext } from './context';
 import { pageSource, startCore, type Core } from './wasm';
 
@@ -29,6 +30,8 @@ export type AmmunitionInput = Input<'/v1/commands/ammunition'>;
 export type ActionsInput = Input<'/v1/commands/actions'>;
 export type EncounterInput = Input<'/v1/commands/encounter'>;
 export type EncounterResult = Output<'/v1/commands/encounter'>;
+export type ActionMenuInput = Input<'/v1/commands/action_menu'>;
+export type ActionMenuResult = Output<'/v1/commands/action_menu'>;
 export type AuthorInput = Input<'/v1/commands/author'>;
 export type AuthorResult = Output<'/v1/commands/author'>;
 export type CatalogInput = Input<'/v1/commands/catalog'>;
@@ -119,6 +122,8 @@ export function createApi(over: Transport | string) {
     resolution: (input: ResolutionInput) => post('/v1/commands/resolution', input),
     /** Start a fight's initiative order, or end the current turn (the encounter command, BE_S08_07). */
     encounter: (input: EncounterInput) => post('/v1/commands/encounter', input),
+    /** What an actor can do on its turn and what each costs (the action_menu command, BE_S08_15). */
+    actionMenu: (input: ActionMenuInput) => post('/v1/commands/action_menu', input),
     /** A printable page from the data (APP-11): its title and self-contained HTML. */
     print: (input: PrintInput) => post('/v1/commands/print', input),
     creation: (input: Input<'/v1/commands/creation'>) => post('/v1/commands/creation', input),
@@ -156,16 +161,14 @@ export function createApi(over: Transport | string) {
 
 export type Api = ReturnType<typeof createApi>;
 
-/** The API base URL built in (angular.json `define`): '' is the dev proxy, null the core in the page. */
-declare const RIFTWEAVE_API: string | null;
-
 /** The API the screens share: the build's transport (HTTP when the build names an API, else
  * WebAssembly), or the server the network setting names. */
 export const API = new InjectionToken<Api>('riftweave API', {
   providedIn: 'root',
   factory: () => {
     const context = inject(AppContext);
-    const local: Transport = typeof RIFTWEAVE_API === 'string' ? httpTransport(RIFTWEAVE_API) : wasmTransport(startCore(pageSource));
+    const base = inject(ENVIRONMENT).api;
+    const local: Transport = typeof base === 'string' ? httpTransport(base) : wasmTransport(startCore(pageSource));
     return createApi(switchableTransport(local, httpTransport, () => ({ mode: context.networkMode(), url: context.serverUrl() })));
   },
 });

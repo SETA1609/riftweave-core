@@ -1,0 +1,4 @@
+<span class="badge" role="img" [attr.data-color]="color()" [attr.aria-label]="'color.' + color() | t">
+  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path [attr.d]="glyph()" fill="currentColor" /></svg>
+  <span class="label" aria-hidden="true">{{ 'color.' + color() | t }}</span>
+</span>

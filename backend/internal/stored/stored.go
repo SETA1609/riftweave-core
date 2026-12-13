@@ -55,7 +55,11 @@ type ItemInstance struct {
 type Actor struct {
 	// Sex is male or female, or none for a sexless creature type (GD_S25_02); left out in files
 	// made before BE_S25_03.
-	Sex        string           `json:"sex,omitempty"`
+	Sex string `json:"sex,omitempty"`
+	// Race is the race ref the character was made with (BE_S25_14); left out in older files.
+	Race string `json:"race,omitempty"`
+	// Background is the background ref the character was made with (BE_S25_14); left out in older files.
+	Background string           `json:"background,omitempty"`
 	Attributes map[string]int64 `json:"attributes"`
 	Level      int64            `json:"level"`
 	XP         int64            `json:"xp"`
@@ -76,13 +80,12 @@ type Actor struct {
 	// Templates are the character templates held, and how each came (docs/core/templates.md);
 	// left out when none.
 	Templates []HeldTemplate `json:"templates,omitempty"`
+	// BuildKey is the suggested build the character was made from (BE_S07_05); left out when none.
+	BuildKey string `json:"build_key,omitempty"`
 }
 
 // HeldTemplate is a held character template: its ref, and how it came (granted or outside_rules).
-type HeldTemplate struct {
-	Template string `json:"template"`
-	How      string `json:"how"`
-}
+type HeldTemplate = derived.HeldTemplate
 
 // Input is the `stored_actor` command's input: an actor to check, or a new one to make.
 type Input struct {

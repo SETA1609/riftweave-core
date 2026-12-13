@@ -1,0 +1,176 @@
+{
+  "$schema": "./command.schema.json",
+  "name": "build",
+  "summary": "Suggested builds: list them (core, enabled modules, and builds from files) with their problems, and make a character from one at a level, replaying its level-ups through the progression rules.",
+  "documentation": "docs/backend/builds.md",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "list",
+          "apply"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "enum": [
+          "melee",
+          "magic",
+          "ranged",
+          "hybrid"
+        ],
+        "description": "With list: only the builds of this path."
+      },
+      "sub_path": {
+        "$ref": "common.json#/definitions/key",
+        "description": "With list: only the builds of this sub-path."
+      },
+      "custom": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "A build row as ruleset/schemas/build.schema.json#/definitions/build holds it: the data of a build file."
+        },
+        "description": "With list: builds from files, listed after the data's, each with its problems. With apply: exactly one, applied in place of build, and refused when it has a problem."
+      },
+      "build": {
+        "$ref": "common.json#/definitions/key",
+        "description": "With apply: the key of a build in the data (core or an enabled module)."
+      },
+      "level": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "With apply: the level to reach, from progression start_level (the default) to max_level."
+      },
+      "draft": {
+        "$ref": "common.json#/definitions/creation_draft",
+        "description": "With apply: the player's choices, as creation takes them: name, sex, race, background, and the starting perks; tag_skills are added after the build's suggested_tag_skills (a human tags 4). The build's attributes and creation perks replace the draft's points and creation_perks."
+      },
+      "rolls": {
+        "type": "array",
+        "description": "With apply: the rolls of each level, the first entry for level 1. A missing entry or field rolls 0, the lowest, as the builds are checked. Level 1 reads only luck_roll.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "luck_roll": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "hp_roll": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mp_roll": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sp_roll": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "operation"
+    ],
+    "additionalProperties": false
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "builds": {
+        "type": "array",
+        "description": "With list: the data's builds in data order (core, then each module), then the custom ones in the order given.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "build": {
+              "type": "object",
+              "description": "The build row as the data or the file holds it; the data of a build file."
+            },
+            "from": {
+              "type": "string",
+              "description": "core, the id of the module that adds it, or custom."
+            },
+            "page": {
+              "type": "string",
+              "description": "A core build's page and anchor under docs/modules/builds/; left out for any other."
+            },
+            "problems": {
+              "type": "array",
+              "description": "Empty for a legal build. Else the creation steps a draft of it fails, at level 1, or the first level it cannot reach at the lowest rolls with no race and no background.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "build",
+            "from",
+            "problems"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "name": {
+        "type": "string",
+        "description": "With apply: the character's name."
+      },
+      "actor": {
+        "$ref": "common.json#/definitions/stored_actor",
+        "description": "With apply: the character at the level reached, with build_key."
+      },
+      "unspent_points": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "With apply: the skill points the priorities left unspent at the level reached."
+      },
+      "stopped": {
+        "description": "With apply: null when the level asked for was reached; else the level that could not be reached and why. The actor is then at the level before it.",
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "level",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "minProperties": 1
+  }
+}

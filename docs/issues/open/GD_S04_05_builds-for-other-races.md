@@ -1,0 +1,16 @@
+#### GD_S04_05_builds-for-other-races Suggested builds for races other than human, so a build shows how each race plays
+- Status: todo
+- Priority: medium
+- Needs: BE_S07_05_character-from-build-cli
+- Modified: 2026-12-10
+- Do: Owner request, 2026-12-10: some of the example builds should be made for a race other than human (for example the blaster an elf, the gunslinger a dwarf), so the builds, their checks, and the `build` command exercise how the other races behave, not only humans.
+  - **Why** [V 2026-12-10, the BE_S07_05 prototype, `build apply` for every core build and race]: every core build is checked with no race (`build_reference.play`), and only a human reaches level 30 in all twelve. Every other playable race stops 5 to 11 of them: dwarves on AGI, elves on END, catmen on WIL, wolfmen on INT. A hill dwarf two-handed fighter stops at level 6 (`follow_up` needs AGI 5). `docs/modules/builds/README.md` says "race modifiers come on top ... race, background, and gear only add to it", which is wrong for a race with a negative modifier.
+  - **A build names the race it was made for** [A]: an optional `race` on a build (`build.schema.json`, a `core:race/...` ref, checked by `validate.py`), and the build's attributes are spent with that race's modifiers in mind. A build with no race stays valid for any race that reaches its levels.
+  - **Which builds** [A]: at least one build per non-human parent or kin, each playing to the race's strengths, for example the blaster for an elf (INT, WIL), the gunslinger or arbalist for a dwarf (END, PER), and one each for a catman and a wolfman; the exact pairing, and whether a race gets a new build or takes over an existing one, is decided in the spec step [U].
+  - **Checked with the race:** `build_reference.play` applies the build's race (its attribute modifiers and racial traits) when it names one, and `test_builds.py` fails on a build that does not reach level 30 with its race. Vectors pin one raced build at levels 1, 5, and 10 through `build apply` with the build's race in the draft [A].
+  - **The README** says what a race does to a build: which builds each race can follow to level 30 and where it stops, from the same check [A].
+  - Not in scope: making every build legal for every race; a race may stop a build, and `build list` and `build apply` already report where.
+- Keys: `race` on a build; the raced builds in `ruleset/data/builds/core.json`
+- Files: ~8 (ruleset/schemas/build.schema.json, ruleset/data/builds/core.json, ruleset/scripts/build_reference.py, ruleset/scripts/test_builds.py, ruleset/tests/vectors/build.json, docs/modules/builds/README.md and the path pages, docs/decisions/GD_S04_05_builds-for-other-races.md, changes/GD_S04_05_builds-for-other-races.md)
+- See: docs/modules/builds/README.md, ruleset/data/builds/core.json, docs/backend/builds.md, docs/decisions/BE_S07_05_character-from-build-cli.md (Open: a race can break a build)
+- Done when: at least four core builds name a non-human race, each reaches level 30 with that race in `test_builds.py`; the README states what a race does to a build; a vector applies a raced build in Python and Go; `validate.py` and the tests pass.

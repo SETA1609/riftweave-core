@@ -26,6 +26,16 @@
     },
     "magic_skill": { "type": "integer", "minimum": 0, "maximum": 100, "description": "The magic skill at which the spell route must beat a stock potion (stock_potion_below_magic)." },
     "scroll_gp_per_mana": { "type": "number", "minimum": 0, "description": "The least gold a stock scroll costs per mana of its spell (scroll_price)." },
+    "template_power": {
+      "type": "object",
+      "description": "The levels a character template is checked at, and the most its sheet may multiply a pool by (template_power).",
+      "properties": {
+        "levels": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+        "max_ratio": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "required": ["levels", "max_ratio"],
+      "additionalProperties": false
+    },
     "checks": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/check" } },
     "accepted": { "type": "array", "items": { "$ref": "#/definitions/accepted" } }
   },
@@ -62,7 +72,7 @@
     "check": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "enum": ["weapon_dice", "armor_piece_dr", "worn_set_dr", "monster_damage", "monster_hits_to_kill", "toxicity_formula", "instant_toxicity_above_over_time", "stock_potion_below_magic", "scroll_price"] },
+        "key": { "type": "string", "enum": ["weapon_dice", "armor_piece_dr", "worn_set_dr", "monster_damage", "monster_hits_to_kill", "toxicity_formula", "instant_toxicity_above_over_time", "stock_potion_below_magic", "scroll_price", "template_power"] },
         "mode": { "type": "string", "enum": ["warn", "gate"] },
         "description": { "type": "string", "minLength": 1 }
       },

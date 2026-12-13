@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/SETA1609/riftweave-core/backend/internal/arena"
 	"github.com/SETA1609/riftweave-core/backend/internal/bestiary"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/encounter"
@@ -45,6 +46,9 @@ type Session struct {
 	// Encounter is the fight the GM runs (docs/backend/sessions.md#encounters): encounter steps
 	// change it, and a replay rebuilds it from the log.
 	Encounter *encounter.State `json:"encounter,omitempty"`
+	// Arena is the playtest fight (docs/backend/sessions.md#the-arena): arena steps change it, and a
+	// replay rebuilds it from the log, seed and all.
+	Arena *arena.State `json:"arena,omitempty"`
 }
 
 // SessionBestiary is the bestiary's marks in a session.
@@ -77,9 +81,10 @@ const (
 	operationStart sessionOperation = iota
 	operationStep
 	operationReplay
+	operationLog
 )
 
-var sessionOperationNames = [...]string{"start", "step", "replay"}
+var sessionOperationNames = [...]string{"start", "step", "replay", "log"}
 
 // UnmarshalText reads an operation name.
 func (operation *sessionOperation) UnmarshalText(encoded []byte) error {
@@ -102,12 +107,14 @@ type sessionInput struct {
 	Start     *stored.Actor    `json:"start"`
 	Session   *Session         `json:"session"`
 	Step      *SessionStep     `json:"step"`
+	LogFilter *LogFilter       `json:"log_filter"`
 }
 
 type sessionResult struct {
 	Session Session         `json:"session"`
 	Result  json.RawMessage `json:"result,omitempty"`
 	Matches *bool           `json:"matches,omitempty"`
+	Entries *[]LogEntry     `json:"entries,omitempty"`
 }
 
 func init() { commands["session"] = bind(runSession) }
@@ -157,9 +164,18 @@ func runSession(ruleset *data.Ruleset, input sessionInput) (sessionResult, error
 			}
 		}
 		var matches bool = reflect.DeepEqual(encodedValue(session.Actor), encodedValue(rebuilt.Actor))
-		session.Actor, session.Bestiary, session.Encounter = rebuilt.Actor, rebuilt.Bestiary, rebuilt.Encounter
+		session.Actor, session.Bestiary, session.Encounter, session.Arena = rebuilt.Actor, rebuilt.Bestiary, rebuilt.Encounter, rebuilt.Arena
 		session.RulesVersion = RulesVersion // rebuilt under these rules, whatever the save said
 		return sessionResult{Session: session, Matches: &matches}, nil
+	case operationLog:
+		if input.Session == nil {
+			return sessionResult{}, errors.New("session log needs a session")
+		}
+		entries, err := sessionLog(ruleset, *input.Session, input.LogFilter)
+		if err != nil {
+			return sessionResult{}, err
+		}
+		return sessionResult{Session: *input.Session, Entries: &entries}, nil
 	}
 	return sessionResult{}, fmt.Errorf("session operation %d is not defined", input.Operation)
 }
@@ -226,14 +242,15 @@ type sessionAdapter struct {
 // sessionAdapters is the one table of what each command reads from and writes to the actor
 // (docs/backend/sessions.md). Adding a command to sessions is one entry here.
 var sessionAdapters = map[string]sessionAdapter{
-	"derived":     {fill: fillDerived},
-	"combat":      {fill: fillCombat, write: writeCombat},
-	"rest":        {fill: fillRest, write: writeRest},
-	"casting":     {fill: fillCasting, write: writeCasting},
-	"progression": {fill: fillProgression, write: writeProgression},
-	"consume":     {fill: fillConsume, write: writeConsume},
-	"conditions":  {fill: fillConditions, write: writeConditions},
-	"spellcraft":  {fill: fillSpellcraft, write: writeSpellcraft},
+	"derived":            {fill: fillDerived},
+	"combat":             {fill: fillCombat, write: writeCombat},
+	"rest":               {fill: fillRest, write: writeRest},
+	"casting":            {fill: fillCasting, write: writeCasting},
+	"progression":        {fill: fillProgression, write: writeProgression},
+	"consume":            {fill: fillConsume, write: writeConsume},
+	"conditions":         {fill: fillConditions, write: writeConditions},
+	"spellcraft":         {fill: fillSpellcraft, write: writeSpellcraft},
+	"character_template": {fill: fillTemplates, write: writeTemplates},
 }
 
 func fillDerived(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
@@ -477,27 +494,57 @@ func writeProgression(actor *stored.Actor, _ *SessionStep, input, result map[str
 // effectRefPrefix is how a stored actor's known effect key reads as a ref.
 const effectRefPrefix = "core:effect/"
 
-func fillSpellcraft(_ *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
-	if input["operation"] != operationLearn {
+// Spellcraft operations a session reads from the actor, and the research outcome that teaches.
+const (
+	operationResearch = "research"
+	operationList     = "list"
+	outcomeLearned    = "learned"
+)
+
+// sessionSpellcraftReads are the spellcraft operations whose caster a session fills from the actor.
+var sessionSpellcraftReads = []any{operationLearn, operationResearch, operationList}
+
+func fillSpellcraft(ruleset *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
+	operation := input["operation"]
+	if !slices.Contains(sessionSpellcraftReads, operation) {
 		return nil
 	}
 	known := make([]any, 0, len(actor.KnownEffects))
 	for _, key := range actor.KnownEffects {
 		known = append(known, effectRefPrefix+key)
 	}
-	setDefault(section(input, "caster"), "known", known)
+	caster := section(input, "caster")
+	setDefault(caster, "known", known)
+	if operation == operationLearn {
+		return nil
+	}
+	setDefault(caster, "skills", actor.Skills)
+	setDefault(caster, "attributes", actor.Attributes)
+	setDefault(input, "modifiers", actorModifiers(ruleset, actor))
+	if operation == operationList {
+		setDefault(caster, "spells", append([]string{}, actor.Spells...))
+	}
 	return nil
 }
 
 func writeSpellcraft(actor *stored.Actor, _ *SessionStep, input, result map[string]any) {
-	if input["operation"] != operationLearn {
-		return
+	switch input["operation"] {
+	case operationLearn:
+		spell, _ := input["spell"].(string)
+		spell = spell[strings.LastIndex(spell, "/")+1:]
+		if !slices.Contains(actor.Spells, spell) {
+			actor.Spells = append(actor.Spells, spell)
+		}
+		writeKnownEffects(actor, result)
+	case operationResearch:
+		if result["outcome"] == outcomeLearned {
+			writeKnownEffects(actor, result)
+		}
 	}
-	spell, _ := input["spell"].(string)
-	spell = spell[strings.LastIndex(spell, "/")+1:]
-	if !slices.Contains(actor.Spells, spell) {
-		actor.Spells = append(actor.Spells, spell)
-	}
+}
+
+// writeKnownEffects sets the actor's known effects to the result's known refs, as bare keys.
+func writeKnownEffects(actor *stored.Actor, result map[string]any) {
 	known, _ := result["known"].([]any)
 	actor.KnownEffects = make([]string, 0, len(known))
 	for _, ref := range known {
@@ -550,6 +597,28 @@ func writeConditions(actor *stored.Actor, _ *SessionStep, _, result map[string]a
 	}
 }
 
+// fillTemplates gives character_template the templates the actor holds (BE_S20_08).
+func fillTemplates(_ *data.Ruleset, actor *stored.Actor, _ *SessionStep, input map[string]any) error {
+	var held []stored.HeldTemplate = actor.Templates
+	if held == nil {
+		held = []stored.HeldTemplate{}
+	}
+	setDefault(input, "templates", encodedValue(held))
+	return nil
+}
+
+// writeTemplates keeps the templates held after a take or a remove; none leaves the field out.
+func writeTemplates(actor *stored.Actor, _ *SessionStep, _, result map[string]any) {
+	listed, _ := result["templates"].([]any)
+	actor.Templates = nil
+	for _, raw := range listed {
+		entry, _ := raw.(map[string]any)
+		template, _ := entry["template"].(string)
+		how, _ := entry["how"].(string)
+		actor.Templates = append(actor.Templates, stored.HeldTemplate{Template: template, How: how})
+	}
+}
+
 func number(value any) int64 {
 	amount, _ := value.(float64)
 	return int64(amount)
@@ -568,6 +637,7 @@ type sessionStateAdapter struct {
 var sessionStateAdapters = map[string]sessionStateAdapter{
 	"bestiary":  {fill: fillBestiary, write: writeBestiary},
 	"encounter": {fill: fillEncounter, write: writeEncounter},
+	"arena":     {fill: fillArena, write: writeArena},
 }
 
 // fillEncounter gives a turn_end step the session's fight.
@@ -583,6 +653,22 @@ func writeEncounter(session *Session, result map[string]any) {
 	body, _ := json.Marshal(result["encounter"])
 	if json.Unmarshal(body, &state) == nil {
 		session.Encounter = &state
+	}
+}
+
+// fillArena gives an act or turn_end step the session's arena.
+func fillArena(session *Session, input map[string]any) {
+	if session.Arena != nil {
+		setDefault(input, "arena", encodedValue(session.Arena))
+	}
+}
+
+// writeArena keeps the fight the step returns.
+func writeArena(session *Session, result map[string]any) {
+	var state arena.State
+	body, _ := json.Marshal(result["arena"])
+	if json.Unmarshal(body, &state) == nil {
+		session.Arena = &state
 	}
 }
 

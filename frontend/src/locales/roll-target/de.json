@@ -1,0 +1,15 @@
+{
+  "target": "Zielwert",
+  "base": "Basis",
+  "modifiers": "Modifikatoren",
+  "situations": "Lage",
+  "roll": "W100 würfeln",
+  "manual": "echter Wurf",
+  "use_manual": "Diesen Wurf nutzen",
+  "rolled": "Gewürfelt {{roll}}",
+  "margin": "Marge {{margin}}",
+  "tag_pass": "BESTANDEN",
+  "tag_fail": "GEPATZT",
+  "tag_crit": "KRIT",
+  "tag_fumble": "PATZER"
+}

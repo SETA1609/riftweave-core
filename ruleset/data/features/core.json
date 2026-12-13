@@ -867,7 +867,7 @@
     {
       "key": "two_on_the_string",
       "label": "Two on the String",
-      "description": "You learn to nock and loose two arrows at once: you can make the Split Nock maneuver.",
+      "description": "You learn to nock and loose two arrows at once: you can make the Split Nock maneuver; from the second tier, with a shortbow, each of its strikes is easier by 10.",
       "type": "perk",
       "category": "combat",
       "prerequisite": {
@@ -885,15 +885,34 @@
         ],
         "perks": []
       },
-      "ranks": 1,
+      "ranks": 2,
       "unlocks": [
         "core:maneuver/split_nock"
+      ],
+      "rank_levels": [
+        6,
+        12
+      ],
+      "rank_values": {
+        "split_nock_attack": [
+          0,
+          10
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "split_nock_attack",
+          "operation": "add",
+          "value": 0,
+          "source": "feature:two_on_the_string",
+          "origin": "core:origin/trained"
+        }
       ]
     },
     {
       "key": "still_hunter",
       "label": "Still Hunter",
-      "description": "You learn to wait out a breath for the one long shot: you can make the Held Breath maneuver.",
+      "description": "You learn to wait out a breath for the one long shot: you can make the Held Breath maneuver, and with a long gun its crit window is wider still.",
       "type": "perk",
       "category": "combat",
       "prerequisite": {
@@ -916,6 +935,418 @@
       "ranks": 1,
       "unlocks": [
         "core:maneuver/held_breath"
+      ],
+      "modifiers": [
+        {
+          "target": "long_gun_held_breath_crit_window",
+          "operation": "add",
+          "value": 5,
+          "source": "feature:still_hunter",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "full_draw",
+      "label": "Full Draw",
+      "description": "You draw the longbow to the ear: a longbow adds your strength over the draw's weight to its damage, up to 3.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "str": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "allow_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "heavy_bow_strength_damage",
+          "operation": "add",
+          "value": 3,
+          "source": "feature:full_draw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "bodkin_point",
+      "label": "Bodkin Point",
+      "description": "You file arrowheads to bite through plate: a longbow arrow ignores 25% of armor DR, 50% at the second tier, 75% at the third.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "allow_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 3,
+      "rank_levels": [
+        8,
+        14,
+        20
+      ],
+      "rank_values": {
+        "heavy_bow_armor_pierce": [
+          25,
+          50,
+          75
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "heavy_bow_armor_pierce",
+          "operation": "add",
+          "value": 25,
+          "source": "feature:bodkin_point",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "arrow_storm",
+      "label": "Arrow Storm",
+      "description": "You learn to empty the quiver on one patch of ground: you can make the Arrow Storm maneuver with a longbow.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 12,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/full_draw"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "allow_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "unlocks": [
+        "core:maneuver/arrow_storm"
+      ]
+    },
+    {
+      "key": "far_mark",
+      "label": "Far Mark",
+      "description": "You read the wind at a distance: a longbow's normal range is half again as long, and Held Breath at long range takes no range penalty.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 18,
+        "abilities": {
+          "per": 8
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/bodkin_point"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "allow_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "heavy_bow_range",
+          "operation": "multiply",
+          "value": 1.5,
+          "source": "feature:far_mark",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "held_breath_long_range",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:far_mark",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "heart_seeker",
+      "label": "Heart Seeker",
+      "description": "You put the held shot where it ends the fight: a Held Breath shot with a longbow that crits doubles its damage dice once more.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 24,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 70
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/far_mark"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "allow_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "held_breath_crit_dice",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:heart_seeker",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "loose_and_step",
+      "label": "Loose and Step",
+      "description": "You shoot and slip away in one motion: after an attack with a shortbow you move 1 unit for no AP.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "agi": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "deny_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "free_move_after_light_bow",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:loose_and_step",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "quick_nock",
+      "label": "Quick Nock",
+      "description": "Your hands know the string: an attack with a shortbow costs 1 AP less, so a deep pool shoots twice a turn.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "abilities": {
+          "agi": 7
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "deny_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "light_bow_attack_ap",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:quick_nock",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "parting_shot",
+      "label": "Parting Shot",
+      "description": "You loose as you break away: a disengage and a shortbow attack together cost the attack's AP.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/loose_and_step"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "deny_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "parting_shot",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:parting_shot",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "running_archer",
+      "label": "Running Archer",
+      "description": "You shoot while the foe is at your belt: no penalty for shooting into melee with a shortbow, and moving after a shot this turn draws no opportunity attack.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 18,
+        "abilities": {
+          "agi": 8
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 70
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/quick_nock"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "deny_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "running_archer",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:running_archer",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "three_on_the_string",
+      "label": "Three on the String",
+      "description": "You nock three arrows where there were two: Split Nock looses three arrows.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 24,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/bows"
+            ],
+            "min": 80
+          }
+        ],
+        "perks": [
+          {
+            "perk": "core:feature/two_on_the_string",
+            "rank": 2
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/bows",
+          "deny_properties": [
+            "heavy"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "split_nock_strikes",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:three_on_the_string",
+          "origin": "core:origin/trained"
+        }
       ]
     },
     {
@@ -2068,7 +2499,7 @@
     {
       "key": "hip_shot",
       "label": "Hip Shot",
-      "description": "You fire from the hip and still hit the heart: guns crit on 5 more.",
+      "description": "You fire from the hip and still hit the heart: with a pistol, guns crit on 5 more.",
       "type": "perk",
       "category": "combat",
       "prerequisite": {
@@ -2084,7 +2515,10 @@
             "min": 60
           }
         ],
-        "perks": []
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/pistol"
+        }
       },
       "ranks": 1,
       "modifiers": [
@@ -2093,6 +2527,383 @@
           "operation": "add",
           "value": 5,
           "source": "feature:hip_shot",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "brace_of_pistols",
+      "label": "Brace of Pistols",
+      "description": "You carry two pistols and draw like one: drawing a second pistol costs no AP, and the two-pistol strikes are easier by 10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "agi": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/pistol"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "second_pistol_draw_free",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:brace_of_pistols",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "two_pistol_attack",
+          "operation": "add",
+          "value": 10,
+          "source": "feature:brace_of_pistols",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "barrel_to_the_ribs",
+      "label": "Barrel to the Ribs",
+      "description": "You shoot at arm's length: no penalty for shooting into melee with a pistol, and a pistol shot at an adjacent foe draws no opportunity attack.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/pistol"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "pistol_melee_shot",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:barrel_to_the_ribs",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "reversed_grip",
+      "label": "Reversed Grip",
+      "description": "You turn the empty pistol in your fist: it strikes as a light blunt weapon at the Guns skill, so the jab fills the reload gap.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/brace_of_pistols"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/pistol"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "pistol_butt_strike",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:reversed_grip",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "practiced_ramrod",
+      "label": "Practiced Ramrod",
+      "description": "Your ramrod never stops: reloading a pistol costs 1 AP less, on top of any other cut, never below 1.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 20,
+        "abilities": {
+          "agi": 8
+        },
+        "perks": [
+          {
+            "perk": "core:feature/brace_of_pistols"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/pistol"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "pistol_reload_ap",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:practiced_ramrod",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "shoulder_brace",
+      "label": "Shoulder Brace",
+      "description": "You set the stock before you squeeze: a long-gun shot with no move this turn is easier by 10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/long_gun"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "long_gun_still_attack",
+          "operation": "add",
+          "value": 10,
+          "source": "feature:shoulder_brace",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "ball_through_plate",
+      "label": "Ball Through Plate",
+      "description": "You cast your own heavy balls: a long-gun ball ignores 25% of armor DR, 50% at the second tier, 75% at the third.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/long_gun"
+        }
+      },
+      "ranks": 3,
+      "rank_levels": [
+        10,
+        16,
+        22
+      ],
+      "rank_values": {
+        "long_gun_armor_pierce": [
+          25,
+          50,
+          75
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "long_gun_armor_pierce",
+          "operation": "add",
+          "value": 25,
+          "source": "feature:ball_through_plate",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "through_and_through",
+      "label": "Through and Through",
+      "description": "Your ball does not stop at the first man: a long-gun shot that drops its target carries on to one creature behind it in line, at a harder roll.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/shoulder_brace"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/long_gun"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "through_and_through",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:through_and_through",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "tight_choke",
+      "label": "Tight Choke",
+      "description": "You tighten the muzzle: choose, per shot, the cone or a single target at one more damage die.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/blunderbuss"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "tight_choke",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:tight_choke",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "powder_kick",
+      "label": "Powder Kick",
+      "description": "You overload the charge: every creature a scatter shot hits within 1 unit is pushed back, and knocked down on a crit.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "abilities": {
+          "str": 6
+        },
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/blunderbuss"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "powder_kick",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:powder_kick",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "wide_mouth",
+      "label": "Wide Mouth",
+      "description": "You bell the muzzle: the cone is 1 unit longer.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 16,
+        "perks": [
+          {
+            "perk": "core:feature/tight_choke"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/blunderbuss"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "scatter_cone_length",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:wide_mouth",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "breach_load",
+      "label": "Breach Load",
+      "description": "You pack the charge for doors and rooms: an elemental scatter charge's burst covers the cone and 1 unit past it.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 20,
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/blunderbuss"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "scatter_burst_reach",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:breach_load",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "hot_loads",
+      "label": "Hot Loads",
+      "description": "You pack the powder hot: an elemental bullet's burst radius is 1 more.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 12,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/guns"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "bullet_burst_radius",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:hot_loads",
           "origin": "core:origin/trained"
         }
       ]
@@ -2837,7 +3648,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/dire"
+        "core:template/dire"
       ],
       "modifiers": [
         {
@@ -2873,7 +3684,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/elder"
+        "core:template/elder"
       ],
       "modifiers": [
         {
@@ -2909,7 +3720,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/ancient"
+        "core:template/ancient"
       ],
       "modifiers": [
         {
@@ -3141,7 +3952,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/demonic"
+        "core:template/demonic"
       ],
       "modifiers": [
         {
@@ -3177,7 +3988,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/angelic"
+        "core:template/angelic"
       ],
       "modifiers": [
         {
@@ -3213,7 +4024,7 @@
       },
       "ranks": 1,
       "unlocks": [
-        "core:monster_template/otherworldly"
+        "core:template/otherworldly"
       ],
       "modifiers": [
         {
@@ -5425,6 +6236,532 @@
           "value": 10,
           "source": "feature:wolfman_keen_smell",
           "origin": "core:origin/innate"
+        }
+      ]
+    },
+    {
+      "key": "lever_cock",
+      "label": "Lever Cock",
+      "description": "You work the lever with the heel of your hand: once a turn, reloading a hand crossbow costs no AP.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/hand_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "hand_crossbow_free_reload",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:lever_cock",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "shield_rest",
+      "label": "Shield Rest",
+      "description": "You rest the stock on your shield rim: with a shield and no move this turn, a hand crossbow shot is easier by 10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/shields"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/hand_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "hand_crossbow_still_attack",
+          "operation": "add",
+          "value": 10,
+          "source": "feature:shield_rest",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "bolt_and_board",
+      "label": "Bolt and Board",
+      "description": "You load behind the board: after a block in the block band, the next hand crossbow shot this turn costs 1 AP less.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 16,
+        "perks": [
+          {
+            "perk": "core:feature/lever_cock"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/hand_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "hand_crossbow_after_block_ap",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:bolt_and_board",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "windlass_draw",
+      "label": "Windlass Draw",
+      "description": "You wind the string to the stop: a heavy crossbow's damage die is one step up the dice ladder.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "abilities": {
+          "str": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "windlass_draw",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:windlass_draw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "quarrel_through_mail",
+      "label": "Quarrel Through Mail",
+      "description": "You file your own heads: a heavy crossbow bolt ignores 25% of armor DR, 50% at the second tier, 75% at the third.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 60
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 3,
+      "rank_levels": [
+        10,
+        16,
+        22
+      ],
+      "rank_values": {
+        "crossbow_armor_ignore": [
+          25,
+          50,
+          75
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "crossbow_armor_ignore",
+          "operation": "add",
+          "value": 25,
+          "source": "feature:quarrel_through_mail",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "wide_burst",
+      "label": "Wide Burst",
+      "description": "You pack the bolt's charge fuller: an elemental bolt's burst radius is 1 unit wider.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/windlass_draw"
+          }
+        ],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "crossbow_burst_radius",
+          "operation": "add",
+          "value": 1,
+          "source": "feature:wide_burst",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "magazine_drill",
+      "label": "Magazine Drill",
+      "description": "You pack the lever-fed magazine tight: a repeating crossbow holds 2 more bolts, and Pinning Fire with it spends one bolt fewer.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 12,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/crossbows"
+            ],
+            "min": 50
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "family": "core:weapon_family/heavy_crossbow"
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "repeating_magazine",
+          "operation": "add",
+          "value": 2,
+          "source": "feature:magazine_drill",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "pinning_fire_rounds",
+          "operation": "add",
+          "value": -1,
+          "source": "feature:magazine_drill",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "hand_to_throw",
+      "label": "Hand to Throw",
+      "description": "The blade is in your hand before it is in the air: drawing a thrown weapon is part of the throw, and a thrown weapon in each hand uses the two-weapon row.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 4,
+        "abilities": {
+          "agi": 6
+        },
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/throwing_weapons"
+            ],
+            "min": 30
+          }
+        ],
+        "perks": [],
+        "weapon": {
+          "skill": "core:skill/throwing_weapons",
+          "allow_properties": [
+            "thrown"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "thrown_draw_free",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:hand_to_throw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "knife_fan",
+      "label": "Knife Fan",
+      "description": "You fan three blades from your fingers: you may use the Knife Fan maneuver.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 8,
+        "perks": [
+          {
+            "perk": "core:feature/hand_to_throw"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/throwing_weapons",
+          "allow_properties": [
+            "thrown"
+          ]
+        }
+      },
+      "ranks": 1,
+      "unlocks": [
+        "core:maneuver/knife_fan"
+      ],
+      "modifiers": []
+    },
+    {
+      "key": "skipping_edge",
+      "label": "Skipping Edge",
+      "description": "A blade that drops its target does not stop: it carries on to a foe within 2 units, at -10.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 14,
+        "perks": [
+          {
+            "perk": "core:feature/knife_fan"
+          }
+        ],
+        "weapon": {
+          "skill": "core:skill/throwing_weapons",
+          "allow_properties": [
+            "thrown"
+          ]
+        }
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "thrown_carry_reach",
+          "operation": "add",
+          "value": 2,
+          "source": "feature:skipping_edge",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "thrown_carry_attack",
+          "operation": "add",
+          "value": -10,
+          "source": "feature:skipping_edge",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "lobbing_arm",
+      "label": "Lobbing Arm",
+      "description": "You throw a flask like a stone: a grenade's range is half again as long, and thrown damage perks such as Thrown Mastery add to every grenade's damage.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 6,
+        "skills": [
+          {
+            "any_of": [
+              "core:skill/throwing_weapons"
+            ],
+            "min": 40
+          }
+        ],
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "lobbing_arm",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:lobbing_arm",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "grenade_range",
+          "operation": "multiply",
+          "value": 1.5,
+          "source": "feature:lobbing_arm",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "short_fuse",
+      "label": "Short Fuse",
+      "description": "You cut the fuse to the breath: foes' area roll against your grenades is made at -10, at -20 at the second tier.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 10,
+        "perks": [
+          {
+            "perk": "core:feature/lobbing_arm"
+          }
+        ]
+      },
+      "ranks": 2,
+      "rank_levels": [
+        10,
+        16
+      ],
+      "rank_values": {
+        "grenade_area_roll": [
+          -10,
+          -20
+        ]
+      },
+      "modifiers": [
+        {
+          "target": "grenade_area_roll",
+          "operation": "add",
+          "value": -10,
+          "source": "feature:short_fuse",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "long_throw",
+      "label": "Long Throw",
+      "description": "You throw long and true: the range penalties of thrown weapons and grenades are halved.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "level": 18,
+        "abilities": {
+          "per": 7
+        },
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "thrown_range_penalty",
+          "operation": "multiply",
+          "value": 0.5,
+          "source": "feature:long_throw",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "phylactery",
+      "label": "Phylactery",
+      "description": "Your soul is bound to a vessel, a phylactery kept hidden. When your body is destroyed, you return after a time, unless the vessel is destroyed first.",
+      "type": "perk",
+      "category": "magic",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "phylactery_return",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:phylactery",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "vampiric_bite",
+      "label": "Vampiric Bite",
+      "description": "Your bite drains blood: each bite that lands drains hit points from the target and heals you by the same amount. Engine not yet built; the drain is a pending modifier.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "vampiric_drain",
+          "operation": "add",
+          "value": 100,
+          "source": "feature:vampiric_bite",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "fed_regeneration",
+      "label": "Fed Regeneration",
+      "description": "You regenerate hit points each turn while fed, that is after a recent meal of blood from a living foe, and not otherwise. Engine not yet built; the regeneration is a pending modifier.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "fed_hp_regen",
+          "operation": "add",
+          "value": 2,
+          "source": "feature:fed_regeneration",
+          "origin": "core:origin/trained"
+        }
+      ]
+    },
+    {
+      "key": "night_sight",
+      "label": "Night Sight",
+      "description": "You can see in dim light as if it were bright light, and in darkness as if it were dim light, out to 12 units.",
+      "type": "perk",
+      "category": "combat",
+      "prerequisite": {
+        "abilities": {},
+        "perks": []
+      },
+      "ranks": 1,
+      "modifiers": [
+        {
+          "target": "darkvision",
+          "operation": "grant",
+          "value": 1,
+          "source": "feature:night_sight",
+          "origin": "core:origin/trained"
+        },
+        {
+          "target": "darkvision_range",
+          "operation": "add",
+          "value": 12,
+          "source": "feature:night_sight",
+          "origin": "core:origin/trained"
         }
       ]
     }

@@ -4,7 +4,7 @@ import { API, type AmmunitionInput } from '../api';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import schema from '../../../../ruleset/schemas/schema.json';
 import { Attempt } from './attempt';
@@ -14,7 +14,7 @@ export const THROWN = 'thrown';
 export const KINDS: readonly string[] = [...schema.definitions.ammoKind.enum, THROWN];
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, TranslatePipe],
+  imports: [Alert, Card, RecordView, NumberField, TranslatePipe],
   selector: 'rw-ammunition',
   styleUrl: './panel.css',
   templateUrl: './ammunition.html',

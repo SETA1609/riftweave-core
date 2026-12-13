@@ -25,7 +25,7 @@ A background lives in `data/backgrounds/core.json` and is validated by `backgrou
 
 - `id` (integer), `key`, `label`, `description`, optional `source` — standard (new ID convention).
 - `category` — loose string for grouping (wilderness, military, arcane, criminal, noble, religious, scholarly, merchant, etc.). Not mechanically enforced.
-- `skill_bonuses` — array of `{ skill, bonus }`. The `bonus` (typically 6–12) is added once at creation after the normal attribute-seeded base is calculated. These are permanent starting ranks.
+- `skill_bonuses` — array of `{ skill, bonus }`, at least three (the schema refuses fewer). The `bonus` (typically 6–12) is added once at creation after the normal attribute-seeded base is calculated. These are permanent starting ranks.
 - `starting_equipment` — array of `{ item, quantity? }`. Item references use the namespaced format `core:<category>/<key>` (e.g. `core:weapon/shortsword`, `core:armor/leather_jerkin`, `core:consumable/potion_minor_healing`). Bare keys are also accepted. The engine is responsible for actually adding the items to the character's inventory.
 - `starting_spells` — array of spell refs (namespaced `core:spell/<key>`) the character knows from day one. Useful for low-magic or tradition-based casters. The character still needs the governing `<color>_magic` skill to cast them reliably.
 - `granted_features` — array of feature/perk refs (namespaced `core:feature/<key>`) granted automatically (in addition to any chosen creation perks or racial traits). Use sparingly; most backgrounds express their benefit through skills + gear rather than full perks.
@@ -52,9 +52,30 @@ Recommended creation order (see [`character-creation.md`](./character-creation.m
 6. Compute bases + spend level-1 pool (respecting 2:1 / 1:1)
 7. ...derive, gear, element, etc.
 
+### Flat bonuses
+
+A background raises at least three skills by a flat amount, once, at creation, so those start higher
+than the rest (owner, 2026-12-11, GD_S01_15). There is no choice to make: the bonuses are the
+background's. Weapon variety comes from having more backgrounds that raise a weapon
+([GD_S01_16](../issues/open/GD_S01_16_weapon-backgrounds.md)), not from picking one skill of a list.
+
+```
+start     skill_start(attribute) + background skill_bonus
+```
+
+A monster has no background, and its skills are what its row writes
+([actor-sheet.md](../core/actor-sheet.md)).
+
+- **The size.** Bonuses stay at today's 6 to 12; the former soldier gains athletics at 8 for its
+  third. The +20 of the old trained skill is gone, so a level 1 character starts weaker in its main
+  skill than the [level 1 review](../playtests/level-one-review.md) measured. Whether a main skill
+  takes a larger flat bonus is `GD_S01_13_level-one-damage-and-cost`'s to retune with the damage and
+  the cost. [U]
+- **The builds** name a `background`, not a skill (`builds/core.json`).
+
 ## Suggestions & Catalog
 
-Here are concrete, ready-to-use backgrounds plus additional ideas for expansion. The initial data set implements the first eight.
+Here are concrete, ready-to-use backgrounds plus additional ideas for expansion. The initial data set implements the first eight; GD_S01_16 adds six weapon backgrounds, so every combat weapon skill is raised by one (blades, blunt, piercing, unarmed, shields, bows, crossbows, guns, throwing weapons).
 
 ### Implemented (in `data/backgrounds/core.json`)
 
@@ -68,6 +89,12 @@ Here are concrete, ready-to-use backgrounds plus additional ideas for expansion.
 | `arcane_apprentice`| arcane     | Red Magic +10, Lore +12, Investigation +6 + *Fire Bolt* + *Ward* + staff | Collegiate or tower apprentice      |
 | `wilderness_hunter`| wilderness | Survival +10, Bows +12, Stealth +8 + longbow + leather + handaxe | Bounty hunter / trapper             |
 | `itinerant_priest`| religious   | White Magic +10, Persuasion +8, Lore +8 + *Mend Wounds* + *Blessing* + staff + potions | Wandering holy person               |
+| `pit_fighter`     | military    | Unarmed +12, Athletics +10, Intimidation +8 + brass knuckles + potion | Cage or arena brawler               |
+| `town_watch`      | military    | Blunt +12, Shields +10, Investigation +8 + mace + shield | City guard / constable              |
+| `gunner`          | military    | Guns +12, Engineering +10, Repair +8 + flintlock pistol + rations | Powder-and-shot soldier             |
+| `caravan_guard`   | military    | Crossbows +12, Animal Handling +10, Survival +8 + light crossbow + rations | Road guard / escort                 |
+| `knife_thrower`   | criminal    | Throwing Weapons +12, Sleight of Hand +10, Athletics +8 + throwing knife + dagger | Carnival act / back-alley thrower   |
+| `duellist`        | military    | Piercing +12, Deception +10, Insight +8 + rapier + dagger | Gentleman's blade / duelling second |
 
 ### Additional Strong Suggestions (not yet in data)
 

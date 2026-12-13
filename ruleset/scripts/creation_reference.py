@@ -223,8 +223,6 @@ def run_check(vector):
         row["key"]: evaluate_formula(progression["skill_start"], {}, {"attribute": attributes[row["associated_ability"]]}) + bonuses.get(row["key"], 0)
         for row in skills
     }
-    derived = run_derived({"actor": {"attributes": attributes, "level": progression["start_level"]}, "modifiers": modifiers})
-
     # The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
     most_starting = apply_modifiers(rules["starting_perks"], [m for m in modifiers if m["target"] == TARGET_STARTING_PERKS])
     starting_perks = _chosen(draft.get(STEP_PERKS, []), FEATURE, FEATURE, lambda key: key in features, problems, STEP_PERKS)
@@ -243,6 +241,10 @@ def run_check(vector):
             starting_perks.remove(key)
     if len(starting_perks) > most_starting:
         problems.append({"step": STEP_PERKS, "message": f"at most {most_starting} starting perks, {len(starting_perks)} chosen"})
+
+    # The derived maxima count the starting perks too, as a session emits every held perk again (BE_S25_10).
+    counted = modifiers + [m for key in starting_perks for m in emit_perk(features[key], 1)]
+    derived = run_derived({"actor": {"attributes": stored, "level": progression["start_level"]}, "modifiers": counted})
 
     problems.sort(key=lambda problem: STEPS.index(problem["step"]))
     steps = _steps(draft, problems, nothing_to_choose={STEP_PERKS} if most_starting == 0 else set())
@@ -267,6 +269,8 @@ def run_finish(vector):
     stored, derived = checked["_stored"], checked["derived"]
     actor = {
         "sex": vector["draft"][STEP_SEX],
+        "race": vector["draft"][STEP_RACE],
+        "background": vector["draft"][STEP_BACKGROUND],
         "attributes": stored["attributes"],
         "level": load_data("progression/core.json")["progression"]["start_level"],
         "xp": 0,

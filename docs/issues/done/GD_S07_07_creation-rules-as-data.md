@@ -8,7 +8,7 @@
   - attributes: every one **starts at 4**, **10 points** to distribute, at most **10** in any one before racial modifiers; racial `abilityModifiers` apply after, and may go past 10 or below 4 (owner kept 4 + 10 on 2026-11-19);
   - creation perks: 0 to 2;
   - tag skills: exactly 3;
-  - the level-1 skill-point pool and the skill base ratings (already formulas: name them from here, do not copy them).
+  - the level-1 skill-point pool and the skill base ratings (already formulas: reference them here rather than repeating them).
   - Where: a `creation` block in `progression/core.json` (or its own small table) with its schema [A]; docs/modules/character-creation.md quotes it and links to it, so the numbers are written once.
   - The suggested builds (`ruleset/data/builds/core.json`) are checked against these numbers, not against constants in `test_builds.py` [A].
 - Keys: the `creation` block (`attribute_start`, `attribute_points`, `attribute_max`, `creation_perks_max`, `tag_skills`) [A]

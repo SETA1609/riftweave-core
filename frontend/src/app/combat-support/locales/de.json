@@ -3,7 +3,6 @@
   "overwatch": "Überwachung",
   "command_summons": "Beschworene befehligen",
   "share": "Teilen",
-  "wuxing": "Phasenzyklus",
   "send": "Auswerten",
   "main_hand": "Haupthand",
   "off_hand": "Nebenhand",
@@ -28,9 +27,5 @@
   "sharer": "Teilende Figur",
   "cha": "CHA der Figur",
   "distance": "Entfernung",
-  "elapsed": "vergangene Züge",
-  "actor_phase": "Phase des Handelnden",
-  "recipient_phase": "Phase des Ziels",
-  "actor_magnitude": "Stärke des Handelnden",
-  "recipient_magnitude": "Stärke des Ziels"
+  "elapsed": "vergangene Züge"
 }

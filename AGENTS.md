@@ -231,6 +231,7 @@ AI is welcome as a tool, and a human always reviews before committing ([AI rules
 - `docs/core/data-model.md` — the shape of the data; `docs/theory/data-models.md` — why
 - `docs/theory/dispatch.md` — why dispatch is a switch or a table and meaningful strings are constants
 - `docs/theory/indexeddb.md` — how the web app keeps data in IndexedDB, store by store, and data-oriented design
+- `docs/theory/webmcp.md` — WebMCP: a web page as a tool server for agents, what the browser checks and what it does not, and what that means for story S32
 - `docs/theory/json-schema.md` — how JSON Schema validates and resolves `$ref`, why the ruleset uses it, and where draft-07 surprises
 - `docs/core/` — kernel rules; `docs/modules/` — core systems in detail and modules (start here before adding new mechanics)
 - `ruleset/schemas/schema.json` — shared definitions

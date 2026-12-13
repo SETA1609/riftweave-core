@@ -3,7 +3,6 @@
   "overwatch": "Vigilancia",
   "command_summons": "Ordenar invocaciones",
   "share": "Compartir",
-  "wuxing": "Ciclo de fases",
   "send": "Resolver",
   "main_hand": "mano principal",
   "off_hand": "mano secundaria",
@@ -28,9 +27,5 @@
   "sharer": "quien comparte",
   "cha": "CAR de quien comparte",
   "distance": "distancia",
-  "elapsed": "turnos transcurridos",
-  "actor_phase": "fase del actor",
-  "recipient_phase": "fase del receptor",
-  "actor_magnitude": "magnitud del actor",
-  "recipient_magnitude": "magnitud del receptor"
+  "elapsed": "turnos transcurridos"
 }

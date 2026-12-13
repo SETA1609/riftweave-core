@@ -1,0 +1,5 @@
+<span class="name">{{ label() }}</span>
+<span class="figures">{{ value() }} / {{ max() ?? '–' }}</span>
+<div class="bar" role="meter" [attr.aria-label]="label()" aria-valuemin="0" [attr.aria-valuemax]="max()" [attr.aria-valuenow]="value()">
+  <div class="fill" [style.width.%]="share()"></div>
+</div>

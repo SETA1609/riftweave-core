@@ -1,0 +1,23 @@
+{
+  "title": "Menú de acciones",
+  "main_hand": "Mano principal",
+  "off_hand": "Mano secundaria",
+  "ap_bar": "PA restantes",
+  "ap_left": "{{left}} / {{pool}} PA",
+  "mana_left": "Maná {{mana}}",
+  "cost_ap": "{{ap}} PA",
+  "cost_mana": "{{mana}} PM",
+  "empty": "No se pudo leer el menú.",
+  "kind_action": "Acciones",
+  "kind_attack": "Ataques",
+  "kind_maneuver": "Maniobras",
+  "kind_stance": "Posturas",
+  "kind_spell": "Conjuros",
+  "kind_order": "Órdenes",
+  "why_loadout": "Las manos sostienen lo que no es",
+  "why_condition": "Una condición lo impide",
+  "why_no_summon": "No hay invocación",
+  "why_ap": "Faltan PA",
+  "why_mana": "Falta maná",
+  "why_stamina": "Falta aguante"
+}

@@ -1,0 +1,2 @@
+### DE_S02_07_pydantic-models-for-creation Typed models for the creation command in Python
+- Added: pydantic models for the `creation` command, generated from `backend/contract/creation.json` (`ruleset/scripts/models/creation.py`); the Python reference refuses a creation input with an unknown field, an operation that is not defined, or a wrong type, as the Go core does. The creation vectors pass unchanged.

@@ -1,6 +1,7 @@
 // The attack panels (FE_S28_05, frontend/src/app/attack-panels/attack-panels.md): a full attack with
 // a roll per strike, recovered rounds, and an action list over its budget.
 import { expect, test } from '@playwright/test';
+import { entry } from './helpers';
 
 for (const width of [1280, 375]) {
   test(`a full attack, recovered arrows, and an over-budget turn at ${width}px`, async ({ page }) => {
@@ -19,13 +20,13 @@ for (const width of [1280, 375]) {
     const ammunition = page.getByRole('region', { name: 'Ammunition' });
     await ammunition.getByLabel('fired arrow').fill('7');
     await ammunition.getByRole('button', { name: 'Recover ammunition' }).click();
-    await expect(ammunition.getByRole('row', { name: /^arrow/ }).getByRole('cell')).toHaveText('3');
+    await expect(entry(ammunition, 'arrow')).toHaveText('3');
 
     const budget = page.getByRole('region', { name: 'AP budget' });
     for (let turn = 0; turn < 3; turn++) await budget.getByRole('button', { name: 'Add action' }).click();
     await budget.getByRole('button', { name: 'Price the actions' }).click();
-    await expect(budget.getByRole('row', { name: /^cost/ }).getByRole('cell')).toHaveText('9');
-    await expect(budget.getByRole('row', { name: /^pool/ }).getByRole('cell')).toHaveText('3');
+    await expect(entry(budget, 'cost')).toHaveText('9');
+    await expect(entry(budget, 'pool')).toHaveText('3');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }

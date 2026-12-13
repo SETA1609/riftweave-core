@@ -1,0 +1,14 @@
+#### FE_S08_34_arena-page Fight in the arena, turn by turn, in the app (frontend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S08_32_arena-command, FE_S08_16_action-menu-page
+- Modified: 2026-12-11
+- Do: Owner request, 2026-12-11: a person playtests a fight in the browser, the same arena an agent drives through MCP.
+  - **Set up:** pick a saved character and one or more monsters from the bestiary with counts, a seed (shown, so the fight can be shared and replayed), and whether the monsters play themselves or the person plays them.
+  - **The fight:** both sides' HP, SP, mana, and conditions; the round and whose turn; the action menu panel (`rw-action-menu`, FE_S08_16) for the actor on turn, with the AP left as a bar.
+  - **The ledger:** each finished round lists, per actor, the AP it had, each action and its cost, and the verdict; `unspent` and `passed` stand out by text and an icon, not by colour alone. Ending a turn with an affordable entry left asks to confirm the pass.
+  - **Holds no rule:** every number comes from the `arena` command, in the API and the WebAssembly app alike. The fight saves as a session and replays.
+- Keys: the `play/arena` route, `rw-arena`, `rw-ap-ledger`
+- Files: ~12 (frontend/src/app/arena/ arena.ts, .html, .css, .md, arena.spec.ts, ap-ledger.ts and its files, api.ts, app.routes.ts, the menu entry, locales, frontend/e2e/arena.spec.ts, docs/backend/frontend.md, changes/FE_S08_34_arena-page.md)
+- See: docs/issues/open/BE_S08_32_arena-command.md, docs/issues/open/FE_S08_16_action-menu-page.md, frontend/src/app/encounter, frontend/src/app/attack.ts
+- Done when: a Playwright spec, in the API and the WebAssembly app, starts a fight of a saved character against a bandit with a fixed seed, plays a round spending all AP, sees the round's ledger `spent`, passes a turn early and sees `passed`, and plays to the end; a Vitest spec renders each verdict.

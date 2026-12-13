@@ -22,7 +22,7 @@ function check(draft: Draft) {
   const done: Record<string, boolean> = { name: !!draft.name, sex: !!draft.sex, race: !!draft.race };
   done['review'] = done['name'] && done['sex'] && done['race'];
   const steps = FLOW.map(({ step }) => ({ step, status: done[step] ? 'done' : 'todo', messages: done[step] || step === 'review' ? [] : [`${step} is needed`] }));
-  return { complete: done['review'], problems: [], steps, next: steps.find((one) => one.status !== 'done')?.step ?? null, points_left: 10, attributes: { str: 6 + (draft.points?.['str'] ?? 0) }, skills: {}, derived: { hp: 20 } };
+  return { complete: done['review'], problems: [], steps, next: steps.find((one) => one.status !== 'done')?.step ?? null, points_left: 10, attributes: { str: 6 + (draft.points?.['str'] ?? 0) }, skills: {}, derived: { hp: 20, sp: 5, toxicity_limit: 40 } };
 }
 
 const RULES = {
@@ -115,5 +115,10 @@ describe('the creation flow', () => {
     expect(page.railOpen()).toBe('name');
     page.wide.set(false);
     expect(page.progress().map((one) => one.key)).toEqual(['name', 'sex', 'race', 'review']);
+  });
+
+  it('shows the derived stats a table plays, under their abbreviations and without stamina', async () => {
+    const page = await opened();
+    expect(Object.keys(page.derivedLabels())).toEqual(['HP', 'tox limit']);
   });
 });

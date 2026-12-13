@@ -1,0 +1,7 @@
+.viewer {
+  margin-bottom: var(--space-3);
+}
+
+.unseen {
+  color: var(--muted);
+}

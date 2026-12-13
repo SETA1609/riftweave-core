@@ -13,7 +13,7 @@ import { StorageAlerts } from './ui/storage-alerts';
 const SAVE: SaveRecord = { id: 'save-1', name: 'Mara', rules_version: '1.0.0', last_played: '2026-11-29T10:00:00.000Z', last_backup: null, session: { log: [] } as never };
 /** A record of today's characters store, as version 1 wrote it. */
 const CHARACTER: SavedCharacter = {
-  character: { id: '11111111-1111-4111-8111-111111111111', name: 'Tam', revision: 1, changed_by: 'player', changed_at: '2026-11-29T10:00:00Z' },
+  character: { id: 'c0ffee00-beef-4ace-8bad-f00dcafe0001', name: 'Tam', revision: 1, changed_by: 'player', changed_at: '2026-11-29T10:00:00Z' },
   data: { attributes: {}, level: 1 } as never,
   rules_version: '1.0.0',
   modules: [],

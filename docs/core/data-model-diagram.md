@@ -12,7 +12,7 @@ An entity is a collection of rows, its `key` the primary key. A line is a refere
 other collection, so many rows name one. Composition bases are references too: an equipment row's
 `base` names an equipment base, a monster's `base` a creature type or a monster.
 
-49 collections; 77 pairs of collections joined by a reference.
+50 collections; 79 pairs of collections joined by a reference.
 
 ## Overview
 
@@ -50,6 +50,7 @@ erDiagram
         string skill_priorities_skill FK
         string spells FK
         string suggested_tag_skills FK
+        string weapon_skill FK
     }
     CALLED_SHOTS {
         string key PK
@@ -138,6 +139,8 @@ erDiagram
         string natural_weapon FK
         string prerequisite_perks_perk FK
         string prerequisite_skills_any_of FK
+        string prerequisite_weapon_family FK
+        string prerequisite_weapon_skill FK
         string rider FK
         string share_bonus FK
         string summon_bonus FK
@@ -263,11 +266,15 @@ erDiagram
     TIERS {
         string key PK
     }
+    WEAPON_FAMILIES {
+        string key PK
+        string skill FK
+    }
     BACKGROUNDS }o--|| EQUIPMENT : "starting_equipment[].item"
     BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[]"
     BACKGROUNDS }o--|| SPELLS : "starting_spells[]"
     BUILDS }o--|| FEATURES : "creation_perks[], perks_by_level{}"
-    BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[]"
+    BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[], weapon.skill"
     BUILDS }o--|| SPELLS : "spells[]"
     CALLED_SHOTS }o--|| CONDITIONS : "riders[].condition"
     CHARACTER_TEMPLATES }o--|| FEATURES : "perks[].perk, prerequisite.perks[].perk"
@@ -302,9 +309,10 @@ erDiagram
     FEATURES }o--|| MONSTER_TEMPLATES : "unlocks[]"
     FEATURES }o--|| NATURAL_WEAPONS : "natural_weapon"
     FEATURES }o--|| ORIGINS : "bound_weapon_effects[].origin, modifiers[].origin"
-    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[]"
+    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[], prerequisite.weapon.skill"
     FEATURES }o--|| STANCES : "unlocks[]"
     FEATURES }o--|| SUMMON_BONUSES : "share.bonus, summon_bonus"
+    FEATURES }o--|| WEAPON_FAMILIES : "prerequisite.weapon.family"
     HAZARDS }o--|| CHECKS : "avoid.check, detect.check, disarm.check"
     HAZARDS }o--|| EFFECTS : "effects[]"
     INGREDIENTS }o--|| EFFECTS : "effects[]"
@@ -340,6 +348,7 @@ erDiagram
     STANCES }o--|| SKILLS : "main_skills[], off_skills[]"
     SUMMONS }o--|| MONSTERS : "variants[]"
     TABLES }o--|| EQUIPMENT : "entries[].item"
+    WEAPON_FAMILIES }o--|| SKILLS : "skill"
 ```
 
 ## Characters
@@ -383,6 +392,8 @@ erDiagram
         string natural_weapon FK
         string prerequisite_perks_perk FK
         string prerequisite_skills_any_of FK
+        string prerequisite_weapon_family FK
+        string prerequisite_weapon_skill FK
         string rider FK
         string share_bonus FK
         string summon_bonus FK
@@ -424,6 +435,9 @@ erDiagram
     SUMMON_BONUSES {
         string key PK
     }
+    WEAPON_FAMILIES {
+        string key PK
+    }
     BACKGROUNDS }o--|| EQUIPMENT : "starting_equipment[].item"
     BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[]"
     BACKGROUNDS }o--|| SPELLS : "starting_spells[]"
@@ -440,9 +454,10 @@ erDiagram
     FEATURES }o--|| MONSTER_TEMPLATES : "unlocks[]"
     FEATURES }o--|| NATURAL_WEAPONS : "natural_weapon"
     FEATURES }o--|| ORIGINS : "bound_weapon_effects[].origin, modifiers[].origin"
-    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[]"
+    FEATURES }o--|| SKILLS : "prerequisite.skills[].any_of[], prerequisite.weapon.skill"
     FEATURES }o--|| STANCES : "unlocks[]"
     FEATURES }o--|| SUMMON_BONUSES : "share.bonus, summon_bonus"
+    FEATURES }o--|| WEAPON_FAMILIES : "prerequisite.weapon.family"
     RACES }o--|| FEATURES : "traits[].id"
     RACES }o--|| RACES : "lineage.parent_race"
     SKILL_GROUPS }o--|| SKILLS : "skills[]"
@@ -507,7 +522,7 @@ erDiagram
 
 ## Items and crafting
 
-The `equipment`, `materials`, `gems`, `tiers`, `ingredients`, `recipes`, `crafted_items`, `forms` collections and what they name.
+The `equipment`, `weapon_families`, `materials`, `gems`, `tiers`, `ingredients`, `recipes`, `crafted_items`, `forms` collections and what they name.
 
 ```mermaid
 erDiagram
@@ -567,6 +582,10 @@ erDiagram
     TIERS {
         string key PK
     }
+    WEAPON_FAMILIES {
+        string key PK
+        string skill FK
+    }
     CRAFTED_ITEMS }o--|| EFFECTS : "coatings[].effect, enchantments[].effect"
     CRAFTED_ITEMS }o--|| EQUIPMENT : "base_key"
     CRAFTED_ITEMS }o--|| GEMS : "engraving_jewel.gem_key"
@@ -579,6 +598,7 @@ erDiagram
     INGREDIENTS }o--|| EFFECTS : "effects[]"
     RECIPES }o--|| CRAFTED_ITEMS : "output.crafted_item_key"
     RECIPES }o--|| SKILLS : "skill"
+    WEAPON_FAMILIES }o--|| SKILLS : "skill"
 ```
 
 ## Monsters and the world

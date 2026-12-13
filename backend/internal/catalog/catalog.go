@@ -10,11 +10,13 @@ import (
 	"fmt"
 	"io/fs"
 	"maps"
+	"math"
 	"slices"
 	"strings"
 	"sync"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
+	"github.com/SETA1609/riftweave-core/backend/internal/economy"
 	"github.com/SETA1609/riftweave-core/backend/internal/spellcraft"
 )
 
@@ -125,6 +127,8 @@ var collections = []collection{
 		columns: []Column{{"label", "Material"}, {"tier", "Tier"}, {"phase", "Phase"}, {"weight_factor", "Weight"}, {"value_factor", "Value"}, {"tags", "Tags"}}},
 	{name: "gems", label: "Gems", category: "gem", file: "gems/core.json", wrapper: "gems",
 		columns: []Column{{"label", "Gem"}, {"tier", "Tier"}, {"phase", "Phase"}}},
+	{name: "crafted_items", label: "Crafted items", category: "crafted_item", file: "crafting/crafted_items.json", wrapper: "crafted_items",
+		columns: []Column{{"label", "Item"}, {"base_key", "Base"}, {"material_key", "Material"}, {"phase", "Phase"}, {"attack_bonus", "Attack"}, {"defense_bonus", "Defense"}, {"price_copper", "Price (cp)"}}},
 	{name: "monsters", label: "Monsters", category: "monster", file: "monsters/core.json", wrapper: "monsters", baseDirectory: "monsters/bases", identity: []string{"key", "source"},
 		columns: []Column{{"label", "Monster"}, {"level", "Level"}, {"size", "Size"}, {"phase", "Phase"}, {"tags", "Tags"}}},
 	{name: "spells", label: "Spells", category: "spell", file: "spells/core.json", wrapper: "spells", identity: []string{"key", "label", "description", "source"},
@@ -249,6 +253,10 @@ func build(ruleset *data.Ruleset) tables {
 			if entry.name == spellsCollection {
 				composed = withMana(ruleset, composed)
 			}
+			if entry.name == craftedCollection {
+				composed = withCrafted(ruleset, result, composed)
+			}
+			composed = withPrice(ruleset, composed)
 			result[entry.name] = append(result[entry.name], Row{Ref: row.ref, Source: row.source, Row: composed})
 		}
 	}
@@ -280,6 +288,84 @@ func withMana(ruleset *data.Ruleset, row map[string]any) map[string]any {
 	}
 	cost["mana"] = float64(mana)
 	shown["cost"] = cost
+	return shown
+}
+
+// Field names of the computed columns and of the rows they are computed from.
+const (
+	craftedCollection = "crafted_items"
+	fieldCost         = "cost"
+	fieldPhase        = "phase"
+	fieldPrice        = "price_copper"
+	fieldValueFactor  = "value_factor"
+	fieldBase         = "base_key"
+	fieldMaterial     = "material_key"
+	fieldJewel        = "engraving_jewel"
+	fieldGem          = "gem_key"
+)
+
+// withPrice is a row that has a cost shown with its price in copper in `price_copper`, so a filter
+// and a sort compare prices written in different coins; no row stores it (a computed value is
+// never stored). A row without a cost, or in a coin that is not a denomination, is as it was.
+func withPrice(ruleset *data.Ruleset, row map[string]any) map[string]any {
+	stored, ok := row[fieldCost].(map[string]any)
+	if !ok {
+		return row
+	}
+	quantity, _ := stored["quantity"].(float64)
+	unit, _ := stored["unit"].(string)
+	copper, err := ruleset.Economy.ToCopper(data.Cost{Quantity: int64(quantity), Unit: unit})
+	if err != nil {
+		return row
+	}
+	var shown map[string]any = maps.Clone(row)
+	shown[fieldPrice] = float64(copper)
+	return shown
+}
+
+// rowOf is the composed row a ref names in the tables built so far, nil when there is none.
+func rowOf(built tables, ref string) map[string]any {
+	for _, rows := range built {
+		for _, row := range rows {
+			if row.Ref == ref {
+				return row.Row
+			}
+		}
+	}
+	return nil
+}
+
+// withCrafted is a crafted item shown with what it is composed from (docs/modules/crafting.md):
+// its phase, the engraved gem's, else the material's, else the base's, and its price, the base's
+// price in copper times the material's value factor (1 with no material), rounded down by the
+// price formula (docs/core/economy.md#price). Neither is stored in a row.
+func withCrafted(ruleset *data.Ruleset, built tables, row map[string]any) map[string]any {
+	var shown map[string]any = maps.Clone(row)
+	baseRef, _ := row[fieldBase].(string)
+	materialRef, _ := row[fieldMaterial].(string)
+	var base, material, gem map[string]any = rowOf(built, baseRef), rowOf(built, materialRef), nil
+	if jewel, ok := row[fieldJewel].(map[string]any); ok {
+		gemRef, _ := jewel[fieldGem].(string)
+		gem = rowOf(built, gemRef)
+	}
+	for _, source := range []map[string]any{gem, material, base} {
+		if phase, ok := source[fieldPhase]; ok {
+			shown[fieldPhase] = phase
+			break
+		}
+	}
+	baseCopper, hasBase := base[fieldPrice].(float64)
+	if !hasBase {
+		return shown
+	}
+	const percent = 100
+	var valuePercent int64 = percent
+	if factor, ok := material[fieldValueFactor].(float64); ok {
+		valuePercent = int64(math.Round(factor * percent))
+	}
+	if price, err := economy.Price(ruleset, int64(baseCopper), valuePercent, percent); err == nil {
+		shown[fieldPrice] = float64(price)
+	}
 	return shown
 }
 

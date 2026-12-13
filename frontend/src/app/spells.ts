@@ -6,7 +6,8 @@ import { API, type AuthorInput, type AuthorResult } from './api';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
-import { KeyValueList } from './ui/key-value-list';
+import { CostCard, costOf } from './ui/cost-card';
+import { EffectEditor, newEffect, type AppliedEffect } from './ui/effect-editor';
 import { NumberField } from './ui/number-field';
 import { SelectField, type Option } from './ui/select-field';
 import { TextField } from './ui/text-field';
@@ -15,19 +16,18 @@ import de from '../locales/spells/de.json';
 import en from '../locales/spells/en.json';
 import es from '../locales/spells/es.json';
 
+export { TARGETS, type AppliedEffect } from './ui/effect-editor';
+
 export const AUTHOR = { Check: 'check', Load: 'load', Effects: 'effects' } as const;
 export const SPELL_KIND = 'spell';
 export const EXPORT_SHAPE = { Core: 'core' } as const;
 export const EXPORT_FILE = 'spells.json';
 export const CHECK_DELAY_MS = 300;
 export const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet', 'white', 'black'] as const;
-export const TARGETS = ['self', 'touch', 'ranged', 'area', 'world'] as const;
 
-export type AppliedEffect = { effect: string; magnitude?: number; duration?: number; target?: string; radius?: number; [field: string]: unknown };
 export type SpellRow = { key: string; label: string; description: string; color: string; level: number; delivery?: string; effects: AppliedEffect[]; [field: string]: unknown };
 export type CheckedSpell = NonNullable<AuthorResult['spells']>[number];
 
-/** A request to the author command, typed as the contract's input. */
 export function authorInput(fields: Record<string, unknown>): AuthorInput {
   return fields as unknown as AuthorInput;
 }
@@ -35,7 +35,7 @@ export function authorInput(fields: Record<string, unknown>): AuthorInput {
 const BLANK: SpellRow = { key: 'new_spell', label: 'New Spell', description: '', color: COLORS[0], level: 1, effects: [] };
 
 @Component({
-  imports: [Alert, Card, KeyValueList, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Card, CostCard, EffectEditor, NumberField, SelectField, TextField, TranslatePipe],
   selector: 'rw-spells',
   styleUrl: './spells.css',
   templateUrl: './spells.html',
@@ -49,9 +49,8 @@ export class Spells {
   readonly checked = signal<CheckedSpell | null>(null);
   readonly error = signal('');
   readonly colorOptions: readonly Option[] = COLORS.map((color) => ({ value: color, label: color }));
-  readonly targetOptions: readonly Option[] = TARGETS.map((target) => ({ value: target, label: target }));
   readonly poolOptions = computed<readonly Option[]>(() => this.pool().map((ref) => ({ value: ref, label: ref })));
-  readonly cost = computed(() => this.checked()?.cost ?? null);
+  readonly cost = computed(() => costOf(this.checked()?.cost));
 
   constructor() {
     inject(I18n).register('spells', { en, de, es });
@@ -94,13 +93,13 @@ export class Spells {
     if (field === 'color') void this.refreshPool();
   }
 
-  setEffect(index: number, field: keyof AppliedEffect, value: unknown): void {
-    this.draft.update((row) => ({ ...row, effects: row.effects.map((effect, at) => (at === index ? { ...effect, [field]: value } : effect)) }));
+  setEffect(index: number, effect: AppliedEffect): void {
+    this.draft.update((row) => ({ ...row, effects: row.effects.map((one, at) => (at === index ? effect : one)) }));
   }
 
   addEffect(): void {
     const ref = this.picked();
-    if (ref) this.draft.update((row) => ({ ...row, effects: [...row.effects, { effect: ref, magnitude: 1, target: TARGETS[2] }] }));
+    if (ref) this.draft.update((row) => ({ ...row, effects: [...row.effects, newEffect(ref)] }));
   }
 
   removeEffect(index: number): void {

@@ -3,7 +3,5 @@
   "skill": "skill",
   "value": "value",
   "modifier": "target modifier",
-  "roll_for_me": "roll for me",
-  "resolve": "Resolve",
   "check": "Check"
 }

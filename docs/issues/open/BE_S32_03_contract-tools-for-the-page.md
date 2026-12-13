@@ -1,0 +1,14 @@
+#### BE_S32_03_contract-tools-for-the-page The contract's tool definitions, for the page as well as the MCP server
+- Status: todo
+- Priority: low
+- Needs: FE_S32_02_webmcp-spec-spike
+- Modified: 2026-12-09
+- Do: Owner request, 2026-12-09: the page's tools should come from the same contract as the MCP server's, so the two never differ.
+  - **What exists** [V 2026-12-09, `backend/mcp/mcp.go`]: the MCP server generates its tools (`name`, `description`, `inputSchema`) from `backend/contract/` at start-up, on stdio, as an adapter that holds no rule.
+  - **Share the generator:** the part that turns a contract file into a tool definition moves out of the stdio server into a package both can use, so the server and the page's list are one function. The page gets the list as data (the generated OpenAPI document, or a file in the WebAssembly build) [A], decided after FE_S32_02.
+  - **Follow the spike's choices** on which commands are tools and which change state; the definition says which a tool is.
+  - The tool list is a vector: the same contract gives the same list over stdio and in the page.
+- Keys: a shared tool-definition builder; a `GET` or a file the page reads
+- Files: ~8 (backend/mcp/, a new shared package, backend/cmd/riftweave-server/, frontend/src/api/openapi.d.ts if the list is an endpoint, docs/backend/mcp.md, docs/decisions/BE_S32_03_contract-tools-for-the-page.md, changes/BE_S32_03_contract-tools-for-the-page.md)
+- See: backend/mcp/mcp.go, docs/backend/mcp.md
+- Done when: a test shows the stdio server and the page's list agree tool for tool; the MCP tests pass unchanged; the complexity gate and the string-literal gate pass.

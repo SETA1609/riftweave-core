@@ -17,8 +17,8 @@ RUN npx --yes npm@11.21.1 ci --no-audit --no-fund
 COPY frontend/ ./
 # The playthrough screen reads its steps from the vectors.
 COPY ruleset/tests/vectors/playthrough.json /src/ruleset/tests/vectors/playthrough.json
-# The api configuration: the app calls the server behind nginx, not the core in WebAssembly.
-RUN npm run build -- --configuration api
+# The container configuration: the app calls the server behind nginx, with no dev console.
+RUN npm run build -- --configuration container
 
 FROM docker.io/library/nginx:1.29.3-alpine
 COPY --from=api /out/riftweave-server /usr/local/bin/riftweave-server

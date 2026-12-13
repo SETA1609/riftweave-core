@@ -1,0 +1,15 @@
+{
+  "target": "Target",
+  "base": "Base",
+  "modifiers": "Modifiers",
+  "situations": "Situation",
+  "roll": "Roll d100",
+  "manual": "physical roll",
+  "use_manual": "Use this roll",
+  "rolled": "Rolled {{roll}}",
+  "margin": "margin {{margin}}",
+  "tag_pass": "PASS",
+  "tag_fail": "FAIL",
+  "tag_crit": "CRIT",
+  "tag_fumble": "FUMBLE"
+}

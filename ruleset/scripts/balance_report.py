@@ -230,10 +230,51 @@ CHECKS = {
 
 CONSUMABLE_CHECKS = {"toxicity_formula", "instant_toxicity_above_over_time", "stock_potion_below_magic", "scroll_price"}
 
+TEMPLATE_POOLS = ("hp", "mp", "sp")
+BASELINE_ATTRIBUTES = ("str", "per", "end", "int", "wil", "agi", "cha", "lck")
 
-def report(bands, weapons, armor, monsters, consumables=None, spells=None):
+
+def _sheet(level, features, row=None):
+    """The derived sheet of a baseline character (every attribute 5) at a level, with a template
+    row applied as kernel_reference.with_templates applies a held one: its attributes added, its
+    modifiers and its perks' modifiers joined to the modifiers (docs/core/templates.md)."""
+    import kernel_reference
+
+    attributes = dict.fromkeys(BASELINE_ATTRIBUTES, 5)
+    modifiers = []
+    if row is not None:
+        for ability, value in row.get("attributes", {}).items():
+            attributes[ability] = attributes.get(ability, 0) + value
+        modifiers += row.get("modifiers", [])
+        for perk in row.get("perks", []):
+            modifiers += kernel_reference.emit_perk(features[perk["perk"].rsplit("/", 1)[-1]], perk.get("rank", 1))
+    return kernel_reference.run_derived({"actor": {"attributes": attributes, "level": level}, "modifiers": modifiers})
+
+
+def template_power_findings(bands, templates):
+    """A template that multiplies a pool by max_ratio or more at a band level, against the same
+    baseline character without it (the template_power check, docs/core/balance.md)."""
+    band = bands["template_power"]
+    features = {row["key"]: row for row in _json("features/core.json")["features"]}
+    found = []
+    for level in band["levels"]:
+        plain = _sheet(level, features)
+        for row in templates:
+            with_row = _sheet(level, features, row)
+            for pool in TEMPLATE_POOLS:
+                if not plain[pool]:
+                    continue
+                ratio = with_row[pool] / plain[pool]
+                if ratio >= band["max_ratio"]:
+                    found.append(_finding("template_power", row["key"], round(ratio, 2), [0, band["max_ratio"]],
+                                          f"level {level}, {pool}: {with_row[pool]} against {plain[pool]} without it"))
+    return found
+
+
+def report(bands, weapons, armor, monsters, consumables=None, spells=None, templates=None):
     """Every finding, with its check's mode and whether the owner accepted it. The consumable
-    checks read consumables and spells, from the data unless given."""
+    checks read consumables and spells, and the template check reads templates, from the data
+    unless given."""
     accepted = {(a["check"], a["subject"]) for a in bands["accepted"]}
     if consumables is None:
         consumables = _json("equipment/consumables.json")["equipment"]
@@ -241,7 +282,11 @@ def report(bands, weapons, armor, monsters, consumables=None, spells=None):
         spells = _json("spells/core.json")["spells"]
     findings = []
     for check in bands["checks"]:
-        if check["key"] in CONSUMABLE_CHECKS:
+        if check["key"] == "template_power":
+            if templates is None:
+                templates = _json("character_templates/core.json")["character_templates"]
+            found = template_power_findings(bands, templates)
+        elif check["key"] in CONSUMABLE_CHECKS:
             found = CHECKS[check["key"]](bands, weapons, armor, monsters, consumables, spells)
         else:
             found = CHECKS[check["key"]](bands, weapons, armor, monsters)

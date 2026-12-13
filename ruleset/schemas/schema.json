@@ -45,6 +45,11 @@
       ],
       "description": "Color magic school. The governing skill is <color>_magic."
     },
+    "weaponProperty": {
+      "type": "string",
+      "enum": ["ammunition", "finesse", "heavy", "light", "loading", "scatter", "thrown", "two_handed", "versatile"],
+      "description": "A property of a weapon (the weapon `properties` in equipment): the one list that the weapon rows, a perk's held-weapon prerequisite, and a maneuver's weapon filter all draw from. scatter is a cone (docs/core/combat.md#scatter-weapons)."
+    },
     "ammoKind": {
       "type": "string",
       "enum": ["arrow", "bolt", "bullet", "scatter", "stone"],
@@ -345,7 +350,7 @@
     },
     "monsterTemplateRef": {
       "type": "string",
-      "pattern": "^(core:monster_template/[a-z0-9_]+|module:[a-z0-9_]+/monster_template/[a-z0-9_]+)$",
+      "pattern": "^(core:template/[a-z0-9_]+|module:[a-z0-9_]+/template/[a-z0-9_]+)$",
       "description": "A reference to a monster template in monsters/templates.json (docs/modules/monsters.md#templates)."
     },
     "naturalWeaponRef": {
@@ -377,6 +382,11 @@
       "type": "string",
       "pattern": "^(core:summon_bonus/[a-z0-9_]+|module:[a-z0-9_]+/summon_bonus/[a-z0-9_]+)$",
       "description": "A reference to a summon bonus in summons/bonuses.json (docs/modules/magic.md#summon-groups)."
+    },
+    "weaponFamilyRef": {
+      "type": "string",
+      "pattern": "^(core:weapon_family/[a-z0-9_]+|module:[a-z0-9_]+/weapon_family/[a-z0-9_]+)$",
+      "description": "A reference to a weapon family in weapon_families/core.json (docs/modules/weapons.md#weapon-families)."
     },
     "skillRef": {
       "type": "string",

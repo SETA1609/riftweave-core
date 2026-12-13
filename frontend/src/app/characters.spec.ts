@@ -251,3 +251,78 @@ describe('the summary store (FE_S27_04)', () => {
     expect(await memory.get(saved[2].character.id)).toEqual(saved[2]);
   });
 });
+
+// The current character, written (FE_S25_15): select, replace, unselect, and the delete that clears it,
+// over the in-memory store and over IndexedDB alike.
+describe.each([
+  ['the in-memory store', () => memoryCharacterStore()],
+  ['IndexedDB', () => indexedDbCharacterStore(CHARACTERS_DATABASE.name, { factory: new IDBFactory() as never, status: { updatedElsewhere: { set: () => undefined }, blocked: { set: () => undefined } } as never })],
+])('the current character over %s (FE_S25_15)', (_name, open) => {
+  let store: CharacterStore;
+  let characters: Characters;
+  const [first, second] = [made(1, RACES[0], 2), made(2, RACES[1], 3)];
+
+  beforeEach(async () => {
+    vi.stubGlobal('IDBKeyRange', IDBKeyRange);
+    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: { checkActor: async () => ({}) } }] });
+    store = open();
+    TestBed.overrideProvider(CHARACTER_STORE, { useValue: store });
+    characters = TestBed.inject(Characters);
+    await store.put(first);
+    await store.put(second);
+    await characters.load();
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('starts with no current character', async () => {
+    expect(characters.current()).toBeUndefined();
+    expect(await store.profile()).toBeUndefined();
+  });
+
+  it('selects a character and reads it back from the signal and the store', async () => {
+    await characters.select(first.character.id);
+    expect(characters.current()?.character_id).toBe(first.character.id);
+    expect(await store.profile()).toEqual(characters.current());
+    expect(characters.current()?.selected_at).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  });
+
+  it('replaces the first with a second: one profile, never two', async () => {
+    await characters.select(first.character.id);
+    await characters.select(second.character.id);
+    expect(characters.current()?.character_id).toBe(second.character.id);
+    expect((await store.profile())?.character_id).toBe(second.character.id);
+  });
+
+  it('unselects, and unselecting with none selected changes nothing', async () => {
+    await characters.unselect();
+    expect(characters.current()).toBeUndefined();
+    await characters.select(first.character.id);
+    await characters.unselect();
+    expect(characters.current()).toBeUndefined();
+    expect(await store.profile()).toBeUndefined();
+  });
+
+  it('clears the profile when the selected character is deleted, and keeps it when another is', async () => {
+    await characters.select(second.character.id);
+    await characters.remove(first.character.id);
+    expect(characters.current()?.character_id).toBe(second.character.id);
+    await characters.remove(second.character.id);
+    expect(characters.current()).toBeUndefined();
+    expect(await store.profile()).toBeUndefined();
+  });
+
+  it('refuses a character that is not saved, and keeps what was selected', async () => {
+    await characters.select(first.character.id);
+    await expect(characters.select('00000000-0000-4000-8000-0000000000ff')).rejects.toThrow('no saved character');
+    expect(characters.current()?.character_id).toBe(first.character.id);
+    expect((await store.profile())?.character_id).toBe(first.character.id);
+  });
+
+  it('reads the current character back when the list loads again, as after a reload', async () => {
+    await characters.select(second.character.id);
+    characters.current.set(undefined);
+    await characters.load();
+    expect(characters.current()?.character_id).toBe(second.character.id);
+  });
+});

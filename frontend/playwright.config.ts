@@ -26,8 +26,8 @@ export default defineConfig({
       reuseExistingServer: true,
       timeout: 180_000,
     },
-    { command: 'npm start -- --port 4200', url: 'http://localhost:4200', reuseExistingServer: true, timeout: 180_000 },
-    { command: 'npm run start:wasm -- --port 4300', url: 'http://localhost:4300', reuseExistingServer: true, timeout: 180_000 },
+    { command: 'npm start -- --port 4200 --no-hmr', url: 'http://localhost:4200', reuseExistingServer: true, timeout: 180_000 },
+    { command: 'npm run start:wasm -- --port 4300 --no-hmr', url: 'http://localhost:4300', reuseExistingServer: true, timeout: 180_000 },
     { command: 'npm run build:pages && npm run preview:pages', url: 'http://localhost:4400/riftweave-core/', reuseExistingServer: true, timeout: 300_000 },
   ],
 });

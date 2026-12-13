@@ -5,28 +5,28 @@ import { API, type Session, type SessionStep } from '../api';
 import { I18n } from '../i18n';
 import { Saves } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
+import { inTurns } from '../turns';
 import { Alert } from '../ui/alert';
 import { POOL_TONE, PoolBar, type PoolTone } from '../ui/pool-bar';
 import { Card } from '../ui/card';
-import { KeyValueList } from '../ui/key-value-list';
+import { RecordView } from '../ui/record';
 import { NumberField } from '../ui/number-field';
 import { SelectField, type Option } from '../ui/select-field';
-import actions from '../../../../ruleset/data/actions/core.json';
 import rules from '../../../../ruleset/data/rest/core.json';
+import { PanelGrid } from '../ui/panel-grid';
 import { ConditionsPanel } from './conditions-panel';
 import { Spellbook } from './spellbook';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
 import { ConditionNamePipe } from './condition-name';
+import { CHANGE, type Change, changes } from './changes';
 
 export const COMMAND = { Derived: 'derived', Rest: 'rest', Consume: 'consume' } as const;
 export const POOLS = ['hp', 'mp', 'ap'] as const;
 export const POOL_TONES: Record<(typeof POOLS)[number], PoolTone> = { hp: POOL_TONE.Health, mp: POOL_TONE.Mana, ap: POOL_TONE.Action };
 export const DURATIONS = ['turns', 'uses', 'while_equipped', 'while_applied', 'permanent'] as const;
 export const FOOD = 'food';
-const SECONDS_LEFT = 'seconds_left';
-const TURNS_LEFT = 'turns_left';
 
 type Pool = (typeof POOLS)[number];
 type Pools = Partial<Record<Pool, number>>;
@@ -53,19 +53,16 @@ export function restStep(occasion: string, durations: Readonly<Record<string, st
   return step(COMMAND.Rest, { occasion, ...(conditions.length ? { conditions } : {}), ...(meal ? { meal } : {}) });
 }
 
+export function passStep(turns: number): SessionStep {
+  return step(COMMAND.Consume, { events: [{ turns }] });
+}
+
 export function consumeStep(item: string, turns: number): SessionStep {
   return step(COMMAND.Consume, { events: [{ item }, ...(turns > 0 ? [{ turns }] : [])] });
 }
 
-/** An answer for a table: the core counts an effect's time in seconds for real-time clients, the sheet shows it in turns. */
-export function inTurns(answer: unknown): unknown {
-  if (Array.isArray(answer)) return answer.map(inTurns);
-  if (typeof answer !== 'object' || answer === null) return answer;
-  return Object.fromEntries(Object.entries(answer).map(([key, value]) => (key === SECONDS_LEFT && typeof value === 'number' ? [TURNS_LEFT, Math.ceil(value / actions.seconds_per_turn)] : [key, inTurns(value)])));
-}
-
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, PoolBar, ConditionsPanel, KeyValueList, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PanelGrid, PoolBar, ConditionsPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -80,8 +77,10 @@ export class PlaySheet {
   readonly meal = signal('');
   readonly item = signal('');
   readonly turns = signal(0);
+  readonly passing = signal(1);
   readonly durations = signal<Readonly<Record<string, string>>>({});
   readonly result = signal<Record<string, unknown> | null>(null);
+  readonly changed = signal<readonly Change[] | null>(null);
   readonly error = signal('');
   readonly busy = signal(false);
   private readonly rows = signal<readonly Item[]>([]);
@@ -152,14 +151,35 @@ export class PlaySheet {
     await this.play(consumeStep(this.item(), this.turns()));
   }
 
+  async pass(): Promise<void> {
+    await this.play(passStep(Math.max(1, Math.floor(this.passing()) || 1)));
+  }
+
+  /** One change in words, in the language, from the keys and numbers the core answered. */
+  changeText(change: Change): string {
+    const name = (key: string) => this.i18n.translateOr(`play_sheet.condition.${key}`, key);
+    switch (change.kind) {
+      case CHANGE.Pool:
+        return this.i18n.translate('play_sheet.change.pool', { pool: this.i18n.translate(`abbr.${change.pool}`), from: change.from, to: change.to });
+      case CHANGE.Gained:
+        return this.i18n.translate('play_sheet.change.gained', { name: name(change.key), stacks: change.stacks });
+      case CHANGE.Lost:
+        return this.i18n.translate('play_sheet.change.lost', { name: name(change.key) });
+      case CHANGE.Stacks:
+        return this.i18n.translate('play_sheet.change.stacks', { name: name(change.key), from: change.from, to: change.to });
+    }
+  }
+
   async play(next: SessionStep): Promise<void> {
     const session: Session | undefined = this.save()?.session;
     if (!session || this.busy()) return;
     this.busy.set(true);
     this.result.set(null);
+    this.changed.set(null);
     await this.attempt(async () => {
       const answer = await this.api.step(session, next);
       await this.saves.record(answer.session);
+      this.changed.set(changes(session.actor as Actor, answer.session.actor as Actor));
       this.result.set(inTurns(answer.result) as Record<string, unknown>);
     });
     this.busy.set(false);

@@ -29,6 +29,7 @@ from pathlib import Path
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
+import casting_reference  # noqa: E402
 import monster_reference  # noqa: E402
 import validate  # noqa: E402
 
@@ -209,7 +210,7 @@ class Run:
         for spell in self.spells:
             if spell["color"] not in self.build["colors"] or spell["key"] in known:
                 continue
-            if spell["level"] <= self.actor["level"] and self.skill(f"{spell['color']}_magic") >= spell["cost"].get("mana", 0):
+            if spell["level"] <= self.actor["level"] and self.skill(f"{spell['color']}_magic") >= casting_reference.spell_cost(spell):
                 self.step("spellcraft", {"operation": "learn", "spell": spell["key"]})
 
     def level_up(self):
@@ -240,10 +241,11 @@ class Run:
             self.findings["monster with no rollable attack"] += 1
         skill = "unarmed" if "natural_weapon" in attack else "blades"
         sheet = self.cli.run("monster_sheet", {"monster": {k: row[k] for k in ("attributes", "level", "role", "skills") if k in row},
-                                                "read_skills": [skill, "evasion"]})
+                                                "read_skills": [skill, "evasion", "insight"]})
         return {"key": row["key"], "level": row.get("level", 1), "hp": sheet["hp"], "attack": sheet["skills"][skill],
                 "evasion": sheet["skills"]["evasion"], "dice": dice, "type": kind, "resist": row.get("resist") or {},
-                "lck": row["attributes"].get("lck", 0)}
+                "lck": row["attributes"].get("lck", 0), "attributes": row["attributes"],
+                "insight": sheet["skills"]["insight"]}
 
     def roll(self, dice):
         count, sides = (int(x) for x in re.fullmatch(r"(\d+)d(\d+)", dice).groups())
@@ -254,7 +256,7 @@ class Run:
         castable = []
         for spell in self.spells:
             damage = [e for e in spell["effects"] if e["effect"].startswith("core:effect/damage_")]
-            if spell["key"] in known and damage and spell["cost"].get("mana", 0) <= self.actor["resources"]["mp"]:
+            if spell["key"] in known and damage and casting_reference.spell_cost(spell) <= self.actor["resources"]["mp"]:
                 castable.append((damage[0]["magnitude"], spell))
         return max(castable, key=lambda pair: pair[0])[1] if castable else None
 
@@ -269,15 +271,13 @@ class Run:
             self.fights["rounds"] += 1
             spell = self.best_spell() if self.build["colors"] else None
             if spell is not None and self.build["attack"].endswith("_magic"):
-                cast = self.step("casting", {"spell": spell["key"], "roll": self.rng.randint(1, 100)})
+                target = {"hp": hp, "resist": foe["resist"], "evasion_skill": foe["evasion"], "attributes": foe["attributes"],
+                          "skills": {"insight": foe["insight"]}, "roll": self.rng.randint(1, 100)}
+                cast = self.step("casting", {"spell": spell["key"], "roll": self.rng.randint(1, 100), "target": target})
                 self.attacks["player"][cast["outcome"]] += 1
-                if cast["outcome"] == "cast":
-                    damage = sum(e["magnitude"] for e in cast["effects"] if e["effect"].startswith("core:effect/damage_"))
-                    kind = next(e["effect"] for e in cast["effects"] if e["effect"].startswith("core:effect/damage_"))
-                    dealt = max(damage - foe["resist"].get(key_of(kind).removeprefix("damage_"), 0), 0)
-                    self.attacks["player_damage"] += min(dealt, hp)
-                    hp = max(hp - dealt, 0)
-                    self.findings["spell damage applied by the driver, not a command"] += 1
+                left = cast.get("hp", hp)
+                self.attacks["player_damage"] += hp - left
+                hp = left
             else:
                 dice, kind, ability = self.build["weapon"]
                 hit = self.step("combat", {"attacker": {"skill": self.skill(self.build["attack"]), "roll": self.rng.randint(1, 100)},
@@ -323,10 +323,21 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--seed", default="m5-18")
     parser.add_argument("--only", nargs="*")
+    parser.add_argument("--level-one", action="store_true", help="the level 1 opening fight (QA_S01_05) instead of the level 30 runs")
+    parser.add_argument("--fights", type=int, default=100, help="with --level-one: fights per build and mob")
     args = parser.parse_args()
     out = Path(args.out)
     (out / "sessions").mkdir(parents=True, exist_ok=True)
     cli = Binary(args.binary)
+    if args.level_one:
+        import level_one
+
+        results, replays, notes = level_one.run(cli, out, args.seed, args.fights, args.only)
+        (out / "level-one" / "report.json").write_text(json.dumps({"seed": args.seed, "fights": args.fights, "replays": replays, "notes": notes,
+                                                                   "results": {f"{b}_{m}": t for (b, m), t in results.items()}}, indent=2, sort_keys=True) + "\n")
+        (out / "level-one" / "table.md").write_text(level_one.table(results))
+        print(level_one.table(results))
+        return
     report = {"seed": args.seed, "builds": {}, "perks_taken": Counter(), "findings": Counter()}
     for build in BUILDS:
         if args.only and build["key"] not in args.only:
