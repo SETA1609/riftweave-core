@@ -52,9 +52,10 @@ export class SavedGames {
   }
 
   /** The save as a session file both apps open (APP-30). The backup stays the session itself. */
-  exportFile(record: SaveRecord): void {
+  async exportFile(record: SaveRecord): Promise<void> {
+    const session = await this.saves.session(record.id);
     const modules = MODULE_VERSIONS.filter((module) => this.context.modules().includes(module.id));
-    const file = makeFile('session', record.session, record.session.rules_version ?? RIFTWEAVE_RULES_VERSION, modules);
+    const file = makeFile('session', session, session.rules_version ?? RIFTWEAVE_RULES_VERSION, modules);
     download(`${record.name.replace(/[^\w.-]+/g, '-').toLowerCase()}.session.riftweave.json`, encodeFile(file));
   }
 
