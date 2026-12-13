@@ -204,6 +204,19 @@ def collect_data_files():
                 yield Path(dirpath) / f
 
 
+# Collections whose keys repeat across files on purpose: an equipment key is unique within its
+# category (core:weapon/<key>, core:armor/<key>), so its files are not one keyspace (DE_S02_08).
+KEYED_PER_FILE = frozenset({"equipment"})
+
+
+def check_collection_files(data_dir=DATA_DIR):
+    """Gate 10 (docs/core/integrity.md): the files of one collection share one keyspace.
+
+    Not implemented yet (DE_S02_08): returns the problems as strings.
+    """
+    raise NotImplementedError
+
+
 def collect_module_data_files():
     """Yield (file_path, module_dir) for each data file declared in a module manifest."""
     if not MODULES_DIR.exists():

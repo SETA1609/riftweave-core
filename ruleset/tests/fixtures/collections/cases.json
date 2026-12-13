@@ -1,0 +1,462 @@
+[
+  {
+    "name": "one file keeps its rows in order",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "core.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            },
+            {
+              "key": "orc",
+              "label": "Orc"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "goblin",
+        "orc"
+      ]
+    }
+  },
+  {
+    "name": "two files are one array in file order",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            },
+            {
+              "key": "orc",
+              "label": "Orc"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "troll",
+              "label": "Troll"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "goblin",
+        "orc",
+        "troll"
+      ]
+    }
+  },
+  {
+    "name": "the order given is the order kept, not the name order",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "z.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "troll",
+              "label": "Troll"
+            }
+          ]
+        }
+      },
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "troll",
+        "goblin"
+      ]
+    }
+  },
+  {
+    "name": "no files is no rows",
+    "array": "monsters",
+    "files": [],
+    "expect": {
+      "keys": []
+    }
+  },
+  {
+    "name": "an empty array in one file adds nothing",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": []
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "goblin"
+      ]
+    }
+  },
+  {
+    "name": "other top-level keys of a file are not rows",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ],
+          "rules": {
+            "x": 1
+          }
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "orc",
+              "label": "Orc"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "goblin",
+        "orc"
+      ]
+    }
+  },
+  {
+    "name": "a key in two files is an error naming both",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "orc",
+              "label": "Orc"
+            },
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "error": "monsters: key goblin is in both a.json and b.json"
+    }
+  },
+  {
+    "name": "a key twice in one file is an error naming the file",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            },
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "error": "monsters: key goblin is twice in a.json"
+    }
+  },
+  {
+    "name": "a file without the array is an error",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json"
+        }
+      }
+    ],
+    "expect": {
+      "error": "b.json: has no monsters array"
+    }
+  },
+  {
+    "name": "an array that is not a list is an error",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": {
+            "goblin": 1
+          }
+        }
+      }
+    ],
+    "expect": {
+      "error": "a.json: monsters is not an array"
+    }
+  },
+  {
+    "name": "a row without its key is an error",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "label": "No key"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "error": "a.json: a row of monsters has no key"
+    }
+  },
+  {
+    "name": "files of two schemas are an error",
+    "array": "monsters",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/other.schema.json",
+          "monsters": [
+            {
+              "key": "orc",
+              "label": "Orc"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "error": "b.json: $schema differs from a.json"
+    }
+  },
+  {
+    "name": "a collection keyed by id",
+    "array": "monsters",
+    "identity": "id",
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "id": "x"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "id": "y"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "x",
+        "y"
+      ]
+    }
+  },
+  {
+    "name": "a listed key is replaced in place, not repeated",
+    "array": "monsters",
+    "replaces": [
+      "goblin"
+    ],
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            },
+            {
+              "key": "orc",
+              "label": "Orc"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Module Goblin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "keys": [
+        "goblin",
+        "orc"
+      ],
+      "labels": [
+        "Module Goblin",
+        "Orc"
+      ]
+    }
+  },
+  {
+    "name": "a key not listed still collides",
+    "array": "monsters",
+    "replaces": [
+      "orc"
+    ],
+    "files": [
+      {
+        "name": "a.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      },
+      {
+        "name": "b.json",
+        "wrapper": {
+          "$schema": "../../schemas/monster.schema.json",
+          "monsters": [
+            {
+              "key": "goblin",
+              "label": "Goblin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "error": "monsters: key goblin is in both a.json and b.json"
+    }
+  }
+]
