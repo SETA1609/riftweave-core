@@ -1,5 +1,5 @@
 #### BE_S24_06_command-dispatch-tables Dispatch tables for commands, operations, routes, and dev steps
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: QA_S24_02_go-benchmarks-and-complexity-gate, BE_S24_16_command-and-cli-names
 - Modified: 2026-11-24
