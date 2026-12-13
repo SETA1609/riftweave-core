@@ -1,5 +1,6 @@
 #### FE_S27_03_append-only-save-log An append-only save log: one record per step (frontend)
-- Status: review
+- Status: done
+- Merged: #647, 2026-12-13
 - Priority: high
 - Needs: FE_S27_02_versioned-storage-upgrades
 - Modified: 2026-11-25
