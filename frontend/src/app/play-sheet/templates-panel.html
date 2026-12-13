@@ -1,0 +1,40 @@
+<rw-card [title]="'play_sheet.templates' | t">
+  @if (heldRows().length) {
+    <ul class="held">
+      @for (item of heldRows(); track item.template) {
+        <li class="held-template">
+          <span class="template-name">{{ item.name }}</span>
+          <span class="how">{{ item.howKey | t }}</span>
+          <ul class="additions">
+            @for (addition of item.additions; track $index) {
+              <li [class.drawback]="addition.drawback" [attr.title]="addition.drawback ? ('play_sheet.drawback' | t) : null">{{ addition.label }}{{ addition.value ? ' ' + addition.value : '' }}</li>
+            }
+          </ul>
+          <button type="button" class="btn btn-outline btn-sm remove" [disabled]="busy()" (click)="remove(item.template)">{{ 'play_sheet.remove' | t }}</button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="none hint">{{ 'play_sheet.no_templates' | t }}</p>
+  }
+
+  <div class="take-form">
+    <rw-select-field [label]="'play_sheet.template' | t" [options]="offered()" [value]="chosen()" (valueChange)="choice.set($event)" />
+    @if (preview(); as shown) {
+      <div class="preview">
+        <strong>{{ shown.label }}</strong>
+        <ul class="additions">
+          @for (addition of shown.additions; track $index) {
+            <li [class.drawback]="addition.drawback" [attr.title]="addition.drawback ? ('play_sheet.drawback' | t) : null">{{ addition.label }}{{ addition.value ? ' ' + addition.value : '' }}</li>
+          }
+        </ul>
+      </div>
+    }
+    <label class="outside">
+      <input type="checkbox" [checked]="outsideRules()" (change)="toggleOutside($event)" />
+      {{ 'play_sheet.outside_rules' | t }}
+    </label>
+    <p class="hint">{{ 'play_sheet.outside_rules_hint' | t }}</p>
+    <button type="button" class="btn btn-primary take" [disabled]="!canTake()" (click)="take()">{{ 'play_sheet.take_on' | t }}</button>
+  </div>
+</rw-card>

@@ -88,6 +88,21 @@ describe('the play sheet', () => {
     expect(saves.current()!.session.log).toHaveLength(0);
   });
 
+  it('shows the held templates and sends a remove as a character_template step that is saved', async () => {
+    const saves = TestBed.inject(Saves);
+    const held = { ...structuredClone(session), actor: { ...actor, templates: [{ template: 'core:template/revenant', how: 'outside_rules' }] } };
+    await saves.begin('Mara', held as never);
+    const fixture = TestBed.createComponent(PlaySheet);
+    await fixture.componentInstance.ready;
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('rw-templates-panel li.held-template .template-name')!.textContent).toContain('Revenant');
+    (element.querySelector('rw-templates-panel button.remove') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(sent.filter((step) => step.command === 'character_template')).toEqual([{ command: 'character_template', input: { operation: 'remove', template: 'core:template/revenant' } }]);
+    expect(saves.current()!.session.log.map((step) => step.command)).toEqual(['character_template']);
+  });
+
   it('points to character creation with no game in play', async () => {
     const fixture = TestBed.createComponent(PlaySheet);
     await fixture.componentInstance.ready;

@@ -83,5 +83,14 @@
     "gained": "{{name}} gained ({{stacks}})",
     "lost": "{{name}} gone",
     "stacks": "{{name}} stacks from {{from}} to {{to}}"
-  }
+  },
+  "templates": "Templates",
+  "template": "Template",
+  "take_on": "Take on",
+  "outside_rules": "Build outside the rules",
+  "outside_rules_hint": "In the rules the GM grants a template from a story or a game event.",
+  "how_outside_rules": "Outside the rules",
+  "how_granted": "Granted by the GM",
+  "no_templates": "No templates held",
+  "drawback": "drawback"
 }
