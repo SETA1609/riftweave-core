@@ -183,9 +183,10 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		modifiers = append(modifiers, condition.row.Modifiers...)
 		result.Conditions[condition.key] = condition.stacks
 	}
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
 	for target, base := range input.Base {
-		value, err := modifier.Value(base, modifier.Target(modifiers, target), ruleset.Origins, 0, nil)
-		if err != nil {
+		value := apply.To(target, base)
+		if err := apply.Err(); err != nil {
 			return Result{}, err
 		}
 		result.Values[target] = value

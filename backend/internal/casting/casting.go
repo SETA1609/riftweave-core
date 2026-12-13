@@ -396,8 +396,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	if spell.Summon != nil && minions < 0 {
 		var summoned []string = []string{spell.Summon.Group}
 		// The newest join; past the limit the oldest are dismissed (docs/core/casting.md#summons).
-		limit, err := modifier.Value(ruleset.Casting.SummonLimit, modifier.Target(input.Modifiers, "summon_limit"), ruleset.Origins, 0, nil)
-		if err != nil {
+		var apply *modifier.Applier = modifier.On(input.Modifiers, ruleset.Origins)
+		limit := apply.To("summon_limit", ruleset.Casting.SummonLimit)
+		if err := apply.Err(); err != nil {
 			return Result{}, err
 		}
 		var summons []string = append(result.Summons, summoned...)
@@ -470,8 +471,9 @@ func castCheck(ruleset *data.Ruleset, input *Input, skill string, skillValue int
 func applyDamage(ruleset *data.Ruleset, spell *data.Spell, input *Input, check *resolution.Result, result *Result) error {
 	var target *Target = input.Target
 	// Elemental Kinship: the live bonded_element_damage on a packet of an active summon's element.
-	bonded, err := modifier.Value(0, modifier.Target(input.Modifiers, "bonded_element_damage"), ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(input.Modifiers, ruleset.Origins)
+	bonded := apply.To("bonded_element_damage", 0)
+	if err := apply.Err(); err != nil {
 		return err
 	}
 	var elements []string

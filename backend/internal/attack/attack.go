@@ -164,7 +164,12 @@ func reactionsMost(ruleset *data.Ruleset, attacker Attacker) (int64, error) {
 		}
 		most = max(1, agility)
 	}
-	return modifier.Value(most, modifier.Target(attacker.Modifiers, reactionsPerRound), ruleset.Origins, 0, nil)
+	var apply *modifier.Applier = modifier.On(attacker.Modifiers, ruleset.Origins)
+	value := apply.To(reactionsPerRound, most)
+	if err := apply.Err(); err != nil {
+		return 0, err
+	}
+	return value, nil
 }
 
 // runOpportunity is an opportunity attack: one melee attack of the loadout when a foe leaves reach
@@ -405,8 +410,10 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		return Result{}, &data.NoSequenceError{Loadout: input.Loadout}
 	}
 	var flags []string = modifier.Flags(input.Attacker.Modifiers, 0, nil)
+	var apply *modifier.Applier = modifier.On(input.Attacker.Modifiers, ruleset.Origins)
 	var on func(string) (int64, error) = func(target string) (int64, error) {
-		return modifier.Value(0, modifier.Target(input.Attacker.Modifiers, target), ruleset.Origins, 0, nil)
+		value := apply.To(target, 0)
+		return value, apply.Err()
 	}
 	// Boss Strike: from its jab tier a jab with a shield is a bash, and from its attack tier
 	// the attack strikes with the shield too, as the row of a light off-hand weapon.

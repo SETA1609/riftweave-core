@@ -66,8 +66,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		if err != nil {
 			return Result{}, err
 		}
-		cost, err := modifier.Value(action.Cost, modifier.Target(commander.Modifiers, "command"), ruleset.Origins, 0, nil)
-		if err != nil {
+		var apply *modifier.Applier = modifier.On(commander.Modifiers, ruleset.Origins)
+		cost := apply.To("command", action.Cost)
+		if err := apply.Err(); err != nil {
 			return Result{}, err
 		}
 		result.ActionPoints = max(cost, 0)

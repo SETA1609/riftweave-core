@@ -38,8 +38,9 @@ func runScatter(ruleset *data.Ruleset, input Input) (Result, error) {
 		if input.Delivery != "" && input.Delivery != areaDelivery {
 			return Result{}, errors.New("a scatter weapon is an area attack")
 		}
-		added, err := modifier.Value(0, modifier.Target(input.Modifiers, targetCone), ruleset.Origins, 0, nil)
-		if err != nil {
+		var apply *modifier.Applier = modifier.On(input.Modifiers, ruleset.Origins)
+		added := apply.To(targetCone, 0)
+		if err := apply.Err(); err != nil {
 			return Result{}, err
 		}
 		var length int64 = ruleset.Pipeline.ScatterCone + int64(added)

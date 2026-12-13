@@ -694,6 +694,7 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 	// A crit always hits. Riposte and Bulwark read the band's lowest rolls, as wide as the
 	// defender's crit window.
 	var perkFlags []string = modifier.Flags(defender.Modifiers, 0, nil)
+	var apply *modifier.Applier = modifier.On(defender.Modifiers, ruleset.Origins)
 	var margin int64 = *attack.Margin
 	var window int64 = ruleset.Resolution.CriticalWindow + formula.FloorDivide(defender.Attributes.Get(actor.Luck), ruleset.Resolution.CriticalWindowPerTwoLuck)
 	switch {
@@ -706,8 +707,8 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 			return result, nil
 		}
 	case margin < evasionRate+blockRate && !damageType.Physical:
-		tier, err := modifier.Value(0, modifier.Target(defender.Modifiers, "spell_ward"), ruleset.Origins, 0, nil)
-		if err != nil {
+		tier := apply.To("spell_ward", 0)
+		if err := apply.Err(); err != nil {
 			return Result{}, err
 		}
 		ward, err := pipeline.SpellWardPercent.Evaluate(nil, formula.Variable{Name: "end", Value: defender.Attributes.Get(actor.Endurance)}, formula.Variable{Name: "tier", Value: tier})
@@ -769,10 +770,11 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 		}
 	}
 	if damageType.Physical {
+		var apply *modifier.Applier = modifier.On(defender.Modifiers, ruleset.Origins)
 		var damageReduction int64 = defender.ArmorDamageReduction
 		if defender.ShieldDamageReduction != nil {
-			shield, err := modifier.Value(*defender.ShieldDamageReduction, modifier.Target(defender.Modifiers, "shield_dr"), ruleset.Origins, 0, nil)
-			if err != nil {
+			shield := apply.To("shield_dr", *defender.ShieldDamageReduction)
+			if err := apply.Err(); err != nil {
 				return Result{}, err
 			}
 			damageReduction += shield
@@ -832,12 +834,13 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery da
 		return 0, 0, nil
 	}
 	var pipeline *data.Pipeline = &ruleset.Pipeline
+	var apply *modifier.Applier = modifier.On(defender.Modifiers, ruleset.Origins)
 	var evasionSkill int64
 	if defender.EvasionSkill != nil {
 		evasionSkill = *defender.EvasionSkill
 	}
-	skill, err := modifier.Value(evasionSkill, modifier.Target(defender.Modifiers, "evasion"), ruleset.Origins, 0, nil)
-	if err != nil {
+	skill := apply.To("evasion", evasionSkill)
+	if err := apply.Err(); err != nil {
 		return 0, 0, err
 	}
 	evasionRate, err := pipeline.EvasionRate.Evaluate(nil, formula.Variable{Name: "skill", Value: skill})
@@ -850,35 +853,35 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery da
 		}
 	}
 	if defender.Loadout.HoldsTwoWeapons() {
-		widened, err := modifier.Value(evasionRate, modifier.Target(defender.Modifiers, "two_weapon_evasion_band"), ruleset.Origins, 0, nil)
-		if err != nil {
+		widened := apply.To("two_weapon_evasion_band", evasionRate)
+		if err := apply.Err(); err != nil {
 			return 0, 0, err
 		}
 		evasionRate = max(widened, 0)
 	}
 	// A fighting stance's evasion_band (forward, low, and long guard).
-	banded, err := modifier.Value(evasionRate, modifier.Target(defender.Modifiers, "evasion_band"), ruleset.Origins, 0, nil)
-	if err != nil {
+	banded := apply.To("evasion_band", evasionRate)
+	if err := apply.Err(); err != nil {
 		return 0, 0, err
 	}
 	evasionRate = max(banded, 0)
 	// Unarmored Grace: no body armor widens the band.
 	if defender.Armor == "" || defender.Armor == data.ArmorNone {
-		unarmored, err := modifier.Value(evasionRate, modifier.Target(defender.Modifiers, "unarmored_evasion_band"), ruleset.Origins, 0, nil)
-		if err != nil {
+		unarmored := apply.To("unarmored_evasion_band", evasionRate)
+		if err := apply.Err(); err != nil {
 			return 0, 0, err
 		}
 		evasionRate = max(unarmored, 0)
 	}
-	wardTier, err := modifier.Value(0, modifier.Target(defender.Modifiers, "spell_ward"), ruleset.Origins, 0, nil)
-	if err != nil {
+	wardTier := apply.To("spell_ward", 0)
+	if err := apply.Err(); err != nil {
 		return 0, 0, err
 	}
 	if defender.Stance != data.StanceBlock || (!physical && wardTier <= 0) {
 		return evasionRate, 0, nil
 	}
-	shields, err := modifier.Value(*defender.ShieldsSkill, modifier.Target(defender.Modifiers, "shields"), ruleset.Origins, 0, nil)
-	if err != nil {
+	shields := apply.To("shields", *defender.ShieldsSkill)
+	if err := apply.Err(); err != nil {
 		return 0, 0, err
 	}
 	if defender.WeaponSkill != nil && slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), data.PropertyBlockWithWeapon) {
@@ -888,8 +891,8 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery da
 	if err != nil {
 		return 0, 0, err
 	}
-	widened, err := modifier.Value(blockRate, modifier.Target(defender.Modifiers, "block_band"), ruleset.Origins, 0, nil)
-	if err != nil {
+	widened := apply.To("block_band", blockRate)
+	if err := apply.Err(); err != nil {
 		return 0, 0, err
 	}
 	return evasionRate, max(widened, 0), nil

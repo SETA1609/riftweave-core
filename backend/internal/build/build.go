@@ -592,11 +592,19 @@ func levelPool(ruleset *data.Ruleset, state *sheet, level int64, modifiers []mod
 	if err != nil {
 		return 0, err
 	}
-	pool, err := modifier.Value(answer.(progression.LevelUpResult).SkillPoints, modifier.Target(modifiers, targetSkillPointPool), ruleset.Origins, 0, nil)
-	if err != nil || level != ruleset.Progression.StartLevel {
-		return pool, err
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	pool := apply.To(targetSkillPointPool, answer.(progression.LevelUpResult).SkillPoints)
+	if err := apply.Err(); err != nil {
+		return 0, err
 	}
-	return modifier.Value(pool, modifier.Target(modifiers, targetStartingSkillPoints), ruleset.Origins, 0, nil)
+	if level != ruleset.Progression.StartLevel {
+		return pool, nil
+	}
+	starting := apply.To(targetStartingSkillPoints, pool)
+	if err := apply.Err(); err != nil {
+		return 0, err
+	}
+	return starting, nil
 }
 
 // takeLevelPerk takes the perk the build names for a level on the skills after its spending, with

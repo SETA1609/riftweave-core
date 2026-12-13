@@ -97,7 +97,9 @@ func lobbedDamage(ruleset *data.Ruleset, modifiers []modifier.Modifier) (int64, 
 	if !slices.Contains(modifier.Flags(modifiers, 0, nil), flagLobbingArm) {
 		return 0, nil
 	}
-	return modifier.Value(0, modifier.Target(modifiers, targetThrownDamage), ruleset.Origins, 0, nil)
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	thrown := apply.To(targetThrownDamage, 0)
+	return thrown, apply.Err()
 }
 
 // appliedEffectJSON writes a consumable's applied effect as the data file has it.
