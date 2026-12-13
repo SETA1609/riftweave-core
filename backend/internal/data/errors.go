@@ -1,16 +1,24 @@
 package data
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // NotDefinedError is a key that names nothing in the ruleset: an unknown table, merchant,
 // damage type, or op. An adapter can match it with errors.As, for example to answer 404.
 type NotDefinedError struct {
-	Kind string // what was looked up, such as "merchant" or "damage type"
-	Key  string
+	Kind  string // what was looked up, such as "merchant" or "damage type"
+	Key   string
+	Known []string // optional: the keys that do exist, listed after the message when set
 }
 
 func (notDefined *NotDefinedError) Error() string {
-	return fmt.Sprintf("%s %q is not defined", notDefined.Kind, notDefined.Key)
+	var message string = fmt.Sprintf("%s %q is not defined", notDefined.Kind, notDefined.Key)
+	if len(notDefined.Known) > 0 {
+		message += "; known: " + strings.Join(notDefined.Known, ", ")
+	}
+	return message
 }
 
 // MissingInputError is a command input that lacks what a rule needs. An adapter can match
