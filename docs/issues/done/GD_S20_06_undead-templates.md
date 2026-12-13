@@ -1,5 +1,6 @@
 #### GD_S20_06_undead-templates Undead templates: lich and vampire
-- Status: review
+- Status: done
+- Merged: #637, 2026-12-13
 - Priority: medium
 - Needs: GD_S20_05_character-template-model, GD_S20_13_template-slot-naming
 - Modified: 2026-11-20
