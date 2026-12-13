@@ -1,5 +1,5 @@
 #### GD_S01_16_weapon-backgrounds A background for every weapon skill
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: GD_S01_15_flat-background-bonuses
 - Modified: 2026-12-11

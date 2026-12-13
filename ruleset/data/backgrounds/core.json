@@ -349,6 +349,252 @@
         "source": "Core",
         "page": 1
       }
+    },
+    {
+      "key": "pit_fighter",
+      "label": "Pit Fighter",
+      "description": "You fought bare-fisted in pits and taverns for coin, learning to take a hit and keep swinging. Crowds taught you how to put on a show of menace.",
+      "category": "military",
+      "skill_bonuses": [
+        {
+          "skill": "core:skill/unarmed",
+          "bonus": 12
+        },
+        {
+          "skill": "core:skill/athletics",
+          "bonus": 10
+        },
+        {
+          "skill": "core:skill/intimidation",
+          "bonus": 8
+        }
+      ],
+      "starting_equipment": [
+        {
+          "item": "core:weapon/brass_knuckles",
+          "quantity": 1
+        },
+        {
+          "item": "core:consumable/potion_minor_healing",
+          "quantity": 1
+        }
+      ],
+      "wealth_bonus": 15,
+      "suggested_tag_skills": [
+        "core:skill/unarmed",
+        "core:skill/athletics",
+        "core:skill/intimidation"
+      ],
+      "source": {
+        "source": "Core",
+        "page": 1
+      },
+      "starting_spells": []
+    },
+    {
+      "key": "town_watch",
+      "label": "Town Watch",
+      "description": "You walked the night beat for the town watch, breaking up brawls and holding the line at the gate with a club and a shield. You learned to read the streets for trouble.",
+      "category": "military",
+      "skill_bonuses": [
+        {
+          "skill": "core:skill/blunt",
+          "bonus": 12
+        },
+        {
+          "skill": "core:skill/shields",
+          "bonus": 10
+        },
+        {
+          "skill": "core:skill/investigation",
+          "bonus": 8
+        }
+      ],
+      "starting_equipment": [
+        {
+          "item": "core:weapon/mace",
+          "quantity": 1
+        },
+        {
+          "item": "core:armor/standard_shield",
+          "quantity": 1
+        }
+      ],
+      "wealth_bonus": 25,
+      "suggested_tag_skills": [
+        "core:skill/blunt",
+        "core:skill/shields",
+        "core:skill/investigation"
+      ],
+      "source": {
+        "source": "Core",
+        "page": 1
+      },
+      "starting_spells": []
+    },
+    {
+      "key": "gunner",
+      "label": "Gunner",
+      "description": "You served in a musketeer company, loading and firing the flintlock in volleys until the smoke cleared. You kept your powder dry and your weapons in working order.",
+      "category": "military",
+      "skill_bonuses": [
+        {
+          "skill": "core:skill/guns",
+          "bonus": 12
+        },
+        {
+          "skill": "core:skill/engineering",
+          "bonus": 10
+        },
+        {
+          "skill": "core:skill/repair",
+          "bonus": 8
+        }
+      ],
+      "starting_equipment": [
+        {
+          "item": "core:weapon/flintlock_pistol",
+          "quantity": 1
+        },
+        {
+          "item": "core:consumable/ration_hearty_stew",
+          "quantity": 1
+        }
+      ],
+      "wealth_bonus": 20,
+      "suggested_tag_skills": [
+        "core:skill/guns",
+        "core:skill/engineering",
+        "core:skill/repair"
+      ],
+      "source": {
+        "source": "Core",
+        "page": 1
+      },
+      "starting_spells": []
+    },
+    {
+      "key": "caravan_guard",
+      "label": "Caravan Guard",
+      "description": "You rode with merchant caravans, watching the road for bandits and keeping the beasts calm through long days. Your crossbow kept the wagons moving.",
+      "category": "military",
+      "skill_bonuses": [
+        {
+          "skill": "core:skill/crossbows",
+          "bonus": 12
+        },
+        {
+          "skill": "core:skill/animal_handling",
+          "bonus": 10
+        },
+        {
+          "skill": "core:skill/survival",
+          "bonus": 8
+        }
+      ],
+      "starting_equipment": [
+        {
+          "item": "core:weapon/light_crossbow",
+          "quantity": 1
+        },
+        {
+          "item": "core:consumable/ration_hearty_stew",
+          "quantity": 1
+        }
+      ],
+      "wealth_bonus": 15,
+      "suggested_tag_skills": [
+        "core:skill/crossbows",
+        "core:skill/animal_handling",
+        "core:skill/survival"
+      ],
+      "source": {
+        "source": "Core",
+        "page": 1
+      },
+      "starting_spells": []
+    },
+    {
+      "key": "knife_thrower",
+      "label": "Knife Thrower",
+      "description": "You performed in a traveling show, then turned the same skill to less honest work. Your hands were quick, and your throws were quicker.",
+      "category": "criminal",
+      "skill_bonuses": [
+        {
+          "skill": "core:skill/throwing_weapons",
+          "bonus": 12
+        },
+        {
+          "skill": "core:skill/sleight_of_hand",
+          "bonus": 10
+        },
+        {
+          "skill": "core:skill/athletics",
+          "bonus": 8
+        }
+      ],
+      "starting_equipment": [
+        {
+          "item": "core:weapon/throwing_knife",
+          "quantity": 1
+        },
+        {
+          "item": "core:weapon/dagger",
+          "quantity": 1
+        }
+      ],
+      "wealth_bonus": 20,
+      "suggested_tag_skills": [
+        "core:skill/throwing_weapons",
+        "core:skill/sleight_of_hand",
+        "core:skill/athletics"
+      ],
+      "source": {
+        "source": "Core",
+        "page": 1
+      },
+      "starting_spells": []
+    },
+    {
+      "key": "duellist",
+      "label": "Duellist",
+      "description": "You fought formal duels for honor and for pay, trading thrusts with rapier and dagger before a watching crowd. You learned to read an opponent's feints and bluffs.",
+      "category": "military",
+      "skill_bonuses": [
+        {
+          "skill": "core:skill/piercing",
+          "bonus": 12
+        },
+        {
+          "skill": "core:skill/deception",
+          "bonus": 10
+        },
+        {
+          "skill": "core:skill/insight",
+          "bonus": 8
+        }
+      ],
+      "starting_equipment": [
+        {
+          "item": "core:weapon/rapier",
+          "quantity": 1
+        },
+        {
+          "item": "core:weapon/dagger",
+          "quantity": 1
+        }
+      ],
+      "wealth_bonus": 25,
+      "suggested_tag_skills": [
+        "core:skill/piercing",
+        "core:skill/deception",
+        "core:skill/insight"
+      ],
+      "source": {
+        "source": "Core",
+        "page": 1
+      },
+      "starting_spells": []
     }
   ]
 }
