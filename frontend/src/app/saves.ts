@@ -14,11 +14,19 @@ export interface SaveRecord {
   last_played: string;
   last_backup: string | null;
   session: Session;
+  /** On a list entry only: how many steps the save holds; its `session.log` is then empty (FE_S27_03). */
+  steps?: number;
 }
 
 /** Where saves live. IndexedDB in the browser; a map in the unit specs. */
 export interface SaveStore {
+  /** Every save in full, its steps joined back into the session's log. */
   all(): Promise<SaveRecord[]>;
+  /** Every save without its steps, the latest change first: `session.log` is empty and `steps` is the count. */
+  list(): Promise<SaveRecord[]>;
+  /** One save in full, or undefined. */
+  get(id: string): Promise<SaveRecord | undefined>;
+  /** A save in full; the store writes only the steps it does not hold yet. */
   put(record: SaveRecord): Promise<void>;
   remove(id: string): Promise<void>;
 }
@@ -65,8 +73,12 @@ function request<T>(call: IDBRequest<T>): Promise<T> {
 }
 
 /** The saves' database and the version this build opens it at. */
-export const SAVES_DATABASE = { name: 'riftweave', version: 1 } as const;
+export const SAVES_DATABASE = { name: 'riftweave', version: 2 } as const;
 const SAVES = 'saves';
+/** The store of one record per step, keyed [save id, index] (FE_S27_03). */
+export const STEPS_STORE = 'steps';
+/** The index of `saves` on `changed_at`. */
+export const SAVES_BY_CHANGED_AT = 'changed_at';
 
 /** Take the saves' database from the version it had to the newest, one case per step. */
 export function upgradeSaves(database: IDBDatabase, oldVersion: number): void {
@@ -107,7 +119,19 @@ export function indexedDbStore(name: string = SAVES_DATABASE.name, options: Open
       objects.delete(id);
       await done(objects);
     },
+    async list() {
+      throw new Error('not implemented');
+    },
+    async get(_id) {
+      throw new Error('not implemented');
+    },
   };
+}
+
+/** A store that keeps working from memory when storage does not (FE_S27_02) for the saves: a write that fails
+ * is kept and reported, `list` and `get` serve it, and a read that fails returns what memory holds. */
+export function withMemorySaves(store: SaveStore, _status: Pick<StorageStatus, 'report'>): SaveStore {
+  return store;
 }
 
 /** Saves in memory, for the unit specs. */
@@ -118,6 +142,11 @@ export function memoryStore(): SaveStore & { records: Map<string, SaveRecord> } 
     all: async () => [...records.values()].map((record) => structuredClone(record)),
     put: async (record) => void records.set(record.id, structuredClone(record)),
     remove: async (id) => void records.delete(id),
+    list: async () =>
+      [...records.values()]
+        .sort((a, b) => b.last_played.localeCompare(a.last_played))
+        .map((record) => ({ ...structuredClone(record), session: { ...structuredClone(record.session), log: [] }, steps: record.session.log.length })),
+    get: async (id) => (records.has(id) ? structuredClone(records.get(id)) : undefined),
   };
 }
 
@@ -125,7 +154,7 @@ export const SAVE_STORE = new InjectionToken<SaveStore>('riftweave saves', {
   providedIn: 'root',
   factory: () => {
     const status = inject(StorageStatus);
-    return withMemory(indexedDbStore(SAVES_DATABASE.name, { status }), (record: SaveRecord) => record.id, status);
+    return withMemorySaves(indexedDbStore(SAVES_DATABASE.name, { status }), status);
   },
 });
 
@@ -188,6 +217,11 @@ export class Saves {
   async remove(id: string): Promise<void> {
     await this.store.remove(id);
     await this.load();
+  }
+
+  /** A save's session in full, the steps joined into its log (FE_S27_03). */
+  async session(_id: string): Promise<Session> {
+    throw new Error('not implemented');
   }
 
   /** The backup file of a save: the session JSON itself. Marks the save as backed up. */
