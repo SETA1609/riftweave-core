@@ -91,10 +91,10 @@
     "name": "take: a ref that is no template",
     "operation": "take",
     "templates": [],
-    "template": "core:template/lich",
+    "template": "core:template/werewolf_of_nowhere",
     "by": "gm",
     "expect": {
-      "error": "core:template/lich is not a character template"
+      "error": "core:template/werewolf_of_nowhere is not a character template"
     }
   },
   {

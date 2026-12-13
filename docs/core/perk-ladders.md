@@ -11,7 +11,7 @@ arrow runs from a prerequisite perk to the perk that needs it, labelled with the
 when more than 1. A rounded box is a prerequisite from another category. A ladder that stops
 early, or a perk nothing leads to, shows at a glance.
 
-185 perks: 100 on a ladder, 85 with no perk before or after them.
+189 perks: 100 on a ladder, 89 with no perk before or after them.
 
 ## Combat
 
@@ -298,3 +298,7 @@ attributes, and level only.
 | Quarrel Through Mail | combat | Lv 10 · crossbows 60 |
 | Magazine Drill | combat | Lv 12 · crossbows 50 |
 | Long Throw | combat | Lv 18 · PER 7 |
+| Phylactery | magic | — |
+| Vampiric Bite | combat | — |
+| Fed Regeneration | combat | — |
+| Night Sight | combat | — |

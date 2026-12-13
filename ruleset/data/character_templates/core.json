@@ -68,6 +68,116 @@
       ],
       "perks": [],
       "creature_type": "core:creature_type/undead"
+    },
+    {
+      "key": "lich",
+      "label": "Lich",
+      "description": "A caster who traded life for power: its soul is bound to a phylactery, and its mind and mana swell. It is nearly immune to cold and necrotic harm and vulnerable to radiance, and charisma withers with the warmth it gave up.",
+      "slot": "nature",
+      "family": "undeath",
+      "attributes": {
+        "int": 3,
+        "wil": 2,
+        "cha": -2
+      },
+      "skills": {
+        "core:skill/black_magic": 10
+      },
+      "modifiers": [
+        {
+          "target": "mp",
+          "operation": "add",
+          "value": 20,
+          "source": "template:lich",
+          "origin": "core:origin/innate"
+        },
+        {
+          "target": "cold_resistance",
+          "operation": "add",
+          "value": 50,
+          "source": "template:lich",
+          "origin": "core:origin/innate"
+        },
+        {
+          "target": "necrotic_resistance",
+          "operation": "add",
+          "value": 50,
+          "source": "template:lich",
+          "origin": "core:origin/innate"
+        },
+        {
+          "target": "radiant_vulnerability",
+          "operation": "add",
+          "value": 25,
+          "source": "template:lich",
+          "origin": "core:origin/innate"
+        }
+      ],
+      "perks": [
+        {
+          "perk": "core:feature/phylactery",
+          "rank": 1
+        }
+      ],
+      "creature_type": "core:creature_type/undead"
+    },
+    {
+      "key": "vampire",
+      "label": "Vampire",
+      "description": "A predator that feeds on the living: strong, quick, and charming, with a bite that drains blood and wounds to heal it. It regenerates only while fed, and it is hindered in bright sunlight and weak to radiance.",
+      "slot": "nature",
+      "family": "undeath",
+      "attributes": {
+        "str": 2,
+        "agi": 2,
+        "cha": 2
+      },
+      "skills": {},
+      "modifiers": [
+        {
+          "target": "hp",
+          "operation": "add",
+          "value": 20,
+          "source": "template:vampire",
+          "origin": "core:origin/innate"
+        },
+        {
+          "target": "sp",
+          "operation": "add",
+          "value": 15,
+          "source": "template:vampire",
+          "origin": "core:origin/innate"
+        },
+        {
+          "target": "sunlight_sensitive",
+          "operation": "grant",
+          "value": 1,
+          "source": "template:vampire",
+          "origin": "core:origin/innate"
+        },
+        {
+          "target": "radiant_vulnerability",
+          "operation": "add",
+          "value": 25,
+          "source": "template:vampire",
+          "origin": "core:origin/innate"
+        }
+      ],
+      "perks": [
+        {
+          "perk": "core:feature/vampiric_bite",
+          "rank": 1
+        },
+        {
+          "perk": "core:feature/fed_regeneration",
+          "rank": 1
+        },
+        {
+          "perk": "core:feature/night_sight",
+          "rank": 1
+        }
+      ],
+      "creature_type": "core:creature_type/undead"
     }
   ]
 }

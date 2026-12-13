@@ -63,6 +63,18 @@ never called a template. A **template** is a layer on a base, named by the **slo
 - **`undeath` and `lycanthropy` are families,** the groups in which one template is held at a time.
   A vampire and a werewolf are different families, so they may be held together, as before. [A]
 
+## The undead
+
+GD_S20_06: the first `nature` templates of the `undeath` family, so one is held at a time (a vampire and a lich are refused together). Both count as `undead`. [V 2026-12-12, `test_undead_templates.py`, the `derived` vectors]
+
+| Template | Attributes | Pools and resistances | Drawbacks | Granted perks |
+| --- | --- | --- | --- | --- |
+| `lich` | INT +3, WIL +2, CHA -2; Black Magic +10 | +20 MP; cold and necrotic resistance 50 | radiant vulnerability 25 | `phylactery` |
+| `vampire` | STR +2, AGI +2, CHA +2 | +20 HP, +15 SP | radiant vulnerability 25; sunlight sensitive, and the `sunlight_weakness` condition (-10 on attack rolls) | `vampiric_bite`, `fed_regeneration`, `night_sight` |
+
+- **Pending:** the drain of the bite, the regeneration while fed, the phylactery's return, and the three resistance and vulnerability targets are written as data on pending modifier targets: no engine reads them yet, so they change no sheet number. Their sizes are placeholders. [A]
+- **The numbers are checked** by the `template_power` balance check ([balance.md](balance.md#checks)): no template doubles a character's HP, MP, or SP at level 5, 10, or 20.
+
 ## Taking one on
 
 The `character_template` command (BE_S20_08) takes a template on or off a character; in a session
