@@ -1,5 +1,6 @@
 #### DE_S02_08_collection-in-many-files A collection can live in many files, merged into one array
-- Status: review
+- Status: done
+- Merged: #643, 2026-12-13
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-13
