@@ -1,5 +1,6 @@
 #### FE_S20_09_templates-on-the-sheet-page A character's templates on the sheet in the app (frontend)
-- Status: review
+- Status: done
+- Merged: #646, 2026-12-13
 - Priority: medium
 - Needs: BE_S20_08_templates-on-a-character-cli, BE_S20_14_template-slot-naming-backend
 - Modified: 2026-11-20
