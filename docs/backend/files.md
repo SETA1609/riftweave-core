@@ -88,6 +88,8 @@ who made it, and opens, exports, imports, duplicates, and deletes them.
 
 The stored actor names the `race` and the `background` it was made with (BE_S25_14); creation and `build` write them, and a character made before has neither, so its summary leaves them out. A summary reads them from the actor, so a roster can show and filter on them.
 
+**The roster (FE_S25_06).** The web app's list is a roster: each card shows the race and the background beside the name and level, with a mark on the current character (the profile). A text filter on the name, filters on race, background, and level (both bounds inclusive), and a sort by name, level (highest first), or last change (latest first) narrow it; the page says how many of how many show. A card can be selected as the profile; deleting asks first, and deleting the profile's character clears the profile. `frontend/src/app/roster.ts` holds the filter and the sort as pure functions. [V 2026-12-13, `roster.spec.ts`, `character-list.spec.ts`, `e2e/characters.spec.ts`]
+
 A character file carries its **sync fields** in `character`, beside `data`
 (`common.json#/definitions/character`):
 

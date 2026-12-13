@@ -20,3 +20,18 @@
 .pick input {
   display: none;
 }
+
+.filters { display: flex; gap: var(--space-2); align-items: end; flex-wrap: wrap; margin-bottom: var(--space-2); padding: var(--space-2); background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
+.new-character { margin-bottom: var(--space-3); }
+.count { margin: var(--space-1) 0 var(--space-2); color: var(--muted); }
+.no-match { color: var(--muted); }
+.race, .background, .current-mark { display: inline-block; font: var(--label-md); text-transform: uppercase; letter-spacing: 0.06em; }
+.race, .background { color: var(--muted); margin-inline-end: var(--space-2); }
+.current-mark {
+  padding: 0 var(--space-2);
+  margin-inline-end: var(--space-2);
+  border-radius: 999px;
+  color: var(--on-primary);
+  background: var(--primary);
+}
+.confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); font: var(--label-md); color: var(--danger); }
