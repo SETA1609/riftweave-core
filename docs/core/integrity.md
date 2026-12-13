@@ -76,6 +76,10 @@ Third normal form for prose ([normal-forms.md](../theory/normal-forms.md#third-n
 
 Signs are ignored, so "-10 evasion" matches a value of -10. A number that belongs to another table (an attack sequence's penalty, a natural weapon's dice, a material's attack) is named, not restated: "at the first extra strike's penalty". A number that matches a row value by coincidence passes, so the gate catches drift, not every restatement. [A] It covers `features` today; the decision record lists the collections to reach next. Tested in `test_integrity.py`. [V 2026-11-20]
 
+## 10. The files of one collection share one keyspace
+
+A collection may live in many files ([data-model.md](data-model.md#a-collection-in-many-files)). `check_collection_files` in `validate.py` merges the files of each directory that has two or more holding the array named like the directory, and fails a key that appears twice, naming both files (`monsters: key goblin is in both a.json and b.json`). `equipment/` is skipped: its keys are per category. Tested in `test_collection.py`, on temporary directories and on a copy of the ruleset with `maneuvers` and `builds` split in two. [V 2026-12-13]
+
 ## Not covered
 
 Cross-collection numeric consistency (a perk's skill minimum against the cap), `oneOf` branches that select a structure rather than a key (equipment and monster entries), and the free-text fields above, except the numbers in feature descriptions (gate 9).

@@ -51,6 +51,15 @@ in-memory tables. It is a hybrid, and each layer has its own type. [V 2026-11-11
 - **Not a database.** There is no query engine or transaction. The files are the source of
   truth, and git is their history. [V 2026-11-11]
 
+## A collection in many files
+
+A collection's rows may live in several files, so a large table does not make every pull request edit the same file. [V 2026-12-13, `test_collection.py`]
+
+- **The rule:** a collection is the array named like its directory (`data/maneuvers/` holds `maneuvers`), and its rows are those of every `*.json` file directly in that directory, in file-name order. Each file is a wrapper object with the same `$schema` and that array. Other top-level keys of a file (`rules`, a second list) are not rows and are not merged.
+- **One keyspace:** a `key` in two files, or twice in one, fails `validate.py` and names the files ([integrity gate 10](integrity.md#10-the-files-of-one-collection-share-one-keyspace)). A module may redefine a key only by listing it in its manifest's `overrides`; the later row takes the earlier row's place.
+- **Left alone:** `bases/` directories, `equipment/` (a key is unique within its category, so its files are not one keyspace), and a directory's files that hold another array (`monsters/templates.json`).
+- **Code:** `ruleset/scripts/collection.py` (`collection_rows`) in Python. The Go loader reads the same files into its `Table` (`BE_S02_09_go-loader-reads-collection-files`), against the cases in `ruleset/tests/fixtures/collections/cases.json`. No data file has moved yet.
+
 ## Known exceptions
 
 Places where the data does not yet follow the model:
