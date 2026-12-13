@@ -2,32 +2,15 @@
 # Each line is a function that compared, switched on, or looked up a string literal on 2026-11-30. Its count may
 # not grow, a lower one must be written here, and a function at zero leaves the list: it only shrinks, and
 # BE_S24_13 to BE_S24_16 empty it (story S24). Regenerate a line with: go run ./tools/literals -list
-internal/attack/attack.go HandRounds.of 1
-internal/attack/attack.go Run 31
-internal/attack/attack.go plan 8
-internal/attack/attack.go withManeuver 1
 internal/casting/casting.go Run 2
 internal/casting/casting.go rollSave 1
 internal/catalog/catalog.go collectionOf 1
 internal/catalog/catalog.go resolver.resolve 2
-internal/combat/combat.go attack 1
-internal/combat/combat.go bands 5
-internal/combat/combat.go landedWeaponEffects 1
-internal/combat/combat.go maneuverCost 2
-internal/combat/combat.go rolledCrit 1
-internal/combat/combat.go situationModifiers 2
-internal/combat/combat.go strike 15
-internal/combat/grenade.go throwGrenade 1
 internal/commandsummons/commandsummons.go Run 1
 internal/consume/consume.go originOf 1
 internal/consume/consume.go pointer 2
 internal/consume/consume.go state.add 1
 internal/consume/consume.go state.use 5
-internal/data/data.go Feature.EmitAt 2
-internal/data/data.go Loadout.HoldsTwoWeapons 4
-internal/data/data.go Situation.RangeModifiers 1
-internal/data/data.go rulesetLoader.loadHazards 1
-internal/data/data.go rulesetLoader.loadModule 1
 internal/derived/derived.go RunActions 2
 internal/derived/derived.go RunMonsterSheet 1
 internal/economy/economy.go Run 2
