@@ -1,5 +1,6 @@
 #### BE_S08_33_arena-mcp-tools Fight in the arena from MCP: held arena tools and the AP audit (backend)
-- Status: review
+- Status: done
+- Merged: #636, 2026-12-13
 - Priority: medium
 - Needs: BE_S08_32_arena-command
 - Modified: 2026-12-11
