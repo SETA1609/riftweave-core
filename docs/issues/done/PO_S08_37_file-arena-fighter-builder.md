@@ -1,5 +1,6 @@
 #### PO_S08_37_file-arena-fighter-builder File the arena's missing step: fighters from an actor and a monster
-- Status: review
+- Status: done
+- Merged: #645, 2026-12-13
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-13
