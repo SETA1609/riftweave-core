@@ -14,7 +14,7 @@ const (
 	propertyScatter = "scatter"
 	flagTightChoke  = "tight_choke"
 	targetCone      = "scatter_cone_length"
-	singleDelivery  = "single"
+	singleDelivery  = data.DeliverySingle
 )
 
 // runScatter is a scatter weapon's shot: an area attack along a cone, one creature at a time. The

@@ -52,7 +52,7 @@ type Defender struct {
 	// WeaponSkill is the held weapon's skill, which a parry band and Buckler Play read.
 	WeaponSkill *int64 `json:"weapon_skill"`
 	// Stance is the one the defender declared: dodge, block, or none.
-	Stance    string           `json:"stance"`
+	Stance    data.Stance      `json:"stance"`
 	HitPoints int64            `json:"hp"`
 	Resist    map[string]int64 `json:"resist"`
 	Flags     []string         `json:"flags"`
@@ -86,9 +86,9 @@ type Input struct {
 	Attacker   Attacker            `json:"attacker"`
 	Defender   Defender            `json:"defender"`
 	Damage     Damage              `json:"damage"`
-	Delivery   string              `json:"delivery"`
+	Delivery   data.Delivery       `json:"delivery"`
 	Modifiers  []modifier.Modifier `json:"modifiers"`
-	Range      string              `json:"range"`
+	Range      data.Range          `json:"range"`
 	Situations []string            `json:"situations"`
 	CalledShot string              `json:"called_shot"`
 	// Maneuver is the maneuvers/core.json key the attack is performed with, if any.
@@ -130,15 +130,15 @@ const besideSummon = "beside_summon"
 // Result is the outcome of the attack.
 type Result struct {
 	// Ammunition is the rounds left after the strike, with the ammunition input only.
-	Ammunition  *Ammunition `json:"ammunition,omitempty"`
-	Outcome     string      `json:"outcome"`
-	Target      int64       `json:"target"`
-	Margin      *int64      `json:"margin"`
-	Critical    bool        `json:"crit"`
-	Evaded      bool        `json:"evaded"`
-	Blocked     bool        `json:"blocked"`
-	EvasionRate int64       `json:"evasion_rate"`
-	BlockRate   int64       `json:"block_rate"`
+	Ammunition  *Ammunition  `json:"ammunition,omitempty"`
+	Outcome     data.Outcome `json:"outcome"`
+	Target      int64        `json:"target"`
+	Margin      *int64       `json:"margin"`
+	Critical    bool         `json:"crit"`
+	Evaded      bool         `json:"evaded"`
+	Blocked     bool         `json:"blocked"`
+	EvasionRate int64        `json:"evasion_rate"`
+	BlockRate   int64        `json:"block_rate"`
 	// ParryRate is a parrying stance's band, under the block band; Parried is a hit it stopped.
 	ParryRate int64 `json:"parry_rate"`
 	Parried   bool  `json:"parried"`
@@ -197,7 +197,7 @@ func landedWeaponEffects(effects []data.AppliedEffect, damageType string, defend
 		case armorPierceEffect, baneEffect:
 			continue
 		case banishEffect:
-			if !slices.Contains(defender.Flags, "summoned") {
+			if !slices.Contains(defender.Flags, data.PropertySummoned) {
 				continue
 			}
 		case lingeringEffect:
@@ -231,12 +231,12 @@ func maneuverOf(ruleset *data.Ruleset, input *Input) (*data.Maneuver, error) {
 	if err := ruleset.CheckManeuver(maneuver, data.ManeuverCombat, data.AtRankOne(input.Attacker.Perks), input.Attacker.Maneuvers); err != nil {
 		return nil, err
 	}
-	var attackRange string = input.Range
+	var attackRange data.Range = input.Range
 	if attackRange == "" {
-		attackRange = "melee"
+		attackRange = data.RangeMelee
 	}
-	if len(maneuver.Ranges) > 0 && !slices.Contains(maneuver.Ranges, attackRange) {
-		return nil, &data.MissingInputError{Subject: maneuver.Key, Needs: either(maneuver.Ranges, "attack")}
+	if len(maneuver.Ranges) > 0 && !slices.Contains(maneuver.Ranges, string(attackRange)) {
+		return nil, &data.MissingInputError{Subject: maneuver.Key, Needs: either(maneuver.Ranges, string(data.ActionAttack))}
 	}
 	if len(maneuver.WeaponProperties) > 0 && !slices.ContainsFunc(maneuver.WeaponProperties, func(property string) bool {
 		return slices.Contains(input.Attacker.WeaponProperties, property)
@@ -270,7 +270,7 @@ func widenedCrit(ruleset *data.Ruleset, input *Input, maneuver *data.Maneuver, a
 // maneuverCost is the cost of the action a maneuver modifies, before its own AP: the attack is
 // the loadout's attack AP (the attack action's without one), and an action that adds to the
 // attack (aimed) costs the attack's AP plus its own.
-func maneuverCost(ruleset *data.Ruleset, maneuver *data.Maneuver, action *data.Action, sequence *data.AttackSequence) (int64, error) {
+func maneuverCost(ruleset *data.Ruleset, maneuver *data.Maneuver, action *data.ActionRow, sequence *data.AttackSequence) (int64, error) {
 	attack, err := ruleset.Actions.Actions.Require("action", "attack")
 	if err != nil {
 		return 0, err
@@ -279,10 +279,10 @@ func maneuverCost(ruleset *data.Ruleset, maneuver *data.Maneuver, action *data.A
 	if sequence != nil {
 		attackAP = sequence.AP
 	}
-	if maneuver.Modifies == "attack" {
+	if maneuver.Modifies == string(data.ActionAttack) {
 		return attackAP, nil
 	}
-	if action.AddsTo == "attack" {
+	if action.AddsTo == data.ActionAttack {
 		return attackAP + action.Cost, nil
 	}
 	return action.Cost, nil
@@ -292,9 +292,9 @@ func maneuverCost(ruleset *data.Ruleset, maneuver *data.Maneuver, action *data.A
 // the attack is a maneuver, or no rider's maneuver fits the attack. Two riders that fit the
 // same attack are an error.
 func riderOf(ruleset *data.Ruleset, input *Input, maneuver *data.Maneuver) (*data.Maneuver, error) {
-	var attackRange string = input.Range
+	var attackRange data.Range = input.Range
 	if attackRange == "" {
-		attackRange = "melee"
+		attackRange = data.RangeMelee
 	}
 	var fitting []string
 	var rider *data.Maneuver
@@ -310,7 +310,7 @@ func riderOf(ruleset *data.Ruleset, input *Input, maneuver *data.Maneuver) (*dat
 		if err != nil {
 			return nil, err
 		}
-		if row.Fits(attackRange, input.Attacker.WeaponProperties) {
+		if row.Fits(string(attackRange), input.Attacker.WeaponProperties) {
 			fitting, rider = append(fitting, feature.Key), row
 		}
 	}
@@ -352,13 +352,13 @@ func either(choices []string, noun string) string {
 // situationModifiers is step 0: the attack modifiers of every situation that applies (the
 // ones the caller names, then the ones a flag applies, each once) and of the called shot.
 // A situation that forbids the range is an error.
-func situationModifiers(ruleset *data.Ruleset, input *Input, delivery string) ([]modifier.Modifier, *data.CalledShot, error) {
-	var attackRange string = input.Range
+func situationModifiers(ruleset *data.Ruleset, input *Input, delivery data.Delivery) ([]modifier.Modifier, *data.CalledShot, error) {
+	var attackRange data.Range = input.Range
 	if attackRange == "" {
-		attackRange = "melee"
+		attackRange = data.RangeMelee
 	}
-	if attackRange != "melee" && attackRange != "ranged" {
-		return nil, nil, &data.NotDefinedError{Kind: "range", Key: attackRange}
+	if attackRange != data.RangeMelee && attackRange != data.RangeRanged {
+		return nil, nil, &data.NotDefinedError{Kind: "range", Key: string(attackRange)}
 	}
 	var applied []*data.Situation
 	for _, key := range input.Situations {
@@ -379,11 +379,11 @@ func situationModifiers(ruleset *data.Ruleset, input *Input, delivery string) ([
 	}
 	var modifiers []modifier.Modifier
 	for _, situation := range applied {
-		if slices.Contains(situation.Forbids, attackRange) {
+		if slices.Contains(situation.Forbids, string(attackRange)) {
 			return nil, nil, fmt.Errorf("%s forbids a %s attack", situation.Key, attackRange)
 		}
 		if situation.Deliveries == nil || slices.Contains(situation.Deliveries, delivery) {
-			modifiers = append(modifiers, situation.RangeModifiers(attackRange)...)
+			modifiers = append(modifiers, situation.RangeModifiers(string(attackRange))...)
 		}
 	}
 	// A row's adds: the attacker's modifiers on that target join the attack while the row applies.
@@ -506,7 +506,7 @@ func attack(ruleset *data.Ruleset, input Input) (Result, error) {
 		if result.Effects != nil {
 			effects = *result.Effects
 		}
-		if result.Outcome == "hit" && !result.Evaded {
+		if result.Outcome == data.OutcomeHit && !result.Evaded {
 			for _, applied := range round.Effects {
 				encoded, err := json.Marshal(appliedEffectJSON(applied))
 				if err != nil {
@@ -526,7 +526,7 @@ func attack(ruleset *data.Ruleset, input Input) (Result, error) {
 // rolledCrit is the roll's own crit, which carries the attack through the bands; in a burst it
 // counts for nothing (docs/core/combat.md#elemental-rounds).
 func rolledCrit(input *Input, attack resolution.Result) bool {
-	return input.burstCrit == nil && slices.Contains(attack.Tags, "crit")
+	return input.burstCrit == nil && slices.Contains(attack.Tags, string(data.OutcomeCrit))
 }
 
 // damageCrit is whether the damage doubles: the roll's crit, or in a burst the shot's.
@@ -572,12 +572,12 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	var delivery string = input.Delivery
+	var delivery data.Delivery = input.Delivery
 	if delivery == "" {
-		delivery = "single"
+		delivery = data.DeliverySingle
 	}
-	if delivery != "single" && delivery != "area" && delivery != "instant" {
-		return Result{}, &data.NotDefinedError{Kind: "delivery", Key: delivery}
+	if delivery != data.DeliverySingle && delivery != data.DeliveryArea && delivery != data.DeliveryInstant {
+		return Result{}, &data.NotDefinedError{Kind: "delivery", Key: string(delivery)}
 	}
 	var defender *Defender = &input.Defender
 	var pipeline *data.Pipeline = &ruleset.Pipeline
@@ -613,13 +613,13 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	// The longbow stands and hits hard: a heavy ranged weapon shot after a move takes the penalty (GD_S17_07).
 	attackModifiers = append(attackModifiers, movedHeavy(&input, pipeline)...)
-	if defender.Stance != "" && defender.Stance != "dodge" && defender.Stance != "block" {
-		return Result{}, &data.NotDefinedError{Kind: "stance", Key: defender.Stance}
+	if defender.Stance != "" && defender.Stance != data.StanceDodge && defender.Stance != data.StanceBlock {
+		return Result{}, &data.NotDefinedError{Kind: "stance", Key: string(defender.Stance)}
 	}
-	if defender.Stance == "block" && (defender.ShieldDamageReduction == nil || defender.ShieldsSkill == nil) {
+	if defender.Stance == data.StanceBlock && (defender.ShieldDamageReduction == nil || defender.ShieldsSkill == nil) {
 		return Result{}, &data.MissingInputError{Subject: "a block", Needs: "shield_dr and shields_skill"}
 	}
-	if slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), "parry") && defender.WeaponSkill == nil {
+	if slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), data.PropertyParry) && defender.WeaponSkill == nil {
 		return Result{}, &data.MissingInputError{Subject: "a parry", Needs: "weapon_skill"}
 	}
 	evasionRate, blockRate, err := bands(ruleset, defender, damageType.Physical, delivery)
@@ -647,7 +647,7 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 		EvasionRate: evasionRate,
 		BlockRate:   blockRate,
 	}
-	if delivery != "instant" && damageType.Physical && slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), "parry") {
+	if delivery != data.DeliveryInstant && damageType.Physical && slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), data.PropertyParry) {
 		result.ParryRate = formula.FloorDivide(*defender.WeaponSkill, ruleset.Stances.Rules.ParryBandDivisor)
 	}
 	if calledShot != nil {
@@ -682,9 +682,9 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 		result.Events = &noEvents
 	}
 	if !attack.Success {
-		result.Outcome, result.HitPoints = "miss", defender.HitPoints
-		if slices.Contains(attack.Tags, "fumble") {
-			result.Outcome = "fumble"
+		result.Outcome, result.HitPoints = data.OutcomeMiss, defender.HitPoints
+		if slices.Contains(attack.Tags, string(data.OutcomeFumble)) {
+			result.Outcome = data.OutcomeFumble
 		}
 		return result, nil
 	}
@@ -700,8 +700,8 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 	case result.Critical:
 	case margin < evasionRate:
 		result.Evaded = true
-		result.Counter = defender.Stance == "dodge" && delivery == "single" && slices.Contains(perkFlags, "riposte") && margin >= evasionRate-window
-		if delivery == "single" {
+		result.Counter = defender.Stance == data.StanceDodge && delivery == data.DeliverySingle && slices.Contains(perkFlags, data.PropertyRiposte) && margin >= evasionRate-window
+		if delivery == data.DeliverySingle {
 			result.Outcome, result.Damage, result.HitPoints = "evaded", 0, defender.HitPoints
 			return result, nil
 		}
@@ -717,7 +717,7 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 		result.Warded, result.WardPercent = true, min(ward, pipeline.SpellWardMaxPercent)
 	case margin < evasionRate+blockRate:
 		result.Outcome, result.Blocked, result.Damage, result.HitPoints = "blocked", true, 0, defender.HitPoints
-		if slices.Contains(perkFlags, "bulwark") && margin >= evasionRate+blockRate-window {
+		if slices.Contains(perkFlags, data.PropertyBulwark) && margin >= evasionRate+blockRate-window {
 			result.StaggerAP = pipeline.BulwarkStaggerAP
 		}
 		return result, nil
@@ -827,8 +827,8 @@ func strike(ruleset *data.Ruleset, input Input) (Result, error) {
 // bands is step 2's rates: the evasion band (doubled by the dodge stance) and the block
 // stance's band (physical hits, and with Spell Ward the spells it wards). Instant meets
 // neither.
-func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery string) (int64, int64, error) {
-	if delivery == "instant" {
+func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery data.Delivery) (int64, int64, error) {
+	if delivery == data.DeliveryInstant {
 		return 0, 0, nil
 	}
 	var pipeline *data.Pipeline = &ruleset.Pipeline
@@ -844,7 +844,7 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery st
 	if err != nil {
 		return 0, 0, err
 	}
-	if defender.Stance == "dodge" {
+	if defender.Stance == data.StanceDodge {
 		if evasionRate, err = pipeline.DodgeEvasionRate.Evaluate(nil, formula.Variable{Name: "rate", Value: evasionRate}); err != nil {
 			return 0, 0, err
 		}
@@ -863,7 +863,7 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery st
 	}
 	evasionRate = max(banded, 0)
 	// Unarmored Grace: no body armor widens the band.
-	if defender.Armor == "" || defender.Armor == "none" {
+	if defender.Armor == "" || defender.Armor == data.ArmorNone {
 		unarmored, err := modifier.Value(evasionRate, modifier.Target(defender.Modifiers, "unarmored_evasion_band"), ruleset.Origins, 0, nil)
 		if err != nil {
 			return 0, 0, err
@@ -874,14 +874,14 @@ func bands(ruleset *data.Ruleset, defender *Defender, physical bool, delivery st
 	if err != nil {
 		return 0, 0, err
 	}
-	if defender.Stance != "block" || (!physical && wardTier <= 0) {
+	if defender.Stance != data.StanceBlock || (!physical && wardTier <= 0) {
 		return evasionRate, 0, nil
 	}
 	shields, err := modifier.Value(*defender.ShieldsSkill, modifier.Target(defender.Modifiers, "shields"), ruleset.Origins, 0, nil)
 	if err != nil {
 		return 0, 0, err
 	}
-	if defender.WeaponSkill != nil && slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), "block_with_weapon") {
+	if defender.WeaponSkill != nil && slices.Contains(modifier.Flags(defender.Modifiers, 0, nil), data.PropertyBlockWithWeapon) {
 		shields = max(shields, *defender.WeaponSkill)
 	}
 	blockRate, err := pipeline.BlockRate.Evaluate(nil, formula.Variable{Name: "skill", Value: shields})
