@@ -1,5 +1,6 @@
 #### BE_S24_13_combat-vocabularies Named types for the attack and combat vocabularies
-- Status: review
+- Status: done
+- Merged: #651, 2026-12-14
 - Priority: high
 - Needs: QA_S24_12_string-literal-gate
 - Modified: 2026-11-30
