@@ -10,6 +10,9 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 )
 
+// affectsRecipient is the side a cycle's effect falls on when it is the recipient's.
+const affectsRecipient = "recipient"
+
 // Input is the `wuxing` command's input. A nil phase is no phase.
 type Input struct {
 	ActorPhase         *string  `json:"actor_phase"`
@@ -30,7 +33,7 @@ var unrelated Result = Result{Cycle: "unrelated", Interaction: "none", Multiplie
 
 // Run is the `wuxing` command.
 func Run(ruleset *data.Ruleset, input Input) (Result, error) {
-	if !slices.Contains(ruleset.Modules, "wuxing") {
+	if !slices.Contains(ruleset.Modules, data.ModuleWuxing) {
 		return Result{}, &data.NotDefinedError{Kind: "module", Key: "wuxing"}
 	}
 	if input.ActorPhase == nil || input.RecipientPhase == nil || *input.ActorPhase == "" || *input.RecipientPhase == "" {
@@ -60,8 +63,8 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 			if !fallback.Has(to, from) {
 				return unrelated, nil
 			}
-			var affects string = "recipient"
-			if fallback.Affects == "recipient" {
+			var affects string = affectsRecipient
+			if fallback.Affects == affectsRecipient {
 				affects = "actor"
 			}
 			return Result{Cycle: fallback.Identifier, Interaction: fallback.Interaction, Multiplier: fallback.Multiplier, Affects: affects}, nil

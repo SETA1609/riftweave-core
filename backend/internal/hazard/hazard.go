@@ -17,12 +17,26 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/resolution"
 )
 
+// Operation is the `hazard` command's operation: detect, disarm, or trigger a hazard, or cast a spell on it.
+type Operation string
+
+// The hazard operations.
+const (
+	OperationDetect  Operation = "detect"
+	OperationDisarm  Operation = "disarm"
+	OperationTrigger Operation = "trigger"
+	OperationSpell   Operation = "spell"
+)
+
+// avoidHalf is the on_avoid rule of a hazard whose avoided damage is halved.
+const avoidHalf = "half"
+
 // Input is the `hazard` command's input; `op` says which fields it reads.
 type Input struct {
 	Roll       *int64              `json:"roll"`
 	Hazard     string              `json:"hazard"`
 	Spell      string              `json:"spell"`
-	Operation  string              `json:"operation"`
+	Operation  Operation           `json:"operation"`
 	Modifiers  []modifier.Modifier `json:"modifiers"`
 	Actor      actor.Actor         `json:"actor"`
 	DamageRoll int64               `json:"damage_roll"`
@@ -81,7 +95,7 @@ func spell(ruleset *data.Ruleset, input *Input, hazard *data.Hazard) (SpellResul
 // and the difficulty is one more add on it.
 func check(ruleset *data.Ruleset, input *Input, hazard *data.Hazard, spec *data.HazardCheck) (resolution.Result, error) {
 	if input.Roll == nil {
-		return resolution.Result{}, &data.MissingInputError{Subject: "hazard " + input.Operation, Needs: "roll"}
+		return resolution.Result{}, &data.MissingInputError{Subject: "hazard " + string(input.Operation), Needs: "roll"}
 	}
 	var modifiers []modifier.Modifier = modifier.Target(input.Modifiers, spec.Skill)
 	if spec.Difficulty != 0 {
@@ -107,22 +121,22 @@ func Run(ruleset *data.Ruleset, input Input) (any, error) {
 		return nil, err
 	}
 	switch input.Operation {
-	case "detect":
+	case OperationDetect:
 		result, err := check(ruleset, &input, hazard, &hazard.Detect)
 		return CheckResult{Result: result}, err
-	case "disarm":
+	case OperationDisarm:
 		if hazard.Disarm == nil {
 			return nil, fmt.Errorf("%s cannot be disarmed", hazard.Key)
 		}
 		result, err := check(ruleset, &input, hazard, hazard.Disarm)
-		var triggered bool = slices.Contains(result.Tags, "fumble")
+		var triggered bool = slices.Contains(result.Tags, data.TagFumble)
 		return CheckResult{Result: result, Triggered: &triggered}, err
-	case "trigger":
+	case OperationTrigger:
 		return trigger(ruleset, &input, hazard)
-	case "spell":
+	case OperationSpell:
 		return spell(ruleset, &input, hazard)
 	}
-	return nil, &data.NotDefinedError{Kind: "hazard operation", Key: input.Operation}
+	return nil, &data.NotDefinedError{Kind: "hazard operation", Key: string(input.Operation)}
 }
 
 // trigger is a hazard going off. Without an avoid check, or without a roll for it, the
@@ -136,7 +150,7 @@ func trigger(ruleset *data.Ruleset, input *Input, hazard *data.Hazard) (TriggerR
 			return TriggerResult{}, err
 		}
 		avoided = avoid.Success
-		halved = avoided && hazard.Avoid.OnAvoid == "half"
+		halved = avoided && hazard.Avoid.OnAvoid == avoidHalf
 	}
 	var result TriggerResult = TriggerResult{Avoided: avoided, Effects: []string{}}
 	if hazard.Damage != nil && (!avoided || halved) {

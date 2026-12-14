@@ -12,6 +12,7 @@ import (
 )
 
 const (
+	reachOne     = "one"
 	heldEffect   = "core:effect/command_summons"
 	moraleOrigin = "core:origin/morale"
 )
@@ -59,7 +60,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 				return Result{}, fmt.Errorf("%s is not an active summon", name)
 			}
 		}
-		if perk.Command.Reach == "one" && len(input.Order.Targets) > 1 {
+		if perk.Command.Reach == reachOne && len(input.Order.Targets) > 1 {
 			return Result{}, fmt.Errorf("an order with %s reaches 1 summon, not %d", perk.Key, len(input.Order.Targets))
 		}
 		action, err := ruleset.Actions.Actions.Require("action", "command")

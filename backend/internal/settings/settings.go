@@ -15,6 +15,13 @@ import (
 // Version is the file format this app reads and writes.
 const Version = 1
 
+// markerSettings is the "riftweave" key's value that marks a settings file; moduleCore is the
+// core module's id, which a file may not turn off.
+const (
+	markerSettings = "settings"
+	moduleCore     = "core"
+)
+
 var (
 	localePattern   = regexp.MustCompile(`^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$`)
 	modulePattern   = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]*$`)
@@ -41,7 +48,7 @@ func Parse(content []byte) (File, error) {
 	if err := decoder.Decode(&file); err != nil || file == nil {
 		return nil, fmt.Errorf("not a settings file: it is not a JSON object")
 	}
-	if file["riftweave"] != "settings" {
+	if file["riftweave"] != markerSettings {
 		return nil, fmt.Errorf(`not a settings file: "riftweave" is %v, not "settings"`, file["riftweave"])
 	}
 	if version, _ := file["version"].(float64); version != Version {
@@ -68,7 +75,7 @@ func Parse(content []byte) (File, error) {
 			switch {
 			case !ok || !modulePattern.MatchString(text):
 				return nil, fmt.Errorf("module %v is not a module id", module)
-			case text == "core":
+			case text == moduleCore:
 				return nil, fmt.Errorf("modules lists core, which is always loaded and cannot be turned off")
 			case slices.Contains(seen, text):
 				return nil, fmt.Errorf("modules lists %s twice", text)

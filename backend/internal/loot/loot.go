@@ -16,6 +16,13 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
 )
 
+// The loot row kinds and the size a weapon drops at when it is not sized.
+const (
+	kindCoins  = "coins"
+	kindItem   = "item"
+	sizeNormal = "normal"
+)
+
 // Input is the `loot` command's input: a table or a monster, and one d100 per roll.
 type Input struct {
 	Table     string              `json:"table"`
@@ -73,7 +80,7 @@ func (roller *roller) add(reference string, quantity int64, material, size strin
 	if material != "" && len(item.DefaultMaterials) > 0 && !slices.Contains(item.DefaultMaterials, material) {
 		material = item.DefaultMaterials[0]
 	}
-	if !item.IsWeapon || size == "normal" {
+	if !item.IsWeapon || size == sizeNormal {
 		size = ""
 	}
 	for index := range roller.items {
@@ -110,9 +117,9 @@ func (roller *roller) rollTable(table *data.LootTable, rolls []int64, shift int6
 			return 0
 		}
 		switch entry := &table.Entries[entryIndex]; entry.Kind {
-		case "coins":
+		case kindCoins:
 			coins += entry.CoinsCopper
-		case "item":
+		case kindItem:
 			roller.add(entry.Item, entry.Quantity, material, size)
 		}
 	}
