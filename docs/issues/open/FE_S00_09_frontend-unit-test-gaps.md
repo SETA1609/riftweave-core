@@ -1,5 +1,5 @@
 #### FE_S00_09_frontend-unit-test-gaps Unit specs for the frontend code that has none
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: —
 - Modified: 2026-11-22
