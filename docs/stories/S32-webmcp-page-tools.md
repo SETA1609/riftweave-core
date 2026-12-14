@@ -1,10 +1,12 @@
-# S32 WebMCP: the web app's commands as page tools
+# S32 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page
 
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
-## S32 WebMCP: the web app's commands as page tools
+## S32 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page
 
 **Goal:** An AI agent in the browser can call the web app's commands as tools the page registers (WebMCP, a proposed browser API), over the same contract the MCP server already serves, with no rule in the page. Owner request, 2026-12-09. Where the browser has no WebMCP the app works as before. [U] The API is early and may change ([Chrome's WebMCP docs](https://developer.chrome.com/docs/ai/webmcp/imperative-api), [the community draft](https://webmachinelearning.github.io/webmcp/)), so the first issue reads the spec before the rest is built.
+
+**Reworked 2026-12-14** (owner, PO_S32_06): the MCP server no longer lists one tool per command. It exposes two, as Cloudflare's does: `search` (a regular expression over the functions, answered with the matches and their schemas) and `execute` (a plan of calls, some at once, as a DAG with nested steps). The web page offers the same two through WebMCP.
 
 **Issues:**
 
@@ -12,8 +14,14 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | --- | --- | --- | --- | --- |
 | `PO_S32_01_file-webmcp-story` | PO | File the WebMCP story | — | — |
 | `FE_S32_02_webmcp-spec-spike` | FE | Read the WebMCP spec and settle the shape of the adapter | — | — |
-| `BE_S32_03_contract-tools-for-the-page` | BE | The contract's tool definitions, for the page as well as the MCP server | — | FE_S32_02_webmcp-spec-spike |
-| `QA_S32_04_webmcp-e2e-spec` | QA | The Playwright spec for page tools, written first | — | FE_S32_02_webmcp-spec-spike |
-| `FE_S32_05_register-page-tools` | FE | Register the commands as WebMCP tools in the web app (frontend) | — | BE_S32_03_contract-tools-for-the-page, QA_S32_04_webmcp-e2e-spec |
+| `BE_S32_03_contract-tools-for-the-page` | BE | The registry and its two tools, for the page as well as the MCP server | — | FE_S32_02_webmcp-spec-spike, BE_S32_07_function-registry-and-search |
+| `QA_S32_04_webmcp-e2e-spec` | QA | The Playwright spec for page tools, written first | — | FE_S32_02_webmcp-spec-spike, BE_S32_09_plan-executor |
+| `FE_S32_05_register-page-tools` | FE | Register `search` and `execute` as WebMCP tools in the web app (frontend) | — | BE_S32_03_contract-tools-for-the-page, BE_S32_09_plan-executor, QA_S32_04_webmcp-e2e-spec |
+| `PO_S32_06_file-search-and-execute-issues` | PO | File the two-tool MCP: search the functions, execute a plan | — | — |
+| `BE_S32_07_function-registry-and-search` | BE | One registry of functions, and `search` over it | — | — |
+| `BE_S32_08_execute-plan-spec` | BE | The plan format: steps, nested steps, and a DAG | — | BE_S32_07_function-registry-and-search |
+| `BE_S32_09_plan-executor` | BE | `execute` runs a plan: waves in parallel, results in plan order | — | BE_S32_08_execute-plan-spec |
+| `BE_S32_10_mcp-two-tools` | BE | `tools/list` shows `search` and `execute`, and nothing else | — | BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor |
+| `QA_S32_11_agent-with-two-tools` | QA | An agent plays with only `search` and `execute` | — | BE_S32_10_mcp-two-tools |
 
-**Done when:** every issue above is done; in a Chrome with WebMCP on, an agent lists the app's tools and calls one that changes a saved game after the person confirms; a browser without WebMCP shows no difference; no rule lives in the adapter; the e2e spec passes over both transports.
+**Done when:** every issue above is done; an agent connected to the MCP server sees two tools and plays a fight with them; in a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; a browser without WebMCP shows no difference; no rule lives in the adapter; the e2e spec passes over both transports.

@@ -8,7 +8,7 @@
   - **Itself a base:** a saved custom monster can be the `base` of another custom monster (`custom:monster/<key>`), with the same layers and overrides on top; a cycle is refused with the chain in the message. [A]
   - **Overrides:** the fields a custom monster changes on its base are listed back (`monster show` marks each as inherited, templated, or overridden), and `--override '{"field": value}'` adds some.
   - **The options:** `monster options` lists, for a base, the slots and the templates that fit it, and the fields an override may change; the MCP `monster_options` gives the same list, so an agent and the editor page (FE_S20_04) pick from the same answer.
-- Keys: `--template`, `--override`, `monster options`; MCP `templates`, `monster_options`
+- Keys: `--template`, `--override`, `monster options`; MCP `templates`, `monster_options` Under S32 (PO_S32_06, 2026-12-14) an "MCP tool" is a function in the registry, found by `search` and run by `execute`; nothing is built per tool.
 - Files: ~12 (backend/cmd/riftweave/monsters/monsters.go and its test, backend/internal/monster/compose.go, backend/mcp tools and test, backend/contract/monster_new.json, docs/backend/monsters.md, ruleset/tests/vectors, docs/decisions/BE_S20_12_custom-monster-template-choice.md, changes/BE_S20_12_custom-monster-template-choice.md)
 - See: docs/core/composition.md, docs/issues/open/FE_S20_04_custom-monster-editor-page.md, docs/issues/open/GD_S20_13_template-slot-naming.md
 - Done when: an agent builds a custom monster on a core monster with an element and a power template and one override, then builds a second on the first, and `monster show` names where each field comes from; a cycle is refused; `monster options` and `monster_options` match.

@@ -4,7 +4,7 @@
 - Needs: GD_S01_13_level-one-damage-and-cost, GD_S01_16_weapon-backgrounds, FE_S08_16_action-menu-page, FE_S29_06_encounter-builder-page
 - Modified: 2026-12-11
 - Do: Owner decision, 2026-12-10: the opening fight is checked by an agent and by a person once MCP, the tooling, and the web app cover it, not by the driver alone. The human pass runs in the web app.
-  - **Agent pass:** an agent makes the recommended characters and fights the QA_S01_07 encounters through the MCP tools (`session_start`, `session_step`), choosing its own actions each turn; the sessions are saved and replay.
+  - **Agent pass:** an agent makes the recommended characters and fights the QA_S01_07 encounters through the MCP tools (`session_start`, `session_step`) (after S32: `search`, then `execute` plans that call them), choosing its own actions each turn; the sessions are saved and replay.
   - **Human pass:** a person makes a melee, a ranged, and a magic character in the app, builds the two encounters in the encounter builder, and fights them with the action menu; at least five fights each, logged.
   - **Report:** wins, losses, rounds, and what felt wrong, against the pass band, beside the driver's numbers; what MCP or the app could not do is filed as issues.
 - Keys: none
