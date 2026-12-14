@@ -17,6 +17,7 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 )
 
 // Runner runs one command on JSON input, as core.Core.Run does.
@@ -263,8 +264,12 @@ func rewrite(node any, local string) any {
 			if key == keywordSchema {
 				continue
 			}
-			if target, isText := child.(string); isText && key == keywordRef {
-				copied[key] = retarget(target, local)
+			if reference, isText := child.(string); isText && key == keywordRef {
+				target, known := adapter.Retarget(reference, local, defsPrefix)
+				if !known {
+					target = reference
+				}
+				copied[key] = target
 				continue
 			}
 			copied[key] = rewrite(child, local)
@@ -278,20 +283,6 @@ func rewrite(node any, local string) any {
 		return copied
 	}
 	return node
-}
-
-func retarget(target, local string) string {
-	for _, rule := range []struct{ prefix, into string }{
-		{"common.json#/definitions/", ""},
-		{"../../ruleset/schemas/schema.json#/definitions/", "ruleset_"},
-		{"schema.json#/definitions/", "ruleset_"},
-		{"#/definitions/", local},
-	} {
-		if name, found := strings.CutPrefix(target, rule.prefix); found {
-			return defsPrefix + rule.into + name
-		}
-	}
-	return target
 }
 
 // standalone adds to a schema, under $defs, every definition it reaches.

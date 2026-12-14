@@ -28,6 +28,7 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 )
 
 // build is the server's build, set at link time (-ldflags "-X main.build=..."), dev otherwise.
@@ -84,7 +85,7 @@ func main() {
 		log.Fatal(err)
 	}
 	defer func() { _ = observer.shutdown(ctx) }()
-	directory, err := rulesetDirectory(dataFlag, os.Getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, os.Getenv)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -100,31 +101,6 @@ func main() {
 	log.Printf("riftweave-server on http://%s (ruleset %s)", address, directory)
 	observer.logger.InfoContext(ctx, "riftweave-server started", attributeServiceBuild, build, attributeRules, core.RulesVersion)
 	log.Fatal(httpServer.ListenAndServe())
-}
-
-// rulesetDirectory finds the data as the agent CLI does (docs/backend/cli.md).
-func rulesetDirectory(dataFlag string, getenv func(string) string) (string, error) {
-	if dataFlag != "" {
-		return dataFlag, nil
-	}
-	if fromEnvironment := getenv("RIFTWEAVE_DATA"); fromEnvironment != "" {
-		return fromEnvironment, nil
-	}
-	directory, err := os.Getwd()
-	if err != nil {
-		return "", err
-	}
-	for {
-		var candidate string = filepath.Join(directory, "ruleset", "data")
-		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
-			return candidate, nil
-		}
-		var parent string = filepath.Dir(directory)
-		if parent == directory {
-			return "", errors.New("no ruleset/data found; pass --data <dir> or set RIFTWEAVE_DATA")
-		}
-		directory = parent
-	}
 }
 
 // api is the handler: the core, and the documents built once at start-up.
