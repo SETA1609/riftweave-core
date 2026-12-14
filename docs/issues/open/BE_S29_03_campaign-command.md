@@ -12,7 +12,7 @@
     - `cue`: mark a cue given or a clue found.
     - `note`: the GM's session note.
   - **Session state:** `campaign` (the campaign ref, the current chapter, chapters visited, flags, cues marked, notes) is a `sessionStateAdapters` entry, so the campaign replays and exports with the session.
-  - **Both cores:** Python reference and Go; `campaign.json` vectors; the MCP tool from the contract.
+  - **Both cores:** Python reference and Go; `campaign.json` vectors; the MCP tool from the contract. Under S32 (PO_S32_06, 2026-12-14) an "MCP tool" is a function in the registry, found by `search` and run by `execute`; nothing is built per tool.
 - Keys: the `campaign` command; the session's `campaign`
 - Files: ~12 (backend/contract/campaign.json, backend/contract/common.json, backend/internal/campaign/, backend/core/core.go, session.go and its test, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/campaign.json, docs/backend/sessions.md, docs/backend/campaigns.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
 - See: docs/modules/campaigns.md, backend/internal/encounter

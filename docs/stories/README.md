@@ -49,7 +49,7 @@ issues (role, old id, `Needs`), and its done-when. The issues themselves are one
 | [S29-campaigns-as-modules.md](S29-campaigns-as-modules.md) | S29 Campaigns and homebrew as modules, and the GM's prep |
 | [S30-game-log-and-maps.md](S30-game-log-and-maps.md) | S30 The game log and maps |
 | [S31-accounts-and-sync.md](S31-accounts-and-sync.md) | S31 Accounts, sync, and share links |
-| [S32-webmcp-page-tools.md](S32-webmcp-page-tools.md) | S32 WebMCP: the web app's commands as page tools |
+| [S32-webmcp-page-tools.md](S32-webmcp-page-tools.md) | S32 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page |
 
 The milestone files below hold the goals of the milestones whose done issues kept their old ids
 (before 2026-11-18). They take no new issues; the [roadmap](../../ROADMAP.md) still names its

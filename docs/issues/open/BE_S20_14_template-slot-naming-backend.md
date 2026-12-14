@@ -7,7 +7,7 @@
   - **The core:** `derived` takes templates by the new ref and refuses two in one family; the monster composer and the casting summons read the new ref (`ruleset.TemplateDamage` is keyed by it); the Go literals check stays green.
   - **The contract:** `templates` on the stored actor holds new refs; the held template keeps `how` (`granted` or `outside_rules`). `common.json`, `derived.json`, the generated diagram, and `openapi.d.ts` follow.
   - **Files:** a character file that holds an old ref (`core:character_template/revenant`) is read as the new one on import and written as the new one, so saved characters keep working. [A]
-  - **The agent CLI and MCP:** the template tools take the new ref and still take a bare key of a nature template as a shorthand.
+  - **The agent CLI and MCP:** the template tools take the new ref and still take a bare key of a nature template as a shorthand. The tools are registry functions after S32 (PO_S32_06).
 - Keys: stored actor `templates` holding `core:template/<key>`; the old-ref read on import
 - Files: ~12 (backend/contract/common.json, derived.json, backend/internal/derived/derived.go, stored/stored.go, data/data.go, data/load.go, monster/compose.go, core/session.go, the MCP template tools and test, docs/backend/sessions.md, docs/decisions/BE_S20_14_template-slot-naming-backend.md, changes/BE_S20_14_template-slot-naming-backend.md)
 - See: docs/issues/open/GD_S20_13_template-slot-naming.md, docs/backend/files.md
