@@ -1,0 +1,38 @@
+{
+  "$schema": "./command.schema.json",
+  "name": "search",
+  "summary": "Find the functions an agent can call: a regular expression over their names, summaries, and input fields, answered with each match and its input schema.",
+  "documentation": "docs/backend/mcp.md",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "pattern": { "type": "string", "description": "A Go RE2 regular expression, case-insensitive, matched against a function's name, summary, and the names of its input's properties. Empty lists every function." },
+      "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "At most this many matches; default 10." },
+      "detail": { "type": "string", "enum": ["names", "full"], "description": "full (default) returns each match's input schema; names leaves it out, and is the default for an empty pattern." }
+    },
+    "additionalProperties": false
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "count": { "type": "integer", "minimum": 0, "description": "Every function that matched, past the limit too." },
+      "matches": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "summary": { "type": "string" },
+            "docs": { "type": "string" },
+            "mutates": { "type": "boolean", "description": "Whether calling it changes the held session or a stored list." },
+            "input_schema": { "type": "object" }
+          },
+          "required": ["name", "summary", "mutates"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["count", "matches"],
+    "additionalProperties": false
+  }
+}

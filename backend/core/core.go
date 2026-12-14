@@ -132,6 +132,7 @@ var commands map[string]commandHandler = map[string]commandHandler{
 	"bestiary":           bind(runBestiary),
 	"encounter":          bind(encounter.Run),
 	"build":              bind(build.Run),
+	"search":             bind(runSearch),
 }
 
 // Core is an opened ruleset.
