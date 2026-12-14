@@ -1,5 +1,6 @@
 #### PO_S32_06_file-search-and-execute-issues File the two-tool MCP: search the functions, execute a plan
-- Status: review
+- Status: done
+- Merged: #653, 2026-12-14
 - Priority: high
 - Needs: —
 - Modified: 2026-12-14
