@@ -1,0 +1,11 @@
+# BE_S32_07_function-registry-and-search One registry of functions, and `search` over it
+
+Date: 2026-12-14
+
+- **Decision:** `backend/internal/registry` holds `Entry`, `Search`, `Build`, and `Mutating`; `search` is a contract command (`backend/contract/search.json`) and a core command; over MCP the tool `search` searches every tool the server serves. [V 2026-12-14: `go test ./...`, `go vet`, the literals and complexity checks, `test_contract.py`; registry 13 + 5 hidden cases, core 6, mcp 4]
+- **Match rule:** `(?i)` + the pattern over the name, the summary, and the top-level property names of the input; name matches first, then the rest, each by name; an empty pattern lists all with names only; a limit outside 1 to 50 is refused. [A]
+- **No `needs` field:** the issue listed one; a function the server cannot serve is absent from the tools it builds the registry from, so presence says it. [A]
+- **The standalone-schema code moved** from `mcp` into the registry (`Rewrite`, `Standalone`, `DefinitionPool`), so the contract is turned into schemas in one place. [V]
+- **Without `ruleset/schemas`** (a core opened with `New`) `search` returns entries without `input_schema`, since the shared definitions cannot be resolved. `Open` has them. [V]
+- **Cache:** the core's built entries are kept in a package-level `sync.Map` keyed by the ruleset, built once per ruleset. It lives as long as the process; fine for one ruleset per process, a leak if many are opened. A read error of `schema.json` is cached too. [A]
+- **Not done here:** `tools/list` still lists every tool (`BE_S32_10`), and `execute` does not exist yet (`BE_S32_08`, `BE_S32_09`).
