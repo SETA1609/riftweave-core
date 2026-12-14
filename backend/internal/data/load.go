@@ -2,7 +2,9 @@ package data
 
 import (
 	"encoding/json"
+	"fmt"
 	"io/fs"
+	"path"
 	"reflect"
 	"slices"
 	"strings"
@@ -39,17 +41,12 @@ func table[Row any](file, collection string, keyOf func(*Row) string, check func
 	}}
 }
 
-// loadTable reads one collection of a file into a table: the file is decoded once, each row is
-// checked (check may be nil), and the rows are keyed by keyOf. A file that does not read is one
-// error and an empty table.
+// loadTable reads one collection into a table: its rows are checked (check may be nil), and keyed by
+// keyOf. A file that does not read is one error and an empty table.
 func loadTable[Row any](loader *rulesetLoader, file, collection string, keyOf func(*Row) string, check func(*rulesetLoader, *Row)) Table[Row] {
-	content, err := fs.ReadFile(loader.fileSystem, file)
-	var rows []Row
-	if err == nil {
-		rows, err = decodeCollection[Row](content, collection)
-	}
+	rows, err := readRows[Row](loader.fileSystem, file, collection)
 	if err != nil {
-		loader.fail("%s: %w", file, err)
+		loader.fail("%w", err)
 		return newTable([]Row(nil), keyOf)
 	}
 	if check != nil {
@@ -58,6 +55,63 @@ func loadTable[Row any](loader *rulesetLoader, file, collection string, keyOf fu
 		}
 	}
 	return newTable(rows, keyOf)
+}
+
+// readRows returns the rows of a collection. A collection named like its directory (skills/core.json
+// with skills) is every file of that directory that holds the array, merged in file-name order
+// (BE_S02_09); any other collection is the one file named.
+func readRows[Row any](fileSystem fs.FS, file, collection string) ([]Row, error) {
+	directory := path.Dir(file)
+	if path.Base(directory) != collection {
+		content, err := fs.ReadFile(fileSystem, file)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+		rows, err := decodeCollection[Row](content, collection)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+		return rows, nil
+	}
+	return readDirectory[Row](fileSystem, file, directory, collection)
+}
+
+// readDirectory merges the files of a directory that hold the collection's array, and decodes the
+// merged rows. The file named by file must be one of the directory's files that holds the array:
+// with none, the error names file.
+func readDirectory[Row any](fileSystem fs.FS, file, directory, collection string) ([]Row, error) {
+	names, err := collectionFiles(fileSystem, directory)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	var files []CollectionFile
+	for _, name := range names {
+		content, err := fs.ReadFile(fileSystem, name)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		wrapper, err := topLevelObject(content)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		if _, holds := wrapper[collection]; holds {
+			files = append(files, CollectionFile{Name: name, Content: content})
+		}
+	}
+	if len(files) == 0 {
+		return nil, fmt.Errorf("%s: no file of %s in %s", file, collection, directory)
+	}
+	merged, err := MergeCollection(files, collection, identityKey, nil)
+	if err != nil {
+		return nil, err
+	}
+	rows := make([]Row, len(merged))
+	for index, raw := range merged {
+		if err := json.Unmarshal(raw, &rows[index]); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+	}
+	return rows, nil
 }
 
 // decodeCollection decodes the array a file names collection in one pass, through a wrapper

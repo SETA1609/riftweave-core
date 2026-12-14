@@ -1,5 +1,5 @@
 #### BE_S02_09_go-loader-reads-collection-files The Go loader reads every file of a collection
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: DE_S02_08_collection-in-many-files
 - Modified: 2026-12-13
