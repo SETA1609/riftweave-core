@@ -222,8 +222,9 @@ func craft(ruleset *data.Ruleset, caster *Caster, recipe *Recipe) (CraftResult, 
 // CastAP is a cast's AP by the spell's level after the modifiers on cast, never below the minimum
 // (docs/core/actions.md#cast-ap-by-level). `casting` spends it and `list` shows it.
 func CastAP(ruleset *data.Ruleset, level int64, modifiers []modifier.Modifier) (int64, error) {
-	ap, err := modifier.Value(ruleset.Casting.CastAP.For(level), modifier.Target(modifiers, "cast"), ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	ap := apply.To("cast", ruleset.Casting.CastAP.For(level))
+	if err := apply.Err(); err != nil {
 		return 0, err
 	}
 	return max(ap, ruleset.Casting.CastAP.Minimum), nil
@@ -237,8 +238,9 @@ func PaidCost(ruleset *data.Ruleset, authored int64, skill int64, modifiers []mo
 	var discount float64 = min(float64(skill)/rule.Divisor, rule.Cap)
 	var discounted float64 = float64(authored) * (1 - discount)
 	var base int64 = int64(math.Ceil(math.Round(discounted*1e6) / 1e6))
-	value, err := modifier.Value(base, modifier.Target(modifiers, "spell_cost"), ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	value := apply.To("spell_cost", base)
+	if err := apply.Err(); err != nil {
 		return 0, err
 	}
 	return max(rule.MinimumPaid, value), nil

@@ -455,12 +455,22 @@ func statuses(draft *Draft, problems []Problem, mostStarting int64) ([]StepStatu
 	return rows, next
 }
 
+// targetValue is the value of one target over a list of modifiers under the origin policies.
+func targetValue(policies modifier.OriginPolicies, base int64, modifiers []modifier.Modifier, target string) (int64, error) {
+	var apply *modifier.Applier = modifier.On(modifiers, policies)
+	result := apply.To(target, base)
+	if err := apply.Err(); err != nil {
+		return 0, err
+	}
+	return result, nil
+}
+
 func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
 	var creation = ruleset.Progression.Creation
 	var problems []Problem = []Problem{}
 	var policies = ruleset.Origins
 	var value = func(base int64, modifiers []modifier.Modifier, target string) (int64, error) {
-		return modifier.Value(base, modifier.Target(modifiers, target), policies, 0, nil)
+		return targetValue(policies, base, modifiers, target)
 	}
 
 	if draft.Name == nil || strings.TrimSpace(*draft.Name) == "" {

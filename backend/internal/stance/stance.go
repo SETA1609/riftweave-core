@@ -137,8 +137,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 				if !action.ChangesLoadout {
 					return Result{}, fmt.Errorf("action %q does not change the loadout", *event.By)
 				}
-				cost, err := modifier.Value(action.Cost, modifier.Target(perkModifiers, *event.By), ruleset.Origins, 0, nil)
-				if err != nil {
+				var apply *modifier.Applier = modifier.On(perkModifiers, ruleset.Origins)
+				cost := apply.To(*event.By, action.Cost)
+				if err := apply.Err(); err != nil {
 					return Result{}, err
 				}
 				step.AP = max(cost, 0)

@@ -291,8 +291,9 @@ func (built *menu) entries(kind Kind) ([]Entry, error) {
 
 // costed is an entry's AP: its base after the modifiers on its own key, never below 0.
 func (built *menu) costed(key string, base int64) (int64, error) {
-	value, err := modifier.Value(base, modifier.Target(built.modifiers, key), built.ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(built.modifiers, built.ruleset.Origins)
+	value := apply.To(key, base)
+	if err := apply.Err(); err != nil {
 		return 0, err
 	}
 	return max(value, 0), nil
