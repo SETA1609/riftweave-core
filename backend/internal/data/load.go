@@ -244,7 +244,7 @@ func (loader *rulesetLoader) loadActions(ruleset *Ruleset) {
 		Pool           ActionPool
 		SecondsPerTurn int64 `json:"seconds_per_turn"`
 		StaminaPerAP   int64 `json:"stamina_per_ap"`
-		Actions        []Action
+		Actions        []ActionRow
 	}
 	if loader.read("actions/core.json", &actions) {
 		actions.Pool.Ability = loader.ability("actions/core.json", actions.Pool.Attribute)
@@ -254,7 +254,7 @@ func (loader *rulesetLoader) loadActions(ruleset *Ruleset) {
 	}
 	ruleset.SecondsPerTurn = actions.SecondsPerTurn
 	ruleset.StaminaPerAP = actions.StaminaPerAP
-	ruleset.Actions = Actions{Pool: actions.Pool, Actions: newTable(actions.Actions, func(action *Action) string { return action.Key })}
+	ruleset.Actions = Actions{Pool: actions.Pool, Actions: newTable(actions.Actions, func(action *ActionRow) string { return action.Key })}
 }
 
 func (loader *rulesetLoader) loadRest(ruleset *Ruleset) {

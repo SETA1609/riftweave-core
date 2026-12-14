@@ -514,12 +514,12 @@ func applyDamage(ruleset *data.Ruleset, spell *data.Spell, input *Input, check *
 				Resist:                target.Resist,
 				ShieldDamageReduction: target.ShieldDamageReduction,
 				ShieldsSkill:          target.ShieldsSkill,
-				Stance:                target.Stance,
+				Stance:                data.Stance(target.Stance),
 				Flags:                 target.Flags,
 				Modifiers:             target.Modifiers,
 			},
 			Damage:   combat.Damage{Roll: amount, Type: kind},
-			Delivery: delivery,
+			Delivery: data.Delivery(delivery),
 		})
 		if err != nil {
 			return err

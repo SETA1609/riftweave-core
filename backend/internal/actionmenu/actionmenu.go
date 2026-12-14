@@ -153,7 +153,7 @@ type menu struct {
 	sequence         *data.AttackSequence
 	modifiers        []modifier.Modifier
 	maneuvers        []*data.Maneuver
-	stances          []*data.Stance
+	stances          []*data.StanceRow
 	spells           []*data.Spell
 	grantsCircleCut  bool
 	commands         bool
@@ -244,7 +244,7 @@ func build(ruleset *data.Ruleset, input *Input, sequence *data.AttackSequence) (
 	}
 	slices.Sort(stanceKeys)
 	for _, key := range stanceKeys {
-		var index int = slices.IndexFunc(ruleset.Stances.Rows, func(row data.Stance) bool { return row.Key == key })
+		var index int = slices.IndexFunc(ruleset.Stances.Rows, func(row data.StanceRow) bool { return row.Key == key })
 		if index < 0 {
 			return nil, fmt.Errorf("stance %q is not defined", key)
 		}

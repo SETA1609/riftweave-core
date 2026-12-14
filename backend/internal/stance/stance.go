@@ -77,7 +77,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		}
 		perkModifiers = append(perkModifiers, emitted...)
 	}
-	var find func(string) *data.Stance = func(key string) *data.Stance {
+	var find func(string) *data.StanceRow = func(key string) *data.StanceRow {
 		for index := range rows.Rows {
 			if rows.Rows[index].Key == key {
 				return &rows.Rows[index]
@@ -86,7 +86,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		return nil
 	}
 	var check func(string, data.Loadout) error = func(key string, loadout data.Loadout) error {
-		var row *data.Stance = find(key)
+		var row *data.StanceRow = find(key)
 		if row == nil {
 			return &data.NotDefinedError{Kind: "stance", Key: key}
 		}

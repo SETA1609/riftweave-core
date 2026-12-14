@@ -88,8 +88,8 @@ type DerivedStat struct {
 	Ability           actor.Ability `json:"-"`
 }
 
-// Action is one row of actions/core.json.
-type Action struct {
+// ActionRow is one row of actions/core.json.
+type ActionRow struct {
 	Key  string `json:"key"`
 	Cost int64  `json:"cost"`
 	// SpeedDivisor, when set, makes one of the action cover floor(speed / SpeedDivisor) squares (GD_S19_02).
@@ -97,7 +97,7 @@ type Action struct {
 	// ChangesLoadout marks draw, sheathe, drop, and swap; a stance loadout event may be paid by one (GD_S19_03).
 	ChangesLoadout bool `json:"changes_loadout"`
 	// AddsTo names the action this one adds its cost to: aimed adds to attack.
-	AddsTo string `json:"adds_to"`
+	AddsTo Action `json:"adds_to"`
 }
 
 // ActionPool is the action point pool formula's coefficients.
@@ -124,7 +124,7 @@ type ActionPool struct {
 // Actions is actions/core.json.
 type Actions struct {
 	Pool    ActionPool
-	Actions Table[Action]
+	Actions Table[ActionRow]
 }
 
 // Edge is one directed pair of a Wuxing cycle.
@@ -347,14 +347,14 @@ type Situation struct {
 	Melee      []modifier.Modifier `json:"melee"`
 	Ranged     []modifier.Modifier `json:"ranged"`
 	Forbids    []string            `json:"forbids"`
-	Deliveries []string            `json:"deliveries"` // nil: every delivery
+	Deliveries []Delivery          `json:"deliveries"` // nil: every delivery
 	// Adds is a modifier target whose attacker modifiers join the attack while the row applies.
 	Adds string `json:"adds"`
 }
 
 // RangeModifiers returns the row's modifiers for a range, "melee" or "ranged".
 func (situation *Situation) RangeModifiers(attackRange string) []modifier.Modifier {
-	if attackRange == "ranged" {
+	if attackRange == string(RangeRanged) {
 		return situation.Ranged
 	}
 	return situation.Melee
@@ -427,7 +427,6 @@ type Maneuver struct {
 // The attack range a ranged maneuver reads, the weapon property that sets the longbow apart, and
 // the long range band.
 const (
-	RangeRanged   = "ranged"
 	PropertyHeavy = "heavy"
 	BandLong      = "long"
 )
@@ -554,7 +553,7 @@ type Loadout struct {
 
 // HoldsTwoWeapons is a loadout with a weapon in each hand.
 func (loadout *Loadout) HoldsTwoWeapons() bool {
-	return loadout != nil && (loadout.Main == "light" || loadout.Main == "one_handed") && (loadout.Off == "light_weapon" || loadout.Off == "weapon")
+	return loadout != nil && (loadout.Main == KindLight || loadout.Main == KindOneHanded) && (loadout.Off == KindLightWeapon || loadout.Off == KindWeapon)
 }
 
 // NoSequenceError is a loadout no attack_sequences row covers.
@@ -566,8 +565,8 @@ func (noSequence *NoSequenceError) Error() string {
 
 // Strike is one strike of an attack sequence: its hand and its attack value.
 type Strike struct {
-	Hand   string `json:"hand"`
-	Attack int64  `json:"attack"`
+	Hand   Hand  `json:"hand"`
+	Attack int64 `json:"attack"`
 }
 
 // Jab is a loadout's off-hand strike alone: its AP and its attack value.
@@ -633,9 +632,9 @@ func (sequences *AttackSequences) Covering(main, off string) *AttackSequence {
 	return nil
 }
 
-// Stance is one row of stances/core.json: a fighting stance a perk unlocks, what the hands
+// StanceRow is one row of stances/core.json: a fighting stance a perk unlocks, what the hands
 // must hold, and its modifiers (docs/core/combat.md#fighting-stances). An empty list is any.
-type Stance struct {
+type StanceRow struct {
 	Key        string              `json:"key"`
 	Main       []string            `json:"main"`
 	Off        []string            `json:"off"`
@@ -645,7 +644,7 @@ type Stance struct {
 }
 
 // Misfit is why a loadout does not hold what the stance needs, nil when it fits.
-func (stance *Stance) Misfit(loadout Loadout) error {
+func (stance *StanceRow) Misfit(loadout Loadout) error {
 	if (len(stance.Main) > 0 && !slices.Contains(stance.Main, loadout.Main)) || (len(stance.Off) > 0 && !slices.Contains(stance.Off, loadout.Off)) {
 		return fmt.Errorf("stance %q does not fit main hand %q and off hand %q", stance.Key, loadout.Main, loadout.Off)
 	}
@@ -668,7 +667,7 @@ type Stances struct {
 		MidTurnAP        int64 `json:"mid_turn_ap"`
 		ParryBandDivisor int64 `json:"parry_band_divisor"`
 	} `json:"rules"`
-	Rows []Stance `json:"stances"`
+	Rows []StanceRow `json:"stances"`
 }
 
 // HazardCheck is a check a hazard asks for: a row of checks/core.json, and the hazard's
@@ -847,9 +846,9 @@ func (feature *Feature) EmitAt(rank int64) []map[string]any {
 			modifier["value"] = byRank[min(max(rank, 1), int64(len(byRank)))-1]
 		} else if value, isNumber := written["value"].(float64); isNumber {
 			switch written["operation"] {
-			case "add":
+			case OperationAdd:
 				modifier["value"] = value * float64(rank)
-			case "multiply":
+			case OperationMultiply:
 				modifier["value"] = 1 + (value-1)*float64(rank)
 			}
 		}
@@ -1412,7 +1411,7 @@ func (loader *rulesetLoader) loadModule(ruleset *Ruleset, module fs.FS) {
 		return
 	}
 	ruleset.Modules = append(ruleset.Modules, manifest.Identifier)
-	if manifest.Identifier == "wuxing" {
+	if manifest.Identifier == ModuleWuxing {
 		for _, file := range manifest.Data {
 			loader.loadWuxing(ruleset, file)
 		}
@@ -1495,7 +1494,7 @@ func (loader *rulesetLoader) loadHazards(ruleset *Ruleset) {
 			if check == nil {
 				continue
 			}
-			if check.Check == "" && hazard.Nature == "arcane" {
+			if check.Check == "" && hazard.Nature == HazardArcane {
 				check.Skill = hazard.Color + "_magic"
 				continue
 			}

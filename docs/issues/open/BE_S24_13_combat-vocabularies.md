@@ -1,5 +1,5 @@
 #### BE_S24_13_combat-vocabularies Named types for the attack and combat vocabularies
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: QA_S24_12_string-literal-gate
 - Modified: 2026-11-30
