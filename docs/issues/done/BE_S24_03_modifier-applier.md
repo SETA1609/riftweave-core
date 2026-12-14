@@ -1,5 +1,6 @@
 #### BE_S24_03_modifier-applier One helper applies a target's modifiers, with one error
-- Status: review
+- Status: done
+- Merged: #649, 2026-12-14
 - Priority: high
 - Needs: QA_S24_02_go-benchmarks-and-complexity-gate
 - Modified: 2026-11-24
