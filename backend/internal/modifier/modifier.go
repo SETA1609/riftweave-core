@@ -42,6 +42,12 @@ func (operation Operation) MarshalText() ([]byte, error) { return []byte(operati
 
 func (operation Operation) String() string { return operationNames[operation] }
 
+// The modifier durations the rules compare by name. data links its vocabulary to these.
+const (
+	DurationWhileSummoning = "while_summoning"
+	DurationTurns          = "turns"
+)
+
 // Modifier is one opcode on one target (ruleset/schemas/schema.json, "modifier").
 type Modifier struct {
 	Target    string    `json:"target"`
@@ -65,7 +71,7 @@ type OriginPolicies map[string]bool
 func Summoning(modifiers []Modifier, active bool) []Modifier {
 	var resolved []Modifier = make([]Modifier, 0, len(modifiers))
 	for _, candidate := range modifiers {
-		if candidate.Duration == "while_summoning" {
+		if candidate.Duration == DurationWhileSummoning {
 			if !active {
 				continue
 			}
@@ -84,10 +90,10 @@ func Live(modifiers []Modifier, elapsedTurns int64, removedSources []string) []M
 		if slices.Contains(removedSources, candidate.Source) {
 			continue
 		}
-		if candidate.Duration == "while_summoning" {
+		if candidate.Duration == DurationWhileSummoning {
 			continue
 		}
-		if candidate.Duration == "turns" && elapsedTurns >= candidate.Turns {
+		if candidate.Duration == DurationTurns && elapsedTurns >= candidate.Turns {
 			continue
 		}
 		live = append(live, candidate)

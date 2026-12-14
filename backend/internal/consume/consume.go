@@ -53,11 +53,11 @@ const overdosed = "core:condition/overdosed"
 
 // Tick is a running pool effect.
 type Tick struct {
-	Source      string `json:"source"`
-	Origin      string `json:"origin"`
-	Pool        string `json:"pool"`
-	Magnitude   int64  `json:"magnitude"`
-	SecondsLeft int64  `json:"seconds_left"`
+	Source      string    `json:"source"`
+	Origin      string    `json:"origin"`
+	Pool        data.Pool `json:"pool"`
+	Magnitude   int64     `json:"magnitude"`
+	SecondsLeft int64     `json:"seconds_left"`
 }
 
 // Held is a running stat effect.
@@ -83,7 +83,7 @@ type Result struct {
 	PendingAP    *int64 `json:"pending_ap,omitempty"`
 }
 
-var poolOfParameter = map[string]string{"health": "hp", "mana": "mp", "stamina": "stamina"}
+var poolOfParameter = map[string]data.Pool{"health": data.PoolHP, "mana": data.PoolMP, "stamina": data.PoolStamina}
 
 // state is the running result and the limits; at a table, the AP pool, the AP waiting for the
 // next turn, and the stamina toward the next AP.
@@ -96,18 +96,18 @@ type state struct {
 	stamina      int64
 }
 
-func pointer(pools *Pools, name string) *int64 {
+func pointer(pools *Pools, name data.Pool) *int64 {
 	switch name {
-	case "hp":
+	case data.PoolHP:
 		return &pools.HitPoints
-	case "mp":
+	case data.PoolMP:
 		return &pools.ManaPoints
 	}
 	return &pools.Stamina
 }
 
-func (running *state) add(ruleset *data.Ruleset, pool string, amount int64) {
-	if running.atTable && pool == "stamina" {
+func (running *state) add(ruleset *data.Ruleset, pool data.Pool, amount int64) {
+	if running.atTable && pool == data.PoolStamina {
 		running.stamina += amount
 		running.pendingAP += running.stamina / ruleset.StaminaPerAP
 		running.stamina %= ruleset.StaminaPerAP
@@ -142,7 +142,7 @@ func originOf(ruleset *data.Ruleset, item *data.Item, effect *data.ConsumableEff
 	if effect.Origin != "" {
 		return effect.Origin
 	}
-	if item.Type == "food" {
+	if item.Type == data.KindFood {
 		return ruleset.OriginFor["food"]
 	}
 	return ruleset.OriginFor["consumable"]
@@ -153,9 +153,9 @@ func (running *state) use(ruleset *data.Ruleset, event Event) error {
 	if !known || item.Consumable == nil {
 		return &data.NotDefinedError{Kind: "consumable", Key: event.Item}
 	}
-	var food bool = item.Type == "food"
+	var food bool = item.Type == data.KindFood
 	var delivery string = item.Consumable.Delivery
-	if (delivery != "drink" && delivery != "eat") || (food && event.InCombat) {
+	if (delivery != data.ConsumeDrink && delivery != data.ConsumeEat) || (food && event.InCombat) {
 		running.result.Refused = append(running.result.Refused, event.Item)
 		return nil
 	}
@@ -182,7 +182,7 @@ func (running *state) use(ruleset *data.Ruleset, event Event) error {
 		if effect.Magnitude != nil {
 			magnitude = *effect.Magnitude
 		}
-		if key == "restore_resource" {
+		if key == data.EffectRestoreResource {
 			pool, ok := poolOfParameter[effect.Parameter]
 			if !ok {
 				return &data.NotDefinedError{Kind: "resource", Key: effect.Parameter}
@@ -196,7 +196,7 @@ func (running *state) use(ruleset *data.Ruleset, event Event) error {
 		}
 		if duration > 1 {
 			var operation string = "add"
-			if key == "resist" {
+			if key == data.EffectResist {
 				operation = "resist"
 			} else if effect.Magnitude == nil {
 				operation = "grant"

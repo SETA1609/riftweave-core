@@ -231,7 +231,7 @@ func rollSave(ruleset *data.Ruleset, spell *data.Spell, target *Target, result *
 	if !check.Success {
 		return nil
 	}
-	if slices.Contains(check.Tags, "crit") || *check.Margin >= rules.FullMargin {
+	if slices.Contains(check.Tags, data.TagCrit) || *check.Margin >= rules.FullMargin {
 		save.Outcome = "full"
 		result.Effects = []json.RawMessage{}
 		return nil
@@ -278,7 +278,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	if !ok {
 		return Result{}, &data.MissingInputError{Subject: "casting " + spell.Key, Needs: skill}
 	}
-	if spell.Delivery == "instant" && input.Target != nil && input.Target.Roll == nil {
+	if spell.Delivery == string(data.DeliveryInstant) && input.Target != nil && input.Target.Roll == nil {
 		return Result{}, &data.MissingInputError{Subject: "an instant spell's save", Needs: "the target's roll"}
 	}
 	// A minion spell's count: its number, or its dice's rolled total (docs/core/casting.md#minions).
@@ -369,7 +369,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	if result.BoundWeapon, err = boundWeapon(ruleset, spell, &input); err != nil {
 		return Result{}, err
 	}
-	if spell.Delivery == "instant" && input.Target != nil {
+	if spell.Delivery == string(data.DeliveryInstant) && input.Target != nil {
 		if err := rollSave(ruleset, spell, input.Target, &result); err != nil {
 			return Result{}, err
 		}

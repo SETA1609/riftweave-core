@@ -15,6 +15,14 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 )
 
+// The formula operators a formula tree names. data links its vocabulary to these.
+const (
+	OperationAdd      = "add"
+	OperationSubtract = "subtract"
+	OperationMultiply = "multiply"
+	OperationDivide   = "divide"
+)
+
 type opcode uint8
 
 const (
@@ -102,13 +110,13 @@ func (program *Program) emit(tree node) (int, error) {
 	}
 	var operation opcode
 	switch tree.Operation {
-	case "add":
+	case OperationAdd:
 		operation = opcodeAdd
-	case "subtract":
+	case OperationSubtract:
 		operation = opcodeSubtract
-	case "multiply":
+	case OperationMultiply:
 		operation = opcodeMultiply
-	case "divide":
+	case OperationDivide:
 		operation = opcodeDivide
 		if len(tree.Arguments) != 2 {
 			return 0, errors.New("divide takes two arguments")
