@@ -19,7 +19,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `DE_S02_07_pydantic-models-for-creation` | DE | Typed models for the creation command in Python | — | DE_S02_06_pydantic-models-in-python |
 | `DE_S02_08_collection-in-many-files` | DE | A collection can live in many files, merged into one array | — | — |
 | `BE_S02_09_go-loader-reads-collection-files` | BE | The Go loader reads every file of a collection | — | DE_S02_08_collection-in-many-files |
-| `GD_S02_10_split-monsters-by-family` | GD | Split monsters/core.json by family | — | BE_S02_09_go-loader-reads-collection-files |
+| `BE_S02_11_go-monster-readers-read-collection-files` | BE | The Go readers of monsters, and the catalog's collections, read every file of a collection | — | BE_S02_09_go-loader-reads-collection-files |
+| `GD_S02_10_split-monsters-by-family` | GD | Split monsters/core.json by family | — | BE_S02_09_go-loader-reads-collection-files, BE_S02_11_go-monster-readers-read-collection-files |
 
 **GitHub:** story [#260](https://github.com/SETA1609/riftweave-core/issues/260); tasks [`DE_S02_01_one-property-casing` #282](https://github.com/SETA1609/riftweave-core/issues/282), [`DE_S02_02_second-normal-form` #283](https://github.com/SETA1609/riftweave-core/issues/283), [`DE_S02_03_monster-hp-computed` #284](https://github.com/SETA1609/riftweave-core/issues/284), [`DE_S02_04_descriptions-without-numbers` #285](https://github.com/SETA1609/riftweave-core/issues/285).
 
