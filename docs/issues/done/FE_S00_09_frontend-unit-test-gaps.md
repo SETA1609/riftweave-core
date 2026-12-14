@@ -1,5 +1,6 @@
 #### FE_S00_09_frontend-unit-test-gaps Unit specs for the frontend code that has none
-- Status: review
+- Status: done
+- Merged: #652, 2026-12-14
 - Priority: low
 - Needs: —
 - Modified: 2026-11-22
