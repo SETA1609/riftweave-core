@@ -98,6 +98,28 @@ func setOrAdd(operation *devOperation, current int64) (int64, error) {
 	return 0, &data.MissingInputError{Subject: "dev " + string(operation.Operation), Needs: "set or add"}
 }
 
+// devHandlers changes the actor for each dev operation. Adding one is one row. It is built in init
+// because devRest reaches applyDev through applyStep, which a package-level initializer cannot name.
+var devHandlers map[DevOperation]func(ruleset *data.Ruleset, target *stored.Actor, operation *devOperation) error
+
+func init() {
+	devHandlers = map[DevOperation]func(ruleset *data.Ruleset, target *stored.Actor, operation *devOperation) error{
+		DevResource:  devResourceOperation,
+		DevXP:        devXPOperation,
+		DevLevel:     devLevel,
+		DevAttribute: devAttributeOperation,
+		DevSkill:     devSkillOperation,
+		DevCondition: devCondition,
+		DevEffect:    devEffect,
+		DevItem:      devItem,
+		DevTurns:     devTurnsOperation,
+		DevRest:      devRest,
+		DevPerk:      devPerk,
+		DevLearn:     devLearn,
+		DevGold:      devGoldOperation,
+	}
+}
+
 // applyDev changes the actor by one operation. It is a session step, so a replay repeats it.
 func applyDev(ruleset *data.Ruleset, target *stored.Actor, encoded json.RawMessage) error {
 	if !ruleset.DevMode {
@@ -107,56 +129,55 @@ func applyDev(ruleset *data.Ruleset, target *stored.Actor, encoded json.RawMessa
 	if err := json.Unmarshal(encoded, &operation); err != nil {
 		return err
 	}
-	switch operation.Operation {
-	case DevResource:
-		return devResource(target, &operation)
-	case DevXP:
-		value, err := setOrAdd(&operation, target.XP)
-		target.XP = max(0, value)
-		return err
-	case DevLevel:
-		return devLevel(ruleset, target, &operation)
-	case DevAttribute:
-		if _, known := actor.ByKey(operation.Key); !known {
-			return &data.NotDefinedError{Kind: "attribute", Key: operation.Key}
-		}
-		value, err := setOrAdd(&operation, target.Attributes[operation.Key])
-		if err == nil {
-			target.Attributes[operation.Key] = max(1, value)
-		}
-		return err
-	case DevSkill:
-		if _, known := ruleset.Skills.Get(operation.Key); !known {
-			return &data.NotDefinedError{Kind: "skill", Key: operation.Key}
-		}
-		value, err := setOrAdd(&operation, target.Skills[operation.Key])
-		if err == nil {
-			if target.Skills == nil {
-				target.Skills = map[string]int64{}
-			}
-			target.Skills[operation.Key] = min(100, max(0, value))
-		}
-		return err
-	case DevCondition:
-		return devCondition(ruleset, target, &operation)
-	case DevEffect:
-		return devEffect(ruleset, target, &operation)
-	case DevItem:
-		return devItem(ruleset, target, &operation)
-	case DevTurns:
-		return devTurns(target, &operation)
-	case DevRest:
-		return devRest(ruleset, target, &operation)
-	case DevPerk:
-		return devPerk(ruleset, target, &operation)
-	case DevLearn:
-		return devLearn(ruleset, target, &operation)
-	case DevGold:
-		value, err := setOrAdd(&operation, target.Coins)
-		target.Coins = max(0, value)
-		return err
+	if handler, known := devHandlers[operation.Operation]; known {
+		return handler(ruleset, target, &operation)
 	}
 	return &data.NotDefinedError{Kind: "dev operation", Key: string(operation.Operation)}
+}
+
+func devResourceOperation(_ *data.Ruleset, target *stored.Actor, operation *devOperation) error {
+	return devResource(target, operation)
+}
+
+func devXPOperation(_ *data.Ruleset, target *stored.Actor, operation *devOperation) error {
+	value, err := setOrAdd(operation, target.XP)
+	target.XP = max(0, value)
+	return err
+}
+
+func devAttributeOperation(_ *data.Ruleset, target *stored.Actor, operation *devOperation) error {
+	if _, known := actor.ByKey(operation.Key); !known {
+		return &data.NotDefinedError{Kind: "attribute", Key: operation.Key}
+	}
+	value, err := setOrAdd(operation, target.Attributes[operation.Key])
+	if err == nil {
+		target.Attributes[operation.Key] = max(1, value)
+	}
+	return err
+}
+
+func devSkillOperation(ruleset *data.Ruleset, target *stored.Actor, operation *devOperation) error {
+	if _, known := ruleset.Skills.Get(operation.Key); !known {
+		return &data.NotDefinedError{Kind: "skill", Key: operation.Key}
+	}
+	value, err := setOrAdd(operation, target.Skills[operation.Key])
+	if err == nil {
+		if target.Skills == nil {
+			target.Skills = map[string]int64{}
+		}
+		target.Skills[operation.Key] = min(100, max(0, value))
+	}
+	return err
+}
+
+func devTurnsOperation(_ *data.Ruleset, target *stored.Actor, operation *devOperation) error {
+	return devTurns(target, operation)
+}
+
+func devGoldOperation(_ *data.Ruleset, target *stored.Actor, operation *devOperation) error {
+	value, err := setOrAdd(operation, target.Coins)
+	target.Coins = max(0, value)
+	return err
 }
 
 func devResource(target *stored.Actor, operation *devOperation) error {

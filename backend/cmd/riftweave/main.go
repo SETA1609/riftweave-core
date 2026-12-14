@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
 
@@ -57,6 +56,7 @@ const (
 	flagAs            = "--as"
 	flagKeep          = "--keep"
 	flagPrefix        = "--"
+	flagDataPrefix    = "--data="
 	stdinArgument     = "-"
 )
 
@@ -108,49 +108,20 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(s
 	var dataFlag string
 	var devFlag bool
 	for len(args) > 0 {
-		if strings.HasPrefix(args[0], "--data=") {
-			dataFlag, args = strings.TrimPrefix(args[0], "--data="), args[1:]
-		} else if len(args) > 1 && args[0] == flagData {
-			dataFlag, args = args[1], args[2:]
-		} else if args[0] == flagDev {
-			devFlag, args = true, args[1:]
-		} else {
+		if value, rest, ok := dataFlagValue(args); ok {
+			dataFlag, args = value, rest
+			continue
+		}
+		if args[0] != flagDev {
 			break
 		}
+		devFlag, args = true, args[1:]
 	}
 	if len(args) == 0 {
 		return fail(stderr, exitInput, "no command; run `riftweave help`")
 	}
-	switch args[0] {
-	case subcommandHelp, flagHelpShort, flagHelp:
-		fmt.Fprint(stdout, usage)
-		return exitOK
-	case subcommandList:
-		return list(stdout, stderr)
-	case subcommandDescribe:
-		if len(args) != 2 {
-			return fail(stderr, exitInput, "describe takes one command")
-		}
-		content, err := fs.ReadFile(contract.Files, args[1]+".json")
-		if err != nil || !slices.Contains(core.Commands(), args[1]) {
-			return fail(stderr, exitInput, "unknown command %q", args[1])
-		}
-		_, _ = stdout.Write(content)
-		return exitOK
-	case subcommandSettings:
-		return settingsCommand(args[1:], stdout, stderr, getenv)
-	case subcommandExport:
-		return exportCommand(args[1:], dataFlag, stdin, stdout, stderr, getenv)
-	case subcommandImport:
-		return importCommand(args[1:], dataFlag, stdout, stderr, getenv)
-	case subcommandMonster:
-		return monsterCommand(args[1:], dataFlag, stdin, stdout, stderr, getenv)
-	case subcommandCharacters:
-		return charactersEntry(args[1:], dataFlag, stdout, stderr, getenv)
-	case subcommandPlay:
-		return interactive(dataFlag, devFlag, stdin, stdout, stderr, getenv)
-	case subcommandMCP:
-		return serveMCP(dataFlag, devFlag, stdin, stdout, stderr, getenv)
+	if handler, known := subcommands[args[0]]; known {
+		return handler(cliCall{args: args, dataFlag: dataFlag, devFlag: devFlag, stdin: stdin, stdout: stdout, stderr: stderr, getenv: getenv})
 	}
 	return command(args, dataFlag, devFlag, stdin, stdout, stderr, getenv)
 }
@@ -311,16 +282,7 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 		opened.EnableDev()
 	}
 	output, err := opened.Run(name, input)
-	switch {
-	case err == nil:
-		fmt.Fprintf(stdout, "%s\n", output)
-		return exitOK
-	case errors.Is(err, core.ErrRule):
-		fmt.Fprintf(stderr, "%s\n", output)
-		return exitRule
-	default:
-		return fail(stderr, exitInput, "%v", err)
-	}
+	return commandAnswer(output, err, stdout, stderr)
 }
 
 // rulesetDirectory is the --data flag, else RIFTWEAVE_DATA, else the first ruleset/data from

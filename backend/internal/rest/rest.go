@@ -21,6 +21,22 @@ type Condition struct {
 	Duration string `json:"duration"`
 }
 
+// resourcePools are the pools a recovery row can refill, by resource name, on the result being built.
+var resourcePools = map[string]func(result *Result) *int64{
+	"hp":      func(result *Result) *int64 { return &result.HitPoints },
+	"mp":      func(result *Result) *int64 { return &result.ManaPoints },
+	"stamina": func(result *Result) *int64 { return &result.Stamina },
+	"ap":      func(result *Result) *int64 { return &result.ActionPoints },
+}
+
+// restoreModes refill a pool to its limit (full) or by a fraction of it (fraction), by mode name.
+var restoreModes = map[string]func(value *int64, limit, numerator, denominator int64){
+	"full": func(value *int64, limit, _, _ int64) { *value = limit },
+	"fraction": func(value *int64, limit, numerator, denominator int64) {
+		*value = min(limit, *value+limit*numerator/denominator)
+	},
+}
+
 // heldOrder is the keys of the held conditions, then the listed ones, each once, in the order they came.
 func heldOrder(input Input) []string {
 	var keys []string = slices.AppendSeq([]string{}, slices.Values(slices.Sorted(maps.Keys(input.Held))))
@@ -138,28 +154,17 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 			}
 			continue
 		}
-		var resourceValue *int64
-		switch recovery.Resource {
-		case "hp":
-			resourceValue = &result.HitPoints
-		case "mp":
-			resourceValue = &result.ManaPoints
-		case "stamina":
-			resourceValue = &result.Stamina
-		case "ap":
-			resourceValue = &result.ActionPoints
-		default:
+		pool, known := resourcePools[recovery.Resource]
+		if !known {
 			return Result{}, &data.NotDefinedError{Kind: "rest resource", Key: recovery.Resource}
 		}
+		resourceValue := pool(&result)
 		limit, err := maximumOf(recovery.Resource)
 		if err != nil {
 			return Result{}, err
 		}
-		switch recovery.Mode {
-		case "full":
-			*resourceValue = limit
-		case "fraction":
-			*resourceValue = min(limit, *resourceValue+limit*recovery.Numerator/recovery.Denominator)
+		if restore, known := restoreModes[recovery.Mode]; known {
+			restore(resourceValue, limit, recovery.Numerator, recovery.Denominator)
 		}
 	}
 	result.Held = lasting
