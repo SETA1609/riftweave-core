@@ -3,9 +3,10 @@ package core
 import (
 	"encoding/json"
 	"errors"
-	"slices"
 	"strings"
 	"testing"
+
+	"github.com/SETA1609/riftweave-core/backend/internal/registry"
 )
 
 // BE_S32_07: `search` finds the contract's commands by a pattern, as every adapter can call it.
@@ -52,20 +53,12 @@ func TestSearchFindsAnExactCommandWithItsSchema(t *testing.T) {
 	}
 }
 
-func TestSearchListsEveryCommandForAnEmptyPattern(t *testing.T) {
-	answer, err := search(t, `{"limit":50}`)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var found []string
-	for _, match := range answer.Matches {
-		found = append(found, match.Name)
-		if match.InputSchema != nil {
-			t.Errorf("%s: an empty pattern carries a schema", match.Name)
+func TestSearchRefusesAnEmptyPatternRatherThanListEveryCommand(t *testing.T) {
+	for _, arguments := range []string{`{}`, `{"pattern":""}`, `{"limit":50}`} {
+		answer, err := search(t, arguments)
+		if !errors.Is(err, registry.ErrNoPattern) || answer.Count != 0 || len(answer.Matches) != 0 {
+			t.Errorf("%s: answer %+v, %v", arguments, answer, err)
 		}
-	}
-	if !slices.Equal(found, Commands()) || answer.Count != len(Commands()) {
-		t.Errorf("found %v, commands %v", found, Commands())
 	}
 }
 

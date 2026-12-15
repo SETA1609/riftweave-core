@@ -1,6 +1,7 @@
 package registry
 
 import (
+	"errors"
 	"os"
 	"slices"
 	"strings"
@@ -80,23 +81,29 @@ func TestNamesDetailLeavesTheSchemasOut(t *testing.T) {
 	}
 }
 
-func TestAnEmptyPatternListsEveryNameAndSummaryWithoutSchemas(t *testing.T) {
+func TestAnEmptyPatternIsRefusedNotAnsweredWithTheWholeList(t *testing.T) {
 	result, err := Search(entries(), Query{Limit: MaximumLimit})
+	if !errors.Is(err, ErrNoPattern) || result.Count != 0 || len(result.Matches) != 0 {
+		t.Fatalf("result %+v, %v", result, err)
+	}
+	if _, err := Search(entries(), Query{Pattern: "", Detail: DetailNames}); !errors.Is(err, ErrNoPattern) {
+		t.Errorf("names detail: %v", err)
+	}
+}
+
+func TestAPatternThatMatchesEverythingIsStillCutByTheLimit(t *testing.T) {
+	result, err := Search(entries(), Query{Pattern: "."})
 	if err != nil || result.Count != 6 || len(result.Matches) != 6 {
 		t.Fatalf("result %+v, %v", result, err)
 	}
-	for _, match := range result.Matches {
-		if match.InputSchema != nil {
-			t.Errorf("%s has a schema", match.Name)
-		}
-	}
-	if got := names(result); !slices.IsSorted(got) {
-		t.Errorf("not by name: %v", got)
+	result, _ = Search(entries(), Query{Pattern: ".", Limit: 2})
+	if result.Count != 6 || len(result.Matches) != 2 {
+		t.Errorf("result %+v", result)
 	}
 }
 
 func TestTheLimitCutsTheMatchesAndCountStaysTheTotal(t *testing.T) {
-	result, _ := Search(entries(), Query{Limit: 2})
+	result, _ := Search(entries(), Query{Pattern: ".", Limit: 2})
 	if len(result.Matches) != 2 || result.Count != 6 {
 		t.Errorf("matches %d, count %d", len(result.Matches), result.Count)
 	}

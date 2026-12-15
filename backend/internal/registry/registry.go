@@ -3,11 +3,15 @@
 package registry
 
 import (
+	"errors"
 	"fmt"
 	"regexp"
 	"slices"
 	"strings"
 )
+
+// ErrNoPattern is the answer to an empty pattern.
+var ErrNoPattern = errors.New("pattern is empty: name a word of the function you want, as in \"arena|roster\"")
 
 // Detail is how much of a match `search` returns.
 type Detail string
@@ -65,8 +69,8 @@ type Entry struct {
 	InputSchema map[string]any
 }
 
-// Query is `search`'s input. An empty Limit is DefaultLimit; an empty Detail is DetailFull, or
-// DetailNames when the pattern is empty.
+// Query is `search`'s input. An empty Limit is DefaultLimit; an empty Detail is DetailFull. An empty
+// Pattern is refused: a search never answers with the whole list, which would fill an agent's context.
 type Query struct {
 	Pattern string
 	Limit   int
@@ -97,6 +101,9 @@ type hit struct {
 // Search matches the pattern (Go RE2, case-insensitive) against each entry's name, summary, and the
 // names of its input's properties. Name matches come first, then the rest, each by name.
 func Search(entries []Entry, query Query) (Result, error) {
+	if query.Pattern == "" {
+		return Result{}, ErrNoPattern
+	}
 	limit := query.Limit
 	if limit == 0 {
 		limit = DefaultLimit
@@ -107,9 +114,6 @@ func Search(entries []Entry, query Query) (Result, error) {
 	detail := query.Detail
 	if detail == "" {
 		detail = DetailFull
-		if query.Pattern == "" {
-			detail = DetailNames
-		}
 	}
 	switch detail {
 	case DetailNames, DetailFull:

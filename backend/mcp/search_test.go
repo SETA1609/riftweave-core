@@ -74,3 +74,12 @@ func TestSearchOverMCPRefusesABadPattern(t *testing.T) {
 		t.Error("a bad pattern is not an error result")
 	}
 }
+
+func TestSearchOverMCPRefusesAnEmptyPatternRatherThanListEveryTool(t *testing.T) {
+	served, _ := server(t, false)
+	for _, arguments := range []map[string]any{{}, {"pattern": ""}, {"limit": 50}} {
+		if _, isError := tool(t, served, "search", arguments); !isError {
+			t.Errorf("%v: an empty pattern is not an error result", arguments)
+		}
+	}
+}
