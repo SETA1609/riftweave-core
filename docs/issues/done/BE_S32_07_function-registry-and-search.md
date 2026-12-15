@@ -1,5 +1,6 @@
 #### BE_S32_07_function-registry-and-search One registry of functions, and `search` over it (backend)
-- Status: review
+- Status: done
+- Merged: #654, 2026-12-15
 - Priority: high
 - Needs: —
 - Modified: 2026-12-14
