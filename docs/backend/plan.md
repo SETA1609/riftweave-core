@@ -55,6 +55,8 @@ Steps with no unmet need run together, in **waves**: wave 1 is every step with n
 | a step inside more than 4 groups | `step "x" is 5 groups deep; at most 4` |
 | a bad `return` or `on_error` | `return names "y", which is not a step`, `return names group "g", which has no result`, `on_error "x" is continue or stop` |
 
+The words the table leaves out: an empty or missing `steps` is `plan: steps holds no step; at least one is needed`; a bad `mode`, an empty group, and a node that is not an object each name the node; a top-level field that is not in the shape is `plan: json: unknown field "f"`. Groups count in the 64 nodes, and a `$ref` is an object that holds nothing but `$ref`. [V 2026-12-15, `go test ./internal/plan`]
+
 A step whose `input` holds a `$ref` is checked as an object only; its input is checked against the function when it resolves, by the executor. [A]
 
 ## The result
