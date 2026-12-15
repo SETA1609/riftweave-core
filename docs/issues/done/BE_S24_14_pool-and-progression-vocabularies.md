@@ -1,5 +1,6 @@
 #### BE_S24_14_pool-and-progression-vocabularies Named types for pools, rest, consumables, and progression
-- Status: review
+- Status: done
+- Merged: #655, 2026-12-15
 - Priority: high
 - Needs: QA_S24_12_string-literal-gate
 - Modified: 2026-11-30
