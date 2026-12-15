@@ -1,0 +1,12 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "m",
+        "call": "monster_sheet",
+        "input": {}
+      }
+    ]
+  },
+  "error": "step \"m\": input: missing field \"monster\""
+}

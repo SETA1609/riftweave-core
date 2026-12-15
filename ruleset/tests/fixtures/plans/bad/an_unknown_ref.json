@@ -1,0 +1,16 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "x",
+        "call": "derived",
+        "input": {
+          "actor": {
+            "$ref": "y.result.actor"
+          }
+        }
+      }
+    ]
+  },
+  "error": "step \"x\" refers to \"y\", which is not a step"
+}

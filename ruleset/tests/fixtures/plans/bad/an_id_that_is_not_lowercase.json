@@ -1,0 +1,17 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "Wolf",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      }
+    ]
+  },
+  "error": "id \"Wolf\" is not lowercase letters, digits, and _",
+  "shape": true
+}

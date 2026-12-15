@@ -14,6 +14,7 @@ import (
 // notCommands are the contract's files that are not commands.
 var notCommands = map[string]bool{
 	"command.schema.json":  true,
+	"plan.schema.json":     true,
 	"common.json":          true,
 	"settings.schema.json": true,
 	"file.json":            true,

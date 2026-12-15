@@ -1,0 +1,29 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "a",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        },
+        "mode": "parallel",
+        "steps": [
+          {
+            "id": "b",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "wolf"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "error": "step \"a\" is both a call and a group",
+  "shape": true
+}

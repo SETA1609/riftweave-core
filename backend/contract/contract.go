@@ -7,7 +7,7 @@ import "embed"
 
 // Files holds every <command>.json, with command.schema.json, common.json, the settings
 // file format (settings.schema.json), the file envelope both apps trade (file.json), and the
-// menu tree both apps show (menu.json).
+// menu tree both apps show (menu.json), and the plan `execute` takes (plan.schema.json).
 //
 //go:embed *.json
 var Files embed.FS
