@@ -1,5 +1,6 @@
 #### PO_S02_12_file-go-monster-readers File the Go monster readers that GD_S02_10 needs
-- Status: review
+- Status: done
+- Merged: #657, 2026-12-15
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-14
