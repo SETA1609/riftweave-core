@@ -32,6 +32,8 @@ next command as it is. [A]
 
 The Go loader (`backend/internal/data/load.go`) reads a collection from every file of its directory when the array is named like the directory (`skills/` holds `skills`), in file-name order, so `skills/a.json` and `skills/b.json` fill one table whose indexes follow that order. A file that holds another array, a name that starts with a dot, and `bases/` are left out. A key in two files is one error naming both; a collection with no file is an error naming `core.json`. A collection named unlike its directory (`combat/damage_types.json`) is still one file. `MergeCollection` (`collection.go`) runs the cases of `ruleset/tests/fixtures/collections/cases.json`, the same as Python. [V 2026-12-13, `collection_test.go`, `load_test.go`]
 
+`data.CollectionRows` is that read, once, for every Go reader that names a collection's file (BE_S02_11): the loader's tables, the monster levels and loot, the monster composition's base lookup, and the catalog's lists. A collection whose array is not named like its directory, and the equipment files (one directory, six arrays), read the one file named. Monsters can be split by family without a Go reader breaking. [V 2026-12-15, `go test ./internal/data ./internal/monster ./internal/catalog`] Steps with a reader of their own (effect refs, conditions, spells, hazards, items, loot tables) still name one file.
+
 ## Rules both apps keep
 
 - **One layout.** Keys sorted, a two-space indent, and a final newline, as the settings file, so
