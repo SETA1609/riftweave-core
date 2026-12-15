@@ -5,7 +5,6 @@ package main
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -19,6 +18,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/play"
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 	"github.com/SETA1609/riftweave-core/backend/mcp"
 )
 
@@ -151,7 +151,7 @@ func interactive(dataFlag string, devFlag bool, stdin io.Reader, stdout, stderr 
 	if file, isFile := stdin.(*os.File); !isFile || !isTerminal(file) {
 		return fail(stderr, exitInput, "play needs a terminal; agents call a command directly")
 	}
-	directory, err := rulesetDirectory(dataFlag, getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, getenv)
 	if err != nil {
 		return fail(stderr, exitRuleset, "%v", err)
 	}
@@ -181,7 +181,7 @@ func interactive(dataFlag string, devFlag bool, stdin io.Reader, stdout, stderr 
 
 // serveMCP runs the MCP server on stdio until stdin ends (docs/backend/mcp.md).
 func serveMCP(dataFlag string, devFlag bool, stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) int {
-	directory, err := rulesetDirectory(dataFlag, getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, getenv)
 	if err != nil {
 		return fail(stderr, exitRuleset, "%v", err)
 	}
@@ -270,7 +270,7 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 			return fail(stderr, exitInput, "%v", err)
 		}
 	}
-	directory, err := rulesetDirectory(dataFlag, getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, getenv)
 	if err != nil {
 		return fail(stderr, exitRuleset, "%v", err)
 	}
@@ -283,30 +283,4 @@ func command(args []string, dataFlag string, devFlag bool, stdin io.Reader, stdo
 	}
 	output, err := opened.Run(name, input)
 	return commandAnswer(output, err, stdout, stderr)
-}
-
-// rulesetDirectory is the --data flag, else RIFTWEAVE_DATA, else the first ruleset/data from
-// the current directory upward.
-func rulesetDirectory(dataFlag string, getenv func(string) string) (string, error) {
-	if dataFlag != "" {
-		return dataFlag, nil
-	}
-	if fromEnvironment := getenv("RIFTWEAVE_DATA"); fromEnvironment != "" {
-		return fromEnvironment, nil
-	}
-	directory, err := os.Getwd()
-	if err != nil {
-		return "", err
-	}
-	for {
-		var candidate string = filepath.Join(directory, "ruleset", "data")
-		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
-			return candidate, nil
-		}
-		var parent string = filepath.Dir(directory)
-		if parent == directory {
-			return "", errors.New("no ruleset/data found; pass --data <dir> or set RIFTWEAVE_DATA")
-		}
-		directory = parent
-	}
 }

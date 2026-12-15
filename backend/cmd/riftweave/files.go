@@ -11,6 +11,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/files"
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/play"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 	"github.com/SETA1609/riftweave-core/backend/internal/settings"
 )
 
@@ -47,7 +48,7 @@ func checkerFor(run files.Runner, directory string) files.Checker {
 
 // fileContext is what export and import need: the core's runner, the settings, and the modules.
 func fileContext(dataFlag string, getenv func(string) string) (files.Checker, string, settings.File, string, error) {
-	directory, err := rulesetDirectory(dataFlag, getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, getenv)
 	if err != nil {
 		return files.Checker{}, "", nil, "", err
 	}
