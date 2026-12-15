@@ -1,5 +1,5 @@
 #### DE_S02_13_python-reads-monsters-through-collection-rows The Python scripts and tests read the monsters through `collection_rows`
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: DE_S02_08_collection-in-many-files
 - Modified: 2026-12-15
