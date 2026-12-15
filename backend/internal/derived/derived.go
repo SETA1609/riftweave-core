@@ -226,9 +226,9 @@ func RunActions(ruleset *data.Ruleset, input ActionsInput) (ActionsResult, error
 		return ActionsResult{}, errors.New("a fight starts with no carried AP")
 	}
 	switch input.Start {
-	case "combat":
+	case data.StartCombat:
 		result.Available = min(max(result.Pool-pool.CombatStart.Less, pool.CombatStart.Minimum), result.Pool)
-	case "surprise":
+	case data.StartSurprise:
 		result.Available = min(result.Pool, pool.Cap)
 	}
 	result.Held = max(result.Available-result.Cost, 0)
@@ -360,7 +360,7 @@ func RunMonsterSheet(ruleset *data.Ruleset, input MonsterSheetInput) (map[string
 	}
 	var beforeHP []modifier.Modifier
 	for _, current := range perks {
-		if current.Target != "hp" {
+		if current.Target != string(data.PoolHP) {
 			beforeHP = append(beforeHP, current)
 		}
 	}

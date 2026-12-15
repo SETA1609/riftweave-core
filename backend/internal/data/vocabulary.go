@@ -1,5 +1,10 @@
 package data
 
+import (
+	"github.com/SETA1609/riftweave-core/backend/internal/formula"
+	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
+)
+
 // Action is the attack action a loadout makes: the attack, the full attack, the jab, the circle cut,
 // or the reaping arc. Its values are the words in ruleset/data/actions and attack_sequences.
 type Action string
@@ -94,8 +99,8 @@ const (
 
 // The modifier operations a feature's rank scales a value by.
 const (
-	OperationAdd      = "add"
-	OperationMultiply = "multiply"
+	OperationAdd      = formula.OperationAdd
+	OperationMultiply = formula.OperationMultiply
 )
 
 // ModuleWuxing is the module id of the five-phase module, and HazardArcane the hazard nature of a spell hazard.
@@ -106,3 +111,18 @@ const (
 
 // ArmorNone is the armor a defender wears when it wears no body armor.
 const ArmorNone = "none"
+
+// The starts a fight can begin with: a combat start, or an ambusher's surprise round.
+const (
+	StartCombat   = "combat"
+	StartSurprise = "surprise"
+)
+
+// The modifier durations the rules compare by name, defined by the modifier package (data imports it).
+const (
+	DurationWhileSummoning = modifier.DurationWhileSummoning
+	DurationTurns          = modifier.DurationTurns
+)
+
+// TagCrit is the resolution tag a critical success carries.
+const TagCrit = "crit"

@@ -23,16 +23,16 @@ type Condition struct {
 
 // resourcePools are the pools a recovery row can refill, by resource name, on the result being built.
 var resourcePools = map[string]func(result *Result) *int64{
-	"hp":      func(result *Result) *int64 { return &result.HitPoints },
-	"mp":      func(result *Result) *int64 { return &result.ManaPoints },
-	"stamina": func(result *Result) *int64 { return &result.Stamina },
-	"ap":      func(result *Result) *int64 { return &result.ActionPoints },
+	string(data.PoolHP):      func(result *Result) *int64 { return &result.HitPoints },
+	string(data.PoolMP):      func(result *Result) *int64 { return &result.ManaPoints },
+	string(data.PoolStamina): func(result *Result) *int64 { return &result.Stamina },
+	string(data.PoolAP):      func(result *Result) *int64 { return &result.ActionPoints },
 }
 
 // restoreModes refill a pool to its limit (full) or by a fraction of it (fraction), by mode name.
 var restoreModes = map[string]func(value *int64, limit, numerator, denominator int64){
-	"full": func(value *int64, limit, _, _ int64) { *value = limit },
-	"fraction": func(value *int64, limit, numerator, denominator int64) {
+	data.ModeFull: func(value *int64, limit, _, _ int64) { *value = limit },
+	data.ModeFraction: func(value *int64, limit, numerator, denominator int64) {
 		*value = min(limit, *value+limit*numerator/denominator)
 	},
 }
@@ -116,7 +116,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		return Result{}, err
 	}
 	var maximumOf func(resource string) (int64, error) = func(resource string) (int64, error) {
-		if resource == "stamina" {
+		if resource == string(data.PoolStamina) {
 			return input.Maximum.Stamina, nil
 		}
 		statIndex, ok := ruleset.Derived.Index(resource)
@@ -136,19 +136,19 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	var clearFood bool
 	for _, recovery := range occasion.Recovery {
-		if recovery.Resource == "food" {
-			clearFood = recovery.Mode == "clear"
+		if recovery.Resource == data.KindFood {
+			clearFood = recovery.Mode == data.ModeClear
 			continue
 		}
-		if recovery.Resource == "conditions" {
-			if recovery.Mode == "clear" {
+		if recovery.Resource == data.ResourceConditions {
+			if recovery.Mode == data.ModeClear {
 				clearDurations(lasting, recovery.Durations)
 			}
 			continue
 		}
-		if recovery.Resource == "toxicity" {
+		if recovery.Resource == string(data.PoolToxicity) {
 			// empty sets stored toxicity to 0 (docs/core/modifier.md#toxicity).
-			if recovery.Mode == "empty" && result.Toxicity != nil {
+			if recovery.Mode == data.ModeEmpty && result.Toxicity != nil {
 				var cleared int64
 				result.Toxicity = &cleared
 			}
@@ -178,14 +178,14 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	if input.Meal != "" {
 		item, known := ruleset.Items["core:consumable/"+input.Meal]
-		if !known || item.Type != "food" {
+		if !known || item.Type != data.KindFood {
 			result.Refused = append(result.Refused, input.Meal)
 		} else {
 			var maximum consume.Pools
 			for _, pool := range []struct {
 				name   string
 				target *int64
-			}{{"hp", &maximum.HitPoints}, {"mp", &maximum.ManaPoints}, {"stamina", &maximum.Stamina}} {
+			}{{string(data.PoolHP), &maximum.HitPoints}, {string(data.PoolMP), &maximum.ManaPoints}, {string(data.PoolStamina), &maximum.Stamina}} {
 				limit, err := maximumOf(pool.name)
 				if err != nil {
 					return Result{}, err
