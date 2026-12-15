@@ -761,3 +761,6 @@ func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {
 		Spells: []string{}, KnownEffects: []string{}, Inventory: []stored.ItemInstance{}, Equipped: map[string]int64{},
 	}}, nil
 }
+
+// creationRules is the checks `check` goes through, each a named function, in order (BE_S24_08).
+var creationRules []any

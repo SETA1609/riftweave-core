@@ -531,3 +531,6 @@ func applyDamage(ruleset *data.Ruleset, spell *data.Spell, input *Input, check *
 	}
 	return nil
 }
+
+// castRules is the checks and steps `Run` goes through, each a named function, in order (BE_S24_08).
+var castRules []any
