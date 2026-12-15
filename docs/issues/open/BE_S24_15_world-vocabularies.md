@@ -1,5 +1,5 @@
 #### BE_S24_15_world-vocabularies Named types for economy, hazards, loot, spellcraft, and the smaller packages
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: QA_S24_12_string-literal-gate
 - Modified: 2026-11-30

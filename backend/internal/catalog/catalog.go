@@ -35,6 +35,14 @@ const (
 // coreSource is the source of a row that ships with the ruleset; a module row names its module.
 const coreSource = "core"
 
+// wrapperEquipment is the wrapper key of the equipment files, which hold several collections, and
+// the row fields a base and its overrides name.
+const (
+	wrapperEquipment  = "equipment"
+	rowFieldBase      = "base"
+	rowFieldOverrides = "overrides"
+)
+
 // Filter keeps the rows that match it. Field is a dotted path into the resolved row
 // (`weapon.damage.type`). Equals matches the value, or an item of a list; Min and Max bound a
 // number; Text is found in the label or the description, in any case. A row matches every filter.
@@ -428,7 +436,7 @@ func layerModule(core, module fs.FS, raw map[string][]rawRow) {
 // collectionOf is the collection a module row belongs to: by its array, or for equipment by its
 // type, read from its base when the row names one.
 func collectionOf(core fs.FS, wrapper string, row map[string]any) string {
-	if wrapper != "equipment" {
+	if wrapper != wrapperEquipment {
 		for _, entry := range collections {
 			if entry.wrapper == wrapper {
 				return entry.name
@@ -518,7 +526,7 @@ func (resolver *resolver) resolve(position int, seen map[int]bool) map[string]an
 		}
 	}
 	for field, value := range row {
-		if field != "base" && field != "overrides" {
+		if field != rowFieldBase && field != rowFieldOverrides {
 			composed[field] = value
 		}
 	}

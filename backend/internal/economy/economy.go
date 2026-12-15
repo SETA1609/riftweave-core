@@ -10,6 +10,24 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/resolution"
 )
 
+// Operation is the `economy` command's operation: convert a cost to copper, or trade one.
+type Operation string
+
+// The economy operations.
+const (
+	OperationConvert Operation = "convert"
+	OperationTrade   Operation = "trade"
+)
+
+// Side is which side of a trade the item is on: the buyer's price or the seller's.
+type Side string
+
+// The sides of a trade.
+const (
+	SideBuy  Side = "buy"
+	SideSell Side = "sell"
+)
+
 // Barter is the haggling roll of a trade.
 type Barter struct {
 	SkillValue int64 `json:"skill_value"`
@@ -18,9 +36,9 @@ type Barter struct {
 
 // Input is the `economy` command's input; `op` says which fields it reads.
 type Input struct {
-	Operation    string     `json:"operation"`
+	Operation    Operation  `json:"operation"`
 	Cost         *data.Cost `json:"cost"`
-	Side         string     `json:"side"`
+	Side         Side       `json:"side"`
 	Merchant     string     `json:"merchant"`
 	ItemCost     *data.Cost `json:"item_cost"`
 	ValuePercent *int64     `json:"value_percent"`
@@ -48,20 +66,20 @@ func Price(ruleset *data.Ruleset, baseCopper, valuePercent, percent int64) (int6
 // Run is the `economy` command.
 func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	switch input.Operation {
-	case "convert":
+	case OperationConvert:
 		if input.Cost == nil {
 			return Result{}, &data.MissingInputError{Subject: "economy convert", Needs: "cost"}
 		}
 		copper, err := ruleset.Economy.ToCopper(*input.Cost)
 		return Result{Copper: &copper}, err
-	case "trade":
+	case OperationTrade:
 		return trade(ruleset, input)
 	}
-	return Result{}, &data.NotDefinedError{Kind: "economy operation", Key: input.Operation}
+	return Result{}, &data.NotDefinedError{Kind: "economy operation", Key: string(input.Operation)}
 }
 
 func trade(ruleset *data.Ruleset, input Input) (Result, error) {
-	if input.ItemCost == nil || (input.Side != "buy" && input.Side != "sell") {
+	if input.ItemCost == nil || (input.Side != SideBuy && input.Side != SideSell) {
 		return Result{}, &data.MissingInputError{Subject: "economy trade", Needs: "side (buy or sell), merchant and item_cost"}
 	}
 	merchant, err := ruleset.Economy.Merchants.Require("merchant", input.Merchant)
@@ -73,14 +91,14 @@ func trade(ruleset *data.Ruleset, input Input) (Result, error) {
 	if input.Barter != nil {
 		var check resolution.Result = resolution.Check(&ruleset.Resolution, input.Barter.SkillValue, 0, 0, input.Barter.Roll)
 		switch {
-		case slices.Contains(check.Tags, "fumble"):
+		case slices.Contains(check.Tags, data.TagFumble):
 			shift = -rules.FumblePenalty
 		case check.Success:
 			shift = min(rules.MaximumShift, formula.FloorDivide(*check.Margin, rules.MarginDivisor))
 		}
 	}
 	var percent int64 = merchant.SellPercent + shift
-	if input.Side == "buy" {
+	if input.Side == SideBuy {
 		percent = merchant.BuyPercent - shift
 	}
 	baseCopper, err := ruleset.Economy.ToCopper(*input.ItemCost)

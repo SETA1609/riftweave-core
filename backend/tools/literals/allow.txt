@@ -2,18 +2,3 @@
 # Each line is a function that compared, switched on, or looked up a string literal on 2026-11-30. Its count may
 # not grow, a lower one must be written here, and a function at zero leaves the list: it only shrinks, and
 # BE_S24_13 to BE_S24_16 empty it (story S24). Regenerate a line with: go run ./tools/literals -list
-internal/catalog/catalog.go collectionOf 1
-internal/catalog/catalog.go resolver.resolve 2
-internal/commandsummons/commandsummons.go Run 1
-internal/economy/economy.go Run 2
-internal/economy/economy.go trade 4
-internal/hazard/hazard.go Run 5
-internal/hazard/hazard.go trigger 1
-internal/loot/loot.go roller.add 1
-internal/loot/loot.go roller.rollTable 2
-internal/settings/settings.go Parse 2
-internal/spellcraft/spellcraft.go Run 3
-internal/spellcraft/spellcraft.go isCraftable 1
-internal/spellcraft/spellcraft.go rejection 1
-internal/spellcraft/spellcraft.go spellCost 2
-internal/wuxing/wuxing.go Run 2
