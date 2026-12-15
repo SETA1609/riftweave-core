@@ -194,5 +194,37 @@ class TestValidateOnACopyOfTheRuleset(unittest.TestCase):
         self.assertIn(f"maneuvers: key {row['key']} is in both core.json and extra.json", result.stdout + result.stderr)
 
 
+
+class MonsterRowsTest(unittest.TestCase):
+    """DE_S02_13: one helper reads the monsters, and no script names the file."""
+
+    def test_monster_rows_are_the_rows_of_the_monsters_directory(self):
+        rows = collection.monster_rows(DATA)
+        merged = collection.collection_rows(DATA / "monsters", "monsters")
+        self.assertEqual(rows, merged)
+        self.assertGreater(len(rows), 50)
+        self.assertEqual(len({row["key"] for row in rows}), len(rows))
+
+    def test_monster_rows_merge_every_file_of_a_split_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            monsters = Path(directory) / "monsters"
+            monsters.mkdir()
+            for name, keys in (("b.json", ["c", "d"]), ("a.json", ["a", "b"])):
+                (monsters / name).write_text(json.dumps({"$schema": "x", "monsters": [{"key": key} for key in keys]}))
+            (monsters / "templates.json").write_text(json.dumps({"monster_templates": [{"key": "t"}]}))
+            self.assertEqual([row["key"] for row in collection.monster_rows(Path(directory))], ["a", "b", "c", "d"])
+
+    def test_no_script_names_the_one_monsters_file(self):
+        needle_path = "monsters" + "/" + "core.json"
+        needle_join = '"monsters" / "core.json"'
+        for path in sorted(Path(__file__).resolve().parent.glob("*.py")):
+            if path.name == Path(__file__).name:  # this file writes a core.json into a temporary copy
+                continue
+            text = path.read_text()
+            with self.subTest(path.name):
+                self.assertNotIn(needle_path, text)
+                self.assertNotIn(needle_join, text)
+
+
 if __name__ == "__main__":
     unittest.main()

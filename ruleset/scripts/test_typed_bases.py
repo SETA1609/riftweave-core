@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import validate  # noqa: E402
+import collection  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 EQUIPMENT = {"weapons": "weapon_base", "armor": "armor_base", "accessories": "accessory_base"}
@@ -24,7 +25,7 @@ def load(path):
 
 class TestTypedBases(unittest.TestCase):
     def test_every_monster_base_is_a_typed_reference(self):
-        for row in load(DATA / "monsters" / "core.json")["monsters"]:
+        for row in collection.monster_rows(DATA):
             with self.subTest(monster=row["key"]):
                 self.assertRegex(row["base"], r"^core:(creature_type|monster)/[a-z0-9_]+$")
 

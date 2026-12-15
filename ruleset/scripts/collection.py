@@ -70,3 +70,9 @@ def collection_rows(directory, array, identity=IDENTITY_KEY, replaces=frozenset(
         if isinstance(wrapper, dict) and array in wrapper:
             files.append((path.name, wrapper))
     return merge_collection(files, array, identity, replaces)
+
+
+def monster_rows(data_directory):
+    """The rows of the monsters collection: every file of `monsters/` that holds `monsters`, merged
+    (DE_S02_13, so `monsters/core.json` can be split by family)."""
+    raise NotImplementedError("DE_S02_13")
