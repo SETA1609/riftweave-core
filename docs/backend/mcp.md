@@ -94,6 +94,12 @@ error result when none is selected. [V 2026-11-29, `go test ./cmd/riftweave ./mc
 on the held session. Without `--dev` they are not in `tools/list`, and calling one is an unknown
 tool. [V 2026-11-12, `go test ./mcp`]
 
+## `search`
+
+`search` is a contract command, so the agent CLI, HTTP, and WebAssembly have it too, and over MCP it is a tool. It finds the functions an agent can call (BE_S32_07, story S32): `pattern` is a Go RE2 regular expression, case-insensitive, matched against a function's name, its summary, and the names of its input's properties; `limit` (1 to 50, default 10) cuts the list; `detail` is `full` (the default: each match carries its standalone `input_schema`) or `names`. `pattern` is required: an empty pattern is an error, never the whole list, so a search cannot fill an agent's context; a pattern such as `.` matches everything but is cut at `limit`. The answer is `{count, matches: [{name, summary, docs, mutates, input_schema}]}`: `count` is every match, name matches come first, then the rest, each by name. `mutates` says whether calling it changes the held session or a stored list. A pattern that does not compile is an error with the compiler's words. [V 2026-12-14, `go test ./core ./mcp ./internal/registry`]
+
+Over MCP it searches every tool the server serves, so the session, arena, profile, monster, and dev functions are found too, and a function the server cannot run (no profile store, no `--dev`) is not. Through the CLI or HTTP it searches the contract's commands. The registry (`backend/internal/registry`) builds the contract's entries and holds the standalone-schema code the MCP server used to own. `tools/list` still lists every tool until `BE_S32_10` shows two.
+
 ## Checks
 
 `go test ./mcp` runs every vector in `ruleset/tests/vectors/` through `tools/call` and compares the
