@@ -1210,7 +1210,8 @@ type Ruleset struct {
 	GroupOfSkill map[string]*SkillGroup
 	Actions      Actions
 	Wuxing       Wuxing
-	Modules      []string // ids of the loaded modules
+	Modules      []string                     // ids of the loaded modules
+	ModuleRows   map[string][]json.RawMessage // the rows of each collection a loaded module extends, by array name, in module order (BE_S24_10)
 	Rest         Table[Occasion]
 	Economy      Economy
 	Progression  Progression
