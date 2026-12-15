@@ -1779,19 +1779,30 @@ func (loader *rulesetLoader) loadMaterials(ruleset *Ruleset) {
 
 // loadMonsterLevelsAndLoot reads each monster's level and loot through its bases and templates.
 func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
-	var monsters struct {
-		Monsters []struct {
-			Key       string
-			Base      string
-			Level     *int64
-			Templates []string
-			Overrides struct {
-				Level *int64
-				Loot  []DropRow
-			}
+	type monsterRow struct {
+		Key       string
+		Base      string
+		Level     *int64
+		Templates []string
+		Overrides struct {
+			Level *int64
+			Loot  []DropRow
 		}
 	}
-	loader.read("monsters/core.json", &monsters)
+	var monsters []monsterRow
+	if merged, err := CollectionRows(loader.fileSystem, "monsters/core.json", "monsters"); err != nil {
+		loader.errs = append(loader.errs, err)
+	} else {
+		for _, raw := range merged {
+			var row monsterRow
+			if err := json.Unmarshal(raw, &row); err != nil {
+				loader.errs = append(loader.errs, fmt.Errorf("monsters/core.json: %w", err))
+				monsters = nil
+				break
+			}
+			monsters = append(monsters, row)
+		}
+	}
 	var templates struct {
 		Templates []struct {
 			Key        string
@@ -1809,8 +1820,8 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 		templateLoot[template.Key] = template.Loot
 	}
 	ruleset.MonsterLevel = map[string]int64{}
-	var byKey = make(map[string]int, len(monsters.Monsters))
-	for index, monster := range monsters.Monsters {
+	var byKey = make(map[string]int, len(monsters))
+	for index, monster := range monsters {
 		byKey[monster.Key] = index
 	}
 	// A monster's level: its overrides', its row's, or its base monster's or creature type's,
@@ -1825,7 +1836,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 			return 0, false
 		}
 		seen[key] = true
-		var monster = monsters.Monsters[index]
+		var monster = monsters[index]
 		var level *int64 = cmp.Or(monster.Overrides.Level, monster.Level)
 		if level == nil {
 			if parent, derived := strings.CutPrefix(monster.Base, "core:monster/"); derived {
@@ -1845,7 +1856,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 		ruleset.MonsterLevel[key] = *level
 		return *level, true
 	}
-	for _, monster := range monsters.Monsters {
+	for _, monster := range monsters {
 		resolveLevel(monster.Key, map[string]bool{})
 	}
 
@@ -1861,7 +1872,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 			return nil
 		}
 		seen[key] = true
-		var monster = monsters.Monsters[index]
+		var monster = monsters[index]
 		var loot []DropRow
 		if parent, derived := strings.CutPrefix(monster.Base, "core:monster/"); derived {
 			loot = slices.Clone(resolve(parent, seen))
@@ -1879,7 +1890,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 		ruleset.MonsterLoot[key] = loot
 		return loot
 	}
-	for _, monster := range monsters.Monsters {
+	for _, monster := range monsters {
 		resolve(monster.Key, map[string]bool{})
 	}
 }

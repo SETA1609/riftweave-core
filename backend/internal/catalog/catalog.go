@@ -479,15 +479,25 @@ func itemBaseKeys(files fs.FS, entry collection) []string {
 	return keys
 }
 
+// readRows is the rows of a collection as the catalog lists them. The equipment files each hold one
+// category of the array, so they read one file; any other collection is data.CollectionRows, which
+// reads every file of a directory named like the array. A file that cannot be read has no rows.
 func readRows(files fs.FS, file, wrapper string) []map[string]any {
-	content, err := fs.ReadFile(files, file)
+	read := data.CollectionRows
+	if wrapper == wrapperEquipment {
+		read = data.FileRows
+	}
+	merged, err := read(files, file, wrapper)
 	if err != nil {
 		return nil
 	}
-	var arrays map[string]json.RawMessage // beside the array, a file holds its $schema string
 	var rows []map[string]any
-	if json.Unmarshal(content, &arrays) != nil || json.Unmarshal(arrays[wrapper], &rows) != nil {
-		return nil
+	for _, raw := range merged {
+		var row map[string]any
+		if json.Unmarshal(raw, &row) != nil {
+			return nil
+		}
+		rows = append(rows, row)
 	}
 	return rows
 }

@@ -141,5 +141,52 @@ func collectionFiles(fileSystem fs.FS, directory string) ([]string, error) {
 // directory (monsters/core.json with monsters) every file of that directory that holds the array, in
 // file-name order; for any other, the one file named (BE_S02_11, docs/backend/files.md).
 func CollectionRows(fileSystem fs.FS, file, array string) ([]json.RawMessage, error) {
-	return nil, errors.New("not implemented")
+	directory := path.Dir(file)
+	if path.Base(directory) != array {
+		return FileRows(fileSystem, file, array)
+	}
+	names, err := collectionFiles(fileSystem, directory)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	var files []CollectionFile
+	for _, name := range names {
+		content, err := fs.ReadFile(fileSystem, name)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		wrapper, err := topLevelObject(content)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		if _, holds := wrapper[array]; holds {
+			files = append(files, CollectionFile{Name: name, Content: content})
+		}
+	}
+	if len(files) == 0 {
+		return nil, fmt.Errorf("%s: no file of %s in %s", file, array, directory)
+	}
+	return MergeCollection(files, array, identityKey, nil)
+}
+
+// FileRows is the raw rows of the array in the one file named, with no merge: a file that does not
+// hold the array has no rows. Files that hold several collections (the equipment files) read this way.
+func FileRows(fileSystem fs.FS, file, array string) ([]json.RawMessage, error) {
+	content, err := fs.ReadFile(fileSystem, file)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	wrapper, err := topLevelObject(content)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	raw, holds := wrapper[array]
+	if !holds {
+		return nil, nil
+	}
+	var rows []json.RawMessage
+	if err := json.Unmarshal(raw, &rows); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	return rows, nil
 }
