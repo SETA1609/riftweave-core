@@ -905,3 +905,6 @@ func movedHeavy(input *Input, pipeline *data.Pipeline) []modifier.Modifier {
 	}
 	return []modifier.Modifier{{Target: "attack_roll", Operation: modifier.Add, Value: float64(pipeline.MovedHeavyAttack), Source: "moved_heavy_bow"}}
 }
+
+// strikeStages is the stages `strike` walks, each a named function, in order (BE_S24_05).
+var strikeStages []any
