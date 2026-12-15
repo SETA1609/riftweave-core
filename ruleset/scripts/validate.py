@@ -2279,7 +2279,7 @@ def check_monster_hit_points(monsters=None, bases=None, templates=None, module_f
     monster_hp_multiplier (docs/modules/monsters.md#hit-points, DE_S02_03). Each argument
     defaults to the core data; returns the error list."""
     if monsters is None:
-        monsters = collection.collection_rows(DATA_DIR / "monsters", "monsters")
+        monsters = collection.monster_rows(DATA_DIR)
     if bases is None:
         bases = _base_cache()
     if templates is None:
@@ -2681,7 +2681,7 @@ def main():
                 print(f"       {e}")
             failed += 1
 
-    composed = {"monsters": collection.collection_rows(DATA_DIR / "monsters", "monsters")}
+    composed = {"monsters": collection.monster_rows(DATA_DIR)}
     _resolve_monster_bases(composed, [])
     template_rows = json.loads((DATA_DIR / "monsters" / "templates.json").read_text())["monster_templates"]
     perk_errors, perk_warnings = check_monster_perks(composed["monsters"], template_rows)

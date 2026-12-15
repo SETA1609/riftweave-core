@@ -74,5 +74,5 @@ def collection_rows(directory, array, identity=IDENTITY_KEY, replaces=frozenset(
 
 def monster_rows(data_directory):
     """The rows of the monsters collection: every file of `monsters/` that holds `monsters`, merged
-    (DE_S02_13, so `monsters/core.json` can be split by family)."""
-    raise NotImplementedError("DE_S02_13")
+    (DE_S02_13, so the monsters can be split into several files by family)."""
+    return collection_rows(Path(data_directory) / "monsters", "monsters")

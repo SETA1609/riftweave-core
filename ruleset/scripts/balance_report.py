@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import collection  # noqa: E402  (the monsters' rows, across the directory)
 import validate  # noqa: E402  (base + override resolution of equipment and monsters)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -310,11 +311,20 @@ def _load(rel, resolve):
     return data
 
 
+def _load_monsters():
+    data = {"monsters": collection.monster_rows(DATA_DIR)}
+    errors = []
+    validate._resolve_monster_bases(data, errors)
+    if errors:
+        raise ValueError(f"monsters: {errors}")
+    return data
+
+
 def load_all():
     bands = json.loads((DATA_DIR / "balance/core.json").read_text())
     weapons = _load("equipment/weapons.json", validate._resolve_equipment_bases)["equipment"]
     armor = _load("equipment/armor.json", validate._resolve_equipment_bases)["equipment"]
-    monsters = _load("monsters/core.json", lambda data, errors, _path: validate._resolve_monster_bases(data, errors))["monsters"]
+    monsters = _load_monsters()["monsters"]
     return bands, weapons, armor, monsters
 
 

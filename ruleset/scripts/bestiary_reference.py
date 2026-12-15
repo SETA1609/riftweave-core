@@ -11,6 +11,7 @@ from pathlib import Path
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
+import collection  # noqa: E402  (the monsters' rows, across the directory)
 import validate  # noqa: E402  (base + override resolution)
 
 OPERATION_REVEAL = "reveal"
@@ -28,7 +29,7 @@ MONSTER_PREFIX = "core:monster/"
 @lru_cache(maxsize=None)
 def _monsters():
     """Every core monster by its ref, resolved through its base."""
-    data = json.loads((_SCRIPTS.parent / "data" / "monsters" / "core.json").read_text())
+    data = {"monsters": collection.monster_rows(_SCRIPTS.parent / "data")}
     validate._resolve_monster_bases(data, [])
     return {MONSTER_PREFIX + row["key"]: row for row in data["monsters"]}
 
