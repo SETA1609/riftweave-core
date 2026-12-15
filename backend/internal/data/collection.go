@@ -136,3 +136,10 @@ func collectionFiles(fileSystem fs.FS, directory string) ([]string, error) {
 	}
 	return names, nil
 }
+
+// CollectionRows is the merged rows of a collection, as raw JSON: for a collection named like its
+// directory (monsters/core.json with monsters) every file of that directory that holds the array, in
+// file-name order; for any other, the one file named (BE_S02_11, docs/backend/files.md).
+func CollectionRows(fileSystem fs.FS, file, array string) ([]json.RawMessage, error) {
+	return nil, errors.New("not implemented")
+}
