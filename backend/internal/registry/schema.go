@@ -18,7 +18,11 @@ func Rewrite(node any, local string) any {
 				continue
 			}
 			if target, isText := child.(string); isText && key == keywordRef {
-				copied[key] = retarget(target, local)
+				into, known := adapter.Retarget(target, local, defsPrefix)
+				if !known {
+					into = target
+				}
+				copied[key] = into
 				continue
 			}
 			copied[key] = Rewrite(child, local)
@@ -39,13 +43,6 @@ const (
 	keywordSchema = "$schema"
 	keywordRef    = "$ref"
 )
-
-func retarget(target, local string) string {
-	if into, known := adapter.Retarget(target, local, defsPrefix); known {
-		return into
-	}
-	return target
-}
 
 // Standalone adds to a schema, under $defs, every definition it reaches: from pool, or own first.
 func Standalone(schema, pool, own map[string]any) (map[string]any, error) {
