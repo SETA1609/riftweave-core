@@ -4,7 +4,6 @@ package plan
 
 import (
 	"encoding/json"
-	"errors"
 )
 
 // OnError is what a failed step does to the steps not yet started.
@@ -59,18 +58,15 @@ type Function struct {
 // Waves lists the call steps that run together, wave by wave, each in plan order.
 type Waves [][]string
 
-// Parse reads a plan and refuses what its shape refuses.
-func Parse(raw []byte) (Plan, error) {
-	return Plan{}, errors.New("not implemented")
-}
-
-// Check refuses a parsed plan the shape cannot (unknown calls, ids, references, cycles, input,
-// limits) and answers the waves it runs in.
-func Check(plan Plan, functions map[string]Function) (Waves, error) {
-	return nil, errors.New("not implemented")
-}
-
 // Validate is Parse then Check.
 func Validate(raw []byte, functions map[string]Function) (Plan, Waves, error) {
-	return Plan{}, nil, errors.New("not implemented")
+	parsed, err := Parse(raw)
+	if err != nil {
+		return Plan{}, nil, err
+	}
+	waves, err := Check(parsed, functions)
+	if err != nil {
+		return parsed, nil, err
+	}
+	return parsed, waves, nil
 }
