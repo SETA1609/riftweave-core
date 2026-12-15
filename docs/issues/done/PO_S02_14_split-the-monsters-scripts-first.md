@@ -1,5 +1,6 @@
 #### PO_S02_14_split-the-monsters-scripts-first File the Python half of the monsters split
-- Status: review
+- Status: done
+- Merged: #662, 2026-12-15
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-15
