@@ -1,5 +1,6 @@
 #### BE_S24_09_shared-adapter-helpers One copy of the helpers the binaries share
-- Status: review
+- Status: done
+- Merged: #658, 2026-12-15
 - Priority: low
 - Needs: —
 - Modified: 2026-11-24
