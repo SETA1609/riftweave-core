@@ -115,13 +115,13 @@ func TestTheProfileToolsServeOnStdio(t *testing.T) {
 	var added map[string]any = reportOf(t, player.must("characters", "import", filesFixtures+"character.riftweave.json", "--name", "Tam"))
 	var id string = added["character"].(map[string]any)["id"].(string)
 	var calls = []string{
-		`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"profile_get","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"session_start","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"profile_select","arguments":{"character_id":"` + id + `"}}}`,
-		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"profile_get","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"session_start","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"profile_clear","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"profile_get","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"profile_get","input":{}}],"return":["only"]}}}`,
+		`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"session_start","input":{}}],"return":["only"]}}}`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"profile_select","input":{"character_id":"` + id + `"}}],"return":["only"]}}}`,
+		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"profile_get","input":{}}],"return":["only"]}}}`,
+		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"session_start","input":{}}],"return":["only"]}}}`,
+		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"profile_clear","input":{}}],"return":["only"]}}}`,
+		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"execute","arguments":{"steps":[{"id":"only","call":"profile_get","input":{}}],"return":["only"]}}}`,
 	}
 	code, stdout, stderr := player.run(strings.Join(calls, "\n")+"\n", "mcp")
 	if code != exitOK || stderr != "" {
@@ -139,17 +139,28 @@ func TestTheProfileToolsServeOnStdio(t *testing.T) {
 	if len(results) != len(calls) {
 		t.Fatalf("want %d answers, got %d", len(calls), len(results))
 	}
-	var content = func(index int) map[string]any { return results[index]["structuredContent"].(map[string]any) }
-	if content(0)["profile"] != nil || results[0]["isError"] != false {
+	// Each call is a one-step plan through `execute`: the step holds the function's result, or its
+	// refusal's words as {"error": ...}; failed says whether the step failed.
+	var step = func(index int) map[string]any {
+		return results[index]["structuredContent"].(map[string]any)["steps"].(map[string]any)["only"].(map[string]any)
+	}
+	var content = func(index int) map[string]any {
+		if step(index)["status"] != "done" {
+			return map[string]any{"error": step(index)["error"]}
+		}
+		return step(index)["result"].(map[string]any)
+	}
+	var failed = func(index int) bool { return step(index)["status"] != "done" }
+	if content(0)["profile"] != nil || failed(0) {
 		t.Errorf("profile_get with none: %v", results[0])
 	}
-	if results[1]["isError"] != true || !strings.Contains(content(1)["error"].(string), "no profile") {
+	if !failed(1) || !strings.Contains(content(1)["error"].(string), "no profile") {
 		t.Errorf("session_start with no start and no profile: %v", results[1])
 	}
 	if profileOf(t, content(2))["character_id"] != id || profileOf(t, content(3))["character_id"] != id || content(3)["character"].(map[string]any)["name"] != "Tam" {
 		t.Errorf("profile_select then profile_get: %v %v", results[2], results[3])
 	}
-	if results[4]["isError"] != false || content(4)["actor"].(map[string]any)["level"] != float64(3) {
+	if failed(4) || content(4)["actor"].(map[string]any)["level"] != float64(3) {
 		t.Errorf("session_start from the profile: %v", results[4])
 	}
 	if content(6)["profile"] != nil {
