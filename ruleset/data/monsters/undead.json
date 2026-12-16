@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "skeleton",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Skeleton",
+        "description": "The animated bones of a long-dead warrior, raised by dark magic. Its attacks chip away at armor and expose weaknesses.",
+        "level": 1,
+        "loot": [{ "table": "grave_goods" }, { "item": "core:weapon/spear", "chance": 20 }],
+        "attributes": { "end": 5, "agi": 4 },
+        "effects": [
+          { "effect": "core:effect/damage_force", "magnitude": 6, "target": "touch" },
+          { "effect": "core:effect/expose", "magnitude": 1, "duration": 10, "target": "touch" }
+        ],
+        "tags": ["undead", "skeletal"],
+        "attacks": [
+          { "key": "rusty_blade", "label": "Rusty Blade", "weapon": "core:weapon/shortsword" }
+        ],
+        "resist": { "piercing": 3, "poison": 20 }
+      }
+    },
+    {
+      "key": "bone_colossus",
+      "base": "core:monster/skeleton",
+      "overrides": {
+        "level": 28,
+        "loot": [{ "table": "hoard_major" }],
+        "label": "Bone Colossus",
+        "description": "A giant knit from the bones of a battlefield.",
+        "phase": "earth",
+        "size": "huge",
+        "attributes": { "agi": 8, "str": 15 },
+        "tags": ["undead"],
+        "attacks": [
+          {
+            "key": "bone_slam",
+            "label": "Bone Slam",
+            "weapon": "core:natural_weapon/slam",
+            "phase": "earth"
+          }
+        ],
+        "resist": { "piercing": 8, "poison": 30 }
+      }
+    },
+    {
+      "key": "zombie",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Zombie",
+        "description": "A shambling corpse animated by necromantic will. Its rotting touch spreads poison through the victim's veins.",
+        "level": 1,
+        "attributes": { "end": 6, "str": 4, "agi": 1, "per": 1 },
+        "effects": [
+          { "effect": "core:effect/poison", "magnitude": 1, "duration": 25, "target": "touch" },
+          { "effect": "core:effect/damage_health", "magnitude": 4, "target": "touch" }
+        ],
+        "attacks": [{ "key": "slam", "weapon": "core:natural_weapon/slam" }],
+        "resist": { "necrotic": 10, "poison": 20 }
+      }
+    },
+    {
+      "key": "frost_revenant",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Frost Revenant",
+        "description": "The risen dead of those who froze in the high passes, exhaling killing cold that numbs the living.",
+        "level": 4,
+        "loot": [
+          { "table": "hoard_minor", "rolls": 2 },
+          { "item": "core:consumable/coating_frost", "chance": 20 }
+        ],
+        "attributes": { "str": 5, "end": 6 },
+        "effects": [
+          { "effect": "core:effect/damage_frost", "magnitude": 7, "target": "ranged" },
+          { "effect": "core:effect/slow", "magnitude": 5, "duration": 12, "target": "ranged" }
+        ],
+        "attacks": [
+          {
+            "key": "frost_touch",
+            "label": "Frost Touch",
+            "weapon": "core:natural_weapon/claw",
+            "damage": { "type": "frost" },
+            "phase": "water"
+          }
+        ],
+        "resist": { "frost": 15, "necrotic": 10 }
+      }
+    },
+    {
+      "key": "undead_horse",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Undead Horse",
+        "description": "A warhorse raised from the battlefield it fell on, all bone and torn hide, that never tires.",
+        "size": "large",
+        "level": 4,
+        "attributes": { "str": 6, "agi": 4 },
+        "tags": ["undead", "horse"],
+        "attacks": [{ "key": "hoof", "weapon": "core:natural_weapon/hoof" }]
+      }
+    },
+    {
+      "key": "ghoul",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Ghoul",
+        "description": "A corpse-eater whose touch carries the chill of the grave.",
+        "level": 6,
+        "attributes": { "end": 7, "str": 9 },
+        "loot": [{ "table": "grave_goods" }, { "table": "hoard_minor" }],
+        "attacks": [
+          {
+            "key": "rotting_claws",
+            "label": "Rotting Claws",
+            "weapon": "core:natural_weapon/claw",
+            "damage": { "type": "necrotic" },
+            "phase": "water"
+          }
+        ],
+        "resist": { "necrotic": 15, "poison": 20 }
+      }
+    },
+    {
+      "key": "wraith",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Wraith",
+        "description": "A shade of hate that drinks the warmth from the living.",
+        "level": 11,
+        "loot": [{ "table": "hoard_major" }],
+        "resist": { "necrotic": 20, "frost": 10 },
+        "effects": [{ "effect": "core:effect/damage_necrotic", "magnitude": 11, "target": "touch" }]
+      }
+    },
+    {
+      "key": "lich_acolyte",
+      "base": "core:creature_type/undead",
+      "overrides": {
+        "label": "Lich Acolyte",
+        "description": "A dead mage bound to a greater master, still casting what it learned in life.",
+        "level": 16,
+        "loot": [{ "table": "hoard_major" }],
+        "attacks": [
+          { "key": "staff", "weapon": "core:weapon/quarterstaff", "damage": { "type": "force" } },
+          {
+            "key": "bound_blade",
+            "label": "Bound Blade",
+            "weapon": "core:weapon/longsword",
+            "damage": { "type": "magic" }
+          }
+        ],
+        "resist": { "force": 10, "magic": 10, "necrotic": 20 },
+        "tags": ["undead", "caster"],
+        "effects": [{ "effect": "core:effect/damage_force", "magnitude": 14, "target": "ranged" }]
+      }
+    }
+  ]
+}

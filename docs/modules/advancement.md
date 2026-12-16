@@ -337,14 +337,14 @@ Players who rush every level with whatever petty cores they have on hand will ha
 - `docs/modules/attributes.md` — detailed attribute and resource formulas.
 - `docs/modules/alchemy.md` — brewing model; will be extended for refining.
 - `modules/wuxing/data/wuxing.json` — the interaction matrix used for essence synergy.
-- `data/monsters/core.json` — source of raw phased cores.
+- `data/monsters/*.json` (one file per family) — source of raw phased cores.
 - `schema.json#/definitions/qualityGrade` and `#/definitions/phase` — shared vocabulary.
 - `docs/archive/issues.md` — high-priority gap: "Full character advancement / XP procedure".
 
 ## Next Steps (Non-Exhaustive)
 
 - Flesh out concrete reference tables or formulas for grade + phase + Luck modifiers once stakeholder feedback is gathered.
-- Add `core_drop` data to appropriate monsters in `data/monsters/core.json` (only those with spiritual/elemental essence). — Initial examples added for the core sample set (levels 3–7). Designers should expand with more monsters and hand-crafted exceptions.
+- Add `core_drop` data to appropriate monsters in the family files of `data/monsters/` (only those with spiritual/elemental essence). — Initial examples added for the core sample set (levels 3–7). Designers should expand with more monsters and hand-crafted exceptions.
 - Add growth/essence effects and a refinement delivery type (partially done for essence markers).
 - Write example refining recipes (once a recipe shape exists or as prose in alchemy).
 - Tune and finalize the runtime formula for core drop chance (a reference proposal has been added to this document; constants are open to adjustment).

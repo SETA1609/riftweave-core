@@ -32,7 +32,7 @@ func bestiaryWith(t *testing.T, onlyKnown bool) tea.Model {
 func TestTheBestiaryListsFiltersAndMarks(t *testing.T) {
 	var model tea.Model = bestiaryWith(t, true)
 	var view string = model.View()
-	for _, text := range []string{"Bestiary", "GM view", "Skeleton", "Bandit", "Table", "unknown"} {
+	for _, text := range []string{"Bestiary", "GM view", "Wolf", "Dog", "Table", "unknown"} {
 		if !strings.Contains(view, text) {
 			t.Fatalf("the GM's bestiary has no %q: %s", text, view)
 		}
@@ -70,12 +70,12 @@ func TestTheBestiaryListsFiltersAndMarks(t *testing.T) {
 func TestThePlayersViewFollowsTheBox(t *testing.T) {
 	var on tea.Model = press(bestiaryWith(t, true), "s", "p")
 	var view string = on.View()
-	if !strings.Contains(view, "Players' view") || !strings.Contains(view, "Skeleton") || strings.Contains(view, "Bandit") {
-		t.Fatalf("with the box on, players see only the skeleton: %s", view)
+	if !strings.Contains(view, "Players' view") || !strings.Contains(view, "Wolf") || strings.Contains(view, "Dog") {
+		t.Fatalf("with the box on, players see only the wolf, the first row marked: %s", view)
 	}
 	matchesTheAgentCLI(t, on, "bestiary")
 	var off tea.Model = press(bestiaryWith(t, false), "p")
-	if view = off.View(); !strings.Contains(view, "Skeleton") || !strings.Contains(view, "Bandit") {
+	if view = off.View(); !strings.Contains(view, "Wolf") || !strings.Contains(view, "Dog") {
 		t.Errorf("with the box off, players see every monster: %s", view)
 	}
 }

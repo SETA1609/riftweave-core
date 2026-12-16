@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "treant_sapling",
+      "base": "core:creature_type/plant",
+      "overrides": {
+        "label": "Treant Sapling",
+        "description": "A young tree-guardian, slow to anger and slow to fall.",
+        "size": "large",
+        "level": 9,
+        "attributes": { "str": 9 },
+        "loot": [{ "table": "hoard_minor", "rolls": 2 }],
+        "attacks": [
+          {
+            "key": "branch_slam",
+            "label": "Branch Slam",
+            "weapon": "core:natural_weapon/slam",
+            "phase": "wood"
+          }
+        ],
+        "resist": { "bludgeoning": 4, "piercing": 4 }
+      }
+    },
+    {
+      "key": "elder_treant",
+      "base": "core:monster/treant_sapling",
+      "overrides": {
+        "level": 22,
+        "attributes": {},
+        "loot": [{ "table": "hoard_major" }, { "table": "hoard_minor" }],
+        "label": "Elder Treant",
+        "description": "An ancient tree-lord whose anger shakes the forest floor.",
+        "size": "huge",
+        "role": "boss",
+        "attacks": [
+          {
+            "key": "root_slam",
+            "label": "Root Slam",
+            "weapon": "core:natural_weapon/slam",
+            "delivery": "area",
+            "phase": "wood"
+          }
+        ],
+        "resist": { "$replace": { "bludgeoning": 6 } }
+      }
+    },
+    {
+      "key": "bog_shambler",
+      "base": "core:creature_type/plant",
+      "overrides": {
+        "label": "Bog Shambler",
+        "description": "A heap of rotting reeds and mud that lurches out of the marsh.",
+        "phase": "water",
+        "level": 3,
+        "attributes": { "str": 6 },
+        "attacks": [{ "key": "slam", "weapon": "core:natural_weapon/slam", "phase": "water" }],
+        "resist": { "acid": 10, "bludgeoning": 2 }
+      }
+    }
+  ]
+}

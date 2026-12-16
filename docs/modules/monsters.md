@@ -19,7 +19,14 @@ ruleset/data/monsters/
 │   ├── plant.json        # Rooted/fungal creatures, vulnerable to fire
 │   └── undead.json       # Risen dead, high WIL, immune to poison
 ├── templates.json        # Templates a row applies: element, power, and nature
-└── core.json             # Concrete monster entries (flat or base+override)
+├── beast.json            # Concrete monster entries of a family (flat or base+override),
+├── construct.json        #   one file per creature type; the loader reads them all as one
+├── elemental.json        #   `monsters` list, in file-name order (GD_S02_10)
+├── familiar.json
+├── humanoid.json
+├── ooze.json
+├── plant.json
+└── undead.json
 ruleset/data/natural_weapons/
 └── core.json             # Bite, claw, slam, and the other natural attacks, with their dice
 ```

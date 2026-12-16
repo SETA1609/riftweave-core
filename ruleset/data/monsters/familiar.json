@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "owl_familiar",
+      "base": "core:creature_type/familiar",
+      "overrides": {
+        "label": "Owl Familiar",
+        "description": "A silent spirit-owl that watches the dark for its caster.",
+        "role": "minion",
+        "attributes": { "agi": 7, "per": 8 },
+        "attacks": [
+          {
+            "key": "talons",
+            "weapon": "core:natural_weapon/talons",
+            "ability": "agi",
+            "phase": "wood"
+          }
+        ],
+        "tags": ["familiar", "beast"]
+      }
+    },
+    {
+      "key": "cat_familiar",
+      "base": "core:creature_type/familiar",
+      "overrides": {
+        "label": "Cat Familiar",
+        "description": "A sleek spirit-cat that slips through gaps and fetches small things.",
+        "role": "minion",
+        "attributes": { "agi": 8 },
+        "attacks": [
+          {
+            "key": "claws",
+            "label": "Claws",
+            "weapon": "core:natural_weapon/claw",
+            "ability": "agi",
+            "phase": "wood"
+          }
+        ],
+        "tags": ["familiar", "beast"]
+      }
+    },
+    {
+      "key": "raven_familiar",
+      "base": "core:creature_type/familiar",
+      "overrides": {
+        "label": "Raven Familiar",
+        "description": "A sharp-eyed spirit-raven that carries a word or a trinket.",
+        "role": "minion",
+        "attributes": { "agi": 8, "per": 7 },
+        "attacks": [
+          { "key": "peck", "weapon": "core:natural_weapon/peck", "ability": "agi", "phase": "wood" }
+        ],
+        "tags": ["familiar", "beast"]
+      }
+    }
+  ]
+}

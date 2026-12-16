@@ -20,7 +20,7 @@
       }
     },
     "character": { "$ref": "common.json#/definitions/character", "description": "With a character: its sync fields (BE_S07_03, docs/backend/files.md#the-character-list). A character file without them imports as a new character." },
-    "data": { "description": "A stored actor (character), a session (session), a spell row as spells/core.json holds it (spell), a monster row as monsters/core.json holds it (monster), or a build row as builds/core.json holds it (build), which the build command checks." }
+    "data": { "description": "A stored actor (character), a session (session), a spell row as spells/core.json holds it (spell), a monster row as the files of monsters/ holds it (monster), or a build row as builds/core.json holds it (build), which the build command checks." }
   },
   "required": ["riftweave", "rules_version", "modules", "data"],
   "additionalProperties": false,
