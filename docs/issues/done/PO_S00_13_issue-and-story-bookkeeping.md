@@ -1,5 +1,6 @@
 #### PO_S00_13_issue-and-story-bookkeeping Close the issues the closer missed, and bring the story tables in line with the issues
-- Status: review
+- Status: done
+- Merged: #668, 2026-12-16
 - Priority: low
 - Needs: —
 - Modified: 2026-12-16
