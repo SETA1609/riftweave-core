@@ -1,5 +1,6 @@
 #### BE_S20_12_custom-monster-template-choice A custom monster picks its templates and its base, and lists the options (backend)
-- Status: review
+- Status: done
+- Merged: #628, 2026-12-12
 - Priority: medium
 - Needs: BE_S20_14_template-slot-naming-backend
 - Modified: 2026-12-12
