@@ -13,6 +13,7 @@ import (
 	"io/fs"
 	"os"
 	"slices"
+	"sync"
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
@@ -42,11 +43,15 @@ type Tool struct {
 }
 
 // Server is one MCP session over a core: the tools, the game session it holds, and the device's
-// profile when it has one.
+// profile when it has one. tools is every function the server runs (search finds among them, and a
+// plan calls them); listed is what tools/list answers, search and execute only (BE_S32_10). mu
+// serializes the calls a plan makes, since they share the held session.
 type Server struct {
 	run      Runner
 	dev      bool
 	tools    []Tool
+	listed   []Tool
+	mu       sync.Mutex
 	session  json.RawMessage
 	profiles Profiles
 	monsters Monsters
@@ -178,7 +183,30 @@ func New(run Runner, schemaPath string, dev bool) (*Server, error) {
 		session.InputSchema = schema
 		server.tools = append(server.tools, session)
 	}
+	server.listed = listedTools(server.tools)
 	return server, nil
+}
+
+// The descriptions of the two listed tools: they teach the loop (search, read the schema, then
+// execute a plan). Each listed entry, its schema included, stays under 1024 bytes.
+const (
+	searchDescription  = "Find the functions this server runs. pattern is a regular expression matched against each function's name, summary, and input fields (e.g. \"arena|profile\"); detail is names or full (full adds each input schema). Match a function first, then read its schema (detail full), then call it through `execute`."
+	executeDescription = "Run a plan: {\"steps\":[{\"id\",\"call\",\"input\",\"needs\"}],\"return\":[ids]}. A {\"$ref\":\"id.result.path\"} in an input passes one step's result to another. Three steps: a=f; b=g needs a, input {\"$ref\":\"a.result.x\"}; c=h needs b; return c."
+)
+
+// listedTools are the tools tools/list answers: search, then execute, with the loop's descriptions.
+func listedTools(tools []Tool) []Tool {
+	var listed []Tool
+	for _, name := range []string{toolSearch, toolExecute} {
+		for _, tool := range tools {
+			if tool.Name == name {
+				tool.Description = map[string]string{toolSearch: searchDescription, toolExecute: executeDescription}[name]
+				listed = append(listed, tool)
+				break
+			}
+		}
+	}
+	return listed
 }
 
 func object(properties map[string]any, required ...string) map[string]any {
@@ -275,7 +303,7 @@ func (server *Server) Handle(line []byte) []byte {
 	case methodPing:
 		return answer(message.ID, map[string]any{})
 	case methodToolsList:
-		return answer(message.ID, map[string]any{"tools": server.tools})
+		return answer(message.ID, map[string]any{"tools": server.listed})
 	case methodToolsCall:
 		var params struct {
 			Name      string          `json:"name"`
@@ -291,8 +319,8 @@ func (server *Server) Handle(line []byte) []byte {
 		if err := json.Unmarshal(params.Arguments, &arguments); err != nil {
 			return failure(message.ID, invalidParams, "arguments must be a JSON object")
 		}
-		if !slices.ContainsFunc(server.tools, func(tool Tool) bool { return tool.Name == params.Name }) {
-			return failure(message.ID, invalidParams, fmt.Sprintf("unknown tool %q", params.Name))
+		if !slices.ContainsFunc(server.listed, func(tool Tool) bool { return tool.Name == params.Name }) {
+			return failure(message.ID, invalidParams, unknownTool(params.Name))
 		}
 		output, err := server.call(params.Name, params.Arguments, arguments)
 		return answer(message.ID, toolResult(output, err))
@@ -321,6 +349,8 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 	switch name {
 	case toolSearch:
 		return server.search(raw)
+	case toolExecute:
+		return server.execute(raw)
 	case toolProfileGet:
 		return server.profiles.Get()
 	case toolProfileSelect:
