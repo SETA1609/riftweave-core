@@ -1,5 +1,6 @@
 #### BE_S32_10_mcp-two-tools `tools/list` shows `search` and `execute`, and nothing else (backend)
-- Status: review
+- Status: done
+- Merged: #679, 2026-12-16
 - Priority: high
 - Needs: BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor
 - Modified: 2026-12-16
