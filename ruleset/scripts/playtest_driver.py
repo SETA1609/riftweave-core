@@ -317,6 +317,12 @@ class Run:
         return replay["matches"]
 
 
+def build_parser():
+    """The driver's command line. With --level-one, --role (standard or boss) and --count pick the
+    encounter; left out, both encounters of level_one.ENCOUNTERS run. (QA_S01_07 contract)"""
+    raise NotImplementedError
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--binary", required=True)

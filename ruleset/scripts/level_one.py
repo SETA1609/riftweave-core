@@ -16,7 +16,9 @@ import json
 import random
 import re
 import sys
+from enum import StrEnum
 from pathlib import Path
+from typing import NamedTuple
 
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
@@ -41,6 +43,67 @@ KITS = {
     "arbalist": "light_crossbow",
     "gunslinger": "flintlock_pistol",
 }
+
+
+class Role(StrEnum):
+    STANDARD = "standard"
+    BOSS = "boss"
+
+
+class Encounter(NamedTuple):
+    """What the character faces: `count` mobs of one role, all level 1. Role and count set the
+    threat, not a level gap (QA_S01_07)."""
+
+    role: Role
+    count: int
+
+
+ENCOUNTERS = (Encounter(Role.BOSS, 1), Encounter(Role.STANDARD, 2))
+WON_BAND = (0.65, 0.85)  # the share of fights won (owner, 2026-12-10)
+LOST_BAND = (0.05, 0.20)  # the share of fights lost
+MAX_MEAN_ROUNDS = 8  # a round is the full AP spent
+
+
+def loadout_row(main, off=()):
+    """The row of `attack_sequences/core.json` a main-hand weapon's loadout classes and the off hand's
+    select (docs/core/combat.md#attacks-by-loadout): ["light"] alone is `light_weapon`, ["one_handed"]
+    is `one_handed_weapon`. Raises ValueError for a loadout no row names. (QA_S01_07 contract)"""
+    raise NotImplementedError
+
+
+def strikes_in_turn(ap, loadout):
+    """How many times a turn uses the loadout's attack sequence with the actor's full `ap`: `ap`
+    divided by the row's `ap`, rounded down. The round of a fight is this full spend. (QA_S01_07 contract)"""
+    raise NotImplementedError
+
+
+def cast_strike(spell, skills, foe, roll):
+    """The `combat` input a cast's damage runs through (combat steps 2 to 8, docs/core/combat.md):
+    the attacker's skill is the caster's `<color>_magic` rating in `skills`, with `roll`; the defender
+    block is the foe's evasion, resist, luck, and hp; `damage` is the first damage effect's magnitude
+    as the roll and its type. Not a subtraction from the mob's HP. (QA_S01_07 contract)"""
+    raise NotImplementedError
+
+
+def monster_attack(key):
+    """A monster's first attack as it is written, read from its row: `dice`, `type`, the damage `ability`
+    the attack uses, and the monster's own damage `effects` ({effect, magnitude}), so bandit and skeleton
+    carry `core:effect/damage_force` 6 on touch. No CLI needed. (QA_S01_07 contract)"""
+    raise NotImplementedError
+
+
+def character_kit(key):
+    """What a build fights with as it was made: its `background` key, the background's starting
+    `equipment` refs, the weapon base `weapon` it wields (of one of its tagged skills), and the `armor`
+    refs it wears. (QA_S01_07 contract)"""
+    raise NotImplementedError
+
+
+def verdict(total):
+    """A tally against the pass band: `won` and `lost` as shares of the fights, `mean_rounds`, whether
+    each sits in WON_BAND, LOST_BAND, and MAX_MEAN_ROUNDS (`won_ok`, `lost_ok`, `rounds_ok`), and
+    `in_band` when all three do. (QA_S01_07 contract)"""
+    raise NotImplementedError
 
 
 def key_of(ref):
