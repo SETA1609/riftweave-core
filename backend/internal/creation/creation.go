@@ -15,8 +15,6 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
-	"github.com/SETA1609/riftweave-core/backend/internal/derived"
-	"github.com/SETA1609/riftweave-core/backend/internal/formula"
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
 	"github.com/SETA1609/riftweave-core/backend/internal/progression"
 	"github.com/SETA1609/riftweave-core/backend/internal/stored"
@@ -465,273 +463,59 @@ func targetValue(policies modifier.OriginPolicies, base int64, modifiers []modif
 	return result, nil
 }
 
+// creationState is what the steps of one check share: the draft, the problems so far, and what
+// each step finds, which the steps after it read (BE_S24_08).
+type creationState struct {
+	ruleset          *data.Ruleset
+	draft            Draft
+	problems         []Problem
+	raceModifiers    map[string]int64
+	traits           []string
+	base             map[string]int64
+	inRange          bool
+	left             int64
+	background       *data.Background
+	perks            []string
+	held             []string
+	modifiers        []modifier.Modifier
+	traitModifiers   []modifier.Modifier
+	tags             []string
+	storedAttributes map[string]int64
+	attributes       map[string]int64
+	sheet            actor.Attributes
+	rawSheet         actor.Attributes
+	skills           map[string]int64
+	level            int64
+	mostStarting     int64
+	perkSheet        actor.Actor
+	met              []string
+	rows             []StepStatus
+	next             *Step
+	stats            map[string]int64
+}
+
+// value is the value of one target over a list of modifiers under the ruleset's origin policies.
+func (st *creationState) value(base int64, modifiers []modifier.Modifier, target string) (int64, error) {
+	return targetValue(st.ruleset.Origins, base, modifiers, target)
+}
+
+// check walks creationRules in order, the first error ends the check, and returns what the steps
+// found: whether the draft is complete, its problems in flow order, and the sheet it gives.
 func check(ruleset *data.Ruleset, draft Draft) (Check, storedParts, error) {
-	var creation = ruleset.Progression.Creation
-	var problems []Problem = []Problem{}
-	var policies = ruleset.Origins
-	var value = func(base int64, modifiers []modifier.Modifier, target string) (int64, error) {
-		return targetValue(policies, base, modifiers, target)
+	st := &creationState{
+		ruleset: ruleset, draft: draft, problems: []Problem{}, inRange: true,
+		raceModifiers: map[string]int64{}, traits: []string{},
 	}
-
-	if draft.Name == nil || strings.TrimSpace(*draft.Name) == "" {
-		problems = append(problems, Problem{StepName, "a name is needed"})
-	}
-
-	checkSex(creation.Sexes, draft.Sex, &problems)
-
-	var raceModifiers map[string]int64 = map[string]int64{}
-	var traits []string = []string{}
-	if draft.Race == nil {
-		problems = append(problems, Problem{StepRace, "a race is needed"})
-	} else {
-		key, _ := keyOf(*draft.Race, CategoryRace)
-		race, ok := ruleset.Races.Get(key)
-		if !ok {
-			problems = append(problems, Problem{StepRace, fmt.Sprintf("race %q is not defined", *draft.Race)})
-		} else {
-			switch race.Lineage.Role {
-			case roleTemplate:
-				problems = append(problems, Problem{StepRace, fmt.Sprintf("race %q is a template and is never played", *draft.Race)})
-			default:
-				raceModifiers, traits = raceParts(ruleset, race)
-			}
-		}
-	}
-
-	var unknown []string
-	for ability := range draft.Points {
-		if _, ok := actor.ByKey(ability); !ok {
-			unknown = append(unknown, ability)
-		}
-	}
-	slices.Sort(unknown)
-	for _, ability := range unknown {
-		problems = append(problems, Problem{StepAttributes, fmt.Sprintf("attribute %q is not one of the eight", ability)})
-	}
-	var base map[string]int64 = map[string]int64{}
-	var inRange bool = true
-	var spent int64 = 0
-	for index := actor.Ability(0); index < actor.AbilityCount; index++ {
-		var key string = index.String()
-		base[key] = creation.AttributeStart + draft.Points[key]
-		spent += draft.Points[key]
-		if base[key] > creation.AttributeMaximum {
-			problems = append(problems, Problem{StepAttributes, fmt.Sprintf("%s is %d, over the maximum of %d", key, base[key], creation.AttributeMaximum)})
-			inRange = false
-		} else if base[key] < creation.AttributeMinimum {
-			problems = append(problems, Problem{StepAttributes, fmt.Sprintf("%s is %d, under the minimum of %d", key, base[key], creation.AttributeMinimum)})
-			inRange = false
-		}
-	}
-	var left int64 = max(creation.AttributePoints-spent, 0)
-	if inRange && spent > creation.AttributePoints {
-		problems = append(problems, Problem{StepAttributes, fmt.Sprintf("%d points spent, more than the %d to distribute", spent, creation.AttributePoints)})
-	} else if inRange && left > 0 {
-		var plural string = "s"
-		if left == 1 {
-			plural = ""
-		}
-		problems = append(problems, Problem{StepAttributes, fmt.Sprintf("%d point%s left", left, plural)})
-	}
-
-	var background *data.Background
-	if draft.Background == nil {
-		problems = append(problems, Problem{StepBackground, "a background is needed"})
-	} else {
-		key, _ := keyOf(*draft.Background, CategoryBackground)
-		var ok bool
-		if background, ok = ruleset.Backgrounds.Get(key); !ok {
-			problems = append(problems, Problem{StepBackground, fmt.Sprintf("background %q is not defined", *draft.Background)})
-		}
-	}
-
-	var perks []string = chosen(draft.CreationPerks, CategoryFeature, CategoryFeature, StepCreationPerks,
-		func(key string) bool { _, ok := ruleset.Features.Get(key); return ok }, &problems)
-	perks = slices.DeleteFunc(perks, func(key string) bool {
-		feature, _ := ruleset.Features.Get(key)
-		if feature.Type != typeCreation {
-			problems = append(problems, Problem{StepCreationPerks, fmt.Sprintf("feature %q is not a creation perk", "core:"+CategoryFeature+"/"+key)})
-			return true
-		}
-		return false
-	})
-
-	// The modifiers the character starts with: its race traits and creation perks, at rank 1.
-	var held []string
-	var modifiers, traitModifiers []modifier.Modifier
-	for index, ref := range append(slices.Clone(traits), perks...) {
-		key := ref[strings.LastIndex(ref, "/")+1:]
-		feature, err := ruleset.Features.Require("feature", key)
-		if err != nil {
+	for _, rule := range creationRules {
+		if err := rule(st); err != nil {
 			return Check{}, storedParts{}, err
 		}
-		own, err := emitted(feature)
-		if err != nil {
-			return Check{}, storedParts{}, err
-		}
-		held = append(held, key)
-		modifiers = append(modifiers, own...)
-		if index < len(traits) {
-			traitModifiers = append(traitModifiers, own...)
-		}
 	}
-	mostPerks, err := value(creation.CreationPerksMax, traitModifiers, string(StepCreationPerks))
-	if err != nil {
-		return Check{}, storedParts{}, err
+	if st.held == nil {
+		st.held = []string{}
 	}
-	if int64(len(perks)) > mostPerks {
-		problems = append(problems, Problem{StepCreationPerks, fmt.Sprintf("at most %d creation perks, %d chosen", mostPerks, len(perks))})
-	}
-
-	var tags []string = chosen(draft.TagSkills, CategorySkill, CategorySkill, StepTagSkills,
-		func(key string) bool { _, ok := ruleset.Skills.Get(key); return ok }, &problems)
-	needed, err := value(ruleset.Progression.TagSkills, modifiers, string(StepTagSkills))
-	if err != nil {
-		return Check{}, storedParts{}, err
-	}
-	if int64(len(draft.TagSkills)) != needed {
-		problems = append(problems, Problem{StepTagSkills, fmt.Sprintf("%d tag skills are needed, %d chosen", needed, len(draft.TagSkills))})
-	}
-
-	var storedAttributes, attributes map[string]int64 = map[string]int64{}, map[string]int64{}
-	var sheet, rawSheet actor.Attributes
-	for index := actor.Ability(0); index < actor.AbilityCount; index++ {
-		var key string = index.String()
-		storedAttributes[key] = base[key] + raceModifiers[key]
-		if attributes[key], err = value(storedAttributes[key], modifiers, key); err != nil {
-			return Check{}, storedParts{}, err
-		}
-		sheet = sheet.With(index, attributes[key])
-		rawSheet = rawSheet.With(index, storedAttributes[key])
-	}
-	if inRange {
-		underMinimum(attributes, creation.AttributeMinimum, &problems)
-	}
-	var bonuses map[string]int64 = map[string]int64{}
-	if background != nil {
-		for _, bonus := range background.SkillBonuses {
-			bonuses[bonus.Skill[strings.LastIndex(bonus.Skill, "/")+1:]] = bonus.Bonus
-		}
-	}
-	var skills map[string]int64 = map[string]int64{}
-	for _, skill := range ruleset.Skills.Rows() {
-		start, err := ruleset.Progression.SkillStart.Evaluate(&sheet, formula.Variable{Name: "attribute", Value: sheet.Get(skill.Ability)})
-		if err != nil {
-			return Check{}, storedParts{}, err
-		}
-		skills[skill.Key] = start + bonuses[skill.Key]
-	}
-	var level int64 = ruleset.Progression.StartLevel
-	// The starting perks: each a perk the sheet so far meets, as a level-up perk is taken.
-	mostStarting, err := value(creation.StartingPerks, modifiers, targetStartingPerks)
-	if err != nil {
-		return Check{}, storedParts{}, err
-	}
-	var perkSheet actor.Actor = actor.Actor{Attributes: sheet, Level: &level, Skills: skills}
-	met, err := startingPerks(ruleset, draft.Perks, mostStarting, &perkSheet, held, &problems)
-	if err != nil {
-		return Check{}, storedParts{}, err
-	}
-
-	slices.SortStableFunc(problems, func(first, second Problem) int {
-		return stepIndex(first.Step) - stepIndex(second.Step)
-	})
-	rows, next := statuses(&draft, problems, mostStarting)
-	held = append(held, met...)
-	// The derived maxima count the starting perks too, as a session emits every held perk again
-	// (BE_S25_10): a stored resource never passes the maximum a session reports.
-	stats, err := derivedWithStartingPerks(ruleset, actor.Actor{Attributes: rawSheet, Level: &level}, modifiers, met)
-	if err != nil {
-		return Check{}, storedParts{}, err
-	}
-	if held == nil {
-		held = []string{}
-	}
-	return Check{Complete: len(problems) == 0, Problems: problems, Steps: rows, Next: next, PointsLeft: left, Attributes: attributes, Skills: skills, Derived: stats},
-		storedParts{attributes: storedAttributes, held: held, tags: tags}, nil
-}
-
-// underMinimum is the attributes step after race and perks: they may pass the maximum, but not
-// go under the minimum.
-func underMinimum(attributes map[string]int64, minimum int64, problems *[]Problem) {
-	for index := actor.Ability(0); index < actor.AbilityCount; index++ {
-		var key string = index.String()
-		if attributes[key] < minimum {
-			*problems = append(*problems, Problem{StepAttributes, fmt.Sprintf("%s is %d after race and perks, under the minimum of %d", key, attributes[key], minimum)})
-		}
-	}
-}
-
-// checkSex is the sex step: one of the creation sexes, by key.
-func checkSex(sexes []data.Sex, given *string, problems *[]Problem) {
-	var keys []string = make([]string, 0, len(sexes))
-	for _, sex := range sexes {
-		keys = append(keys, sex.Key)
-	}
-	if given == nil {
-		*problems = append(*problems, Problem{StepSex, "a sex is needed"})
-	} else if !slices.Contains(keys, *given) {
-		*problems = append(*problems, Problem{StepSex, fmt.Sprintf("sex %q is not one of %s", *given, strings.Join(keys, ", "))})
-	}
-}
-
-// startingPerks is the perks step: each ref a perk (type perk) whose prerequisites the sheet
-// meets, as progression take_perk checks a level-up perk, against the held features and the
-// starting perks before it at rank 1. It returns the perks met.
-func startingPerks(ruleset *data.Ruleset, refs []string, most int64, sheet *actor.Actor, held []string, problems *[]Problem) ([]string, error) {
-	var starting []string = chosen(refs, CategoryFeature, CategoryFeature, StepPerks,
-		func(key string) bool { _, ok := ruleset.Features.Get(key); return ok }, problems)
-	starting = slices.DeleteFunc(starting, func(key string) bool {
-		feature, _ := ruleset.Features.Get(key)
-		if feature.Type != typePerk {
-			*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("feature %q is not a perk", "core:"+CategoryFeature+"/"+key)})
-			return true
-		}
-		return false
-	})
-	var perksHeld map[string]int64 = map[string]int64{}
-	for _, key := range held {
-		perksHeld[key] = 1
-	}
-	var met []string = []string{}
-	for _, key := range starting {
-		taken, failed, err := progression.TakePerk(ruleset, sheet, perksHeld, key)
-		if err != nil {
-			return nil, err
-		}
-		if !taken {
-			var texts []string = make([]string, 0, len(failed))
-			for _, item := range failed {
-				texts = append(texts, UnmetText(item))
-			}
-			*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("perk %q is not met: %s", "core:"+CategoryFeature+"/"+key, strings.Join(texts, ", "))})
-			continue
-		}
-		perksHeld[key] = 1
-		met = append(met, key)
-	}
-	if int64(len(met)) > most {
-		*problems = append(*problems, Problem{StepPerks, fmt.Sprintf("at most %d starting perks, %d chosen", most, len(met))})
-	}
-	return met, nil
-}
-
-// derivedWithStartingPerks are the derived maxima under the modifiers a character starts with and
-// those of each starting perk it took, at rank 1.
-func derivedWithStartingPerks(ruleset *data.Ruleset, sheet actor.Actor, modifiers []modifier.Modifier, met []string) (map[string]int64, error) {
-	var counted []modifier.Modifier = slices.Clone(modifiers)
-	for _, key := range met {
-		feature, err := ruleset.Features.Require("feature", key)
-		if err != nil {
-			return nil, err
-		}
-		own, err := emitted(feature)
-		if err != nil {
-			return nil, err
-		}
-		counted = append(counted, own...)
-	}
-	return derived.Run(ruleset, derived.Input{Actor: sheet, Modifiers: counted})
+	return Check{Complete: len(st.problems) == 0, Problems: st.problems, Steps: st.rows, Next: st.next, PointsLeft: st.left, Attributes: st.attributes, Skills: st.skills, Derived: st.stats},
+		storedParts{attributes: st.storedAttributes, held: st.held, tags: st.tags}, nil
 }
 
 func finish(ruleset *data.Ruleset, draft Draft) (Finished, error) {
