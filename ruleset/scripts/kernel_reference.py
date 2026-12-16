@@ -918,6 +918,8 @@ def maneuver_cost(maneuver, loadout=None):
 
 FIRES = ("ammunition", "thrown")
 LOADING = "loading"
+PROPERTY_AMMUNITION = "ammunition"
+RANGED_NEEDS_TYPE = "a ranged shot needs a round or a damage type"
 HEAVY = "heavy"
 BAND_LONG = "long"
 NO_ROUNDS_LEFT = "the weapon has no rounds left"
@@ -1056,6 +1058,8 @@ def fire(vector):
         vector = with_round(vector)
     except ValueError as error:
         return {"error": str(error)}
+    if PROPERTY_AMMUNITION in vector["attacker"].get("weapon_properties", []) and "type" not in vector["damage"]:
+        return {"error": RANGED_NEEDS_TYPE}
     ammunition = vector.get("ammunition")
     properties = vector["attacker"].get("weapon_properties", [])
     if ammunition is None or not any(prop in properties for prop in FIRES):
@@ -1095,7 +1099,13 @@ def with_round(vector):
     round_ = rows[ref]["ammunition"]
     if burst is not None and "burst_radius" not in round_:
         raise ValueError(f"{ref} does not burst")
-    damage = {**vector["damage"], "type": round_.get("damage_type", vector["damage"]["type"])}
+    # Read the round's type on its own. The default of dict.get is evaluated immediately, so
+    # falling back through vector["damage"]["type"] raises KeyError when the weapon stored none.
+    damage = {**vector["damage"]}
+    if "damage_type" in round_:
+        damage = {**damage, "type": round_["damage_type"]}
+    elif "type" in vector["damage"]:
+        damage = {**damage, "type": vector["damage"]["type"]}
     inner = {key: value for key, value in vector.items() if key not in ("round", "burst")}
     inner = {**inner, "damage": damage, "_round_effects": list(round_.get("effects", []))}
     if burst is not None:

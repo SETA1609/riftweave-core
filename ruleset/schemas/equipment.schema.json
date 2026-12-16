@@ -78,9 +78,9 @@
               "type": "object",
               "properties": {
                 "dice": { "$ref": "schema.json#/definitions/diceExpression" },
-                "type": { "$ref": "schema.json#/definitions/damageType" }
+                "type": { "$ref": "schema.json#/definitions/damageType", "description": "The weapon's own damage type. Required unless the weapon has the ammunition property: that shot's type is the round's (docs/core/combat.md#ammunition)." }
               },
-              "required": ["dice", "type"],
+              "required": ["dice"],
               "additionalProperties": false
             },
             "properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "description": "The weapon's properties, from the one weaponProperty list in schema.json." },
@@ -95,6 +95,17 @@
             }
           },
           "required": ["category", "range", "damage"],
+          "allOf": [
+            {
+              "if": {
+                "not": {
+                  "properties": { "properties": { "contains": { "const": "ammunition" } } },
+                  "required": ["properties"]
+                }
+              },
+              "then": { "properties": { "damage": { "required": ["type"] } } }
+            }
+          ],
           "additionalProperties": false
         },
         "armor": {
@@ -209,11 +220,11 @@
         },
         "ammunition": {
           "type": "object",
-          "description": "Rounds for a weapon with the ammunition property, sold in a bundle (docs/core/combat.md#ammunition). A row may change the strike's damage type and add effects on a hit; plain rounds change nothing.",
+          "description": "Rounds for a weapon with the ammunition property, sold in a bundle (docs/core/combat.md#ammunition). The plain row of a kind holds the strike's damage type; a weapon base with the ammunition property does not. A row may also add effects on a hit.",
           "properties": {
             "kind": { "$ref": "schema.json#/definitions/ammoKind" },
             "count": { "type": "integer", "minimum": 1, "description": "How many rounds a bundle holds." },
-            "damage_type": { "$ref": "schema.json#/definitions/damageType", "description": "The damage type a strike with these rounds deals instead of the weapon's." },
+            "damage_type": { "$ref": "schema.json#/definitions/damageType", "description": "The damage type a strike with these rounds deals. The plain row of each kind holds one; an elemental row holds its element." },
             "effects": { "type": "array", "items": { "$ref": "schema.json#/definitions/appliedEffect" }, "description": "Effects on a hit." },
             "burst_radius": { "type": "integer", "minimum": 1, "description": "An elemental round (GD_S17_04): hit or miss, it bursts at the target in this radius, every creature in it taking an area roll and the shot's damage roll as damage_type, and its effects on a hit, which need the grenade channel (docs/core/combat.md#elemental-rounds)." }
           },
@@ -245,6 +256,8 @@
               "additionalProperties": false
             },
             "weight": { "type": "number", "minimum": 0, "description": "In weight units (docs/core/contract.md#weight), read as 0.5 kg each." },
+            "is_item": { "type": "boolean", "description": "A base that is also the item of its own key (docs/core/composition.md)." },
+            "default_materials": { "type": "array", "items": { "$ref": "schema.json#/definitions/materialRef" }, "description": "The materials this base is found and sold in." },
             "enchantment_slots": { "type": "integer" },
             "phase": { "$ref": "schema.json#/definitions/phase" },
             "effect_magnitude_multiplier": { "type": "number", "minimum": 0 },

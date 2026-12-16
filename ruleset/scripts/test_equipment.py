@@ -162,7 +162,7 @@ class TestAmmunition(unittest.TestCase):
 
     def test_each_kind_has_a_bundle_of_the_size_the_spec_names(self):
         rows = json.loads((DATA / "equipment" / "ammunition.json").read_text())["equipment"]
-        counts = {row["ammunition"]["kind"]: row["ammunition"]["count"] for row in rows if "damage_type" not in row["ammunition"] and "effects" not in row["ammunition"]}
+        counts = {row["ammunition"]["kind"]: row["ammunition"]["count"] for row in rows if "burst_radius" not in row["ammunition"] and "effects" not in row["ammunition"]}
         self.assertEqual(counts, {"arrow": 20, "bolt": 20, "bullet": 10, "scatter": 10, "stone": 20})
 
 

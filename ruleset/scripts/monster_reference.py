@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import ammunition_type  # noqa: E402
 import collection  # noqa: E402  (the monsters' rows, across the directory)
 import validate  # noqa: E402  (base + override resolution)
 
@@ -122,7 +123,7 @@ def attack_type(attack):
     weapon = attack["weapon"]
     if weapon.startswith(NATURAL_PREFIX):
         return natural_weapons()[weapon.removeprefix(NATURAL_PREFIX)]["damage_type"]
-    return weapon_row(weapon)["weapon"]["damage"]["type"]
+    return ammunition_type.shot_damage_type(weapon_row(weapon)["weapon"])
 
 
 def attack_label(attack):
