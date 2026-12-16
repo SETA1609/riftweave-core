@@ -92,23 +92,39 @@ test('a version 1 database upgrades, its save lists with its step count, and its
 });
 
 test('leaving a playthrough, then resuming another save, leaves that save unchanged (FE_S27_06)', async ({ page }) => {
+  // The other save has no steps, so any step the playthrough writes into it shows.
   await page.goto('/#/play/quick_sheet');
   await page.getByRole('button', { name: 'Create character' }).click();
   await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
-  await page.goto('/#/play/saved_games');
-  await expect(page.getByRole('row', { name: /steps\)/ })).toHaveCount(1);
-  const first = (await stepKeys(page)) as [string, number][];
-  const mine = first[0][0];
-  const before = first.length;
+  const mine = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        const open = indexedDB.open('riftweave');
+        open.onsuccess = () => {
+          const request = open.result.transaction('saves', 'readonly').objectStore('saves').getAllKeys();
+          request.onsuccess = () => {
+            open.result.close();
+            resolve(String(request.result[0]));
+          };
+        };
+      }),
+  );
+  expect(await stepKeys(page)).toHaveLength(0);
 
+  // Each step takes a while, so the run is still going when the person resumes the other save.
+  await page.route('**/v1/sessions/step', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    await route.continue();
+  });
   await page.goto('/#/play/playthrough');
   await page.getByRole('button', { name: 'Run the playthrough' }).click();
+  await page.waitForTimeout(600);
   await page.goto('/#/play/saved_games');
   const rows = page.getByRole('row', { name: /steps\)/ });
   await expect(rows).toHaveCount(2);
   await rows.filter({ hasNotText: 'Playthrough' }).getByRole('button', { name: 'Resume' }).click();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(2500);
 
   const after = (await stepKeys(page)) as [string, number][];
-  expect(after.filter(([id]) => id === mine)).toHaveLength(before);
+  expect(after.filter(([id]) => id === mine)).toHaveLength(0);
 });
