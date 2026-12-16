@@ -1,0 +1,2 @@
+### FE_S27_06_record-names-the-save-it-writes A step is recorded into the save it came from, never into whichever save is current (frontend)
+- Fixed: `Saves.record(id, session)` writes only into the save it names and refuses with words when that save is no longer the current one; every caller passes the id it started with. The playthrough disables its Run button while it runs and stops when the page is left, so resuming another save mid-run no longer overwrites it.
