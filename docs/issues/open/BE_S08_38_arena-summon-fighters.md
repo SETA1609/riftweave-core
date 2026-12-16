@@ -1,0 +1,11 @@
+#### BE_S08_38_arena-summon-fighters A summon is a fighter in the arena, with its own initiative (backend)
+- Status: todo
+- Priority: high
+- Needs: BE_S06_08_casting-makes-summon-records, BE_S08_36_arena-fighters-from-actor-and-monster
+- Modified: 2026-12-16
+- Do: Owner request, 2026-12-16 (PO_S06_05): a summon is its own entity, tied to its owner, and not only a ref in the caster's input. The arena today resolves only attack entries and holds the fighters it was given [V 2026-12-16, `docs/backend/sessions.md#the-arena`]. Two steps, in one issue because each is useless alone: (1) a fighter has an `owner` and a `kind`, and `arena start` accepts a record list beside `party` and `foes` (`{ summons: [...] }` on a party member), so a fight can begin with summons already out; (2) the arena resolves a `cast` entry of a spell with a `summon` block by calling `casting`, which adds the `summoned` records as new fighters on the caster's side and removes the `dismissed` ones. A new fighter takes its place in the order by its own initiative and acts from the next round; `encounter` receives the tie rule of `GD_S06_06`. A record's `control` is the owner's (`manual` for the person, `auto` for an agent or a foe) unless set. The arena's entries for a summon are its own action menu from its monster sheet. Death, duration, and the owner falling end a record as the rules say, in the ledger.
+  - **Not here:** other cast entries (damage spells and the rest) stay refused by name, as now.
+- Keys: `arena_combatant.owner/kind`, the `cast` entry for summon spells
+- Files: ~14 (docs/backend/sessions.md, backend/contract/arena.json and common.json, backend/internal/arena/, backend/core/, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/arena.json, docs/decisions/BE_S08_38_arena-summon-fighters.md, changes/BE_S08_38_arena-summon-fighters.md)
+- See: docs/backend/sessions.md#the-arena, docs/decisions/GD_S06_06_summon-entity-rules.md
+- Done when: an arena with one summoner casts a summon, the summon appears with its initiative and takes its turn in the next round; a minion cast adds `count` fighters; a summon at 0 hp or past its duration leaves the order with a ledger line; a cast past the limit removes the oldest; the same seed replays the same fight byte for byte, in Python and Go; the gates pass.
