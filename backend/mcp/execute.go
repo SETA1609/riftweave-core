@@ -57,7 +57,7 @@ func (server *Server) caller() plan.Caller {
 		}
 		server.mu.Lock()
 		defer server.mu.Unlock()
-		output, err := server.call(name, input, arguments)
+		output, err := server.callSafely(name, input, arguments)
 		if err != nil {
 			return nil, refusalWords(output, err)
 		}

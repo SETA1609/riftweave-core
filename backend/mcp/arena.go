@@ -3,6 +3,9 @@ package mcp
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
+
+	"github.com/SETA1609/riftweave-core/backend/core"
 )
 
 // The held arena tools (BE_S08_33, docs/backend/sessions.md#the-arena): each wraps the arena
@@ -210,7 +213,10 @@ func withDefaultControl(combatants, control json.RawMessage) (json.RawMessage, e
 	if err := json.Unmarshal(combatants, &fighters); err != nil {
 		return nil, err
 	}
-	for _, fighter := range fighters {
+	for index, fighter := range fighters {
+		if fighter == nil {
+			return nil, fmt.Errorf("%w: combatant %d is null; each combatant must be an object", core.ErrInput, index)
+		}
 		if _, named := fighter[fieldControl]; !named {
 			fighter[fieldControl] = control
 		}

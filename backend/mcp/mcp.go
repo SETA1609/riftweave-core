@@ -322,7 +322,7 @@ func (server *Server) Handle(line []byte) []byte {
 		if !slices.ContainsFunc(server.listed, func(tool Tool) bool { return tool.Name == params.Name }) {
 			return failure(message.ID, invalidParams, unknownTool(params.Name))
 		}
-		output, err := server.call(params.Name, params.Arguments, arguments)
+		output, err := server.callSafely(params.Name, params.Arguments, arguments)
 		return answer(message.ID, toolResult(output, err))
 	}
 	return failure(message.ID, methodNotFound, fmt.Sprintf("method %q is not served", message.Method))
@@ -340,6 +340,17 @@ func toolResult(output []byte, err error) map[string]any {
 		"structuredContent": structured,
 		"isError":           err != nil,
 	}
+}
+
+// callSafely runs call, and a panic in the tool comes back as the error the call answers with, so
+// one bad call never ends the server (BE_S08_43).
+func (server *Server) callSafely(name string, raw json.RawMessage, arguments map[string]json.RawMessage) (output []byte, err error) {
+	defer func() {
+		if recovered := recover(); recovered != nil {
+			output, err = nil, fmt.Errorf("%s failed: %v", name, recovered)
+		}
+	}()
+	return server.call(name, raw, arguments)
 }
 
 var errNoSession = errors.New("no session is held; call session_start or session_load first")

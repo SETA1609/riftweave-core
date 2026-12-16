@@ -37,7 +37,7 @@ func TestAPanicInAHandlerIsAnErrorResultAndTheServerAnswersTheNextCall(t *testin
 	if _, isError := tool(t, served, "session_save", map[string]any{}); !isError {
 		t.Fatal("session_save with no session held must still answer its own error")
 	}
-	if _, isError := rawTool(t, served, "search", map[string]any{"query": "derived"}); isError {
+	if _, isError := rawTool(t, served, "search", map[string]any{"pattern": "derived"}); isError {
 		t.Fatal("search must still answer after a panic")
 	}
 }
@@ -46,7 +46,7 @@ func TestAPanicOutsideThePlanIsAnErrorResultToo(t *testing.T) {
 	served := panickingServer(t)
 	// session_start is a server tool, not a plan step; a null start must not end the server.
 	tool(t, served, "session_start", map[string]any{"start": nil})
-	if _, isError := rawTool(t, served, "search", map[string]any{"query": "derived"}); isError {
+	if _, isError := rawTool(t, served, "search", map[string]any{"pattern": "derived"}); isError {
 		t.Fatal("search must still answer")
 	}
 }
@@ -75,7 +75,7 @@ func TestArenaStartWithANullCombatantIsRefusedWithWords(t *testing.T) {
 	if !isError {
 		t.Fatalf("a null combatant must be refused, got %v", result)
 	}
-	if _, isError := rawTool(t, served, "search", map[string]any{"query": "arena"}); isError {
+	if _, isError := rawTool(t, served, "search", map[string]any{"pattern": "arena"}); isError {
 		t.Fatal("search must still answer")
 	}
 }
