@@ -28,8 +28,6 @@ func (server *Server) search(raw json.RawMessage) ([]byte, error) {
 	if decoder.More() {
 		return nil, fmt.Errorf("%w: more than one JSON value", core.ErrInput)
 	}
-	// A limit past the registry's maximum is answered at it, so the listed tool can name any count an agent asks for.
-	input.Limit = min(input.Limit, registry.MaximumLimit)
 	var entries = make([]registry.Entry, 0, len(server.tools))
 	for _, tool := range server.tools {
 		entries = append(entries, registry.Entry{Name: tool.Name, Summary: tool.Description, Mutates: registry.Mutating(tool.Name), InputSchema: tool.InputSchema})

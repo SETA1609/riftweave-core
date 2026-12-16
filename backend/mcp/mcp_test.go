@@ -110,7 +110,7 @@ func listedNames(t *testing.T, served *Server) []string {
 // hasFunction is whether `search` finds a function of exactly this name.
 func hasFunction(t *testing.T, served *Server, name string) bool {
 	t.Helper()
-	found, isError := rawTool(t, served, "search", map[string]any{"pattern": name, "limit": 100, "detail": "names"})
+	found, isError := rawTool(t, served, "search", map[string]any{"pattern": name, "limit": 50, "detail": "names"})
 	if isError {
 		t.Fatalf("search %q: %v", name, found)
 	}
