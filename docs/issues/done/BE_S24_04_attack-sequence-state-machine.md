@@ -1,5 +1,6 @@
 #### BE_S24_04_attack-sequence-state-machine The attack sequence as a state machine with a per-action table
-- Status: review
+- Status: done
+- Merged: #673, 2026-12-16
 - Priority: high
 - Needs: BE_S24_03_modifier-applier, BE_S24_13_combat-vocabularies
 - Modified: 2026-12-16
