@@ -2,10 +2,11 @@
 - Status: todo
 - Priority: medium
 - Needs: BE_S08_32_arena-command
-- Modified: 2026-12-13
+- Modified: 2026-12-16
 - Do: found while starting FE_S08_34: `arena start` takes fully built fighters (`menu`, `attacker`, `damage`, `dice`, `defender`; `common.json#/definitions/arena_combatant`), and `docs/backend/sessions.md#the-arena` calls building them from a stored actor or a monster key "a later step". No issue files it. Without it the page, and an agent running a prose playtest (QA_S08_35), would have to work out a fighter's attack numbers and defence by hand, which is a rule. [V 2026-12-13: `docs/backend/sessions.md`, `backend/mcp/arena.go` takes `combatants` as given, BE_S08_33's decision]
   - **The step:** `arena start` also accepts the two sides as who they are: `party`, a list of `{ actor, control?, loadout? }` with a stored actor (and the hands it wields, as `action_menu` asks), and `foes`, a list of `{ monster, count?, control? }` with a monster ref. The command builds each `arena_combatant` from the commands that already answer it: `derived` (hp, ap, initiative, agi, lck), `action_menu`'s input, `attack_sequence`'s attacker and damage for the loadout, `monster_sheet` for a monster, and `combat`'s defender. It adds no number of its own. The shape of `loadout` and how a monster's attack becomes `damage` and `dice` are settled in the spec step. [U]
   - **Ids:** a fighter's id is the character's name, or the monster key with a number when there is more than one (`bandit-1`); initiatives that tie are broken in the spec step, since `encounter` refuses a tie. [U]
+  - **Summons (2026-12-16, PO_S06_05):** a fighter will also carry an `owner` and a `kind` (`summon`, `minion`) once a summon is a record (`DE_S06_07`, `BE_S08_38`); this issue leaves room for them and builds no summon.
   - **Both ways stay:** `combatants` as given still works, so a vector can pin a fighter by hand.
   - **MCP and the page:** `arena_start` takes the same input; the page (FE_S08_34) and the playtests (QA_S08_35) use it. Under S32 (PO_S32_06, 2026-12-14) an "MCP tool" is a function in the registry, found by `search` and run by `execute`; nothing is built per tool.
 - Keys: `party` and `foes` on `arena start`
