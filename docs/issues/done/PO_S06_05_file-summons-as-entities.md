@@ -1,5 +1,6 @@
 #### PO_S06_05_file-summons-as-entities File the summons-as-entities issues
-- Status: review
+- Status: done
+- Merged: #667, 2026-12-16
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
