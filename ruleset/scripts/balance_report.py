@@ -83,6 +83,16 @@ def _worn_set_dr(bands, _weapons, armor, _monsters):
             yield _finding("worn_set_dr", category, total, band, f"best {category} set: " + ", ".join(f"{s} {v}" for s, v in sorted(best.items())))
 
 
+def worn_set_stops_every_hit(bands):
+    """Findings for every tier and category whose worn-set band floor reaches the tier's top expected
+    hit, so a set at its floor stops every hit of that tier (GD_S01_19, review finding R-008).
+
+    A finding's subject is "<tier>/<category>", its value the band floor, its band [0, top hit - 1].
+    The contract only; the implementation is the next commit.
+    """
+    raise NotImplementedError
+
+
 def _damage(monster):
     """The strongest hit: a damaging ability's magnitude, or an attack's dice mean plus its attribute
     modifier plus its growth bonus (docs/modules/monsters.md#attacks-resistances-and-role)."""
