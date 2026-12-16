@@ -1,8 +1,8 @@
 #### BE_S32_10_mcp-two-tools `tools/list` shows `search` and `execute`, and nothing else (backend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor
-- Modified: 2026-12-14
+- Modified: 2026-12-16
 - Do: Owner request, 2026-12-14: an agent that connects sees two tools. The other tools stay as functions behind them.
   - **`tools/list`** returns `search` and `execute` (and no others, with or without `--dev`); `tools/call` on an old tool name is an unknown tool, with the message "use `search` to find it, then `execute`" [A]. This breaks any client that calls a tool by name; the `mcp` docs say so, and `QA_S01_14` and `QA_S08_35` are updated to the new calls.
   - **The tool descriptions teach the loop:** `search`'s says to match the function first and read its schema; `execute`'s says what a plan is and gives one three-step example, so an agent needs nothing else in its context. Each stays under 1 KB [A].
