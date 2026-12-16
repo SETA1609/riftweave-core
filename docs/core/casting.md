@@ -215,6 +215,70 @@ Thrall and Summon Elemental ([composition.md](composition.md)): each overrides `
 `summon.count` (`1d3+1`: two to four), `summon.minion`, `concentration`, and the cost, and keeps its base's group
 and duration. [V 2026-11-16, `casting` vectors in Python and Go]
 
+### The summon record
+
+Owner request, 2026-12-16 (GD_S06_06): a summon is its own entity, tied to its owner, not only a ref
+in the caster's input. This section is the rule; the schema and the code follow (`DE_S06_07`,
+`BE_S06_08`). `caster.summons` and `caster.minions` above are what a caller passes today, and become
+the owner's live records once those issues are done. [A]
+
+**The record.** One per creature, a summon or a minion alike:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | `<owner>-<group key>-<n>`; `n` is a counter per owner and group that the session keeps and never reuses (`Mara-elemental-2`) |
+| `owner` | the id of the fighter, or the session's actor, that cast it |
+| `kind` | `summon` or `minion` |
+| `group` | `core:summon/<key>` |
+| `monster` | the variant the caster picked, `core:monster/<key>` |
+| `level` | the caster's level when cast |
+| `hp`, `conditions`, `modifiers` | what changes in play; the rest of the sheet is computed |
+| `initiative` | from the monster's sheet at `level` (`monster_sheet`) |
+| `turns_left` | rounds left, from the block's `duration` |
+
+The record stores only what changes (`hp`, `conditions`, `modifiers`, `turns_left`); its numbers
+(attributes, skills, maximum HP, AP) are `monster_sheet` of its monster at its `level`, a minion's
+then through the `minion` template ([monsters.md](../modules/monsters.md#minions)), as a stored actor's
+are computed. [A]
+
+**A cast makes records.** A successful summon cast makes one record of kind `summon`. A minion cast
+makes `count` records of kind `minion` (`count_roll` when the count is dice, as above). A failed cast
+makes none and dismisses none. The summon limit counts the owner's live records of kind `summon`;
+minions are outside it, as they are outside the bonded and commanded rules.
+
+**Duration.** `turns_left` is the block's `duration` in seconds divided by the round's length,
+rounded up. A round is **6 seconds** [A: no table in the ruleset gives a round's length; 6 is the
+common tabletop figure and makes the 120 s of Summon Elemental twenty rounds and the 60 s of Summon Familiar ten. The owner may
+change it, in one place]. It falls by 1 at the end of each round.
+
+**Ends.** A live record ends, and is removed, in the first of these cases, each with its reason in
+the result's `dismissed` list `{ id, why }`:
+
+| `why` | When |
+| --- | --- |
+| `dead` | its `hp` reaches 0 |
+| `expired` | `turns_left` reaches 0 |
+| `limit` | a new summon past the owner's limit: the owner's oldest record of kind `summon` goes first (the lowest `n`) |
+| `banished` | `banish_summoned` lands on it ([combat.md](combat.md#weapon-effects)) |
+| `owner_down` | its owner falls (0 HP or dead); all the owner's records end together |
+
+An ended record is gone: there is no corpse and no revival, and a new cast makes a new record.
+
+**Initiative.** A record has its own initiative. A record made in a fight acts from the next round. A
+tie puts a record right after its owner (a record ties after the fighter that cast it, before any
+other fighter), and the owner's records in the order of their group key, then their counter `n`; the
+fighters keep `encounter`'s own tie rule (AGI, then LCK, then the roll). So `encounter` never sees a
+tie among records. Each minion has its own roll, not one for the group: a group's order
+then needs no special rule, and a shared roll can be added later without changing a record. [A]
+
+**Who reads the records.** `command_summons` and the bonded rules read the owner's live records by id.
+`while_summoning` is true when the owner has a live record of kind `summon`; `bonded_element_damage`
+reads the templates of those records ([commanding.md](commanding.md)).
+
+Worked cases: `ruleset/tests/fixtures/summon_records.json` (a cast, a dismissal at the limit, a minion
+cast, a death, a duration end, the owner falling), recomputed by `scripts/test_summon_records.py`.
+[V 2026-12-16, the test]
+
 ## The bonded summoner
 
 Before the check, a cast resolves every modifier with `duration: while_summoning` against

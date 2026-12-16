@@ -1,5 +1,5 @@
 #### GD_S06_06_summon-entity-rules A summon is a record with an owner, and a minion is the same record (rules)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16
