@@ -1,0 +1,16 @@
+#### FE_S01_22_perk-review-in-the-compendium The compendium shows and tries a perk, so the veto can be judged in the app (frontend)
+- Status: todo
+- Priority: medium
+- Needs: BE_S01_21_perk-columns-in-the-catalog
+- Modified: 2026-12-16
+- Do: Owner request, 2026-12-16: the perk veto (`GD_S01_03_perk-throughput-veto`) depends on the web app being able to present and test the perks, and it cannot yet. The owner's check is by hand, in the compendium: a list of every perk is the debugging tool for the veto.
+  - **What it does today** [V 2026-12-16, `compendium.md`, `catalog.go`]: the perks are one tab of `/play/compendium`, a `rw-data-table` of label, type, category, prerequisites, and ranks, with a row's entry in words and a prerequisite that links to its perk. It shows no level, no effect on the numbers, and no count of who took it, and it cannot try a perk.
+  - **Present:** the perk tab shows the level and the `changes` column (BE_S01_21), and filters by type, category, level range, and one changed target (hp, ap, damage, a maneuver), so "every perk that touches AP" is one filter. A row that shares a target with another perk at the same level band is not marked: judging overlap is the owner's, the page only lists.
+  - **Tallies:** a playtest report (`docs/playtests/report.json`, `perks_taken`) dropped on the tab adds a **Taken** column and sorts by it, so a perk no run took is one click. The file is read in the page and kept nowhere; no playtest data ships in the app [A].
+  - **Try:** a perk's entry gets a **Try** panel: pick a rank (1 to the perk's `ranks`) and the page asks `progression list_perks` for the modifiers that rank emits, each in words with its number; pick a character (the current one, or a build) and it asks `progression options` for what that character still lacks to take it, in the core's words [U: whether `list_perks` needs a character; if it does, Try offers a build at the perk's level].
+  - **Rename check:** the table shows each perk's `key` beside its label (a toggle), so a key that does not say what the perk does is seen at once.
+  - Turns only, no stamina, no rule in the page: every number comes from a response. Works offline over the WebAssembly core. Its words are in the `compendium` locale area in en, de, and es.
+- Keys: the perk tab's columns, filters, Taken column, key toggle, and Try panel
+- Files: ~12 (frontend/src/app/compendium/compendium.ts, .html, .css, .md, .spec.ts, a perk-try component beside it with its .md and spec, the compendium locales, frontend/e2e/compendium.spec.ts, docs/backend/frontend.md, docs/decisions/FE_S01_22_perk-review-in-the-compendium.md, changes/FE_S01_22_perk-review-in-the-compendium.md)
+- See: frontend/src/app/compendium/compendium.md, docs/issues/open/GD_S01_03_perk-throughput-veto.md, docs/issues/open/BE_S01_21_perk-columns-in-the-catalog.md, docs/playtests/report.json
+- Done when: the Playwright spec is written first and, offline, filters perks to one changed target and a level range, drops a report and sorts by Taken, shows the key beside the label, and opens Try on a ranked perk to read its modifiers at rank 2; the Vitest specs and the build pass.
