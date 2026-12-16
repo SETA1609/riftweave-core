@@ -192,6 +192,8 @@ that number: every reader computes it (DE_S02_05). A spell's `level`
 
 ### Summon groups
 
+A summon is a record with an owner and a kind, and a minion is the same record ([casting.md](../core/casting.md#the-summon-record)).
+
 A caster has one summon at a time unless a perk says otherwise: **Retinue** (level 14) allows two,
 and **Host** (level 28, needs Retinue) three, each an `add 1` on `summon_limit`. A new summon past
 the limit dismisses the oldest ([casting.md](../core/casting.md#summons)). [A]
