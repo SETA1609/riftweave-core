@@ -15,6 +15,7 @@ _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
 import validate  # noqa: E402  (base + override resolution)
+import collection  # noqa: E402
 
 
 def ref():
@@ -33,7 +34,7 @@ PROTECTED_NAMES = (
 
 
 def raw_monsters():
-    return json.loads((DATA / "monsters" / "core.json").read_text())["monsters"]
+    return collection.monster_rows(DATA)
 
 
 def monsters():

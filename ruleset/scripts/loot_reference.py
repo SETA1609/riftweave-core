@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import collection  # noqa: E402  (the monsters' rows, across the directory)
 import validate  # noqa: E402  (base + override resolution)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -161,7 +162,7 @@ def entry_for(table, roll, shift=0):
 def monster_level(ref):
     """A core monster's level: its overrides', its row's, or its base monster's or type's."""
     key = ref.rsplit("/", 1)[-1]
-    row = next(m for m in load_data("monsters/core.json")["monsters"] if m["key"] == key)
+    row = next(m for m in collection.monster_rows(DATA_DIR) if m["key"] == key)
     if "level" in row.get("overrides", {}):
         return row["overrides"]["level"]
     if "level" in row:
@@ -193,7 +194,7 @@ def resolved_drops(loot):
     """Every monster's loot from the bestiary, with a `drops` row replacing it and each
     table row's rolls filled from rolls_by_level (docs/core/loot.md#drops)."""
     errors = []
-    data = {"monsters": load_data("monsters/core.json")["monsters"]}
+    data = {"monsters": collection.monster_rows(DATA_DIR)}
     validate._resolve_monster_bases(data, errors)
     if errors:
         raise ValueError(errors)

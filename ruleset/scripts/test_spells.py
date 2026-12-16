@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from casting_reference import spell_cost  # noqa: E402
 import validate  # noqa: E402  (base + override resolution)
+import collection  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 COLORS = ("red", "orange", "yellow", "green", "blue", "indigo", "violet", "white", "black")
@@ -98,7 +99,7 @@ class TestSpells(unittest.TestCase):
                 self.assertEqual({"damage", "utility", "defensive"} - by_color[color], GAPS.get(color, set()))
 
     def test_every_summon_names_a_group_of_existing_monsters(self):
-        monsters = {m["key"] for m in json.loads((DATA / "monsters" / "core.json").read_text())["monsters"]}
+        monsters = {m["key"] for m in collection.monster_rows(DATA)}
         groups = {g["key"]: g for g in json.loads((DATA / "summons" / "core.json").read_text())["summons"]}
         blocks = [s["summon"] for s in spells() if "summon" in s]
         self.assertTrue(blocks)
@@ -129,7 +130,7 @@ class TestSpells(unittest.TestCase):
     def test_a_summon_appears_at_its_casters_level(self):
         import monster_reference
 
-        raw = json.loads((DATA / "monsters" / "core.json").read_text())["monsters"]
+        raw = collection.monster_rows(DATA)
         groups = json.loads((DATA / "summons" / "core.json").read_text())["summons"]
         variants = sorted({v.removeprefix("core:monster/") for g in groups for v in g["variants"]})
         caster_level = 20

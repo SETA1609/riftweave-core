@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from loot_reference import (  # noqa: E402
+    DATA_DIR,
     budget_cp,
     entry_value_cp,
     expected_value_cp,
@@ -17,6 +18,7 @@ from loot_reference import (  # noqa: E402
     resolved_drops,
 )
 import validate  # noqa: E402
+import collection  # noqa: E402
 
 
 class TestLootData(unittest.TestCase):
@@ -44,7 +46,7 @@ class TestLootData(unittest.TestCase):
     def test_every_core_monster_has_loot_and_core_ships_no_drops_rows(self):
         self.assertFalse(self.loot.get("drops"))
         drops = resolved_drops(self.loot)
-        self.assertEqual(len(drops), len(load_data("monsters/core.json")["monsters"]))
+        self.assertEqual(len(drops), len(collection.monster_rows(DATA_DIR)))
         for drop in drops:
             with self.subTest(monster=drop["monster"]):
                 self.assertTrue(drop["loot"])
