@@ -181,11 +181,10 @@ the builder makes from one entry are identical, so it gives them `rolls` that pu
 first (`bandit-1` before `bandit-2`) and uses no random roll. Two different fighters that tie on all
 three are refused with `encounter`'s words. [A]
 
-**Refusals,** each in words that name the thing: `unknown monster "x"`; `actor "Mara" has no skill
-"blades" the weapon "longsword" needs` is not a refusal (an unwritten skill reads its start), but an
-actor the menu cannot read (an attribute that is not a number) is refused with `action_menu`'s words;
-a weapon ref that is not a weapon, `"x" is not a weapon`; a `count` below 1; and two party fighters
-with the same name, `two fighters are named "Mara"`.
+**Refusals,** each in words that name the thing: `unknown monster "x"`; `"x" is not a weapon`; an
+actor the menu cannot read (an attribute that is not a number), with `action_menu`'s words; a `count`
+below 1; and two party fighters with the same name, `two fighters are named "Mara"`. A skill the
+actor has not written is not a refusal: it reads its start, as `progression` does.
 
 **Worked fighters.** `ruleset/tests/fixtures/arena_fighters.json` holds two: a level 1 actor with
 STR 6 and Blades 40 and a longsword (59 HP, AP 3, initiative 5, Blades 40, Evasion 15 from AGI 5,
