@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"slices"
 	"strings"
 	"testing"
 
@@ -52,8 +51,9 @@ func call(t *testing.T, served *Server, method string, params any) map[string]an
 	return response
 }
 
-// tool calls a tool and returns its structured result and whether it is an error.
-func tool(t *testing.T, served *Server, name string, arguments any) (any, bool) {
+// rawTool calls one listed tool with tools/call and returns its structured result and whether it is
+// an error.
+func rawTool(t *testing.T, served *Server, name string, arguments any) (any, bool) {
 	t.Helper()
 	response := call(t, served, "tools/call", map[string]any{"name": name, "arguments": arguments})
 	result, ok := response["result"].(map[string]any)
@@ -72,13 +72,54 @@ func tool(t *testing.T, served *Server, name string, arguments any) (any, bool) 
 	return text, isError
 }
 
-func toolNames(t *testing.T, served *Server) []string {
+// tool runs one function the way an agent does (BE_S32_10): a one-step plan through `execute`.
+// It returns the step's result and false, or, when the step failed or the plan was refused,
+// {"error": words} and true. `search` and `execute` themselves are called directly.
+func tool(t *testing.T, served *Server, name string, arguments any) (any, bool) {
+	t.Helper()
+	if name == "search" || name == "execute" {
+		return rawTool(t, served, name, arguments)
+	}
+	if arguments == nil {
+		arguments = map[string]any{}
+	}
+	out, refused := rawTool(t, served, "execute", map[string]any{
+		"steps":  []any{map[string]any{"id": "only", "call": name, "input": arguments}},
+		"return": []string{"only"},
+	})
+	if refused {
+		return out, true
+	}
+	step := out.(map[string]any)["steps"].(map[string]any)["only"].(map[string]any)
+	if step["status"] == "done" {
+		return step["result"], false
+	}
+	return map[string]any{"error": step["error"]}, true
+}
+
+// listedNames is the names tools/list shows.
+func listedNames(t *testing.T, served *Server) []string {
 	t.Helper()
 	var names []string
 	for _, entry := range call(t, served, "tools/list", map[string]any{})["result"].(map[string]any)["tools"].([]any) {
 		names = append(names, entry.(map[string]any)["name"].(string))
 	}
 	return names
+}
+
+// hasFunction is whether `search` finds a function of exactly this name.
+func hasFunction(t *testing.T, served *Server, name string) bool {
+	t.Helper()
+	found, isError := rawTool(t, served, "search", map[string]any{"pattern": name, "limit": 50, "detail": "names"})
+	if isError {
+		t.Fatalf("search %q: %v", name, found)
+	}
+	for _, match := range found.(map[string]any)["matches"].([]any) {
+		if match.(map[string]any)["name"] == name {
+			return true
+		}
+	}
+	return false
 }
 
 func TestInitializeAndPing(t *testing.T) {
@@ -121,13 +162,12 @@ func TestJSONRPCErrors(t *testing.T) {
 
 func TestEveryContractCommandIsAToolWithAStandaloneSchema(t *testing.T) {
 	served, _ := server(t, false)
-	names := toolNames(t, served)
 	for _, command := range core.Commands() {
 		if command == "dev" {
 			continue
 		}
-		if !slices.Contains(names, command) {
-			t.Errorf("no tool for %s", command)
+		if !hasFunction(t, served, command) && command != "execute" && command != "search" {
+			t.Errorf("no function for %s", command)
 		}
 	}
 	for _, entry := range call(t, served, "tools/list", map[string]any{})["result"].(map[string]any)["tools"].([]any) {
@@ -199,13 +239,21 @@ func TestEveryVectorThroughTools(t *testing.T) {
 			got, isError := tool(t, served, function, input)
 			var wanted any
 			_ = json.Unmarshal(want, &wanted)
-			if !reflect.DeepEqual(got, wanted) || isError != (coreErr != nil) {
+			if coreErr != nil {
+				// A refusal comes through `execute` as a failed step holding the refusal's words.
+				if _, words := got.(map[string]any)["error"].(string); !isError || !words {
+					t.Errorf("%s %v: core refuses with %s, execute gave %v (error %v)", stem, vector["name"], want, got, isError)
+				}
+				count++
+				continue
+			}
+			if !reflect.DeepEqual(got, wanted) || isError {
 				t.Errorf("%s %v: tool %v (error %v), core %s", stem, vector["name"], got, isError, want)
 			}
 			count++
 		}
 	}
-	t.Logf("%d vectors through tools/call", count)
+	t.Logf("%d vectors through execute", count)
 }
 
 func storedActor(t *testing.T) map[string]any {
@@ -280,19 +328,17 @@ func TestASessionPersistsAcrossCallsAndSavesAsTheSessionCommandDoes(t *testing.T
 
 func TestDevToolsOnlyWithDev(t *testing.T) {
 	plain, _ := server(t, false)
-	names := toolNames(t, plain)
 	for _, name := range []string{"dev", "session_dev"} {
-		if slices.Contains(names, name) {
+		if hasFunction(t, plain, name) {
 			t.Errorf("%s is listed without --dev", name)
 		}
 	}
-	if response := call(t, plain, "tools/call", map[string]any{"name": "session_dev", "arguments": map[string]any{}}); response["error"] == nil {
-		t.Error("calling session_dev without --dev is an unknown tool")
+	if _, isError := tool(t, plain, "session_dev", map[string]any{}); !isError {
+		t.Error("calling session_dev without --dev is refused: it is not a function")
 	}
 	dev, _ := server(t, true)
-	names = toolNames(t, dev)
 	for _, name := range []string{"dev", "session_dev"} {
-		if !slices.Contains(names, name) {
+		if !hasFunction(t, dev, name) {
 			t.Errorf("%s is not listed with --dev", name)
 		}
 	}
@@ -327,7 +373,7 @@ func (fake fakeProfiles) Actor() (json.RawMessage, error) { return fake.actor, n
 func TestTheProfileToolsOnlyWithAProfileStore(t *testing.T) {
 	plain, _ := server(t, false)
 	for _, name := range ProfileTools {
-		if slices.Contains(toolNames(t, plain), name) {
+		if hasFunction(t, plain, name) {
 			t.Errorf("%s is listed with no profile store", name)
 		}
 	}
@@ -335,7 +381,7 @@ func TestTheProfileToolsOnlyWithAProfileStore(t *testing.T) {
 	actor, _ := json.Marshal(storedActor(t))
 	served.UseProfiles(fakeProfiles{actor: actor})
 	for _, name := range ProfileTools {
-		if !slices.Contains(toolNames(t, served), name) {
+		if !hasFunction(t, served, name) {
 			t.Errorf("%s is not listed with a profile store", name)
 		}
 	}
@@ -417,7 +463,7 @@ func TestTheActionMenuWalksATurn(t *testing.T) {
 func TestTheMonsterToolsBuildSaveAndListACustomMonster(t *testing.T) {
 	plain, _ := server(t, false)
 	for _, name := range MonsterTools {
-		if slices.Contains(toolNames(t, plain), name) {
+		if hasFunction(t, plain, name) {
 			t.Errorf("%s is listed with no monster list", name)
 		}
 	}
