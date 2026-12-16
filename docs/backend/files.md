@@ -179,7 +179,10 @@ notes, so a file passes from a player's browser to a GM's CLI and back: the expo
 character is its file byte for byte (`character-synced.riftweave.json` round-trips), named as the
 CLI names it (`mira-vell-5f0c7a52.riftweave.json`). The data is checked by the core
 (`stored_actor`) and a module this browser does not load stops the import, as on the Import page.
-[V 2026-11-21, `characters.spec.ts`]
+Before either, the `character` block and the `modules` entries are checked in the CLI's own words
+(`CheckCharacter`: a lowercase UUID id, a name, a whole revision of at least 1, `changed_by`, an RFC
+3339 `changed_at`, and a portrait's type, base64, and 256 KiB), so a bad file is refused with the
+field named and nothing is written (FE_S07_10). [V 2026-11-21, `characters.spec.ts`]
 
 The list is read from summaries, not actors (FE_S27_04, [characters.md](../../frontend/src/app/characters.md)):
 database `riftweave-characters` version 2 adds `character_summaries` (id, name, lowercased name,

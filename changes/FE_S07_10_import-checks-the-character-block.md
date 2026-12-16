@@ -1,0 +1,2 @@
+### FE_S07_10_import-checks-the-character-block Importing a character file checks its sync block before anything is stored (frontend)
+- Fixed: importing a character file whose sync block is wrong (no id, a text revision, an oversized or mistyped portrait, a bad module entry) is refused with the field named, in the CLI's words, before anything is stored; the page no longer says storage is unavailable.
