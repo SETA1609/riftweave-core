@@ -2441,6 +2441,12 @@ def check_stances(stances, features):
 RANK_LEVEL_STEPS = (3, 6)
 
 
+def check_template_only_perks(features, templates):
+    """GD_S20_16 (contract only): the problems with `template_only` rows, as a list of words.
+    A flagged feature must be a perk, and some template must grant it."""
+    raise NotImplementedError("GD_S20_16")
+
+
 def check_rank_levels(features):
     """Tiered perks (GD_S05_03): rank_levels has one gate per rank, the first at the
     prerequisite level (1 without one), each next 3 to 6 levels later; rank_values has one value
