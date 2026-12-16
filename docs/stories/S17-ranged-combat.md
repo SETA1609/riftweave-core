@@ -19,10 +19,10 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S17_07_bow-perk-ladders` | GD | Bow perk ladders: the longbow and the shortbow | — | GD_S17_05_ranged-full-attack, GD_S17_06_ranged-maneuvers |
 | `GD_S17_08_firearm-perk-ladders` | GD | Firearm perk ladders: pistols, long guns, and the blunderbuss | — | GD_S17_04_elemental-bolts-and-bullets, GD_S17_07_bow-perk-ladders |
 | `GD_S17_09_crossbow-thrown-perk-ladders` | GD | Crossbow and thrown-weapon perk ladders | — | GD_S17_08_firearm-perk-ladders |
-| `GD_S17_10_ammo-scavenging-perks` | GD | Ammunition scavenging perks: more ammunition from the field and from loot | — | GD_S17_09_crossbow-thrown-perk-ladders |
-| `GD_S17_11_bound-ranged-weapons-ammo` | GD | Bound crossbow, pistol, and rifle, and the Bound Ammunition spell | — | GD_S06_01_bound-weapon-materials, GD_S17_04_elemental-bolts-and-bullets, GD_S17_10_ammo-scavenging-perks |
+| `GD_S17_10_ammo-scavenging-perks` | GD | Ammunition scavenging perks: more ammunition from the field and from loot | — | GD_S17_09_crossbow-thrown-perk-ladders, DE_S04_01_base-perk-schema |
+| `GD_S17_11_bound-ranged-weapons-ammo` | GD | Bound crossbow, pistol, and rifle, and the Bound Ammunition spell | — | GD_S06_01_bound-weapon-materials, GD_S17_04_elemental-bolts-and-bullets, GD_S17_10_ammo-scavenging-perks, DE_S04_01_base-perk-schema |
 | `GD_S17_12_ranged-builds-new-ladders` | GD | The ranged builds take the ranged ladders, and the skirmisher and the thrower | — | M5-61, GD_S17_13_ranger-switch-mixed-ladders |
-| `GD_S17_13_ranger-switch-mixed-ladders` | GD | Ranger ladders: switching between bow and blade, and the mixed hand | — | GD_S17_11_bound-ranged-weapons-ammo |
+| `GD_S17_13_ranger-switch-mixed-ladders` | GD | Ranger ladders: switching between bow and blade, and the mixed hand | — | GD_S17_11_bound-ranged-weapons-ammo, DE_S04_01_base-perk-schema |
 | `GD_S17_14_weapon-families-for-perks` | GD | Weapon families: a perk names a pistol or a long gun once | — | GD_S17_07_bow-perk-ladders, GD_S17_08_firearm-perk-ladders |
 | `GD_S17_15_ammunition-holds-damage-type` | GD | Ammunition holds the damage type of a ranged shot | — | GD_S17_04_elemental-bolts-and-bullets, GD_S17_09_crossbow-thrown-perk-ladders |
 | `PO_S17_02_file-weapon-family-issues` | PO | File the weapon family, ammunition type, and damage-type triangle issues | — | — |

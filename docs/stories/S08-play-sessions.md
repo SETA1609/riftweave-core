@@ -44,7 +44,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S08_32_arena-command` | BE | An arena: one character against a monster, turn by turn, with every round's AP accounted for (backend) | — | BE_S08_15_action-menu-command-cli |
 | `BE_S08_33_arena-mcp-tools` | BE | Fight in the arena from MCP: held arena tools and the AP audit (backend) | — | BE_S08_32_arena-command |
 | `FE_S08_34_arena-page` | FE | Fight in the arena, turn by turn, in the app (frontend) | — | BE_S08_32_arena-command, FE_S08_16_action-menu-page, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors |
-| `QA_S08_35_arena-prose-playtests` | QA | Arena playtests written in prose, run by an agent that checks every round's AP | — | BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors |
+| `QA_S08_35_arena-prose-playtests` | QA | Arena playtests written in prose, run by an agent that checks every round's AP | — | BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors, QA_S01_07_driver-plays-the-rules |
 | `BE_S08_36_arena-fighters-from-actor-and-monster` | BE | The arena builds its fighters from a stored actor and a monster key (backend) | — | BE_S08_32_arena-command, GD_S08_41_arena-fighter-build-rules |
 | `PO_S08_37_file-arena-fighter-builder` | PO | File the arena's missing step: fighters from an actor and a monster | — | — |
 | `BE_S08_38_arena-summon-fighters` | BE | A summon is a fighter in the arena, with its own initiative (backend) | — | BE_S06_08_casting-makes-summon-records, BE_S08_36_arena-fighters-from-actor-and-monster |

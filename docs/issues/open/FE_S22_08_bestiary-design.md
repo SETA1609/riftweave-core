@@ -1,14 +1,15 @@
 #### FE_S22_08_bestiary-design The bestiary and its stat block in the design guide's layout
 - Status: todo
 - Priority: low
-- Needs: FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters
-- Modified: 2026-12-11
+- Needs: FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S20_04_custom-monster-editor-page
+- Modified: 2026-12-16
 - Do: Restyle the bestiary of FE_S08_06 as in the bestiary mockups of 2026-12-10, with no change to what the GM reveals to players. The older side-by-side mockup is gone (PO_S22_14):
   - **The roster, a table** (`bestiary-directory-desktop.html` and `-mobile.html`): name, level, creature type, HP, the monster's role, and an action; a search, role and phase filters, and a **Create monster** button to the monster creator (FE_S20_04). At 375px the table becomes one row per monster, as the mobile mockup lays it out.
   - **A row opens the stat block in a modal** at every width (`monster-overview-desktop.html` and `-mobile.html`; owner, 2026-12-11): a native `<dialog>` opened with `showModal()`, so focus stays inside, Escape closes it, and focus returns to the row. It shows the name and tags, HP as `rw-resource-meter`, AP, the attributes with their d100 targets, the phase affinities as `rw-phase-badge`, then the attacks (each with its AP cost, damage, and target, and a roll through `rw-roll-target`), reactions, and traits; and the buttons **Export JSON**, **Add to encounter** (the encounter tracker), and **Open the monster page** (FE_S08_21; hidden until that page exists). The body can reuse `rw-entity-card`'s (FE_S08_20).
   - **Module blocks:** the phase filter and the phase affinities show only with `wuxing` enabled (`*rwIfModule`, docs/design/README.md#module-blocks).
   - **What is revealed:** a field the GM has not revealed stays hidden on a player's screen, in the table and in the modal, as FE_S08_06 decides; the modal shows only what the bestiary's `view` returns.
   - **The core's words:** the mockups' VIT, Guard, Threat Rating, Rift Save, and the tiers Minion, Elite, and Apex Boss are invented; the page shows the core's (HP, level, the monster's role, its saves). The web app shows no stamina (FE_S25_12).
+  - **Blocker added 2026-12-16 (PO_S00_14):** `FE_S20_04`: the bestiary's Create monster button opens the monster creator, which must exist.
 - Keys: the stat block modal; locale keys for the new labels in en, de, and es
 - Files: ~12 (frontend/src/app/bestiary/*.ts, .html, .css, .md, the stat block modal's .ts, .html, .css, .md, frontend/src/locales/en.json, de.json, es.json, frontend/e2e/bestiary.spec.ts)
 - See: docs/design/mockups/bestiary-directory-desktop.html, docs/design/mockups/bestiary-directory-mobile.html, docs/design/mockups/monster-overview-desktop.html, docs/design/mockups/monster-overview-mobile.html, docs/design/README.md

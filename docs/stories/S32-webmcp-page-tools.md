@@ -22,6 +22,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S32_08_execute-plan-spec` | BE | The plan format: steps, nested steps, and a DAG (spec and schema) | — | BE_S32_07_function-registry-and-search |
 | `BE_S32_09_plan-executor` | BE | `execute` runs a plan: waves in parallel, results in plan order (backend) | — | BE_S32_08_execute-plan-spec |
 | `BE_S32_10_mcp-two-tools` | BE | `tools/list` shows `search` and `execute`, and nothing else (backend) | — | BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor |
-| `QA_S32_11_agent-with-two-tools` | QA | An agent plays with only `search` and `execute` | — | BE_S32_10_mcp-two-tools |
+| `QA_S32_11_agent-with-two-tools` | QA | An agent plays with only `search` and `execute` | — | BE_S32_10_mcp-two-tools, QA_S08_35_arena-prose-playtests, QA_S01_14_level-one-agent-human-pass |
 
 **Done when:** every issue above is done; an agent connected to the MCP server sees two tools and plays a fight with them; in a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; a browser without WebMCP shows no difference; no rule lives in the adapter; the e2e spec passes over both transports.
