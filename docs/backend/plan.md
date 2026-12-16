@@ -61,7 +61,7 @@ A step whose `input` holds a `$ref` is checked as an object only; its input is c
 
 ## The result
 
-Written here, built in `BE_S32_09`, in plan order and never in the order steps finished:
+Built in `BE_S32_09`, in plan order and never in the order steps finished:
 
 ```json
 { "steps": { "id": { "status": "done" | "failed" | "skipped", "result": {}, "error": "words" } },
@@ -105,6 +105,17 @@ Waves: `[["wolf", "skeleton"]]`.
 ```
 
 Waves: `[["begin", "sheet"], ["strike"]]`.
+
+## Running a plan
+
+`execute` (`backend/contract/execute.json`, `internal/plan/run.go`) validates the plan with the checks above, then runs it wave by wave. It adds no rule: it calls the functions the table gives it.
+
+- **A wave** starts together on at most 8 goroutines; the next wave starts when every step of it is done. More than 8 steps in a wave run 8 at a time, in plan order.
+- **A `$ref`** is replaced before the call by the value at its path in the finished step's result. A path segment is an object key or, in an array, an index (`items.1.n`). A path that finds nothing fails the step with the whole ref in its error, and the function is not called.
+- **A failed step** is `failed` with the function's words. A step that needs it, by `needs`, a group, a sequence, or a `$ref`, is `skipped` with `needs "a", which failed` (or `which was skipped`, when the one it needs was skipped). `on_error: "stop"` skips every step not yet started with `stopped: a step failed earlier, and on_error is stop`. A step already running finishes. A step that is not done has no entry in `returned`.
+- **Limits.** The whole plan has 30 seconds: a step still running when it ends is `failed` with `plan time limit of 30s reached`, and what needs it is skipped. All results together may hold 1 MiB: results are counted in plan order after each wave, and the step that passes it is `failed` with `result is past the plan size limit of 1048576 bytes`, with no result. [A]
+- **The same bytes.** `steps` and `returned` are written in plan order, `returned` in the order `return` names them; the steps hold no clock or random value, so two runs of one plan on one input are byte for byte equal.
+- **The table.** The core's `execute` calls the core's commands, `execute` itself left out. An adapter that holds state (the MCP server's session, arena, profile, and monster functions) passes its own table and caller to `plan.Run`; `BE_S32_10` wires that, with the held session's log (a session step a plan runs is written to the log as its own call). [A]
 
 ## Fixtures
 
