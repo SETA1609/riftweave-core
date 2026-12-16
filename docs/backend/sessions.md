@@ -229,7 +229,7 @@ under the current ones; `matches` says whether the result is the same character.
 
 ## What a step reads and writes
 
-A field the step names wins; the session fills only what is missing. [A]
+A field the step names wins; the session fills only what is missing. [A] A step with no input, or `"input": null`, runs as `{}`; an input that is not a JSON object is refused as bad input, naming the command. [V 2026-12-16, `go test ./core`]
 
 | Command | Filled from the actor | Written back |
 | --- | --- | --- |
