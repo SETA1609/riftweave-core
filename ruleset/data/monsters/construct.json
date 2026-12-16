@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "stone_golem",
+      "base": "core:creature_type/construct",
+      "overrides": {
+        "label": "Stone Golem",
+        "description": "A lumbering construct hewn from bedrock, slow but nearly unstoppable. Its fists shatter bone and leave victims stunned.",
+        "loot": [{ "table": "hoard_minor", "material": "core:material/steel", "rolls": 2 }],
+        "attributes": { "end": 6 },
+        "effects": [
+          { "effect": "core:effect/paralyze", "magnitude": 3, "target": "touch" },
+          { "effect": "core:effect/damage_stamina", "magnitude": 6, "target": "touch" },
+          { "effect": "core:effect/stun", "magnitude": 2, "duration": 4, "target": "touch" }
+        ],
+        "tags": ["construct", "elemental"],
+        "core_drop": { "base_chance": 0.08, "min_grade": "lesser", "max_grade": "common" },
+        "role": "boss",
+        "attacks": [{ "key": "slam", "weapon": "core:natural_weapon/slam", "phase": "earth" }],
+        "resist": { "slashing": 3, "piercing": 3, "poison": 20 }
+      }
+    },
+    {
+      "key": "bronze_guardian",
+      "base": "core:monster/stone_golem",
+      "overrides": {
+        "level": 10,
+        "loot": [{ "table": "hoard_major" }],
+        "label": "Bronze Guardian",
+        "description": "A temple statue that walks when its doors are forced.",
+        "phase": "metal",
+        "tags": ["construct"],
+        "attacks": [
+          {
+            "key": "bronze_fist",
+            "label": "Bronze Fist",
+            "weapon": "core:natural_weapon/slam",
+            "phase": "metal"
+          }
+        ],
+        "resist": { "$replace": { "poison": 30, "psychic": 30 } },
+        "role": "standard"
+      }
+    },
+    {
+      "key": "iron_colossus",
+      "base": "core:monster/stone_golem",
+      "overrides": {
+        "level": 20,
+        "attributes": { "end": 12, "str": 15 },
+        "loot": [{ "table": "hoard_major", "material": "core:material/steel", "rolls": 2 }],
+        "label": "Iron Colossus",
+        "description": "A war engine of riveted iron, built to break walls.",
+        "phase": "metal",
+        "size": "huge",
+        "tags": ["construct"],
+        "attacks": [
+          { "key": "crushing_fist", "label": "Crushing Fist", "weapon": "core:natural_weapon/slam" }
+        ],
+        "resist": { "$replace": { "slashing": 6, "piercing": 6, "psychic": 40 } }
+      }
+    },
+    {
+      "key": "iron_sentinel",
+      "base": "core:creature_type/construct",
+      "overrides": {
+        "label": "Iron Sentinel",
+        "description": "An animated suit of war-plate that guards forgotten vaults, striking with crushing force that staggers its foes.",
+        "phase": "metal",
+        "level": 7,
+        "loot": [{ "table": "hoard_major", "rolls": 2 }],
+        "attributes": { "str": 9, "agi": 4 },
+        "effects": [
+          { "effect": "core:effect/damage_force", "magnitude": 11, "target": "touch" },
+          {
+            "effect": "core:effect/fortify_attribute",
+            "parameter": "end",
+            "magnitude": 2,
+            "duration": 20,
+            "target": "self",
+            "duration_type": "temporal"
+          },
+          { "effect": "core:effect/stagger", "magnitude": 1, "duration": 3, "target": "touch" }
+        ],
+        "core_drop": { "base_chance": 0.1, "min_grade": "common", "max_grade": "major" },
+        "attacks": [{ "key": "halberd", "weapon": "core:weapon/halberd", "phase": "metal" }],
+        "resist": { "slashing": 4, "piercing": 4 }
+      }
+    }
+  ]
+}
