@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wuxing_reference import load_wuxing, run_wuxing  # noqa: E402
 import monster_reference  # noqa: E402
 import validate  # noqa: E402
+import collection  # noqa: E402
 
 RULESET = Path(__file__).resolve().parent.parent
 MODULE_VECTORS = RULESET / "modules" / "wuxing" / "tests" / "vectors.json"
@@ -61,7 +62,7 @@ class TestModuleVectors(unittest.TestCase):
 
 class TestBestiaryPhases(unittest.TestCase):
     def test_every_phase_defends_and_attacks(self):
-        data = {"monsters": json.loads((RULESET / "data" / "monsters" / "core.json").read_text())["monsters"]}
+        data = {"monsters": collection.monster_rows(RULESET / "data")}
         validate._resolve_monster_bases(data, [])
         rows = data["monsters"]
         defending = {row["phase"] for row in rows}

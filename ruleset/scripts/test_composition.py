@@ -11,6 +11,7 @@ _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
 import validate  # noqa: E402
+import collection  # noqa: E402
 
 DATA = _SCRIPTS.parent / "data"
 EQUIPMENT = DATA / "equipment"
@@ -104,7 +105,7 @@ class TestAnOverrideListsOnlyWhatDiffers(unittest.TestCase):
 
     def test_the_real_data_has_no_copies(self):
         errors = []
-        data = {"monsters": json.loads((DATA / "monsters" / "core.json").read_text())["monsters"]}
+        data = {"monsters": collection.monster_rows(DATA)}
         validate._resolve_monster_bases(data, errors)
         for name in ITEM_FILES:
             validate._resolve_equipment_bases(json.loads((EQUIPMENT / name).read_text()), errors, EQUIPMENT / name)

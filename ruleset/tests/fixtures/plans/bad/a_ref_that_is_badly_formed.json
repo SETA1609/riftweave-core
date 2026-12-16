@@ -1,0 +1,23 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "a",
+        "call": "creation",
+        "input": {
+          "operation": "rules"
+        }
+      },
+      {
+        "id": "x",
+        "call": "derived",
+        "input": {
+          "actor": {
+            "$ref": "a.actor"
+          }
+        }
+      }
+    ]
+  },
+  "error": "step \"x\": $ref \"a.actor\" is not <id>.result[.path]"
+}

@@ -1,0 +1,59 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "s1",
+        "call": "session_start",
+        "input": {
+          "start": {}
+        }
+      },
+      {
+        "id": "p1",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s2",
+        "call": "arena_start",
+        "input": {
+          "seed": 1,
+          "combatants": []
+        }
+      },
+      {
+        "id": "p2",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "skeleton"
+          }
+        }
+      },
+      {
+        "id": "s3",
+        "call": "arena_act",
+        "input": {
+          "entry": "attack"
+        }
+      }
+    ]
+  },
+  "waves": [
+    [
+      "s1",
+      "p1",
+      "p2"
+    ],
+    [
+      "s2"
+    ],
+    [
+      "s3"
+    ]
+  ]
+}

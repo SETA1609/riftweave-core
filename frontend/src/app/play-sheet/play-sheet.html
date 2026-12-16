@@ -19,6 +19,7 @@
         <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="pass()">{{ 'play_sheet.pass_turn' | t }}</button>
       </rw-card>
       <rw-conditions-panel [held]="conditions()" [busy]="busy()" (act)="play($event)" />
+      <rw-templates-panel [held]="templates()" [busy]="busy()" (act)="play($event)" />
       <rw-card [title]="'play_sheet.equipped' | t">
         <ul class="equipped">
           @for (slot of equipped(); track slot.slot) {

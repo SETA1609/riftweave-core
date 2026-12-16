@@ -1,0 +1,15 @@
+#### BE_S02_11_go-monster-readers-read-collection-files The Go readers of monsters, and the catalog's collections, read every file of a collection
+- Status: done
+- Merged: #659, 2026-12-16
+- Priority: medium
+- Needs: BE_S02_09_go-loader-reads-collection-files
+- Modified: 2026-12-14
+- Do: found while starting `GD_S02_10`: `BE_S02_09` made `loadTable` read every file of a collection's directory, but three Go readers still name `monsters/core.json` or another one file, so deleting `core.json` after the split would break them [V 2026-12-14, `backend/internal/data/data.go` (`loader.read("monsters/core.json", ...)`), `backend/internal/monster/compose.go` (`coreFile`), `backend/internal/catalog/catalog.go` (the `file:` of each collection)].
+  - **One reader:** move the directory read of `BE_S02_09` (`collectionFiles` and `MergeCollection`) behind one exported function of `internal/data`, `data.CollectionRows(fileSystem, directory, array)`, that these three and `loadTable` all call. A directory with no file of the array is the same error as now.
+  - **The three:** `loadMonsters` in `data.go`, `monster/compose.go` (the core rows a composition looks a base up in), and the catalog's `readRows(ruleset.Files, entry.file, entry.wrapper)`, where each collection whose array is named like its directory reads every file; a catalog entry that names another file (`crafting/crafted_items.json`) keeps reading it.
+  - **The rest:** the other steps that name one file (`effects` refs, `conditions`, `spells`, `hazards`, items and loot) are listed in the decision `BE_S02_09`; this issue moves the ones a monster or the catalog reaches and lists what is left.
+  - **Test:** a ruleset copy with `monsters/core.json` split in two files loads, composes a monster from a base in the other file, and lists the same catalog rows as the unsplit one.
+- Keys: `data.CollectionRows`
+- Files: ~8 (backend/internal/data/collection.go, data.go, backend/internal/monster/compose.go, backend/internal/catalog/catalog.go and tests, docs/backend/files.md, docs/decisions/BE_S02_11_go-monster-readers-read-collection-files.md, changes/BE_S02_11_go-monster-readers-read-collection-files.md)
+- See: docs/decisions/BE_S02_09_go-loader-reads-collection-files.md, docs/issues/open/GD_S02_10_split-monsters-by-family.md
+- Done when: the split copy loads, composes, and lists as the unsplit one; every vector and the bestiary tests pass unchanged; `go vet ./...`, `go test ./...`, and the literals check pass.

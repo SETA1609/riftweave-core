@@ -17,6 +17,7 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/economy"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 	"github.com/SETA1609/riftweave-core/backend/internal/spellcraft"
 )
 
@@ -34,6 +35,14 @@ const (
 
 // coreSource is the source of a row that ships with the ruleset; a module row names its module.
 const coreSource = "core"
+
+// wrapperEquipment is the wrapper key of the equipment files, which hold several collections, and
+// the row fields a base and its overrides name.
+const (
+	wrapperEquipment  = "equipment"
+	rowFieldBase      = "base"
+	rowFieldOverrides = "overrides"
+)
 
 // Filter keeps the rows that match it. Field is a dotted path into the resolved row
 // (`weapon.damage.type`). Equals matches the value, or an item of a list; Min and Max bound a
@@ -241,8 +250,8 @@ func build(ruleset *data.Ruleset) tables {
 			raw[entry.name] = append(raw[entry.name], rawRow{ref: ref(coreSource, entry.category, key), source: coreSource, row: row})
 		}
 	}
-	for _, module := range ruleset.ModuleFiles {
-		layerModule(ruleset.Files, module, raw)
+	for _, moduleFiles := range ruleset.ModuleFiles {
+		layerModule(ruleset.Files, moduleFiles, raw)
 	}
 	var result tables = tables{}
 	for index := range collections {
@@ -377,18 +386,17 @@ func ref(source, category, key string) string {
 }
 
 // layerModule adds one module's rows, by the array each of its data files holds.
-func layerModule(core, module fs.FS, raw map[string][]rawRow) {
-	var manifest struct {
-		ID        string   `json:"id"`
-		Data      []string `json:"data"`
-		Overrides []string `json:"overrides"`
+func layerModule(core, moduleFiles fs.FS, raw map[string][]rawRow) {
+	content, err := fs.ReadFile(moduleFiles, module.ManifestFile)
+	if err != nil {
+		return
 	}
-	content, err := fs.ReadFile(module, "manifest.json")
-	if err != nil || json.Unmarshal(content, &manifest) != nil {
+	manifest, err := module.Parse(content)
+	if err != nil {
 		return
 	}
 	for _, file := range manifest.Data {
-		content, err := fs.ReadFile(module, file)
+		content, err := fs.ReadFile(moduleFiles, file)
 		if err != nil {
 			continue
 		}
@@ -428,7 +436,7 @@ func layerModule(core, module fs.FS, raw map[string][]rawRow) {
 // collectionOf is the collection a module row belongs to: by its array, or for equipment by its
 // type, read from its base when the row names one.
 func collectionOf(core fs.FS, wrapper string, row map[string]any) string {
-	if wrapper != "equipment" {
+	if wrapper != wrapperEquipment {
 		for _, entry := range collections {
 			if entry.wrapper == wrapper {
 				return entry.name
@@ -471,15 +479,25 @@ func itemBaseKeys(files fs.FS, entry collection) []string {
 	return keys
 }
 
+// readRows is the rows of a collection as the catalog lists them. The equipment files each hold one
+// category of the array, so they read one file; any other collection is data.CollectionRows, which
+// reads every file of a directory named like the array. A file that cannot be read has no rows.
 func readRows(files fs.FS, file, wrapper string) []map[string]any {
-	content, err := fs.ReadFile(files, file)
+	read := data.CollectionRows
+	if wrapper == wrapperEquipment {
+		read = data.FileRows
+	}
+	merged, err := read(files, file, wrapper)
 	if err != nil {
 		return nil
 	}
-	var arrays map[string]json.RawMessage // beside the array, a file holds its $schema string
 	var rows []map[string]any
-	if json.Unmarshal(content, &arrays) != nil || json.Unmarshal(arrays[wrapper], &rows) != nil {
-		return nil
+	for _, raw := range merged {
+		var row map[string]any
+		if json.Unmarshal(raw, &row) != nil {
+			return nil
+		}
+		rows = append(rows, row)
 	}
 	return rows
 }
@@ -518,7 +536,7 @@ func (resolver *resolver) resolve(position int, seen map[int]bool) map[string]an
 		}
 	}
 	for field, value := range row {
-		if field != "base" && field != "overrides" {
+		if field != rowFieldBase && field != rowFieldOverrides {
 			composed[field] = value
 		}
 	}

@@ -1,0 +1,25 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "g",
+        "mode": "parallel",
+        "steps": [
+          {
+            "id": "a",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "wolf"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "return": [
+      "g"
+    ]
+  },
+  "error": "return names group \"g\", which has no result"
+}

@@ -17,6 +17,13 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `DE_S02_05_spell-mana-computed` | DE | Third normal form: a spell's mana is computed, and every reader shows the number | | BE_S08_10_compendium-catalog-cli |
 | `DE_S02_06_pydantic-models-in-python` | DE | Typed models in the Python scripts with pydantic | — | — |
 | `DE_S02_07_pydantic-models-for-creation` | DE | Typed models for the creation command in Python | — | DE_S02_06_pydantic-models-in-python |
+| `DE_S02_08_collection-in-many-files` | DE | A collection can live in many files, merged into one array | — | — |
+| `BE_S02_09_go-loader-reads-collection-files` | BE | The Go loader reads every file of a collection | — | DE_S02_08_collection-in-many-files |
+| `BE_S02_11_go-monster-readers-read-collection-files` | BE | The Go readers of monsters, and the catalog's collections, read every file of a collection | — | BE_S02_09_go-loader-reads-collection-files |
+| `DE_S02_13_python-reads-monsters-through-collection-rows` | DE | The Python scripts and tests read the monsters through `collection_rows` | — | DE_S02_08_collection-in-many-files |
+| `GD_S02_10_split-monsters-by-family` | GD | Split monsters/core.json by family | — | BE_S02_09_go-loader-reads-collection-files, BE_S02_11_go-monster-readers-read-collection-files, DE_S02_13_python-reads-monsters-through-collection-rows |
+| `PO_S02_12_file-go-monster-readers` | PO | File the Go monster readers that GD_S02_10 needs | — | — |
+| `PO_S02_14_split-the-monsters-scripts-first` | PO | File the Python half of the monsters split | — | — |
 
 **GitHub:** story [#260](https://github.com/SETA1609/riftweave-core/issues/260); tasks [`DE_S02_01_one-property-casing` #282](https://github.com/SETA1609/riftweave-core/issues/282), [`DE_S02_02_second-normal-form` #283](https://github.com/SETA1609/riftweave-core/issues/283), [`DE_S02_03_monster-hp-computed` #284](https://github.com/SETA1609/riftweave-core/issues/284), [`DE_S02_04_descriptions-without-numbers` #285](https://github.com/SETA1609/riftweave-core/issues/285).
 

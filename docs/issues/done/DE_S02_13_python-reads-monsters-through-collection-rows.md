@@ -1,0 +1,13 @@
+#### DE_S02_13_python-reads-monsters-through-collection-rows The Python scripts and tests read the monsters through `collection_rows`
+- Status: done
+- Merged: #665, 2026-12-16
+- Priority: medium
+- Needs: DE_S02_08_collection-in-many-files
+- Modified: 2026-12-15
+- Do: `GD_S02_10` (split `monsters/core.json`) would touch about 30 counted files, over the 20 its own text allows, so its scripts half is this issue and the data move stays in `GD_S02_10`. Every Python reader of the monsters reads `monsters/core.json` directly [V 2026-12-15, grep]: `validate.py` (2 places), `balance_report.py`, `bestiary_reference.py`, `loot_reference.py` (2), `monster_reference.py` (2), and the tests `test_bestiary.py`, `test_loot.py`, `test_wuxing.py`, `test_composition.py`, `test_typed_bases.py`, `test_spells.py` (2). Each reads the rows through `collection.collection_rows(<monsters directory>, "monsters")` instead, one helper, so the file can be split with no reader left behind. No data moves and no test changes what it asserts.
+  - **One helper:** `monster_rows(data_dir)` in `ruleset/scripts/collection.py` (or the module the scripts share), so the directory and the array are named once.
+  - **A scan:** a test that no script under `ruleset/scripts/` names `monsters/core.json` or reads `"monsters" / "core.json"` (so `GD_S02_10` can delete the file).
+- Keys: `monster_rows`
+- Files: ~16 (ruleset/scripts/{validate,balance_report,bestiary_reference,loot_reference,monster_reference}.py, six test_*.py, collection.py and its test, docs/decisions/DE_S02_13_python-reads-monsters-through-collection-rows.md, changes/DE_S02_13_python-reads-monsters-through-collection-rows.md)
+- See: docs/issues/open/GD_S02_10_split-monsters-by-family.md, docs/issues/open/DE_S02_08_collection-in-many-files.md
+- Done when: no script names `monsters/core.json`; every Python test passes unchanged in what it asserts; `validate.py` is green.

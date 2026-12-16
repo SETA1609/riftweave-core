@@ -11,6 +11,7 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/monsters"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 )
 
 // The words after `monster`, and its flag (BE_S20_03, docs/backend/cli.md#monsters).
@@ -63,7 +64,7 @@ func monsterCommand(args []string, dataFlag string, stdin io.Reader, stdout, std
 	if len(args) == 0 {
 		return fail(stderr, exitInput, "usage: riftweave %s", monstersUsage)
 	}
-	directory, err := rulesetDirectory(dataFlag, getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, getenv)
 	if err != nil {
 		return fail(stderr, exitRuleset, "%v", err)
 	}

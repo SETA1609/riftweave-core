@@ -24,6 +24,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/formula"
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 )
 
 // Table is a dense slice of rows with an index from key to row.
@@ -88,8 +89,8 @@ type DerivedStat struct {
 	Ability           actor.Ability `json:"-"`
 }
 
-// Action is one row of actions/core.json.
-type Action struct {
+// ActionRow is one row of actions/core.json.
+type ActionRow struct {
 	Key  string `json:"key"`
 	Cost int64  `json:"cost"`
 	// SpeedDivisor, when set, makes one of the action cover floor(speed / SpeedDivisor) squares (GD_S19_02).
@@ -97,7 +98,7 @@ type Action struct {
 	// ChangesLoadout marks draw, sheathe, drop, and swap; a stance loadout event may be paid by one (GD_S19_03).
 	ChangesLoadout bool `json:"changes_loadout"`
 	// AddsTo names the action this one adds its cost to: aimed adds to attack.
-	AddsTo string `json:"adds_to"`
+	AddsTo Action `json:"adds_to"`
 }
 
 // ActionPool is the action point pool formula's coefficients.
@@ -124,7 +125,7 @@ type ActionPool struct {
 // Actions is actions/core.json.
 type Actions struct {
 	Pool    ActionPool
-	Actions Table[Action]
+	Actions Table[ActionRow]
 }
 
 // Edge is one directed pair of a Wuxing cycle.
@@ -347,14 +348,14 @@ type Situation struct {
 	Melee      []modifier.Modifier `json:"melee"`
 	Ranged     []modifier.Modifier `json:"ranged"`
 	Forbids    []string            `json:"forbids"`
-	Deliveries []string            `json:"deliveries"` // nil: every delivery
+	Deliveries []Delivery          `json:"deliveries"` // nil: every delivery
 	// Adds is a modifier target whose attacker modifiers join the attack while the row applies.
 	Adds string `json:"adds"`
 }
 
 // RangeModifiers returns the row's modifiers for a range, "melee" or "ranged".
 func (situation *Situation) RangeModifiers(attackRange string) []modifier.Modifier {
-	if attackRange == "ranged" {
+	if attackRange == string(RangeRanged) {
 		return situation.Ranged
 	}
 	return situation.Melee
@@ -427,7 +428,6 @@ type Maneuver struct {
 // The attack range a ranged maneuver reads, the weapon property that sets the longbow apart, and
 // the long range band.
 const (
-	RangeRanged   = "ranged"
 	PropertyHeavy = "heavy"
 	BandLong      = "long"
 )
@@ -554,7 +554,7 @@ type Loadout struct {
 
 // HoldsTwoWeapons is a loadout with a weapon in each hand.
 func (loadout *Loadout) HoldsTwoWeapons() bool {
-	return loadout != nil && (loadout.Main == "light" || loadout.Main == "one_handed") && (loadout.Off == "light_weapon" || loadout.Off == "weapon")
+	return loadout != nil && (loadout.Main == KindLight || loadout.Main == KindOneHanded) && (loadout.Off == KindLightWeapon || loadout.Off == KindWeapon)
 }
 
 // NoSequenceError is a loadout no attack_sequences row covers.
@@ -566,8 +566,8 @@ func (noSequence *NoSequenceError) Error() string {
 
 // Strike is one strike of an attack sequence: its hand and its attack value.
 type Strike struct {
-	Hand   string `json:"hand"`
-	Attack int64  `json:"attack"`
+	Hand   Hand  `json:"hand"`
+	Attack int64 `json:"attack"`
 }
 
 // Jab is a loadout's off-hand strike alone: its AP and its attack value.
@@ -633,9 +633,9 @@ func (sequences *AttackSequences) Covering(main, off string) *AttackSequence {
 	return nil
 }
 
-// Stance is one row of stances/core.json: a fighting stance a perk unlocks, what the hands
+// StanceRow is one row of stances/core.json: a fighting stance a perk unlocks, what the hands
 // must hold, and its modifiers (docs/core/combat.md#fighting-stances). An empty list is any.
-type Stance struct {
+type StanceRow struct {
 	Key        string              `json:"key"`
 	Main       []string            `json:"main"`
 	Off        []string            `json:"off"`
@@ -645,7 +645,7 @@ type Stance struct {
 }
 
 // Misfit is why a loadout does not hold what the stance needs, nil when it fits.
-func (stance *Stance) Misfit(loadout Loadout) error {
+func (stance *StanceRow) Misfit(loadout Loadout) error {
 	if (len(stance.Main) > 0 && !slices.Contains(stance.Main, loadout.Main)) || (len(stance.Off) > 0 && !slices.Contains(stance.Off, loadout.Off)) {
 		return fmt.Errorf("stance %q does not fit main hand %q and off hand %q", stance.Key, loadout.Main, loadout.Off)
 	}
@@ -668,7 +668,7 @@ type Stances struct {
 		MidTurnAP        int64 `json:"mid_turn_ap"`
 		ParryBandDivisor int64 `json:"parry_band_divisor"`
 	} `json:"rules"`
-	Rows []Stance `json:"stances"`
+	Rows []StanceRow `json:"stances"`
 }
 
 // HazardCheck is a check a hazard asks for: a row of checks/core.json, and the hazard's
@@ -847,9 +847,9 @@ func (feature *Feature) EmitAt(rank int64) []map[string]any {
 			modifier["value"] = byRank[min(max(rank, 1), int64(len(byRank)))-1]
 		} else if value, isNumber := written["value"].(float64); isNumber {
 			switch written["operation"] {
-			case "add":
+			case OperationAdd:
 				modifier["value"] = value * float64(rank)
-			case "multiply":
+			case OperationMultiply:
 				modifier["value"] = 1 + (value-1)*float64(rank)
 			}
 		}
@@ -1211,7 +1211,8 @@ type Ruleset struct {
 	GroupOfSkill map[string]*SkillGroup
 	Actions      Actions
 	Wuxing       Wuxing
-	Modules      []string // ids of the loaded modules
+	Modules      []string                     // ids of the loaded modules
+	ModuleRows   map[string][]json.RawMessage // the rows of each collection a loaded module extends, by array name, in module order (BE_S24_10)
 	Rest         Table[Occasion]
 	Economy      Economy
 	Progression  Progression
@@ -1385,8 +1386,8 @@ func Load(fileSystem fs.FS, modules ...fs.FS) (*Ruleset, error) {
 	for _, file := range tableFiles {
 		file.load(loader, ruleset)
 	}
-	for _, module := range modules {
-		loader.loadModule(ruleset, module)
+	for _, moduleFiles := range modules {
+		loader.loadModule(ruleset, moduleFiles)
 	}
 	return ruleset, errors.Join(loader.errs...)
 }
@@ -1399,23 +1400,58 @@ func (loader *rulesetLoader) ability(file, key string) actor.Ability {
 	return ability
 }
 
-// loadModule reads one module's manifest and the data of the modules the core reads.
-func (loader *rulesetLoader) loadModule(ruleset *Ruleset, module fs.FS) {
+// moduleLoaders is the data each module loads beyond the rows it extends, by module id: a module with
+// no entry here adds only the rows of the collections its manifest extends (BE_S24_10).
+var moduleLoaders = map[string]func(*rulesetLoader, *Ruleset, string){
+	ModuleWuxing: (*rulesetLoader).loadWuxing,
+}
+
+// loadModule reads one module's manifest through the module registry's parser, the rows of the
+// collections it extends, and the data of the modules the core reads.
+func (loader *rulesetLoader) loadModule(ruleset *Ruleset, moduleFiles fs.FS) {
 	var core fs.FS = loader.fileSystem
-	loader.fileSystem = module
+	loader.fileSystem = moduleFiles
 	defer func() { loader.fileSystem = core }()
-	var manifest struct {
-		Identifier string `json:"id"`
-		Data       []string
-	}
-	if !loader.read("manifest.json", &manifest) {
+	content, err := fs.ReadFile(moduleFiles, module.ManifestFile)
+	if err != nil {
+		loader.fail("%s: %v", module.ManifestFile, err)
 		return
 	}
-	ruleset.Modules = append(ruleset.Modules, manifest.Identifier)
-	if manifest.Identifier == "wuxing" {
-		for _, file := range manifest.Data {
-			loader.loadWuxing(ruleset, file)
+	manifest, err := module.Parse(content)
+	if err != nil {
+		loader.fail("%s: %v", module.ManifestFile, err)
+		return
+	}
+	ruleset.Modules = append(ruleset.Modules, manifest.ID)
+	for _, file := range manifest.Data {
+		loader.loadModuleRows(ruleset, manifest, file)
+		if load, ok := moduleLoaders[manifest.ID]; ok {
+			load(loader, ruleset, file)
 		}
+	}
+}
+
+// loadModuleRows appends the rows of each collection the manifest extends that the data file holds,
+// by array name, in the manifest's order.
+func (loader *rulesetLoader) loadModuleRows(ruleset *Ruleset, manifest module.Manifest, file string) {
+	var arrays map[string]json.RawMessage
+	if !loader.read(file, &arrays) {
+		return
+	}
+	for _, name := range manifest.Extends.Collections {
+		encoded, ok := arrays[name]
+		if !ok {
+			continue
+		}
+		var rows []json.RawMessage
+		if err := json.Unmarshal(encoded, &rows); err != nil {
+			loader.fail("%s: %s: %v", file, name, err)
+			continue
+		}
+		if ruleset.ModuleRows == nil {
+			ruleset.ModuleRows = map[string][]json.RawMessage{}
+		}
+		ruleset.ModuleRows[name] = append(ruleset.ModuleRows[name], rows...)
 	}
 }
 
@@ -1495,7 +1531,7 @@ func (loader *rulesetLoader) loadHazards(ruleset *Ruleset) {
 			if check == nil {
 				continue
 			}
-			if check.Check == "" && hazard.Nature == "arcane" {
+			if check.Check == "" && hazard.Nature == HazardArcane {
 				check.Skill = hazard.Color + "_magic"
 				continue
 			}
@@ -1780,19 +1816,30 @@ func (loader *rulesetLoader) loadMaterials(ruleset *Ruleset) {
 
 // loadMonsterLevelsAndLoot reads each monster's level and loot through its bases and templates.
 func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
-	var monsters struct {
-		Monsters []struct {
-			Key       string
-			Base      string
-			Level     *int64
-			Templates []string
-			Overrides struct {
-				Level *int64
-				Loot  []DropRow
-			}
+	type monsterRow struct {
+		Key       string
+		Base      string
+		Level     *int64
+		Templates []string
+		Overrides struct {
+			Level *int64
+			Loot  []DropRow
 		}
 	}
-	loader.read("monsters/core.json", &monsters)
+	var monsters []monsterRow
+	if merged, err := CollectionRows(loader.fileSystem, "monsters/core.json", "monsters"); err != nil {
+		loader.errs = append(loader.errs, err)
+	} else {
+		for _, raw := range merged {
+			var row monsterRow
+			if err := json.Unmarshal(raw, &row); err != nil {
+				loader.errs = append(loader.errs, fmt.Errorf("monsters/core.json: %w", err))
+				monsters = nil
+				break
+			}
+			monsters = append(monsters, row)
+		}
+	}
 	var templates struct {
 		Templates []struct {
 			Key        string
@@ -1810,8 +1857,8 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 		templateLoot[template.Key] = template.Loot
 	}
 	ruleset.MonsterLevel = map[string]int64{}
-	var byKey = make(map[string]int, len(monsters.Monsters))
-	for index, monster := range monsters.Monsters {
+	var byKey = make(map[string]int, len(monsters))
+	for index, monster := range monsters {
 		byKey[monster.Key] = index
 	}
 	// A monster's level: its overrides', its row's, or its base monster's or creature type's,
@@ -1826,7 +1873,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 			return 0, false
 		}
 		seen[key] = true
-		var monster = monsters.Monsters[index]
+		var monster = monsters[index]
 		var level *int64 = cmp.Or(monster.Overrides.Level, monster.Level)
 		if level == nil {
 			if parent, derived := strings.CutPrefix(monster.Base, "core:monster/"); derived {
@@ -1846,7 +1893,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 		ruleset.MonsterLevel[key] = *level
 		return *level, true
 	}
-	for _, monster := range monsters.Monsters {
+	for _, monster := range monsters {
 		resolveLevel(monster.Key, map[string]bool{})
 	}
 
@@ -1862,7 +1909,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 			return nil
 		}
 		seen[key] = true
-		var monster = monsters.Monsters[index]
+		var monster = monsters[index]
 		var loot []DropRow
 		if parent, derived := strings.CutPrefix(monster.Base, "core:monster/"); derived {
 			loot = slices.Clone(resolve(parent, seen))
@@ -1880,7 +1927,7 @@ func (loader *rulesetLoader) loadMonsterLevelsAndLoot(ruleset *Ruleset) {
 		ruleset.MonsterLoot[key] = loot
 		return loot
 	}
-	for _, monster := range monsters.Monsters {
+	for _, monster := range monsters {
 		resolve(monster.Key, map[string]bool{})
 	}
 }

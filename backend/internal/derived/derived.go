@@ -104,20 +104,21 @@ func Compute(ruleset *data.Ruleset, character actor.Actor, modifiers []modifier.
 	var level int64 = character.LevelOrDefault(1)
 	var rows []data.DerivedStat = ruleset.Derived.Rows()
 	var values []int64 = make([]int64, len(rows))
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
 	for index := range rows {
 		var stat *data.DerivedStat = &rows[index]
 		// The attribute a formula reads is the attribute after its own modifiers (docs/core/derived.md).
 		var attributeValue int64 = character.Attributes.Get(stat.Ability)
-		attributeValue, err := modifier.Value(attributeValue, modifier.Target(modifiers, stat.Ability.String()), ruleset.Origins, 0, nil)
-		if err != nil {
+		attributeValue = apply.To(stat.Ability.String(), attributeValue)
+		if err := apply.Err(); err != nil {
 			return nil, err
 		}
 		var unmodifiedValue int64 = stat.Base +
 			formula.FloorDivide(attributeValue*stat.PerPoint, stat.PerPointDivisor) +
 			level*(attributeValue*stat.PerLevelAttribute+stat.PerLevelFlat) +
 			character.Growth[stat.Key]
-		modifiedValue, err := modifier.Value(unmodifiedValue, modifier.Target(modifiers, stat.Key), ruleset.Origins, 0, nil)
-		if err != nil {
+		modifiedValue := apply.To(stat.Key, unmodifiedValue)
+		if err := apply.Err(); err != nil {
 			return nil, err
 		}
 		// The derived ap is the action pool, kept between its floor and cap (GD_S19_07).
@@ -188,9 +189,10 @@ func RunActions(ruleset *data.Ruleset, input ActionsInput) (ActionsResult, error
 		return ActionsResult{}, &data.MissingInputError{Subject: "actor", Needs: "the " + pool.Ability.String() + " attribute"}
 	}
 	var attributeValue int64 = input.Actor.Attributes.Get(pool.Ability)
+	var apply *modifier.Applier = modifier.On(input.Modifiers, ruleset.Origins)
 	// Modifiers on ap change the pool, kept between its floor and cap (GD_S19_07).
-	poolValue, err := modifier.Value(pool.Base+formula.FloorDivide(attributeValue*pool.PerPoint, pool.PerPointDivisor), modifier.Target(input.Modifiers, apTarget), ruleset.Origins, 0, nil)
-	if err != nil {
+	poolValue := apply.To(apTarget, pool.Base+formula.FloorDivide(attributeValue*pool.PerPoint, pool.PerPointDivisor))
+	if err := apply.Err(); err != nil {
 		return ActionsResult{}, err
 	}
 	var result ActionsResult = ActionsResult{Pool: min(max(poolValue, pool.Floor), pool.Cap)}
@@ -204,8 +206,8 @@ func RunActions(ruleset *data.Ruleset, input ActionsInput) (ActionsResult, error
 		if input.Speed != nil && action.SpeedDivisor > 0 {
 			squares += formula.FloorDivide(*input.Speed, action.SpeedDivisor)
 		}
-		cost, err := modifier.Value(action.Cost, modifier.Target(input.Modifiers, key), ruleset.Origins, 0, nil)
-		if err != nil {
+		cost := apply.To(key, action.Cost)
+		if err := apply.Err(); err != nil {
 			return ActionsResult{}, err
 		}
 		result.Cost += max(cost, 0)
@@ -224,9 +226,9 @@ func RunActions(ruleset *data.Ruleset, input ActionsInput) (ActionsResult, error
 		return ActionsResult{}, errors.New("a fight starts with no carried AP")
 	}
 	switch input.Start {
-	case "combat":
+	case data.StartCombat:
 		result.Available = min(max(result.Pool-pool.CombatStart.Less, pool.CombatStart.Minimum), result.Pool)
-	case "surprise":
+	case data.StartSurprise:
 		result.Available = min(result.Pool, pool.Cap)
 	}
 	result.Held = max(result.Available-result.Cost, 0)
@@ -358,7 +360,7 @@ func RunMonsterSheet(ruleset *data.Ruleset, input MonsterSheetInput) (map[string
 	}
 	var beforeHP []modifier.Modifier
 	for _, current := range perks {
-		if current.Target != "hp" {
+		if current.Target != string(data.PoolHP) {
 			beforeHP = append(beforeHP, current)
 		}
 	}
@@ -382,16 +384,17 @@ func RunMonsterSheet(ruleset *data.Ruleset, input MonsterSheetInput) (map[string
 	// The tolerance keeps a share stored just under its decimal (0.7 is 0.6999...) from losing a
 	// point: 90 x 0.7 is 63, not 62. Python's scaled_hp does the same.
 	var scaled int64 = max(1, int64(math.Floor(float64(base)*share+1e-9)))
-	hp, err := modifier.Value(scaled, modifier.Target(perks, "hp"), ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(perks, ruleset.Origins)
+	hp := apply.To("hp", scaled)
+	if err := apply.Err(); err != nil {
 		return nil, err
 	}
 	result["hp"] = hp
 	var skills map[string]int64 = make(map[string]int64, len(input.ReadSkills))
 	for _, key := range input.ReadSkills {
 		if written, ok := row.Skills[key]; ok {
-			value, err := modifier.Value(written, modifier.Target(perks, key), ruleset.Origins, 0, nil)
-			if err != nil {
+			value := apply.To(key, written)
+			if err := apply.Err(); err != nil {
 				return nil, err
 			}
 			skills[key] = value
@@ -413,8 +416,8 @@ func RunMonsterSheet(ruleset *data.Ruleset, input MonsterSheetInput) (map[string
 			}
 			start = min(ruleset.Progression.SkillCap, start+growth.PerLevel*level)
 		}
-		value, err := modifier.Value(start, modifier.Target(perks, key), ruleset.Origins, 0, nil)
-		if err != nil {
+		value := apply.To(key, start)
+		if err := apply.Err(); err != nil {
 			return nil, err
 		}
 		skills[key] = value

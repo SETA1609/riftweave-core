@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import collection  # noqa: E402  (the monsters' rows, across the directory)
 import validate  # noqa: E402  (base + override resolution)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -203,7 +204,7 @@ def use_ability(monster, ability, mana):
 
 
 def raw_monsters():
-    return _load("monsters/core.json")["monsters"]
+    return collection.monster_rows(DATA_DIR)
 
 
 def _templates():
@@ -351,7 +352,7 @@ def custom_monster_problems(row):
     problems = [f"reference {ref} does not resolve"
                 for ref in sorted({s for s in validate._walk_strings(row) if validate.NAMESPACED_REF.match(s) and s not in _known_refs()})]
     # The core rows stand beside it, so it may be built on a core monster (BE_S09_07).
-    data = {"monsters": _load("monsters/core.json")["monsters"] + [json.loads(json.dumps(row))]}
+    data = {"monsters": collection.monster_rows(DATA_DIR) + [json.loads(json.dumps(row))]}
     errors = []
     validate._resolve_monster_bases(data, errors)
     problems += errors

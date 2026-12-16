@@ -15,8 +15,8 @@ import (
 // grenadeType is the item type of a grenade, and areaDelivery the only delivery it has.
 const (
 	grenadeType  = "grenade"
-	areaDelivery = "area"
-	outside      = "outside"
+	areaDelivery = data.DeliveryArea
+	outside      = data.OutcomeOutside
 )
 
 // The flag that lets thrown damage perks add to a grenade, and the modifier target they add on
@@ -77,7 +77,7 @@ func throwGrenade(ruleset *data.Ruleset, input Input) (Result, error) {
 		return Result{}, err
 	}
 	result.Effects = &none
-	if result.Outcome == "hit" && !result.Evaded {
+	if result.Outcome == data.OutcomeHit && !result.Evaded {
 		var riders []json.RawMessage = make([]json.RawMessage, 0, len(item.Consumable.Effects))
 		for _, applied := range item.Consumable.Effects {
 			encoded, err := json.Marshal(appliedEffectJSON(applied))
@@ -97,7 +97,9 @@ func lobbedDamage(ruleset *data.Ruleset, modifiers []modifier.Modifier) (int64, 
 	if !slices.Contains(modifier.Flags(modifiers, 0, nil), flagLobbingArm) {
 		return 0, nil
 	}
-	return modifier.Value(0, modifier.Target(modifiers, targetThrownDamage), ruleset.Origins, 0, nil)
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	thrown := apply.To(targetThrownDamage, 0)
+	return thrown, apply.Err()
 }
 
 // appliedEffectJSON writes a consumable's applied effect as the data file has it.

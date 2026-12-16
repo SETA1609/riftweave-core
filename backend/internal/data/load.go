@@ -2,8 +2,8 @@ package data
 
 import (
 	"encoding/json"
+	"fmt"
 	"io/fs"
-	"reflect"
 	"slices"
 	"strings"
 
@@ -39,17 +39,12 @@ func table[Row any](file, collection string, keyOf func(*Row) string, check func
 	}}
 }
 
-// loadTable reads one collection of a file into a table: the file is decoded once, each row is
-// checked (check may be nil), and the rows are keyed by keyOf. A file that does not read is one
-// error and an empty table.
+// loadTable reads one collection into a table: its rows are checked (check may be nil), and keyed by
+// keyOf. A file that does not read is one error and an empty table.
 func loadTable[Row any](loader *rulesetLoader, file, collection string, keyOf func(*Row) string, check func(*rulesetLoader, *Row)) Table[Row] {
-	content, err := fs.ReadFile(loader.fileSystem, file)
-	var rows []Row
-	if err == nil {
-		rows, err = decodeCollection[Row](content, collection)
-	}
+	rows, err := readRows[Row](loader.fileSystem, file, collection)
 	if err != nil {
-		loader.fail("%s: %w", file, err)
+		loader.fail("%w", err)
 		return newTable([]Row(nil), keyOf)
 	}
 	if check != nil {
@@ -60,17 +55,23 @@ func loadTable[Row any](loader *rulesetLoader, file, collection string, keyOf fu
 	return newTable(rows, keyOf)
 }
 
-// decodeCollection decodes the array a file names collection in one pass, through a wrapper
-// struct built for that name, as a hand-written `struct{ Skills []Skill }` would.
-func decodeCollection[Row any](content []byte, collection string) ([]Row, error) {
-	var wrapper reflect.Type = reflect.StructOf([]reflect.StructField{
-		{Name: "Rows", Type: reflect.TypeFor[[]Row](), Tag: reflect.StructTag(`json:"` + collection + `"`)},
-	})
-	var target reflect.Value = reflect.New(wrapper)
-	if err := json.Unmarshal(content, target.Interface()); err != nil {
+// readRows returns the rows of a collection, decoded into Row: CollectionRows reads them (a collection
+// named like its directory is every file of that directory, BE_S02_09), and each row is decoded here.
+func readRows[Row any](fileSystem fs.FS, file, collection string) ([]Row, error) {
+	merged, err := CollectionRows(fileSystem, file, collection)
+	if err != nil {
 		return nil, err
 	}
-	return target.Elem().Field(0).Interface().([]Row), nil
+	if merged == nil {
+		return nil, nil
+	}
+	rows := make([]Row, len(merged))
+	for index, raw := range merged {
+		if err := json.Unmarshal(raw, &rows[index]); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+	}
+	return rows, nil
 }
 
 // tableFiles is every step of Load, in the order the rules need: the combat pipeline before the
@@ -190,7 +191,7 @@ func (loader *rulesetLoader) loadActions(ruleset *Ruleset) {
 		Pool           ActionPool
 		SecondsPerTurn int64 `json:"seconds_per_turn"`
 		StaminaPerAP   int64 `json:"stamina_per_ap"`
-		Actions        []Action
+		Actions        []ActionRow
 	}
 	if loader.read("actions/core.json", &actions) {
 		actions.Pool.Ability = loader.ability("actions/core.json", actions.Pool.Attribute)
@@ -200,7 +201,7 @@ func (loader *rulesetLoader) loadActions(ruleset *Ruleset) {
 	}
 	ruleset.SecondsPerTurn = actions.SecondsPerTurn
 	ruleset.StaminaPerAP = actions.StaminaPerAP
-	ruleset.Actions = Actions{Pool: actions.Pool, Actions: newTable(actions.Actions, func(action *Action) string { return action.Key })}
+	ruleset.Actions = Actions{Pool: actions.Pool, Actions: newTable(actions.Actions, func(action *ActionRow) string { return action.Key })}
 }
 
 func (loader *rulesetLoader) loadRest(ruleset *Ruleset) {

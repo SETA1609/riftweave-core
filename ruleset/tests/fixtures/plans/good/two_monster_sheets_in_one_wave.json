@@ -1,0 +1,40 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "sheets",
+        "mode": "parallel",
+        "steps": [
+          {
+            "id": "wolf",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "wolf"
+              }
+            }
+          },
+          {
+            "id": "skeleton",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "skeleton"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "return": [
+      "wolf",
+      "skeleton"
+    ]
+  },
+  "waves": [
+    [
+      "wolf",
+      "skeleton"
+    ]
+  ]
+}

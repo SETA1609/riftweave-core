@@ -1,0 +1,14 @@
+#### PO_S00_13_issue-and-story-bookkeeping Close the issues the closer missed, and bring the story tables in line with the issues
+- Status: done
+- Merged: #668, 2026-12-16
+- Priority: low
+- Needs: —
+- Modified: 2026-12-16
+- Do: a check of `docs/issues/` against `docs/stories/` found four issues that are done but still in `open/`, a story row whose title or `Needs` no longer matches its issue, and two filing issues missing from their story. [V 2026-12-16, a script over `docs/issues/{open,done}` and the story tables]
+  - **Closed:** `GD_S20_13_template-slot-naming`, `BE_S20_14_template-slot-naming-backend`, and `BE_S20_12_custom-monster-template-choice` (merged in #628, which carried them under the filing issue's branch name `PO_S20_15`), and `GD_S08_14_action-menu-rules` (merged in #618 under `BE_S08_15`). The closer finds the issue from the branch name, so a PR that finishes an issue under another issue's branch leaves it open.
+  - **Story tables:** ten rows take their issue's title or `Needs` (`FE_S20_04`, `GD_S20_07`, `BE_S29_09` gain the template-naming needs; `FE_S22_11`, `PO_S22_12`, `PO_S22_14`, `BE_S32_07` to `BE_S32_10` have their full titles), and `PO_S02_12` and `PO_S02_14` join story S02.
+  - **Left as they are:** the seven `dropped` issues stay in `open/` by the rule in `docs/issues/README.md`; the old `M*`, `APP-*`, and `SET-*` ids are listed by their new ids' `Was` column.
+- Keys: none
+- Files: ~17 (four issue files moved, the story tables of S02, S20, S22, S29, S32, this issue, the decision, the fragment)
+- See: docs/issues/README.md, docs/decisions/PO_S00_13_issue-and-story-bookkeeping.md
+- Done when: no issue in `open/` has status `review` and a merged PR; every story row matches its issue's title and, for an open issue, its `Needs`; every `open/` and `done/` issue with a story id is in a story table.

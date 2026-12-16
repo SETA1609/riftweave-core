@@ -1,0 +1,53 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "prep",
+        "mode": "sequence",
+        "steps": [
+          {
+            "id": "a",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "wolf"
+              }
+            }
+          },
+          {
+            "id": "b",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "skeleton"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "ooze"
+          }
+        },
+        "needs": [
+          "prep"
+        ]
+      }
+    ]
+  },
+  "waves": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

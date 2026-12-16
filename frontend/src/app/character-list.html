@@ -1,40 +1,73 @@
 <rw-card [title]="'characters.title' | t">
   <p class="note">{{ 'characters.note' | t }}</p>
+  <a class="btn btn-primary new-character" routerLink="/play/character_creation">{{ 'characters.new_character' | t }}</a>
   @if (characters.list().length === 0) {
     <p>{{ 'characters.none' | t }}</p>
   } @else {
-    <ul class="entities">
-      @for (saved of characters.list(); track saved.character.id) {
-        <li>
-          <rw-entity-card
-            [name]="saved.character.name"
-            [level]="level(saved)"
-            [portrait]="portrait(saved)"
-            [icon]="silhouette"
-            [numbers]="numbers(saved)"
-            [pools]="pools(saved)"
-            [attributes]="attributes(saved)"
-            [skills]="skills(saved)"
-            [open]="opened() === saved.character.id"
-            (toggled)="toggle(saved.character.id)"
-          >
-            <div meta>
-              <span class="revision">{{ 'characters.revision_n' | t: { revision: saved.character.revision } }}</span>
-              <span class="changed">{{ (saved.character.changed_by === author.Gm ? 'characters.changed_by_gm' : 'characters.changed_by_player') | t: { when: (saved.character.changed_at | date: 'medium') ?? '' } }}</span>
-              <span class="actions">
-                <a class="btn btn-outline btn-sm" [routerLink]="['/characters', saved.character.id]">{{ 'entity.open_page' | t }}</a>
-                <button type="button" class="btn btn-outline btn-sm" (click)="exportFile(saved)">{{ 'characters.export' | t }}</button>
-                <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Current)">{{ 'characters.print' | t }}</button>
-                <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Fresh)">{{ 'characters.print_fresh' | t }}</button>
-                <button type="button" class="btn btn-outline btn-sm" (click)="duplicate(saved)">{{ 'characters.duplicate' | t }}</button>
-                <button type="button" class="btn btn-outline btn-sm" (click)="remove(saved)">{{ 'characters.delete' | t }}</button>
-              </span>
-            </div>
-            <label class="btn btn-outline btn-sm pick">{{ 'characters.set_portrait' | t }} <input type="file" accept="image/*" (change)="pickPortrait(saved, $event)" /></label>
-          </rw-entity-card>
-        </li>
-      }
-    </ul>
+    <div class="filters">
+      <rw-text-field [label]="'characters.filter_name' | t" [value]="filter().name" (valueChange)="setFilter('name', $event)" />
+      <rw-select-field [label]="'characters.filter_race' | t" [options]="raceOptions()" [value]="filter().race" (valueChange)="setFilter('race', $event)" />
+      <rw-select-field [label]="'characters.filter_background' | t" [options]="backgroundOptions()" [value]="filter().background" (valueChange)="setFilter('background', $event)" />
+      <rw-number-field [label]="'characters.level_from' | t" [min]="0" [value]="filter().levelMin" (valueChange)="setFilter('levelMin', $event)" />
+      <rw-number-field [label]="'characters.level_to' | t" [min]="0" [value]="filter().levelMax" (valueChange)="setFilter('levelMax', $event)" />
+      <rw-select-field [label]="'characters.sort_by' | t" [options]="sortOptions()" [value]="sort()" (valueChange)="setSort($event)" />
+    </div>
+    <p class="count">{{ 'characters.showing' | t: { shown: rows().length, total: characters.list().length } }}</p>
+    @if (rows().length === 0) {
+      <p class="no-match">{{ 'characters.no_match' | t }}</p>
+    } @else {
+      <ul class="entities">
+        @for (saved of rows(); track saved.character.id) {
+          <li>
+            <rw-entity-card
+              [name]="saved.character.name"
+              [level]="level(saved)"
+              [portrait]="portrait(saved)"
+              [icon]="silhouette"
+              [numbers]="numbers(saved)"
+              [pools]="pools(saved)"
+              [attributes]="attributes(saved)"
+              [skills]="skills(saved)"
+              [open]="opened() === saved.character.id"
+              (toggled)="toggle(saved.character.id)"
+            >
+              <div meta>
+                <span class="revision">{{ 'characters.revision_n' | t: { revision: saved.character.revision } }}</span>
+                @if (saved.data.race; as race) {
+                  <span class="race">{{ refWord(race) }}</span>
+                }
+                @if (saved.data.background; as background) {
+                  <span class="background">{{ refWord(background) }}</span>
+                }
+                @if (isCurrent(saved)) {
+                  <span class="current-mark">{{ 'characters.current' | t }}</span>
+                }
+                <span class="changed">{{ (saved.character.changed_by === author.Gm ? 'characters.changed_by_gm' : 'characters.changed_by_player') | t: { when: (saved.character.changed_at | date: 'medium') ?? '' } }}</span>
+                <span class="actions">
+                  <a class="btn btn-outline btn-sm" [routerLink]="['/characters', saved.character.id]">{{ 'entity.open_page' | t }}</a>
+                  @if (!isCurrent(saved)) {
+                    <button type="button" class="btn btn-outline btn-sm" (click)="selectProfile(saved)">{{ 'characters.select_profile' | t }}</button>
+                  }
+                  <button type="button" class="btn btn-outline btn-sm" (click)="exportFile(saved)">{{ 'characters.export' | t }}</button>
+                  <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Current)">{{ 'characters.print' | t }}</button>
+                  <button type="button" class="btn btn-outline btn-sm" (click)="print(saved, printState.Fresh)">{{ 'characters.print_fresh' | t }}</button>
+                  <button type="button" class="btn btn-outline btn-sm" (click)="duplicate(saved)">{{ 'characters.duplicate' | t }}</button>
+                  @if (confirming() === saved.character.id) {
+                    <span class="confirm">{{ 'characters.confirm_delete' | t: { name: saved.character.name } }}
+                      <button type="button" class="btn btn-primary btn-sm" (click)="confirmRemove(saved)">{{ 'characters.confirm_yes' | t }}</button>
+                      <button type="button" class="btn btn-outline btn-sm" (click)="confirming.set(null)">{{ 'characters.cancel' | t }}</button>
+                    </span>
+                  } @else {
+                    <button type="button" class="btn btn-outline btn-sm" (click)="askDelete(saved)">{{ 'characters.delete' | t }}</button>
+                  }
+                </span>
+              </div>
+              <label class="btn btn-outline btn-sm pick">{{ 'characters.set_portrait' | t }} <input type="file" accept="image/*" (change)="pickPortrait(saved, $event)" /></label>
+            </rw-entity-card>
+          </li>
+        }
+      </ul>
+    }
   }
   <div class="drop">
     <label class="btn btn-primary">{{ 'characters.import' | t }} <input type="file" accept=".json,application/json" (change)="pick($event)" /></label>

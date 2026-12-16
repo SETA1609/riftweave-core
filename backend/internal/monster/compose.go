@@ -12,6 +12,8 @@ import (
 	"reflect"
 	"slices"
 	"strings"
+
+	"github.com/SETA1609/riftweave-core/backend/internal/data"
 )
 
 // The files a monster composes from.
@@ -105,18 +107,19 @@ func Compose(files fs.FS, row map[string]any, custom map[string]map[string]any) 
 	return Composed{Row: result.row, Filled: result.filled}, nil
 }
 
+// byKey is the rows of a collection keyed by their key. A collection named like its directory is every
+// file of that directory (data.CollectionRows); a file that does not read has no rows.
 func byKey(files fs.FS, file, wrapper string) map[string]object {
 	var found map[string]object = map[string]object{}
-	content, err := fs.ReadFile(files, file)
+	merged, err := data.CollectionRows(files, file, wrapper)
 	if err != nil {
 		return found
 	}
-	var arrays map[string]json.RawMessage
-	var rows []object
-	if json.Unmarshal(content, &arrays) != nil || json.Unmarshal(arrays[wrapper], &rows) != nil {
-		return found
-	}
-	for _, row := range rows {
+	for _, raw := range merged {
+		var row object
+		if json.Unmarshal(raw, &row) != nil {
+			return found
+		}
 		key, _ := row[fieldKey].(string)
 		found[key] = row
 	}

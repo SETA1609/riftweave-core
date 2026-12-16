@@ -1,0 +1,46 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "g1",
+        "mode": "sequence",
+        "steps": [
+          {
+            "id": "g2",
+            "mode": "sequence",
+            "steps": [
+              {
+                "id": "g3",
+                "mode": "sequence",
+                "steps": [
+                  {
+                    "id": "g4",
+                    "mode": "sequence",
+                    "steps": [
+                      {
+                        "id": "g5",
+                        "mode": "sequence",
+                        "steps": [
+                          {
+                            "id": "leaf",
+                            "call": "monster_sheet",
+                            "input": {
+                              "monster": {
+                                "key": "wolf"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "error": "step \"leaf\" is 5 groups deep; at most 4"
+}

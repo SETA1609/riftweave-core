@@ -11,7 +11,7 @@
       <tbody>
         @for (record of saves.list(); track record.id) {
           <tr [class.current]="record.id === saves.current()?.id">
-            <td>{{ record.name }} <small>({{ 'saves.steps' | t: { count: record.session.log.length } }})</small></td>
+            <td>{{ record.name }} <small>({{ 'saves.steps' | t: { count: record.steps ?? record.session.log.length } }})</small></td>
             <td>{{ record.rules_version || ('saves.unknown' | t) }}</td>
             <td>{{ record.last_played | date: 'medium' }}</td>
             <td>

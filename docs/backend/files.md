@@ -28,6 +28,12 @@ The **settings** file keeps its own format, which already names its kind (`"rift
 import. No format is new: `data` is what a command already returns, so a file can be fed to the
 next command as it is. [A]
 
+## The ruleset's own files
+
+The Go loader (`backend/internal/data/load.go`) reads a collection from every file of its directory when the array is named like the directory (`skills/` holds `skills`), in file-name order, so `skills/a.json` and `skills/b.json` fill one table whose indexes follow that order. A file that holds another array, a name that starts with a dot, and `bases/` are left out. A key in two files is one error naming both; a collection with no file is an error naming `core.json`. A collection named unlike its directory (`combat/damage_types.json`) is still one file. `MergeCollection` (`collection.go`) runs the cases of `ruleset/tests/fixtures/collections/cases.json`, the same as Python. [V 2026-12-13, `collection_test.go`, `load_test.go`]
+
+`data.CollectionRows` is that read, once, for every Go reader that names a collection's file (BE_S02_11): the loader's tables, the monster levels and loot, the monster composition's base lookup, and the catalog's lists. A collection whose array is not named like its directory, and the equipment files (one directory, six arrays), read the one file named. Monsters can be split by family without a Go reader breaking. [V 2026-12-15, `go test ./internal/data ./internal/monster ./internal/catalog`] Steps with a reader of their own (effect refs, conditions, spells, hazards, items, loot tables) still name one file.
+
 ## Rules both apps keep
 
 - **One layout.** Keys sorted, a two-space indent, and a final newline, as the settings file, so
@@ -87,6 +93,8 @@ character file per character, named `<id>.riftweave.json`; the frontend in Index
 who made it, and opens, exports, imports, duplicates, and deletes them.
 
 The stored actor names the `race` and the `background` it was made with (BE_S25_14); creation and `build` write them, and a character made before has neither, so its summary leaves them out. A summary reads them from the actor, so a roster can show and filter on them.
+
+**The roster (FE_S25_06).** The web app's list is a roster: each card shows the race and the background beside the name and level, with a mark on the current character (the profile). A text filter on the name, filters on race, background, and level (both bounds inclusive), and a sort by name, level (highest first), or last change (latest first) narrow it; the page says how many of how many show. A card can be selected as the profile; deleting asks first, and deleting the profile's character clears the profile. `frontend/src/app/roster.ts` holds the filter and the sort as pure functions. [V 2026-12-13, `roster.spec.ts`, `character-list.spec.ts`, `e2e/characters.spec.ts`]
 
 A character file carries its **sync fields** in `character`, beside `data`
 (`common.json#/definitions/character`):

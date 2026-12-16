@@ -19,12 +19,14 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S00_09_frontend-unit-test-gaps` | FE | Unit specs for the frontend code that has none | — | — |
 | `PO_S00_10_close-stuck-po-issues` | PO | Close the four PO issues that merged as todo | — | — |
 | `PO_S00_11_json-schema-theory` | PO | A theory page on JSON Schema: how it works, why, and for what | — | — |
+| `PO_S00_12_file-collection-split-issues` | PO | File the split of a collection into many files | — | — |
 
 | `FE_S00_08_sibling-docs-for-code` | FE | Move the frontend's code comments into sibling Markdown files | — | FE_S11_01_frontend-i18next |
 
 | `FE_S00_05_regenerate-openapi-types` | FE | Regenerate the frontend's API types from the current contract | — | — |
 | `OPS_S00_12_code-check-findings` | OPS | Clear the findings of an external code check | — | — |
 | `QA_S00_13_unit-specs-start-with-clean-storage` | QA | Every unit spec starts with empty storage, so a saved setting cannot leak between spec files | — | — |
+| `PO_S00_13_issue-and-story-bookkeeping` | PO | Close the issues the closer missed, and bring the story tables in line with the issues | — | — |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 

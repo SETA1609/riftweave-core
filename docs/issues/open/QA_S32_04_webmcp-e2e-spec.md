@@ -1,11 +1,11 @@
 #### QA_S32_04_webmcp-e2e-spec The Playwright spec for page tools, written first
 - Status: todo
 - Priority: low
-- Needs: FE_S32_02_webmcp-spec-spike
-- Modified: 2026-12-09
+- Needs: FE_S32_02_webmcp-spec-spike, BE_S32_09_plan-executor
+- Modified: 2026-12-14
 - Do: Owner request, 2026-12-09: frontend work starts with its Playwright spec, committed red. Write it for FE_S32_05 before the adapter exists.
   - **A stand-in for the browser API:** the spec installs a minimal `modelContext` (its `registerTool` stores each tool, honours an `AbortSignal`, and lets the spec list and call them) before the page loads, so it runs in plain Chromium [A]. A second, skipped-by-default project runs in a Chrome with the WebMCP flag, if the spike finds one that works in CI [U].
-  - **Cases:** the tools list matches the contract's commands; a read-only tool answers what the page's own page shows (a `derived` result against the sheet); a tool that changes a saved game does nothing until the person confirms, and then the session replays; a bad argument is refused by `execute`, not by the browser; with no `modelContext` the app shows no difference.
+  - **Cases** (reworked 2026-12-14, PO_S32_06: the page registers two tools): the list is `search` and `execute`; `search` with `derived` finds the command; an `execute` plan of two read-only calls answers what the page shows (a `derived` result against the sheet) and runs them in one wave; a plan with a step that changes a saved game does nothing until the person confirms, and then the session replays; a bad plan or argument is refused by `execute`, not by the browser; with no `modelContext` the app shows no difference.
   - Over both transports (the API and the WebAssembly core).
 - Keys: `frontend/e2e/webmcp.spec.ts`
 - Files: ~4 (frontend/e2e/webmcp.spec.ts, frontend/e2e/helpers.ts, docs/decisions/QA_S32_04_webmcp-e2e-spec.md, changes/QA_S32_04_webmcp-e2e-spec.md)

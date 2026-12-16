@@ -2,6 +2,7 @@ package catalog
 
 import (
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -10,6 +11,7 @@ import (
 	"testing/fstest"
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
+	"github.com/SETA1609/riftweave-core/backend/internal/datatest"
 	"github.com/SETA1609/riftweave-core/backend/internal/spellcraft"
 )
 
@@ -285,5 +287,36 @@ func TestACraftedItemIsPricedByItsBaseAndMaterial(t *testing.T) {
 	var listed Output = run(t, ruleset, Input{Operation: OperationList, Collection: "crafted_items", Filters: []Filter{{Field: "price_copper", Max: &cheap}}, Sort: &Sort{Field: "price_copper"}})
 	if len(listed.Rows) == 0 {
 		t.Error("crafted items filter and sort by price")
+	}
+}
+
+// BE_S02_11: the catalog lists the monsters of every file of the collection, bases included.
+func TestTheCatalogListsSplitMonstersAsItListsOneFile(t *testing.T) {
+	whole, err := data.Load(datatest.Ruleset(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	split, err := data.Load(datatest.SplitMonsters(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var input = Input{Operation: OperationList, Collection: "monsters"}
+	var want, got Output = run(t, whole, input), run(t, split, input)
+	if len(want.Rows) < 40 || len(got.Rows) != len(want.Rows) {
+		t.Fatalf("rows: split %d, whole %d", len(got.Rows), len(want.Rows))
+	}
+	var order = func(rows []Row) []string { return refs(rows) }
+	var names = func(rows []Row) map[string]string {
+		var byRef = map[string]string{}
+		for _, row := range rows {
+			byRef[row.Ref] = fmt.Sprint(row.Row)
+		}
+		return byRef
+	}
+	if !slices.Equal(slices.Sorted(slices.Values(order(got.Rows))), slices.Sorted(slices.Values(order(want.Rows)))) || fmt.Sprint(names(got.Rows)) != fmt.Sprint(names(want.Rows)) {
+		t.Errorf("split rows differ from the whole's")
+	}
+	if row := find(got.Rows, "core:monster/dire_wolf"); row == nil {
+		t.Error("dire_wolf (a monster on another monster) is not listed")
 	}
 }

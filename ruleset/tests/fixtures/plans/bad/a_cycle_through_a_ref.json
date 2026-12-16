@@ -1,0 +1,25 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "a",
+        "call": "derived",
+        "input": {
+          "actor": {
+            "$ref": "b.result.actor"
+          }
+        }
+      },
+      {
+        "id": "b",
+        "call": "derived",
+        "input": {
+          "actor": {
+            "$ref": "a.result.actor"
+          }
+        }
+      }
+    ]
+  },
+  "error": "cycle: a -> b -> a"
+}

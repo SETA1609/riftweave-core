@@ -15,6 +15,25 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/resolution"
 )
 
+// Operation is the `spellcraft` command's way: craft a recipe, learn a spell, research an
+// effect, or list the caster's spells.
+type Operation string
+
+// The spellcraft operations. operationList is the operation that lists the caster's spells with
+// what each costs them.
+const (
+	OperationCraft    Operation = "craft"
+	OperationLearn    Operation = "learn"
+	OperationResearch Operation = "research"
+	operationList     Operation = "list"
+)
+
+// channelSpell is the channel an effect declares to be usable in a spell.
+const channelSpell = "spell"
+
+// unitSeconds is the magnitude unit of an effect that lasts for seconds, which counts as one.
+const unitSeconds = "seconds"
+
 // Caster is what the caster knows and can roll.
 type Caster struct {
 	Skills     map[string]int64 `json:"skills"`
@@ -31,7 +50,7 @@ type Recipe struct {
 
 // Input is the `spellcraft` command's input. Spell is a key for learn and a recipe for craft.
 type Input struct {
-	Operation string              `json:"operation"`
+	Operation Operation           `json:"operation"`
 	Spell     json.RawMessage     `json:"spell"`
 	Effect    string              `json:"effect"`
 	Color     string              `json:"color"`
@@ -72,9 +91,6 @@ type ResearchResult struct {
 	Days    int64              `json:"days"`
 }
 
-// operationList is the operation that lists the caster's spells with what each costs them.
-const operationList = "list"
-
 // ListedSpell is one of the caster's spells and what a cast of it costs this caster.
 type ListedSpell struct {
 	Spell         string `json:"spell"`
@@ -94,24 +110,24 @@ type ListResult struct {
 // Run is the `spellcraft` command.
 func Run(ruleset *data.Ruleset, input Input) (any, error) {
 	switch input.Operation {
-	case "craft":
+	case OperationCraft:
 		var recipe Recipe
 		if err := json.Unmarshal(input.Spell, &recipe); err != nil {
 			return nil, fmt.Errorf("craft needs a recipe: %w", err)
 		}
 		return craft(ruleset, &input.Caster, &recipe)
-	case "learn":
+	case OperationLearn:
 		var key string
 		if err := json.Unmarshal(input.Spell, &key); err != nil {
 			return nil, fmt.Errorf("learn needs a spell key: %w", err)
 		}
 		return learn(ruleset, &input.Caster, key)
-	case "research":
+	case OperationResearch:
 		return research(ruleset, &input)
 	case operationList:
 		return list(ruleset, &input.Caster, input.Modifiers)
 	}
-	return nil, &data.NotDefinedError{Kind: "spellcraft operation", Key: input.Operation}
+	return nil, &data.NotDefinedError{Kind: "spellcraft operation", Key: string(input.Operation)}
 }
 
 // roundHalfUp rounds to the nearest integer, a half away from zero.
@@ -121,13 +137,13 @@ func roundHalfUp(value float64) int64 {
 
 // isCraftable reports whether a recipe, Research, or a learned spell may hold the effect.
 func isCraftable(effect *data.Effect) bool {
-	return slices.Contains(effect.Channels, "spell") && (effect.Craftable == nil || *effect.Craftable)
+	return slices.Contains(effect.Channels, channelSpell) && (effect.Craftable == nil || *effect.Craftable)
 }
 
 // rejection is why one applied effect cannot go into a recipe of color, or "".
 func rejection(effect *data.Effect, applied *data.AppliedEffect, color string, known []string) string {
 	switch {
-	case !slices.Contains(effect.Channels, "spell"):
+	case !slices.Contains(effect.Channels, channelSpell):
 		return "channel"
 	case effect.Craftable != nil && !*effect.Craftable:
 		return "uncraftable"
@@ -180,12 +196,12 @@ func spellCost(ruleset *data.Ruleset, effects []data.AppliedEffect) (int64, erro
 			return 0, &data.NotDefinedError{Kind: "target", Key: applied.Target}
 		}
 		var magnitude float64 = applied.Magnitude
-		if effect.MagnitudeUnit == "" || effect.MagnitudeUnit == "seconds" || magnitude == 0 {
+		if effect.MagnitudeUnit == "" || effect.MagnitudeUnit == unitSeconds || magnitude == 0 {
 			magnitude = 1
 		}
 		var duration float64 = max(applied.Duration, 1)
 		var cost float64 = rule.MagnitudeFactor * effect.BaseCost * magnitude * duration
-		if applied.Target == "area" {
+		if applied.Target == string(data.DeliveryArea) {
 			cost += rule.AreaFactor * effect.BaseCost * applied.Radius
 		}
 		total += cost * multiplier
@@ -222,8 +238,9 @@ func craft(ruleset *data.Ruleset, caster *Caster, recipe *Recipe) (CraftResult, 
 // CastAP is a cast's AP by the spell's level after the modifiers on cast, never below the minimum
 // (docs/core/actions.md#cast-ap-by-level). `casting` spends it and `list` shows it.
 func CastAP(ruleset *data.Ruleset, level int64, modifiers []modifier.Modifier) (int64, error) {
-	ap, err := modifier.Value(ruleset.Casting.CastAP.For(level), modifier.Target(modifiers, "cast"), ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	ap := apply.To("cast", ruleset.Casting.CastAP.For(level))
+	if err := apply.Err(); err != nil {
 		return 0, err
 	}
 	return max(ap, ruleset.Casting.CastAP.Minimum), nil
@@ -237,8 +254,9 @@ func PaidCost(ruleset *data.Ruleset, authored int64, skill int64, modifiers []mo
 	var discount float64 = min(float64(skill)/rule.Divisor, rule.Cap)
 	var discounted float64 = float64(authored) * (1 - discount)
 	var base int64 = int64(math.Ceil(math.Round(discounted*1e6) / 1e6))
-	value, err := modifier.Value(base, modifier.Target(modifiers, "spell_cost"), ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(modifiers, ruleset.Origins)
+	value := apply.To("spell_cost", base)
+	if err := apply.Err(); err != nil {
 		return 0, err
 	}
 	return max(rule.MinimumPaid, value), nil

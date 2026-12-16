@@ -14,8 +14,13 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S06_02_bonded-summoner-perks` | GD | Bonded summoner perks: an active summon empowers its caster | M3-21 | M3-10, M3-14, M3-20 |
 | `GD_S06_03_commander-summoner-perks` | GD | Commander summoner perks: the caster spends turns to drive their summons | M3-22 | M3-10, M3-14, M3-20 |
 | `GD_S06_04_hybrid-summoner-perks` | GD | Hybrid summoner perks: a spellblade or arcane archer fights beside their summons | M3-23 | M3-10, M3-14, M3-20 |
+| `PO_S06_05_file-summons-as-entities` | PO | File the summons-as-entities issues | — | — |
+| `GD_S06_06_summon-entity-rules` | GD | A summon is a record with an owner, and a minion is the same record (rules) | — | — |
+| `DE_S06_07_summon-record-schema` | DE | The summon record in the contract and the session | — | GD_S06_06_summon-entity-rules |
+| `BE_S06_08_casting-makes-summon-records` | BE | A cast makes summon records, and the limit counts them (backend) | — | GD_S06_06_summon-entity-rules, DE_S06_07_summon-record-schema |
+| `BE_S06_09_commanding-and-bonds-on-records` | BE | `command_summons` and the bonded rules read the owner's records (backend) | — | BE_S06_08_casting-makes-summon-records |
 
-**Status:** all issues done on `development` and `main` (#248, #249, #251, #252, then #257 / #391).
+**Status:** the four perk issues are done on `development` and `main` (#248, #249, #251, #252, then #257 / #391); the summons-as-entities issues are open (2026-12-16).
 
 **GitHub:** none. S06 was already done when the GitHub story and task issues were filed.
 

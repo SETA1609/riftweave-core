@@ -60,7 +60,7 @@ type Roll struct {
 const (
 	ActionOpportunity = "opportunity"
 	// actionAttack is the action an opportunity attack runs: the loadout's attack.
-	actionAttack = "attack"
+	actionAttack = data.ActionAttack
 
 	ReasonDisengaged     = "disengaged"
 	ReasonNoReactionLeft = "no_reaction_left"
@@ -73,7 +73,7 @@ const (
 
 // Input is the `attack_sequence` command's input.
 type Input struct {
-	Action    string              `json:"action"`
+	Action    data.Action         `json:"action"`
 	Loadout   data.Loadout        `json:"loadout"`
 	AP        *int64              `json:"ap"`
 	Attacker  Attacker            `json:"attacker"`
@@ -105,18 +105,18 @@ type Input struct {
 
 // StrikeResult is one strike made.
 type StrikeResult struct {
-	Hand    string `json:"hand"`
-	Foe     int64  `json:"foe"`
-	Attack  int64  `json:"attack"`
-	Outcome string `json:"outcome"`
-	Target  int64  `json:"target"`
-	Margin  *int64 `json:"margin"`
-	Crit    bool   `json:"crit"`
-	Damage  int64  `json:"damage"`
-	HP      int64  `json:"hp"`
-	Carried bool   `json:"carried"`
-	Free    bool   `json:"free"`
-	Scissor bool   `json:"scissor"`
+	Hand    data.Hand    `json:"hand"`
+	Foe     int64        `json:"foe"`
+	Attack  int64        `json:"attack"`
+	Outcome data.Outcome `json:"outcome"`
+	Target  int64        `json:"target"`
+	Margin  *int64       `json:"margin"`
+	Crit    bool         `json:"crit"`
+	Damage  int64        `json:"damage"`
+	HP      int64        `json:"hp"`
+	Carried bool         `json:"carried"`
+	Free    bool         `json:"free"`
+	Scissor bool         `json:"scissor"`
 	// WeaponEffects are the effects that landed, listed only when the strike's hand has any.
 	WeaponEffects *[]json.RawMessage `json:"weapon_effects,omitempty"`
 	// Bash marks an off-hand strike made with the shield (Boss Strike), and StaggerAP is the AP
@@ -133,7 +133,7 @@ type StrikeResult struct {
 
 // Result is the action's outcome.
 type Result struct {
-	Action   string         `json:"action"`
+	Action   data.Action    `json:"action"`
 	Sequence string         `json:"sequence"`
 	AP       int64          `json:"ap"`
 	Stamina  int64          `json:"stamina"`
@@ -164,7 +164,12 @@ func reactionsMost(ruleset *data.Ruleset, attacker Attacker) (int64, error) {
 		}
 		most = max(1, agility)
 	}
-	return modifier.Value(most, modifier.Target(attacker.Modifiers, reactionsPerRound), ruleset.Origins, 0, nil)
+	var apply *modifier.Applier = modifier.On(attacker.Modifiers, ruleset.Origins)
+	value := apply.To(reactionsPerRound, most)
+	if err := apply.Err(); err != nil {
+		return 0, err
+	}
+	return value, nil
 }
 
 // runOpportunity is an opportunity attack: one melee attack of the loadout when a foe leaves reach
@@ -177,8 +182,8 @@ type HandRounds struct {
 }
 
 // of is the hand's rounds, nil when the hand is not counted.
-func (rounds *HandRounds) of(hand string) **combat.Ammunition {
-	if hand == "off" {
+func (rounds *HandRounds) of(hand data.Hand) **combat.Ammunition {
+	if hand == data.HandOff {
 		return &rounds.Off
 	}
 	return &rounds.Main
@@ -188,7 +193,7 @@ func (rounds *HandRounds) of(hand string) **combat.Ammunition {
 const ReasonRanged = "ranged"
 
 // emptyHands are what an other hand holds when a reload is not one-handed.
-var emptyHands = []string{"empty", "two_handed"}
+var emptyHands = []string{string(data.HandEmpty), "two_handed"}
 
 func runOpportunity(ruleset *data.Ruleset, input Input) (Result, error) {
 	var row *data.AttackSequence = ruleset.AttackSequences.Covering(input.Loadout.Main, input.Loadout.Off)
@@ -231,7 +236,7 @@ func runOpportunity(ruleset *data.Ruleset, input Input) (Result, error) {
 }
 
 type planned struct {
-	hand    string
+	hand    data.Hand
 	attack  int64
 	foe     int64
 	free    bool
@@ -257,19 +262,19 @@ func plan(ruleset *data.Ruleset, input *Input, row *data.AttackSequence, flags [
 	if err != nil {
 		return nil, 0, err
 	}
-	var softening map[string]int64 = map[string]int64{"main": mainSoft, "off": offSoft}
+	var softening map[data.Hand]int64 = map[data.Hand]int64{data.HandMain: mainSoft, data.HandOff: offSoft}
 	var table []planned = make([]planned, 0, len(row.Strikes))
 	for _, strike := range row.Strikes {
 		table = append(table, planned{hand: strike.Hand, attack: soften(strike.Attack, softening[strike.Hand])})
 	}
 	switch input.Action {
-	case "attack", "jab":
+	case data.ActionAttack, data.ActionJab:
 		var cost int64 = row.AP
-		if input.Action == "jab" {
+		if input.Action == data.ActionJab {
 			if row.Jab == nil {
 				return nil, 0, fmt.Errorf("a jab needs a weapon in the off hand (%s has none)", row.Key)
 			}
-			table, cost = []planned{{hand: "off", attack: soften(row.Jab.Attack, offSoft)}}, row.Jab.AP
+			table, cost = []planned{{hand: data.HandOff, attack: soften(row.Jab.Attack, offSoft)}}, row.Jab.AP
 		}
 		if input.AP != nil && *input.AP < cost {
 			return nil, 0, fmt.Errorf("%s needs %d AP", input.Action, cost)
@@ -280,8 +285,8 @@ func plan(ruleset *data.Ruleset, input *Input, row *data.AttackSequence, flags [
 	if input.AP == nil || *input.AP < need {
 		return nil, 0, fmt.Errorf("%s needs %d AP", input.Action, need)
 	}
-	if input.Action == "circle_cut" {
-		if !slices.Contains(flags, "can_circle_cut") {
+	if input.Action == data.ActionCircleCut {
+		if !slices.Contains(flags, data.PropertyCanCircleCut) {
 			return nil, 0, &data.MissingInputError{Subject: "circle_cut", Needs: "a perk that grants can_circle_cut"}
 		}
 		if !slices.Contains(sequences.CircleCut.Main, input.Loadout.Main) {
@@ -289,7 +294,7 @@ func plan(ruleset *data.Ruleset, input *Input, row *data.AttackSequence, flags [
 		}
 		var strikes []planned = make([]planned, len(input.Foes))
 		for index := range strikes {
-			strikes[index] = planned{hand: "main", attack: sequences.CircleCut.Attack}
+			strikes[index] = planned{hand: data.HandMain, attack: sequences.CircleCut.Attack}
 		}
 		return strikes, *input.AP, nil
 	}
@@ -299,23 +304,23 @@ func plan(ruleset *data.Ruleset, input *Input, row *data.AttackSequence, flags [
 	}
 	var count int64 = max(min(extra, int64(len(sequences.FullAttack.ExtraMainAttacks))), 0)
 	for _, value := range sequences.FullAttack.ExtraMainAttacks[:count] {
-		table = append(table, planned{hand: "main", attack: value})
+		table = append(table, planned{hand: data.HandMain, attack: value})
 	}
 	offExtra, err := on("full_attack_off_strikes")
 	if err != nil {
 		return nil, 0, err
 	}
 	for _, strike := range table {
-		if strike.hand == "off" {
+		if strike.hand == data.HandOff {
 			if offExtra >= 1 {
-				table = append(table, planned{hand: "off", attack: strike.attack + sequences.FullAttack.ExtraOffAttack})
+				table = append(table, planned{hand: data.HandOff, attack: strike.attack + sequences.FullAttack.ExtraOffAttack})
 			}
 			break
 		}
 	}
-	if slices.Contains(flags, "off_hand_parries") {
+	if slices.Contains(flags, data.PropertyOffHandParry) {
 		// Espada y Daga: the off-hand weapon parries instead of striking in a full attack.
-		table = slices.DeleteFunc(table, func(strike planned) bool { return strike.hand == "off" })
+		table = slices.DeleteFunc(table, func(strike planned) bool { return strike.hand == data.HandOff })
 	}
 	return table, *input.AP, nil
 }
@@ -343,7 +348,7 @@ func withManeuver(ruleset *data.Ruleset, input *Input, strikes []planned, cost i
 	if err := ruleset.CheckManeuver(maneuver, data.ManeuverAttackSequence, data.AtRankOne(input.Attacker.Perks), input.Attacker.Maneuvers); err != nil {
 		return nil, 0, err
 	}
-	if input.Action != "attack" {
+	if input.Action != data.ActionAttack {
 		return nil, 0, fmt.Errorf("a maneuver is made with the attack action")
 	}
 	if len(maneuver.Loadouts) > 0 && !slices.Contains(maneuver.Loadouts, input.Loadout.Main) {
@@ -374,7 +379,7 @@ func withManeuver(ruleset *data.Ruleset, input *Input, strikes []planned, cost i
 	}
 	var made []planned = make([]planned, max(maneuver.Strikes, 1))
 	for index := range made {
-		made[index] = planned{hand: "main", attack: maneuver.Attack}
+		made[index] = planned{hand: data.HandMain, attack: maneuver.Attack}
 	}
 	return made, actionPoints, nil
 }
@@ -396,17 +401,19 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	switch input.Action {
 	case ActionOpportunity:
 		return runOpportunity(ruleset, input)
-	case "attack", "jab", "full_attack", "circle_cut":
+	case data.ActionAttack, data.ActionJab, data.ActionFullAttack, data.ActionCircleCut:
 	default:
-		return Result{}, &data.NotDefinedError{Kind: "action", Key: input.Action}
+		return Result{}, &data.NotDefinedError{Kind: "action", Key: string(input.Action)}
 	}
 	var row *data.AttackSequence = ruleset.AttackSequences.Covering(input.Loadout.Main, input.Loadout.Off)
 	if row == nil {
 		return Result{}, &data.NoSequenceError{Loadout: input.Loadout}
 	}
 	var flags []string = modifier.Flags(input.Attacker.Modifiers, 0, nil)
+	var apply *modifier.Applier = modifier.On(input.Attacker.Modifiers, ruleset.Origins)
 	var on func(string) (int64, error) = func(target string) (int64, error) {
-		return modifier.Value(0, modifier.Target(input.Attacker.Modifiers, target), ruleset.Origins, 0, nil)
+		value := apply.To(target, 0)
+		return value, apply.Err()
 	}
 	// Boss Strike: from its jab tier a jab with a shield is a bash, and from its attack tier
 	// the attack strikes with the shield too, as the row of a light off-hand weapon.
@@ -416,10 +423,10 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		return Result{}, err
 	}
 	var needed int64 = bash.Tiers.Attack
-	if input.Action == "jab" {
+	if input.Action == data.ActionJab {
 		needed = bash.Tiers.Jab
 	}
-	var bashing bool = slices.Contains(bash.Off, input.Loadout.Off) && tier >= needed && input.Action != "circle_cut"
+	var bashing bool = slices.Contains(bash.Off, input.Loadout.Off) && tier >= needed && input.Action != data.ActionCircleCut
 	if bashing {
 		if input.Attacker.ShieldDR == nil {
 			return Result{}, &data.MissingInputError{Subject: "a shield bash", Needs: "shield_dr"}
@@ -433,7 +440,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		if row = ruleset.AttackSequences.Covering(asLight.Main, asLight.Off); row == nil {
 			return Result{}, &data.NoSequenceError{Loadout: asLight}
 		}
-		if input.Action == "jab" && input.AfterBlock && tier >= bash.Tiers.AfterBlock && row.Jab != nil {
+		if input.Action == data.ActionJab && input.AfterBlock && tier >= bash.Tiers.AfterBlock && row.Jab != nil {
 			var cheap data.AttackSequence = *row
 			var jab data.Jab = *row.Jab
 			jab.AP = bash.AfterBlockAP
@@ -447,9 +454,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	// Ranged loadouts (GD_S17_05): a hand of a ranged kind strikes at range, and a melee strike
 	// reaches only a foe in reach.
-	var ranged map[string]bool = map[string]bool{
-		"main": slices.Contains(ruleset.AttackSequences.RangedHands, input.Loadout.Main),
-		"off":  slices.Contains(ruleset.AttackSequences.RangedHands, input.Loadout.Off),
+	var ranged map[data.Hand]bool = map[data.Hand]bool{
+		data.HandMain: slices.Contains(ruleset.AttackSequences.RangedHands, input.Loadout.Main),
+		data.HandOff:  slices.Contains(ruleset.AttackSequences.RangedHands, input.Loadout.Off),
 	}
 	var foes []combat.Defender = make([]combat.Defender, len(input.Foes))
 	var inReach []bool = make([]bool, len(input.Foes))
@@ -467,9 +474,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	var aims []int64
 	switch input.Action {
-	case "full_attack":
+	case data.ActionFullAttack:
 		aims = make([]int64, len(strikes))
-	case "circle_cut":
+	case data.ActionCircleCut:
 		var near []planned
 		for index := range foes {
 			if inReach[index] {
@@ -501,16 +508,16 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	// reloads first; in a full attack the reload spends the budget over the attack AP.
 	var counted HandRounds
 	if input.Ammunition != nil {
-		for _, hand := range []string{"main", "off"} {
+		for _, hand := range []data.Hand{data.HandMain, data.HandOff} {
 			if given := *input.Ammunition.of(hand); given != nil && ranged[hand] {
 				var copied combat.Ammunition = *given
 				*counted.of(hand) = &copied
 			}
 		}
 	}
-	var loading map[string]bool = map[string]bool{
-		"main": slices.Contains(input.Attacker.WeaponProperties, "loading"),
-		"off":  slices.Contains(input.Attacker.OffWeaponProperties, "loading"),
+	var loading map[data.Hand]bool = map[data.Hand]bool{
+		data.HandMain: slices.Contains(input.Attacker.WeaponProperties, data.PropertyLoading),
+		data.HandOff:  slices.Contains(input.Attacker.OffWeaponProperties, data.PropertyLoading),
 	}
 	reloadAction, err := ruleset.Actions.Actions.Require("action", "reload")
 	if err != nil {
@@ -520,9 +527,9 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	var reloadCost func(string) int64 = func(hand string) int64 {
+	var reloadCost func(data.Hand) int64 = func(hand data.Hand) int64 {
 		var other string = input.Loadout.Main
-		if hand == "main" {
+		if hand == data.HandMain {
 			other = input.Loadout.Off
 		}
 		var extra int64
@@ -532,7 +539,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		return max(reloadAction.Cost+reloadAdd, 0) + extra
 	}
 	var budget int64
-	if input.Action == "full_attack" {
+	if input.Action == data.ActionFullAttack {
 		budget = actionPoints - row.AP
 	}
 	var reloads, stopped int64
@@ -542,16 +549,16 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	// reachable is a standing foe the hand may strike: any in range for a ranged hand, one in
 	// reach for a melee hand.
-	var reachable func(string, int) bool = func(hand string, foe int) bool {
+	var reachable func(data.Hand, int) bool = func(hand data.Hand, foe int) bool {
 		return hitPoints[foe] > 0 && (ranged[hand] || inReach[foe])
 	}
 	// A circle cut strikes each foe once, so nothing carries.
 	var carries int64
 	switch {
-	case input.Action == "circle_cut":
-	case slices.Contains(flags, "reaping_arc"):
+	case input.Action == data.ActionCircleCut:
+	case slices.Contains(flags, string(data.ActionReapingArc)):
 		carries = math.MaxInt64
-	case slices.Contains(flags, "carry_through"):
+	case slices.Contains(flags, data.PropertyCarryThrough):
 		carries = 1
 	}
 	for index := range strikes {
@@ -570,7 +577,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		afterParry = modifier.Target(input.Attacker.Modifiers, "attack_after_parry")
 	}
 	var unarmed int64
-	if input.Loadout.Main == "empty" {
+	if input.Loadout.Main == string(data.HandEmpty) {
 		if unarmed, err = on("unarmed_damage"); err != nil {
 			return Result{}, err
 		}
@@ -585,7 +592,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	var rolls []Roll = input.Rolls
 	var struckByMain map[int64]bool = map[int64]bool{}
-	var scissorLeft bool = input.Action == "full_attack" && slices.Contains(flags, "scissor_cut")
+	var scissorLeft bool = input.Action == data.ActionFullAttack && slices.Contains(flags, data.PropertyScissorCut)
 	var result Result = Result{Action: input.Action, Sequence: row.Key, AP: actionPoints, Strikes: []StrikeResult{}, HP: hitPoints}
 	result.Zone = zoneOf(ruleset, input.Maneuver)
 	for index := 0; index < len(queue); index++ {
@@ -605,7 +612,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 			}
 			carries--
 			carried = true
-			if input.Action == "full_attack" {
+			if input.Action == data.ActionFullAttack {
 				for later := index; later < len(queue); later++ {
 					queue[later].foe = standing
 				}
@@ -614,13 +621,13 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		}
 		if rounds := *counted.of(strike.hand); rounds != nil {
 			var loaded bool = rounds.Loaded != nil && *rounds.Loaded
-			if rounds.Rounds > 0 && loading[strike.hand] && !loaded && input.Action == "full_attack" && budget >= reloadCost(strike.hand) {
+			if rounds.Rounds > 0 && loading[strike.hand] && !loaded && input.Action == data.ActionFullAttack && budget >= reloadCost(strike.hand) {
 				budget -= reloadCost(strike.hand)
 				reloads++
 				loaded = true
 			}
 			if rounds.Rounds <= 0 || (loading[strike.hand] && !loaded) {
-				if input.Action != "full_attack" {
+				if input.Action != data.ActionFullAttack {
 					var why string = "must reload first"
 					if rounds.Rounds <= 0 {
 						why = "has no rounds left"
@@ -643,12 +650,12 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		rolls = rolls[1:]
 		var foe int64 = strike.foe
 		// A shield has no weapon dice, so a bash is never the Scissor Cut strike.
-		var scissor bool = scissorLeft && strike.hand == "off" && struckByMain[foe] && !bashing
+		var scissor bool = scissorLeft && strike.hand == data.HandOff && struckByMain[foe] && !bashing
 		var damage Damage = input.Damage
 		var skill int64 = input.Attacker.Skill
 		var properties []string = input.Attacker.WeaponProperties
 		var effects []data.AppliedEffect = input.Attacker.WeaponEffects
-		if strike.hand == "off" {
+		if strike.hand == data.HandOff {
 			if input.OffDamage != nil {
 				damage = *input.OffDamage
 			}
@@ -661,7 +668,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		if scissor {
 			damageRoll *= 2
 		}
-		var isBash bool = bashing && strike.hand == "off"
+		var isBash bool = bashing && strike.hand == data.HandOff
 		var perks []string = input.Attacker.Perks
 		if isBash {
 			// A shield has no weapon attribute, so no rider rides a bash (GD_S05_04).
@@ -669,18 +676,18 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		}
 		var strikeModifiers []modifier.Modifier = slices.Clone(input.Modifiers)
 		if strike.attack != 0 {
-			strikeModifiers = append(strikeModifiers, modifier.Modifier{Target: "attack_roll", Operation: modifier.Add, Value: float64(strike.attack), Source: "strike:" + strike.hand})
+			strikeModifiers = append(strikeModifiers, modifier.Modifier{Target: "attack_roll", Operation: modifier.Add, Value: float64(strike.attack), Source: "strike:" + string(strike.hand)})
 		}
 		strikeModifiers = append(strikeModifiers, asAttackRoll(stanceAttack)...)
-		if strike.hand == "main" && len(afterParry) > 0 {
+		if strike.hand == data.HandMain && len(afterParry) > 0 {
 			strikeModifiers = append(strikeModifiers, asAttackRoll(afterParry)...)
 			afterParry = nil
 		}
 		var defender combat.Defender = foes[foe]
 		defender.HitPoints = hitPoints[foe]
-		var strikeRange string
+		var strikeRange data.Range
 		if ranged[strike.hand] {
-			strikeRange = "ranged"
+			strikeRange = data.RangeRanged
 		}
 		outcome, err := combat.Run(ruleset, combat.Input{
 			Range: strikeRange,
@@ -697,13 +704,13 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		if err != nil {
 			return Result{}, err
 		}
-		var hit bool = outcome.Outcome == "hit"
+		var hit bool = outcome.Outcome == data.OutcomeHit
 		if scissor && hit {
 			scissorLeft = false
 		} else if scissor {
 			scissor = false
 		}
-		if hit && strike.hand == "main" {
+		if hit && strike.hand == data.HandMain {
 			struckByMain[foe] = true
 		}
 		var dropped bool = hitPoints[foe] > 0 && outcome.HitPoints == 0
@@ -746,11 +753,11 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 		}
 		// In an attack, only a next strike aimed at the critted foe is carried; one the caller
 		// aimed elsewhere keeps its foe, and the carry is not spent.
-		var aimedElsewhere bool = input.Action != "full_attack" && index < len(queue)-1 && queue[index+1].foe != foe
-		if outcome.Critical && !dropped && slices.Contains(flags, "carry_on_crit") && carries > 0 && other >= 0 && !aimedElsewhere {
+		var aimedElsewhere bool = input.Action != data.ActionFullAttack && index < len(queue)-1 && queue[index+1].foe != foe
+		if outcome.Critical && !dropped && slices.Contains(flags, data.PropertyCarryOnCrit) && carries > 0 && other >= 0 && !aimedElsewhere {
 			carries--
 			switch {
-			case index < len(queue)-1 && input.Action == "full_attack":
+			case index < len(queue)-1 && input.Action == data.ActionFullAttack:
 				for later := index + 1; later < len(queue); later++ {
 					queue[later].foe = other
 				}
@@ -764,7 +771,7 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	result.Stamina = actionPoints * ruleset.StaminaPerAP
 	if input.Ammunition != nil {
-		for _, hand := range []string{"main", "off"} {
+		for _, hand := range []data.Hand{data.HandMain, data.HandOff} {
 			if rounds := *counted.of(hand); rounds != nil && !loading[hand] {
 				rounds.Loaded = nil
 			} else if rounds != nil && rounds.Loaded == nil {

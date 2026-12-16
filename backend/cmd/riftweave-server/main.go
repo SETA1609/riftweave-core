@@ -28,6 +28,7 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 )
 
 // build is the server's build, set at link time (-ldflags "-X main.build=..."), dev otherwise.
@@ -84,7 +85,7 @@ func main() {
 		log.Fatal(err)
 	}
 	defer func() { _ = observer.shutdown(ctx) }()
-	directory, err := rulesetDirectory(dataFlag, os.Getenv)
+	directory, err := adapter.RulesetDirectory(dataFlag, os.Getenv)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -102,37 +103,13 @@ func main() {
 	log.Fatal(httpServer.ListenAndServe())
 }
 
-// rulesetDirectory finds the data as the agent CLI does (docs/backend/cli.md).
-func rulesetDirectory(dataFlag string, getenv func(string) string) (string, error) {
-	if dataFlag != "" {
-		return dataFlag, nil
-	}
-	if fromEnvironment := getenv("RIFTWEAVE_DATA"); fromEnvironment != "" {
-		return fromEnvironment, nil
-	}
-	directory, err := os.Getwd()
-	if err != nil {
-		return "", err
-	}
-	for {
-		var candidate string = filepath.Join(directory, "ruleset", "data")
-		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
-			return candidate, nil
-		}
-		var parent string = filepath.Dir(directory)
-		if parent == directory {
-			return "", errors.New("no ruleset/data found; pass --data <dir> or set RIFTWEAVE_DATA")
-		}
-		directory = parent
-	}
-}
-
 // api is the handler: the core, and the documents built once at start-up.
 
 // The server's routes besides a command's (docs/backend/api.md).
 const (
-	routeOpenAPI  = "/openapi.json"
-	routeCommands = "/v1/commands"
+	routeOpenAPI       = "/openapi.json"
+	routeCommands      = "/v1/commands"
+	routeCommandPrefix = "/v1/commands/"
 )
 
 type api struct {
@@ -231,65 +208,99 @@ func newAPI(opened *core.Core, schemaPath string, observer *telemetry) (http.Han
 // sessionPaths are the session endpoints and the operation each fills in.
 var sessionPaths = map[string]string{"/v1/sessions": "start", "/v1/sessions/step": "step", "/v1/sessions/replay": "replay"}
 
+// routes answers the fixed endpoints by exact path. Adding one is one row.
+var routes = map[string]func(*api, http.ResponseWriter, *http.Request){
+	pathHealth:    serveHealth,
+	pathReady:     serveReady,
+	pathVersion:   serveVersion,
+	routeOpenAPI:  serveOpenAPI,
+	routeCommands: serveCommands,
+}
+
 func (server *api) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
 	var path string = request.URL.Path
-	switch {
-	case path == pathHealth:
-		if allowed(writer, request, http.MethodGet) {
-			write(writer, http.StatusOK, []byte(`{"status":"ok"}`))
-		}
-	case path == pathReady:
-		if allowed(writer, request, http.MethodGet) {
-			write(writer, http.StatusOK, []byte(`{"status":"ready"}`)) // the ruleset loaded before the server listened
-		}
-	case path == pathVersion:
-		if allowed(writer, request, http.MethodGet) {
-			body, _ := json.Marshal(map[string]string{"build": build, "rules_version": core.RulesVersion})
-			write(writer, http.StatusOK, body)
-		}
-	case path == routeOpenAPI:
-		if allowed(writer, request, http.MethodGet) {
-			write(writer, http.StatusOK, server.openAPI)
-		}
-	case path == routeCommands:
-		if allowed(writer, request, http.MethodGet) {
-			write(writer, http.StatusOK, server.commands)
-		}
-	case strings.HasPrefix(path, "/v1/commands/"):
-		if !allowed(writer, request, http.MethodPost) {
-			return
-		}
-		var name string = strings.TrimPrefix(path, "/v1/commands/")
-		if slices.Contains(notServed, name) {
-			refused(request, kindNotFound)
-			fail(writer, http.StatusNotFound, fmt.Sprintf("%s is not served over HTTP; use the CLI with --dev", name))
-			return
-		}
-		if body, ok := readBody(writer, request); ok {
-			server.run(writer, request, name, body)
-		}
-	case sessionPaths[path] != "":
-		if !allowed(writer, request, http.MethodPost) {
-			return
-		}
-		body, ok := readBody(writer, request)
-		if !ok {
-			return
-		}
-		var fields map[string]json.RawMessage
-		if err := json.Unmarshal(body, &fields); err != nil || fields == nil {
-			refused(request, kindBadInput)
-			fail(writer, http.StatusBadRequest, "the body is not a JSON object")
-			return
-		}
-		operation, _ := json.Marshal(sessionPaths[path])
-		fields["operation"] = operation
-		input, _ := json.Marshal(fields)
-		server.run(writer, request, "session", input)
-	default:
-		refused(request, kindNotFound)
-		fail(writer, http.StatusNotFound, fmt.Sprintf("no endpoint %s", path))
+	if route, known := routes[path]; known {
+		route(server, writer, request)
+		return
 	}
+	if strings.HasPrefix(path, routeCommandPrefix) {
+		server.serveCommand(writer, request, path)
+		return
+	}
+	if sessionPaths[path] != "" {
+		server.serveSession(writer, request, path)
+		return
+	}
+	refused(request, kindNotFound)
+	fail(writer, http.StatusNotFound, fmt.Sprintf("no endpoint %s", path))
+}
+
+func serveHealth(_ *api, writer http.ResponseWriter, request *http.Request) {
+	if allowed(writer, request, http.MethodGet) {
+		write(writer, http.StatusOK, []byte(`{"status":"ok"}`))
+	}
+}
+
+func serveReady(_ *api, writer http.ResponseWriter, request *http.Request) {
+	if allowed(writer, request, http.MethodGet) {
+		write(writer, http.StatusOK, []byte(`{"status":"ready"}`)) // the ruleset loaded before the server listened
+	}
+}
+
+func serveVersion(_ *api, writer http.ResponseWriter, request *http.Request) {
+	if allowed(writer, request, http.MethodGet) {
+		body, _ := json.Marshal(map[string]string{"build": build, "rules_version": core.RulesVersion})
+		write(writer, http.StatusOK, body)
+	}
+}
+
+func serveOpenAPI(server *api, writer http.ResponseWriter, request *http.Request) {
+	if allowed(writer, request, http.MethodGet) {
+		write(writer, http.StatusOK, server.openAPI)
+	}
+}
+
+func serveCommands(server *api, writer http.ResponseWriter, request *http.Request) {
+	if allowed(writer, request, http.MethodGet) {
+		write(writer, http.StatusOK, server.commands)
+	}
+}
+
+// serveCommand runs the core command named after /v1/commands/.
+func (server *api) serveCommand(writer http.ResponseWriter, request *http.Request, path string) {
+	if !allowed(writer, request, http.MethodPost) {
+		return
+	}
+	var name string = strings.TrimPrefix(path, routeCommandPrefix)
+	if slices.Contains(notServed, name) {
+		refused(request, kindNotFound)
+		fail(writer, http.StatusNotFound, fmt.Sprintf("%s is not served over HTTP; use the CLI with --dev", name))
+		return
+	}
+	if body, ok := readBody(writer, request); ok {
+		server.run(writer, request, name, body)
+	}
+}
+
+// serveSession runs a session endpoint, filling in the operation the path names.
+func (server *api) serveSession(writer http.ResponseWriter, request *http.Request, path string) {
+	if !allowed(writer, request, http.MethodPost) {
+		return
+	}
+	body, ok := readBody(writer, request)
+	if !ok {
+		return
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(body, &fields); err != nil || fields == nil {
+		refused(request, kindBadInput)
+		fail(writer, http.StatusBadRequest, "the body is not a JSON object")
+		return
+	}
+	operation, _ := json.Marshal(sessionPaths[path])
+	fields["operation"] = operation
+	input, _ := json.Marshal(fields)
+	server.run(writer, request, "session", input)
 }
 
 // run calls the core inside a span named for the command, measures it, and maps its errors to a

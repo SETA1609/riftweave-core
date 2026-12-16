@@ -1,6 +1,8 @@
 package data
 
 import (
+	"encoding/json"
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -74,5 +76,133 @@ func TestLoadAndLoadItemsAreUnder80Lines(t *testing.T) {
 		if lines >= 80 {
 			t.Errorf("%s is %d lines", function.Name.Name, lines)
 		}
+	}
+}
+
+// splitSkills copies the ruleset and moves its skills into two files, the first half and the rest.
+func splitSkills(t *testing.T, first, second string) fstest.MapFS {
+	t.Helper()
+	var files fstest.MapFS = copyOfTheRuleset(t)
+	var wrapper map[string]json.RawMessage
+	if err := json.Unmarshal(files["skills/core.json"].Data, &wrapper); err != nil {
+		t.Fatal(err)
+	}
+	var rows []json.RawMessage
+	if err := json.Unmarshal(wrapper["skills"], &rows); err != nil {
+		t.Fatal(err)
+	}
+	var half int = len(rows) / 2
+	delete(files, "skills/core.json")
+	for name, part := range map[string][]json.RawMessage{first: rows[:half], second: rows[half:]} {
+		content, err := json.Marshal(map[string]any{"$schema": "../../schemas/skill.schema.json", "skills": part})
+		if err != nil {
+			t.Fatal(err)
+		}
+		files[name] = &fstest.MapFile{Data: content}
+	}
+	return files
+}
+
+func skillKeys(ruleset *Ruleset) []string {
+	var keys []string
+	for _, skill := range ruleset.Skills.Rows() {
+		keys = append(keys, skill.Key)
+	}
+	return keys
+}
+
+// BE_S02_09: a collection of two files loads as one table, in file-name order.
+func TestACollectionOfTwoFilesLoadsAsOneTableInFileOrder(t *testing.T) {
+	whole, err := Load(copyOfTheRuleset(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	split, err := Load(splitSkills(t, "skills/a.json", "skills/b.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fmt.Sprint(skillKeys(split)) != fmt.Sprint(skillKeys(whole)) || len(skillKeys(whole)) < 4 {
+		t.Errorf("split %v, whole %v", skillKeys(split), skillKeys(whole))
+	}
+	for index, key := range skillKeys(whole) {
+		if row, ok := split.Skills.Get(key); !ok || split.Skills.At(int32(index)) != row {
+			t.Errorf("skill %s is not at index %d", key, index)
+		}
+	}
+}
+
+func TestTheFileNamesSetTheOrderNotTheirContents(t *testing.T) {
+	whole, _ := Load(copyOfTheRuleset(t))
+	reversed, err := Load(splitSkills(t, "skills/z.json", "skills/a.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var keys []string = skillKeys(whole)
+	var half int = len(keys) / 2
+	var want []string = append(append([]string{}, keys[half:]...), keys[:half]...)
+	if fmt.Sprint(skillKeys(reversed)) != fmt.Sprint(want) {
+		t.Errorf("order %v, want %v", skillKeys(reversed), want)
+	}
+}
+
+func TestAKeyInTwoFilesIsOneErrorNamingBoth(t *testing.T) {
+	var files fstest.MapFS = splitSkills(t, "skills/a.json", "skills/b.json")
+	var wrapper map[string]json.RawMessage
+	if err := json.Unmarshal(files["skills/a.json"].Data, &wrapper); err != nil {
+		t.Fatal(err)
+	}
+	var first []json.RawMessage
+	if err := json.Unmarshal(wrapper["skills"], &first); err != nil {
+		t.Fatal(err)
+	}
+	var duplicate json.RawMessage = first[0]
+	var other map[string]json.RawMessage
+	if err := json.Unmarshal(files["skills/b.json"].Data, &other); err != nil {
+		t.Fatal(err)
+	}
+	var second []json.RawMessage
+	if err := json.Unmarshal(other["skills"], &second); err != nil {
+		t.Fatal(err)
+	}
+	other["skills"], _ = json.Marshal(append(second, duplicate))
+	content, _ := json.Marshal(other)
+	files["skills/b.json"] = &fstest.MapFile{Data: content}
+	_, err := Load(files)
+	if err == nil || !strings.Contains(err.Error(), "skills/a.json") || !strings.Contains(err.Error(), "skills/b.json") || !strings.Contains(err.Error(), "is in both") {
+		t.Errorf("error %v", err)
+	}
+}
+
+func TestAFileOfAnotherArrayInTheDirectoryIsLeftAlone(t *testing.T) {
+	var files fstest.MapFS = copyOfTheRuleset(t)
+	files["skills/notes.json"] = &fstest.MapFile{Data: []byte(`{"notes": [{"text": "not a skill"}]}`)}
+	files["skills/.draft.json"] = &fstest.MapFile{Data: []byte(`{"skills": [{"key": "ghost"}]}`)}
+	whole, err := Load(files)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := whole.Skills.Get("ghost"); ok {
+		t.Error("a dot file was read")
+	}
+}
+
+func TestAMissingCollectionIsStillAnErrorNamingItsFile(t *testing.T) {
+	var files fstest.MapFS = copyOfTheRuleset(t)
+	delete(files, "maneuvers/core.json")
+	if _, err := Load(files); err == nil || !strings.Contains(err.Error(), "maneuvers/core.json") {
+		t.Errorf("error %v", err)
+	}
+}
+
+// A collection whose array is not named like its directory keeps reading its one file.
+func TestACollectionNamedUnlikeItsDirectoryReadsItsOneFile(t *testing.T) {
+	var files fstest.MapFS = copyOfTheRuleset(t)
+	files["combat/other.json"] = &fstest.MapFile{Data: []byte(`{"damage_types": [{"key": "ghost"}]}`)}
+	ruleset, err := Load(files)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := ruleset.DamageTypes.Get("ghost"); ok {
+		t.Error("combat/other.json was read")
 	}
 }

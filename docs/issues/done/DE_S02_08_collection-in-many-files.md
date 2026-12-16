@@ -1,0 +1,15 @@
+#### DE_S02_08_collection-in-many-files A collection can live in many files, merged into one array
+- Status: done
+- Merged: #643, 2026-12-13
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-13
+- Do: owner question, 2026-12-13: is it better to keep one big array per collection, or many small files merged at load. Decision: the source may be split, the run-time shape stays one array per collection. [V 2026-12-13: `features/core.json` is 6,769 lines, `monsters/core.json` 2,025, `spells/core.json` 1,181, and every PR that adds a row edits the same file, which is why a long run of merges conflicted on the Development PR; the Go loader names one file per collection (`skills/core.json`, `derived/core.json`) in `backend/internal/data/load.go`, and `validate.py` reads one.]
+  - **The rule:** a collection is the files `data/<collection>/*.json`, in file-name order, each one a wrapper object with the same named array and the same `$schema` as today. The rows of all of them are one array. A `key` in two files is an error, unless a module lists it in `overrides` as now. The directory name `bases/` stays reserved for bases.
+  - **Same result as now:** a collection that stays in `core.json` loads exactly as before, so no data moves in this issue.
+  - **The in-memory shape is not changed.** The Go loader already builds a `Table[Row]`: a dense slice of rows and a key to `int32` index (`data.go`). That is the registry; it keeps one slice per collection and a typed row index, and a struct-of-arrays layout is added only where a measured hot loop reads one or two fields of many rows ([docs/theory/indexeddb.md#data-oriented-design](../../theory/indexeddb.md#data-oriented-design)) [A].
+  - **Fixture cases, not vectors:** `ruleset/tests/fixtures/collections/cases.json` (a duplicate key across files, a file with the wrong array name, two files as one table) is run by Python here and by Go in BE_S02_09. The Go test runs every file of `vectors/` as a core command, so these do not go there.
+- Keys: none (no schema field changes)
+- Files: ~8 (docs/core/data-model.md, docs/core/integrity.md, ruleset/scripts/validate.py, ruleset/scripts/test_integrity.py, ruleset/scripts/collection.py, ruleset/tests/fixtures/collections/cases.json, ruleset/scripts/test_collection.py, docs/decisions/DE_S02_08_collection-in-many-files.md, changes/DE_S02_08_collection-in-many-files.md, this issue)
+- See: docs/core/data-model.md, docs/core/composition.md, backend/internal/data/data.go (`Table`)
+- Done when: `validate.py` reads every `*.json` of a collection's directory as one array and fails a duplicate key across files; the vectors above pass; no data file moved; `validate.py` and the tests pass. The Go loader is `BE_S02_09_go-loader-reads-collection-files`.

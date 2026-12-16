@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
 )
 
 // The OpenAPI document is built from backend/contract/ at start-up, never written by hand
@@ -16,7 +16,6 @@ import (
 
 const (
 	componentPrefix = "#/components/schemas/"
-	rulesetPrefix   = "ruleset_"
 )
 
 // commandFile is the part of a contract file the document reads.
@@ -62,9 +61,9 @@ func rewrite(node any, local string) (any, error) {
 				continue
 			}
 			if reference, isText := child.(string); isText && key == keywordRef {
-				target, err := retarget(reference, local)
-				if err != nil {
-					return nil, err
+				target, known := adapter.Retarget(reference, local, componentPrefix)
+				if !known {
+					return nil, fmt.Errorf("$ref %q points outside the contract and schema.json", reference)
 				}
 				copied[key] = target
 				continue
@@ -88,20 +87,6 @@ func rewrite(node any, local string) (any, error) {
 		return copied, nil
 	}
 	return node, nil
-}
-
-func retarget(reference, local string) (string, error) {
-	for prefix, component := range map[string]string{
-		"common.json#/definitions/":                       "",
-		"../../ruleset/schemas/schema.json#/definitions/": rulesetPrefix,
-		"schema.json#/definitions/":                       rulesetPrefix,
-		"#/definitions/":                                  local,
-	} {
-		if name, found := strings.CutPrefix(reference, prefix); found {
-			return componentPrefix + component + name, nil
-		}
-	}
-	return "", fmt.Errorf("$ref %q points outside the contract and schema.json", reference)
 }
 
 // definitions reads a file's `definitions`, rewritten, into the components under a prefix.
@@ -169,7 +154,7 @@ func buildOpenAPI(schemaPath string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := definitions(shared, rulesetPrefix, components); err != nil {
+	if err := definitions(shared, adapter.RulesetPrefix, components); err != nil {
 		return nil, err
 	}
 	files, err := commandFiles()

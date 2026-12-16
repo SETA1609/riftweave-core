@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "begin",
+        "call": "arena_start",
+        "input": {
+          "seed": 7,
+          "combatants": []
+        }
+      },
+      {
+        "id": "strike",
+        "call": "arena_act",
+        "input": {
+          "entry": "attack"
+        }
+      },
+      {
+        "id": "sheet",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      }
+    ],
+    "return": [
+      "strike"
+    ]
+  },
+  "waves": [
+    [
+      "begin",
+      "sheet"
+    ],
+    [
+      "strike"
+    ]
+  ]
+}

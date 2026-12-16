@@ -91,12 +91,13 @@ func Run(ruleset *data.Ruleset, input Input) (Result, error) {
 	}
 	var live []modifier.Modifier = modifier.Live(emitted, input.ElapsedTurns, nil)
 	var bonus map[string]int64 = map[string]int64{}
+	var apply *modifier.Applier = modifier.On(live, ruleset.Origins)
 	for _, held := range live {
 		if _, done := bonus[held.Target]; done {
 			continue
 		}
-		value, err := modifier.Value(0, modifier.Target(live, held.Target), ruleset.Origins, 0, nil)
-		if err != nil {
+		value := apply.To(held.Target, 0)
+		if err := apply.Err(); err != nil {
 			return Result{}, err
 		}
 		bonus[held.Target] = value

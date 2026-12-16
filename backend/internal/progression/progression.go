@@ -7,6 +7,8 @@ package progression
 import (
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 	"sort"
 	"strings"
 
@@ -110,106 +112,152 @@ func requireField(operation, field string, given bool) error {
 	return &data.MissingInputError{Subject: "progression " + operation, Needs: field}
 }
 
-// Run is the `progression` command. Its result type depends on `op`.
+// The operation names the `progression` command takes. Each is a row of operations below.
+const (
+	operationXP        = "xp"
+	operationLevel     = "level"
+	operationLevelUp   = "level_up"
+	operationSpend     = "spend"
+	operationPointBuy  = "point_buy"
+	operationReadSkill = "read_skill"
+	operationTakePerk  = "take_perk"
+)
+
+// operations answers each operation name with its handler. Adding an operation is one row.
+var operations = map[string]func(*data.Ruleset, Input) (any, error){
+	operationXP:        runExperience,
+	operationLevel:     runLevel,
+	operationLevelUp:   runLevelUp,
+	operationSpend:     runSpend,
+	operationPointBuy:  runPointBuy,
+	operationReadSkill: runReadSkill,
+	operationTakePerk:  runTakePerk,
+	operationOptions:   runOptions,
+	operationListPerks: runListPerks,
+}
+
+// Run is the `progression` command. Its result type depends on `op`. An unknown operation names
+// the ones that exist.
 func Run(ruleset *data.Ruleset, input Input) (any, error) {
-	var rules *data.Progression = &ruleset.Progression
-	switch input.Operation {
-	case "xp":
-		return experienceFor(input, rules)
-	case "level":
-		if err := requireField(input.Operation, "xp", input.Experience != nil); err != nil {
-			return nil, err
-		}
-		var level int64 = rules.StartLevel
-		for level < rules.MaximumLevel {
-			needed, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: level + 1})
-			if err != nil {
-				return nil, err
-			}
-			if needed > *input.Experience {
-				break
-			}
-			level++
-		}
-		return levelResult{Level: level}, nil
-	case "level_up":
-		if err := requireField(input.Operation, "actor and the four rolls", input.Actor != nil && input.LuckRoll != nil && input.HPRoll != nil && input.MPRoll != nil && input.SPRoll != nil); err != nil {
-			return nil, err
-		}
-		var attributes actor.Attributes = input.Actor.Attributes
-		if !attributes.Has(rules.LuckMaximumAbility) {
-			return nil, &data.MissingInputError{Subject: "progression level_up", Needs: "the " + rules.LuckMaximumAbility.String() + " attribute"}
-		}
-		if *input.LuckRoll < rules.LuckRoll.Minimum || *input.LuckRoll > attributes.Get(rules.LuckMaximumAbility) {
-			return nil, errors.New("luck_roll out of range")
-		}
-		highest, err := rules.PoolRollMaximum.Evaluate(&attributes)
-		if err != nil {
-			return nil, err
-		}
-		var gain map[string]int64 = make(map[string]int64, 3)
-		for _, pool := range []struct {
-			roll *int64
-			key  string
-		}{{input.HPRoll, "hp"}, {input.MPRoll, "mp"}, {input.SPRoll, "sp"}} {
-			if *pool.roll < 0 || *pool.roll > highest {
-				return nil, errors.New(pool.key + "_roll out of range")
-			}
-			stat, err := ruleset.Derived.Require("derived stat", pool.key)
-			if err != nil {
-				return nil, err
-			}
-			gain[pool.key] = stat.PerLevelFlat + *pool.roll
-		}
-		points, err := rules.SkillPoints.Evaluate(&attributes, formula.Variable{Name: "luck_roll", Value: *input.LuckRoll})
-		if err != nil {
-			return nil, err
-		}
-		return LevelUpResult{SkillPoints: points, Perks: rules.PerksPerLevel, Gain: gain}, nil
-	case "spend":
-		var allGiven bool = input.Skill != nil && input.Tagged != nil && input.Points != nil
-		if err := requireField(input.Operation, "skill, tagged and points", allGiven); err != nil {
-			return nil, err
-		}
-		var cost int64 = rules.SkillCost.Normal
-		if *input.Tagged {
-			cost = rules.SkillCost.Tag
-		}
-		if input.Group != nil {
-			group, err := ruleset.SkillGroups.Require("skill group", *input.Group)
-			if err != nil {
-				return nil, err
-			}
-			if !group.IsTracked {
-				return nil, fmt.Errorf("skill group %q is not tracked", group.Key)
-			}
-			var members int64 = int64(len(group.SkillKeys()))
-			var step int64 = rules.SkillGroupCost.MembersPerStep
-			cost *= (members + step - 1) / step
-		}
-		var ranks int64 = min(*input.Points/cost, max(rules.SkillCap-*input.Skill, 0))
-		return spendResult{Ranks: ranks, Spent: ranks * cost, Left: *input.Points - ranks*cost}, nil
-	case "point_buy":
-		if err := requireField(input.Operation, "actor", input.Actor != nil); err != nil {
-			return nil, err
-		}
-		return pointBuy(rules, input.Actor.Attributes)
-	case "read_skill":
-		if err := requireField(input.Operation, "actor and read", input.Actor != nil && input.Read != nil); err != nil {
-			return nil, err
-		}
-		return readSkill(ruleset, input.Actor, *input.Read, input.Groups)
-	case "take_perk":
-		if err := requireField(input.Operation, "actor and perk", input.Actor != nil && input.Perk != nil); err != nil {
-			return nil, err
-		}
-		return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
-	case operationOptions:
-		return perkOptions(ruleset, input)
-	case operationListPerks:
-		return listPerks(ruleset, input.Perks)
+	if handler, known := operations[input.Operation]; known {
+		return handler(ruleset, input)
 	}
-	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation}
+	return nil, &data.NotDefinedError{Kind: "progression operation", Key: input.Operation, Known: slices.Sorted(maps.Keys(operations))}
+}
+
+func runExperience(ruleset *data.Ruleset, input Input) (any, error) {
+	return experienceFor(input, &ruleset.Progression)
+}
+
+func runLevel(ruleset *data.Ruleset, input Input) (any, error) {
+	var rules *data.Progression = &ruleset.Progression
+	if err := requireField(input.Operation, "xp", input.Experience != nil); err != nil {
+		return nil, err
+	}
+	var level int64 = rules.StartLevel
+	for level < rules.MaximumLevel {
+		needed, err := rules.ExperienceToReach.Evaluate(nil, formula.Variable{Name: "level", Value: level + 1})
+		if err != nil {
+			return nil, err
+		}
+		if needed > *input.Experience {
+			break
+		}
+		level++
+	}
+	return levelResult{Level: level}, nil
+}
+
+func runLevelUp(ruleset *data.Ruleset, input Input) (any, error) {
+	var rules *data.Progression = &ruleset.Progression
+	if err := requireField(input.Operation, "actor and the four rolls", input.Actor != nil && input.LuckRoll != nil && input.HPRoll != nil && input.MPRoll != nil && input.SPRoll != nil); err != nil {
+		return nil, err
+	}
+	var attributes actor.Attributes = input.Actor.Attributes
+	if !attributes.Has(rules.LuckMaximumAbility) {
+		return nil, &data.MissingInputError{Subject: "progression level_up", Needs: "the " + rules.LuckMaximumAbility.String() + " attribute"}
+	}
+	if *input.LuckRoll < rules.LuckRoll.Minimum || *input.LuckRoll > attributes.Get(rules.LuckMaximumAbility) {
+		return nil, errors.New("luck_roll out of range")
+	}
+	highest, err := rules.PoolRollMaximum.Evaluate(&attributes)
+	if err != nil {
+		return nil, err
+	}
+	var gain map[string]int64 = make(map[string]int64, 3)
+	for _, pool := range []struct {
+		roll *int64
+		key  string
+	}{{input.HPRoll, "hp"}, {input.MPRoll, "mp"}, {input.SPRoll, "sp"}} {
+		if *pool.roll < 0 || *pool.roll > highest {
+			return nil, errors.New(pool.key + "_roll out of range")
+		}
+		stat, err := ruleset.Derived.Require("derived stat", pool.key)
+		if err != nil {
+			return nil, err
+		}
+		gain[pool.key] = stat.PerLevelFlat + *pool.roll
+	}
+	points, err := rules.SkillPoints.Evaluate(&attributes, formula.Variable{Name: "luck_roll", Value: *input.LuckRoll})
+	if err != nil {
+		return nil, err
+	}
+	return LevelUpResult{SkillPoints: points, Perks: rules.PerksPerLevel, Gain: gain}, nil
+}
+
+func runSpend(ruleset *data.Ruleset, input Input) (any, error) {
+	var rules *data.Progression = &ruleset.Progression
+	var allGiven bool = input.Skill != nil && input.Tagged != nil && input.Points != nil
+	if err := requireField(input.Operation, "skill, tagged and points", allGiven); err != nil {
+		return nil, err
+	}
+	var cost int64 = rules.SkillCost.Normal
+	if *input.Tagged {
+		cost = rules.SkillCost.Tag
+	}
+	if input.Group != nil {
+		group, err := ruleset.SkillGroups.Require("skill group", *input.Group)
+		if err != nil {
+			return nil, err
+		}
+		if !group.IsTracked {
+			return nil, fmt.Errorf("skill group %q is not tracked", group.Key)
+		}
+		var members int64 = int64(len(group.SkillKeys()))
+		var step int64 = rules.SkillGroupCost.MembersPerStep
+		cost *= (members + step - 1) / step
+	}
+	var ranks int64 = min(*input.Points/cost, max(rules.SkillCap-*input.Skill, 0))
+	return spendResult{Ranks: ranks, Spent: ranks * cost, Left: *input.Points - ranks*cost}, nil
+}
+
+func runPointBuy(ruleset *data.Ruleset, input Input) (any, error) {
+	if err := requireField(input.Operation, "actor", input.Actor != nil); err != nil {
+		return nil, err
+	}
+	return pointBuy(&ruleset.Progression, input.Actor.Attributes)
+}
+
+func runReadSkill(ruleset *data.Ruleset, input Input) (any, error) {
+	if err := requireField(input.Operation, "actor and read", input.Actor != nil && input.Read != nil); err != nil {
+		return nil, err
+	}
+	return readSkill(ruleset, input.Actor, *input.Read, input.Groups)
+}
+
+func runTakePerk(ruleset *data.Ruleset, input Input) (any, error) {
+	if err := requireField(input.Operation, "actor and perk", input.Actor != nil && input.Perk != nil); err != nil {
+		return nil, err
+	}
+	return takePerk(ruleset, input.Actor, input.Perks, *input.Perk)
+}
+
+func runOptions(ruleset *data.Ruleset, input Input) (any, error) {
+	return perkOptions(ruleset, input)
+}
+
+func runListPerks(ruleset *data.Ruleset, input Input) (any, error) {
+	return listPerks(ruleset, input.Perks)
 }
 
 // pointBuy checks a creation point-buy against the creation block (docs/core/progression.md,

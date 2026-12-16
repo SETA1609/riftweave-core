@@ -83,5 +83,14 @@
     "gained": "{{name}} hinzugekommen ({{stacks}})",
     "lost": "{{name}} verschwunden",
     "stacks": "{{name}} Stapel von {{from}} auf {{to}}"
-  }
+  },
+  "templates": "Vorlagen",
+  "template": "Vorlage",
+  "take_on": "Übernehmen",
+  "outside_rules": "Außerhalb der Regeln bauen",
+  "outside_rules_hint": "Nach den Regeln gewährt die Spielleitung eine Vorlage aus einer Geschichte oder einem Spielereignis.",
+  "how_outside_rules": "Außerhalb der Regeln",
+  "how_granted": "Von der Spielleitung gewährt",
+  "no_templates": "Keine Vorlagen",
+  "drawback": "Nachteil"
 }

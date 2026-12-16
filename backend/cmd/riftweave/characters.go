@@ -96,82 +96,174 @@ func charactersCommand(args []string, dataFlag string, stdout, stderr io.Writer,
 	if err != nil {
 		return fail(stderr, exitInput, "%v", err)
 	}
-	if by, given := options["--as"]; given && !slices.Contains(files.ChangedBy, by) {
+	if by, given := options[flagAs]; given && !slices.Contains(files.ChangedBy, by) {
 		return fail(stderr, exitInput, "--as takes gm or player, not %q", by)
 	}
-	var wants = func(count int) bool { return len(positional) == count }
-	switch {
-	case args[0] == characterList && wants(0):
-		entries, err := library.List()
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		printJSON(stdout, entries)
-	case args[0] == characterShow && wants(1):
-		saved, err := library.Open(positional[0])
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		printJSON(stdout, saved)
-	case args[0] == characterExport && (wants(1) || wants(2)):
-		encoded, err := library.Export(positional[0])
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		if wants(1) {
-			_, _ = stdout.Write(encoded)
-			return exitOK
-		}
-		if err := os.WriteFile(positional[1], encoded, 0o644); err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-	case args[0] == characterDuplicate && wants(1):
-		copied, err := library.Duplicate(positional[0], options["--as"])
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		printJSON(stdout, copied)
-	case args[0] == characterDelete && wants(1):
-		if err := library.Delete(positional[0]); err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		printJSON(stdout, map[string]string{"deleted": positional[0]})
-	case args[0] == characterImport && wants(1):
-		return charactersImport(library, positional[0], options, directory, file, settingsFile, stdout, stderr)
-	case args[0] == characterParty && len(positional) == 3 && positional[0] == partyAdd:
-		session, err := os.ReadFile(positional[1])
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		updated, err := library.PartyAdd(session, positional[2])
-		if err != nil {
-			return fail(stderr, exitInput, "%v; nothing changed", err)
-		}
-		if err := os.WriteFile(positional[1], updated, 0o644); err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		printJSON(stdout, map[string]string{"added": positional[2], "session": positional[1]})
-	case args[0] == characterParty && len(positional) == 3 && positional[0] == partyExport:
-		session, err := os.ReadFile(positional[1])
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		exported, updated, err := library.PartyExport(session)
-		if err != nil {
-			return fail(stderr, exitInput, "%v; nothing written", err)
-		}
-		written, err := writeAll(positional[2], exported)
-		if err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		// The session records the export, so the next one counts on from it.
-		if err := os.WriteFile(positional[1], updated, 0o644); err != nil {
-			return fail(stderr, exitInput, "%v", err)
-		}
-		printJSON(stdout, map[string][]string{"written": written})
-	default:
-		return fail(stderr, exitInput, "usage: riftweave %s", charactersUsage)
+	call := charactersCall{args: args, positional: positional, options: options, directory: directory, file: file, settingsFile: settingsFile, library: library, stdout: stdout, stderr: stderr}
+	if action, known := characterActions[args[0]]; known {
+		return action(call)
 	}
+	return call.usage()
+}
+
+// charactersCall is one `characters` action with what it reads: its positional words and flags,
+// the library, and the directory, file, and settings file of the device.
+type charactersCall struct {
+	args         []string
+	positional   []string
+	options      map[string]string
+	directory    string
+	file         settings.File
+	settingsFile string
+	library      characters.Library
+	stdout       io.Writer
+	stderr       io.Writer
+}
+
+// characterActions answers each `characters` action with its handler. Adding one is one row.
+var characterActions = map[string]func(charactersCall) int{
+	characterList:      listCharacters,
+	characterShow:      showCharacter,
+	characterExport:    exportCharacter,
+	characterDuplicate: duplicateCharacter,
+	characterDelete:    deleteCharacter,
+	characterImport:    importCharacter,
+	characterParty:     partyCharacters,
+}
+
+// partyActions answers each `characters party` action by its first word.
+var partyActions = map[string]func(charactersCall) int{
+	partyAdd:    partyAddAction,
+	partyExport: partyExportAction,
+}
+
+func (call charactersCall) wants(count int) bool { return len(call.positional) == count }
+
+func (call charactersCall) usage() int {
+	return fail(call.stderr, exitInput, "usage: riftweave %s", charactersUsage)
+}
+
+func listCharacters(call charactersCall) int {
+	if !call.wants(0) {
+		return call.usage()
+	}
+	entries, err := call.library.List()
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	printJSON(call.stdout, entries)
+	return exitOK
+}
+
+func showCharacter(call charactersCall) int {
+	if !call.wants(1) {
+		return call.usage()
+	}
+	saved, err := call.library.Open(call.positional[0])
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	printJSON(call.stdout, saved)
+	return exitOK
+}
+
+// exportCharacter writes the character to stdout, or to the file named second.
+func exportCharacter(call charactersCall) int {
+	if !call.wants(1) && !call.wants(2) {
+		return call.usage()
+	}
+	encoded, err := call.library.Export(call.positional[0])
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	if call.wants(1) {
+		_, _ = call.stdout.Write(encoded)
+		return exitOK
+	}
+	if err := os.WriteFile(call.positional[1], encoded, 0o644); err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	return exitOK
+}
+
+func duplicateCharacter(call charactersCall) int {
+	if !call.wants(1) {
+		return call.usage()
+	}
+	copied, err := call.library.Duplicate(call.positional[0], call.options[flagAs])
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	printJSON(call.stdout, copied)
+	return exitOK
+}
+
+func deleteCharacter(call charactersCall) int {
+	if !call.wants(1) {
+		return call.usage()
+	}
+	if err := call.library.Delete(call.positional[0]); err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	printJSON(call.stdout, map[string]string{"deleted": call.positional[0]})
+	return exitOK
+}
+
+func importCharacter(call charactersCall) int {
+	if !call.wants(1) {
+		return call.usage()
+	}
+	return charactersImport(call.library, call.positional[0], call.options, call.directory, call.file, call.settingsFile, call.stdout, call.stderr)
+}
+
+// partyCharacters runs `characters party add` or `characters party export`.
+func partyCharacters(call charactersCall) int {
+	if len(call.positional) != 3 {
+		return call.usage()
+	}
+	action, known := partyActions[call.positional[0]]
+	if !known {
+		return call.usage()
+	}
+	return action(call)
+}
+
+// partyAddAction adds a saved character to the session file, which records the add.
+func partyAddAction(call charactersCall) int {
+	session, err := os.ReadFile(call.positional[1])
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	updated, err := call.library.PartyAdd(session, call.positional[2])
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v; nothing changed", err)
+	}
+	if err := os.WriteFile(call.positional[1], updated, 0o644); err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	printJSON(call.stdout, map[string]string{"added": call.positional[2], "session": call.positional[1]})
+	return exitOK
+}
+
+// partyExportAction writes the party to the directory named third, and the session records the export.
+func partyExportAction(call charactersCall) int {
+	session, err := os.ReadFile(call.positional[1])
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	exported, updated, err := call.library.PartyExport(session)
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v; nothing written", err)
+	}
+	written, err := writeAll(call.positional[2], exported)
+	if err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	// The session records the export, so the next one counts on from it.
+	if err := os.WriteFile(call.positional[1], updated, 0o644); err != nil {
+		return fail(call.stderr, exitInput, "%v", err)
+	}
+	printJSON(call.stdout, map[string][]string{"written": written})
 	return exitOK
 }
 

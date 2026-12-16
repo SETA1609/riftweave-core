@@ -13,10 +13,10 @@ import (
 	"io/fs"
 	"os"
 	"slices"
-	"strings"
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/registry"
 )
 
 // Runner runs one command on JSON input, as core.Core.Run does.
@@ -110,6 +110,7 @@ const (
 	toolSessionStep   = "session_step"
 	toolSessionReplay = "session_replay"
 	toolSessionDev    = "session_dev"
+	toolSearch        = "search"
 )
 
 // The MCP methods the server answers.
@@ -120,12 +121,8 @@ const (
 	methodToolsCall  = "tools/call"
 )
 
-// JSON Schema's keywords a tool's schema is rewritten by, and JSON's null.
-const (
-	keywordSchema = "$schema"
-	keywordRef    = "$ref"
-	jsonNull      = "null"
-)
+// JSON's null.
+const jsonNull = "null"
 
 // ProfileTools are the tools UseProfiles adds.
 var ProfileTools = []string{toolProfileGet, toolProfileSelect, toolProfileClear}
@@ -150,7 +147,11 @@ func (server *Server) UseProfiles(profiles Profiles) {
 
 // New builds the tools from the contract and the ruleset's schema.json at schemaPath.
 func New(run Runner, schemaPath string, dev bool) (*Server, error) {
-	pool, err := definitionPool(schemaPath)
+	shared, err := os.ReadFile(schemaPath)
+	if err != nil {
+		return nil, err
+	}
+	pool, err := registry.DefinitionPool(shared)
 	if err != nil {
 		return nil, err
 	}
@@ -163,32 +164,14 @@ func New(run Runner, schemaPath string, dev bool) (*Server, error) {
 		if err != nil {
 			return nil, fmt.Errorf("contract for %s: %w", name, err)
 		}
-		var file struct {
-			Summary       string         `json:"summary"`
-			Doc           string         `json:"doc"`
-			Documentation string         `json:"documentation"`
-			InputSchema   map[string]any `json:"input_schema"`
-			Definitions   map[string]any `json:"definitions"`
-		}
-		if err := json.Unmarshal(content, &file); err != nil {
+		entry, err := registry.ReadEntry(name, content, pool)
+		if err != nil {
 			return nil, fmt.Errorf("contract for %s: %w", name, err)
 		}
-		var own map[string]any = map[string]any{}
-		for key, schema := range file.Definitions {
-			own[name+"_"+key] = rewrite(schema, name+"_")
-		}
-		schema, err := standalone(rewrite(file.InputSchema, name+"_").(map[string]any), pool, own)
-		if err != nil {
-			return nil, fmt.Errorf("%s input: %w", name, err)
-		}
-		var document string = file.Documentation
-		if document == "" {
-			document = file.Doc
-		}
-		server.tools = append(server.tools, Tool{Name: name, Description: file.Summary + " The rules are in " + document + ".", InputSchema: schema})
+		server.tools = append(server.tools, Tool{Name: name, Description: entry.Summary + " The rules are in " + entry.Docs + ".", InputSchema: entry.InputSchema})
 	}
 	for _, session := range sessionTools(dev) {
-		schema, err := standalone(session.InputSchema, pool, nil)
+		schema, err := registry.Standalone(session.InputSchema, pool, nil)
 		if err != nil {
 			return nil, fmt.Errorf("%s input: %w", session.Name, err)
 		}
@@ -222,119 +205,6 @@ func sessionTools(dev bool) []Tool {
 			map[string]any{"type": "object", "properties": map[string]any{"operation": map[string]any{"type": "string"}}, "required": []string{"operation"}}})
 	}
 	return tools
-}
-
-// definitionPool is every shared definition a tool may reach, under its $defs name: common.json's
-// under their own name, schema.json's with a ruleset_ prefix.
-func definitionPool(schemaPath string) (map[string]any, error) {
-	var pool map[string]any = map[string]any{}
-	common, err := fs.ReadFile(contract.Files, "common.json")
-	if err != nil {
-		return nil, err
-	}
-	shared, err := os.ReadFile(schemaPath)
-	if err != nil {
-		return nil, err
-	}
-	for _, source := range []struct {
-		content []byte
-		prefix  string
-	}{{common, ""}, {shared, "ruleset_"}} {
-		var file struct {
-			Definitions map[string]any `json:"definitions"`
-		}
-		if err := json.Unmarshal(source.content, &file); err != nil {
-			return nil, err
-		}
-		for name, schema := range file.Definitions {
-			pool[source.prefix+name] = rewrite(schema, source.prefix)
-		}
-	}
-	return pool, nil
-}
-
-// rewrite copies a schema with every $ref pointing into $defs, and drops $schema. `local` is the
-// prefix a `#/definitions/` ref gets in the file it came from.
-func rewrite(node any, local string) any {
-	switch value := node.(type) {
-	case map[string]any:
-		var copied map[string]any = make(map[string]any, len(value))
-		for key, child := range value {
-			if key == keywordSchema {
-				continue
-			}
-			if target, isText := child.(string); isText && key == keywordRef {
-				copied[key] = retarget(target, local)
-				continue
-			}
-			copied[key] = rewrite(child, local)
-		}
-		return copied
-	case []any:
-		var copied []any = make([]any, len(value))
-		for index, child := range value {
-			copied[index] = rewrite(child, local)
-		}
-		return copied
-	}
-	return node
-}
-
-func retarget(target, local string) string {
-	for _, rule := range []struct{ prefix, into string }{
-		{"common.json#/definitions/", ""},
-		{"../../ruleset/schemas/schema.json#/definitions/", "ruleset_"},
-		{"schema.json#/definitions/", "ruleset_"},
-		{"#/definitions/", local},
-	} {
-		if name, found := strings.CutPrefix(target, rule.prefix); found {
-			return defsPrefix + rule.into + name
-		}
-	}
-	return target
-}
-
-// standalone adds to a schema, under $defs, every definition it reaches.
-func standalone(schema map[string]any, pool, own map[string]any) (map[string]any, error) {
-	var defs map[string]any = map[string]any{}
-	var pending []any = []any{schema}
-	for len(pending) > 0 {
-		var node any = pending[len(pending)-1]
-		pending = pending[:len(pending)-1]
-		switch value := node.(type) {
-		case map[string]any:
-			if target, ok := value["$ref"].(string); ok {
-				name, local := strings.CutPrefix(target, defsPrefix)
-				if !local {
-					return nil, fmt.Errorf("$ref %q points outside the contract and schema.json", target)
-				}
-				if _, seen := defs[name]; !seen {
-					definition, found := own[name]
-					if !found {
-						definition, found = pool[name]
-					}
-					if !found {
-						return nil, fmt.Errorf("$ref %q names no definition", target)
-					}
-					defs[name] = definition
-					pending = append(pending, definition)
-				}
-			}
-			for _, child := range value {
-				pending = append(pending, child)
-			}
-		case []any:
-			pending = append(pending, value...)
-		}
-	}
-	var copied map[string]any = make(map[string]any, len(schema)+1)
-	for key, value := range schema {
-		copied[key] = value
-	}
-	if len(defs) > 0 {
-		copied["$defs"] = defs
-	}
-	return copied, nil
 }
 
 // Serve answers each line of `in` on `out` until `in` ends.
@@ -449,6 +319,8 @@ var errNoSession = errors.New("no session is held; call session_start or session
 // call runs one tool: a command on its arguments, or a session tool on the held session.
 func (server *Server) call(name string, raw json.RawMessage, arguments map[string]json.RawMessage) ([]byte, error) {
 	switch name {
+	case toolSearch:
+		return server.search(raw)
 	case toolProfileGet:
 		return server.profiles.Get()
 	case toolProfileSelect:

@@ -374,7 +374,7 @@ func act(ruleset *data.Ruleset, state *State, key string) (Done, error) {
 		return Done{}, err
 	}
 	var ap int64 = state.Turn.AP
-	result, err := attack.Run(ruleset, attack.Input{Action: key, Loadout: menuInput.Loadout, AP: &ap, Attacker: attacker, Foes: defenders, Damage: damage, Rolls: made})
+	result, err := attack.Run(ruleset, attack.Input{Action: data.Action(key), Loadout: menuInput.Loadout, AP: &ap, Attacker: attacker, Foes: defenders, Damage: damage, Rolls: made})
 	if err != nil {
 		return Done{}, err
 	}

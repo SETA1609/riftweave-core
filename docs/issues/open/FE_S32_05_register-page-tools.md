@@ -1,12 +1,12 @@
-#### FE_S32_05_register-page-tools Register the commands as WebMCP tools in the web app (frontend)
+#### FE_S32_05_register-page-tools Register `search` and `execute` as WebMCP tools in the web app (frontend)
 - Status: todo
 - Priority: low
-- Needs: BE_S32_03_contract-tools-for-the-page, QA_S32_04_webmcp-e2e-spec
-- Modified: 2026-12-09
+- Needs: BE_S32_03_contract-tools-for-the-page, BE_S32_09_plan-executor, QA_S32_04_webmcp-e2e-spec
+- Modified: 2026-12-14
 - Do: Owner request, 2026-12-09: the web app registers its commands as page tools, so an agent in the browser can call them.
-  - **An adapter, `webmcp.ts`:** if the browser has WebMCP (the spike's entry point), it registers one tool per command from the list of BE_S32_03, each with the contract's `inputSchema`. Its `execute` validates the arguments itself, runs the command through the app's transport (the API or the WebAssembly core, `api.ts`), and returns the answer as JSON. Without WebMCP it does nothing.
-  - **A tool that changes a saved game** (a session step) asks the person to confirm in the page before it runs, and an agent cannot confirm for them [A]. Read-only tools run at once.
-  - **Tools are removed** with an `AbortSignal` when the page closes or the game changes, and the list follows the `toolchange` event.
+  - **An adapter, `webmcp.ts`:** if the browser has WebMCP (the spike's entry point), it registers two tools, `search` and `execute` (reworked 2026-12-14, PO_S32_06), with the definitions of BE_S32_03. Each runs the core command of that name through the app's transport (the API or the WebAssembly core, `api.ts`), and returns the answer as JSON; the core validates the plan, not the adapter. Without WebMCP it does nothing.
+  - **A plan with a step that changes a saved game** (a function with `mutates`) asks the person to confirm in the page before it runs, naming each such step, and an agent cannot confirm for them [A]. A plan of read-only steps runs at once.
+  - **The two tools are removed** with an `AbortSignal` when the page closes or the game changes, and the list follows the `toolchange` event.
   - No rule in the adapter; every number comes from the core. Turns only (FE_S25_11), no stamina (FE_S25_12). Locales in en, de, and es for the confirmation.
 - Keys: `webmcp.ts`, a confirmation panel
 - Files: ~10 (frontend/src/app/webmcp.*, a confirm component, app.ts, the locales, frontend/e2e/webmcp.spec.ts, docs/backend/frontend.md, docs/decisions/FE_S32_05_register-page-tools.md, changes/FE_S32_05_register-page-tools.md)

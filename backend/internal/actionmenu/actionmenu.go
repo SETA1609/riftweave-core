@@ -153,7 +153,7 @@ type menu struct {
 	sequence         *data.AttackSequence
 	modifiers        []modifier.Modifier
 	maneuvers        []*data.Maneuver
-	stances          []*data.Stance
+	stances          []*data.StanceRow
 	spells           []*data.Spell
 	grantsCircleCut  bool
 	commands         bool
@@ -244,7 +244,7 @@ func build(ruleset *data.Ruleset, input *Input, sequence *data.AttackSequence) (
 	}
 	slices.Sort(stanceKeys)
 	for _, key := range stanceKeys {
-		var index int = slices.IndexFunc(ruleset.Stances.Rows, func(row data.Stance) bool { return row.Key == key })
+		var index int = slices.IndexFunc(ruleset.Stances.Rows, func(row data.StanceRow) bool { return row.Key == key })
 		if index < 0 {
 			return nil, fmt.Errorf("stance %q is not defined", key)
 		}
@@ -291,8 +291,9 @@ func (built *menu) entries(kind Kind) ([]Entry, error) {
 
 // costed is an entry's AP: its base after the modifiers on its own key, never below 0.
 func (built *menu) costed(key string, base int64) (int64, error) {
-	value, err := modifier.Value(base, modifier.Target(built.modifiers, key), built.ruleset.Origins, 0, nil)
-	if err != nil {
+	var apply *modifier.Applier = modifier.On(built.modifiers, built.ruleset.Origins)
+	value := apply.To(key, base)
+	if err := apply.Err(); err != nil {
 		return 0, err
 	}
 	return max(value, 0), nil
