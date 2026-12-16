@@ -4,8 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
-	"path"
-	"reflect"
 	"slices"
 	"strings"
 
@@ -57,53 +55,15 @@ func loadTable[Row any](loader *rulesetLoader, file, collection string, keyOf fu
 	return newTable(rows, keyOf)
 }
 
-// readRows returns the rows of a collection. A collection named like its directory (skills/core.json
-// with skills) is every file of that directory that holds the array, merged in file-name order
-// (BE_S02_09); any other collection is the one file named.
+// readRows returns the rows of a collection, decoded into Row: CollectionRows reads them (a collection
+// named like its directory is every file of that directory, BE_S02_09), and each row is decoded here.
 func readRows[Row any](fileSystem fs.FS, file, collection string) ([]Row, error) {
-	directory := path.Dir(file)
-	if path.Base(directory) != collection {
-		content, err := fs.ReadFile(fileSystem, file)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", file, err)
-		}
-		rows, err := decodeCollection[Row](content, collection)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", file, err)
-		}
-		return rows, nil
-	}
-	return readDirectory[Row](fileSystem, file, directory, collection)
-}
-
-// readDirectory merges the files of a directory that hold the collection's array, and decodes the
-// merged rows. The file named by file must be one of the directory's files that holds the array:
-// with none, the error names file.
-func readDirectory[Row any](fileSystem fs.FS, file, directory, collection string) ([]Row, error) {
-	names, err := collectionFiles(fileSystem, directory)
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", file, err)
-	}
-	var files []CollectionFile
-	for _, name := range names {
-		content, err := fs.ReadFile(fileSystem, name)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
-		}
-		wrapper, err := topLevelObject(content)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
-		}
-		if _, holds := wrapper[collection]; holds {
-			files = append(files, CollectionFile{Name: name, Content: content})
-		}
-	}
-	if len(files) == 0 {
-		return nil, fmt.Errorf("%s: no file of %s in %s", file, collection, directory)
-	}
-	merged, err := MergeCollection(files, collection, identityKey, nil)
+	merged, err := CollectionRows(fileSystem, file, collection)
 	if err != nil {
 		return nil, err
+	}
+	if merged == nil {
+		return nil, nil
 	}
 	rows := make([]Row, len(merged))
 	for index, raw := range merged {
@@ -112,19 +72,6 @@ func readDirectory[Row any](fileSystem fs.FS, file, directory, collection string
 		}
 	}
 	return rows, nil
-}
-
-// decodeCollection decodes the array a file names collection in one pass, through a wrapper
-// struct built for that name, as a hand-written `struct{ Skills []Skill }` would.
-func decodeCollection[Row any](content []byte, collection string) ([]Row, error) {
-	var wrapper reflect.Type = reflect.StructOf([]reflect.StructField{
-		{Name: "Rows", Type: reflect.TypeFor[[]Row](), Tag: reflect.StructTag(`json:"` + collection + `"`)},
-	})
-	var target reflect.Value = reflect.New(wrapper)
-	if err := json.Unmarshal(content, target.Interface()); err != nil {
-		return nil, err
-	}
-	return target.Elem().Field(0).Interface().([]Row), nil
 }
 
 // tableFiles is every step of Load, in the order the rules need: the combat pipeline before the
