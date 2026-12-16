@@ -138,8 +138,62 @@ state beside the encounter (`session.arena`), so a fight saves and replays from 
   its `side` (`party` or `foes`), `control` (`manual` by default, or `auto`), its initiative, AGI
   and LCK, the `ap` pool a turn starts with, `hp`, the action menu's `menu` input (without `ap`),
   the `attacker` and `damage` of `attack_sequence`, a `dice` expression (`1d6`), and the `defender`
-  numbers a foe's strike reads. Building these from a stored actor or a monster key is a later
-  step (the decision records it). [A]
+  numbers a foe's strike reads. Building them from who a fighter is, not by hand, is
+  [below](#building-the-fighters).
+### Building the fighters
+
+Owner request, 2026-12-16 (GD_S08_41): `arena start` will also take the two sides as who they are,
+and build each `arena_combatant` from commands and tables that already exist. The builder adds no
+number; every field below names where it comes from. `combatants` as given keeps working.
+[A: the builder is BE_S08_36 for foes and BE_S08_42 for the party]
+
+**The entries.**
+
+| Side | Entry | Meaning |
+| --- | --- | --- |
+| `party` | `{ actor, weapon?, off?, control? }` | `actor` a stored actor; `weapon` a `core:weapon/<key>` ref for the main hand (none: unarmed, `empty`); `off` an `offHand` word, default `empty`; `control` as a fighter's |
+| `foes` | `{ monster, count?, control? }` | `monster` a `core:monster/<key>`; `count` how many, default 1 |
+
+**The numbers.** One row per field of the fighter:
+
+| Field | Source |
+| --- | --- |
+| `id` | a party fighter's is the actor's `name`; a foe's is the monster key, with `-1`, `-2`, ... when `count` is more than 1 |
+| `initiative`, `hp`, `ap` | `derived` on the actor (a party fighter), `monster_sheet` on the monster row (a foe) |
+| `agi`, `lck` | the actor's or the monster's attribute; a missing one reads 0 (`docs/core/actor-sheet.md`) |
+| `menu.actor` | the attributes (and perks, spells, flags the actor holds) |
+| `menu.loadout` | `main`: `two_handed` when the weapon has that property, else `light` when it has `light`, else `one_handed`; `off`; `main_skill` the weapon row's `skill`; `weapon_properties` the weapon row's |
+| `attacker.skill` | the rating of the weapon's skill: `progression` read-skill on the sheet (a party fighter), `monster_sheet`'s `read_skills` (a foe) |
+| `attacker.attributes`, `.weapon_properties` | the same attributes and properties |
+| `damage.type`, `dice` | the weapon row's `weapon.damage.type` and `dice`, after its base and material overrides (a base that is an item is its own row) |
+| `damage.ability` | `agi` when the weapon has `finesse`, else `str` (`docs/modules/monsters.md`, a finesse weapon) |
+| `defender.evasion_skill` | the rating of Evasion, read as the attack skill is |
+| `defender.armor_dr` | the sum of the worn pieces' DR (`dr_base` + the material's `armor.defense`, `docs/modules/armor.md`); 0 for a fighter that wears none |
+
+A monster's weapon is the `weapon` of the first of its `attacks`. [A] A party `armor` list of pieces
+and a shield (`shield_dr`) are the next step: `BE_S08_42` files them with the worn-armor rules, and
+until then `armor_dr` is 0 or given by hand. A monster's `effects` (the bandit's `damage_force` 6 and
+`knockdown`) are not part of the arena's strike yet: the arena resolves an attack as `attack_sequence`
+does, with the weapon's dice, so those effects are left out and no number stands in for them. [U]
+
+**Ties.** `encounter` orders by initiative, then AGI, then LCK, then the fighter's `rolls`. Fighters
+the builder makes from one entry are identical, so it gives them `rolls` that put the lower number
+first (`bandit-1` before `bandit-2`) and uses no random roll. Two different fighters that tie on all
+three are refused with `encounter`'s words. [A]
+
+**Refusals,** each in words that name the thing: `unknown monster "x"`; `actor "Mara" has no skill
+"blades" the weapon "longsword" needs` is not a refusal (an unwritten skill reads its start), but an
+actor the menu cannot read (an attribute that is not a number) is refused with `action_menu`'s words;
+a weapon ref that is not a weapon, `"x" is not a weapon`; a `count` below 1; and two party fighters
+with the same name, `two fighters are named "Mara"`.
+
+**Worked fighters.** `ruleset/tests/fixtures/arena_fighters.json` holds two: a level 1 actor with
+STR 6 and Blades 40 and a longsword (59 HP, AP 3, initiative 5, Blades 40, Evasion 15 from AGI 5,
+`1d8` slashing on STR), and two bandits (23 HP, AP 3, initiative 4, Blades 30 and Evasion 30 from the
+level 1 monster pool, a shortsword `1d6` slashing on AGI). `scripts/test_arena_fighters.py` builds both
+from `derived`, `monster_sheet`, the skill read, and the weapon rows, and compares; the Go builder is
+checked against the same file. [V 2026-12-16, `python test_arena_fighters.py`]
+
 - **Rolls come from the seed.** The roll after `draws` rolls is SplitMix64 at
   `seed + (draws + 1) * 0x9E3779B97F4A7C15`, reduced to `1 + value mod sides`: a d100 for the
   attack, then each damage die. An attack draws for the most strikes one entry can make and keeps
