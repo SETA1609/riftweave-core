@@ -1,5 +1,5 @@
 #### GD_S01_19_worn-armor-against-the-damage-bands A worn armor set no longer stops every hit the damage bands allow (ruleset)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16
