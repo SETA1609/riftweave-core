@@ -397,18 +397,13 @@ export class Saves {
   }
 
   /** Autosave: the session after a step, in the store before the next step runs. */
-  async record(id: string, session: Session): Promise<void>;
-  /** The old one-argument form: to be removed by FE_S27_06. */
-  async record(session: Session): Promise<void>;
-  async record(first: string | Session, second?: Session): Promise<void> {
-    if (typeof first === 'string') {
-      throw new Error(`FE_S27_06: record(${first}, session) is not implemented`);
+  async record(id: string, session: Session): Promise<void> {
+    if (typeof id !== 'string') {
+      throw new Error('record needs the save id as its first argument, then the session');
     }
-    const session = first;
-    void second;
     const current = this.current();
-    if (current === null) {
-      return;
+    if (current === null || current.id !== id) {
+      throw new Error(`save ${id} is not the current save`);
     }
     await this.write({ ...current, session, last_played: new Date().toISOString() });
   }

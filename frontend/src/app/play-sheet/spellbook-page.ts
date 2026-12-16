@@ -145,12 +145,13 @@ export class SpellbookPage {
   private async submit(build: () => Promise<SessionStep>, feedsCost: boolean): Promise<void> {
     const session: Session | undefined = this.save()?.session;
     if (!session || this.busy()) return;
+    const id = this.saves.current()?.id;
     this.busy.set(true);
     this.result.set(null);
     this.error.set('');
     try {
       const answer = await this.api.step(session, await build());
-      await this.saves.record(answer.session);
+      if (id) await this.saves.record(id, answer.session);
       this.result.set(inTurns(answer.result) as Record<string, unknown>);
       if (feedsCost) this.crafted.set(answer.result);
     } catch (failure) {

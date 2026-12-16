@@ -176,12 +176,13 @@ export class PlaySheet {
   async play(next: SessionStep): Promise<void> {
     const session: Session | undefined = this.save()?.session;
     if (!session || this.busy()) return;
+    const id = this.saves.current()?.id;
     this.busy.set(true);
     this.result.set(null);
     this.changed.set(null);
     await this.attempt(async () => {
       const answer = await this.api.step(session, next);
-      await this.saves.record(answer.session);
+      if (id) await this.saves.record(id, answer.session);
       this.changed.set(changes(session.actor as Actor, answer.session.actor as Actor));
       this.result.set(inTurns(answer.result) as Record<string, unknown>);
     });

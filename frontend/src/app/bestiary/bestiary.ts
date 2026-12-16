@@ -197,8 +197,11 @@ export class Bestiary {
     const input = revealInput(monster, level, this.player().trim());
     const session = this.session();
     if (session) {
-      const answer = await this.call(() => this.api.step(session, bestiaryStep(input)));
-      if (answer) await this.saves.record(answer.session);
+      const id = this.saves.current()?.id;
+      await this.call(async () => {
+        const answer = await this.api.step(session, bestiaryStep(input));
+        if (id) await this.saves.record(id, answer.session);
+      });
     } else {
       const revealed = await this.call(() => this.api.bestiary({ ...input, knowledge: this.unsaved() }));
       if (revealed?.knowledge) this.unsaved.set(revealed.knowledge);
@@ -213,9 +216,13 @@ export class Bestiary {
     if (!session || !player) return;
     const { attributes, skills, level } = session.actor as { attributes?: unknown; skills?: unknown; level?: number };
     const input = { operation: BESTIARY.Reveal, monster, player, check: { actor: { attributes, skills, level }, roll } } as BestiaryInput;
-    const answer = await this.call(() => this.api.step(session, bestiaryStep(input)));
+    const id = this.saves.current()?.id;
+    const answer = await this.call(async () => {
+      const step = await this.api.step(session, bestiaryStep(input));
+      if (id) await this.saves.record(id, step.session);
+      return step;
+    });
     if (!answer) return;
-    await this.saves.record(answer.session);
     const check = (answer.result as { check?: { target: number; success: boolean } } | undefined)?.check;
     if (check) this.lore.set({ monster, target: check.target, success: check.success });
     await this.view();

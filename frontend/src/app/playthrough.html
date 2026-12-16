@@ -1,5 +1,5 @@
 <rw-card [title]="'playthrough.title' | t">
-  <button type="button" class="btn btn-primary" (click)="run()">{{ 'playthrough.run' | t }}</button>
+  <button type="button" class="btn btn-primary" [disabled]="running()" (click)="run()">{{ 'playthrough.run' | t }}</button>
   <rw-alert [message]="error()" />
   <ol>
     @for (row of rows(); track row.name) {
