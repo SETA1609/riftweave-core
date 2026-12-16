@@ -1,5 +1,6 @@
 #### GD_S02_10_split-monsters-by-family Split monsters/core.json by family
-- Status: review
+- Status: done
+- Merged: #672, 2026-12-16
 - Priority: low
 - Needs: BE_S02_09_go-loader-reads-collection-files, BE_S02_11_go-monster-readers-read-collection-files, DE_S02_13_python-reads-monsters-through-collection-rows
 - Modified: 2026-12-16
