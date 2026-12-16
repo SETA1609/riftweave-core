@@ -222,7 +222,7 @@ HP grows slowly with level: END and gear matter more than level. The older table
 | High | 15–20 | 1d10–2d8 | 10–16 | 3–5 | 5–8 | 8–14 |
 | Endgame | 21–30 | 2d8–2d10 | 14–22 | 4–6 | 6–10 | 10–18 |
 
-Total worn DR is roughly 3–8 light, 8–18 medium, 14–28 heavy. A fighter at level 10 (111 HP) hit for 9 a time goes down in 13 hits unarmored, 23 in light armor (DR 4), and 111 in medium (DR 8); heavy armor (DR 14) takes no damage at all. Heavy armor is meant to stop low-tier physical damage; the counters are magic, called shots, armor-piercing types, and conditions.
+Worn-set DR scales by tier, the bands in the table. Each floor stays under that tier's top expected hit (early 7, mid 12, high 16, endgame 22), so a plain hit of the tier still gets through. Magic, called shots, armor-piercing types, and conditions are the counters when the floor is high.
 
 ### Skill benchmarks and heuristics
 

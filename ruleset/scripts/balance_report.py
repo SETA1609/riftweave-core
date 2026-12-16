@@ -83,14 +83,27 @@ def _worn_set_dr(bands, _weapons, armor, _monsters):
             yield _finding("worn_set_dr", category, total, band, f"best {category} set: " + ", ".join(f"{s} {v}" for s, v in sorted(best.items())))
 
 
-def worn_set_stops_every_hit(bands):
+def worn_set_stops_every_hit(bands, _weapons=None, _armor=None, _monsters=None):
     """Findings for every tier and category whose worn-set band floor reaches the tier's top expected
     hit, so a set at its floor stops every hit of that tier (GD_S01_19, review finding R-008).
 
     A finding's subject is "<tier>/<category>", its value the band floor, its band [0, top hit - 1].
-    The contract only; the implementation is the next commit.
+    A floor one under the top hit passes. The extra arguments let report() call this from CHECKS.
     """
-    raise NotImplementedError
+    found = []
+    for tier in bands["tiers"]:
+        top = tier["expected_damage"][1]
+        for category in CATEGORIES:
+            floor = tier["worn_dr"][category][0]
+            if floor >= top:
+                found.append(_finding(
+                    "worn_set_vs_damage",
+                    f"{tier['key']}/{category}",
+                    floor,
+                    [0, top - 1],
+                    f"A {category} set at its floor of {floor} stops every {tier['key']} hit, whose top is {top}.",
+                ))
+    return found
 
 
 def _damage(monster):
@@ -234,6 +247,7 @@ CHECKS = {
     "weapon_dice": _weapon_dice,
     "armor_piece_dr": _armor_piece_dr,
     "worn_set_dr": _worn_set_dr,
+    "worn_set_vs_damage": worn_set_stops_every_hit,
     "monster_damage": _monster_damage,
     "monster_hits_to_kill": _monster_hits_to_kill,
 }
@@ -311,14 +325,16 @@ def gate_failures(findings):
     return [f for f in findings if f["mode"] == "gate" and not f["accepted"]]
 
 
-def _load(rel, resolve):
-    path = DATA_DIR / rel
+def _load_equipment(name):
+    """The file's rows plus each base with is_item, resolved (validate.equipment_rows)."""
+    path = DATA_DIR / "equipment" / name
     data = json.loads(path.read_text())
     errors = []
-    resolve(data, errors, path)
+    data["equipment"] = validate.equipment_rows(path, errors, data["equipment"])
+    validate._resolve_equipment_bases(data, errors, path)
     if errors:
-        raise ValueError(f"{rel}: {errors}")
-    return data
+        raise ValueError(f"equipment/{name}: {errors}")
+    return data["equipment"]
 
 
 def _load_monsters():
@@ -332,8 +348,8 @@ def _load_monsters():
 
 def load_all():
     bands = json.loads((DATA_DIR / "balance/core.json").read_text())
-    weapons = _load("equipment/weapons.json", validate._resolve_equipment_bases)["equipment"]
-    armor = _load("equipment/armor.json", validate._resolve_equipment_bases)["equipment"]
+    weapons = _load_equipment("weapons.json")
+    armor = _load_equipment("armor.json")
     monsters = _load_monsters()["monsters"]
     return bands, weapons, armor, monsters
 
