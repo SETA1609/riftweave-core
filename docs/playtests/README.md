@@ -106,7 +106,7 @@ What the table says:
 
 A pass band is the owner's call. Proposed [A]: a recommended character wins 60 to 90 percent of level 1 fights, loses at most 10 percent, and finishes in 8 rounds or fewer. By that band the shield-bearer, two-handed, arbalist, and gunslinger builds are in, the blaster is above it, and the fencer and the support build are below it. Those are findings for GD_S01_04 (pacing) or a new issue; no rule changed here.
 
-The owner's level 1 pass (2026-12-10) is one boss and two standard level 1 mobs: 65 to 85 percent of fights won, 5 to 20 percent lost, and a mean of 8 rounds or fewer.
+The owner's level 1 pass (2026-12-10) is one boss and two standard level 1 mobs: 65 to 85 percent of fights won, 5 to 20 percent lost, and a mean of 8 rounds or fewer (`level_one.verdict`). The table above is still the one-strike run against one mob; the driver does not play the two encounters yet (QA_S01_07, [decision](../decisions/QA_S01_07_driver-plays-the-rules.md)).
 
 The review of these results, the owner's decisions of 2026-12-10, and the issues they filed: [level-one-review.md](level-one-review.md).
 
