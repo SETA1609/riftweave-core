@@ -1,5 +1,6 @@
 #### PO_S00_14_file-deferred-issue-splits File the splits of the three issues the 2026-12-16 run deferred
-- Status: review
+- Status: done
+- Merged: #674, 2026-12-16
 - Priority: low
 - Needs: —
 - Modified: 2026-12-16
