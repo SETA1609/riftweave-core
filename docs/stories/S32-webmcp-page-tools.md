@@ -18,10 +18,10 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `QA_S32_04_webmcp-e2e-spec` | QA | The Playwright spec for page tools, written first | — | FE_S32_02_webmcp-spec-spike, BE_S32_09_plan-executor |
 | `FE_S32_05_register-page-tools` | FE | Register `search` and `execute` as WebMCP tools in the web app (frontend) | — | BE_S32_03_contract-tools-for-the-page, BE_S32_09_plan-executor, QA_S32_04_webmcp-e2e-spec |
 | `PO_S32_06_file-search-and-execute-issues` | PO | File the two-tool MCP: search the functions, execute a plan | — | — |
-| `BE_S32_07_function-registry-and-search` | BE | One registry of functions, and `search` over it | — | — |
-| `BE_S32_08_execute-plan-spec` | BE | The plan format: steps, nested steps, and a DAG | — | BE_S32_07_function-registry-and-search |
-| `BE_S32_09_plan-executor` | BE | `execute` runs a plan: waves in parallel, results in plan order | — | BE_S32_08_execute-plan-spec |
-| `BE_S32_10_mcp-two-tools` | BE | `tools/list` shows `search` and `execute`, and nothing else | — | BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor |
+| `BE_S32_07_function-registry-and-search` | BE | One registry of functions, and `search` over it (backend) | — | — |
+| `BE_S32_08_execute-plan-spec` | BE | The plan format: steps, nested steps, and a DAG (spec and schema) | — | BE_S32_07_function-registry-and-search |
+| `BE_S32_09_plan-executor` | BE | `execute` runs a plan: waves in parallel, results in plan order (backend) | — | BE_S32_08_execute-plan-spec |
+| `BE_S32_10_mcp-two-tools` | BE | `tools/list` shows `search` and `execute`, and nothing else (backend) | — | BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor |
 | `QA_S32_11_agent-with-two-tools` | QA | An agent plays with only `search` and `execute` | — | BE_S32_10_mcp-two-tools |
 
 **Done when:** every issue above is done; an agent connected to the MCP server sees two tools and plays a fight with them; in a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; a browser without WebMCP shows no difference; no rule lives in the adapter; the e2e spec passes over both transports.

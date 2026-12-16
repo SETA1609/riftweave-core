@@ -1,5 +1,6 @@
 #### GD_S20_13_template-slot-naming One name for templates: a template is named by its slot (ruleset)
-- Status: review
+- Status: done
+- Merged: #628, 2026-12-12
 - Priority: high
 - Needs: —
 - Modified: 2026-12-12
