@@ -1,6 +1,6 @@
-"""GD_S02_10: monsters/core.json is split into one file per family, and no row changed.
+"""GD_S02_10: the monsters are split into one file per family, and no row changed.
 
-The fixture ruleset/tests/fixtures/monster_rows.json was taken from core.json before the split: the
+The fixture ruleset/tests/fixtures/monster_rows.json was taken from the one file before the split: the
 keys of each family in file order, and the SHA-256 of every row (canonical JSON, sorted keys).
 """
 import hashlib

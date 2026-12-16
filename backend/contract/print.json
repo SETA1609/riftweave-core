@@ -52,7 +52,7 @@
       },
       "custom": {
         "type": "object",
-        "description": "With monster, instead of monster: a row as a GM writes it (monsters/core.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems."
+        "description": "With monster, instead of monster: a row as a GM writes it (the rows of monsters/*.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems."
       },
       "npcs": {
         "type": "array",
