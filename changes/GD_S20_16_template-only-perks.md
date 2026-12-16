@@ -1,0 +1,2 @@
+### GD_S20_16_template-only-perks A perk only a template grants cannot be taken at a level up (ruleset)
+- Changed: a feature row may carry `template_only: true`; Phylactery, Vampiric Bite, Fed Regeneration, and Night Sight do. The Python `take_perk` refuses them with `{needs: template}`, and `validate.py` fails a flagged row that is not a perk or that no template grants. The Go `take_perk` follows in BE_S20_17.
