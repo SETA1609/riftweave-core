@@ -1,8 +1,8 @@
 #### BE_S32_09_plan-executor `execute` runs a plan: waves in parallel, results in plan order (backend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: BE_S32_08_execute-plan-spec
-- Modified: 2026-12-14
+- Modified: 2026-12-16
 - Do: Owner request, 2026-12-14: run the plan of `BE_S32_08`.
   - **A core command** `execute`: it validates the plan (the spec's checks), then runs each wave: the steps of a wave start together on up to 8 goroutines, and the next wave starts when they are all done. A `$ref` is replaced by the value at its path in the finished step's result before the call; a path that finds nothing fails the step, with the path in the error.
   - **The function table is given to it:** the core supplies the contract commands; an adapter that holds state (MCP's held session, arena, profile, monster) adds its own, so `execute` run over HTTP has the commands and `execute` run over MCP has them all [A]. The same table feeds `search`.
