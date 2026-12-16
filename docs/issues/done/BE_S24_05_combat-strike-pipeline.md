@@ -1,5 +1,6 @@
 #### BE_S24_05_combat-strike-pipeline One combat strike as a pipeline of stages
-- Status: review
+- Status: done
+- Merged: #666, 2026-12-16
 - Priority: high
 - Needs: BE_S24_03_modifier-applier, BE_S24_13_combat-vocabularies
 - Modified: 2026-11-24
