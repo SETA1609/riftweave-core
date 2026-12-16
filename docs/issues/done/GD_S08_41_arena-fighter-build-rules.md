@@ -1,5 +1,6 @@
 #### GD_S08_41_arena-fighter-build-rules The arena builds a fighter from who it is: the rules (ruleset)
-- Status: review
+- Status: done
+- Merged: #680, 2026-12-16
 - Priority: medium
 - Needs: BE_S08_32_arena-command
 - Modified: 2026-12-16
