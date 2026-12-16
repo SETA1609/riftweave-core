@@ -1,5 +1,4 @@
-// The saved games (docs/backend/frontend.md#saves): the saves in this browser, a backup file for
-// each, and opening a file, by picking it or dropping it here. Opening replays the file first.
+// The saved games screen: see saved-games.md.
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Saves, needsBackup, type Opened, type SaveRecord } from './saves';
@@ -38,19 +37,19 @@ export class SavedGames {
   readonly error = signal('');
   readonly dragging = signal(false);
 
-  /** The one save whose delete is being asked about (FE_S08_44). Contract stubs: not implemented yet. */
   readonly confirming = signal<string | null>(null);
 
   askDelete(record: SaveRecord): void {
-    throw new Error(`FE_S08_44: askDelete(${record.id}) is not implemented`);
+    this.confirming.set(record.id);
   }
 
   async confirmRemove(record: SaveRecord): Promise<void> {
-    throw new Error(`FE_S08_44: confirmRemove(${record.id}) is not implemented`);
+    await this.saves.remove(record.id);
+    this.confirming.set(null);
   }
 
   cancelDelete(): void {
-    throw new Error('FE_S08_44: cancelDelete is not implemented');
+    this.confirming.set(null);
   }
 
   stale(record: SaveRecord): boolean {

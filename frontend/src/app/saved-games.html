@@ -22,7 +22,14 @@
               <button type="button" class="btn btn-outline btn-sm" (click)="saves.resume(record.id)">{{ 'saves.resume' | t }}</button>
               <button type="button" class="btn btn-outline btn-sm" (click)="download(record)">{{ 'saves.download' | t }}</button>
               <button type="button" class="btn btn-outline btn-sm" (click)="exportFile(record)">{{ 'saves.export' | t }}</button>
-              <button type="button" class="btn btn-outline btn-sm" (click)="saves.remove(record.id)">{{ 'saves.delete' | t }}</button>
+              @if (confirming() === record.id) {
+                <span class="confirm">{{ 'saves.confirm_delete' | t: { name: record.name, count: record.steps ?? record.session.log.length } }}
+                  <button type="button" class="btn btn-primary btn-sm" (click)="confirmRemove(record)">{{ 'saves.confirm_yes' | t }}</button>
+                  <button type="button" class="btn btn-outline btn-sm" (click)="cancelDelete()">{{ 'saves.cancel' | t }}</button>
+                </span>
+              } @else {
+                <button type="button" class="btn btn-outline btn-sm" (click)="askDelete(record)">{{ 'saves.delete' | t }}</button>
+              }
             </td>
           </tr>
         }
