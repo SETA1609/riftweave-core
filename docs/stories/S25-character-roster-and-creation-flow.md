@@ -16,7 +16,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S25_04_current-character-profile` | BE | The profile: the current character of a single player (backend) | — | — |
 | `FE_S25_05_creation-flow-page` | FE | Character creation as a step-by-step flow (frontend) | — | BE_S25_03_creation-flow-steps, FE_S08_12_back-on-every-screen, FE_S27_04_character-summary-store |
 | `FE_S25_06_character-roster-page` | FE | The character roster: saved characters tracked like the bestiary (frontend) | — | BE_S25_04_current-character-profile, FE_S27_04_character-summary-store, FE_S08_20_expandable-entity-card, BE_S25_14_race-and-background-on-the-stored-actor, FE_S25_15_profile-store-write |
-| `FE_S25_07_current-character-profile-page` | FE | Play as the current character (frontend) | — | BE_S25_04_current-character-profile, FE_S25_06_character-roster-page, FE_S25_15_profile-store-write |
+| `FE_S25_07_current-character-profile-page` | FE | Play as the current character (frontend) | — | BE_S25_04_current-character-profile, FE_S25_06_character-roster-page, FE_S25_15_profile-store-write, GD_S25_17_play-as-the-profile-rules |
 | `FE_S25_08_inventory-and-coins` | FE | Inventory, equipment, and coins on the sheet (frontend) | — | FE_S25_07_current-character-profile-page |
 | `FE_S25_09_adopt-creator-components` | FE | Use the creator's shared components in the bestiary, the sheet, and the roster (frontend) | — | FE_S25_05_creation-flow-page |
 | `BE_S25_10_session-derived-with-creation-perks` | BE | A session's `derived` counts a creation perk's modifiers, like the check and the stored resources (backend) | — | BE_S25_03_creation-flow-steps |
@@ -26,6 +26,9 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S25_14_race-and-background-on-the-stored-actor` | BE | A stored actor keeps its race and its background (backend) | — | — |
 | `FE_S25_15_profile-store-write` | FE | Select and clear the current character in the web app (frontend) | — | BE_S25_04_current-character-profile |
 | `PO_S25_16_file-roster-prerequisites` | PO | File what the roster needs: race and background on the actor, and a profile write | — | — |
+| `GD_S25_17_play-as-the-profile-rules` | GD | How play starts from the profile and writes back to the character (rules) | — | BE_S25_04_current-character-profile, FE_S25_15_profile-store-write |
+| `FE_S25_18_play-pages-start-from-the-profile` | FE | The sheet, the attack form, the playthrough, and a new session start from the profile (frontend) | — | FE_S25_07_current-character-profile-page, GD_S25_17_play-as-the-profile-rules |
+| `FE_S25_19_session-saves-write-back-to-the-character` | FE | A session's changes are written back to the profile's character (frontend) | — | FE_S25_18_play-pages-start-from-the-profile |
 
 **GitHub:** story [#492](https://github.com/SETA1609/riftweave-core/issues/492); tasks [`PO_S25_01_file-character-roster-issues` #485](https://github.com/SETA1609/riftweave-core/issues/485), [`GD_S25_02_sex-and-starting-perks` #486](https://github.com/SETA1609/riftweave-core/issues/486), [`BE_S25_03_creation-flow-steps` #487](https://github.com/SETA1609/riftweave-core/issues/487), [`BE_S25_04_current-character-profile` #488](https://github.com/SETA1609/riftweave-core/issues/488), [`FE_S25_05_creation-flow-page` #489](https://github.com/SETA1609/riftweave-core/issues/489), [`FE_S25_06_character-roster-page` #490](https://github.com/SETA1609/riftweave-core/issues/490), [`FE_S25_07_current-character-profile-page` #491](https://github.com/SETA1609/riftweave-core/issues/491).
 

@@ -1,0 +1,11 @@
+#### PO_S00_14_file-deferred-issue-splits File the splits of the three issues the 2026-12-16 run deferred
+- Status: review
+- Priority: low
+- Needs: —
+- Modified: 2026-12-16
+- Do: three issues were too large or too early to run in one pull request: `BE_S08_36` (an arena fighter from a stored actor needs rules first), `BE_S32_03` (it needs `execute` on the stdio server), and `FE_S25_07` (play as the profile redesigns how the play pages start). [V 2026-12-16, a read of `arena.go`, `stored_actor`, the weapon and armor data, `app.routes.ts`, and `characters.ts`] Files `GD_S08_41` and `BE_S08_42`, narrows `BE_S08_36` to the monster half, adds `BE_S32_09` and `BE_S32_10` to `BE_S32_03`'s needs, files `GD_S25_17`, `FE_S25_18`, and `FE_S25_19`, narrows `FE_S25_07` to the header switcher, and gives each a line that names the stories that block it.
+  - **Blocked by (stories):** none.
+- Keys: the five new issues
+- Files: ~14 (five new issue files, BE_S08_36, BE_S32_03, FE_S25_07, FE_S08_34, QA_S08_35, the S00, S08, S25, and S32 story tables, the decision, the fragment, this issue)
+- See: docs/decisions/PO_S00_14_file-deferred-issue-splits.md
+- Done when: the issues are filed, every `Needs` names a real issue, the story tables match, and the changelog check passes.
