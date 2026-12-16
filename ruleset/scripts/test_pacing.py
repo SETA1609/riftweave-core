@@ -105,7 +105,7 @@ class TestModel(unittest.TestCase):
 
     def test_cap_level(self):
         self.assertEqual(pacing.cap_level(SYNTHETIC, tag=True, **BUYER), 6)
-        self.assertEqual(pacing.cap_level(SYNTHETIC, tag=False, **BUYER), 12)
+        self.assertEqual(pacing.cap_level(SYNTHETIC, tag=False, **BUYER), 11)  # 17 points a level, 2 a rating, the odd point carried
 
     def test_a_skill_that_never_gets_there_has_no_cap_level(self):
         slow = {**SYNTHETIC, "skill_cap": 10000}
