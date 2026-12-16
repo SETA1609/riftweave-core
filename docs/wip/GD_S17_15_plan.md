@@ -42,3 +42,11 @@ round, not the weapon: change the ammunition and the type changes. The plain row
 
 - [A] Scatter is piercing and stone bludgeoning, as the bases say; the owner may want shot for the blunderbuss.
 - [U] `backend/contract/combat.json` and its generated models change with the optional `damage.type`.
+
+## Ripple found while planning QA_S01_07 (readers of `weapon.damage.type`)
+
+`level_one.weapon_kit` (`damage_type`) and `monster_reference.attack_type` read a weapon base's
+`damage.type`, and the Go `internal/catalog` and the frontend item views may too. A ranged base with
+no type must read as `ammunition_type.shot_damage_type(weapon)`. Implementer: grep every reader of
+`damage"]["type"` and `damage.type` before dropping the field; the file count may pass 20 and the
+issue then splits ruleset / backend as AGENTS.md says.
