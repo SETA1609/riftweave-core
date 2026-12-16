@@ -1,5 +1,5 @@
 #### FE_S08_44_confirm-before-deleting-a-save Deleting a saved game asks first (frontend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16
