@@ -18,6 +18,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S07_07_creation-rules-as-data` | GD | The character creation numbers as data | — | — |
 | `BE_S07_08_character-creation-command` | BE | Character creation as one command that checks a draft step by step (backend) | — | GD_S07_07_creation-rules-as-data |
 | `FE_S07_09_character-creation-cv-form` | FE | Character creation as a form laid out like a CV (frontend) | — | BE_S07_08_character-creation-command, FE_S08_12_back-on-every-screen |
+| `FE_S07_10_import-checks-the-character-block` | FE | Importing a character file checks its sync block before anything is stored (frontend) | — | — |
 
 **GitHub:** story [#264](https://github.com/SETA1609/riftweave-core/issues/264); tasks [`BE_S07_03_character-list-cli` #295](https://github.com/SETA1609/riftweave-core/issues/295), [`FE_S07_04_character-list-page` #296](https://github.com/SETA1609/riftweave-core/issues/296), [`BE_S07_05_character-from-build-cli` #297](https://github.com/SETA1609/riftweave-core/issues/297), [`FE_S07_06_character-from-build-page` #298](https://github.com/SETA1609/riftweave-core/issues/298), [`GD_S07_07_creation-rules-as-data` #299](https://github.com/SETA1609/riftweave-core/issues/299), [`BE_S07_08_character-creation-command` #300](https://github.com/SETA1609/riftweave-core/issues/300), [`FE_S07_09_character-creation-cv-form` #301](https://github.com/SETA1609/riftweave-core/issues/301).
 

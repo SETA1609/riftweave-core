@@ -1,0 +1,12 @@
+#### FE_S07_10_import-checks-the-character-block Importing a character file checks its sync block before anything is stored (frontend)
+- Status: todo
+- Priority: high
+- Needs: —
+- Modified: 2026-12-16
+- Do: Found by the Fable code review (the `fable-code-review` skill, 2026-12-16), kept in `docs/reviews/frontend.md` (PR #676), finding R-001: `parseFile` checks only `riftweave`, `rules_version`, `modules` (an array) and that `data` exists. `Characters.import` (`characters.ts:442`, `:464`, `:470`; `files.ts:78-81`) then casts `file.character` to `CharacterSync` and `file.modules` to `FileModule[]` unchecked. A file whose `character.id` is missing, whose `name` is not a string, or whose `revision` is not a number goes on: `summaryOf` (`name.toLowerCase()`) or the keyPath throws inside the write transaction, the in-memory fallback is poisoned, and the page tells the person their storage is unavailable, which is false. The portrait's `media_type` and its 256 KiB cap are not checked either. [V 2026-12-16, the reviewer read the files; not run]
+  - **The fix:** validate the `character` block (id a non-empty string, name a string, revision a positive integer, `changed_by` one of the authors, `changed_at` a string, a portrait's `media_type` one of the three types and its data within `PORTRAIT_MAX_DATA`) and each `modules` entry before any write, and refuse the file with a message that names the field; or send the whole envelope through the core if the core can check `file.json`.
+  - **Playwright spec first:** import a file with no `character.id`, one with a text revision, and one with an oversized portrait; each is refused with words, the list is unchanged, and the page does not say storage is unavailable.
+- Keys: none
+- Files: ~7 (frontend/src/app/characters.ts, files.ts, their specs and `.md`, frontend/e2e/characters.spec.ts, frontend/src/locales/*.json, docs/decisions/FE_S07_10_import-checks-the-character-block.md, changes/FE_S07_10_import-checks-the-character-block.md, this issue)
+- See: docs/reviews/frontend.md (R-001), docs/backend/files.md
+- Done when: the three bad files are refused with a message naming the field and nothing is written; a good file still imports; the Playwright spec, the Vitest specs, and the build pass.

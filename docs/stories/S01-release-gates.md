@@ -27,6 +27,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S01_15_flat-background-bonuses` | GD | Backgrounds give flat bonuses to at least three skills, with no trained-skill choice | — | — |
 | `GD_S01_16_weapon-backgrounds` | GD | A background for every weapon skill | — | GD_S01_15_flat-background-bonuses |
 | `PO_S01_17_file-flat-background-issues` | PO | Replace the trained skill with flat background bonuses and weapon backgrounds | — | — |
+| `GD_S01_18_monster-skill-growth-across-skills` | GD | Monster skills grow by one main skill, not by every skill at once (ruleset) | — | GD_S01_04_skill-damage-pacing |
+| `GD_S01_19_worn-armor-against-the-damage-bands` | GD | A worn armor set no longer stops every hit the damage bands allow (ruleset) | — | — |
 
 **GitHub:** story [#259](https://github.com/SETA1609/riftweave-core/issues/259); tasks [`PO_S01_01_licensing-audit-tag-v1` #278](https://github.com/SETA1609/riftweave-core/issues/278), [`QA_S01_02_alpha-playtest-human-cli` #279](https://github.com/SETA1609/riftweave-core/issues/279), [`GD_S01_03_perk-throughput-veto` #280](https://github.com/SETA1609/riftweave-core/issues/280), [`GD_S01_04_skill-damage-pacing` #281](https://github.com/SETA1609/riftweave-core/issues/281).
 

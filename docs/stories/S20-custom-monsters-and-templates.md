@@ -25,5 +25,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S20_13_template-slot-naming` | GD | One name for templates: a template is named by its slot (ruleset) | — | — |
 | `BE_S20_14_template-slot-naming-backend` | BE | One name for templates in the core, the contract, and the MCP tools (backend) | — | GD_S20_13_template-slot-naming |
 | `PO_S20_15_file-template-naming-issues` | PO | File the template naming issues and update the issues that use the old words | — | — |
+| `GD_S20_16_template-only-perks` | GD | A perk only a template grants cannot be taken at a level up (ruleset) | — | — |
+| `BE_S20_17_take-perk-refuses-template-only-perks` | BE | The Go take_perk refuses a perk only a template grants (backend) | — | GD_S20_16_template-only-perks |
 
 **Done when:** every issue above is done; a GM saves a custom monster built past a player's caps and its stat block matches `monster_sheet`; a character takes on the lich and a werewolf template and drops one again, and its sheet matches the `derived` vectors each time.
