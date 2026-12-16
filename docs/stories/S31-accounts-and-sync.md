@@ -10,7 +10,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `BE_S31_01_accounts-and-sync` | BE | Accounts, sync between devices, and share links (backend) | — | — |
+| `BE_S31_01_accounts-and-sync` | BE | Accounts, sync between devices, and share links (backend) | — | BE_S10_01_room-log-supabase |
 | `FE_S31_02_sign-in-sync-and-share` | FE | Sign in, sync, and share links in the app (frontend) | — | BE_S31_01_accounts-and-sync, FE_S27_04_character-summary-store |
 
 **GitHub:** story [#562](https://github.com/SETA1609/riftweave-core/issues/562); tasks [`BE_S31_01_accounts-and-sync` #560](https://github.com/SETA1609/riftweave-core/issues/560), [`FE_S31_02_sign-in-sync-and-share` #561](https://github.com/SETA1609/riftweave-core/issues/561).

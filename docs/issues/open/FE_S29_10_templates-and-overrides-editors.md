@@ -1,12 +1,13 @@
 #### FE_S29_10_templates-and-overrides-editors Make character templates and overrides of core rows in the app (frontend)
 - Status: todo
 - Priority: medium
-- Needs: BE_S29_09_templates-and-overrides-authored, FE_S29_08_homebrew-editors-and-collection
-- Modified: 2026-12-10
+- Needs: BE_S29_09_templates-and-overrides-authored, FE_S29_08_homebrew-editors-and-collection, FE_S20_04_custom-monster-editor-page
+- Modified: 2026-12-16
 - Do: Owner request, 2026-12-10: the browser half of BE_S29_09, beside the homebrew editors of FE_S29_08.
   - **A template editor:** the slot (a character template is a `nature` one, in a family) and what the template adds to attributes, skills, pools, and perks, built from the character creation and monster creator parts (FE_S20_04), running `author check` on every change.
   - **Override from the compendium:** a core row's page (FE_S08_21) has **Override**, which opens that kind's editor on a copy of the row; the saved override shows what differs from the core row.
   - **Saved and exported:** templates and overrides are in "my homebrew" with the other kinds, each saved, exported, and imported alone, and chosen into a module export (FE_S29_08).
+  - **Blocker added 2026-12-16 (PO_S00_14):** `FE_S20_04`: the editors are built from the monster creator's parts.
 - Keys: the template editor route; Override on a row's page
 - Files: ~12 (frontend/src/app/homebrew/ the template editor and its spec, the override action and its spec, the collection page, app.routes.ts, the menu entry, locales, frontend/e2e/homebrew.spec.ts, docs/backend/frontend.md)
 - See: docs/issues/open/BE_S29_09_templates-and-overrides-authored.md, docs/issues/open/FE_S29_08_homebrew-editors-and-collection.md, docs/issues/open/FE_S20_04_custom-monster-editor-page.md

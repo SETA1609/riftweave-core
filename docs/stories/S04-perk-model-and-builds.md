@@ -12,7 +12,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | --- | --- | --- | --- | --- |
 | `DE_S04_01_base-perk-schema` | DE | A base perk schema, and kinds that extend it | M5-58 | — |
 | `DE_S04_02_perks-compose-from-base` | DE | Perks compose from a base perk | M5-59 | DE_S04_01_base-perk-schema |
-| `GD_S04_03_perk-skill-bonuses` | GD | Perk skill bonuses: two skills or +10, an extra tag skill, and a skill-point ladder | M5-78 | M5-67 |
+| `GD_S04_03_perk-skill-bonuses` | GD | Perk skill bonuses: two skills or +10, an extra tag skill, and a skill-point ladder | M5-78 | M5-67, DE_S04_01_base-perk-schema |
 | `M5-61` | GD | Suggested builds: the ranged path, the arcane archer, and the ranger | — | M5-47, M5-60 |
 | `GD_S04_05_builds-for-other-races` | GD | Suggested builds for races other than human, so a build shows how each race plays | — | BE_S07_05_character-from-build-cli |
 | `PO_S04_06_file-race-builds-pydantic-and-monster-creator` | PO | File the race builds, pydantic, and monster creator issues | — | — |

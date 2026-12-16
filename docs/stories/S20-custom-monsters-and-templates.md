@@ -14,10 +14,10 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S20_10_template-grant-answer` | PO | Record who may take a character template | — | — |
 | `GD_S20_02_custom-monster-rules` | GD | A custom monster computes like a character, without a player's limits | — | — |
 | `BE_S20_03_custom-monster-editor-cli` | BE | Build and save a custom monster in the CLI and the TUI (backend) | — | GD_S20_02_custom-monster-rules, BE_S09_07_custom-monster-print |
-| `FE_S20_04_custom-monster-editor-page` | FE | Build and save a custom monster in the app (frontend) | — | BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page |
+| `FE_S20_04_custom-monster-editor-page` | FE | Build and save a custom monster in the app (frontend) | — | BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page, GD_S20_11_monster-balance-guideline |
 | `GD_S20_05_character-template-model` | GD | Character templates: a reusable change that adds attributes, skills, pools, and perks | — | — |
 | `GD_S20_06_undead-templates` | GD | Undead templates: lich and vampire | — | GD_S20_05_character-template-model |
-| `GD_S20_07_werebeast-templates` | GD | Werebeast templates: werewolf, werebear, and others | — | GD_S20_05_character-template-model, GD_S20_13_template-slot-naming |
+| `GD_S20_07_werebeast-templates` | GD | Werebeast templates: werewolf, werebear, and others | — | GD_S20_05_character-template-model, GD_S20_13_template-slot-naming, DE_S04_01_base-perk-schema |
 | `BE_S20_08_templates-on-a-character-cli` | BE | Take on and remove a template on a saved character (backend) | — | GD_S20_05_character-template-model |
 | `FE_S20_09_templates-on-the-sheet-page` | FE | A character's templates on the sheet in the app (frontend) | — | BE_S20_08_templates-on-a-character-cli |
 | `GD_S20_11_monster-balance-guideline` | GD | A guideline that says whether a custom monster is balanced, never a limit | — | GD_S20_02_custom-monster-rules |

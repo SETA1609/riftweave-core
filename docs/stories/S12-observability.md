@@ -12,7 +12,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | --- | --- | --- | --- | --- |
 | `APP-43` | BE | Telemetry in the OpenTelemetry format, and a telemetry setting both apps share | — | — |
 | `BE_S12_02_server-observability` | BE | The server is observable: OpenTelemetry traces, metrics, and logs, and health endpoints | APP-44 | APP-43 |
-| `BE_S12_03_cli-observability` | BE | The agent CLI and the human CLI are observable | APP-45 | APP-43 |
+| `BE_S12_03_cli-observability` | BE | The agent CLI and the human CLI are observable | APP-45 | APP-43, BE_S23_05_remove-tui |
 | `FE_S12_04_frontend-observability` | FE | The frontend is observable, and exports its diagnostics | APP-46 | APP-43, FE_S18_02_frontend-build-environments |
 | `OPS_S12_05_local-telemetry-stack` | OPS | A local stack to look at the telemetry | APP-47 | BE_S12_02_server-observability |
 | `APP-48` | FE | The frontend's objects and functions in the browser console, in a dev build | — | — |

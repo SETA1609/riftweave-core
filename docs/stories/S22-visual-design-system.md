@@ -17,7 +17,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `FE_S22_05_app-shell-navigation` | FE | A side navigation on desktop and a tab bar on mobile | — | FE_S22_02_design-tokens-and-fonts, FE_S08_17_pinned-navbar, FE_S08_23_navbar-clean-menu-panel |
 | `FE_S22_06_character-sheet-design` | FE | The character sheet in the design guide's layout | — | FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S22_05_app-shell-navigation |
 | `FE_S22_07_spell-editor-design` | FE | The spell editor in the design guide's layout | — | FE_S09_02_spell-editor-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters |
-| `FE_S22_08_bestiary-design` | FE | The bestiary and its stat block in the design guide's layout | — | FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters |
+| `FE_S22_08_bestiary-design` | FE | The bestiary and its stat block in the design guide's layout | — | FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S20_04_custom-monster-editor-page |
 | `FE_S22_09_print-layouts-design` | FE | Ink-light A4 print for the sheet and the stat block | — | FE_S09_04_print-character-page, FE_S09_08_custom-monster-page, FE_S22_02_design-tokens-and-fonts |
 | `FE_S22_10_equal-size-panels` | FE | Panels of one size: the play sheet's cards fill columns, with a cap per row | — | FE_S22_02_design-tokens-and-fonts |
 | `PO_S22_10_file-equal-size-panels` | PO | File the equal-size panels issue | — | — |
