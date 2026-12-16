@@ -1,0 +1,592 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "s0",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s1",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s2",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s3",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s4",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s5",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s6",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s7",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s8",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s9",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s10",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s11",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s12",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s13",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s14",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s15",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s16",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s17",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s18",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s19",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s20",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s21",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s22",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s23",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s24",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s25",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s26",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s27",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s28",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s29",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s30",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s31",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s32",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s33",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s34",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s35",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s36",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s37",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s38",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s39",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s40",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s41",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s42",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s43",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s44",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s45",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s46",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s47",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s48",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s49",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s50",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s51",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s52",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s53",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s54",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s55",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s56",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s57",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s58",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s59",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s60",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s61",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s62",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s63",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "s64",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      }
+    ]
+  },
+  "error": "65 steps; at most 64"
+}

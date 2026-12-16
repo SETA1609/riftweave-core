@@ -1,0 +1,31 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "g",
+        "mode": "parallel",
+        "steps": [
+          {
+            "id": "a",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "wolf"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "x",
+        "call": "derived",
+        "input": {
+          "actor": {
+            "$ref": "g.result.actor"
+          }
+        }
+      }
+    ]
+  },
+  "error": "step \"x\" refers to group \"g\", which has no result"
+}

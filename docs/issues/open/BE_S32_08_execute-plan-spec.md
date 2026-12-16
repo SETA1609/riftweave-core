@@ -1,5 +1,5 @@
 #### BE_S32_08_execute-plan-spec The plan format: steps, nested steps, and a DAG (spec and schema)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: BE_S32_07_function-registry-and-search
 - Modified: 2026-12-14

@@ -1,0 +1,31 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "id": "a",
+        "call": "monster_sheet",
+        "input": {
+          "monster": {
+            "key": "wolf"
+          }
+        }
+      },
+      {
+        "id": "g",
+        "mode": "parallel",
+        "steps": [
+          {
+            "id": "a",
+            "call": "monster_sheet",
+            "input": {
+              "monster": {
+                "key": "skeleton"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "error": "id \"a\" is used twice"
+}
