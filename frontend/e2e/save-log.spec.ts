@@ -90,3 +90,25 @@ test('a version 1 database upgrades, its save lists with its step count, and its
   expect(await stepKeys(page)).toEqual([['old-1', 0], ['old-1', 1]]);
   expect(await download(page)).toBe(`${JSON.stringify(SESSION, null, 2)}\n`);
 });
+
+test('leaving a playthrough, then resuming another save, leaves that save unchanged (FE_S27_06)', async ({ page }) => {
+  await page.goto('/#/play/quick_sheet');
+  await page.getByRole('button', { name: 'Create character' }).click();
+  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await page.goto('/#/play/saved_games');
+  await expect(page.getByRole('row', { name: /steps\)/ })).toHaveCount(1);
+  const first = (await stepKeys(page)) as [string, number][];
+  const mine = first[0][0];
+  const before = first.length;
+
+  await page.goto('/#/play/playthrough');
+  await page.getByRole('button', { name: 'Run the playthrough' }).click();
+  await page.goto('/#/play/saved_games');
+  const rows = page.getByRole('row', { name: /steps\)/ });
+  await expect(rows).toHaveCount(2);
+  await rows.filter({ hasNotText: 'Playthrough' }).getByRole('button', { name: 'Resume' }).click();
+  await page.waitForTimeout(1500);
+
+  const after = (await stepKeys(page)) as [string, number][];
+  expect(after.filter(([id]) => id === mine)).toHaveLength(before);
+});

@@ -32,6 +32,8 @@ export class Playthrough {
   readonly rows = signal<Row[]>([]);
   readonly replayed = signal<boolean | null>(null);
   readonly error = signal('');
+  /** Contract stub (FE_S27_06): true while a run is under way. */
+  readonly running = signal(false);
 
   async run(): Promise<void> {
     this.error.set('');

@@ -119,4 +119,62 @@ describe('the saves', () => {
       expect(roll >= 1 && roll <= 100).toBe(true);
     }
   });
+
+  it('record a step under the id it names when that save is current (FE_S27_06)', async () => {
+    const { store, saves } = setup();
+    const kept = await saves.begin('Kept', session(1));
+    await saves.record(kept.id, session(2));
+    expect((await store.get(kept.id))!.session.log).toHaveLength(2);
+  });
+
+  it('refuse a step for a save that is not current, and write nothing (FE_S27_06)', async () => {
+    const { store, saves } = setup();
+    const other = await saves.begin('Other', session(3));
+    const started = await saves.begin('Started', session(1));
+    await expect(saves.record(started.id, session(2))).resolves.toBeUndefined();
+    await saves.resume(other.id);
+    await expect(saves.record(started.id, session(9))).rejects.toThrow(/not the current save/);
+    expect((await store.get(started.id))!.session.log).toHaveLength(2);
+    expect((await store.get(other.id))!.session.log).toHaveLength(3);
+  });
+
+  it('refuse a step when no save is current (FE_S27_06)', async () => {
+    const { saves } = setup();
+    await expect(saves.record('nothing', session(1))).rejects.toThrow(/not the current save/);
+  });
+
+  it('refuse the old one-argument form, so no caller can skip the id (FE_S27_06)', async () => {
+    const { saves } = setup();
+    await saves.begin('Mara', session(1));
+    const old = saves.record as unknown as (session: Session) => Promise<void>;
+    await expect(old.call(saves, session(2))).rejects.toThrow(/id/);
+  });
+
+  it('stop the playthrough loop when the page is destroyed (FE_S27_06)', async () => {
+    setup();
+    const fixture = TestBed.createComponent(Playthrough);
+    const running = fixture.componentInstance.run();
+    fixture.destroy();
+    await running;
+    const steps = events.filter((event) => event.startsWith('step')).length;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(events.filter((event) => event.startsWith('step')).length).toBe(steps);
+    expect(steps).toBeLessThan(2);
+  });
+
+  it('disable the run button while the playthrough runs (FE_S27_06)', async () => {
+    setup();
+    const fixture = TestBed.createComponent(Playthrough);
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button')!;
+    expect(fixture.componentInstance.running()).toBe(false);
+    const running = fixture.componentInstance.run();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.running()).toBe(true);
+    expect(button.disabled).toBe(true);
+    await running;
+    fixture.detectChanges();
+    expect(fixture.componentInstance.running()).toBe(false);
+    expect(button.disabled).toBe(false);
+  });
 });
