@@ -1,5 +1,6 @@
 #### BE_S32_09_plan-executor `execute` runs a plan: waves in parallel, results in plan order (backend)
-- Status: review
+- Status: done
+- Merged: #671, 2026-12-16
 - Priority: high
 - Needs: BE_S32_08_execute-plan-spec
 - Modified: 2026-12-16
