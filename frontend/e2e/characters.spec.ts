@@ -133,3 +133,34 @@ test('with no saved character the roster offers the creation flow (FE_S25_06)', 
   await page.getByRole('link', { name: 'New character' }).click();
   await expect(page).toHaveURL(/#\/play\/character_creation$/);
 });
+
+// A character file whose sync block is wrong is refused with words that name the field, before
+// anything is stored (FE_S07_10, review finding R-001): the list stays as it was, and the page does
+// not blame the browser's storage.
+test('a character file with a bad sync block is refused, naming the field (FE_S07_10)', async ({ page }) => {
+  await page.goto('/#/');
+  await page.getByRole('navigation', { name: 'Riftweave' }).getByRole('link', { name: 'Characters' }).click();
+  await page.locator('.drop input[type=file]').setInputFiles(fixture);
+  await expect(character(page, /Mira Vell/)).toContainText('revision 3');
+  const cards = page.locator('rw-entity-card');
+  await expect(cards).toHaveCount(1);
+  const storageBanner = page.getByText(/does not keep data for Riftweave here/);
+
+  const bad: Array<[string, (file: { character: Record<string, unknown> }) => void, string]> = [
+    ['no-id.riftweave.json', (file) => { delete file.character['id']; }, 'id "" is not a lowercase UUID'],
+    ['text-revision.riftweave.json', (file) => { file.character['revision'] = 'three'; }, 'revision "three" is not a whole number'],
+    ['big-portrait.riftweave.json', (file) => { file.character['portrait'] = { media_type: 'image/webp', data: 'A'.repeat(349600) }; }, 'portrait.data is 262200 bytes, over the 262144 a portrait may be'],
+  ];
+  for (const [name, change, words] of bad) {
+    const file = JSON.parse(await readFile(fixture, 'utf8'));
+    change(file);
+    await importText(page, name, JSON.stringify(file, null, 2) + '\n');
+    await expect(page.getByText(words, { exact: false })).toBeVisible();
+    await expect(cards).toHaveCount(1);
+    await expect(character(page, /Mira Vell/)).toContainText('revision 3');
+    await expect(storageBanner).toHaveCount(0);
+  }
+
+  await importText(page, 'good.riftweave.json', await edited({ revision: 4 }));
+  await expect(character(page, /Mira Vell/)).toContainText('revision 4');
+});
