@@ -1,5 +1,6 @@
 #### PO_S00_18_file-review-high-findings File the high findings of the three reviews, and tie the ones an issue already covers
-- Status: review
+- Status: done
+- Merged: #678, 2026-12-16
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
