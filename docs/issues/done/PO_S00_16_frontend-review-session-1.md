@@ -1,5 +1,6 @@
 #### PO_S00_16_frontend-review-session-1 Frontend code review, session 1: the findings
-- Status: review
+- Status: done
+- Merged: #676, 2026-12-16
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
