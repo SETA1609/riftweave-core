@@ -26,6 +26,18 @@ import { StorageStatus } from './storage';
 import { encodeFile, type RiftweaveFile } from './files';
 
 const text = (value: unknown): string => encodeFile(value as RiftweaveFile);
+/** Standard base64 of `bytes` zero-bytes, padding included, so the decoded length is `bytes`. */
+const base64 = (bytes: number): string => {
+  const head = 'A'.repeat(Math.floor(bytes / 3) * 4);
+  switch (bytes % 3) {
+    case 0:
+      return head;
+    case 1:
+      return `${head}AA==`;
+    default:
+      return `${head}AAA=`;
+  }
+};
 /** The synced fixture with its sync fields changed. */
 function edited(change: Record<string, unknown>, data?: Record<string, unknown>): string {
   const file = structuredClone(synced) as Record<string, unknown> & { character: Record<string, unknown>; data: Record<string, unknown> };
@@ -184,7 +196,7 @@ describe('a character file with a bad sync block (FE_S07_10)', () => {
     ['no id', without('id'), CHARACTER_PROBLEM + 'id "" is not a lowercase UUID'],
     ['a text revision', edited({ revision: 'three' }), CHARACTER_PROBLEM + 'revision "three" is not a whole number'],
     ['a name that is a number', edited({ name: 7 }), CHARACTER_PROBLEM + 'name 7 is not a string'],
-    ['an oversized portrait', edited({ portrait: { media_type: 'image/webp', data: 'A'.repeat(Math.ceil((MAX_PORTRAIT_BYTES + 3) / 3) * 4) } }),
+    ['an oversized portrait', edited({ portrait: { media_type: 'image/webp', data: base64(MAX_PORTRAIT_BYTES + 3) } }),
       CHARACTER_PROBLEM + `portrait.data is ${MAX_PORTRAIT_BYTES + 3} bytes, over the ${MAX_PORTRAIT_BYTES} a portrait may be`],
     ['a module with no version', withModules([{ id: 'wuxing' }]), MODULE_PROBLEM + 'modules[0].version undefined is not a string'],
   ])('refuses %s with the field named, before the core or the store is touched', async (_, file, message) => {

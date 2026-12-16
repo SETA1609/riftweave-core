@@ -10,7 +10,19 @@ const without = (field: string): Record<string, unknown> => {
   delete copy[field];
   return copy;
 };
-const base64 = (bytes: number): string => 'A'.repeat(Math.ceil(bytes / 3) * 4);
+/** Standard base64 of `bytes` zero-bytes. A run of A rounded up to a quantum decodes two bytes
+ * long when the count mod 3 is 1, so the padding is written out. */
+const base64 = (bytes: number): string => {
+  const head = 'A'.repeat(Math.floor(bytes / 3) * 4);
+  switch (bytes % 3) {
+    case 0:
+      return head;
+    case 1:
+      return `${head}AA==`;
+    default:
+      return `${head}AAA=`;
+  }
+};
 const png = (data: string) => ({ media_type: 'image/png', data });
 
 describe('the character block', () => {
