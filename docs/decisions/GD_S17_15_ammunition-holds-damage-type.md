@@ -1,0 +1,10 @@
+# GD_S17_15_ammunition-holds-damage-type Ammunition holds the damage type of a ranged shot
+
+Date: 2026-12-16
+
+- **Decision (owner request, 2026-12-09):** a ranged shot's damage type is the round's. Each ammunition kind has one default round, its plain row in `ruleset/data/equipment/ammunition.json`, and that row holds `damage_type`: piercing for arrows, bolts, bullets, and scatter, bludgeoning for stones [A]. The ranged weapon bases (every base with the `ammunition` property) no longer carry `damage.type`. A thrown weapon keeps its own type and fires no round. [V 2026-12-16, vectors `ammunition type:` in `combat.json`, run in Python and Go]
+- **The input:** `combat` takes the type from `round`; `damage.type` may be left out when `round` is set or the weapon has the `ammunition` property (`backend/contract/combat.json`). A ranged shot with no round and no type is refused: "a ranged shot needs a round or a damage type". The schema makes `damage.type` required unless the weapon has the `ammunition` property.
+- **Readers:** `ammunition_type.shot_damage_type(weapon, round_ref)` gives the type of a strike; `level_one.weapon_kit` and `monster_reference.attack_type` use it. Callers (CLI, arena, MCP, page) pass the default round of the weapon's `ammo` kind when the player names none [U: the page and the arena were not changed here; the combat core refuses a ranged shot with neither].
+- **Why:** the type is a fact about the round, not the weapon: change the ammunition and the type changes (GD_S17_04's elemental rounds already did, through an override).
+- **Open:** [A] scatter is piercing and the stone bludgeoning, as the bases said; the owner may want shot for the blunderbuss. [U] The damage-type triangle (GD_S15_09) reads the shot's type, which is now the round's for ranged weapons.
+- **Risk:** removing `damage.type` from the ranged bases is breaking for a module that overrides it. The compendium's weapons table still has a `weapon.damage.type` column (`backend/internal/catalog/catalog.go`), so its Type cell is now empty for bows, crossbows, guns, and slings; it should show the default round's type, a follow-up for the catalog.

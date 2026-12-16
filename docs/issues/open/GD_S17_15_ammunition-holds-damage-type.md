@@ -1,5 +1,5 @@
 #### GD_S17_15_ammunition-holds-damage-type Ammunition holds the damage type of a ranged shot
-- Status: todo
+- Status: review
 - Priority: low
 - Needs: GD_S17_04_elemental-bolts-and-bullets, GD_S17_09_crossbow-thrown-perk-ladders
 - Modified: 2026-12-09

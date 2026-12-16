@@ -122,6 +122,7 @@ erDiagram
         string consumable_effects_effect FK
         string consumable_effects_origin FK
         string consumable_spell FK
+        string default_materials FK
         string gear_modifiers_origin FK
         string weapon_on_hit_effects_effect FK
         string weapon_on_hit_effects_origin FK
@@ -301,6 +302,7 @@ erDiagram
     EFFECTS }o--|| EFFECTS : "sub_effects[]"
     EQUIPMENT }o--|| EFFECTS : "accessory.effects[].effect, ammunition.effects[].effect, consumable.effects[].effect, weapon.on_hit_effects[].effect"
     EQUIPMENT }o--|| EQUIPMENT : "base"
+    EQUIPMENT }o--|| MATERIALS : "default_materials[]"
     EQUIPMENT }o--|| ORIGINS : "accessory.effects[].origin, ammunition.effects[].origin, consumable.effects[].origin, gear.modifiers[].origin, weapon.on_hit_effects[].origin"
     EQUIPMENT }o--|| SPELLS : "consumable.spell"
     FACTIONS }o--|| ORIGINS : "ranks[].modifiers[].origin, standings[].modifiers[].origin"
@@ -550,6 +552,7 @@ erDiagram
         string consumable_effects_effect FK
         string consumable_effects_origin FK
         string consumable_spell FK
+        string default_materials FK
         string gear_modifiers_origin FK
         string weapon_on_hit_effects_effect FK
         string weapon_on_hit_effects_origin FK
@@ -595,6 +598,7 @@ erDiagram
     CRAFTED_ITEMS }o--|| ORIGINS : "enchantments[].origin"
     EQUIPMENT }o--|| EFFECTS : "accessory.effects[].effect, ammunition.effects[].effect, consumable.effects[].effect, weapon.on_hit_effects[].effect"
     EQUIPMENT }o--|| EQUIPMENT : "base"
+    EQUIPMENT }o--|| MATERIALS : "default_materials[]"
     EQUIPMENT }o--|| ORIGINS : "accessory.effects[].origin, ammunition.effects[].origin, consumable.effects[].origin, gear.modifiers[].origin, weapon.on_hit_effects[].origin"
     EQUIPMENT }o--|| SPELLS : "consumable.spell"
     INGREDIENTS }o--|| EFFECTS : "effects[]"
