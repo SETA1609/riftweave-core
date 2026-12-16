@@ -7600,5 +7600,158 @@
       "damage": 8,
       "hp": 32
     }
+  },
+  {
+    "name": "ammunition type: a bow shot with plain arrows is piercing, the round's type (piercing resist 3)",
+    "attacker": {
+      "skill": 72,
+      "roll": 47,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 25,
+      "armor_dr": 2,
+      "hp": 30,
+      "resist": {
+        "piercing": 3,
+        "fire": 4
+      },
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8
+    },
+    "ammunition": {
+      "rounds": 20
+    },
+    "expect": {
+      "outcome": "hit",
+      "damage": 4,
+      "hp": 26,
+      "ammunition": {
+        "rounds": 19
+      }
+    },
+    "round": "core:ammunition/arrows"
+  },
+  {
+    "name": "ammunition type: the same bow with a fire round does the round's type (fire resist 4, no armor)",
+    "attacker": {
+      "skill": 72,
+      "roll": 47,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 25,
+      "armor_dr": 2,
+      "hp": 30,
+      "resist": {
+        "piercing": 3,
+        "fire": 4
+      },
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8
+    },
+    "ammunition": {
+      "rounds": 5
+    },
+    "expect": {
+      "outcome": "hit",
+      "damage": 4,
+      "hp": 26,
+      "ammunition": {
+        "rounds": 4
+      }
+    },
+    "round": "core:ammunition/fire_bolts"
+  },
+  {
+    "name": "ammunition type: a thrown axe keeps its own slashing type and fires no round (slashing resist 3)",
+    "attacker": {
+      "skill": 72,
+      "roll": 47,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "thrown"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 25,
+      "armor_dr": 2,
+      "hp": 30,
+      "resist": {
+        "slashing": 3
+      },
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8,
+      "type": "slashing"
+    },
+    "ammunition": {
+      "rounds": 3
+    },
+    "expect": {
+      "outcome": "hit",
+      "damage": 3,
+      "hp": 27,
+      "ammunition": {
+        "rounds": 2
+      }
+    }
+  },
+  {
+    "name": "ammunition type: a ranged shot with no round and no damage type is refused",
+    "attacker": {
+      "skill": 72,
+      "roll": 47,
+      "attributes": {
+        "lck": 0
+      },
+      "weapon_properties": [
+        "ammunition",
+        "two_handed"
+      ]
+    },
+    "defender": {
+      "evasion_skill": 25,
+      "armor_dr": 2,
+      "hp": 30,
+      "resist": {},
+      "attributes": {
+        "lck": 0
+      }
+    },
+    "damage": {
+      "roll": 8
+    },
+    "ammunition": {
+      "rounds": 20
+    },
+    "expect": {
+      "error": "a ranged shot needs a round or a damage type"
+    }
   }
 ]
