@@ -1,5 +1,6 @@
 #### BE_S24_08_rule-check-lists The casting and creation checks as lists of named rules
-- Status: review
+- Status: done
+- Merged: #661, 2026-12-16
 - Priority: medium
 - Needs: BE_S24_03_modifier-applier, BE_S24_14_pool-and-progression-vocabularies
 - Modified: 2026-11-24
