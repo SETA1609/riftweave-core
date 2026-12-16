@@ -28,6 +28,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `QA_S00_13_unit-specs-start-with-clean-storage` | QA | Every unit spec starts with empty storage, so a saved setting cannot leak between spec files | — | — |
 | `PO_S00_13_issue-and-story-bookkeeping` | PO | Close the issues the closer missed, and bring the story tables in line with the issues | — | — |
 | `PO_S00_14_file-deferred-issue-splits` | PO | File the splits of the three issues the 2026-12-16 run deferred | — | — |
+| `PO_S00_15_backend-review-session-1` | PO | Backend code review, session 1: the findings | — | — |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 
