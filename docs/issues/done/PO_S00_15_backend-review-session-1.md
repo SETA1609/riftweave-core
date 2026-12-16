@@ -1,5 +1,6 @@
 #### PO_S00_15_backend-review-session-1 Backend code review, session 1: the findings
-- Status: review
+- Status: done
+- Merged: #675, 2026-12-16
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
