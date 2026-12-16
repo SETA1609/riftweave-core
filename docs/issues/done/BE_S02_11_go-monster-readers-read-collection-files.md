@@ -1,5 +1,6 @@
 #### BE_S02_11_go-monster-readers-read-collection-files The Go readers of monsters, and the catalog's collections, read every file of a collection
-- Status: review
+- Status: done
+- Merged: #659, 2026-12-16
 - Priority: medium
 - Needs: BE_S02_09_go-loader-reads-collection-files
 - Modified: 2026-12-14
