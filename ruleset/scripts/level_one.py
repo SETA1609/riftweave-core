@@ -104,7 +104,7 @@ def stored_actor(key):
     problems, sheet = build_reference.play(build, until=1)
     if problems:
         raise ValueError(f"{key}: {problems}")
-    actor = {"attributes": sheet["attributes"], "level": 1, "xp": 0, "skills": dict(sheet["skills"]),
+    actor = {"attributes": build_reference.attributes_after_creation(build), "level": 1, "xp": 0, "skills": dict(sheet["skills"]),
              "tags": [key_of(ref) for ref in build["suggested_tag_skills"]],
              "growth": {"hp": 0, "mp": 0, "sp": 0}, "conditions": [], "modifiers": [], "flags": [], "inventory": [], "equipped": {}}
     spells = [spell["key"] for spell in spells_of(key)]
