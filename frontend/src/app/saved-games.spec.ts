@@ -94,18 +94,60 @@ describe('the saved games (FE_S00_09)', () => {
     });
   });
 
-  it('remove a save when it is deleted', async () => {
+  it('remove a save when it is deleted and the question is answered yes', async () => {
     const { store, saves, fixture, element } = setup();
     await saves.begin('Older', session(1));
     await saves.begin('Newer', session(2));
     fixture.detectChanges();
     button(rowOf(element, 'Older')!, 'Delete').click();
+    fixture.detectChanges();
+    button(rowOf(element, 'Older')!, 'Yes, delete').click();
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(rowOf(element, 'Older')).toBeUndefined();
     });
     expect(store.records.size).toBe(1);
     expect(rowOf(element, 'Newer')).toBeDefined();
+  });
+
+  it('ask before a delete, naming the save and its steps, and remove nothing yet (FE_S08_44)', async () => {
+    const { store, saves, fixture, element } = setup();
+    await saves.begin('Older', session(1));
+    await saves.begin('Newer', session(2));
+    fixture.detectChanges();
+    button(rowOf(element, 'Newer')!, 'Delete').click();
+    fixture.detectChanges();
+    const row = rowOf(element, 'Newer')!;
+    expect(row.textContent).toContain('Delete Newer and its 2 steps?');
+    expect(button(row, 'Yes, delete')).toBeDefined();
+    expect(store.records.size).toBe(2);
+  });
+
+  it('ask about one save at a time (FE_S08_44)', async () => {
+    const { saves, fixture, element, screen } = setup();
+    await saves.begin('Older', session(1));
+    await saves.begin('Newer', session(2));
+    fixture.detectChanges();
+    button(rowOf(element, 'Older')!, 'Delete').click();
+    fixture.detectChanges();
+    button(rowOf(element, 'Newer')!, 'Delete').click();
+    fixture.detectChanges();
+    expect(rowOf(element, 'Older')!.textContent).not.toContain('Yes, delete');
+    expect(rowOf(element, 'Newer')!.textContent).toContain('Yes, delete');
+    expect(screen.confirming()).toBe(saves.list().find((record) => record.name === 'Newer')!.id);
+  });
+
+  it('keep the save when the question is cancelled (FE_S08_44)', async () => {
+    const { store, saves, fixture, element, screen } = setup();
+    await saves.begin('Older', session(1));
+    fixture.detectChanges();
+    button(rowOf(element, 'Older')!, 'Delete').click();
+    fixture.detectChanges();
+    button(rowOf(element, 'Older')!, 'Cancel').click();
+    fixture.detectChanges();
+    expect(screen.confirming()).toBeNull();
+    expect(rowOf(element, 'Older')!.textContent).not.toContain('Yes, delete');
+    expect(store.records.size).toBe(1);
   });
 
   it('call a save stale without a backup, or with one older than seven days, and not with a recent one', () => {

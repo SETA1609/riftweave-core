@@ -38,6 +38,21 @@ export class SavedGames {
   readonly error = signal('');
   readonly dragging = signal(false);
 
+  /** The one save whose delete is being asked about (FE_S08_44). Contract stubs: not implemented yet. */
+  readonly confirming = signal<string | null>(null);
+
+  askDelete(record: SaveRecord): void {
+    throw new Error(`FE_S08_44: askDelete(${record.id}) is not implemented`);
+  }
+
+  async confirmRemove(record: SaveRecord): Promise<void> {
+    throw new Error(`FE_S08_44: confirmRemove(${record.id}) is not implemented`);
+  }
+
+  cancelDelete(): void {
+    throw new Error('FE_S08_44: cancelDelete is not implemented');
+  }
+
   stale(record: SaveRecord): boolean {
     return needsBackup(record);
   }
