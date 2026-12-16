@@ -11,6 +11,7 @@ import (
 	"slices"
 
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/play"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 	"github.com/SETA1609/riftweave-core/backend/internal/settings"
 )
 
@@ -107,19 +108,13 @@ func playOptions(directory string, getenv func(string) string) (play.Options, er
 
 // moduleIDs are the ids in the manifests of the module directories, sorted.
 func moduleIDs(parent string) []string {
+	registry, err := module.Discover(os.DirFS(parent))
+	if err != nil {
+		return nil
+	}
 	var ids []string
-	entries, _ := os.ReadDir(parent)
-	for _, entry := range entries {
-		content, err := os.ReadFile(filepath.Join(parent, entry.Name(), "manifest.json"))
-		if err != nil {
-			continue
-		}
-		var manifest struct {
-			ID string `json:"id"`
-		}
-		if json.Unmarshal(content, &manifest) == nil && manifest.ID != "" {
-			ids = append(ids, manifest.ID)
-		}
+	for _, found := range registry.Modules() {
+		ids = append(ids, found.ID)
 	}
 	slices.Sort(ids)
 	return ids

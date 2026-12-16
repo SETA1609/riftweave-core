@@ -1,5 +1,5 @@
 #### BE_S24_10_module-registry One module registry that discovers, orders, and loads every module
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: QA_S24_02_go-benchmarks-and-complexity-gate
 - Modified: 2026-11-24

@@ -39,6 +39,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/hazard"
 	"github.com/SETA1609/riftweave-core/backend/internal/loot"
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 	"github.com/SETA1609/riftweave-core/backend/internal/overwatch"
 	"github.com/SETA1609/riftweave-core/backend/internal/progression"
 	"github.com/SETA1609/riftweave-core/backend/internal/resolution"
@@ -156,18 +157,11 @@ func NewWithSchemas(fileSystem, schemas fs.FS, modules ...fs.FS) (*Core, error) 
 // Open loads the ruleset from a directory such as ruleset/data, with every module in the
 // modules directory beside it.
 func Open(directory string) (*Core, error) {
-	var modules []fs.FS
-	var parent string = filepath.Join(directory, "..", "modules")
-	entries, err := os.ReadDir(parent)
-	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+	registry, err := module.Discover(os.DirFS(filepath.Join(directory, "..", "modules")))
+	if err != nil {
 		return nil, err
 	}
-	for _, entry := range entries {
-		var module string = filepath.Join(parent, entry.Name())
-		if _, statError := os.Stat(filepath.Join(module, "manifest.json")); entry.IsDir() && statError == nil {
-			modules = append(modules, os.DirFS(module))
-		}
-	}
+	var modules []fs.FS = module.FileSystems(registry.Modules())
 	var schemas fs.FS
 	if info, statError := os.Stat(filepath.Join(directory, "..", "schemas")); statError == nil && info.IsDir() {
 		schemas = os.DirFS(filepath.Join(directory, "..", "schemas"))

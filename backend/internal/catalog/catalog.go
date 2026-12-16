@@ -17,6 +17,7 @@ import (
 
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/economy"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 	"github.com/SETA1609/riftweave-core/backend/internal/spellcraft"
 )
 
@@ -249,8 +250,8 @@ func build(ruleset *data.Ruleset) tables {
 			raw[entry.name] = append(raw[entry.name], rawRow{ref: ref(coreSource, entry.category, key), source: coreSource, row: row})
 		}
 	}
-	for _, module := range ruleset.ModuleFiles {
-		layerModule(ruleset.Files, module, raw)
+	for _, moduleFiles := range ruleset.ModuleFiles {
+		layerModule(ruleset.Files, moduleFiles, raw)
 	}
 	var result tables = tables{}
 	for index := range collections {
@@ -385,18 +386,17 @@ func ref(source, category, key string) string {
 }
 
 // layerModule adds one module's rows, by the array each of its data files holds.
-func layerModule(core, module fs.FS, raw map[string][]rawRow) {
-	var manifest struct {
-		ID        string   `json:"id"`
-		Data      []string `json:"data"`
-		Overrides []string `json:"overrides"`
+func layerModule(core, moduleFiles fs.FS, raw map[string][]rawRow) {
+	content, err := fs.ReadFile(moduleFiles, module.ManifestFile)
+	if err != nil {
+		return
 	}
-	content, err := fs.ReadFile(module, "manifest.json")
-	if err != nil || json.Unmarshal(content, &manifest) != nil {
+	manifest, err := module.Parse(content)
+	if err != nil {
 		return
 	}
 	for _, file := range manifest.Data {
-		content, err := fs.ReadFile(module, file)
+		content, err := fs.ReadFile(moduleFiles, file)
 		if err != nil {
 			continue
 		}

@@ -12,6 +12,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/play"
 	"github.com/SETA1609/riftweave-core/backend/core"
 	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 	"github.com/SETA1609/riftweave-core/backend/internal/settings"
 )
 
@@ -27,15 +28,13 @@ func moduleVersions(directory string, file settings.File) []files.Module {
 		}
 	}
 	var modules []files.Module = []files.Module{}
-	entries, _ := os.ReadDir(filepath.Join(directory, "..", "modules"))
-	for _, entry := range entries {
-		content, err := os.ReadFile(filepath.Join(directory, "..", "modules", entry.Name(), "manifest.json"))
-		if err != nil {
-			continue
-		}
-		var manifest files.Module
-		if json.Unmarshal(content, &manifest) == nil && slices.Contains(enabled, manifest.ID) {
-			modules = append(modules, manifest)
+	registry, err := module.Discover(os.DirFS(filepath.Join(directory, "..", "modules")))
+	if err != nil {
+		return modules
+	}
+	for _, found := range registry.Modules() {
+		if slices.Contains(enabled, found.ID) {
+			modules = append(modules, files.Module{ID: found.ID, Version: found.Version})
 		}
 	}
 	return modules

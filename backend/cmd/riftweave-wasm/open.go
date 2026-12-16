@@ -4,6 +4,7 @@ import (
 	"io/fs"
 
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 )
 
 // openRuleset opens the core from a tree that holds ruleset/data, ruleset/modules, and
@@ -18,17 +19,13 @@ func openRuleset(root fs.FS) (*core.Core, error) {
 	if err != nil {
 		return nil, err
 	}
-	var modules []fs.FS
-	entries, _ := fs.ReadDir(root, "ruleset/modules")
-	for _, entry := range entries {
-		var directory string = "ruleset/modules/" + entry.Name()
-		if _, statError := fs.Stat(root, directory+"/manifest.json"); entry.IsDir() && statError == nil {
-			module, err := fs.Sub(root, directory)
-			if err != nil {
-				return nil, err
-			}
-			modules = append(modules, module)
-		}
+	moduleRoot, err := fs.Sub(root, "ruleset/modules")
+	if err != nil {
+		return nil, err
 	}
-	return core.NewWithSchemas(data, schemas, modules...)
+	registry, err := module.Discover(moduleRoot)
+	if err != nil {
+		return nil, err
+	}
+	return core.NewWithSchemas(data, schemas, module.FileSystems(registry.Modules())...)
 }

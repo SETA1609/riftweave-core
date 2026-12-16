@@ -24,6 +24,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/actor"
 	"github.com/SETA1609/riftweave-core/backend/internal/formula"
 	"github.com/SETA1609/riftweave-core/backend/internal/modifier"
+	"github.com/SETA1609/riftweave-core/backend/internal/module"
 )
 
 // Table is a dense slice of rows with an index from key to row.
@@ -1210,7 +1211,8 @@ type Ruleset struct {
 	GroupOfSkill map[string]*SkillGroup
 	Actions      Actions
 	Wuxing       Wuxing
-	Modules      []string // ids of the loaded modules
+	Modules      []string                     // ids of the loaded modules
+	ModuleRows   map[string][]json.RawMessage // the rows of each collection a loaded module extends, by array name, in module order (BE_S24_10)
 	Rest         Table[Occasion]
 	Economy      Economy
 	Progression  Progression
@@ -1384,8 +1386,8 @@ func Load(fileSystem fs.FS, modules ...fs.FS) (*Ruleset, error) {
 	for _, file := range tableFiles {
 		file.load(loader, ruleset)
 	}
-	for _, module := range modules {
-		loader.loadModule(ruleset, module)
+	for _, moduleFiles := range modules {
+		loader.loadModule(ruleset, moduleFiles)
 	}
 	return ruleset, errors.Join(loader.errs...)
 }
@@ -1398,23 +1400,58 @@ func (loader *rulesetLoader) ability(file, key string) actor.Ability {
 	return ability
 }
 
-// loadModule reads one module's manifest and the data of the modules the core reads.
-func (loader *rulesetLoader) loadModule(ruleset *Ruleset, module fs.FS) {
+// moduleLoaders is the data each module loads beyond the rows it extends, by module id: a module with
+// no entry here adds only the rows of the collections its manifest extends (BE_S24_10).
+var moduleLoaders = map[string]func(*rulesetLoader, *Ruleset, string){
+	ModuleWuxing: (*rulesetLoader).loadWuxing,
+}
+
+// loadModule reads one module's manifest through the module registry's parser, the rows of the
+// collections it extends, and the data of the modules the core reads.
+func (loader *rulesetLoader) loadModule(ruleset *Ruleset, moduleFiles fs.FS) {
 	var core fs.FS = loader.fileSystem
-	loader.fileSystem = module
+	loader.fileSystem = moduleFiles
 	defer func() { loader.fileSystem = core }()
-	var manifest struct {
-		Identifier string `json:"id"`
-		Data       []string
-	}
-	if !loader.read("manifest.json", &manifest) {
+	content, err := fs.ReadFile(moduleFiles, module.ManifestFile)
+	if err != nil {
+		loader.fail("%s: %v", module.ManifestFile, err)
 		return
 	}
-	ruleset.Modules = append(ruleset.Modules, manifest.Identifier)
-	if manifest.Identifier == ModuleWuxing {
-		for _, file := range manifest.Data {
-			loader.loadWuxing(ruleset, file)
+	manifest, err := module.Parse(content)
+	if err != nil {
+		loader.fail("%s: %v", module.ManifestFile, err)
+		return
+	}
+	ruleset.Modules = append(ruleset.Modules, manifest.ID)
+	for _, file := range manifest.Data {
+		loader.loadModuleRows(ruleset, manifest, file)
+		if load, ok := moduleLoaders[manifest.ID]; ok {
+			load(loader, ruleset, file)
 		}
+	}
+}
+
+// loadModuleRows appends the rows of each collection the manifest extends that the data file holds,
+// by array name, in the manifest's order.
+func (loader *rulesetLoader) loadModuleRows(ruleset *Ruleset, manifest module.Manifest, file string) {
+	var arrays map[string]json.RawMessage
+	if !loader.read(file, &arrays) {
+		return
+	}
+	for _, name := range manifest.Extends.Collections {
+		encoded, ok := arrays[name]
+		if !ok {
+			continue
+		}
+		var rows []json.RawMessage
+		if err := json.Unmarshal(encoded, &rows); err != nil {
+			loader.fail("%s: %s: %v", file, name, err)
+			continue
+		}
+		if ruleset.ModuleRows == nil {
+			ruleset.ModuleRows = map[string][]json.RawMessage{}
+		}
+		ruleset.ModuleRows[name] = append(ruleset.ModuleRows[name], rows...)
 	}
 }
 

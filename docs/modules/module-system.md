@@ -155,6 +155,12 @@ Modules may also introduce **new top-level collections** (e.g. `recipes`, `craft
 
 ---
 
+## The Go module registry
+
+The backend finds and reads modules in one place, `backend/internal/module` (BE_S24_10). `Discover(root)` finds every directory of `ruleset/modules/` that holds a `manifest.json`, parses each manifest once (`Parse`: id, version, `requires`, `data`, `schemas`, `overrides`, `extends.collections`), and orders the modules so each comes after the ones it `requires`; modules ready at the same time come in rounds, each round by id. A missing `requires`, a cycle (`modules require each other: a -> b -> a`), and two directories with one id are errors that name them. `Enabled(ids)` is the settings' list: a nil list enables every module, an empty one none, a module left out is known but not loaded, and one whose `requires` is not enabled is refused with its reason. `core.Open`, the WebAssembly opener, and the CLI's `settings` and `files` commands take the registry; none scans for manifests or parses one of its own, and a test fails if a backend file other than the registry (and the module build tool) names `manifest.json`. [V 2026-12-15, `go test ./internal/module ./internal/data`]
+
+`data.Load` reads each module's `data` files and keeps the rows of every array the manifest lists in `extends.collections`, in module order, in `Ruleset.ModuleRows` by array name (`ruleset.ModuleRows["factions"]`), so a module's rows reach the commands and not only the catalog. A module that needs more than rows (Wuxing's phases and cycles) has a handler in a table keyed by its id (`moduleLoaders`); there is no `if` on a module id. Only Wuxing has a handler today; a command that reads another module's rows is its own issue. [V]
+
 ## Manifest Format
 
 Every module **must** have a `manifest.json` in its root directory.
