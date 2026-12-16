@@ -38,6 +38,12 @@ def attributes_after_creation(build, features=None):
     return attributes
 
 
+def attributes_with_race(build, features=None):
+    """GD_S04_05 (contract only): the attributes after creation plus the attribute adds of the build's
+    race (a subrace includes its parent's); a build with no race is unchanged."""
+    raise NotImplementedError("GD_S04_05")
+
+
 def play(build, until=None):
     """Play the build to max_level, or to level `until` (QA_S01_05 stops at level 1). Returns
     (problems, sheet): every rule it breaks, in order, and the sheet at the last level (level,
