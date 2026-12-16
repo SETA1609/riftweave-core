@@ -572,7 +572,7 @@ The "other phase" can come from three places:
 | Spells (+ spellmaking `custom`) | `spell.schema.json` | `data/spells/core.json` |
 | Phase vocabulary | `schema.json#/definitions/phase` | — |
 | Interaction matrix | `wuxing.schema.json` | `modules/wuxing/data/wuxing.json` |
-| Monster elements | `monster.schema.json` | `data/monsters/core.json` |
+| Monster elements | `monster.schema.json` | `data/monsters/*.json` |
 | Race elements | `race.schema.json` | `data/races/core.json` |
 | Color skills | `skill.schema.json` | `data/skills/core.json` |
 
