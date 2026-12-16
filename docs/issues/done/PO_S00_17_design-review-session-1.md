@@ -1,5 +1,6 @@
 #### PO_S00_17_design-review-session-1 Game design review, session 1: the findings
-- Status: review
+- Status: done
+- Merged: #677, 2026-12-16
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
