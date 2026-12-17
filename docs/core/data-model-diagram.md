@@ -12,7 +12,7 @@ An entity is a collection of rows, its `key` the primary key. A line is a refere
 other collection, so many rows name one. Composition bases are references too: an equipment row's
 `base` names an equipment base, a monster's `base` a creature type or a monster.
 
-50 collections; 79 pairs of collections joined by a reference.
+50 collections; 80 pairs of collections joined by a reference.
 
 ## Overview
 
@@ -47,6 +47,7 @@ erDiagram
         string key PK
         string creation_perks FK
         string perks_by_level FK
+        string race FK
         string skill_priorities_skill FK
         string spells FK
         string suggested_tag_skills FK
@@ -274,6 +275,7 @@ erDiagram
     BACKGROUNDS }o--|| SKILLS : "skill_bonuses[].skill, suggested_tag_skills[]"
     BACKGROUNDS }o--|| SPELLS : "starting_spells[]"
     BUILDS }o--|| FEATURES : "creation_perks[], perks_by_level{}"
+    BUILDS }o--|| RACES : "race"
     BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[], weapon.skill"
     BUILDS }o--|| SPELLS : "spells[]"
     CALLED_SHOTS }o--|| CONDITIONS : "riders[].condition"

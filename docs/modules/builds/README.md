@@ -11,7 +11,7 @@ Riftweave has no classes. A **suggested build** is a worked plan for reaching on
 The builds are rows in [`ruleset/data/builds/core.json`](../../../ruleset/data/builds/core.json) (`build.schema.json`). Each one holds:
 
 - **`path` and `sub_path`.** `melee`, `magic`, `ranged`, or `hybrid`, and the style inside it.
-- **`attributes`.** The point buy of [character creation](../character-creation.md#2-assign-attributes) step 2: 4 in every attribute plus 10 points, none over 10. Race modifiers come on top; a build names no race, so any race can follow it.
+- **`attributes`.** The point buy of [character creation](../character-creation.md#2-assign-attributes) step 2: 4 in every attribute plus 10 points, none over 10. Race modifiers come on top, and a negative one can cost a perk's attribute gate, so a build that is legal for a human is not legal for every race. A build may name the race it was made for (`race`, a `core:race/<key>`); with none it is checked as a human would, and any race that reaches its levels can follow it.
 - **`creation_perks`.** Level 1: up to two creation perks (the trade-off traits of step 4).
 - **`suggested_tag_skills`.** The three tag skills of step 5 (four with Genius).
 - **`skill_priorities`.** Where the skill points go, in order: each entry raises one skill to a value before the next entry gets anything. An entry can come back later with a higher value. Points left over carry to the next level.
@@ -50,3 +50,24 @@ Every build page ends with what the build can still do outside its style, and at
 | Hybrid | Magic swordsman | [hybrids.md](hybrids.md#magic-swordsman) |
 | Hybrid | Arcane trickster | [hybrids.md](hybrids.md#arcane-trickster) |
 | Hybrid | Ranger | [hybrids.md](hybrids.md#ranger) |
+
+## What a race does to a build
+
+`build_reference.play` adds the named race's attribute modifiers (a subrace includes its parent's) to the attributes after creation, then plays every level through the same `take_perk` check; a race that is not a playable one (an abstract parent such as `elf`, a template such as `beastman`, or no such race) is a problem naming it. Four core builds name the race they were made for, and each reaches level 30 with it: the shield-bearer a mountain dwarf, the two-handed fighter a wolfman, the arbalist a green elf, and the gunslinger a catman. Every other row is a build with no race, checked as a human, so the table below says what each race does to it. [V 2026-12-16, `build_reference.play` for every build and every playable race; "stops N" is the level of the first perk the race's attributes cannot take]
+
+| build | human | common_elf | green_elf | black_elf | common_dwarf | hill_dwarf | mountain_dwarf | catman | wolfman |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| shield_bearer | ok | stops 25 | stops 25 | stops 25 | ok | ok | ok | stops 6 | ok |
+| two_handed | ok | stops 19 | stops 19 | stops 19 | stops 6 | stops 6 | stops 6 | stops 27 | ok |
+| fencer | ok | stops 15 | stops 15 | stops 15 | ok | ok | ok | ok | ok |
+| blaster | ok | stops 30 | stops 30 | stops 28 | ok | ok | ok | ok | stops 19 |
+| summoner | ok | ok | ok | ok | ok | ok | ok | stops 18 | stops 19 |
+| support | ok | stops 4 | stops 4 | stops 4 | ok | ok | ok | ok | stops 7 |
+| magic_swordsman | ok | stops 14 | stops 14 | stops 14 | stops 8 | stops 8 | stops 8 | ok | stops 22 |
+| archer | ok | stops 30 | stops 30 | stops 20 | stops 14 | stops 14 | stops 14 | ok | stops 5 |
+| arbalist | ok | ok | ok | stops 20 | stops 26 | stops 26 | stops 26 | stops 10 | stops 21 |
+| gunslinger | ok | stops 27 | stops 27 | stops 10 | stops 24 | stops 24 | stops 24 | ok | stops 23 |
+| arcane_trickster | ok | stops 14 | stops 14 | stops 14 | stops 29 | stops 29 | stops 29 | ok | stops 16 |
+| ranger | ok | ok | ok | stops 24 | stops 19 | stops 19 | stops 19 | stops 11 | stops 5 |
+
+A race may stop a build; `build list` and `build apply` report where. The blaster does not reach level 30 with an elf (it stops at 30 on Iron Stomach's END 7), so it names no race.

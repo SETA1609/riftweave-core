@@ -55,6 +55,10 @@
           "pattern": "^core:background/[a-z_][a-z0-9_]*$",
           "description": "The background the build starts from."
         },
+        "race": {
+          "$ref": "schema.json#/definitions/raceRef",
+          "description": "The race the build was made for (GD_S04_05): its attribute modifiers are spent with in mind, and the build is played with them. Optional: a build with no race is played with none."
+        },
         "suggested_tag_skills": {
           "type": "array",
           "minItems": 3,

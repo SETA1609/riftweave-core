@@ -28,6 +28,7 @@
               "core:feature/beast_phobia"
             ],
             "background": "core:background/former_soldier",
+            "race": "core:race/mountain_dwarf",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",
@@ -161,6 +162,7 @@
               "core:feature/beast_phobia"
             ],
             "background": "core:background/former_soldier",
+            "race": "core:race/wolfman",
             "suggested_tag_skills": [
               "core:skill/blunt",
               "core:skill/heavy_armor",
@@ -707,6 +709,7 @@
               "core:feature/beast_phobia"
             ],
             "background": "core:background/former_soldier",
+            "race": "core:race/mountain_dwarf",
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",

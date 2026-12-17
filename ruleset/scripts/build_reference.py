@@ -8,15 +8,30 @@ and gear add on top of it and only help; they are not read.
 
 import json
 import sys
+from enum import StrEnum
 from pathlib import Path
 
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
+import ancestry_reference  # noqa: E402
 import kernel_reference  # noqa: E402
 
 DATA = _SCRIPTS.parent / "data"
 ABILITIES = ("str", "per", "end", "int", "wil", "agi", "cha", "lck")
+
+
+class Lineage(StrEnum):
+    """A race row's lineage role (races/core.json). Only these three can be played (GD_S04_05)."""
+
+    STANDALONE = "standalone"
+    PARENT = "parent"
+    SUBRACE = "subrace"
+    TEMPLATE = "template"
+    KIN = "kin"
+
+
+PLAYABLE_RACE_ROLES = frozenset({Lineage.STANDALONE, Lineage.SUBRACE, Lineage.KIN})
 
 
 def _rows(rel, collection):
@@ -35,6 +50,18 @@ def attributes_after_creation(build, features=None):
         for modifier in features[_key(ref)].get("modifiers", []):
             if modifier["target"] in ABILITIES and modifier["operation"] == "add":
                 attributes[modifier["target"]] += modifier["value"]
+    return attributes
+
+
+def attributes_with_race(build, features=None):
+    """The attributes after creation plus the attribute adds of the build's race (a subrace includes
+    its parent's); a build with no race is unchanged (GD_S04_05)."""
+    attributes = attributes_after_creation(build, features)
+    if not build.get("race"):
+        return attributes
+    for modifier in ancestry_reference.race_modifiers(_key(build["race"])):
+        if modifier["target"] in ABILITIES and modifier["operation"] == "add":
+            attributes[modifier["target"]] += modifier["value"]
     return attributes
 
 
@@ -57,6 +84,12 @@ def play(build, until=None):
     bought = kernel_reference.point_buy(creation, assigned)
     if "error" in bought or bought["left"] != 0:
         problems.append(f"attributes: {creation['attribute_start']} each plus {creation['attribute_points']} points, none under {creation['attribute_min']} or over {creation['attribute_max']}")
+    if build.get("race"):
+        race = _key(build["race"])
+        row = _rows("races/core.json", "races").get(race)
+        if row is None or Lineage(row["lineage"]["role"]) not in PLAYABLE_RACE_ROLES:
+            problems.append(f"race {race} is not a playable race")
+            return problems, None
     creation_mods = []
     for ref in build.get("creation_perks", []):
         row = features.get(_key(ref))
@@ -66,7 +99,7 @@ def play(build, until=None):
         creation_mods += row.get("modifiers", [])
     if len(build.get("creation_perks", [])) > creation["creation_perks_max"]:
         problems.append(f"at most {creation['creation_perks_max']} creation perks")
-    attributes = attributes_after_creation(build, features)
+    attributes = attributes_with_race(build, features)
     on = lambda target: [m for m in creation_mods if m["target"] == target]
     tag_count = kernel_reference.apply_modifiers(tag_skills, on("tag_skills"))
     tags = [_key(ref) for ref in build["suggested_tag_skills"]]

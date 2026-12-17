@@ -10,6 +10,7 @@
       "attributes": {"str": 7, "per": 6, "end": 7, "int": 4, "wil": 5, "agi": 5, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
       "background": "core:background/former_soldier",
+      "race": "core:race/mountain_dwarf",
       "suggested_tag_skills": ["core:skill/blades", "core:skill/shields", "core:skill/heavy_armor"],
       "skill_priorities": [
         {"skill": "core:skill/shields", "to": 30},
@@ -71,6 +72,7 @@
       "attributes": {"str": 8, "per": 6, "end": 7, "int": 4, "wil": 5, "agi": 4, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
       "background": "core:background/former_soldier",
+      "race": "core:race/wolfman",
       "suggested_tag_skills": ["core:skill/blunt", "core:skill/heavy_armor", "core:skill/intimidation"],
       "skill_priorities": [
         {"skill": "core:skill/blades", "to": 40},
@@ -515,6 +517,7 @@
       "attributes": {"str": 6, "per": 8, "end": 7, "int": 4, "wil": 5, "agi": 4, "cha": 4, "lck": 4},
       "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
       "background": "core:background/former_soldier",
+      "race": "core:race/green_elf",
       "suggested_tag_skills": ["core:skill/crossbows", "core:skill/medium_armor", "core:skill/shields"],
       "skill_priorities": [
         {"skill": "core:skill/crossbows", "to": 40},
@@ -580,6 +583,7 @@
       "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
       "weapon": {"skill": "core:skill/guns", "carries": ["ammunition", "loading", "light"]},
       "background": "core:background/wilderness_hunter",
+      "race": "core:race/catman",
       "suggested_tag_skills": ["core:skill/guns", "core:skill/evasion", "core:skill/light_armor"],
       "skill_priorities": [
         {"skill": "core:skill/guns", "to": 40},
