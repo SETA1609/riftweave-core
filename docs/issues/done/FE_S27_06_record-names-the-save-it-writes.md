@@ -1,5 +1,6 @@
 #### FE_S27_06_record-names-the-save-it-writes A step is recorded into the save it came from, never into whichever save is current (frontend)
-- Status: review
+- Status: done
+- Merged: #690, 2026-12-17
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16
