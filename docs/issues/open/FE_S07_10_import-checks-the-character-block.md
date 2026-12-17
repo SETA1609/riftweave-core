@@ -1,5 +1,5 @@
 #### FE_S07_10_import-checks-the-character-block Importing a character file checks its sync block before anything is stored (frontend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16

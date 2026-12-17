@@ -37,6 +37,8 @@ Saving, importing, and deleting are one transaction over every store they change
 `characters` and `character_summaries`; a delete removes both and clears `profile` when it names
 that character. A write that fails in either store aborts the transaction, so neither changes.
 
+An import checks the file before it writes (FE_S07_10, [character-block.md](character-block.md)): the `character` block and the `modules` entries, in the Go CLI's words, so a bad file is refused with the field named and never reaches a transaction. A file that fails there says what is wrong with it, not that storage is unavailable.
+
 ## Reads
 
 `summaries(query)` reads `character_summaries` only, through one index, and counts with it:

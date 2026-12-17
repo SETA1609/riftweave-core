@@ -1,6 +1,7 @@
 // See characters.md.
 import { InjectionToken, Service, inject, signal } from '@angular/core';
 import { API, type StoredActor } from './api';
+import { checkCharacter, checkModules } from './character-block';
 import { AppContext } from './context';
 import { type FileKind, type FileModule, type RiftweaveFile, encodeFile, makeFile, missingModules, moduleAlert, parseFile, rulesWarning } from './files';
 import { MODULE_VERSIONS } from './settings-screens';
@@ -434,13 +435,20 @@ export class Characters {
     return { name: characterFileName(saved.character), text: encodeFile(file) };
   }
 
-  /** Apply a character file by the sync rule (docs/backend/files.md#the-sync-rule). */
+  /** Apply a character file by the sync rule (docs/backend/files.md#the-sync-rule). The character
+   * block, when the file has one, and the module entries are checked first (character-block.md). */
   async import(text: string, options: ImportOptions = {}): Promise<ImportReport> {
     const parsed = parseFile(text);
     if ('error' in parsed) throw new Error(parsed.error);
     if ('settings' in parsed) throw new Error('a settings file is not a character');
     const file = parsed.file as RiftweaveFile & { character?: CharacterSync };
     if (file.riftweave !== CHARACTER) throw new Error(`a ${file.riftweave} file is not a character`);
+    if (file.character !== undefined) {
+      const characterProblem = checkCharacter(file.character);
+      if (characterProblem !== null) throw new Error(characterProblem);
+    }
+    const moduleProblem = checkModules(file.modules);
+    if (moduleProblem !== null) throw new Error(moduleProblem);
     await this.api.checkActor(file.data as StoredActor);
     const missing = missingModules(file, this.enabled());
     if (missing.length > 0 && !options.acceptLoss) throw new Error(moduleAlert(missing));
