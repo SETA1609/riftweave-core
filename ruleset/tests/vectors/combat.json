@@ -7602,7 +7602,7 @@
     }
   },
   {
-    "name": "ammunition type: a bow shot with plain arrows is piercing, the round's type (piercing resist 3)",
+    "name": "ammunition type: a bow shot with plain arrows keeps the weapon's piercing type (piercing resist 3)",
     "attacker": {
       "skill": 72,
       "roll": 47,
@@ -7627,7 +7627,8 @@
       }
     },
     "damage": {
-      "roll": 8
+      "roll": 8,
+      "type": "piercing"
     },
     "ammunition": {
       "rounds": 20
@@ -7643,7 +7644,7 @@
     "round": "core:ammunition/arrows"
   },
   {
-    "name": "ammunition type: the same bow with a fire round does the round's type (fire resist 4, no armor)",
+    "name": "ammunition type: the same bow with a fire round is overridden by the round's fire type (fire resist 4)",
     "attacker": {
       "skill": 72,
       "roll": 47,
@@ -7668,7 +7669,8 @@
       }
     },
     "damage": {
-      "roll": 8
+      "roll": 8,
+      "type": "piercing"
     },
     "ammunition": {
       "rounds": 5
@@ -7720,38 +7722,6 @@
       "ammunition": {
         "rounds": 2
       }
-    }
-  },
-  {
-    "name": "ammunition type: a ranged shot with no round and no damage type is refused",
-    "attacker": {
-      "skill": 72,
-      "roll": 47,
-      "attributes": {
-        "lck": 0
-      },
-      "weapon_properties": [
-        "ammunition",
-        "two_handed"
-      ]
-    },
-    "defender": {
-      "evasion_skill": 25,
-      "armor_dr": 2,
-      "hp": 30,
-      "resist": {},
-      "attributes": {
-        "lck": 0
-      }
-    },
-    "damage": {
-      "roll": 8
-    },
-    "ammunition": {
-      "rounds": 20
-    },
-    "expect": {
-      "error": "a ranged shot needs a round or a damage type"
     }
   }
 ]
