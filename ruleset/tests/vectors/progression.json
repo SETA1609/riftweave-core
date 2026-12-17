@@ -2267,5 +2267,95 @@
     "expect": {
       "error": "perk \"nope\" is not defined"
     }
+  },
+  {
+    "name": "take perk: a perk only a template grants is refused with needs template (phylactery)",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 10,
+        "per": 10,
+        "end": 10,
+        "int": 10,
+        "wil": 10,
+        "agi": 10,
+        "cha": 10,
+        "lck": 10
+      },
+      "level": 30,
+      "skills": {}
+    },
+    "perks": {},
+    "perk": "phylactery",
+    "expect": {
+      "taken": false,
+      "perk": "phylactery",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "template"
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: the vampire's night sight is template-only too",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 10,
+        "per": 10,
+        "end": 10,
+        "int": 10,
+        "wil": 10,
+        "agi": 10,
+        "cha": 10,
+        "lck": 10
+      },
+      "level": 30,
+      "skills": {}
+    },
+    "perks": {},
+    "perk": "night_sight",
+    "expect": {
+      "taken": false,
+      "perk": "night_sight",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "template"
+        }
+      ]
+    }
+  },
+  {
+    "name": "take perk: fed regeneration is template-only too, and the refusal is the only unmet entry",
+    "operation": "take_perk",
+    "actor": {
+      "attributes": {
+        "str": 10,
+        "per": 10,
+        "end": 10,
+        "int": 10,
+        "wil": 10,
+        "agi": 10,
+        "cha": 10,
+        "lck": 10
+      },
+      "level": 30,
+      "skills": {}
+    },
+    "perks": {},
+    "perk": "fed_regeneration",
+    "expect": {
+      "taken": false,
+      "perk": "fed_regeneration",
+      "rank": 0,
+      "unmet": [
+        {
+          "needs": "template"
+        }
+      ]
+    }
   }
 ]

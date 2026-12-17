@@ -55,6 +55,8 @@ const (
 	NeedsPerk        Needs = "perk"
 	NeedsWeapon      Needs = "weapon"
 	NeedsNotExcluded Needs = "not_excluded"
+	// NeedsTemplate is the entry of a perk only a character template grants (GD_S20_16, BE_S20_17).
+	NeedsTemplate Needs = "template"
 )
 
 type unmet struct {
