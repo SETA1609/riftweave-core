@@ -1,5 +1,6 @@
 #### GD_S20_16_template-only-perks A perk only a template grants cannot be taken at a level up (ruleset)
-- Status: review
+- Status: done
+- Merged: #688, 2026-12-17
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16
