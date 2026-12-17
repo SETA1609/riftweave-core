@@ -317,7 +317,11 @@ class Run:
         return replay["matches"]
 
 
-def main():
+def build_parser():
+    """The driver's command line. With --level-one, --role (standard or boss) and --count pick the
+    encounter; left out, both encounters of level_one.ENCOUNTERS run. (QA_S01_07 contract)"""
+    import level_one
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--binary", required=True)
     parser.add_argument("--out", required=True)
@@ -325,7 +329,14 @@ def main():
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--level-one", action="store_true", help="the level 1 opening fight (QA_S01_05) instead of the level 30 runs")
     parser.add_argument("--fights", type=int, default=100, help="with --level-one: fights per build and mob")
-    args = parser.parse_args()
+    parser.add_argument("--role", type=level_one.Role, choices=tuple(level_one.Role), default=None,
+                        help="with --level-one: boss or standard; left out, both encounters run")
+    parser.add_argument("--count", type=int, default=None, help="with --level-one: how many mobs of --role")
+    return parser
+
+
+def main():
+    args = build_parser().parse_args()
     out = Path(args.out)
     (out / "sessions").mkdir(parents=True, exist_ok=True)
     cli = Binary(args.binary)
