@@ -426,8 +426,6 @@ const (
 	propertyAmmunition = "ammunition"
 	propertyThrown     = "thrown"
 	propertyLoading    = "loading"
-	// rangedNeedsRoundOrType is the refusal when an ammunition weapon names neither a round nor a type.
-	rangedNeedsRoundOrType = "a ranged shot needs a round or a damage type"
 )
 
 // The flag that steps a die, the family whose die it steps, and the skill ref's prefix
@@ -541,9 +539,6 @@ func damageCrit(input *Input, rolled bool) bool {
 // fire is one attack that may spend a round (docs/core/combat.md#ammunition).
 func fire(ruleset *data.Ruleset, input Input) (Result, error) {
 	var properties []string = input.Attacker.WeaponProperties
-	if slices.Contains(properties, propertyAmmunition) && input.Damage.Type == "" {
-		return Result{}, errors.New(rangedNeedsRoundOrType)
-	}
 	if input.Ammunition == nil || !(slices.Contains(properties, propertyAmmunition) || slices.Contains(properties, propertyThrown)) {
 		return strike(ruleset, input)
 	}

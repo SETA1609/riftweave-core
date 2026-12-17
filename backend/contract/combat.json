@@ -167,7 +167,7 @@
       "round": {
         "type": "string",
         "pattern": "^core:ammunition/[a-z][a-z0-9_]*$",
-        "description": "The ammunition row fired: its damage_type is the strike's type (damage.type may be left out when round is set, or when the weapon has the ammunition property) and its effects land on a hit that is not evaded; a row with a burst_radius bursts (docs/core/combat.md#elemental-rounds)."
+        "description": "The ammunition row fired: its damage_type replaces damage.type and its effects land on a hit that is not evaded; a row with a burst_radius bursts (docs/core/combat.md#elemental-rounds)."
       },
       "burst": {
         "type": "object",
@@ -213,27 +213,7 @@
       "damage"
     ],
     "allOf": [
-      { "if": { "not": { "required": ["grenade"] } }, "then": { "not": { "required": ["burst_distance"] } } },
-      {
-        "if": {
-          "not": {
-            "anyOf": [
-              { "required": ["grenade"] },
-              { "required": ["round"] },
-              {
-                "properties": {
-                  "attacker": {
-                    "properties": { "weapon_properties": { "contains": { "const": "ammunition" } } },
-                    "required": ["weapon_properties"]
-                  }
-                },
-                "required": ["attacker"]
-              }
-            ]
-          }
-        },
-        "then": { "properties": { "damage": { "required": ["roll", "type"] } } }
-      }
+      { "if": { "not": { "required": ["grenade"] } }, "then": { "properties": { "damage": { "required": ["roll", "type"] } }, "not": { "required": ["burst_distance"] } } }
     ]
   },
   "result_schema": {

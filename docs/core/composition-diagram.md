@@ -26,12 +26,10 @@ classDiagram
         armor
         consumable
         cost
-        default_materials
         description
         effect_magnitude_multiplier
         enchantment_slots
         gear
-        is_item
         key
         label
         phase

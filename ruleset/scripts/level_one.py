@@ -23,7 +23,6 @@ from typing import NamedTuple
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
-import ammunition_type  # noqa: E402
 import build_reference  # noqa: E402
 
 DATA = _SCRIPTS.parent / "data"
@@ -244,7 +243,7 @@ def weapon_kit(weapon_key):
     base = json.loads((DATA / "equipment" / "bases" / "weapons" / f"{weapon_key}.json").read_text())
     weapon = base["weapon"]
     return {"weapon": base["key"], "skill": key_of(weapon["skill"]), "dice": weapon["damage"]["dice"],
-            "damage_type": ammunition_type.shot_damage_type(weapon), "properties": weapon["properties"]}
+            "damage_type": weapon["damage"]["type"], "properties": weapon["properties"]}
 
 
 # A caster with no mana left fights with this, at the skill it has [A].
