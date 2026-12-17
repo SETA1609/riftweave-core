@@ -12,7 +12,7 @@ An entity is a collection of rows, its `key` the primary key. A line is a refere
 other collection, so many rows name one. Composition bases are references too: an equipment row's
 `base` names an equipment base, a monster's `base` a creature type or a monster.
 
-50 collections; 79 pairs of collections joined by a reference.
+50 collections; 80 pairs of collections joined by a reference.
 
 ## Overview
 
