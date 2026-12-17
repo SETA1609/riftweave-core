@@ -1,5 +1,6 @@
 #### GD_S20_11_monster-balance-guideline A guideline that says whether a custom monster is balanced, never a limit
-- Status: review
+- Status: done
+- Merged: #691, 2026-12-17
 - Priority: low
 - Needs: GD_S20_02_custom-monster-rules
 - Modified: 2026-12-10
