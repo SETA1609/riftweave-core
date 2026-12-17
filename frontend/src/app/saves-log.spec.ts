@@ -294,7 +294,7 @@ describe('the saves service over the log', () => {
     const store = open();
     const saves = service(store);
     await saves.begin('Mara', session(0));
-    for (let steps = 1; steps <= 200; steps++) await saves.record(session(steps));
+    for (let steps = 1; steps <= 200; steps++) await saves.record(saves.current()!.id, session(steps));
     expect(await raw(factory, STEPS_STORE)).toHaveLength(200);
     TestBed.resetTestingModule();
     const reloaded = service(open());

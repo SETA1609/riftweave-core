@@ -10,3 +10,9 @@ A save is IndexedDB database `riftweave` (version 2), two stores:
 Version 1 kept each whole save in `saves`. The upgrade moves each log into `steps` and rewrites the save as a header; a save reads back as it was.
 
 `get` joins the steps back into `session.log`, keeping the key order, so the JSON matches what was put. `list` reads only `saves`.
+
+## A step names the save it belongs to (FE_S27_06)
+
+`record(id, session)` writes the session under `id` only while `id` is the current save; with another current save, or none, it rejects with "save <id> is not the current save" and writes nothing. A caller reads `saves.current()?.id` before its first `await` and passes it back, so a step that returns after the person resumed another save cannot replace that save's log (a log written shorter deletes the steps past its end). The page's own error handling shows the refusal. A call without an id is refused with words.
+
+The playthrough keeps the id `begin` returned, disables its Run button while it runs (`running`), and stops at the next `await` once the page is destroyed (`DestroyRef`): no `step`, no `record`, no signal update after that.

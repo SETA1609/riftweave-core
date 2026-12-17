@@ -397,10 +397,13 @@ export class Saves {
   }
 
   /** Autosave: the session after a step, in the store before the next step runs. */
-  async record(session: Session): Promise<void> {
+  async record(id: string, session: Session): Promise<void> {
+    if (typeof id !== 'string') {
+      throw new Error('record needs the save id as its first argument, then the session');
+    }
     const current = this.current();
-    if (current === null) {
-      return;
+    if (current === null || current.id !== id) {
+      throw new Error(`save ${id} is not the current save`);
     }
     await this.write({ ...current, session, last_played: new Date().toISOString() });
   }
