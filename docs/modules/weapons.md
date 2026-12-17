@@ -141,7 +141,7 @@ distinct base weapon (the catalogue entry that loot, shops, and prices name as
 `core:weapon/<key>`), and named items that differ from the rules on purpose, with their
 own name, story, or price (`elven_wood_longbow`, `cursed_iron_longsword`). Generic
 variants are not rows: a loot row or a crafted item names the base and its `material`
-(and, from M4-07, its `size`). [V 2026-11-07, owner decision]
+(and, from M4-07, its `size`). [V 2026-11-07]
 
 A bound weapon is the same composition, made by a spell: the base it copies, `core:material/iron`
 or the material a perk names, no phase, and `magic` damage until a coating or an elemental
@@ -156,7 +156,7 @@ combinations come from player crafting alone. Not yet enforced: a loot row's `ma
 applies to every weapon and armor it yields, so the stone golem's steel hoard can drop a
 steel bow. [U] A poor combination is weak, not forbidden:
 the material's own numbers (attack bonus, weight, tags such as `brittle`) are the cost.
-[V 2026-11-07, owner decision] `validate.py` no longer rejects a `crafted_items` row whose
+[V 2026-11-07] `validate.py` no longer rejects a `crafted_items` row whose
 material is outside the base's list. [V 2026-11-07]
 
 Materials (see `data/materials/core.json` and `docs/modules/materials.md`) are the primary way to create **variations** of the base weapons.
@@ -254,7 +254,7 @@ Gap Finder, Steady Aim, Sniper, Two on the String tier 1, and Still Hunter stay 
 
 ## Weapon families
 
-Owner request, 2026-12-09 (GD_S17_14). A perk that needs a pistol or a long gun names a **weapon family**, a row of `weapon_families/core.json`: a `skill` and the `allow_properties` and `deny_properties` a weapon carries. A weapon's family is **computed** from its skill and properties and never stored on a weapon row, so a fact is held once: a `family` column beside `skill` and `properties` would be a fact about two non-key fields, which third normal form forbids ([Kent 1983](https://www.bkent.net/Doc/simple5.htm): a non-key field is a fact about the key, the whole key, and nothing but the key).
+A perk that needs a pistol or a long gun names a **weapon family**, a row of `weapon_families/core.json`: a `skill` and the `allow_properties` and `deny_properties` a weapon carries. A weapon's family is **computed** from its skill and properties and never stored on a weapon row, so a fact is held once: a `family` column beside `skill` and `properties` would be a fact about two non-key fields, which third normal form forbids ([Kent 1983](https://www.bkent.net/Doc/simple5.htm): a non-key field is a fact about the key, the whole key, and nothing but the key).
 
 | Family | Skill | Properties |
 | --- | --- | --- |
@@ -278,7 +278,7 @@ Hot Loads (12) is open to every gun.
 
 ## Crossbow and thrown lines (GD_S17_09)
 
-Owner request, 2026-11-18. The crossbow splits by hand: a **hand crossbow** is a `crossbows` weapon with `light`, a **heavy crossbow** one with `two_handed` (the crossbow, the light crossbow, the repeating crossbow); the two are rows of `weapon_families` that the perks name ([weapon families](#weapon-families)). The thrower has a line of its own. [A]
+The crossbow splits by hand: a **hand crossbow** is a `crossbows` weapon with `light`, a **heavy crossbow** one with `two_handed` (the crossbow, the light crossbow, the repeating crossbow); the two are rows of `weapon_families` that the perks name ([weapon families](#weapon-families)). The thrower has a line of its own. [A]
 
 | Line | Perks |
 | --- | --- |

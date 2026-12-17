@@ -24,7 +24,7 @@ Each check is a row with a `mode`:
 | `template_power` | each character template, as a baseline character (every attribute 5) with and without it, at the levels of `template_power.levels` (5, 10, 20) | none of HP, MP, or SP reaches `max_ratio` (2.0) times what it was; a gate (GD_S20_06) |
 
 - **`gate`** fails CI on a finding; **`warn`** lists it and passes. A check starts as `warn` while the data is known to be outside it, and becomes `gate` when the data is fixed, so the move from warning to gate is one word in data. [A]
-- **Accepted.** A finding the owner accepts is a row in `accepted` with its check, its subject, and a reason. It is listed and never fails. A light weapon (dagger, sling) below the dice band is one. [A]
+- **Accepted.** An accepted finding is a row in `accepted` with its check, its subject, and a reason. It is listed and never fails. A light weapon (dagger, sling) below the dice band is one. [A]
 - The dice mean is `n * (s + 1) / 2 + bonus`. A monster with no `role` is read as standard. Both monster checks are gates since the bestiary pass (M4-03). [V 2026-11-06]
 
 `python ruleset/scripts/balance_report.py` prints the findings; `--gate` exits non-zero on a finding of a `gate` check. CI runs it with `--gate`, and `test_balance.py` runs the same rule.

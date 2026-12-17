@@ -305,7 +305,7 @@ it is noted here as an extension and not built. [A]
 A bound weapon spell (`bound_blade`, `bound_bow`) conjures the weapon its `bound_weapon` effect
 names. The cast returns the conjured weapon as `bound_weapon` ([casting.md](../core/casting.md#bound-weapons)),
 and the attacks it makes run the combat pipeline like any weapon's. The rules are the same for
-every bound weapon, Bound Bow included. (GD_S06_01, owner rules of 2026-11-14.)
+every bound weapon, Bound Bow included. (GD_S06_01.)
 
 - **It starts as iron.** The weapon is the base it copies (dice, skill, properties) made of
   `core:material/iron` (tier 2, weapon attack +3). The default is written once, in

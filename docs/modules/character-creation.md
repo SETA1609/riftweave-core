@@ -66,16 +66,15 @@ Record from the resolved race:
 
 Choose the character's **sex**: **male** or **female**, the two `creation.sexes` of
 [`progression/core.json`](../../ruleset/data/progression/core.json), each a key and a label. There is no
-third choice for a living character (owner, 2026-11-24). It is kept on the stored actor (`sex`),
+third choice for a living character. It is kept on the stored actor (`sex`),
 and **no rule reads it**: it changes no attribute, skill, or pool [A].
 
 **None ("it").** An artificial or undead being (a golem, an undead, an animated object) has no
 sex: `none`, shown as "it". It is not a choice. `creation.sexless_creature_types` names the
-creature types that read `none` (`construct`, `undead`, `elemental`, `ooze`, and `plant`, owner
-2026-11-24); a race or a monster of one of them reads `none`, and so does its monster sheet, and
+creature types that read `none` (`construct`, `undead`, `elemental`, `ooze`, and `plant`); a race or a monster of one of them reads `none`, and so does its monster sheet, and
 the step is not asked. A character template that makes the character count as one of them (a lich,
 a revenant) lets the player switch to `none`: the player's choice, never automatic, and removing
-the template gives the old sex back (owner, 2026-11-24).
+the template gives the old sex back.
 
 ---
 
@@ -213,7 +212,7 @@ attributes, background, creation perks, and tag skills, checked as a level-up pe
 an option, not a requirement. At level 1 that means an ability-only perk such as *Hardened Hide*
 (`end ≥ 5`) or *Ever Watchful* (`per ≥ 6`). A human who has no perk worth taking yet may decline
 and save it for later. *Ambition* does **not** raise the creation-perk cap: a human takes up to
-`creation_perks_max` (2) trade-off traits like anyone else (GD_S25_02) [A, the owner confirms].
+`creation_perks_max` (2) trade-off traits like anyone else (GD_S25_02) [A].
 
 Note: creation perks (step 3) and level-up perks come from the **same table** —
 they differ only in *when* you may take them (`type: "creation"` is creation-only and

@@ -19,7 +19,7 @@ start = max(pool - 1, 2), capped at pool    a fight's first turn (combat_start: 
 
 The size matches the derived `ap` function. A turn starts with at most `cap` AP, carried AP included.
 
-**What changes the pool** (owner request, 2026-11-19, GD_S19_07; borrowed from Fallout's Action Boy and Bruiser, and Divinity's Glass Cannon and Haste). Before, only cost reducers existed: level never raised the pool, and AGI only at 3, 6, and 9. Modifiers on `ap` now do, in the derived `ap` and in the `actions` command's `pool` (the command reads them from its `modifiers`):
+**What changes the pool** (borrowed from Fallout's Action Boy and Bruiser, and Divinity's Glass Cannon and Haste). Before, only cost reducers existed: level never raised the pool, and AGI only at 3, 6, and 9. Modifiers on `ap` now do, in the derived `ap` and in the `actions` command's `pool` (the command reads them from its `modifiers`):
 
 | Source | Kind | Emits | Trade |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ The size matches the derived `ap` function. A turn starts with at most `cap` AP,
 - **Floor and cap:** the pool after its modifiers is at least `pool.floor` (1) and at most `pool.cap` (10). [A]
  A short rest refills the pool. Fallout spends a small pool the same way.
 
-**A fight starts on a partial pool** (owner request, 2026-11-19, GD_S19_06; borrowed from Divinity: Original Sin 2, which starts a fight on 4 of a maximum 6). Each actor's first turn of a fight has `pool - 1` AP, at least 2 and never more than the pool, and nothing carried from before the fight; an ambusher acting in a surprise round has the full pool, also with nothing carried. Before, the actor first in initiative also acted on a full pool and a bank. [A]
+**A fight starts on a partial pool** (borrowed from Divinity: Original Sin 2, which starts a fight on 4 of a maximum 6). Each actor's first turn of a fight has `pool - 1` AP, at least 2 and never more than the pool, and nothing carried from before the fight; an ambusher acting in a surprise round has the full pool, also with nothing carried. Before, the actor first in initiative also acted on a full pool and a bank. [A]
 
 ```
 actions input   start: combat     the first turn of a fight: available = start, carried refused
@@ -177,7 +177,7 @@ needs     = one of its ranges (any when it lists none), and a weapon with one of
   starting rows cost none. [A]
 - **Effects** must declare the `maneuver` channel, which `validate.py` checks
   (`CHANNEL_REQUIREMENTS`), as it checks `ingredient` and `enchantment`.
-- **Every maneuver needs a perk** (owner 2026-11-18). A character may attempt a maneuver only
+- **Every maneuver needs a perk**. A character may attempt a maneuver only
   while holding a perk that lists it in `unlocks`; nobody knows one untrained. `validate.py`
   fails on a maneuver no perk unlocks. An unlock perk gives nothing else; a perk's skill
   bonus must cover two skills or be at least +10 (M5-78). The passive damage perk (`full_weight`,
@@ -194,7 +194,7 @@ needs     = one of its ranges (any when it lists none), and a weapon with one of
 
 ## Ranged maneuvers
 
-Owner request, 2026-11-18 (GD_S17_06): sniping, multishot, suppressing fire, and holding fire, each a
+Sniping, multishot, suppressing fire, and holding fire, each a
 maneuver with its unlock perk. Names are our own (M5-67).
 
 | Maneuver | Command | AP | Attack | Damage | Rounds | Needs | Unlocked by |

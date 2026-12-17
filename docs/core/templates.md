@@ -1,6 +1,6 @@
 # Character templates
 
-Owner request, 2026-11-20 (GD_S20_05). A character can take on a **template** later in play, such
+A character can take on a **template** later in play, such
 as a lich, a vampire, or a werebeast. A template improves the base: it adds attributes, skills,
 pools, and perks on top of what the character already is, and it comes off again. It is a row of
 `ruleset/data/character_templates/core.json` (`core:template/<key>`), with its own
@@ -29,7 +29,7 @@ a held template   { template, how }   how: granted (a GM's story or game event) 
   them the sheet is what it was: removing a template removes everything it gave. [A]
 - **One per family:** two held templates in one family are refused, by `derived` and when a stored
   actor is checked. [A]
-- **Who may take one** (owner, 2026-11-20): by the rules a player cannot pick a template; it is no
+- **Who may take one**: by the rules a player cannot pick a template; it is no
   level-up choice, and the GM grants it through a story or a game event (`how: granted`). The app
   has a checkbox, off by default, to take one anyway, for a supposed character (an NPC, a
   one-shot, a what-if build): `how: outside_rules`, so the sheet shows the character was built

@@ -172,8 +172,7 @@ paid      = max( minimum_paid, base with the modifiers on spell_cost applied )  
 
 ## Summons
 
-A summon spell writes a `summon` block, not a `core:effect/summon` entry in `effects` (owner,
-2026-11-14, M3-25): `{ "group": "core:summon/<key>", "duration": <seconds> }`. Summon spells are
+A summon spell writes a `summon` block, not a `core:effect/summon` entry in `effects`: `{ "group": "core:summon/<key>", "duration": <seconds> }`. Summon spells are
 custom rows only a GM or dev adds, so they may leave the shared spell shape; `appliedEffect` does
 not change, so potions and enchantments are untouched. A spell whose only effect was the summon
 has `effects: []`. The block is priced as the summon effect it replaces: `spell_cost` reads it as
@@ -192,7 +191,7 @@ ends the old one. Perks raise the limit: two summons from level 14 and three fro
 ### Minions
 
 Minions are scapegoats: many weak bodies that soak attacks and spread a foe's actions, not
-creatures that grow (owner, 2026-11-14). They stay in core for now; later they move with
+creatures that grow. They stay in core for now; later they move with
 multiple summons to an optional module, so no other rule here depends on this section, and the
 move is the block's minion part, the `minion` template, and the two minion spells.
 
@@ -217,7 +216,7 @@ and duration. [V 2026-11-16, `casting` vectors in Python and Go]
 
 ### The summon record
 
-Owner request, 2026-12-16 (GD_S06_06): a summon is its own entity, tied to its owner, not only a ref
+A summon is its own entity, tied to its owner, not only a ref
 in the caster's input. This section is the rule; the schema and the code follow (`DE_S06_07`,
 `BE_S06_08`). `caster.summons` and `caster.minions` above are what a caller passes today, and become
 the owner's live records once those issues are done. [A]
