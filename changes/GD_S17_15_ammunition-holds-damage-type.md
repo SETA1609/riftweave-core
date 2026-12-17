@@ -1,3 +1,2 @@
-### GD_S17_15_ammunition-holds-damage-type Ammunition holds the damage type of a ranged shot
-- Changed: the plain row of each ammunition kind holds the damage type of a ranged shot (piercing; the stone bludgeoning), and `combat` takes the type from the round, refusing a ranged shot with no round and no type.
-- Removed: `weapon.damage.type` from every ranged weapon base (bows, crossbows, guns, the sling); a thrown weapon keeps its own **(breaking)**.
+### GD_S17_15_ammunition-holds-damage-type A round overrides a ranged shot's damage type; the weapon still holds it
+- Changed: the rule in `docs/core/combat.md#ammunition` says the weapon holds the damage type and a round with a `damage_type` only overrides it; four vectors pin it (plain arrow, fire round, thrown axe).
