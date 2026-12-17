@@ -1,5 +1,6 @@
 #### PO_S01_20_file-perk-review-issues File what the perk veto needs from the web app
-- Status: review
+- Status: done
+- Merged: #686, 2026-12-17
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
