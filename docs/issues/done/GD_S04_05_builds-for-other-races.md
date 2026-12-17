@@ -1,5 +1,6 @@
 #### GD_S04_05_builds-for-other-races Suggested builds for races other than human, so a build shows how each race plays
-- Status: review
+- Status: done
+- Merged: #692, 2026-12-17
 - Priority: medium
 - Needs: BE_S07_05_character-from-build-cli
 - Modified: 2026-12-10
