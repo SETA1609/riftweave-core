@@ -128,3 +128,22 @@ test('leaving a playthrough, then resuming another save, leaves that save unchan
   const after = (await stepKeys(page)) as [string, number][];
   expect(after.filter(([id]) => id === mine)).toHaveLength(0);
 });
+
+test('Delete asks first: Cancel keeps the save, Yes removes it (FE_S08_44)', async ({ page }) => {
+  await page.goto('/#/play/quick_sheet');
+  await page.getByRole('button', { name: 'Create character' }).click();
+  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await page.goto('/#/play/saved_games');
+  const row = page.getByRole('row', { name: /steps\)/ });
+  await expect(row).toBeVisible();
+
+  await row.getByRole('button', { name: 'Delete' }).click();
+  await expect(row).toContainText(/Delete .+ and its \d+ steps\?/);
+  await row.getByRole('button', { name: 'Cancel' }).click();
+  await expect(row).toBeVisible();
+  await expect(row.getByRole('button', { name: 'Yes, delete' })).toHaveCount(0);
+
+  await row.getByRole('button', { name: 'Delete' }).click();
+  await row.getByRole('button', { name: 'Yes, delete' }).click();
+  await expect(page.getByRole('row', { name: /steps\)/ })).toHaveCount(0);
+});
