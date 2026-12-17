@@ -251,7 +251,8 @@
                 "skill",
                 "perk",
                 "weapon",
-                "not_excluded"
+                "not_excluded",
+                "template"
               ]
             },
             "key": {
@@ -342,7 +343,8 @@
                       "skill",
                       "perk",
                       "weapon",
-                      "not_excluded"
+                      "not_excluded",
+                      "template"
                     ]
                   },
                   "key": {
