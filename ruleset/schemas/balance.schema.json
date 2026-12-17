@@ -72,7 +72,7 @@
     "check": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "enum": ["weapon_dice", "armor_piece_dr", "worn_set_dr", "monster_damage", "monster_hits_to_kill", "toxicity_formula", "instant_toxicity_above_over_time", "stock_potion_below_magic", "scroll_price", "template_power"] },
+        "key": { "type": "string", "enum": ["weapon_dice", "armor_piece_dr", "worn_set_dr", "worn_set_vs_damage", "monster_damage", "monster_hits_to_kill", "toxicity_formula", "instant_toxicity_above_over_time", "stock_potion_below_magic", "scroll_price", "template_power"] },
         "mode": { "type": "string", "enum": ["warn", "gate"] },
         "description": { "type": "string", "minLength": 1 }
       },

@@ -1,10 +1,10 @@
 {
   "$schema": "../../schemas/balance.schema.json",
   "tiers": [
-    { "key": "early", "levels": [1, 5], "expected_damage": [4, 7], "worn_dr": { "light": [3, 8], "medium": [8, 18], "heavy": [14, 28] } },
-    { "key": "mid", "levels": [6, 14], "expected_damage": [7, 12], "worn_dr": { "light": [3, 8], "medium": [8, 18], "heavy": [14, 28] } },
-    { "key": "high", "levels": [15, 20], "expected_damage": [10, 16], "worn_dr": { "light": [3, 8], "medium": [8, 18], "heavy": [14, 28] } },
-    { "key": "endgame", "levels": [21, 30], "expected_damage": [14, 22], "worn_dr": { "light": [3, 8], "medium": [8, 18], "heavy": [14, 28] } }
+    { "key": "early", "levels": [1, 5], "expected_damage": [4, 7], "worn_dr": { "light": [1, 3], "medium": [2, 4], "heavy": [3, 6] } },
+    { "key": "mid", "levels": [6, 14], "expected_damage": [7, 12], "worn_dr": { "light": [2, 4], "medium": [3, 6], "heavy": [5, 10] } },
+    { "key": "high", "levels": [15, 20], "expected_damage": [10, 16], "worn_dr": { "light": [3, 5], "medium": [5, 8], "heavy": [8, 14] } },
+    { "key": "endgame", "levels": [21, 30], "expected_damage": [14, 22], "worn_dr": { "light": [4, 6], "medium": [6, 10], "heavy": [10, 18] } }
   ],
   "weapon_dice": [3.5, 11],
   "hits_to_kill": { "standard": [4, 6], "boss": [8, 12], "minion": [1, 2] },
@@ -15,7 +15,8 @@
   "checks": [
     { "key": "weapon_dice", "mode": "gate", "description": "A weapon's dice mean is between 1d6 and 2d10." },
     { "key": "armor_piece_dr", "mode": "gate", "description": "No armor piece passes the highest worn-set DR of its category." },
-    { "key": "worn_set_dr", "mode": "warn", "description": "The best set per category lands in its worn-set band. Warning until the armor DR pass." },
+    { "key": "worn_set_dr", "mode": "gate", "description": "The best set per category lands in a tier's worn-set band." },
+    { "key": "worn_set_vs_damage", "mode": "gate", "description": "A worn-set band floor stays under its tier's top expected hit." },
     { "key": "monster_damage", "mode": "gate", "description": "A monster's strongest attack or damage ability is within its tier's expected damage." },
     { "key": "monster_hits_to_kill", "mode": "gate", "description": "A monster takes the hits of its role's band (standard 4 to 6, boss 8 to 12, minion 1 to 2) of its tier's damage." },
     { "key": "toxicity_formula", "mode": "gate", "description": "A stock drink's static toxicity is within the tolerance of formulas/toxicity.json." },
