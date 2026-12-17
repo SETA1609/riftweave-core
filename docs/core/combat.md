@@ -326,10 +326,15 @@ Owner request, 2026-11-18 (GD_S17_02). A weapon with the `ammunition` property f
 
 **Ammunition rows** are equipment items of type `ammunition` in `ruleset/data/equipment/ammunition.json`,
 so a row is `core:ammunition/<key>`. Each names its `kind` and the `count` a bundle holds: 20
-arrows, 20 bolts, 10 bullets, 10 scatter charges, 20 sling stones. A row may change the strike's
-damage type (`damage_type`) and add effects on a hit (`effects`, `appliedEffect`); plain
-ammunition changes nothing. Elemental rounds (GD_S17_04) and conjured rounds (GD_S17_11) are such
-rows. [A]
+arrows, 20 bolts, 10 bullets, 10 scatter charges, 20 sling stones.
+
+**The weapon holds the damage type; a round only overrides it** (owner decision, 2026-12-17,
+GD_S17_15). A ranged base keeps its `weapon.damage.type` (piercing for a bow, a crossbow, a gun;
+bludgeoning for the sling), and a plain round names none, so a shot is the weapon's type. A row may
+override the strike's type (`damage_type`) and add effects on a hit (`effects`, `appliedEffect`).
+The round never becomes the only place a type lives, so a store-bought, special, elemental, or
+conjured row (GD_S17_04, GD_S17_11) differs from a plain one by what it overrides, and a weapon
+with no round named still has a type. [A]
 
 ```
 combat input   ammunition: { rounds, loaded }      optional, for a weapon that fires or throws
