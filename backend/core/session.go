@@ -692,14 +692,30 @@ func writeBestiary(session *Session, result map[string]any) {
 	session.Bestiary = &SessionBestiary{Knowledge: knowledge}
 }
 
+// decodeStepInput decodes a step's input as the JSON object its command reads. A missing or null
+// input is {}; any other value that is not an object is bad input, named for the step's command.
+func decodeStepInput(step SessionStep) (map[string]any, error) {
+	if len(step.Input) == 0 {
+		return map[string]any{}, nil
+	}
+	var input map[string]any
+	if err := json.Unmarshal(step.Input, &input); err != nil {
+		return nil, fmt.Errorf("%w: session step %s input must be a JSON object: %v", ErrInput, step.Command, err)
+	}
+	if input == nil {
+		return map[string]any{}, nil
+	}
+	return input, nil
+}
+
 // applySessionStep runs one step on the session: its state fills the input, the actor runs the
 // step, and the state keeps the result. A step that fails changes nothing.
 func applySessionStep(ruleset *data.Ruleset, session *Session, step SessionStep) (json.RawMessage, error) {
 	var run SessionStep = step
 	adapter, stateful := sessionStateAdapters[step.Command]
 	if stateful {
-		var input map[string]any
-		if err := json.Unmarshal(step.Input, &input); err != nil {
+		input, err := decodeStepInput(step)
+		if err != nil {
 			return nil, err
 		}
 		adapter.fill(session, input)
@@ -744,8 +760,8 @@ func applyStep(ruleset *data.Ruleset, current stored.Actor, step SessionStep) (s
 	if err != nil {
 		return stored.Actor{}, nil, err
 	}
-	var input map[string]any
-	if err := json.Unmarshal(step.Input, &input); err != nil {
+	input, err := decodeStepInput(step)
+	if err != nil {
 		return stored.Actor{}, nil, err
 	}
 	var adapter sessionAdapter = sessionAdapters[step.Command]

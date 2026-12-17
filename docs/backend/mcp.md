@@ -108,6 +108,10 @@ tool. [V 2026-11-12, `go test ./mcp`]
 
 Over MCP it searches every tool the server serves, so the session, arena, profile, monster, and dev functions are found too, and a function the server cannot run (no profile store, no `--dev`) is not. Through the CLI or HTTP it searches the contract's commands. The registry (`backend/internal/registry`) builds the contract's entries and holds the standalone-schema code the MCP server used to own. `tools/list` still lists every tool until `BE_S32_10` shows two.
 
+## A bad call never ends the server
+
+A panic in a tool or in a plan step (a plan runs its steps in goroutines) comes back as an error result with the panic's words (`<name> failed: ...`), and the server answers the next call. `arena_start` refuses a null combatant with words naming its index. [V 2026-12-16, `go test ./mcp -race`]
+
 ## Checks
 
 `go test ./mcp` runs every vector in `ruleset/tests/vectors/` through `execute` (a one-step plan) and compares the

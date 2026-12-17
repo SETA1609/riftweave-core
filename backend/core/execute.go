@@ -42,9 +42,15 @@ func planFunctions() map[string]plan.Function {
 }
 
 // callCommand runs one command with its handler on the ruleset, and answers its JSON result. A
-// command that refuses fails its step with the refusal's words.
+// command that refuses fails its step with the refusal's words, and a panic in the handler fails it
+// with the panic's words: a plan runs its steps in goroutines, where no other recover would catch it.
 func callCommand(ruleset *data.Ruleset) plan.Caller {
-	return func(_ context.Context, name string, input json.RawMessage) (json.RawMessage, error) {
+	return func(_ context.Context, name string, input json.RawMessage) (result json.RawMessage, err error) {
+		defer func() {
+			if recovered := recover(); recovered != nil {
+				result, err = nil, fmt.Errorf("%s failed: %v", name, recovered)
+			}
+		}()
 		handler, ok := commands[name]
 		if !ok {
 			return nil, fmt.Errorf("%w: %q", ErrUnknownCommand, name)

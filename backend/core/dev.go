@@ -151,6 +151,9 @@ func devAttributeOperation(_ *data.Ruleset, target *stored.Actor, operation *dev
 	}
 	value, err := setOrAdd(operation, target.Attributes[operation.Key])
 	if err == nil {
+		if target.Attributes == nil {
+			target.Attributes = map[string]int64{}
+		}
 		target.Attributes[operation.Key] = max(1, value)
 	}
 	return err

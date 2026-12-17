@@ -1,5 +1,5 @@
 #### BE_S08_43_session-step-null-input-and-panic-recovery A session step with a null input no longer panics, and a panic cannot kill the MCP server (backend)
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-16

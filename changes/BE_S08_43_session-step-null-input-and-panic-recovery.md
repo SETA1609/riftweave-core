@@ -1,0 +1,2 @@
+### BE_S08_43_session-step-null-input-and-panic-recovery A session step with a null input no longer panics, and a panic cannot kill the MCP server (backend)
+- Fixed: a session step with `"input": null` runs as `{}` and a non-object input is bad input; `arena_start` refuses a null combatant; `dev attribute` works on an actor stored without `attributes`; a panic in an MCP tool or a plan step comes back as an error result and the server keeps answering.
