@@ -1880,6 +1880,10 @@ def perk_options(actor, held, points, tags, keys=None):
     return {"skill_points": points, "tag_skills": tags, "options": options}
 
 
+TEMPLATE_ONLY_FLAG = "template_only"
+NEEDS_TEMPLATE = "template"
+
+
 def take_perk(actor, held, key):
     """One perk checked against a sheet (docs/core/progression.md, rule 5): rank, level,
     attributes, skills, and perks, in that order; the next rank is taken only when none fails."""
@@ -1941,6 +1945,9 @@ def take_perk(actor, held, key):
         back = {ref.rsplit("/", 1)[-1] for ref in features.get(other, {}).get("excludes") or []}
         if held[other] > 0 and (other in listed or key in back):
             unmet.append({"needs": "not_excluded", "key": other})
+    # A template-only perk is granted by a character template, never taken at a level up (GD_S20_16).
+    if feature.get(TEMPLATE_ONLY_FLAG):
+        unmet.append({"needs": NEEDS_TEMPLATE})
     if unmet:
         return {"taken": False, "perk": key, "rank": rank, "unmet": unmet}
     return {"taken": True, "perk": key, "rank": rank + 1, "unmet": []}

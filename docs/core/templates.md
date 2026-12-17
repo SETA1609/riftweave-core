@@ -108,3 +108,7 @@ changes the monster's creature type. A character template is held at run time an
 again. The two keep separate tables: a GM's vampire monster is a monster row with its own numbers,
 and a vampire character is a character with the `vampire` template. A later issue may let a monster
 row name a character template. [A]
+
+## Perks only a template grants
+
+A perk a template grants and a player may not pick carries `template_only: true` in `features/core.json` (GD_S20_16): the lich's Phylactery and the vampire's Vampiric Bite, Fed Regeneration, and Night Sight. The level-up list refuses it with `{needs: template}` ([progression.md](progression.md#rules)); the template's `perks` still grant it, and `validate.py` fails a flagged perk no template grants. [V 2026-12-16]

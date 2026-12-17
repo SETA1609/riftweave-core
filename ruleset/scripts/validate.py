@@ -2441,6 +2441,26 @@ def check_stances(stances, features):
 RANK_LEVEL_STEPS = (3, 6)
 
 
+TEMPLATE_ONLY_FLAG = "template_only"
+PERK_TYPE = "perk"
+
+
+def check_template_only_perks(features, templates):
+    """GD_S20_16: the problems with `template_only` rows, as a list of words. A flagged feature
+    must be a perk, and some character template's `perks` must grant it (core:feature/<key>)."""
+    granted = {item.get("perk") for template in templates for item in template.get("perks", [])}
+    errors = []
+    for row in features:
+        if not row.get(TEMPLATE_ONLY_FLAG):
+            continue
+        key = row.get("key")
+        if row.get("type") != PERK_TYPE:
+            errors.append(f"feature '{key}': template_only needs type {PERK_TYPE}, not {row.get('type')}")
+        if f"core:feature/{key}" not in granted:
+            errors.append(f"feature '{key}': template_only but no character template grants it (add core:feature/{key} to a template's perks)")
+    return errors
+
+
 def check_rank_levels(features):
     """Tiered perks (GD_S05_03): rank_levels has one gate per rank, the first at the
     prerequisite level (1 without one), each next 3 to 6 levels later; rank_values has one value
@@ -2745,6 +2765,16 @@ def main():
     if stance_errors:
         print("  \u2717  stances (each unlocked by a perk, martial and while applied)")
         for e in stance_errors:
+            print(f"       {e}")
+        failed += 1
+
+    template_only_errors = check_template_only_perks(
+        collection.collection_rows(DATA_DIR / "features", "features"),
+        collection.collection_rows(DATA_DIR / "character_templates", "character_templates"),
+    )
+    if template_only_errors:
+        print("  \u2717  template-only perks (a perk, granted by a character template)")
+        for e in template_only_errors:
             print(f"       {e}")
         failed += 1
 
