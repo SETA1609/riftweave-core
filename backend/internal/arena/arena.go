@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -286,16 +287,21 @@ func newTurn(state State, id string) Turn {
 }
 
 func start(ruleset *data.Ruleset, input Input) (Result, error) {
+	built, err := buildFoes(ruleset, input.Foes)
+	if err != nil {
+		return Result{}, err
+	}
+	var all []Combatant = append(slices.Clone(input.Combatants), built...)
 	var combatants []encounter.Combatant
-	for _, each := range input.Combatants {
-		combatants = append(combatants, encounter.Combatant{ID: each.ID, Initiative: each.Initiative, Agility: each.Agility, Luck: each.Luck})
+	for _, each := range all {
+		combatants = append(combatants, encounter.Combatant{ID: each.ID, Initiative: each.Initiative, Agility: each.Agility, Luck: each.Luck, Rolls: each.Rolls})
 	}
 	started, err := encounter.Run(ruleset, encounter.Input{Operation: encounter.OperationStart, Combatants: combatants})
 	if err != nil {
 		return Result{}, err
 	}
 	var state State = State{Seed: input.Seed, Encounter: started.Encounter, Ledger: []Ledger{}}
-	for _, each := range input.Combatants {
+	for _, each := range all {
 		var control Control = each.Control
 		if control == "" {
 			control = ControlManual
