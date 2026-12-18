@@ -1,5 +1,6 @@
 #### PO_S00_19_docs-without-owner-provenance The rules documents state rules, not who asked for them
-- Status: review
+- Status: done
+- Merged: #694, 2026-12-18
 - Priority: low
 - Needs: none
 - Modified: 2026-12-17
