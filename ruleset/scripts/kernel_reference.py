@@ -2512,6 +2512,14 @@ def arena_play_auto(arena):
             arena_end_turn(arena, True)
 
 
+def arena_build_foes(foes):
+    """One arena_combatant per foe, per count, built from the monster rows and the commands that
+    already answer each field (docs/backend/sessions.md#building-the-fighters, BE_S08_36). Each is
+    on the foes side; foes made from one entry carry `rolls` that put the lower number first. A
+    refusal is `{"error": ...}`. run_arena's start joins them to the combatants as given."""
+    raise NotImplementedError("building foes from monsters is not implemented")
+
+
 def run_arena(vector):
     """The arena command: start a fight, take one menu entry, or end the turn; an auto side plays
     its own turns in the same call."""

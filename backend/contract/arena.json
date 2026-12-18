@@ -8,7 +8,8 @@
     "properties": {
       "operation": { "type": "string", "enum": ["start", "act", "turn_end"] },
       "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "With start: the seed every roll is drawn from." },
-      "combatants": { "type": "array", "minItems": 2, "items": { "$ref": "common.json#/definitions/arena_combatant" }, "description": "With start: every fighter, both sides; initiatives must not tie." },
+      "combatants": { "type": "array", "minItems": 1, "items": { "$ref": "common.json#/definitions/arena_combatant" }, "description": "With start: fighters as given, either side; with foes, the party half. Together with the built foes there are at least two, and initiatives must not tie." },
+      "foes": { "type": "array", "minItems": 1, "items": { "$ref": "common.json#/definitions/arena_foe" }, "description": "With start: foes built from a monster ref (docs/backend/sessions.md#building-the-fighters), after the combatants as given." },
       "arena": { "$ref": "common.json#/definitions/arena", "description": "With act and turn_end: the fight; a session step fills it from the session." },
       "entry": { "type": "string", "description": "With act: the menu entry to take. The arena resolves the attack entries (attack, jab, full_attack, circle_cut)." },
       "pass": { "type": "boolean", "description": "With turn_end: end the turn with an affordable entry left; recorded as passed. Default false." }
