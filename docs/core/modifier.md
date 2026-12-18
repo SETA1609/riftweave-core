@@ -49,7 +49,7 @@ The emitter stamps the origin when it turns a row into modifiers: the row's own 
 
 ## Effects over time
 
-An applied effect's `duration` is seconds, and 1 (the default) is instant. One effect serves both: there is no separate instant and over-time effect. [V 2026-11-07, owner decision, M2-05]
+An applied effect's `duration` is seconds, and 1 (the default) is instant. One effect serves both: there is no separate instant and over-time effect. [V 2026-11-07]
 
 - A **pool effect** (`restore_resource`) applies `magnitude` at once when instant. Over time it adds `magnitude` for each second that passes, so its total is magnitude times duration. A pool stays between 0 and its maximum.
 - Any **other effect** holds its `magnitude` for `duration` seconds as a modifier: `resist` on its parameter, `add` on its parameter or its own key, and a `grant` when it has no magnitude.

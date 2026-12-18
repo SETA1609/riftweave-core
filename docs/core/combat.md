@@ -59,11 +59,11 @@ Each subtraction stops at zero before the next step: a step never raises damage.
 
 ## Reading the steps
 
-- **One roll per attack.** Owner request, 2026-11-16 (M3-27): the maths at the table is the attacker's d100 and one DR subtraction. The defender rolls nothing. Their defense is a band of the attacker's margin: a success that lands too close to the target is evaded (or blocked) instead of a hit, so "dodged" and "blocked" stay their own outcomes, apart from "missed". This reverses two owner decisions of 2026-11-04: the defender's reaction roll with a margin comparison, and dropping the passive penalty on the attacker's target (it returns as a band, not a penalty: the target is still only the attacker's numbers). [V 2026-11-16, owner decision]
+- **One roll per attack.** The maths at the table is the attacker's d100 and one DR subtraction. The defender rolls nothing. Their defense is a band of the attacker's margin: a success that lands too close to the target is evaded (or blocked) instead of a hit, so "dodged" and "blocked" stay their own outcomes, apart from "missed". There is no defender reaction roll with a margin comparison, and no passive penalty on the attacker's target: the defense returns as a band, not a penalty, and the target is still only the attacker's numbers. [V 2026-11-16]
 - **The evasion rate is always on.** `evasion_rate` is a quarter of the Evasion skill, rounded down (`pipeline.json`), after the defender's modifiers on `evasion`, so every point bought in Evasion widens the band by a quarter of a number. Armor and encumbrance penalties are modifiers on `evasion` and narrow it [U: not in the vectors yet]. A defender with no `evasion_skill` has a band of 0. The tree is a formula, so a module may change it. [A] The dropped `10 + evasion_skill * 0.15 + AGI * 2` stays dropped: skill points barely moved it.
 - **A crit always hits.** The crit window sits at the bottom of the d100, far from the target, so a band never reaches it in practice; the rule says so outright for a low target. [A]
-- **Delivery, not damage type, decides the dodge.** `single` is one target: a sword cut, an arrow, a fire bolt, a touch spell; in the evaded band it does no damage. `area` is a radius or a cone: a fireball, a breath weapon, a thrown bomb; in the evaded band it is halved (rounded down), dodging or not (owner, 2026-11-16). `instant` meets no band: the effect lands, and a save the spell names decides how it behaves ([casting.md](casting.md#delivery-and-saves)). Physical and magic attacks follow the same rule. [V 2026-11-04, owner decision] A spell effect's `target` shape maps to it: `touch` and `ranged` are `single`, `area` is `area`. [A]
-- **Stances are declared actions.** `defender.stance` is `dodge` or `block`, declared on the defender's turn ([actions.md](actions.md)) and in force until their next turn; without one the defender has only the passive band and the shield's DR. **Dodge** (3 AP) doubles the evasion rate. **Block** (2 AP, reserved, refunded if unused) adds a block band of half the `shields` skill below the evaded band, and needs a carried shield (`shield_dr`). A block band stops only types with `armor_dr_applies`: a shield does not stop fire. With Spell Ward a magic hit in the band is warded: it lands, less a share of its damage (see the perks below). A blocked hit does no damage. [V 2026-11-16, owner pick: option a for dodge; the block band is the option a this issue names]
+- **Delivery, not damage type, decides the dodge.** `single` is one target: a sword cut, an arrow, a fire bolt, a touch spell; in the evaded band it does no damage. `area` is a radius or a cone: a fireball, a breath weapon, a thrown bomb; in the evaded band it is halved (rounded down), dodging or not. `instant` meets no band: the effect lands, and a save the spell names decides how it behaves ([casting.md](casting.md#delivery-and-saves)). Physical and magic attacks follow the same rule. [V 2026-11-04] A spell effect's `target` shape maps to it: `touch` and `ranged` are `single`, `area` is `area`. [A]
+- **Stances are declared actions.** `defender.stance` is `dodge` or `block`, declared on the defender's turn ([actions.md](actions.md)) and in force until their next turn; without one the defender has only the passive band and the shield's DR. **Dodge** (3 AP) doubles the evasion rate. **Block** (2 AP, reserved, refunded if unused) adds a block band of half the `shields` skill below the evaded band, and needs a carried shield (`shield_dr`). A block band stops only types with `armor_dr_applies`: a shield does not stop fire. With Spell Ward a magic hit in the band is warded: it lands, less a share of its damage (see the perks below). A blocked hit does no damage. [V 2026-11-16, option a for dodge; the block band is the option a this issue names]
 - **A carried shield is DR.** `defender.shield_dr` (with the defender's modifiers on `shield_dr`) joins the worn armor DR against types with `armor_dr_applies`, with no action and no roll. A piercing hit halves the total, shield included. [A]
 - **Balance between dodge and block.** Dodging costs more AP and is narrowed by armor; blocking needs a shield and stops only physical hits (Spell Ward softens magic in the band); a carried shield always helps through its DR. [A]
 - **Attribute modifier.** An attribute's modifier is `attribute − 5` (`formulas/attribute_modifier.json`): +5 at 10, 0 at 5, −4 at 1. `damage.ability` names the attribute the attack uses, read from `attacker.attributes`; with no `ability` the roll stands alone. The modifier adds before the called-shot multiplier and the crit, so both multiply it [A], and a penalty stops at zero. Which attribute a weapon uses is in [attributes.md](../modules/attributes.md#the-attribute-modifier). [V 2026-11-11, vectors in `combat.json`]
@@ -121,13 +121,13 @@ Boss Strike makes the carried shield (a buckler counts) a second weapon in the a
 
 - The bash needs `attacker.shield_dr`; without it the sequence is an error. A strike that is a bash reports `bash: true`, and a staggering one `stagger_ap`. [A]
 
-- **Instant stays out.** An `instant` attack meets no band, so no perk blocks or evades it; its defense is the save ([casting.md](casting.md#delivery-and-saves)). [V 2026-11-06, owner rule in M2-06]
-- **Perks hook on the stances.** With no defender roll there is no crit reaction, so Riposte and Bulwark read a window of the band instead, and only in their stance (owner pick, 2026-11-16). The band's lowest rolls are its highest margins, next to the hit band: the attacker only just failed to hit clean. [A]
+- **Instant stays out.** An `instant` attack meets no band, so no perk blocks or evades it; its defense is the save ([casting.md](casting.md#delivery-and-saves)). [V 2026-11-06]
+- **Perks hook on the stances.** With no defender roll there is no crit reaction, so Riposte and Bulwark read a window of the band instead, and only in their stance. The band's lowest rolls are its highest margins, next to the hit band: the attacker only just failed to hit clean. [A]
 - **The caller applies the stagger.** `stagger_ap` is the AP the attacker loses on their next turn; the pipeline reports it and the caller spends it, as it runs a riposte's `counter`. [A]
 
 ## Attacks by loadout
 
-Owner request, 2026-11-16 and 2026-11-17 (GD_S05_01). An attack action strikes with everything held: once with the main hand and once with an off-hand weapon, if there is one. Each strike is its own roll through the order above (one `combat` run per strike), and the `attack_sequence` command runs the action. The loadout is what the two hands hold, in the `mainHand` and `offHand` vocabulary of `ruleset/schemas/schema.json`: a main hand `empty`, `light`, `one_handed`, or `two_handed` (a two-handed weapon, or a versatile one in both hands), and an off hand `empty`, `shield`, `buckler`, `light_weapon`, `weapon`, or `two_handed` (the main hand's grip). [A]
+An attack action strikes with everything held: once with the main hand and once with an off-hand weapon, if there is one. Each strike is its own roll through the order above (one `combat` run per strike), and the `attack_sequence` command runs the action. The loadout is what the two hands hold, in the `mainHand` and `offHand` vocabulary of `ruleset/schemas/schema.json`: a main hand `empty`, `light`, `one_handed`, or `two_handed` (a two-handed weapon, or a versatile one in both hands), and an off hand `empty`, `shield`, `buckler`, `light_weapon`, `weapon`, or `two_handed` (the main hand's grip). [A]
 
 How strikes stack is a table, `ruleset/data/attack_sequences/core.json`, not prose:
 
@@ -184,7 +184,7 @@ crossed      a defender holding a weapon in each hand adds its modifiers on two_
 
 ### Ranged loadouts
 
-Owner request, 2026-11-18 (GD_S17_05): the full attack and the extra-strike perks work at range.
+The full attack and the extra-strike perks work at range.
 Four hand kinds join the vocabulary for ranged weapons: a main hand `bow`, `hand_gun` (a hand
 crossbow or a pistol), `long_gun` (a two-handed crossbow, the arquebus, or the blunderbuss), or
 `light_thrown` (a light thrown weapon), and an off hand `hand_gun` or `light_thrown`. The four are
@@ -217,21 +217,21 @@ result             ammunition: the rounds left per counted hand; reloads; stoppe
 opportunity        a ranged main hand makes no opportunity attack (reason ranged)
 ```
 
-- **The mixed hand** (owner 2026-11-18, the ranger): the melee strike goes to a foe in reach and
+- **The mixed hand** (the ranger): the melee strike goes to a foe in reach and
   the ranged strike to any target in range, so one attack can cut one foe and shoot another. A
   shot at a foe an ally is fighting takes the `shooting_into_melee` situation, as any shot does;
   it reads only on the ranged strike. GD_S17_13's perks soften the penalty and the reload. [A]
 - **The extra-strike ladder is any weapon:** `follow_up` and `press_on` add main-hand strikes,
   melee or ranged; a loading weapon's added strike needs a reload first. `circle_cut` stays
   melee. [A]
-- **No opportunity attack at range** (owner, 2026-11-23, from GD_S19_04): a shooter's answer to a
+- **No opportunity attack at range**: a shooter's answer to a
   moving foe is Trigger Watch (GD_S17_06); GD_S17_13's `ready_steel` is the perk exception.
 - **Aimed and full:** a full attack cannot be aimed; the held-breath maneuver (GD_S17_06) is the
   aimed shot that spends a turn. [A]
 
 ## Fighting stances
 
-Owner request, 2026-11-16 (GD_S05_02). A fighting stance is a toggle a perk unlocks, not a passive: the perk names `core:stance/<key>` in its `unlocks`, and the stance is a row of `ruleset/data/stances/core.json` with what the hands must hold and the modifiers it emits. The `stance` command takes, changes, and ends one, and drops it when the loadout stops fitting; its `modifiers` are what the caller passes to `combat` (as the defender's) and `attack_sequence` (as the attacker's).
+A fighting stance is a toggle a perk unlocks, not a passive: the perk names `core:stance/<key>` in its `unlocks`, and the stance is a row of `ruleset/data/stances/core.json` with what the hands must hold and the modifiers it emits. The `stance` command takes, changes, and ends one, and drops it when the loadout stops fitting; its `modifiers` are what the caller passes to `combat` (as the defender's) and `attack_sequence` (as the attacker's).
 
 ```
 one          at most one fighting stance is active [A]; taking another replaces it
@@ -294,7 +294,7 @@ Cover, flanking, prone, unseen, and shooting into melee are rows in `ruleset/dat
 
 ## Opportunity attacks
 
-Owner request, 2026-11-19 (GD_S19_04), changed 2026-11-23. An opportunity attack is one **melee** attack of the loadout, the same strikes at the same values, made outside your turn when a foe in your melee reach leaves it without disengaging. It is a **reaction**: it costs no AP, no stamina, and no guard, and spends one of the reactions you have between two of your turns (owner, 2026-11-23).
+An opportunity attack is one **melee** attack of the loadout, the same strikes at the same values, made outside your turn when a foe in your melee reach leaves it without disengaging. It is a **reaction**: it costs no AP, no stamina, and no guard, and spends one of the reactions you have between two of your turns.
 
 ```
 trigger      a foe in your melee reach leaves it, and did not disengage
@@ -306,20 +306,20 @@ fires        one attack, the strikes of the row, as attack_sequence runs on your
 not fired    nothing is spent: no reaction
 ```
 
-- **A base rule, not a perk** (owner, 2026-11-19): opportunity attacks make reach, a held doorway, and Disengage matter. Disengage (1 AP) prevents one. A reach weapon (`attack_reach` 2) threatens 2 units, others 1 ([actions.md](actions.md#how-far-a-move-goes)).
-- **Melee only** (owner, 2026-11-23): a ranged loadout makes no opportunity attacks; the shooter's answer to a foe moving in its range is overwatch. Ranged loadouts arrive with GD_S17_05, which refuses them an opportunity attack; GD_S17_13's `ready_steel` (draw a melee weapon for one) is the perk exception. [A]
-- **Reactions** (owner, 2026-11-23): everyone has `reactions_per_round` (1, `actions/core.json`) between two of their turns. The caller counts them (`reactions_used`), as it tracks reach. Watchful Blade (level 6, AGI 7) grants `reactions_from_agi`: the most becomes the AGI modifier (`formulas/attribute_modifier.json`, AGI − 5), never below 1, so AGI 8 has 3. Phalanx adds 1 (`add reactions_per_round 1`) on top of either. A character built around reactions, high AGI with both perks, strikes every foe that slips past and keeps its AP for its own turn. Riposte is not a reaction and does not count. [A]
+- **A base rule, not a perk**: opportunity attacks make reach, a held doorway, and Disengage matter. Disengage (1 AP) prevents one. A reach weapon (`attack_reach` 2) threatens 2 units, others 1 ([actions.md](actions.md#how-far-a-move-goes)).
+- **Melee only**: a ranged loadout makes no opportunity attacks; the shooter's answer to a foe moving in its range is overwatch. Ranged loadouts arrive with GD_S17_05, which refuses them an opportunity attack; GD_S17_13's `ready_steel` (draw a melee weapon for one) is the perk exception. [A]
+- **Reactions**: everyone has `reactions_per_round` (1, `actions/core.json`) between two of their turns. The caller counts them (`reactions_used`), as it tracks reach. Watchful Blade (level 6, AGI 7) grants `reactions_from_agi`: the most becomes the AGI modifier (`formulas/attribute_modifier.json`, AGI − 5), never below 1, so AGI 8 has 3. Phalanx adds 1 (`add reactions_per_round 1`) on top of either. A character built around reactions, high AGI with both perks, strikes every foe that slips past and keeps its AP for its own turn. Riposte is not a reaction and does not count. [A]
 - **Perks extend them**, never grant them: Watchful Blade and Phalanx allow more a round; later perks may add triggers (casting, drinking, or standing up in reach) or a wider threat. [A]
-- **At a table, not in real time** (owner, 2026-11-23): reactions are the turn-based rule. A real-time game fires an opportunity attack automatically when a foe leaves reach, or leaves opportunity attacks out; the engine decides, and the kernel keeps no clock for it.
-- **Counter-attacks stay perks** (owner, 2026-11-19): Riposte (dodge stance only) is the only counter. A base counter would double the attacks in a fight, add a decision to every miss, and make dodging the best stance.
+- **At a table, not in real time**: reactions are the turn-based rule. A real-time game fires an opportunity attack automatically when a foe leaves reach, or leaves opportunity attacks out; the engine decides, and the kernel keeps no clock for it.
+- **Counter-attacks stay perks**: Riposte (dodge stance only) is the only counter. A base counter would double the attacks in a fight, add a decision to every miss, and make dodging the best stance.
 
-**Overwatch is not an opportunity attack** (owner, 2026-11-23). Overwatch is the ranged attacker's: AP held on its turn fires when an enemy moves within its weapon's range. It is paid from held AP, spends no reaction, and needs the ranged loadouts: it is the Trigger Watch maneuver of GD_S17_06_ranged-maneuvers.
+**Overwatch is not an opportunity attack**. Overwatch is the ranged attacker's: AP held on its turn fires when an enemy moves within its weapon's range. It is paid from held AP, spends no reaction, and needs the ranged loadouts: it is the Trigger Watch maneuver of GD_S17_06_ranged-maneuvers.
 
 The `attack_sequence` command runs it as the action `opportunity`, with `disengaged` and `reactions_used`, and returns `fired`, the `reason` it did not fire (`disengaged` or `no_reaction_left`), and `ap` and `stamina` 0. [V 2026-11-23, `attack_sequence` vectors in Python and Go]
 
 ## Ammunition
 
-Owner request, 2026-11-18 (GD_S17_02). A weapon with the `ammunition` property fires rounds of one
+A weapon with the `ammunition` property fires rounds of one
 **kind**, which its base names in `weapon.ammo`: `arrow` (bows), `bolt` (crossbows), `bullet`
 (ball and powder: the pistol and the arquebus), `scatter` (the blunderbuss's charge), or `stone`
 (the sling). The kinds are one vocabulary, `ammoKind` in `schema.json`. [A]
@@ -328,8 +328,7 @@ Owner request, 2026-11-18 (GD_S17_02). A weapon with the `ammunition` property f
 so a row is `core:ammunition/<key>`. Each names its `kind` and the `count` a bundle holds: 20
 arrows, 20 bolts, 10 bullets, 10 scatter charges, 20 sling stones.
 
-**The weapon holds the damage type; a round only overrides it** (owner decision, 2026-12-17,
-GD_S17_15). A ranged base keeps its `weapon.damage.type` (piercing for a bow, a crossbow, a gun;
+**The weapon holds the damage type; a round only overrides it.** A ranged base keeps its `weapon.damage.type` (piercing for a bow, a crossbow, a gun;
 bludgeoning for the sling), and a plain round names none, so a shot is the weapon's type. A row may
 override the strike's type (`damage_type`) and add effects on a hit (`effects`, `appliedEffect`).
 The round never becomes the only place a type lives, so a store-bought, special, elemental, or
@@ -362,7 +361,7 @@ result         ammunition: { rounds: rounds - 1, loaded: false for a loading wea
 
 ## Elemental rounds
 
-Owner request, 2026-11-18 (GD_S17_04). An **elemental round** is an ammunition row with a
+An **elemental round** is an ammunition row with a
 `burst_radius`: a bolt or a bullet that strikes as the weapon does and then bursts like a grenade,
 but at the weapon's damage instead of a grenade's fixed dice. The burst is a rule of the row
 (`burst_radius`, `damage_type`, `effects`), read by `combat`, so a module's rounds and the Bound
@@ -406,7 +405,7 @@ have no level gate, so that is left to its own issue. [U]
 
 ## Grenades
 
-Owner request, 2026-11-18 (GD_S17_03). A **grenade** is a consumable of type `grenade`, delivery
+A **grenade** is a consumable of type `grenade`, delivery
 `throw`, in `ruleset/data/equipment/consumables.json` (`core:consumable/<key>`). It is thrown with
 `throwing_weapons` as an `area` attack at a point in range (`range_normal` 6, `range_long` 18), and
 every creature within its `radius` of that point takes the area roll above: delivery, not damage
@@ -432,7 +431,7 @@ family (read from `attacker.weapon_skill` and `weapon_properties` against its ro
 fired by an attacker with the `windlass_draw` flag, returns `dice_step` 1, the places the caller moves
 the weapon's damage die up the dice ladder before rolling it. A hand crossbow gets none.
 
-- **Flasks are the weak end** (owner, 2026-11-23): an alchemist's flask deals 1d6, below an average
+- **Flasks are the weak end**: an alchemist's flask deals 1d6, below an average
   weapon's die; real grenades come later (their own issue) and must out-damage a flask. [A]
 - **Fixed damage:** the grenade's own dice and damage type, with no attribute, skill, material, or
   weapon perk added. The thrower's skill decides the hit, not the damage; only the thrower perks of
@@ -455,7 +454,7 @@ the weapon's damage die up the dice ladder before rolling it. A hand crossbow ge
 
 ## Scatter weapons
 
-Owner request, 2026-11-18 (GD_S17_08). A weapon with the `scatter` property (the blunderbuss) fires a cone,
+A weapon with the `scatter` property (the blunderbuss) fires a cone,
 not a line. Its attack is an `area` attack ([delivery](#order)): every creature in the cone takes the area roll
 and the weapon's damage, and the evaded band halves it. As with a grenade, `combat` resolves one creature at a
 time, and the caller names how far along the cone this one stands.

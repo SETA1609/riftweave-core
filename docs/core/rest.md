@@ -30,7 +30,7 @@ The maximum of `hp`, `mp`, and `ap` is the derived stat of the same key ([derive
 
 ## How long a condition lasts
 
-Owner request, 2026-12-09 (BE_S28_13). A condition's duration is set when it is applied, not when a rest asks. An apply event of `conditions` is `{ effect, duration, count }`:
+A condition's duration is set when it is applied, not when a rest asks. An apply event of `conditions` is `{ effect, duration, count }`:
 
 | `duration` | `count` | cleared by |
 | --- | --- | --- |
