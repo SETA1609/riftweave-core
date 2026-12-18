@@ -55,6 +55,11 @@ classDiagram
         object menu
         enum side
     }
+    class arena_foe {
+        enum control
+        integer count
+        string monster
+    }
     class attributes {
     }
     class character {
@@ -313,6 +318,7 @@ classDiagram
         arena arena
         List~arena_combatant~ combatants
         string entry
+        List~arena_foe~ foes
         enum operation
         boolean pass
         integer seed
@@ -324,8 +330,10 @@ classDiagram
     }
     class arena
     class arena_combatant
+    class arena_foe
     arena_input --> arena : arena
     arena_input --> arena_combatant : combatants
+    arena_input --> arena_foe : foes
     arena_result --> arena : arena
 ```
 
