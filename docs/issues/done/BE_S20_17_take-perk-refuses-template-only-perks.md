@@ -1,5 +1,6 @@
 #### BE_S20_17_take-perk-refuses-template-only-perks The Go take_perk refuses a perk only a template grants (backend)
-- Status: review
+- Status: done
+- Merged: #693, 2026-12-18
 - Priority: high
 - Needs: GD_S20_16_template-only-perks
 - Modified: 2026-12-16
