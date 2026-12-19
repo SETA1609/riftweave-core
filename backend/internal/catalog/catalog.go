@@ -143,7 +143,7 @@ var collections = []collection{
 	{name: "spells", label: "Spells", category: "spell", file: "spells/core.json", wrapper: "spells", identity: []string{"key", "label", "description", "source"},
 		columns: []Column{{"label", "Spell"}, {"color", "Color"}, {"level", "Level"}, {"cost.mana", "Mana"}, {"delivery", "Delivery"}}},
 	{name: "features", label: "Perks and traits", category: "feature", file: "features/core.json", wrapper: "features",
-		columns: []Column{{"label", "Feature"}, {"type", "Type"}, {"category", "Category"}, {"prerequisite", "Prerequisites"}, {"ranks", "Ranks"}}},
+		columns: []Column{{"label", "Feature"}, {"type", "Type"}, {"category", "Category"}, {"prerequisite", "Prerequisites"}, {"prerequisite.level", "Level"}, {"changes", "Changes"}, {"ranks", "Ranks"}}},
 	{name: "races", label: "Races", category: "race", file: "races/core.json", wrapper: "races",
 		columns: []Column{{"label", "Race"}, {"lineage.role", "Lineage"}, {"size", "Size"}, {"speed", "Speed"}, {"phase", "Phase"}, {"ability_modifiers", "Attributes"}}},
 	{name: "backgrounds", label: "Backgrounds", category: "background", file: "backgrounds/core.json", wrapper: "backgrounds",
@@ -264,6 +264,9 @@ func build(ruleset *data.Ruleset) tables {
 			}
 			if entry.name == craftedCollection {
 				composed = withCrafted(ruleset, result, composed)
+			}
+			if entry.name == featuresCollection {
+				composed = withChanges(composed)
 			}
 			composed = withPrice(ruleset, composed)
 			result[entry.name] = append(result[entry.name], Row{Ref: row.ref, Source: row.source, Row: composed})
