@@ -26,6 +26,7 @@ What the API should become, resource by resource, is the proposal in
 | --- | --- | --- |
 | `POST /v1/commands/{command}` | the command's input ([README.md](README.md#commands)) | the command's result; every command but `dev` |
 | `GET /v1/commands` | none | every command with its contract summary, sorted by name |
+| `GET /v1/tools` | none | `{ "tools": [...] }`: the two tool definitions the page registers, the same as the stdio MCP server lists (BE_S32_03) |
 | `POST /v1/sessions` | `{ "start": <stored actor> }` | the `session` command's `start` |
 | `POST /v1/sessions/step` | `{ "session", "step" }` | the `session` command's `step` |
 | `POST /v1/sessions/replay` | `{ "session" }` | the `session` command's `replay` |

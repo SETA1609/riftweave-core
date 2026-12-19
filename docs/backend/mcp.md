@@ -121,10 +121,14 @@ from the same steps, and that the dev tools are absent without `--dev` and prese
 
 ## Page tools (WebMCP)
 
-The web app will offer the same commands to an agent in the browser through WebMCP
-(story S32): `document.modelContext`, registered through Angular's experimental WebMCP
-providers, one tool per contract command with its `input_schema` and `result_schema`. Read-only
-commands run at once; a session step that changes a saved game waits for the person to confirm
-it in the page. The choices and their sources are in
-[FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the background in
-[theory/webmcp.md](../theory/webmcp.md); nothing is built yet.
+The web app offers an agent in the browser the same two tools, `search` and `execute`, through WebMCP
+(story S32): `document.modelContext`, registered through Angular's experimental WebMCP providers.
+The definitions are one value for both: `registry.Listed` builds them from the contract (name,
+description, `inputSchema`, and `annotations`: `search` is read-only, `execute` is consequential,
+since a plan may change a saved game), the stdio server lists exactly them, and the HTTP API serves
+them at `GET /v1/tools` as `{ "tools": [...] }`. A tool's `outputSchema` is left out: each listed entry
+stays under 1 KB. The page asks the person to confirm a consequential call. `search` answers the same
+over HTTP and stdio for the contract's functions (stdio also finds the adapter's). The choices and
+their sources are in [FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the background in
+[theory/webmcp.md](../theory/webmcp.md). The page's side is FE_S32_05; the WebAssembly build does
+not serve the list yet.
