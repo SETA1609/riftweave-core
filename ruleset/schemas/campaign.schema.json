@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Campaign",
+  "description": "A campaign as a module (docs/modules/campaigns.md): acts, each holding chapters, a chapter holding what the GM reads, the cues, the encounters, and the exits to the chapters that can follow. Referenced as module:<module>/campaign/<key>.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "campaigns": { "type": "array", "items": { "$ref": "#/definitions/campaign" } }
+  },
+  "required": ["campaigns"],
+  "additionalProperties": false,
+  "definitions": {
+    "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+    "asset": { "type": "string", "pattern": "^assets/[A-Za-z0-9_./-]+$", "description": "A file of the module, relative to its directory." },
+    "lootTable": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "The key of a table in loot/core.json." },
+    "hazardRef": { "type": "string", "pattern": "^(core:hazard/[a-z0-9_]+|module:[a-z0-9_]+/hazard/[a-z0-9_]+)$" },
+    "cue": {
+      "type": "object",
+      "description": "Something the GM may give the players: a hook, a secret, a clue, or what they may learn. With a check, a roll reveals it.",
+      "properties": {
+        "kind": { "enum": ["hook", "secret", "clue", "knowledge"] },
+        "text": { "type": "string", "minLength": 1 },
+        "check": {
+          "type": "object",
+          "properties": {
+            "skill": { "$ref": "schema.json#/definitions/skillRef" },
+            "modifier": { "type": "integer", "description": "Added to the skill before the d100 roll-under; negative is harder." }
+          },
+          "required": ["skill"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["kind", "text"],
+      "additionalProperties": false
+    },
+    "npc": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "ref": { "$ref": "schema.json#/definitions/monsterRef", "description": "The monster row the NPC is built on, when it fights." },
+        "note": { "type": "string" }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "foe": {
+      "type": "object",
+      "properties": {
+        "monster": { "$ref": "schema.json#/definitions/monsterRef" },
+        "count": { "type": "integer", "minimum": 1, "description": "Default 1." }
+      },
+      "required": ["monster"],
+      "additionalProperties": false
+    },
+    "encounter": {
+      "type": "object",
+      "description": "A fight the encounter tracker starts.",
+      "properties": {
+        "key": { "$ref": "#/definitions/key" },
+        "label": { "type": "string", "minLength": 1 },
+        "foes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/foe" } }
+      },
+      "required": ["key", "label", "foes"],
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "object",
+      "description": "A test on a campaign flag. Without `equals` the flag must be true.",
+      "properties": {
+        "flag": { "$ref": "#/definitions/key" },
+        "equals": { "type": ["boolean", "integer", "string"] }
+      },
+      "required": ["flag"],
+      "additionalProperties": false
+    },
+    "exit": {
+      "type": "object",
+      "description": "A chapter that can follow this one, when its condition holds.",
+      "properties": {
+        "to": { "$ref": "#/definitions/key", "description": "The key of a chapter of the same campaign." },
+        "label": { "type": "string" },
+        "if": { "$ref": "#/definitions/condition" }
+      },
+      "required": ["to"],
+      "additionalProperties": false
+    },
+    "milestone": {
+      "type": "object",
+      "description": "Where the party should be when the chapter ends.",
+      "properties": {
+        "level": { "type": "integer", "minimum": 1 },
+        "xp": { "type": "integer", "minimum": 0 }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "key": { "$ref": "#/definitions/key" },
+        "label": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" },
+        "read_aloud": { "type": "string" }
+      },
+      "required": ["key", "label"],
+      "additionalProperties": false
+    },
+    "chapter": {
+      "type": "object",
+      "properties": {
+        "key": { "$ref": "#/definitions/key" },
+        "label": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "read_aloud": { "type": "string" },
+        "scenes": { "type": "array", "items": { "$ref": "#/definitions/scene" } },
+        "cues": { "type": "array", "items": { "$ref": "#/definitions/cue" } },
+        "npcs": { "type": "array", "items": { "$ref": "#/definitions/npc" } },
+        "encounters": { "type": "array", "items": { "$ref": "#/definitions/encounter" } },
+        "loot": { "type": "array", "items": { "$ref": "#/definitions/lootTable" } },
+        "hazards": { "type": "array", "items": { "$ref": "#/definitions/hazardRef" } },
+        "handouts": { "type": "array", "items": { "$ref": "#/definitions/asset" } },
+        "maps": { "type": "array", "items": { "$ref": "#/definitions/asset" } },
+        "exits": { "type": "array", "items": { "$ref": "#/definitions/exit" } },
+        "milestone": { "$ref": "#/definitions/milestone" }
+      },
+      "required": ["key", "label", "summary"],
+      "additionalProperties": false
+    },
+    "act": {
+      "type": "object",
+      "properties": {
+        "key": { "$ref": "#/definitions/key" },
+        "label": { "type": "string", "minLength": 1 },
+        "chapters": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/chapter" } }
+      },
+      "required": ["key", "label", "chapters"],
+      "additionalProperties": false
+    },
+    "campaign": {
+      "type": "object",
+      "properties": {
+        "key": { "$ref": "#/definitions/key" },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "acts": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/act" } }
+      },
+      "required": ["key", "label", "description", "acts"],
+      "additionalProperties": false
+    }
+  }
+}

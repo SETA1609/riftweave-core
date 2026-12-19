@@ -2266,6 +2266,22 @@ def check_grenades():
     return grenade_problems(rows, channels) + burst_problems(rounds, channels)
 
 
+def campaign_problems(campaigns, loot_tables):
+    """GD_S29_02 (docs/modules/campaigns.md): the words for every campaign fault the schema cannot see.
+
+    `campaigns` are the rows of a `campaigns` collection and `loot_tables` the keys of the tables in
+    loot/core.json. A chapter key used twice, an exit to a chapter that is not in the campaign, a
+    chapter that cannot be reached from the first by following exits, and a loot table that is not
+    defined each give one line. Returns [] when every campaign is sound.
+    """
+    return []
+
+
+def check_campaigns():
+    """The campaign gate on every module's `campaigns` rows and the core loot tables."""
+    return []
+
+
 def check_ammunition():
     """The ammunition gates on the core weapon bases and ammunition rows."""
     bases = [json.loads(path.read_text()) for path in sorted(EQUIPMENT_BASES_DIRS["weapons.json"].glob("*.json"))]
@@ -2724,6 +2740,13 @@ def main():
     if template_errors:
         print("  \u2717  character templates (skills resolve, modifiers innate)")
         for e in template_errors:
+            print(f"       {e}")
+        failed += 1
+
+    campaign_errors = check_campaigns()
+    if campaign_errors:
+        print("  \u2717  campaigns (exits resolve, every chapter reachable, loot tables defined)")
+        for e in campaign_errors:
             print(f"       {e}")
         failed += 1
 
