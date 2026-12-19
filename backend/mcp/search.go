@@ -30,7 +30,11 @@ func (server *Server) search(raw json.RawMessage) ([]byte, error) {
 	}
 	var entries = make([]registry.Entry, 0, len(server.tools))
 	for _, tool := range server.tools {
-		entries = append(entries, registry.Entry{Name: tool.Name, Summary: tool.Description, Mutates: registry.Mutating(tool.Name), InputSchema: tool.InputSchema})
+		summary := tool.Summary
+		if summary == "" {
+			summary = tool.Description // an adapter's own function: its description is its summary
+		}
+		entries = append(entries, registry.Entry{Name: tool.Name, Summary: summary, Docs: tool.Docs, Mutates: registry.Mutating(tool.Name), InputSchema: tool.InputSchema})
 	}
 	result, err := registry.Search(entries, registry.Query{Pattern: input.Pattern, Limit: input.Limit, Detail: input.Detail})
 	if err != nil {
