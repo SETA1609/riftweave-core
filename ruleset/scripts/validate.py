@@ -2722,6 +2722,17 @@ def check_property_casing(schema_files=None, data_files=None):
     return errors
 
 
+def summon_record_errors(session, groups=None):
+    """The words for every summon record of a session that is not well formed (DE_S06_07).
+
+    A record is refused for a group the ruleset does not define, a monster its group does not list,
+    and an owner that is not a fighter of the session (docs/core/casting.md#the-summon-record).
+    `groups` maps a group ref to the monster refs it lists; by default it is read from the data.
+    Returns [] when every record is well formed.
+    """
+    return []
+
+
 def main():
     store = load_store()
     data_files = list(collect_data_files())

@@ -86,6 +86,10 @@ type Combatant struct {
 	Damage     json.RawMessage `json:"damage"`
 	Dice       string          `json:"dice"`
 	Defender   json.RawMessage `json:"defender"`
+	// Owner and Kind are set on a summon or a minion: the fighter that cast it, and which it is
+	// (DE_S06_07). A fighter that is neither leaves both out.
+	Owner string `json:"owner,omitempty"`
+	Kind  string `json:"kind,omitempty"`
 }
 
 // Fighter is a combatant inside a running fight.
@@ -101,6 +105,9 @@ type Fighter struct {
 	Damage   json.RawMessage `json:"damage"`
 	Dice     string          `json:"dice"`
 	Defender json.RawMessage `json:"defender"`
+	// Owner and Kind carry over from the combatant (DE_S06_07).
+	Owner string `json:"owner,omitempty"`
+	Kind  string `json:"kind,omitempty"`
 }
 
 // Action is one entry taken in a turn.

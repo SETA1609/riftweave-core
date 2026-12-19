@@ -14,6 +14,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/encounter"
 	"github.com/SETA1609/riftweave-core/backend/internal/stored"
+	"github.com/SETA1609/riftweave-core/backend/internal/summon"
 )
 
 // SessionStep is one command in a session's log, with its input as it was given.
@@ -49,6 +50,9 @@ type Session struct {
 	// Arena is the playtest fight (docs/backend/sessions.md#the-arena): arena steps change it, and a
 	// replay rebuilds it from the log, seed and all.
 	Arena *arena.State `json:"arena,omitempty"`
+	// Summons are the live summons and minions, oldest first (DE_S06_07). The actor does not change:
+	// a session still holds one actor.
+	Summons []summon.Instance `json:"summons,omitempty"`
 }
 
 // SessionBestiary is the bestiary's marks in a session.
@@ -121,6 +125,11 @@ func init() { commands["session"] = bind(runSession) }
 
 // runSession is the `session` command (docs/backend/sessions.md). It holds no rule.
 func runSession(ruleset *data.Ruleset, input sessionInput) (sessionResult, error) {
+	if input.Session != nil {
+		if err := checkSummons(ruleset, input.Session); err != nil {
+			return sessionResult{}, err
+		}
+	}
 	switch input.Operation {
 	case operationStart:
 		if input.Start == nil {
