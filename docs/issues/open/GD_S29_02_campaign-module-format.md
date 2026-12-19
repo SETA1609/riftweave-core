@@ -1,5 +1,5 @@
 #### GD_S29_02_campaign-module-format A campaign as a module: chapters, cues, and exits
-- Status: todo
+- Status: review
 - Priority: high
 - Needs: —
 - Modified: 2026-12-06

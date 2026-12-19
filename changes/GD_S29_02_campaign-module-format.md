@@ -1,0 +1,3 @@
+### GD_S29_02_campaign-module-format A campaign as a module: chapters, cues, and exits
+- Added: `campaign.schema.json` and the `campaigns` collection for a module (acts, chapters, scenes, cues, NPCs, encounters, loot, hazards, handouts, maps, exits with flag conditions, milestones), the spec `docs/modules/campaigns.md`, and the example module `example-campaign` (five chapters, one branch).
+- Added: `validate.py` refuses a chapter key used twice, an exit to a chapter that is not there, a chapter not reachable from the first, and a loot table that is not defined; any `core:` ref in a campaign must resolve.
