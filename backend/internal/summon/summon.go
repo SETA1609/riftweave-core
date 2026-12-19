@@ -4,8 +4,18 @@
 package summon
 
 import (
+	"encoding/json"
+	"fmt"
+	"io/fs"
+
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/stored"
+)
+
+// groupsFile is the ruleset file that defines the summon groups; groupRef prefixes a group's key.
+const (
+	groupsFile = "summons/core.json"
+	groupRef   = "core:summon/"
 )
 
 // Kind is what a record is: a summon counts against its owner's limit, a minion does not.
@@ -37,5 +47,59 @@ type Instance struct {
 // Check refuses the first record that names a group the ruleset does not define, a monster its
 // group does not list, or an owner that is not among the fighters. Each refusal names the record.
 func Check(ruleset *data.Ruleset, records []Instance, fighters []string) error {
+	groups, err := readGroups(ruleset)
+	if err != nil {
+		return err
+	}
+	var known = make(map[string]bool, len(fighters))
+	for _, each := range fighters {
+		known[each] = true
+	}
+	for _, each := range records {
+		if each.Owner == "" {
+			return fmt.Errorf("summon %q: has no owner", each.ID)
+		}
+		variants, defined := groups[each.Group]
+		if !defined {
+			return fmt.Errorf("summon %q: group %q is not defined", each.ID, each.Group)
+		}
+		if !contains(variants, each.Monster) {
+			return fmt.Errorf("summon %q: monster %q is not a variant of %q", each.ID, each.Monster, each.Group)
+		}
+		if !known[each.Owner] {
+			return fmt.Errorf("summon %q: owner %q is not a fighter of this session", each.ID, each.Owner)
+		}
+	}
 	return nil
+}
+
+// readGroups maps each summon group ref to the monster refs it lists, read from the ruleset data.
+func readGroups(ruleset *data.Ruleset) (map[string][]string, error) {
+	content, err := fs.ReadFile(ruleset.Files, groupsFile)
+	if err != nil {
+		return nil, err
+	}
+	var file struct {
+		Summons []struct {
+			Key      string   `json:"key"`
+			Variants []string `json:"variants"`
+		} `json:"summons"`
+	}
+	if err := json.Unmarshal(content, &file); err != nil {
+		return nil, err
+	}
+	var groups = make(map[string][]string, len(file.Summons))
+	for _, row := range file.Summons {
+		groups[groupRef+row.Key] = row.Variants
+	}
+	return groups, nil
+}
+
+func contains(values []string, want string) bool {
+	for _, each := range values {
+		if each == want {
+			return true
+		}
+	}
+	return false
 }

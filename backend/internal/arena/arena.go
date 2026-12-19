@@ -295,7 +295,8 @@ func start(ruleset *data.Ruleset, input Input) (Result, error) {
 			control = ControlManual
 		}
 		state.Combatants = append(state.Combatants, Fighter{ID: each.ID, Side: each.Side, Control: control, HP: each.HP, HPMax: each.HP,
-			AP: each.AP, Menu: each.Menu, Attacker: each.Attacker, Damage: each.Damage, Dice: each.Dice, Defender: each.Defender})
+			AP: each.AP, Menu: each.Menu, Attacker: each.Attacker, Damage: each.Damage, Dice: each.Dice, Defender: each.Defender,
+			Owner: each.Owner, Kind: each.Kind})
 	}
 	state.Turn = newTurn(state, started.Current.ID)
 	if err := playAuto(ruleset, &state); err != nil {
