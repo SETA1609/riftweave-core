@@ -1,0 +1,2 @@
+### DE_S06_07_summon-record-schema The summon record in the contract and the session
+- Added: `summon_instance` in the contract, and `summons` (the live records, oldest first) in a session beside the actor; `arena_combatant` takes `owner` and `kind`. A session whose record names an unknown group, a monster its group does not list, or an owner that is not a fighter of the session is refused with words, in `validate.summon_record_errors` and in the Go `session` command.
