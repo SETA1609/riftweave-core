@@ -1,0 +1,4 @@
+{
+  "day_one": "{{count}} day",
+  "day_other": "{{count}} days"
+}

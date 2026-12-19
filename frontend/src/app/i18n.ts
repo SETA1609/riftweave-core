@@ -2,39 +2,42 @@
 import { DOCUMENT, Service, computed, effect, inject, signal } from '@angular/core';
 import { type RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import i18next from 'i18next';
-import abbrDe from '../locales/abbr/de.json';
-import abbrEn from '../locales/abbr/en.json';
-import abbrEs from '../locales/abbr/es.json';
-import appDe from '../locales/app/de.json';
-import appEn from '../locales/app/en.json';
-import appEs from '../locales/app/es.json';
-import colorDe from '../locales/color/de.json';
-import colorEn from '../locales/color/en.json';
-import colorEs from '../locales/color/es.json';
-import languageDe from '../locales/language/de.json';
-import languageEn from '../locales/language/en.json';
-import languageEs from '../locales/language/es.json';
-import menuDe from '../locales/menu/de.json';
-import menuEn from '../locales/menu/en.json';
-import menuEs from '../locales/menu/es.json';
-import modulesDe from '../locales/modules/de.json';
-import modulesEn from '../locales/modules/en.json';
-import modulesEs from '../locales/modules/es.json';
-import navDe from '../locales/nav/de.json';
-import navEn from '../locales/nav/en.json';
-import navEs from '../locales/nav/es.json';
-import networkDe from '../locales/network/de.json';
-import networkEn from '../locales/network/en.json';
-import networkEs from '../locales/network/es.json';
-import screenDe from '../locales/screen/de.json';
-import screenEn from '../locales/screen/en.json';
-import screenEs from '../locales/screen/es.json';
-import settingsDe from '../locales/settings/de.json';
-import settingsEn from '../locales/settings/en.json';
-import settingsEs from '../locales/settings/es.json';
-import themeDe from '../locales/theme/de.json';
-import themeEn from '../locales/theme/en.json';
-import themeEs from '../locales/theme/es.json';
+import abbrDe from '../../../backend/contract/locales/abbr/de.json';
+import abbrEn from '../../../backend/contract/locales/abbr/en.json';
+import abbrEs from '../../../backend/contract/locales/abbr/es.json';
+import appDe from '../../../backend/contract/locales/app/de.json';
+import appEn from '../../../backend/contract/locales/app/en.json';
+import appEs from '../../../backend/contract/locales/app/es.json';
+import colorDe from '../../../backend/contract/locales/color/de.json';
+import colorEn from '../../../backend/contract/locales/color/en.json';
+import colorEs from '../../../backend/contract/locales/color/es.json';
+import countDe from '../../../backend/contract/locales/count/de.json';
+import countEn from '../../../backend/contract/locales/count/en.json';
+import countEs from '../../../backend/contract/locales/count/es.json';
+import languageDe from '../../../backend/contract/locales/language/de.json';
+import languageEn from '../../../backend/contract/locales/language/en.json';
+import languageEs from '../../../backend/contract/locales/language/es.json';
+import menuDe from '../../../backend/contract/locales/menu/de.json';
+import menuEn from '../../../backend/contract/locales/menu/en.json';
+import menuEs from '../../../backend/contract/locales/menu/es.json';
+import modulesDe from '../../../backend/contract/locales/modules/de.json';
+import modulesEn from '../../../backend/contract/locales/modules/en.json';
+import modulesEs from '../../../backend/contract/locales/modules/es.json';
+import navDe from '../../../backend/contract/locales/nav/de.json';
+import navEn from '../../../backend/contract/locales/nav/en.json';
+import navEs from '../../../backend/contract/locales/nav/es.json';
+import networkDe from '../../../backend/contract/locales/network/de.json';
+import networkEn from '../../../backend/contract/locales/network/en.json';
+import networkEs from '../../../backend/contract/locales/network/es.json';
+import screenDe from '../../../backend/contract/locales/screen/de.json';
+import screenEn from '../../../backend/contract/locales/screen/en.json';
+import screenEs from '../../../backend/contract/locales/screen/es.json';
+import settingsDe from '../../../backend/contract/locales/settings/de.json';
+import settingsEn from '../../../backend/contract/locales/settings/en.json';
+import settingsEs from '../../../backend/contract/locales/settings/es.json';
+import themeDe from '../../../backend/contract/locales/theme/de.json';
+import themeEn from '../../../backend/contract/locales/theme/en.json';
+import themeEs from '../../../backend/contract/locales/theme/es.json';
 import { AppContext, FALLBACK_LANGUAGE, offeredLanguage } from './context';
 
 /** An area's words in every offered language. */
@@ -45,6 +48,7 @@ const SHARED: Readonly<Record<string, Bundles>> = {
   abbr: { en: abbrEn, de: abbrDe, es: abbrEs },
   app: { en: appEn, de: appDe, es: appEs },
   color: { en: colorEn, de: colorDe, es: colorEs },
+  count: { en: countEn, de: countDe, es: countEs },
   language: { en: languageEn, de: languageDe, es: languageEs },
   menu: { en: menuEn, de: menuDe, es: menuEs },
   modules: { en: modulesEn, de: modulesDe, es: modulesEs },

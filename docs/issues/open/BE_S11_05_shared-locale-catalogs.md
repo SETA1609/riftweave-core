@@ -1,5 +1,5 @@
 #### BE_S11_05_shared-locale-catalogs One set of locale catalogs for the Go core and the frontend, with a Go reader (backend)
-- Status: todo
+- Status: review
 - Priority: medium
 - Needs: FE_S11_04_frontend-screen-strings, FE_S11_08_split-locale-files
 - Modified: 2026-11-27
