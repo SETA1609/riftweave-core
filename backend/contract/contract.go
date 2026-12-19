@@ -11,3 +11,9 @@ import "embed"
 //
 //go:embed *.json
 var Files embed.FS
+
+// Locales holds the words the app and the CLI both say (BE_S11_05): one folder per area, a file
+// per language, `locales/<area>/<language>.json`, read by internal/i18n and by the frontend.
+//
+//go:embed locales
+var Locales embed.FS
