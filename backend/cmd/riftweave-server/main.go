@@ -29,6 +29,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
 	"github.com/SETA1609/riftweave-core/backend/internal/adapter"
+	"github.com/SETA1609/riftweave-core/backend/internal/registry"
 )
 
 // build is the server's build, set at link time (-ldflags "-X main.build=..."), dev otherwise.
@@ -110,12 +111,14 @@ const (
 	routeOpenAPI       = "/openapi.json"
 	routeCommands      = "/v1/commands"
 	routeCommandPrefix = "/v1/commands/"
+	routeTools         = "/v1/tools"
 )
 
 type api struct {
 	core     *core.Core
 	openAPI  []byte
 	commands []byte
+	tools    []byte
 	observer *telemetry
 }
 
@@ -202,7 +205,19 @@ func newAPI(opened *core.Core, schemaPath string, observer *telemetry) (http.Han
 	if err != nil {
 		return nil, err
 	}
-	return &api{core: opened, openAPI: document, commands: list, observer: observer}, nil
+	shared, err := os.ReadFile(schemaPath)
+	if err != nil {
+		return nil, err
+	}
+	definitions, err := registry.Listed(shared)
+	if err != nil {
+		return nil, fmt.Errorf("tool definitions: %w", err)
+	}
+	tools, err := json.Marshal(map[string][]registry.Definition{"tools": definitions})
+	if err != nil {
+		return nil, err
+	}
+	return &api{core: opened, openAPI: document, commands: list, tools: tools, observer: observer}, nil
 }
 
 // sessionPaths are the session endpoints and the operation each fills in.
@@ -215,6 +230,7 @@ var routes = map[string]func(*api, http.ResponseWriter, *http.Request){
 	pathVersion:   serveVersion,
 	routeOpenAPI:  serveOpenAPI,
 	routeCommands: serveCommands,
+	routeTools:    serveTools,
 }
 
 func (server *api) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
@@ -263,6 +279,14 @@ func serveOpenAPI(server *api, writer http.ResponseWriter, request *http.Request
 func serveCommands(server *api, writer http.ResponseWriter, request *http.Request) {
 	if allowed(writer, request, http.MethodGet) {
 		write(writer, http.StatusOK, server.commands)
+	}
+}
+
+// serveTools answers the two tool definitions the stdio MCP server lists, the same values
+// (BE_S32_03).
+func serveTools(server *api, writer http.ResponseWriter, request *http.Request) {
+	if allowed(writer, request, http.MethodGet) {
+		write(writer, http.StatusOK, server.tools)
 	}
 }
 
