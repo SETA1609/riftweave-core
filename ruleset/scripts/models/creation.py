@@ -83,6 +83,18 @@ class Pools(BaseModel):
     sp: conint(ge=0)
 
 
+class ActorCondition(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    key: Key
+    stacks: conint(ge=1)
+
+
+class ActorConditions(RootModel[list[ActorCondition]]):
+    root: list[ActorCondition] = Field(..., description='The conditions a creature holds, each with its stacks.')
+
+
 class Operation1(StrEnum):
     add = 'add'
     multiply = 'multiply'
@@ -246,14 +258,6 @@ class Ref(RootModel[SchemaNamespacedRef]):
     root: SchemaNamespacedRef
 
 
-class Condition(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    key: Key
-    stacks: conint(ge=1)
-
-
 class SchemaModifier(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -350,12 +354,16 @@ class CreationInput(BaseModel):
     draft: CreationDraft | None = None
 
 
-class Modifier(BaseModel):
+class ActorModifier(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
     modifier: SchemaModifier
     turns_elapsed: conint(ge=0)
+
+
+class ActorModifiers(RootModel[list[ActorModifier]]):
+    root: list[ActorModifier] = Field(..., description='The modifiers a creature carries, each with the turns it has run.')
 
 
 class ItemInstance(BaseModel):
@@ -385,8 +393,8 @@ class StoredActor(BaseModel):
     tags: list[Key]
     growth: Pools
     resources: Resources
-    conditions: list[Condition]
-    modifiers: list[Modifier]
+    conditions: ActorConditions
+    modifiers: ActorModifiers
     flags: list[Key]
     perks: dict[str, conint(ge=1)] | None = Field(None, description='Rank by feature key (docs/core/state.md#the-stored-actor).')
     spells: list[Key] | None = Field(None, description='Known spells, by spell key.')

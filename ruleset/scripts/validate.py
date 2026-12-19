@@ -2653,6 +2653,60 @@ def check_property_casing(schema_files=None, data_files=None):
     return errors
 
 
+SUMMONS_FILE = DATA_DIR / "summons" / "core.json"
+SUMMON_GROUP_PREFIX = "core:summon/"
+SUMMON_ACTOR = "actor"
+SUMMONS_FIELD = "summons"
+PARTY_FIELD = "party"
+ARENA_FIELD = "arena"
+COMBATANTS_FIELD = "combatants"
+RECORD_ID_FIELD = "id"
+RECORD_OWNER_FIELD = "owner"
+RECORD_GROUP_FIELD = "group"
+RECORD_MONSTER_FIELD = "monster"
+
+
+def summon_record_errors(session, groups=None):
+    """The words for every summon record of a session that is not well formed (DE_S06_07).
+
+    A record is refused for a group the ruleset does not define, a monster its group does not list,
+    and an owner that is not a fighter of the session (docs/core/casting.md#the-summon-record).
+    `groups` maps a group ref to the monster refs it lists; by default it is read from the data.
+    Returns [] when every record is well formed.
+    """
+    records = session.get(SUMMONS_FIELD) or []
+    if not records:
+        return []
+    if groups is None:
+        groups = summon_groups()
+    fighters = {SUMMON_ACTOR}
+    for member in session.get(PARTY_FIELD) or []:
+        fighters.update((member["character"]["id"], member["character"]["name"]))
+    arena = session.get(ARENA_FIELD) or {}
+    fighters.update(each["id"] for each in arena.get(COMBATANTS_FIELD) or [])
+    errors = []
+    for record in records:
+        record_id = record.get(RECORD_ID_FIELD)
+        owner = record.get(RECORD_OWNER_FIELD)
+        group = record.get(RECORD_GROUP_FIELD)
+        monster = record.get(RECORD_MONSTER_FIELD)
+        if not owner:
+            errors.append(f'summon "{record_id}": has no owner')
+        elif group not in groups:
+            errors.append(f'summon "{record_id}": group "{group}" is not defined')
+        elif monster not in groups[group]:
+            errors.append(f'summon "{record_id}": monster "{monster}" is not a variant of "{group}"')
+        elif owner not in fighters:
+            errors.append(f'summon "{record_id}": owner "{owner}" is not a fighter of this session')
+    return errors
+
+
+def summon_groups():
+    """Each summon group ref (core:summon/<key>) to the monster refs it lists, from the data."""
+    rows = json.loads(SUMMONS_FILE.read_text())[SUMMONS_FIELD]
+    return {SUMMON_GROUP_PREFIX + row["key"]: row["variants"] for row in rows}
+
+
 def main():
     store = load_store()
     data_files = list(collect_data_files())
