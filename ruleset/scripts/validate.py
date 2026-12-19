@@ -2266,6 +2266,21 @@ def check_grenades():
     return grenade_problems(rows, channels) + burst_problems(rounds, channels)
 
 
+CAMPAIGNS_COLLECTION = "campaigns"
+CAMPAIGN_KEY = "key"
+CAMPAIGN_ACTS = "acts"
+CAMPAIGN_CHAPTERS = "chapters"
+CHAPTER_EXITS = "exits"
+CHAPTER_LOOT = "loot"
+EXIT_TO = "to"
+LOOT_TABLES_FILE = ("loot", "core.json")
+LOOT_TABLES_COLLECTION = "tables"
+CAMPAIGN_DUPLICATE_CHAPTER = "campaign {campaign}: chapter {chapter} is defined twice"
+CAMPAIGN_NO_SUCH_EXIT = "campaign {campaign}: chapter {chapter} exit to {to}: no such chapter"
+CAMPAIGN_UNREACHABLE = "campaign {campaign}: chapter {chapter} is not reachable from {start}"
+CAMPAIGN_MISSING_LOOT = "campaign {campaign}: chapter {chapter}: loot table {table} is not defined"
+
+
 def campaign_problems(campaigns, loot_tables):
     """GD_S29_02 (docs/modules/campaigns.md): the words for every campaign fault the schema cannot see.
 
@@ -2274,12 +2289,50 @@ def campaign_problems(campaigns, loot_tables):
     chapter that cannot be reached from the first by following exits, and a loot table that is not
     defined each give one line. Returns [] when every campaign is sound.
     """
-    return []
+    problems = []
+    for campaign in campaigns:
+        name = campaign[CAMPAIGN_KEY]
+        chapters = [chapter for act in campaign[CAMPAIGN_ACTS] for chapter in act[CAMPAIGN_CHAPTERS]]
+        if not chapters:
+            continue
+        keys = {chapter[CAMPAIGN_KEY] for chapter in chapters}
+        seen = set()
+        successors = {}
+        for chapter in chapters:
+            key = chapter[CAMPAIGN_KEY]
+            if key in seen:
+                problems.append(CAMPAIGN_DUPLICATE_CHAPTER.format(campaign=name, chapter=key))
+            seen.add(key)
+            targets = [exit_[EXIT_TO] for exit_ in chapter.get(CHAPTER_EXITS, [])]
+            successors.setdefault(key, []).extend(targets)
+            for target in targets:
+                if target not in keys:
+                    problems.append(CAMPAIGN_NO_SUCH_EXIT.format(campaign=name, chapter=key, to=target))
+            for table in chapter.get(CHAPTER_LOOT, []):
+                if table not in loot_tables:
+                    problems.append(CAMPAIGN_MISSING_LOOT.format(campaign=name, chapter=key, table=table))
+        start = chapters[0][CAMPAIGN_KEY]
+        reached = {start}
+        frontier = [start]
+        while frontier:
+            for target in successors[frontier.pop()]:
+                if target in keys and target not in reached:
+                    reached.add(target)
+                    frontier.append(target)
+        problems.extend(CAMPAIGN_UNREACHABLE.format(campaign=name, chapter=key, start=start) for key in dict.fromkeys(c[CAMPAIGN_KEY] for c in chapters) if key not in reached)
+    return problems
 
 
 def check_campaigns():
     """The campaign gate on every module's `campaigns` rows and the core loot tables."""
-    return []
+    loot = json.loads((DATA_DIR.joinpath(*LOOT_TABLES_FILE)).read_text())
+    loot_tables = {table[CAMPAIGN_KEY] for table in loot[LOOT_TABLES_COLLECTION]}
+    campaigns = []
+    for fp, _ in collect_module_data_files():
+        rows = json.loads(fp.read_text()).get(CAMPAIGNS_COLLECTION)
+        if isinstance(rows, list):
+            campaigns.extend(rows)
+    return campaign_problems(campaigns, loot_tables)
 
 
 def check_ammunition():
