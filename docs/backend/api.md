@@ -93,6 +93,8 @@ races, backgrounds, skills, conditions, and effects. It holds no rule; it reads 
 
 - **`price_copper`** (BE_S08_27) is a computed field on every row that has a `cost`: the cost in copper, so a filter and a sort compare prices written in different coins. No row stores it. A `crafted_items` row is composed from its base, material, and gem: its `phase` is the gem's, else the material's, else the base's, and its `price_copper` is the base's times the material's `value_factor`, rounded down (the gem adds nothing [A]).
 
+- **`features` columns** (BE_S01_21): `prerequisite.level` is the level a perk needs, and `changes` lists the targets of its `modifiers`, then the keys its `unlocks` name (`hp`, `ap`, `heavy_swing`), each once, in the data's order; a perk that changes nothing has an empty list. Both are display: no row stores `changes`, and it holds no rule. A filter takes `prerequisite.level` as a range and `changes` as one word; both sort.
+
 - **`collections`** lists them in that order, each with its label, its row count, and its columns.
 - **`list`** returns one collection's rows. A row is resolved as validate.py composes it
   ([composition.md](../core/composition.md)): its base (a base file under `bases/`, or another row
