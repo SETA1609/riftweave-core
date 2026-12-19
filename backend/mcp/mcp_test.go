@@ -12,6 +12,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/files"
 	"github.com/SETA1609/riftweave-core/backend/cmd/riftweave/monsters"
 	"github.com/SETA1609/riftweave-core/backend/core"
+	"github.com/SETA1609/riftweave-core/backend/internal/registry"
 )
 
 // The MCP server is checked against the same vectors as the core and the agent CLI
@@ -582,5 +583,27 @@ func TestATemplateComesOnAndOffInASession(t *testing.T) {
 	}
 	if replayed, _ := tool(t, served, "session_replay", map[string]any{}); replayed.(map[string]any)["matches"] != true {
 		t.Fatalf("replay %v", replayed)
+	}
+}
+
+// BE_S32_03: tools/list shows the definitions the registry builds, the same value the page gets.
+func TestToolsListIsTheRegistrysListedDefinitions(t *testing.T) {
+	served, _ := server(t, false)
+	shared, err := os.ReadFile(schemaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := registry.Listed(shared)
+	if err != nil {
+		t.Fatal(err)
+	}
+	encodedWant, _ := json.Marshal(want)
+	listed := call(t, served, "tools/list", map[string]any{})["result"].(map[string]any)["tools"]
+	encodedGot, _ := json.Marshal(listed)
+	var left, right any
+	_ = json.Unmarshal(encodedWant, &left)
+	_ = json.Unmarshal(encodedGot, &right)
+	if !reflect.DeepEqual(left, right) {
+		t.Errorf("tools/list\n got %s\nwant %s", encodedGot, encodedWant)
 	}
 }
