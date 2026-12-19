@@ -60,17 +60,16 @@ var (
 func arenaToolList() []Tool {
 	entry := map[string]any{"type": "string", "minLength": 1}
 	return []Tool{
-		{toolArenaStart, "Start a fight in the arena over the held session: a seed and every fighter, both sides; the first fighter on turn. control is the default for each fighter that names none.",
-			object(map[string]any{
-				"seed":       map[string]any{"type": "integer", "minimum": 0},
-				"combatants": map[string]any{"type": "array", "minItems": 2, "items": reference("arena_combatant")},
-				"control":    map[string]any{"enum": []string{controlManual, controlAuto}},
-			}, "seed", "combatants")},
-		{toolArenaMenu, "The fighter on turn: its id, the AP left, and the action menu with what each entry costs and whether it is available.", object(map[string]any{})},
-		{toolArenaAct, "Take one menu entry for the fighter on turn; returns the step's result with the AP left on the turn.", object(map[string]any{"entry": entry}, "entry")},
-		{toolArenaEndTurn, "End the fighter's turn; pass: true ends it with an affordable entry left, recorded as passed.", object(map[string]any{"pass": map[string]any{"type": "boolean"}})},
-		{toolArenaState, "The fight: the round, the turn open now, the winner once there is one, and each fighter's side, control, and HP.", object(map[string]any{})},
-		{toolArenaAudit, "The AP ledger of the fight and whether every turn spent its AP or passed; the first unspent turn is named with the entries its AP could still buy.", object(map[string]any{})},
+		{Name: toolArenaStart, Description: "Start a fight in the arena over the held session: a seed and every fighter, both sides; the first fighter on turn. control is the default for each fighter that names none.", InputSchema: object(map[string]any{
+			"seed":       map[string]any{"type": "integer", "minimum": 0},
+			"combatants": map[string]any{"type": "array", "minItems": 2, "items": reference("arena_combatant")},
+			"control":    map[string]any{"enum": []string{controlManual, controlAuto}},
+		}, "seed", "combatants")},
+		{Name: toolArenaMenu, Description: "The fighter on turn: its id, the AP left, and the action menu with what each entry costs and whether it is available.", InputSchema: object(map[string]any{})},
+		{Name: toolArenaAct, Description: "Take one menu entry for the fighter on turn; returns the step's result with the AP left on the turn.", InputSchema: object(map[string]any{"entry": entry}, "entry")},
+		{Name: toolArenaEndTurn, Description: "End the fighter's turn; pass: true ends it with an affordable entry left, recorded as passed.", InputSchema: object(map[string]any{"pass": map[string]any{"type": "boolean"}})},
+		{Name: toolArenaState, Description: "The fight: the round, the turn open now, the winner once there is one, and each fighter's side, control, and HP.", InputSchema: object(map[string]any{})},
+		{Name: toolArenaAudit, Description: "The AP ledger of the fight and whether every turn spent its AP or passed; the first unspent turn is named with the entries its AP could still buy.", InputSchema: object(map[string]any{})},
 	}
 }
 
