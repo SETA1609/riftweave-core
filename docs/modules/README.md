@@ -84,6 +84,7 @@ Create one document per module (or per major subsystem). Use it to:
 | Magic Crafting    | Enchanting, wondrous items, runes  | Equipment, spells, features, effects    | Planned  |
 | Advancement       | XP level-up + item-boosted breakthroughs (cores, elixirs, Wuxing) | progression, alchemy, ingredients, effects, features | In design |
 | Factions          | Reputation, standings, guild ranks | New `factions` collection; emits modifiers | Shipping (`factions.md`) |
+| Campaigns         | Acts, chapters, cues, encounters, exits | New `campaigns` collection; holds no rule | Format (`campaigns.md`) |
 | Psionics          | Psychic powers                     | New "power" collection or spell school  | Future   |
 | Vehicles / Mounts | Mounts, vehicles, ship combat      | New entities + rules                    | Future   |
 
