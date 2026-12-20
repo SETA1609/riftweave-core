@@ -1,5 +1,6 @@
 #### GD_S29_02_campaign-module-format A campaign as a module: chapters, cues, and exits
-- Status: review
+- Status: done
+- Merged: #698, 2026-12-20
 - Priority: high
 - Needs: —
 - Modified: 2026-12-06
