@@ -361,7 +361,7 @@ func TestPlayModulesAreCheckBoxesWithCoreLocked(t *testing.T) {
 	if !strings.Contains(model.View(), "core is always loaded") {
 		t.Errorf("core could be changed: %s", model.View())
 	}
-	model = press(model, "down", "down", "enter") // example_module, then factions
+	model = press(model, "down", "down", "down", "enter") // example_campaign, example_module, then factions
 	if modules := saved(t, path)["modules"]; !reflect.DeepEqual(modules, []any{"factions"}) {
 		t.Errorf("saved modules %v", modules)
 	}

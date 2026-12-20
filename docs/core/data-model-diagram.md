@@ -12,7 +12,7 @@ An entity is a collection of rows, its `key` the primary key. A line is a refere
 other collection, so many rows name one. Composition bases are references too: an equipment row's
 `base` names an equipment base, a monster's `base` a creature type or a monster.
 
-50 collections; 80 pairs of collections joined by a reference.
+51 collections; 83 pairs of collections joined by a reference.
 
 ## Overview
 
@@ -56,6 +56,13 @@ erDiagram
     CALLED_SHOTS {
         string key PK
         string riders_condition FK
+    }
+    CAMPAIGNS {
+        string key PK
+        string acts_chapters_cues_check_skill FK
+        string acts_chapters_encounters_foes_monster FK
+        string acts_chapters_hazards FK
+        string acts_chapters_npcs_ref FK
     }
     CHARACTER_TEMPLATES {
         string key PK
@@ -279,6 +286,9 @@ erDiagram
     BUILDS }o--|| SKILLS : "skill_priorities[].skill, suggested_tag_skills[], weapon.skill"
     BUILDS }o--|| SPELLS : "spells[]"
     CALLED_SHOTS }o--|| CONDITIONS : "riders[].condition"
+    CAMPAIGNS }o--|| HAZARDS : "acts[].chapters[].hazards[]"
+    CAMPAIGNS }o--|| MONSTERS : "acts[].chapters[].encounters[].foes[].monster, acts[].chapters[].npcs[].ref"
+    CAMPAIGNS }o--|| SKILLS : "acts[].chapters[].cues[].check.skill"
     CHARACTER_TEMPLATES }o--|| FEATURES : "perks[].perk, prerequisite.perks[].perk"
     CHARACTER_TEMPLATES }o--|| MONSTERS : "creature_type"
     CHARACTER_TEMPLATES }o--|| ORIGINS : "modifiers[].origin"

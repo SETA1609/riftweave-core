@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/campaign.schema.json",
+  "campaigns": [
+    {
+      "key": "drowned_lamps",
+      "label": "The Drowned Lamps",
+      "description": "The lantern-keepers of Harrow Dell have kept a light over their valley for three generations. When the water rises in the old mine beneath the village, the keepers go down after their missing children and do not come back up. The party is asked to follow.",
+      "acts": [
+        {
+          "key": "act_one",
+          "label": "Act One: The Dark Water",
+          "chapters": [
+            {
+              "key": "lantern_vigil",
+              "label": "The Lantern Vigil",
+              "summary": "The village holds a vigil for the lamps that went out. Keeper Ysolde asks the party to find her son Bram, who went into the mine two nights ago. The mine is now flooded to the second timber.",
+              "read_aloud": "Rain has stopped, but the valley still smells of wet stone. Along the lane, the lantern-keepers stand in a row, each holding a lamp that has gone dark. Keeper Ysolde steps forward. 'The shaft under the chapel has been drinking the stream since Tuesday,' she says. 'Bram went down to shut the sluice. He has not come up. Will you bring him back to his lamp?'",
+              "npcs": [
+                {
+                  "name": "Keeper Ysolde Marr",
+                  "note": "Gives the party a brass lamp and the sluice key. Knows the mine only as far as the second timber."
+                }
+              ],
+              "cues": [
+                {
+                  "kind": "hook",
+                  "text": "Bram left a lamp burning in the mine. It is still lit, which means he is still alive somewhere below."
+                },
+                {
+                  "kind": "knowledge",
+                  "text": "The sluice gate at the shaft was opened from the inside, not broken.",
+                  "check": {
+                    "skill": "core:skill/investigation",
+                    "modifier": 0
+                  }
+                }
+              ],
+              "exits": [
+                {
+                  "to": "flooded_shaft",
+                  "label": "Descend the chapel shaft"
+                }
+              ],
+              "milestone": {
+                "level": 1
+              }
+            },
+            {
+              "key": "flooded_shaft",
+              "label": "The Flooded Shaft",
+              "summary": "The shaft is half full of black water. A band of bandits has camped on the ledge above the second timber and is using the mine as cover. The party can light the way or keep the lamp hidden. Beyond the ambush, the tunnel forks.",
+              "read_aloud": "The ladder ends in cold water to your knees. Above, on a ledge of stacked timber, a fire gutters and a voice says, 'Who's down there with a light?' Somewhere behind the water a child is singing a counting rhyme. The tunnel forks ahead: one way climbs toward a chapel bell that rings underwater, the other runs dry and low.",
+              "scenes": [
+                {
+                  "key": "ledge_fire",
+                  "label": "The Ledge Fire",
+                  "summary": "Two bandits guard the ledge and will not let anyone climb past without paying.",
+                  "read_aloud": "Two men in patched leather stand over a fire, crossbow and cudgel ready."
+                }
+              ],
+              "encounters": [
+                {
+                  "key": "shaft_ambush",
+                  "label": "Shaft Ambush",
+                  "foes": [
+                    {
+                      "monster": "core:monster/bandit",
+                      "count": 2
+                    }
+                  ]
+                }
+              ],
+              "loot": [
+                "bandit_purse"
+              ],
+              "hazards": [
+                "core:hazard/pit_trap"
+              ],
+              "cues": [
+                {
+                  "kind": "clue",
+                  "text": "A rope on the collar of the shaft has been cut and tied again, recently, by someone who knew mines.",
+                  "check": {
+                    "skill": "core:skill/survival",
+                    "modifier": 0
+                  }
+                },
+                {
+                  "kind": "secret",
+                  "text": "A lamp kept lit below the water keeps the drowned gallery from filling. Keep it burning and the gallery stays passable."
+                }
+              ],
+              "exits": [
+                {
+                  "to": "sunken_chapel",
+                  "label": "Follow the chapel bell",
+                  "if": {
+                    "flag": "lamp_lit"
+                  }
+                },
+                {
+                  "to": "dry_tunnel",
+                  "label": "Take the low, dry tunnel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "act_two",
+          "label": "Act Two: The Drowned Vein",
+          "chapters": [
+            {
+              "key": "sunken_chapel",
+              "label": "The Sunken Chapel",
+              "summary": "Under the chapel the gallery is a flooded bell-room. The bell rings when the current moves. Bram is found sitting on the altar step, and the keepers' lamp is his only light. The party must keep it lit to leave.",
+              "read_aloud": "The bell moves in the water, and every ring sends a shiver through the stone. A boy sits on the altar step with a lamp in his lap, shivering but awake. 'I kept it going,' Bram says. 'Mother said the water only takes dark places.'",
+              "npcs": [
+                {
+                  "name": "Bram Marr",
+                  "note": "Frightened but whole. Knows the way out only through the dry tunnel, and says so once the party has the lamp."
+                }
+              ],
+              "cues": [
+                {
+                  "kind": "knowledge",
+                  "text": "The bell-room was sealed deliberately. The stones of the arch are fitted from outside, not left by a collapse.",
+                  "check": {
+                    "skill": "core:skill/lore",
+                    "modifier": -10
+                  }
+                }
+              ],
+              "exits": [
+                {
+                  "to": "the_keeper_below"
+                }
+              ],
+              "milestone": {
+                "level": 2
+              }
+            },
+            {
+              "key": "dry_tunnel",
+              "label": "The Dry Tunnel",
+              "summary": "The low tunnel is dry but crowded. Goblin scouts have taken it over and carry lamps stolen from the village. Past them, a gate of old timber leads to the lower workings.",
+              "read_aloud": "The tunnel is low enough that you must crouch. Ahead, small shapes move between stolen lanterns, and a goblin voice counts off the party as they come. Beyond them, a gate of black timber hangs open on one hinge, and beyond the gate something very large is breathing slowly in the water.",
+              "encounters": [
+                {
+                  "key": "lantern_watch",
+                  "label": "Lantern Watch",
+                  "foes": [
+                    {
+                      "monster": "core:monster/goblin_skirmisher",
+                      "count": 3
+                    }
+                  ]
+                }
+              ],
+              "cues": [
+                {
+                  "kind": "hook",
+                  "text": "The goblins are trading the village lamps for passage deeper into the mine. They have been promised a safe way out.",
+                  "check": {
+                    "skill": "core:skill/persuasion",
+                    "modifier": 0
+                  }
+                }
+              ],
+              "exits": [
+                {
+                  "to": "the_keeper_below"
+                }
+              ]
+            },
+            {
+              "key": "the_keeper_below",
+              "label": "The Keeper Below",
+              "summary": "At the bottom of the vein, a keeper who went down long ago has become part of the flood. The party must choose whether to free the water or let it close the mine. This is the campaign's last chapter.",
+              "read_aloud": "The workings open into a black lake, and in the middle of it a lamp floats upright, held by a figure that has been in the water too long. 'Put your light down,' it says gently, 'and the water will go back to sleep.'",
+              "encounters": [
+                {
+                  "key": "drowned_keeper",
+                  "label": "The Drowned Keeper",
+                  "foes": [
+                    {
+                      "monster": "core:monster/bandit_captain",
+                      "count": 1
+                    }
+                  ]
+                }
+              ],
+              "milestone": {
+                "level": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
