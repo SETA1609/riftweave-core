@@ -1,5 +1,6 @@
 #### DE_S06_07_summon-record-schema The summon record in the contract and the session
-- Status: review
+- Status: done
+- Merged: #697, 2026-12-21
 - Priority: high
 - Needs: GD_S06_06_summon-entity-rules
 - Modified: 2026-12-16
