@@ -1,5 +1,6 @@
 #### BE_S32_03_contract-tools-for-the-page The registry and its two tools, for the page as well as the MCP server
-- Status: review
+- Status: done
+- Merged: #700, 2026-12-21
 - Priority: low
 - Needs: FE_S32_02_webmcp-spec-spike, BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor, BE_S32_10_mcp-two-tools
 - Modified: 2026-12-16
