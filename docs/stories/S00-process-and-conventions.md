@@ -61,3 +61,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_17_design-review-session-1` Game design review, session 1: the findings (#677, 2026-12-16)
 - [x] `PO_S00_18_file-review-high-findings` File the high findings of the three reviews, and tie the ones an issue already covers (#678, 2026-12-16)
 - [x] `PO_S00_19_docs-without-owner-provenance` The rules documents state rules, not who asked for them (#694, 2026-12-18)
+- [x] `OPS_S00_20_story-branch-flow` One branch per story, issues without a status line, and flushed closed issues (#701; ticked by hand, the last pull request into `development`)
