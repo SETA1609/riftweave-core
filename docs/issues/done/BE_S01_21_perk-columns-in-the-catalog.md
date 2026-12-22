@@ -1,5 +1,6 @@
 #### BE_S01_21_perk-columns-in-the-catalog The perk table shows a perk's level and what it changes (backend)
-- Status: review
+- Status: done
+- Merged: #696, 2026-12-22
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
