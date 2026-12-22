@@ -1,5 +1,4 @@
 #### GD_S14_02_bestiary-levels-16-30 Bestiary levels 16 to 30: about 65 more
-- Status: todo
 - Priority: medium
 - Needs: GD_S14_01_bestiary-levels-1-15
 - Was: M6-08

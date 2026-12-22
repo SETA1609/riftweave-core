@@ -1,5 +1,4 @@
 #### GD_S01_13_level-one-damage-and-cost Make level 1 mobs dangerous and price level 1 spells
-- Status: todo
 - Priority: high
 - Needs: QA_S01_07_driver-plays-the-rules, GD_S01_08_monster-level-one-pool, GD_S01_09_evasion-quarter-band, GD_S01_10_background-trained-skill, GD_S01_15_flat-background-bonuses
 - Modified: 2026-12-11

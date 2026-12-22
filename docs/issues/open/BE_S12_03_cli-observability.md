@@ -1,5 +1,4 @@
 #### BE_S12_03_cli-observability The agent CLI and the human CLI are observable
-- Status: todo
 - Priority: low
 - Needs: APP-43, BE_S23_05_remove-tui
 - Was: APP-45
@@ -11,5 +10,5 @@
   - **Blocker added 2026-12-16 (PO_S00_14):** `BE_S23_05`: after BE_S23_05 only the agent CLI remains to observe, so the part of this issue about the second command line is dropped.
 - Keys: `--telemetry`
 - Files: ~6 (backend/cmd/riftweave/main.go, backend/cmd/riftweave/telemetry.go, backend/cmd/riftweave/main_test.go, docs/backend/cli.md, docs/backend/mcp.md)
-- See: docs/backend/cli.md, docs/backend/observability.md (APP-43), docs/issues/done/APP-26.md
+- See: docs/backend/cli.md, docs/backend/observability.md (APP-43), closed issue `APP-26`
 - Done when: a CLI run with `--telemetry` writes one command span in OTLP/JSON and its stdout is unchanged; the MCP server writes records only to its file and leaves the protocol on stdout unchanged; the `Remote` runner's request carries `traceparent`; `go test ./...` passes.

@@ -1,5 +1,4 @@
 #### FE_S22_08_bestiary-design The bestiary and its stat block in the design guide's layout
-- Status: todo
 - Priority: low
 - Needs: FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S20_04_custom-monster-editor-page
 - Modified: 2026-12-16

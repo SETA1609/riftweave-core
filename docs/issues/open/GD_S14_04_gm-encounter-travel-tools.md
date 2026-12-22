@@ -1,5 +1,4 @@
 #### GD_S14_04_gm-encounter-travel-tools GM tools: encounter budgets and travel
-- Status: todo
 - Priority: medium
 - Needs: PO_S01_01_licensing-audit-tag-v1
 - Was: M6-10

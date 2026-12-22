@@ -51,8 +51,10 @@ classDiagram
         integer hp
         string id
         integer initiative
+        summon_kind kind
         integer lck
         object menu
+        string owner
         enum side
     }
     class arena_foe {
@@ -149,6 +151,7 @@ classDiagram
         string rules_version
         object ruleset
         stored_actor start
+        List~summon_instance~ summons
     }
     class session_step {
         enum as
@@ -162,14 +165,14 @@ classDiagram
         string background
         key build_key
         integer coins
-        List~object~ conditions
+        actor_conditions conditions
         object equipped
         List~key~ flags
         pools growth
         List~item_instance~ inventory
         List~key~ known_effects
         integer level
-        List~object~ modifiers
+        actor_modifiers modifiers
         object perks
         string race
         object resources
@@ -179,6 +182,19 @@ classDiagram
         List~key~ tags
         List~held_template~ templates
         integer xp
+    }
+    class summon_instance {
+        actor_conditions conditions
+        string group
+        integer hp
+        string id
+        integer initiative
+        summon_kind kind
+        integer level
+        actor_modifiers modifiers
+        string monster
+        string owner
+        integer turns_left
     }
     actor --> attributes : attributes
     actor --> skills : skills
@@ -193,6 +209,7 @@ classDiagram
     session --> session_step : log
     session --> stored_actor : actor
     session --> stored_actor : start
+    session --> summon_instance : summons
     stored_actor --> attributes : attributes
     stored_actor --> held_template : templates
     stored_actor --> item_instance : inventory

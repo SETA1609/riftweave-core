@@ -59,8 +59,8 @@ All of these are checked by a person or by CI. None is a feeling.
 
 Open work is grouped by story and role (`S00` to `S32`, [docs/stories/README.md](docs/stories/README.md#files)); the milestone files below keep each milestone's goal and its done issues.
 
-Foundations are done. Milestone M0 below is complete and archived in
-[docs/issues/done/](docs/issues/done/); what remains is closing the kernel, then filling content.
+Foundations are done. Milestone M0 below is complete; its issues are ticked in
+[docs/stories/01-kernel.md](docs/stories/01-kernel.md); what remains is closing the kernel, then filling content.
 
 | Milestone | State |
 | --- | --- |

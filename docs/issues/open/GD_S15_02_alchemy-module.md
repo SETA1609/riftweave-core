@@ -1,5 +1,4 @@
 #### GD_S15_02_alchemy-module Alchemy module: quality formula and discovery
-- Status: todo
 - Priority: medium
 - Needs: GD_S15_01_crafting-module
 - Was: POST-02, RW-32

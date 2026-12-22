@@ -1,5 +1,4 @@
 #### GD_S15_08_weapon-advantage-module Weapon advantage module: the guard cycle
-- Status: todo
 - Priority: low
 - Needs: M3-03, PO_S01_01_licensing-audit-tag-v1, M5-20
 - Was: POST-09

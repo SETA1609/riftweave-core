@@ -1,5 +1,4 @@
 #### QA_S08_35_arena-prose-playtests Arena playtests written in prose, run by an agent that checks every round's AP
-- Status: todo
 - Priority: medium
 - Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors, QA_S01_07_driver-plays-the-rules
 - Modified: 2026-12-16

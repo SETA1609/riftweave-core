@@ -25,3 +25,14 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `QA_S32_11_agent-with-two-tools` | QA | An agent plays with only `search` and `execute` | — | BE_S32_10_mcp-two-tools, QA_S08_35_arena-prose-playtests, QA_S01_14_level-one-agent-human-pass |
 
 **Done when:** every issue above is done; an agent connected to the MCP server sees two tools and plays a fight with them; in a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; a browser without WebMCP shows no difference; no rule lives in the adapter; the e2e spec passes over both transports.
+
+**Closed issues:**
+
+- [x] `PO_S32_01_file-webmcp-story` File the WebMCP story (#581, 2026-12-09)
+- [x] `FE_S32_02_webmcp-spec-spike` Read the WebMCP spec and settle the shape of the adapter (#613, 2026-12-10)
+- [x] `PO_S32_06_file-search-and-execute-issues` File the two-tool MCP: search the functions, execute a plan (#653, 2026-12-14)
+- [x] `BE_S32_07_function-registry-and-search` One registry of functions, and `search` over it (backend) (#654, 2026-12-15)
+- [x] `BE_S32_08_execute-plan-spec` The plan format: steps, nested steps, and a DAG (spec and schema) (#660, 2026-12-16)
+- [x] `BE_S32_09_plan-executor` `execute` runs a plan: waves in parallel, results in plan order (backend) (#671, 2026-12-16)
+- [x] `BE_S32_10_mcp-two-tools` `tools/list` shows `search` and `execute`, and nothing else (backend) (#679, 2026-12-16)
+- [x] `BE_S32_03_contract-tools-for-the-page` The registry and its two tools, for the page as well as the MCP server (#700, 2026-12-21)

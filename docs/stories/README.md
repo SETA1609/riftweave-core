@@ -73,12 +73,13 @@ Focus: S01, S02, S19, S17, S07
 The `Focus:` line is the owner's order. S05 and S06 are done on `main`. S01 and S02 are the
 highest-priority open work that can start; S19 and S17 finish the turn and ranged rules that S05
 left open; S07 unblocks files between the apps. Everything else about order is computed from each
-issue's `Status` and `Needs`, so it never goes stale by hand:
+issue's directory (open or closed), its story's closed checklist, and its `Needs`, so it never
+goes stale by hand:
 
 | Keyword | Meaning |
 | --- | --- |
 | **first** | Ready and in a focus story; do these before anything else, in focus order. |
-| **ready** | Every `Needs` is merged (`done` or `review`); can start now. |
+| **ready** | Every `Needs` is closed (in `closed/` or ticked in its story); can start now. |
 | **wave N** | How many open issues stand in front of it. Everything in one wave can run in parallel, on separate branches or worktrees (one agent each), once the earlier waves are merged. Wave 0 is ready. |
 | **blocked by X** | Waits for the open issues (or stories) X. |
 | **critical** | On the longest chain of open issues; a delay there delays everything after it. |
@@ -108,7 +109,7 @@ BE_S07_03_character-list-cli
 | --- | --- | --- |
 | `ROLE` | One of `PO`, `GD`, `DE`, `BE`, `FE`, `QA`, `OPS` ([ROLES.md](../issues/ROLES.md)) | `BE` |
 | `STORY` | `S` plus two digits: the story file the issue belongs to | `S07` |
-| `ISSUE` | Two digits, restarting at `01` in each story, whatever the role. Next id = highest number in that story (in [open/ or done/](../issues/README.md)), plus one. Numbers are never reused; a dropped issue keeps its file in `docs/issues/open`, marked `dropped` with a one-line reason | `03` |
+| `ISSUE` | Two digits, restarting at `01` in each story, whatever the role. Next id = highest number in that story (in [open/, closed/](../issues/README.md), or the story's Closed issues checklist), plus one. Numbers are never reused; a dropped issue moves to `docs/issues/closed` with a one-line `Dropped:` reason and is ticked in its story | `03` |
 | `short-description` | Lowercase kebab-case, at most five words, fixed when the issue is filed | `character-list-cli` |
 
 The full id is the file name (`docs/issues/open/BE_S07_03_character-list-cli.md`), the heading,
@@ -234,17 +235,19 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 The five steps (spec, schema, vector, data, review) and the pull request rules are in
 [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow). In short:
 
-1. **File:** pick the role ([ROLES.md](../issues/ROLES.md)) and the story, add `docs/issues/open/<issue-id>.md`, `Status: todo`, and add its row to the story's issue table. Optionally create the Linear
+1. **File:** pick the role ([ROLES.md](../issues/ROLES.md)) and the story, add `docs/issues/open/<issue-id>.md` (no `Status` line: the directory is the status), and add its row to the story's issue table. Optionally create the Linear
    issue with a link to the story anchor and add `Linear:` to the issue.
-2. **Work:** set `Status: doing` in the issue's file, in its first PR commit.
-3. **Review:** set `Status: review` when the PR is opened. Add the issue's changelog
-   fragment, `changes/<issue-id>.md` ([rules](../../changes/README.md)), in the same PR. Do
-   not edit [CHANGELOG.md](../../CHANGELOG.md); the owner releases the fragments into it.
-4. **Merged issues close themselves:** after the PR is merged, the
-   [close-merged-issue](../issues/README.md#how-an-issue-closes) workflow moves an issue in
-   `review` to `docs/issues/done/` with `Status: done` and `Merged: #<PR>, <date>`. A PR
-   never moves an issue file itself. A PR that finishes only part of an issue leaves its
-   status at `doing` or `todo`.
+2. **Story branch:** the story's branch is its file name without `.md` (`S01-release-gates`). If
+   it does not exist yet, make it from the latest `main`.
+3. **Work:** branch `<issue-id>` from the story branch. Add the issue's changelog fragment,
+   `changes/<issue-id>.md` ([rules](../../changes/README.md)), in the same PR. Do not edit
+   [CHANGELOG.md](../../CHANGELOG.md); the owner releases the fragments into it.
+4. **Merge into the story:** the PR targets the story branch and is squash-merged. The
+   [close-merged-issue](../issues/README.md#how-an-issue-closes) workflow moves the issue to
+   `docs/issues/closed/` with `Merged: #<PR>, <date>`, ticks it in the story's **Closed issues**
+   checklist, and flushes `closed/` once it holds 10 files. A PR never moves an issue file itself.
+5. **Merge the story:** when the story is done, or the owner wants its finished issues out, the
+   story branch's PR targets `main` and is squash-merged.
 
 Design questions that need a spec go to `docs/core/` or `docs/modules/` before the issue
 starts. Decisions go to `docs/decisions/<issue-id>.md`, one file per issue ([format](../decisions/README.md)).
@@ -256,13 +259,13 @@ starts. Decisions go to `docs/decisions/<issue-id>.md`, one file per issue ([for
 **Goal:** <what exists afterwards>
 **Issues:** <table: issue id, role, title, was, needs>
 **Done when:** every issue above is done, and <checkable result for the whole story>
+**Closed issues:** <checklist, kept by close-merged-issue.yml: - [x] `<issue-id>` <title> (#<PR>, <date>)>
 ```
 
 An issue is its own file, `docs/issues/open/<issue-id>.md`:
 
 ```
 #### <ROLE>_<STORY>_<ISSUE>_<short-description> <Title, imperative>
-- Status: todo            (todo | doing | review | done | dropped)
 - Priority: medium        (high | medium-high | medium | low)
 - Needs: <issue ids that must be merged first, or —>
 - Was: <old id, only for renamed or split issues>

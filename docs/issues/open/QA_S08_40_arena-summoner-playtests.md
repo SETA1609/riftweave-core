@@ -1,5 +1,4 @@
 #### QA_S08_40_arena-summoner-playtests Arena playtests of the three summoner styles and the minion spells
-- Status: todo
 - Priority: medium
 - Needs: BE_S08_38_arena-summon-fighters, BE_S06_09_commanding-and-bonds-on-records, QA_S08_35_arena-prose-playtests
 - Modified: 2026-12-16

@@ -1,5 +1,4 @@
 #### FE_S25_13_drop-the-quick-sheet Drop the Quick sheet: the creation flow makes, exports, and prints the character (frontend)
-- Status: todo
 - Priority: medium
 - Needs: FE_S25_05_creation-flow-page, FE_S25_06_character-roster-page
 - Modified: 2026-12-07

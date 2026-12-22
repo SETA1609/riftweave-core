@@ -1,0 +1,455 @@
+{
+  "about": "DE_S06_07: a session with two summons and a minion (docs/core/casting.md#the-summon-record). `session` must validate against common.json#/definitions/session and survive Python and Go unchanged; each `refused` case replaces the session's `summons` and must fail with `error`, in Python (validate.summon_record_errors) and in Go (the session command).",
+  "refused": [
+    {
+      "error": "summon \"actor-elemental-1\": group \"core:summon/nope\" is not defined",
+      "name": "a record of a group that is not defined is refused",
+      "summons": [
+        {
+          "conditions": [],
+          "group": "core:summon/nope",
+          "hp": 30,
+          "id": "actor-elemental-1",
+          "initiative": 4,
+          "kind": "summon",
+          "level": 5,
+          "modifiers": [],
+          "monster": "core:monster/fire_elemental",
+          "owner": "actor",
+          "turns_left": 20
+        }
+      ]
+    },
+    {
+      "error": "summon \"actor-elemental-1\": monster \"core:monster/owl_familiar\" is not a variant of \"core:summon/elemental\"",
+      "name": "a record whose monster the group does not list is refused",
+      "summons": [
+        {
+          "conditions": [],
+          "group": "core:summon/elemental",
+          "hp": 30,
+          "id": "actor-elemental-1",
+          "initiative": 4,
+          "kind": "summon",
+          "level": 5,
+          "modifiers": [],
+          "monster": "core:monster/owl_familiar",
+          "owner": "actor",
+          "turns_left": 20
+        }
+      ]
+    },
+    {
+      "error": "summon \"Zed-familiar-1\": owner \"Zed\" is not a fighter of this session",
+      "name": "a record whose owner is not a fighter of the session is refused",
+      "summons": [
+        {
+          "conditions": [],
+          "group": "core:summon/familiar",
+          "hp": 9,
+          "id": "Zed-familiar-1",
+          "initiative": 6,
+          "kind": "summon",
+          "level": 5,
+          "modifiers": [],
+          "monster": "core:monster/owl_familiar",
+          "owner": "Zed",
+          "turns_left": 10
+        }
+      ]
+    },
+    {
+      "error": "summon \"actor-elemental-1\": has no owner",
+      "name": "a record with no owner is refused",
+      "summons": [
+        {
+          "conditions": [],
+          "group": "core:summon/elemental",
+          "hp": 30,
+          "id": "actor-elemental-1",
+          "initiative": 4,
+          "kind": "summon",
+          "level": 5,
+          "modifiers": [],
+          "monster": "core:monster/fire_elemental",
+          "turns_left": 20
+        }
+      ]
+    }
+  ],
+  "session": {
+    "actor": {
+      "attributes": {
+        "agi": 7,
+        "cha": 3,
+        "end": 5,
+        "int": 4,
+        "lck": 5,
+        "per": 5,
+        "str": 6,
+        "wil": 5
+      },
+      "conditions": [
+        {
+          "key": "burning",
+          "stacks": 1
+        }
+      ],
+      "equipped": {
+        "main_hand": 1
+      },
+      "flags": [
+        "prone"
+      ],
+      "growth": {
+        "hp": 4,
+        "mp": 2,
+        "sp": 3
+      },
+      "inventory": [
+        {
+          "added_effects": [
+            {
+              "effect": "core:effect/damage_fire",
+              "magnitude": 2,
+              "target": "touch"
+            }
+          ],
+          "base": "core:weapon/longsword",
+          "id": 1,
+          "material": "core:material/steel",
+          "quantity": 1
+        },
+        {
+          "added_effects": [],
+          "base": "core:consumable/potion_healing",
+          "id": 2,
+          "quantity": 3
+        }
+      ],
+      "level": 3,
+      "modifiers": [
+        {
+          "modifier": {
+            "duration": "turns",
+            "operation": "add",
+            "origin": "core:origin/alchemy",
+            "source": "item:potion_strength",
+            "target": "str",
+            "turns": 12,
+            "value": 2
+          },
+          "turns_elapsed": 3
+        }
+      ],
+      "resources": {
+        "ap": 4,
+        "hp": 41,
+        "mp": 20,
+        "sp": 30
+      },
+      "skills": {
+        "blades": 34,
+        "evasion": 28
+      },
+      "tags": [
+        "blades"
+      ],
+      "xp": 450
+    },
+    "log": [],
+    "party": [
+      {
+        "actor": {
+          "attributes": {
+            "agi": 7,
+            "cha": 3,
+            "end": 5,
+            "int": 4,
+            "lck": 5,
+            "per": 5,
+            "str": 6,
+            "wil": 5
+          },
+          "conditions": [
+            {
+              "key": "burning",
+              "stacks": 1
+            }
+          ],
+          "equipped": {
+            "main_hand": 1
+          },
+          "flags": [
+            "prone"
+          ],
+          "growth": {
+            "hp": 4,
+            "mp": 2,
+            "sp": 3
+          },
+          "inventory": [
+            {
+              "added_effects": [
+                {
+                  "effect": "core:effect/damage_fire",
+                  "magnitude": 2,
+                  "target": "touch"
+                }
+              ],
+              "base": "core:weapon/longsword",
+              "id": 1,
+              "material": "core:material/steel",
+              "quantity": 1
+            },
+            {
+              "added_effects": [],
+              "base": "core:consumable/potion_healing",
+              "id": 2,
+              "quantity": 3
+            }
+          ],
+          "level": 3,
+          "modifiers": [
+            {
+              "modifier": {
+                "duration": "turns",
+                "operation": "add",
+                "origin": "core:origin/alchemy",
+                "source": "item:potion_strength",
+                "target": "str",
+                "turns": 12,
+                "value": 2
+              },
+              "turns_elapsed": 3
+            }
+          ],
+          "resources": {
+            "ap": 4,
+            "hp": 41,
+            "mp": 20,
+            "sp": 30
+          },
+          "skills": {
+            "blades": 34,
+            "evasion": 28
+          },
+          "tags": [
+            "blades"
+          ],
+          "xp": 450
+        },
+        "character": {
+          "changed_at": "2026-12-19T10:00:00Z",
+          "changed_by": "gm",
+          "id": "3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c",
+          "name": "Mara",
+          "revision": 1
+        },
+        "start": {
+          "attributes": {
+            "agi": 7,
+            "cha": 3,
+            "end": 5,
+            "int": 4,
+            "lck": 5,
+            "per": 5,
+            "str": 6,
+            "wil": 5
+          },
+          "conditions": [
+            {
+              "key": "burning",
+              "stacks": 1
+            }
+          ],
+          "equipped": {
+            "main_hand": 1
+          },
+          "flags": [
+            "prone"
+          ],
+          "growth": {
+            "hp": 4,
+            "mp": 2,
+            "sp": 3
+          },
+          "inventory": [
+            {
+              "added_effects": [
+                {
+                  "effect": "core:effect/damage_fire",
+                  "magnitude": 2,
+                  "target": "touch"
+                }
+              ],
+              "base": "core:weapon/longsword",
+              "id": 1,
+              "material": "core:material/steel",
+              "quantity": 1
+            },
+            {
+              "added_effects": [],
+              "base": "core:consumable/potion_healing",
+              "id": 2,
+              "quantity": 3
+            }
+          ],
+          "level": 3,
+          "modifiers": [
+            {
+              "modifier": {
+                "duration": "turns",
+                "operation": "add",
+                "origin": "core:origin/alchemy",
+                "source": "item:potion_strength",
+                "target": "str",
+                "turns": 12,
+                "value": 2
+              },
+              "turns_elapsed": 3
+            }
+          ],
+          "resources": {
+            "ap": 4,
+            "hp": 41,
+            "mp": 20,
+            "sp": 30
+          },
+          "skills": {
+            "blades": 34,
+            "evasion": 28
+          },
+          "tags": [
+            "blades"
+          ],
+          "xp": 450
+        }
+      }
+    ],
+    "rules_version": "0.1.0",
+    "ruleset": {
+      "modules": []
+    },
+    "start": {
+      "attributes": {
+        "agi": 7,
+        "cha": 3,
+        "end": 5,
+        "int": 4,
+        "lck": 5,
+        "per": 5,
+        "str": 6,
+        "wil": 5
+      },
+      "conditions": [
+        {
+          "key": "burning",
+          "stacks": 1
+        }
+      ],
+      "equipped": {
+        "main_hand": 1
+      },
+      "flags": [
+        "prone"
+      ],
+      "growth": {
+        "hp": 4,
+        "mp": 2,
+        "sp": 3
+      },
+      "inventory": [
+        {
+          "added_effects": [
+            {
+              "effect": "core:effect/damage_fire",
+              "magnitude": 2,
+              "target": "touch"
+            }
+          ],
+          "base": "core:weapon/longsword",
+          "id": 1,
+          "material": "core:material/steel",
+          "quantity": 1
+        },
+        {
+          "added_effects": [],
+          "base": "core:consumable/potion_healing",
+          "id": 2,
+          "quantity": 3
+        }
+      ],
+      "level": 3,
+      "modifiers": [
+        {
+          "modifier": {
+            "duration": "turns",
+            "operation": "add",
+            "origin": "core:origin/alchemy",
+            "source": "item:potion_strength",
+            "target": "str",
+            "turns": 12,
+            "value": 2
+          },
+          "turns_elapsed": 3
+        }
+      ],
+      "resources": {
+        "ap": 4,
+        "hp": 41,
+        "mp": 20,
+        "sp": 30
+      },
+      "skills": {
+        "blades": 34,
+        "evasion": 28
+      },
+      "tags": [
+        "blades"
+      ],
+      "xp": 450
+    },
+    "summons": [
+      {
+        "conditions": [],
+        "group": "core:summon/elemental",
+        "hp": 30,
+        "id": "actor-elemental-1",
+        "initiative": 4,
+        "kind": "summon",
+        "level": 5,
+        "modifiers": [],
+        "monster": "core:monster/fire_elemental",
+        "owner": "actor",
+        "turns_left": 20
+      },
+      {
+        "conditions": [],
+        "group": "core:summon/familiar",
+        "hp": 9,
+        "id": "Mara-familiar-1",
+        "initiative": 6,
+        "kind": "summon",
+        "level": 5,
+        "modifiers": [],
+        "monster": "core:monster/owl_familiar",
+        "owner": "Mara",
+        "turns_left": 10
+      },
+      {
+        "conditions": [],
+        "group": "core:summon/undead",
+        "hp": 12,
+        "id": "Mara-undead-1",
+        "initiative": 3,
+        "kind": "minion",
+        "level": 5,
+        "modifiers": [],
+        "monster": "core:monster/skeleton",
+        "owner": "Mara",
+        "turns_left": 20
+      }
+    ]
+  }
+}

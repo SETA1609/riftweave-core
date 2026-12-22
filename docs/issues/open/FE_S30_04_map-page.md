@@ -1,5 +1,4 @@
 #### FE_S30_04_map-page The map page: tokens, fog, and templates (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S30_03_map-state, FE_S10_06_battle-grid-page
 - Modified: 2026-12-06

@@ -1,5 +1,4 @@
 #### BE_S11_07_localized-printouts Printouts in the reader's language: a locale for the print command
-- Status: todo
 - Priority: medium
 - Needs: BE_S11_05_shared-locale-catalogs
 - Modified: 2026-11-27

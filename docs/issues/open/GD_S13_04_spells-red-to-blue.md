@@ -1,5 +1,4 @@
 #### GD_S13_04_spells-red-to-blue Spells for red, orange, yellow, green, and blue: about 60 more
-- Status: todo
 - Priority: medium
 - Needs: GD_S13_03_effect-pool-150
 - Was: M6-05

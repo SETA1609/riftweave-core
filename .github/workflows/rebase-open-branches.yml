@@ -1,24 +1,28 @@
 name: Rebase open branches
 
+# After a push to main, rebase the open story pull requests onto main; after a push to a story
+# branch, rebase that story's open issue pull requests onto it (OPS_S00_20).
 on:
   push:
     branches:
-      - development
+      - main
+      - "S[0-9][0-9]-*"
 
 permissions:
   contents: write
   pull-requests: read
 
 concurrency:
-  group: rebase-open-branches
+  group: rebase-open-branches-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   # The shared workflow from devops-tools. Keep the ref and devops-tools-version equal to the
   # devops-tools pin in tools/devops/pyproject.toml, and move them in one PR together with
-  # changelog-fragments.yml.
+  # changelog-fragments.yml and close-merged-issue.yml.
   rebase-open-branches:
-    uses: SETA1609/devops_tools/.github/workflows/rebase-open-branches.yml@5458d06de23067e53e41a7b883bd3f483bc62a92 # main after v0.3.0
+    uses: SETA1609/devops_tools/.github/workflows/rebase-open-branches.yml@1973f61a0f94c34af393aa73076e5590af129f76 # main after issue 12
     with:
-      devops-tools-version: 5458d06de23067e53e41a7b883bd3f483bc62a92
+      devops-tools-version: 1973f61a0f94c34af393aa73076e5590af129f76
       settings-file: tools/devops/pyproject.toml
+      target-branch: ${{ github.ref_name }}

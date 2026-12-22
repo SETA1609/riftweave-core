@@ -1,5 +1,4 @@
 #### GD_S17_10_ammo-scavenging-perks Ammunition scavenging perks: more ammunition from the field and from loot
-- Status: todo
 - Priority: medium
 - Needs: GD_S17_09_crossbow-thrown-perk-ladders, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16

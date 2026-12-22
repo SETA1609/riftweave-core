@@ -28,3 +28,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S22_14_newer-mockup-replaces-older` | PO | A newer mockup replaces the older one of the same screen | — | — |
 
 **Done when:** every issue above is done; the app renders in the guide's look in dark and light mode with the network off; the sheet, spell editor, and bestiary follow their mockups' layout at 1280px and 375px; the sheet and a monster print on one A4 page each.
+
+**Closed issues:**
+
+- [x] `FE_S22_01_design-guide-and-issues` A design guide from the mockups, and its issues (#442, 2026-11-23)
+- [x] `FE_S22_02_design-tokens-and-fonts` The design guide's tokens and fonts in styles.css (#505, 2026-11-29)
+- [x] `PO_S22_10_file-equal-size-panels` File the equal-size panels issue (#574, 2026-12-09)
+- [x] `PO_S22_11_equal-size-choice-cards` Add the creation flow's cards to the equal-size panels issue (#577, 2026-12-09)
+- [x] `FE_S22_03_color-and-phase-badges` Badges for the nine colors and the five phases (#584, 2026-12-09)
+- [x] `PO_S22_12_file-wuxing-words-in-the-module` File the issue that moves every wuxing word into the module folder (#588, 2026-12-09)
+- [x] `FE_S22_10_equal-size-panels` Panels of one size: the play sheet's cards fill columns, with a cap per row (#592, 2026-12-10)
+- [x] `FE_S22_11_wuxing-words-in-the-module` Every wuxing word and screen part lives in the wuxing module folder and loads only when the module is on (#593, 2026-12-10)
+- [x] `FE_S22_13_items-phase-behind-the-module` The item lookup shows the phase only with the wuxing module on (#603, 2026-12-10)
+- [x] `PO_S22_14_newer-mockup-replaces-older` A newer mockup replaces the older one of the same screen (#622, 2026-12-11)
+- [x] `FE_S22_04_roll-target-and-meters` The roll target, the resource meter, and the stepper (#626, 2026-12-12)

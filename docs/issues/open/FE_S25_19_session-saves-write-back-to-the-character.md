@@ -1,5 +1,4 @@
 #### FE_S25_19_session-saves-write-back-to-the-character A session's changes are written back to the profile's character (frontend)
-- Status: todo
 - Priority: medium
 - Needs: FE_S25_18_play-pages-start-from-the-profile
 - Modified: 2026-12-16

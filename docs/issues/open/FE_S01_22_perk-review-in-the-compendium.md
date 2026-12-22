@@ -1,5 +1,4 @@
 #### FE_S01_22_perk-review-in-the-compendium The compendium shows and tries a perk, so the veto can be judged in the app (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S01_21_perk-columns-in-the-catalog
 - Modified: 2026-12-16

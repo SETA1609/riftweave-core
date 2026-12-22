@@ -1,5 +1,4 @@
 #### BE_S08_28_craft-preview-command See what a craft is expected to give (backend)
-- Status: todo
 - Priority: low
 - Needs: GD_S15_01_crafting-module, BE_S08_27_item-lookup-catalog
 - Was: split from BE_S08_03_item-lookup-craft-preview (APP-32)

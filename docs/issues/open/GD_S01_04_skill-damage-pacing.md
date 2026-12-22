@@ -1,5 +1,4 @@
 #### GD_S01_04_skill-damage-pacing Skill and damage pacing over thirty levels
-- Status: todo
 - Priority: high
 - Needs: QA_S01_02_alpha-playtest-human-cli
 - Was: M5-50

@@ -1,5 +1,4 @@
 #### BE_S06_09_commanding-and-bonds-on-records `command_summons` and the bonded rules read the owner's records (backend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S06_08_casting-makes-summon-records
 - Modified: 2026-12-16

@@ -1,5 +1,4 @@
 #### GD_S15_03_enchanting-module Magic crafting module: enchanting
-- Status: todo
 - Priority: low
 - Needs: GD_S15_01_crafting-module, M3-01
 - Was: POST-03, RW-33

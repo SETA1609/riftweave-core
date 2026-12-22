@@ -22,3 +22,12 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** story [#266](https://github.com/SETA1609/riftweave-core/issues/266); tasks [`BE_S09_01_spell-author-wasm` #314](https://github.com/SETA1609/riftweave-core/issues/314), [`FE_S09_02_spell-editor-page` #315](https://github.com/SETA1609/riftweave-core/issues/315), [`BE_S09_03_print-character-cli` #316](https://github.com/SETA1609/riftweave-core/issues/316), [`FE_S09_04_print-character-page` #317](https://github.com/SETA1609/riftweave-core/issues/317), [`BE_S09_05_spell-cards-print` #318](https://github.com/SETA1609/riftweave-core/issues/318), [`FE_S09_06_spell-cards-page` #319](https://github.com/SETA1609/riftweave-core/issues/319), [`BE_S09_07_custom-monster-print` #320](https://github.com/SETA1609/riftweave-core/issues/320), [`FE_S09_08_custom-monster-page` #321](https://github.com/SETA1609/riftweave-core/issues/321).
 
 **Done when:** every issue above is done, and the web app and the commands author a spell, print a character, a spell card sheet, and a custom monster, and the printed numbers equal the commands'.
+
+**Closed issues:**
+
+- [x] `BE_S09_01_spell-author-wasm` A spell editor page over the author command (backend) (#436, 2026-11-22)
+- [x] `BE_S09_03_print-character-cli` Print the current character from both apps (backend) (#437, 2026-11-22)
+- [x] `FE_S09_04_print-character-page` Print the current character from both apps (frontend) (#446, 2026-11-23)
+- [x] `FE_S09_02_spell-editor-page` A spell editor page over the author command (frontend) (#447, 2026-11-23)
+- [x] `BE_S09_05_spell-cards-print` Spell cards, and custom spells printed as cards (backend) (#544, 2026-12-07)
+- [x] `BE_S09_07_custom-monster-print` Custom NPCs and monsters, printed (backend) (#545, 2026-12-09)

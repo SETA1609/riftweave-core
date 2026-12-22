@@ -1,5 +1,4 @@
 #### GD_S16_01_optional-defence-roll Table module: an optional defence roll
-- Status: todo
 - Priority: high
 - Needs: PO_S01_01_licensing-audit-tag-v1
 - Was: POST-10

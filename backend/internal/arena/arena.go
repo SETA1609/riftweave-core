@@ -87,6 +87,10 @@ type Combatant struct {
 	Damage     json.RawMessage `json:"damage"`
 	Dice       string          `json:"dice"`
 	Defender   json.RawMessage `json:"defender"`
+	// Owner and Kind are set on a summon or a minion: the fighter that cast it, and which it is
+	// (DE_S06_07). A fighter that is neither leaves both out.
+	Owner string `json:"owner,omitempty"`
+	Kind  string `json:"kind,omitempty"`
 	// Rolls break a tie the encounter would refuse: the builder gives identical foes made from one
 	// entry rolls that put the lower number first. Never read from a caller (BE_S08_36).
 	Rolls []int64 `json:"-"`
@@ -113,6 +117,9 @@ type Fighter struct {
 	Damage   json.RawMessage `json:"damage"`
 	Dice     string          `json:"dice"`
 	Defender json.RawMessage `json:"defender"`
+	// Owner and Kind carry over from the combatant (DE_S06_07).
+	Owner string `json:"owner,omitempty"`
+	Kind  string `json:"kind,omitempty"`
 }
 
 // Action is one entry taken in a turn.
@@ -307,7 +314,8 @@ func start(ruleset *data.Ruleset, input Input) (Result, error) {
 			control = ControlManual
 		}
 		state.Combatants = append(state.Combatants, Fighter{ID: each.ID, Side: each.Side, Control: control, HP: each.HP, HPMax: each.HP,
-			AP: each.AP, Menu: each.Menu, Attacker: each.Attacker, Damage: each.Damage, Dice: each.Dice, Defender: each.Defender})
+			AP: each.AP, Menu: each.Menu, Attacker: each.Attacker, Damage: each.Damage, Dice: each.Dice, Defender: each.Defender,
+			Owner: each.Owner, Kind: each.Kind})
 	}
 	state.Turn = newTurn(state, started.Current.ID)
 	if err := playAuto(ruleset, &state); err != nil {

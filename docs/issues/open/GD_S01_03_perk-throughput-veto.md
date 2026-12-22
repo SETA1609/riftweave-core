@@ -1,5 +1,4 @@
 #### GD_S01_03_perk-throughput-veto Perk throughput veto and distillation
-- Status: todo
 - Priority: high
 - Needs: QA_S01_02_alpha-playtest-human-cli, BE_S08_10_compendium-catalog-cli, FE_S08_11_compendium-tables-page, BE_S08_05_bestiary-knowledge-cli, FE_S08_06_bestiary-page, FE_S01_22_perk-review-in-the-compendium
 - Modified: 2026-12-16

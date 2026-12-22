@@ -1,5 +1,4 @@
 #### GD_S13_06_d100-bonus-multiples-of-5 Bonuses on a d100 target are multiples of 5
-- Status: todo
 - Priority: low
 - Needs: PO_S01_01_licensing-audit-tag-v1, DE_S04_01_base-perk-schema
 - Was: M6-11
