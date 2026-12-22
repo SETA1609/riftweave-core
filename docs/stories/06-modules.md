@@ -9,3 +9,7 @@ Roadmap: [POST](../../ROADMAP.md#where-we-are). Format and rules: [README.md](RE
 **Spec:** `docs/core/` for kernel rules, `docs/modules/` for module rules.
 
 **Done when:** each module ships, validates, and has vectors for its formulas. Parked with no issue yet: psionics, alignment and morality, birthsigns.
+
+**Closed issues:**
+
+- [x] `POST-05` Factions and reputation module (#51, 2026-11-02)

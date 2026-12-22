@@ -1,5 +1,4 @@
 #### GD_S17_11_bound-ranged-weapons-ammo Bound crossbow, pistol, and rifle, and the Bound Ammunition spell
-- Status: todo
 - Priority: medium
 - Needs: GD_S06_01_bound-weapon-materials, GD_S17_04_elemental-bolts-and-bullets, GD_S17_10_ammo-scavenging-perks, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16

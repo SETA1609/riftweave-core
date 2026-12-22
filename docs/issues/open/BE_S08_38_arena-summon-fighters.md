@@ -1,5 +1,4 @@
 #### BE_S08_38_arena-summon-fighters A summon is a fighter in the arena, with its own initiative (backend)
-- Status: todo
 - Priority: high
 - Needs: BE_S06_08_casting-makes-summon-records, BE_S08_36_arena-fighters-from-actor-and-monster
 - Modified: 2026-12-16

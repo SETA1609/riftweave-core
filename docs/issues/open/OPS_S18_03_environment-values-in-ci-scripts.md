@@ -1,5 +1,4 @@
 #### OPS_S18_03_environment-values-in-ci-scripts The Pages workflow and the local scripts supply each environment's values
-- Status: todo
 - Priority: medium
 - Needs: FE_S18_02_frontend-build-environments
 - Modified: 2026-11-18

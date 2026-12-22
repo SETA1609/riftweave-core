@@ -1,5 +1,4 @@
 #### FE_S00_08_sibling-docs-for-code Move the frontend's code comments into sibling Markdown files
-- Status: todo
 - Priority: low
 - Needs: FE_S11_01_frontend-i18next
 - Modified: 2026-12-16

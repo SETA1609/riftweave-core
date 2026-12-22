@@ -1,0 +1,17 @@
+#### BE_S32_08_execute-plan-spec The plan format: steps, nested steps, and a DAG (spec and schema)
+- Merged: #660, 2026-12-16
+- Priority: high
+- Needs: BE_S32_07_function-registry-and-search
+- Modified: 2026-12-14
+- Do: Owner request, 2026-12-14: `execute` takes a plan of calls, some run at once, as a DAG with nested steps. This issue writes the format and its checks before any executor exists.
+  - **One format, JSON.** The plan is the tool's own argument, which is JSON already; a plan file for the CLI is the same JSON. YAML is not read: it needs a second parser (and a Go dependency) for the same data, and an agent writes JSON as well as YAML [A]. A later issue can add `--yaml` to the CLI if people want it.
+  - **Shape** [A]: `{ "steps": [ ... ], "return": ["id", ...], "on_error": "continue" | "stop", "dry_run": false }`. A step is `{ "id", "call", "input", "needs"?: ["id", ...] }`, or a group `{ "id", "mode": "parallel" | "sequence", "steps": [ ... ] }` (nested, at most 4 deep).
+  - **The DAG:** a step runs when every step it needs is done. `needs` is explicit, and a reference inside `input` adds the edge itself: `{"$ref": "hero.result.actor"}` means "the `actor` of step `hero`'s result" and forces `hero` first. Steps with no unmet needs run together, in waves. A group's inner steps see the group's `needs`; `sequence` chains them in order.
+  - **Order that matters:** a function with `mutates` set (a session step, `arena_act`) never runs beside another that mutates; the executor runs those in plan order even when the plan says `parallel`, so a replay of the held session is the same every time. [A]
+  - **Checks before any call:** unique ids; every `call` is in the registry and its input fits the schema (a `$ref` is checked after it resolves); no cycle (the error names the ids on it); every `needs` and `$ref` names a step; depth and size limits (64 steps, depth 4, concurrency 8) [A].
+  - **Result** (written here, built in `BE_S32_09`): `{ steps: { id: { status: "done" | "failed" | "skipped", result?, error? } }, waves: [[ids]], returned: { id: result } }`, in plan order, never finish order. A failed step skips what needs it; `on_error: "stop"` skips everything not yet started. `dry_run` checks the plan and returns `waves` without calling anything.
+  - **Deliverables:** `docs/backend/plan.md` (the spec, with three worked plans: make a character and read its sheet; two monsters' sheets in one wave; start an arena and act), `backend/contract/execute.json` (the command's input and result schema), and fixtures of good and bad plans in `ruleset/tests/fixtures/plans/` that a validator test runs.
+- Keys: `execute` (the contract file); the plan schema
+- Files: ~8 (docs/backend/plan.md, backend/contract/execute.json and common.json, ruleset/tests/fixtures/plans/, backend/internal/plan/validate.go and its test, docs/decisions/BE_S32_08_execute-plan-spec.md, changes/BE_S32_08_execute-plan-spec.md)
+- See: docs/backend/sessions.md, docs/backend/mcp.md
+- Done when: every bad fixture is refused with its words (a cycle, an unknown call, an unknown id, a bad input, a `$ref` to a step not needed, too deep, too big); every good fixture validates and gives its `waves`; the three worked plans validate; `go test ./...` and the gates pass.

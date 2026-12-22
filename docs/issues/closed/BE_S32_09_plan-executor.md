@@ -1,0 +1,15 @@
+#### BE_S32_09_plan-executor `execute` runs a plan: waves in parallel, results in plan order (backend)
+- Merged: #671, 2026-12-16
+- Priority: high
+- Needs: BE_S32_08_execute-plan-spec
+- Modified: 2026-12-16
+- Do: Owner request, 2026-12-14: run the plan of `BE_S32_08`.
+  - **A core command** `execute`: it validates the plan (the spec's checks), then runs each wave: the steps of a wave start together on up to 8 goroutines, and the next wave starts when they are all done. A `$ref` is replaced by the value at its path in the finished step's result before the call; a path that finds nothing fails the step, with the path in the error.
+  - **The function table is given to it:** the core supplies the contract commands; an adapter that holds state (MCP's held session, arena, profile, monster) adds its own, so `execute` run over HTTP has the commands and `execute` run over MCP has them all [A]. The same table feeds `search`.
+  - **Determinism:** every roll comes from the seed in the call's input, as now; a function with `mutates` runs in plan order (the spec); the result lists steps in plan order. Run twice with the same plan and the same held session, the result is byte for byte the same. [A]
+  - **The session log:** each session step an `execute` runs is written to the held session's log as if it were its own call, so `session_save` and `session_replay` replay what a plan did.
+  - **Limits:** a plan's time (30 s) and the size of its result (1 MiB) are bounded, with a refusal in words [A]; a step cancelled by the limit is `failed` with that reason.
+- Keys: `execute` (the command); the executor package
+- Files: ~12 (backend/internal/plan/run.go and its test, backend/core/, backend/mcp/ (the table), backend/cmd/riftweave/, ruleset/tests/fixtures/plans/, docs/backend/plan.md, docs/decisions/BE_S32_09_plan-executor.md, changes/BE_S32_09_plan-executor.md)
+- See: docs/backend/plan.md, docs/backend/sessions.md
+- Done when: the worked plans of the spec run and give the waves and results they state; a failed step skips its dependents and not the others; `on_error: "stop"` stops the rest; a plan that mutates the session twice replays with `session_replay` to `matches: true`; two runs are byte for byte equal; the run is checked with `go test -race`; the benchmarks of the other commands are no slower.

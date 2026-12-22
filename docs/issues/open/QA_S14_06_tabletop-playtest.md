@@ -1,5 +1,4 @@
 #### QA_S14_06_tabletop-playtest Tabletop playtest: three sessions with new players
-- Status: todo
 - Priority: high
 - Needs: GD_S14_05_prebuilt-characters, GD_S16_01_optional-defence-roll, APP-11
 - Was: M6-13

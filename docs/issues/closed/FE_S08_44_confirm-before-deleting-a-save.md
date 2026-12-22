@@ -1,0 +1,12 @@
+#### FE_S08_44_confirm-before-deleting-a-save Deleting a saved game asks first (frontend)
+- Merged: #689, 2026-12-17
+- Priority: high
+- Needs: —
+- Modified: 2026-12-16
+- Do: Found by the Fable code review (the `fable-code-review` skill, 2026-12-16), kept in `docs/reviews/frontend.md` (PR #676), finding R-014: the Delete button of a saved game (`saved-games.html:122`, `(click)="saves.remove(record.id)"`; `saves.ts` `remove`) deletes the header and every step row at once, with no confirm and no undo, in a row of small outline buttons beside Resume, Download, and Export. The character list already asks first (`character-list.ts` `confirming`). A mis-click loses a whole campaign log. [V 2026-12-16, the reviewer read the template and the store; not run]
+  - **The fix:** the same two-step confirm as the character list, in the design guide's look (read `docs/design/README.md` and use the tokens of `styles.css`); the confirm names the save and says how many steps it holds.
+  - **Playwright spec first:** Delete shows the confirm, Cancel keeps the save, Confirm removes it.
+- Keys: none
+- Files: ~6 (frontend/src/app/saved-games.html, .ts, .css, their specs, frontend/e2e/save-log.spec.ts, frontend/src/locales/*.json, docs/decisions/FE_S08_44_confirm-before-deleting-a-save.md, changes/FE_S08_44_confirm-before-deleting-a-save.md, this issue)
+- See: docs/reviews/frontend.md (R-014), frontend/src/app/character-list.ts
+- Done when: Delete asks first and Cancel keeps the save; the Playwright spec, the Vitest specs, and the build pass.

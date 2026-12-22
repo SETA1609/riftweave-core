@@ -1,5 +1,4 @@
 #### QA_S01_14_level-one-agent-human-pass Play the level 1 fight as an agent through MCP and as a person in the app
-- Status: todo
 - Priority: medium
 - Needs: GD_S01_13_level-one-damage-and-cost, GD_S01_16_weapon-backgrounds, FE_S08_16_action-menu-page, FE_S29_06_encounter-builder-page
 - Modified: 2026-12-11

@@ -1,5 +1,4 @@
 #### OPS_S21_10_srd-pdf-in-app Download the SRD PDF from the app
-- Status: todo
 - Priority: medium
 - Needs: OPS_S21_06_srd-release, FE_S21_09_rules-reader-page
 - Modified: 2026-11-27

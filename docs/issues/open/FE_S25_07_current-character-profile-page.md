@@ -1,5 +1,4 @@
 #### FE_S25_07_current-character-profile-page Play as the current character (frontend)
-- Status: todo
 - Priority: high
 - Needs: BE_S25_04_current-character-profile, FE_S25_06_character-roster-page, FE_S25_15_profile-store-write, GD_S25_17_play-as-the-profile-rules
 - Modified: 2026-12-16

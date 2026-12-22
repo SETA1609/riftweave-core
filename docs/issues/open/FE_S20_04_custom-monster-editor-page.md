@@ -1,5 +1,4 @@
 #### FE_S20_04_custom-monster-editor-page Build and save a custom monster in the app (frontend)
-- Status: todo
 - Priority: high
 - Needs: BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page, GD_S20_11_monster-balance-guideline
 - Modified: 2026-12-16

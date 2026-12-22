@@ -1,5 +1,4 @@
 #### GD_S17_12_ranged-builds-new-ladders The ranged builds take the ranged ladders, and the skirmisher and the thrower
-- Status: todo
 - Priority: medium
 - Needs: M5-61, GD_S17_13_ranger-switch-mixed-ladders
 - Modified: 2026-11-18

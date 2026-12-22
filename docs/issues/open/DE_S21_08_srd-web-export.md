@@ -1,5 +1,4 @@
 #### DE_S21_08_srd-web-export The SRD as web chapters and a search index for the app
-- Status: todo
 - Priority: medium
 - Needs: DE_S21_04_srd-generator
 - Modified: 2026-11-27

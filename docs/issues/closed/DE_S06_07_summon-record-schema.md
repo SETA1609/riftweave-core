@@ -1,0 +1,11 @@
+#### DE_S06_07_summon-record-schema The summon record in the contract and the session
+- Merged: #697, 2026-12-21
+- Priority: high
+- Needs: GD_S06_06_summon-entity-rules
+- Modified: 2026-12-16
+- Do: Owner request, 2026-12-16 (PO_S06_05): a summon is its own entity, tied to its owner, and not only a ref in the caster's input. Gives the record of `GD_S06_06` a schema: `summon_instance` in `backend/contract/common.json`, and `summons` (the live records, oldest first) beside `actor` in `session`; the stored actor does not change (a session still holds one actor). `arena_combatant` gains `owner` and `kind` so a record is a fighter [A]. `validate.py` and the Go loader check a `core:summon/<key>` group and a `core:monster/<key>` variant that the group lists, and an `owner` that names a fighter of the same session.
+  - **Old inputs stay for now:** `caster.summons` and `caster.minions` as ref lists remain accepted until `BE_S06_08` replaces them, so no vector breaks in this issue.
+- Keys: `summon_instance`, `session.summons`, `arena_combatant.owner`, `kind`
+- Files: ~8 (backend/contract/common.json, session.json, ruleset/scripts/validate.py, ruleset/scripts/test_integrity.py or a new test, backend/internal/data/ (the check), docs/core/state.md, docs/decisions/DE_S06_07_summon-record-schema.md, changes/DE_S06_07_summon-record-schema.md)
+- See: docs/core/state.md#the-stored-actor, docs/backend/sessions.md
+- Done when: a session with two summons and a minion validates and round-trips through Python and Go; a record with an unknown group, a variant the group does not list, or a missing owner is refused with words; every existing vector passes; `validate.py`, the tests, and `go test ./...` pass.

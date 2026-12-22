@@ -1,5 +1,4 @@
 #### FE_S29_04_campaign-page The GM's campaign page: the chapter, its cues, and the way on (frontend)
-- Status: todo
 - Priority: high
 - Needs: BE_S29_03_campaign-command
 - Modified: 2026-12-06

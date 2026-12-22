@@ -1,5 +1,4 @@
 #### GD_S17_13_ranger-switch-mixed-ladders Ranger ladders: switching between bow and blade, and the mixed hand
-- Status: todo
 - Priority: medium
 - Needs: GD_S17_11_bound-ranged-weapons-ammo, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16

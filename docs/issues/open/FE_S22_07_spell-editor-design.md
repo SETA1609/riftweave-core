@@ -1,5 +1,4 @@
 #### FE_S22_07_spell-editor-design The spell editor in the design guide's layout
-- Status: todo
 - Priority: low
 - Needs: FE_S09_02_spell-editor-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters
 - Modified: 2026-11-23

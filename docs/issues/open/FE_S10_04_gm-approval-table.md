@@ -1,5 +1,4 @@
 #### FE_S10_04_gm-approval-table Rooms: the GM approves steps, and the table sees who is there (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S10_03_gm-approval-supabase, FE_S10_02_room-log-client
 - Was: APP-18

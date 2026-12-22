@@ -36,3 +36,19 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** story [#259](https://github.com/SETA1609/riftweave-core/issues/259); tasks [`PO_S01_01_licensing-audit-tag-v1` #278](https://github.com/SETA1609/riftweave-core/issues/278), [`QA_S01_02_alpha-playtest-human-cli` #279](https://github.com/SETA1609/riftweave-core/issues/279), [`GD_S01_03_perk-throughput-veto` #280](https://github.com/SETA1609/riftweave-core/issues/280), [`GD_S01_04_skill-damage-pacing` #281](https://github.com/SETA1609/riftweave-core/issues/281).
 
 **Done when:** every issue above is done, and the alpha playtest is logged, the perk throughput and pacing checks pass, the licence audit is done, a level 1 character passes the opening fight band in the driver, through MCP, and in the app, and `v1.0.0` is tagged.
+
+**Closed issues:**
+
+- [x] `PO_S01_06_file-level-one-fight-issue` File the level 1 opening fight issue (#579, 2026-12-09)
+- [x] `QA_S01_05_level-one-opening-fight` A level 1 recommended character fights a level 1 mob: a caster, a melee build, and a ranged build (#589, 2026-12-10)
+- [x] `GD_S01_09_evasion-quarter-band` The evasion band is a quarter of the Evasion skill (#605, 2026-12-10)
+- [x] `GD_S01_08_monster-level-one-pool` Count a level 1 monster's creation pool (#606, 2026-12-10)
+- [x] `QA_S01_02_alpha-playtest-human-cli` Alpha playtest through the human CLI (#610, 2026-12-11)
+- [x] `GD_S01_10_background-trained-skill` Every background trains one fighting skill, and so does every monster (#611, 2026-12-11)
+- [x] `PO_S01_17_file-flat-background-issues` Replace the trained skill with flat background bonuses and weapon backgrounds (#623, 2026-12-11)
+- [x] `BE_S01_11_trained-skill-creation-command` Take the trained skill in the creation command (backend) (dropped, 2026-12-11)
+- [x] `FE_S01_12_trained-skill-creation-step` Pick the trained skill on the background step (frontend) (dropped, 2026-12-11)
+- [x] `GD_S01_15_flat-background-bonuses` Backgrounds give flat bonuses to at least three skills, with no trained-skill choice (#633, 2026-12-12)
+- [x] `GD_S01_16_weapon-backgrounds` A background for every weapon skill (#638, 2026-12-13)
+- [x] `GD_S01_19_worn-armor-against-the-damage-bands` A worn armor set no longer stops every hit the damage bands allow (ruleset) (#682, 2026-12-17)
+- [x] `PO_S01_20_file-perk-review-issues` File what the perk veto needs from the web app (#686, 2026-12-17)

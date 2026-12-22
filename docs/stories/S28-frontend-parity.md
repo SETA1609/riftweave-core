@@ -30,3 +30,21 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S28_10_file-pass-turn-issue` | PO | File the pass-turn and status issue | — | — |
 
 **Done when:** every issue above is done, and each command named in them can be run from the web app over both transports.
+
+**Closed issues:**
+
+- [x] `FE_S28_02_play-sheet-rest-consume` Rest and use items on the character in play (#538, 2026-12-04)
+- [x] `FE_S28_03_conditions-panel` Conditions on the character in play, and their printed cards (#538, 2026-12-04)
+- [x] `FE_S28_04_spellbook-cast-and-learn` Cast, learn, craft, and research spells (#538, 2026-12-04)
+- [x] `FE_S28_05_attack-sequences-ammunition-actions` Attack sequences, ammunition, and the AP budget (#538, 2026-12-04)
+- [x] `FE_S28_06_stances-overwatch-party-support` Stances, overwatch, summon orders, sharing, and the phase cycle (#538, 2026-12-04)
+- [x] `FE_S28_07_gm-hazards-loot-economy` Hazards, loot, and trade for the GM (#538, 2026-12-04)
+- [x] `PO_S28_01_file-frontend-parity-issues` File the frontend parity issues (#538, 2026-12-04)
+- [x] `PO_S28_08_close-landed-parity-issues` Close the parity issues that landed through one pull request (#539, 2026-12-04)
+- [x] `PO_S28_10_file-pass-turn-issue` File the pass-turn and status issue (#575, 2026-12-09)
+- [x] `PO_S28_12_file-spellbook-page-issue` File the spellbook page and cast list issue (#576, 2026-12-09)
+- [x] `PO_S28_15_file-conditions-panel-issues` File the conditions panel issues (#578, 2026-12-09)
+- [x] `QA_S28_16_fix-stale-e2e-specs` Fix the e2e specs the stat tiles, the creation rail, and the pool bar left stale (#580, 2026-12-09)
+- [x] `FE_S28_09_pass-turn-and-status` Pass a turn on the play sheet, and show what a turn or a rest changed (#583, 2026-12-09)
+- [x] `BE_S28_13_condition-duration-on-apply` A condition holds its duration from the moment it is applied (#591, 2026-12-10)
+- [x] `FE_S28_11_spellbook-page-and-cast-list` A spell list with a cast button on the play sheet, and a spellbook page for the rest (#600, 2026-12-10)

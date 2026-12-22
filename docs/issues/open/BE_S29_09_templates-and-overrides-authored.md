@@ -1,5 +1,4 @@
 #### BE_S29_09_templates-and-overrides-authored Character templates and overrides of core rows, made, checked, saved, and exported (backend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S29_07_homebrew-author-and-module-files, GD_S20_05_character-template-model, BE_S20_14_template-slot-naming-backend
 - Modified: 2026-12-10

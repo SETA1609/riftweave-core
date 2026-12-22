@@ -1,5 +1,4 @@
 #### FE_S10_06_battle-grid-page Online table: a shared battle grid, and the initiative list in sync (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S10_05_battle-grid-steps, FE_S10_04_gm-approval-table, FE_S08_08_encounter-tracker-page
 - Was: APP-35

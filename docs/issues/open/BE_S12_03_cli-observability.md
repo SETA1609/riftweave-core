@@ -1,5 +1,4 @@
 #### BE_S12_03_cli-observability The agent CLI and the human CLI are observable
-- Status: todo
 - Priority: low
 - Needs: APP-43, BE_S23_05_remove-tui
 - Was: APP-45

@@ -1,5 +1,4 @@
 #### GD_S14_05_prebuilt-characters Six pre-built characters at levels 1, 5, and 10
-- Status: todo
 - Priority: medium
 - Needs: M5-47, GD_S13_01_combat-stealth-perks, GD_S13_02_magic-social-perks
 - Was: M6-12

@@ -1,5 +1,4 @@
 #### DE_S04_02_perks-compose-from-base Perks compose from a base perk
-- Status: todo
 - Priority: medium
 - Needs: DE_S04_01_base-perk-schema
 - Was: M5-59

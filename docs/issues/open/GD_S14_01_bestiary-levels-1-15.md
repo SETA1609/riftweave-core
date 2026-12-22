@@ -1,5 +1,4 @@
 #### GD_S14_01_bestiary-levels-1-15 Bestiary levels 1 to 15: about 25 more, with animals and stock NPCs
-- Status: todo
 - Priority: medium
 - Needs: PO_S01_01_licensing-audit-tag-v1, M3-10, M3-15
 - Was: M6-07

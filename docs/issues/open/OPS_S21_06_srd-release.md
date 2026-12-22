@@ -1,5 +1,4 @@
 #### OPS_S21_06_srd-release Build the SRD PDF in CI and attach it to each release
-- Status: todo
 - Priority: medium
 - Needs: OPS_S21_05_srd-typesetting
 - Modified: 2026-11-21

@@ -1,5 +1,4 @@
 #### FE_S29_08_homebrew-editors-and-collection Homebrew editors and the collection (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S29_07_homebrew-author-and-module-files
 - Modified: 2026-12-10

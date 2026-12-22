@@ -1,0 +1,16 @@
+#### BE_S32_03_contract-tools-for-the-page The registry and its two tools, for the page as well as the MCP server
+- Merged: #700, 2026-12-21
+- Priority: low
+- Needs: FE_S32_02_webmcp-spec-spike, BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor, BE_S32_10_mcp-two-tools
+- Modified: 2026-12-16
+- Do: Owner request, 2026-12-09: the page's tools should come from the same contract as the MCP server's, so the two never differ.
+  - **What exists** [V 2026-12-09, `backend/mcp/mcp.go`]: the MCP server generates its tools (`name`, `description`, `inputSchema`) from `backend/contract/` at start-up, on stdio, as an adapter that holds no rule.
+  - **Reworked 2026-12-14 (PO_S32_06):** the MCP server now exposes two tools, `search` and `execute`, over one registry (`BE_S32_07`, `BE_S32_09`, `BE_S32_10`). The page offers the same two, so this issue shares the registry and the two tool definitions, not a list of 60 tools.
+  - **Blocked by (stories):** S32 itself, `BE_S32_09` (the `execute` command, PR #671) and `BE_S32_10` (the two tools on the stdio server). The done-when compares the page's two tool definitions with the stdio server's, which has them only after `BE_S32_10`; added to `Needs` on 2026-12-16 (PO_S00_14).
+  - **Share the generator:** the part that builds the registry from the contract moves out of the stdio server into a package both can use (`BE_S32_07` does the move; this issue gives the page its data), so the server and the page are one function. The page gets the list as data (the generated OpenAPI document, or a file in the WebAssembly build) [A], decided after FE_S32_02.
+  - **Follow the spike's choices** on which commands are tools and which change state; the definition says which a tool is.
+  - The tool list is a vector: the same contract gives the same list over stdio and in the page.
+- Keys: a shared tool-definition builder; a `GET` or a file the page reads
+- Files: ~8 (backend/mcp/, a new shared package, backend/cmd/riftweave-server/, frontend/src/api/openapi.d.ts if the list is an endpoint, docs/backend/mcp.md, docs/decisions/BE_S32_03_contract-tools-for-the-page.md, changes/BE_S32_03_contract-tools-for-the-page.md)
+- See: backend/mcp/mcp.go, docs/backend/mcp.md
+- Done when: a test shows the stdio server and the page give the same two tool definitions and the same `search` answers; the MCP tests pass unchanged; the complexity gate and the string-literal gate pass.

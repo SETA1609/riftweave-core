@@ -1,5 +1,4 @@
 #### GD_S13_03_effect-pool-150 Effect pool to about 150
-- Status: todo
 - Priority: medium
 - Needs: PO_S01_01_licensing-audit-tag-v1, M3-06
 - Was: M6-04

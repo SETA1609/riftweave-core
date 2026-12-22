@@ -1,5 +1,4 @@
 #### BE_S01_21_perk-columns-in-the-catalog The perk table shows a perk's level and what it changes (backend)
-- Status: todo
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16

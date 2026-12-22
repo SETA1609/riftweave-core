@@ -1,5 +1,4 @@
 #### OPS_S03_02_diagrams-as-svg The Mermaid diagrams as SVG for print and the PDF
-- Status: todo
 - Priority: low
 - Needs: M5-63, M5-64
 - Was: M5-66

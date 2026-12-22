@@ -1,5 +1,4 @@
 #### BE_S31_01_accounts-and-sync Accounts, sync between devices, and share links (backend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S10_01_room-log-supabase
 - Modified: 2026-12-16

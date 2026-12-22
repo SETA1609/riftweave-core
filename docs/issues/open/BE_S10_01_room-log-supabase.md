@@ -1,5 +1,4 @@
 #### BE_S10_01_room-log-supabase Rooms: a GM and up to four players share one session log (backend)
-- Status: todo
 - Priority: low
 - Needs: APP-15, APP-16
 - Was: APP-17, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S10_02_room-log-client`

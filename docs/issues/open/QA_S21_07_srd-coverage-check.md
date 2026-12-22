@@ -1,5 +1,4 @@
 #### QA_S21_07_srd-coverage-check Check the generated SRD holds every entry, once, and no builder's notes
-- Status: todo
 - Priority: medium
 - Needs: DE_S21_04_srd-generator
 - Modified: 2026-11-21

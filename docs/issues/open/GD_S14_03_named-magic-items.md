@@ -1,5 +1,4 @@
 #### GD_S14_03_named-magic-items About 100 named magic items
-- Status: todo
 - Priority: medium
 - Needs: PO_S01_01_licensing-audit-tag-v1, M5-48
 - Was: M6-09

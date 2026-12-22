@@ -1,5 +1,4 @@
 #### GD_S21_03_srd-entry-layouts What a stat block, a spell, a perk, and an item show, once for the book and for print
-- Status: todo
 - Priority: medium
 - Needs: —
 - Modified: 2026-11-21

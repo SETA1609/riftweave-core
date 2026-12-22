@@ -1,0 +1,12 @@
+#### FE_S27_06_record-names-the-save-it-writes A step is recorded into the save it came from, never into whichever save is current (frontend)
+- Merged: #690, 2026-12-17
+- Priority: high
+- Needs: —
+- Modified: 2026-12-16
+- Do: Found by the Fable code review (the `fable-code-review` skill, 2026-12-16), kept in `docs/reviews/frontend.md` (PR #676), finding R-013: `Saves.record(session)` takes no save id; it spreads `this.current()` when it runs (`saves.ts`, `record` at line 400; the review cites line 549, which the file does not have) and writes the given session under that id. Callers read the session, `await api.step(...)`, then call `record`. If `current` changed in between, the step's session replaces another save's log: Playthrough's `run()` loops over every vector with awaits and is not cancelled when the page is left, so resuming save B from Saved games lets the next iteration overwrite B (its steps past the shorter log are deleted); Playthrough's button is not disabled while it runs, so a double click does the same. Callers: `playthrough.ts`, `play-sheet/play-sheet.ts`, `encounter/encounter.ts`, `bestiary/bestiary.ts`, `play-sheet/spellbook-page.ts`. [V 2026-12-16: the reviewer read the code; the orchestrator confirmed `record` takes no id; the race was not run]
+  - **The fix:** `record(id, session)`, refused with words when the id is not `current`; callers pass the id they started with; Playthrough disables its button while it runs and stops its loop on destroy (`DestroyRef`).
+  - **Playwright spec first:** start a playthrough, open Saved games and resume another save, and find the other save's log unchanged.
+- Keys: `record(id, session)`
+- Files: ~9 (frontend/src/app/saves.ts, playthrough.ts, play-sheet/play-sheet.ts, encounter/encounter.ts, bestiary/bestiary.ts, play-sheet/spellbook-page.ts and their specs, frontend/e2e/save-log.spec.ts, docs/decisions/FE_S27_06_record-names-the-save-it-writes.md, changes/FE_S27_06_record-names-the-save-it-writes.md, this issue)
+- See: docs/reviews/frontend.md (R-013), docs/theory/indexeddb.md
+- Done when: the Playwright spec leaves the other save's log unchanged; a `record` for a save that is not current is refused with words; the Vitest specs and the build pass.

@@ -1,5 +1,4 @@
 #### GD_S15_09_damage-type-triangle Damage-type triangle: the physical types beat and lose to each other
-- Status: todo
 - Priority: low
 - Needs: GD_S15_08_weapon-advantage-module, GD_S17_15_ammunition-holds-damage-type
 - Modified: 2026-12-09

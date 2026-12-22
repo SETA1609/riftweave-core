@@ -1,5 +1,4 @@
 #### FE_S09_08_custom-monster-page Custom NPCs and monsters, printed (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S09_07_custom-monster-print, FE_S08_06_bestiary-page, FE_S09_04_print-character-page
 - Was: APP-41

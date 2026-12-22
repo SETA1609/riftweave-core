@@ -1,0 +1,13 @@
+#### PO_S00_18_file-review-high-findings File the high findings of the three reviews, and tie the ones an issue already covers
+- Merged: #678, 2026-12-16
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-16
+- Do: owner request, 2026-12-16: file an issue for each high finding of the backend, frontend, and design reviews (`docs/reviews/`, PRs #675, #676, #677), after checking whether an issue already fixes it. Nine findings are high. [V 2026-12-16, a search of `docs/issues/open` and `done` for each finding's subject]
+  - **Filed (8):** `BE_S08_43` (backend R-001, with R-002 and R-003), `FE_S07_10` (frontend R-001), `FE_S27_06` (R-013), `FE_S08_44` (R-014), `GD_S01_18` (design R-001), `GD_S01_19` (design R-008), `GD_S20_16` and its Go half `BE_S20_17` (design R-012).
+  - **Already covered, so no new issue (2):** frontend R-009 (48 files with no sibling `.md`) is `FE_S00_08_sibling-docs-for-code`; design R-002 (the skill cap by level 5 to 10) is `GD_S01_04_skill-damage-pacing`. Each got a line with the review's numbers.
+  - **Partly covered, not fixed:** `GD_S01_08` (done) fixed the level 1 monster pool only, so design R-001 (growth per level) is a new issue.
+- Keys: none
+- Files: ~16 (eight new issue files, GD_S01_04, FE_S00_08, the S00, S01, S07, S08, S20, and S27 story tables, the decision, the fragment, this issue)
+- See: docs/decisions/PO_S00_18_file-review-high-findings.md
+- Done when: the issues are filed, every `Needs` names a real issue, the story tables match, and the changelog check passes.

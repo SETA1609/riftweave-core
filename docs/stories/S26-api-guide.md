@@ -13,3 +13,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S26_01_api-guide` | PO | Write the resource API guide | — | — |
 
 **Done when:** every issue above is done, and the owner has agreed the guide (or changed it), so the endpoint issues it names can be filed.
+
+**Closed issues:**
+
+- [x] `PO_S26_01_api-guide` Write the resource API guide (#484, 2026-11-24)

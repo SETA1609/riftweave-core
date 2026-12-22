@@ -1,0 +1,12 @@
+#### GD_S01_19_worn-armor-against-the-damage-bands A worn armor set no longer stops every hit the damage bands allow (ruleset)
+- Merged: #682, 2026-12-17
+- Priority: high
+- Needs: —
+- Modified: 2026-12-16
+- Do: Found by the Fable code review (the `fable-code-review` skill, 2026-12-16), kept in `docs/reviews/design.md` (PR #677), finding R-008: the monster damage gate holds a monster's strongest hit to its tier's expected damage (early 4-7, mid 7-12, high 10-16, endgame 14-22, `balance/core.json` `tiers[*].expected_damage`), but the worn-set DR bands are the same at every tier (light 3-8, medium 8-18, heavy 14-28, `worn_dr`), and DR is a flat subtraction (`docs/core/combat.md` step 6). A medium set at its band floor stops every early hit; a heavy set at its floor stops every early, mid, and high hit and most endgame ones. `docs/modules/combat.md` §10 itself says "expected DR should stay below expected damage per hit, or the fight stalls". With material defense per piece a steel heavy set is 30 DR (37 with a shield) against a top endgame hit of 22; only crits, pierce (which halves DR), magic, and non-armor damage get through, so physical monsters are harmless to a well-armored player. [V 2026-12-16, the reviewer read the bands and the armor rows; the gate was not run]
+  - **An owner decision:** options are scaling the worn-set bands by tier (the §10 table already does), applying material defense once per set or as a share, or making DR a percentage. The review also asks that `worn_set_dr` become a gate once settled.
+  - **Then:** data and vectors for the choice, with the gate added and `balance_report.py` rerun.
+- Keys: `worn_dr`, `worn_set_dr`
+- Files: ~9 (ruleset/data/balance/core.json, ruleset/data/equipment/bases/armor/*.json, docs/modules/combat.md, docs/modules/armor.md, docs/core/combat.md, ruleset/scripts/balance_report.py, ruleset/tests/vectors/, docs/decisions/GD_S01_19_worn-armor-against-the-damage-bands.md, changes/GD_S01_19_worn-armor-against-the-damage-bands.md, this issue)
+- See: docs/reviews/design.md (R-008), docs/modules/combat.md#10
+- Done when: the owner's choice is in the data and the docs; a medium and a heavy set at their bands no longer stop every hit of the same tier, with the numbers in the decision; a `worn_set_dr` gate fails a band that does; `validate.py` and the tests pass.

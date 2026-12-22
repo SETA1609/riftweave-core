@@ -1,5 +1,4 @@
 #### OPS_S00_02_format-data-files Format the data files
-- Status: todo
 - Priority: medium
 - Needs: M5-51
 - Was: M5-52

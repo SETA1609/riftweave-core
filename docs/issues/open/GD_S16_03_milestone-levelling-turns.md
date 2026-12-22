@@ -1,5 +1,4 @@
 #### GD_S16_03_milestone-levelling-turns Table module: milestone levelling and standard turns
-- Status: todo
 - Priority: low
 - Needs: GD_S16_01_optional-defence-roll
 - Was: POST-12

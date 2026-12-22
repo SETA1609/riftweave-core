@@ -1,5 +1,4 @@
 #### DE_S04_01_base-perk-schema A base perk schema, and kinds that extend it
-- Status: todo
 - Priority: medium
 - Needs: —
 - Was: M5-58

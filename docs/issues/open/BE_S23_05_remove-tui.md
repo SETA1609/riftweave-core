@@ -1,5 +1,4 @@
 #### BE_S23_05_remove-tui Remove the terminal app
-- Status: todo
 - Priority: medium
 - Needs: PO_S23_02_cli-issues-to-command-and-mcp, BE_S23_03_tui-flow-audit, QA_S23_04_port-tui-flow-tests
 - Modified: 2026-11-23

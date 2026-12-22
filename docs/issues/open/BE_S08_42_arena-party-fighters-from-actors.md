@@ -1,5 +1,4 @@
 #### BE_S08_42_arena-party-fighters-from-actors The arena builds the party's fighters from stored actors (backend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S08_36_arena-fighters-from-actor-and-monster, GD_S08_41_arena-fighter-build-rules
 - Modified: 2026-12-16

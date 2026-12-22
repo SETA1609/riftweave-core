@@ -1,5 +1,4 @@
 #### GD_S01_18_monster-skill-growth-across-skills Monster skills grow by one main skill, not by every skill at once (ruleset)
-- Status: todo
 - Priority: high
 - Needs: GD_S01_04_skill-damage-pacing
 - Modified: 2026-12-16

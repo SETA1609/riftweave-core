@@ -1,5 +1,4 @@
 #### GD_S13_02_magic-social-perks Magic, social, and general perks: about 70 more
-- Status: todo
 - Priority: medium
 - Needs: PO_S01_01_licensing-audit-tag-v1, GD_S01_03_perk-throughput-veto, DE_S04_01_base-perk-schema
 - Was: M6-03

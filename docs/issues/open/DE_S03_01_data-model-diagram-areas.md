@@ -1,5 +1,4 @@
 #### DE_S03_01_data-model-diagram-areas The data model diagram, one area at a time
-- Status: todo
 - Priority: low
 - Needs: —
 - Was: M5-65
