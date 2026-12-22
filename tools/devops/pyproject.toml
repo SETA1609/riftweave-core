@@ -6,7 +6,7 @@ requires-python = ">=3.13"
 # No local code: everything runs through devops-tools (README.md). The host needs nothing but
 # uv. Pin devops-tools to a full commit SHA; bump it in its own PR.
 dependencies = [
-    "devops-tools @ git+https://github.com/SETA1609/devops_tools@8d3d195c73aa74a8a614068b2cb3396289bd4d88",
+    "devops-tools @ git+https://github.com/SETA1609/devops_tools@1973f61a0f94c34af393aa73076e5590af129f76",
 ]
 
 [tool.uv]

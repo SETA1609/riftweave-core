@@ -11,9 +11,9 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "devops-tools", git = "https://github.com/SETA1609/devops_tools?rev=8d3d195c73aa74a8a614068b2cb3396289bd4d88" }]
+requires-dist = [{ name = "devops-tools", git = "https://github.com/SETA1609/devops_tools?rev=1973f61a0f94c34af393aa73076e5590af129f76" }]
 
 [[package]]
 name = "devops-tools"
 version = "0.3.0"
-source = { git = "https://github.com/SETA1609/devops_tools?rev=8d3d195c73aa74a8a614068b2cb3396289bd4d88#8d3d195c73aa74a8a614068b2cb3396289bd4d88" }
+source = { git = "https://github.com/SETA1609/devops_tools?rev=1973f61a0f94c34af393aa73076e5590af129f76#1973f61a0f94c34af393aa73076e5590af129f76" }

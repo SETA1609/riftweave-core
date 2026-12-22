@@ -21,8 +21,8 @@ jobs:
   # devops-tools pin in tools/devops/pyproject.toml, and move them in one PR together with
   # changelog-fragments.yml and close-merged-issue.yml.
   rebase-open-branches:
-    uses: SETA1609/devops_tools/.github/workflows/rebase-open-branches.yml@8d3d195c73aa74a8a614068b2cb3396289bd4d88 # issue 12, after v0.3.0
+    uses: SETA1609/devops_tools/.github/workflows/rebase-open-branches.yml@1973f61a0f94c34af393aa73076e5590af129f76 # main after issue 12
     with:
-      devops-tools-version: 8d3d195c73aa74a8a614068b2cb3396289bd4d88
+      devops-tools-version: 1973f61a0f94c34af393aa73076e5590af129f76
       settings-file: tools/devops/pyproject.toml
       target-branch: ${{ github.ref_name }}
