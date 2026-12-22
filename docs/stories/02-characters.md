@@ -16,7 +16,7 @@ Roadmap: [M2](../../ROADMAP.md#where-we-are). Format and rules: [README.md](READ
 - [x] `M2-04` Races and backgrounds emit modifiers only (#79, 2026-11-06)
 - [x] `M2-03` Multi-level example characters as vectors (#86, 2026-11-07)
 - [x] `M2-05` Equipment to the content floor (#87, 2026-11-07)
-- [x] `M2-01` Perk catalogue to the content floor (#90, 2026-11-08 (with M2-06, which was stacked on it))
+- [x] `M2-01` Perk catalogue to the content floor (#90, 2026-11-08; with M2-06, which was stacked on it)
 - [x] `M2-06` Gated block and dodge perks (#90, 2026-11-08)
 - [x] `M2-08` Luck growth of HP, mana, and stamina (#107, 2026-11-10)
 - [x] `M2-07` Effects over time and food (#120, 2026-11-11)

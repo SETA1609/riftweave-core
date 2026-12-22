@@ -25,4 +25,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Closed issues:**
 
-- [x] `PO_S21_01_file-srd-book-issues` File the generated SRD book issues (#424, 2026-11-20 (moved by PO_S00_10: it merged with Status todo))
+- [x] `PO_S21_01_file-srd-book-issues` File the generated SRD book issues (#424, 2026-11-20; closed by PO_S00_10)

@@ -51,8 +51,9 @@ its file to `docs/issues/open/` first.
 
 ## 4. Do the work
 
-- Branch `<issue-id>-<slug>`, for example `M2-07-effects-over-time-and-food`.
-- Set the issue's `Status` to `doing` in your first commit.
+- Branch `<issue-id>` from its story's branch (the story file's name without `.md`, for example
+  `S01-release-gates`; make it from `main` if it does not exist yet), for example
+  `BE_S07_03_character-list-cli`.
 - A rule change follows five steps, one commit each: spec, schema, failing vector, data,
   review ([details](../../CONTRIBUTING.md#workflow)). Content-only issues skip the first three.
 - Record decisions in `docs/decisions/<issue-id>.md`.
@@ -63,12 +64,13 @@ its file to `docs/issues/open/` first.
 - `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass.
 - If you touched `backend/`, `cd backend && go test ./...` passes.
 - The pull request does one issue and has at most 20 counted changed files.
-- The issue's `Status` is `review`.
 - If you used AI, a person has reviewed every change ([AI rules](ai.md)).
 
-Open it against `development` (branch from it too), titled `<issue-id> <issue title>`; `main`
-takes only `development`. Open branches are rebased automatically after every push to
-`development`, so run `git pull --rebase` before committing on one.
+Open it against the story branch, titled `<issue-id> <issue title>`; it is squash-merged there,
+and the story branch is squash-merged into `main` when the story is done. Open branches are
+rebased automatically after every push to their target branch, so run `git pull --rebase` before
+committing on one. Issues have no status line: the issue closes itself when the pull request
+merges ([how](../issues/README.md#how-an-issue-closes)).
 
 Contributions are accepted under the project's licenses; see
 [LICENSING.md](../../LICENSING.md).

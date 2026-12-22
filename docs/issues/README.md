@@ -4,23 +4,44 @@ One file per issue, named after its id, so two pull requests never edit the same
 An issue's story (its goal and its issue table) is in [docs/stories/](../stories/README.md), and its
 role in [ROLES.md](ROLES.md). Ids and how to split an issue: [docs/stories/README.md#ids](../stories/README.md#ids).
 
+An issue file has **no status line: its directory is its status** (OPS_S00_20).
+
 | Directory | Holds |
 | --- | --- |
-| [open/](open/) | Issues not merged yet, whatever their `Status` (`todo`, `doing`, `review`, `dropped`) |
-| [done/](done/) | Merged issues, each with its `Merged: #<PR>, <date>` line |
+| [open/](open/) | Issues not merged yet |
+| `closed/` | Issues merged (with their `Merged: #<PR>, <date>` line) or dropped (with their `Dropped:` line), until the next flush |
+
+Every closed issue is also ticked in the **Closed issues** checklist at the end of its story file,
+with its title and pull request, so it stays visible after its file is flushed.
 
 ## How an issue closes
 
-A pull request sets `Status: review` in its issue's file when it finishes the issue. It does not
-move the file, add the `Merged:` line, or touch the generated [order.md](order.md).
+An issue's pull request targets its story branch and is squash-merged into it
+([branches](../../CONTRIBUTING.md#pull-request-rules)). It does not move the issue file, tick the
+story, or touch the generated [order.md](order.md).
 
 After the merge, [close-merged-issue.yml](../../.github/workflows/close-merged-issue.yml) finds the
-issue from the branch name, moves it to `done/` when its status is `review`, regenerates the table in
-[order.md](order.md), and commits that to `development`, where every pull request merges. A pull request that
-finishes only part of an issue leaves its status at `doing` or `todo`, and the issue stays open.
+issue from the branch name and:
+
+1. moves it from `open/` to `closed/`, with its `Merged:` line under the heading;
+2. ticks it in its story's **Closed issues** checklist: ``- [x] `<issue-id>` <title> (#<PR>, <date>)``;
+3. once `closed/` holds 10 files, deletes the ones ticked in a story (the **flush**): the
+   checklist keeps the id, title, and pull request, and git history keeps the file;
+4. regenerates the table in [order.md](order.md), and commits all of it to the story branch.
+
+The story branch carries those commits to `main` when it is squash-merged. A merged pull request
+always closes its issue, so work that needs two pull requests is two issues. `roadmap-order`
+counts a ticked issue as merged, so a flushed issue never blocks the issues that need it.
+
+**Dropping** an issue: move its file to `closed/` with a `Dropped: <reason> (<who>, <date>)` line
+and tick it in its story as ``- [x] `<issue-id>` <title> (dropped, <date>)``, in the pull request
+that decides it.
 
 ## Older issues
 
 M0 issues (`SET-NN`) were tracked in Linear before this repo had a tracker and were recovered from
 git history; their merge date is the landing commit's. SET-1 to SET-5, SET-23, and SET-24 were not
-found in the repo and have no file.
+found in the repo and have no file. Issues with old ids (`M1` to `M6`, `POST`, `APP`, `SET`, `RW`)
+are ticked in the milestone files `01-kernel.md` to `08-content.md` (`SET` in `01-kernel.md`, `RW`
+in `05-release.md`). Every closed issue up to OPS_S00_20 was flushed by it; read one with
+`git log --all -- docs/issues/done/<issue-id>.md`.

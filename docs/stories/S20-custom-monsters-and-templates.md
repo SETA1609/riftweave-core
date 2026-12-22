@@ -33,7 +33,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **Closed issues:**
 
 - [x] `PO_S20_01_file-custom-monster-and-template-issues` File the custom monster and character template issues (#412, 2026-11-20)
-- [x] `PO_S20_10_template-grant-answer` Record who may take a character template (#414, 2026-11-20 (moved by PO_S00_10: it merged with Status todo))
+- [x] `PO_S20_10_template-grant-answer` Record who may take a character template (#414, 2026-11-20; closed by PO_S00_10)
 - [x] `GD_S20_02_custom-monster-rules` A custom monster computes like a character, without a player's limits (#438, 2026-11-23)
 - [x] `GD_S20_05_character-template-model` Character templates: a reusable change that adds attributes, skills, pools, and perks (#482, 2026-11-27)
 - [x] `BE_S20_03_custom-monster-editor-cli` Build and save a custom monster in the CLI and the TUI (backend) (#620, 2026-12-11)

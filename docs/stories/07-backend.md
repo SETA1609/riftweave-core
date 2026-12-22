@@ -26,7 +26,7 @@ Roadmap: [APP](../../ROADMAP.md#app-reference-backend). Format and rules: [READM
 - [x] `APP-21` Scripts run the frontend locally or in a container (#176, 2026-11-14)
 - [x] `APP-11` Printouts generated from the data (#178, 2026-11-15)
 - [x] `APP-20` Playwright end-to-end tests for the frontend (#179, 2026-11-15)
-- [x] `APP-13` A session step applies the actor's perks, held modifiers, and gear (#183, 2026-11-15 (with M3-15, which was stacked on it))
+- [x] `APP-13` A session step applies the actor's perks, held modifiers, and gear (#183, 2026-11-15; with M3-15, which was stacked on it)
 - [x] `APP-10` Spell authoring in the backend and frontend, with JSON export (#190, 2026-11-15)
 - [x] `APP-14` The core runs in the browser as WebAssembly (#191, 2026-11-16)
 - [x] `APP-23` An app context with a light and dark mode toggle (#204, 2026-11-16)

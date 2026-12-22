@@ -34,7 +34,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Closed issues:**
 
-- [x] `PO_S24_01_file-go-refactor-issues` File the Go refactor issues (#473, 2026-11-24 (moved by PO_S00_10: it merged with Status todo))
+- [x] `PO_S24_01_file-go-refactor-issues` File the Go refactor issues (#473, 2026-11-24; closed by PO_S00_10)
 - [x] `QA_S24_02_go-benchmarks-and-complexity-gate` Benchmarks and a complexity gate before the Go refactor (#477, 2026-11-24)
 - [x] `PO_S24_11_file-string-constant-issues` File the string constant gate and its conversion issues (#521, 2026-12-01)
 - [x] `QA_S24_12_string-literal-gate` A gate on string literals used as meanings in Go (#522, 2026-12-01)

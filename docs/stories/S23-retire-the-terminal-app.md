@@ -20,7 +20,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Closed issues:**
 
-- [x] `PO_S23_01_file-tui-retirement-issues` File the issues that retire the terminal app (#455, 2026-11-23 (moved by PO_S00_10: it merged with Status todo))
+- [x] `PO_S23_01_file-tui-retirement-issues` File the issues that retire the terminal app (#455, 2026-11-23; closed by PO_S00_10)
 - [x] `PO_S23_02_cli-issues-to-command-and-mcp` Rewrite the open terminal-screen issues as a command and an MCP tool (#462, 2026-11-23)
 - [x] `BE_S23_03_tui-flow-audit` Move every rule step that lives only in the terminal app into the core (#478, 2026-11-24)
 - [x] `QA_S23_04_port-tui-flow-tests` Keep the terminal app's flow tests as core vectors and web end-to-end tests (#530, 2026-12-04)
