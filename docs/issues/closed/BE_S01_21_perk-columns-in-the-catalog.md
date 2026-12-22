@@ -1,4 +1,5 @@
 #### BE_S01_21_perk-columns-in-the-catalog The perk table shows a perk's level and what it changes (backend)
+- Merged: #696, 2026-12-22
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-16
@@ -8,5 +9,5 @@
   - The collection's `ranks`, `type`, and `category` columns stay.
 - Keys: the `features` collection's columns
 - Files: ~6 (backend/internal/catalog/catalog.go, its test, ruleset/tests/vectors/catalog.json, docs/backend/api.md, docs/decisions/BE_S01_21_perk-columns-in-the-catalog.md, changes/BE_S01_21_perk-columns-in-the-catalog.md)
-- See: backend/internal/catalog/catalog.go, docs/backend/api.md, closed issue `BE_S08_10_compendium-catalog-cli`
+- See: backend/internal/catalog/catalog.go, docs/backend/api.md, docs/issues/done/BE_S08_10_compendium-catalog-cli.md
 - Done when: `catalog collections` names the new columns for `features`; a vector lists perks filtered to levels 5 to 10 and to one target, sorted by level, in Python and in Go; the tests pass.

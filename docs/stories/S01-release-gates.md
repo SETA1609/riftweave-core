@@ -52,3 +52,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `GD_S01_16_weapon-backgrounds` A background for every weapon skill (#638, 2026-12-13)
 - [x] `GD_S01_19_worn-armor-against-the-damage-bands` A worn armor set no longer stops every hit the damage bands allow (ruleset) (#682, 2026-12-17)
 - [x] `PO_S01_20_file-perk-review-issues` File what the perk veto needs from the web app (#686, 2026-12-17)
+- [x] `BE_S01_21_perk-columns-in-the-catalog` The perk table shows a perk's level and what it changes (backend) (#696, 2026-12-22)
