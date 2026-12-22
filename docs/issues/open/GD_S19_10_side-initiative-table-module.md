@@ -1,5 +1,4 @@
 #### GD_S19_10_side-initiative-table-module Side initiative for the table: fast foes, players, slow foes
-- Status: todo
 - Priority: low
 - Needs: GD_S19_09_initiative-ties, GD_S16_01_optional-defence-roll
 - Modified: 2026-11-19

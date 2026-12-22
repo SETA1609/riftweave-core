@@ -1,5 +1,4 @@
 #### FE_S22_06_character-sheet-design The character sheet in the design guide's layout
-- Status: todo
 - Priority: medium
 - Needs: FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S22_05_app-shell-navigation
 - Modified: 2026-11-23

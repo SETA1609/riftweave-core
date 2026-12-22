@@ -1,5 +1,4 @@
 #### FE_S12_04_frontend-observability The frontend is observable, and exports its diagnostics
-- Status: todo
 - Priority: low
 - Needs: APP-43, FE_S18_02_frontend-build-environments
 - Was: APP-46

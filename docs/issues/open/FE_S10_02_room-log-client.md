@@ -1,5 +1,4 @@
 #### FE_S10_02_room-log-client Rooms: a GM and up to four players share one session log (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S10_01_room-log-supabase, APP-15, APP-16, FE_S18_02_frontend-build-environments
 - Modified: 2026-11-18

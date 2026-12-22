@@ -1,5 +1,4 @@
 #### QA_S32_11_agent-with-two-tools An agent plays with only `search` and `execute`
-- Status: todo
 - Priority: medium
 - Needs: BE_S32_10_mcp-two-tools, QA_S08_35_arena-prose-playtests, QA_S01_14_level-one-agent-human-pass
 - Modified: 2026-12-16

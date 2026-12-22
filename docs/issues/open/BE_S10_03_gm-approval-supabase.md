@@ -1,5 +1,4 @@
 #### BE_S10_03_gm-approval-supabase Rooms: the GM approves steps, and the table sees who is there (backend)
-- Status: todo
 - Priority: low
 - Needs: BE_S10_01_room-log-supabase
 - Was: APP-18, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S10_04_gm-approval-table`

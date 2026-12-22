@@ -1,5 +1,4 @@
 #### QA_S32_04_webmcp-e2e-spec The Playwright spec for page tools, written first
-- Status: todo
 - Priority: low
 - Needs: FE_S32_02_webmcp-spec-spike, BE_S32_09_plan-executor
 - Modified: 2026-12-14

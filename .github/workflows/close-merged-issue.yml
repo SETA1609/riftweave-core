@@ -1,6 +1,9 @@
-# After a pull request merges, move its issue from docs/issues/open to docs/issues/done when its
-# status is review, regenerate the table in docs/issues/order.md, and commit that to development, where every
-# pull request merges; main is protected and takes only development (M5-76).
+# After an issue's pull request squash-merges into its story branch, move the issue from
+# docs/issues/open to docs/issues/closed, tick it in the Closed issues checklist of its story file,
+# flush docs/issues/closed once it holds 10 files, regenerate the table in docs/issues/order.md,
+# and commit that to the story branch. The story branch carries it to main when it squash-merges
+# (OPS_S00_20). Pull requests into main are story branches and close nothing, and main takes no
+# pushes, so this does not run for them.
 name: Close merged issue
 
 on:
@@ -8,7 +11,7 @@ on:
     types:
       - closed
     branches:
-      - development
+      - "S[0-9][0-9]-*"
 
 permissions:
   contents: write
@@ -16,7 +19,7 @@ permissions:
 jobs:
   # Keep the ref and devops-tools-version equal to the devops-tools pin in tools/devops/pyproject.toml.
   close-merged-issue:
-    uses: SETA1609/devops_tools/.github/workflows/close-merged-issue.yml@5458d06de23067e53e41a7b883bd3f483bc62a92 # main after v0.3.0
+    uses: SETA1609/devops_tools/.github/workflows/close-merged-issue.yml@1973f61a0f94c34af393aa73076e5590af129f76 # main after issue 12
     with:
-      devops-tools-version: 5458d06de23067e53e41a7b883bd3f483bc62a92
+      devops-tools-version: 1973f61a0f94c34af393aa73076e5590af129f76
       settings-file: tools/devops/pyproject.toml

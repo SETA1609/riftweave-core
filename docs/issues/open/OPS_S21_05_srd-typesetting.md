@@ -1,5 +1,4 @@
 #### OPS_S21_05_srd-typesetting Typeset the SRD into a PDF
-- Status: todo
 - Priority: medium
 - Needs: DE_S21_04_srd-generator
 - Modified: 2026-11-21

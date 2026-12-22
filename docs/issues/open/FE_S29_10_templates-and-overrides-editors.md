@@ -1,5 +1,4 @@
 #### FE_S29_10_templates-and-overrides-editors Make character templates and overrides of core rows in the app (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S29_09_templates-and-overrides-authored, FE_S29_08_homebrew-editors-and-collection, FE_S20_04_custom-monster-editor-page
 - Modified: 2026-12-16

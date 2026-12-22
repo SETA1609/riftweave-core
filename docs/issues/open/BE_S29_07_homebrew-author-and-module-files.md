@@ -1,5 +1,4 @@
 #### BE_S29_07_homebrew-author-and-module-files Homebrew items, perks, races, and backgrounds, checked and packed as a module file (backend)
-- Status: todo
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-10

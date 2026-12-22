@@ -33,3 +33,19 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** story [#492](https://github.com/SETA1609/riftweave-core/issues/492); tasks [`PO_S25_01_file-character-roster-issues` #485](https://github.com/SETA1609/riftweave-core/issues/485), [`GD_S25_02_sex-and-starting-perks` #486](https://github.com/SETA1609/riftweave-core/issues/486), [`BE_S25_03_creation-flow-steps` #487](https://github.com/SETA1609/riftweave-core/issues/487), [`BE_S25_04_current-character-profile` #488](https://github.com/SETA1609/riftweave-core/issues/488), [`FE_S25_05_creation-flow-page` #489](https://github.com/SETA1609/riftweave-core/issues/489), [`FE_S25_06_character-roster-page` #490](https://github.com/SETA1609/riftweave-core/issues/490), [`FE_S25_07_current-character-profile-page` #491](https://github.com/SETA1609/riftweave-core/issues/491).
 
 **Done when:** every issue above is done, and in the web app a player makes a character step by step, finds it in the roster, plays as it, and switches to another character from the header, all offline.
+
+**Closed issues:**
+
+- [x] `PO_S25_01_file-character-roster-issues` File the character roster, profile, and creation flow issues (#493, 2026-11-25)
+- [x] `GD_S25_02_sex-and-starting-perks` Sex and the starting perk as creation rules (#509, 2026-11-29)
+- [x] `BE_S25_04_current-character-profile` The profile: the current character of a single player (backend) (#510, 2026-12-01)
+- [x] `BE_S25_03_creation-flow-steps` The creation command leads a draft step by step (backend) (#527, 2026-12-04)
+- [x] `FE_S25_05_creation-flow-page` Character creation as a step-by-step flow (frontend) (#541, 2026-12-07)
+- [x] `FE_S25_11_turns-only-in-the-web-app` The web app shows turns, never seconds (frontend) (#568, 2026-12-09)
+- [x] `FE_S25_12_drop-stamina-from-the-web-app` The web app has no stamina pool, as a table plays turns (frontend) (#569, 2026-12-09)
+- [x] `FE_S25_09_adopt-creator-components` Use the creator's shared components in the bestiary, the sheet, and the roster (frontend) (#570, 2026-12-09)
+- [x] `BE_S25_10_session-derived-with-creation-perks` A session's `derived` counts a creation perk's modifiers, like the check and the stored resources (backend) (#571, 2026-12-09)
+- [x] `PO_S25_16_file-roster-prerequisites` File what the roster needs: race and background on the actor, and a profile write (#632, 2026-12-12)
+- [x] `BE_S25_14_race-and-background-on-the-stored-actor` A stored actor keeps its race and its background (backend) (#634, 2026-12-13)
+- [x] `FE_S25_15_profile-store-write` Select and clear the current character in the web app (frontend) (#635, 2026-12-13)
+- [x] `FE_S25_06_character-roster-page` The character roster: saved characters tracked like the bestiary (frontend) (#644, 2026-12-13)

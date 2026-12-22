@@ -1,5 +1,4 @@
 #### GD_S15_07_survival-needs-module Survival needs module
-- Status: todo
 - Priority: low
 - Needs: M1-04, M1-05, M2-07, PO_S01_01_licensing-audit-tag-v1
 - Was: POST-08, RW-38

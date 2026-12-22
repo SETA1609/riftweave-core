@@ -1,0 +1,5 @@
+### OPS_S00_20_story-branch-flow One branch per story, issues without a status line, and flushed closed issues
+- Changed: `development` is retired once it is merged into `main`. Each story has one branch (`S01-release-gates`); an issue's pull request squash-merges into its story branch, and the story branch squash-merges into `main` (CONTRIBUTING.md, AGENTS.md, docs/stories/README.md, docs/onboarding/README.md).
+- Changed: an issue file has no `Status` line; its directory is its status, `docs/issues/open/` or `docs/issues/closed/` (was `done/`). A merged pull request always closes its issue, so work that needs two pull requests is two issues.
+- Added: each story file ends with a **Closed issues** checklist; `close-merged-issue.yml` ticks an issue there when it closes and flushes `docs/issues/closed/` once it holds 10 files. The 396 issues closed so far are ticked in their stories and flushed.
+- Changed: the workflows run for `main` and the story branches; devops-tools is pinned to its issue 12, which adds the settings this needs. `docs/issues/order.md` now groups issues by story.

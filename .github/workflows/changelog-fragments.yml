@@ -5,7 +5,8 @@ name: Changelog fragments
 on:
   pull_request:
     branches:
-      - development
+      - main
+      - "S[0-9][0-9]-*"
 
 permissions:
   contents: read
@@ -15,7 +16,7 @@ jobs:
   # Keep the ref and devops-tools-version equal to the devops-tools pin in
   # tools/devops/pyproject.toml, and move them in one PR with rebase-open-branches.yml.
   check-changelog-fragments:
-    uses: SETA1609/devops_tools/.github/workflows/changelog-fragments.yml@5458d06de23067e53e41a7b883bd3f483bc62a92 # main after v0.3.0
+    uses: SETA1609/devops_tools/.github/workflows/changelog-fragments.yml@1973f61a0f94c34af393aa73076e5590af129f76 # main after issue 12
     with:
-      devops-tools-version: 5458d06de23067e53e41a7b883bd3f483bc62a92
+      devops-tools-version: 1973f61a0f94c34af393aa73076e5590af129f76
       settings-file: tools/devops/pyproject.toml

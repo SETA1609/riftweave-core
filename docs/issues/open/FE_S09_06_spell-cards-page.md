@@ -1,5 +1,4 @@
 #### FE_S09_06_spell-cards-page Spell cards, and custom spells printed as cards (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S09_05_spell-cards-print, APP-10, FE_S09_02_spell-editor-page, FE_S09_04_print-character-page
 - Was: APP-40

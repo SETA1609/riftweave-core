@@ -1,5 +1,4 @@
 #### FE_S25_18_play-pages-start-from-the-profile The sheet, the attack form, the playthrough, and a new session start from the profile (frontend)
-- Status: todo
 - Priority: high
 - Needs: FE_S25_07_current-character-profile-page, GD_S25_17_play-as-the-profile-rules
 - Modified: 2026-12-16

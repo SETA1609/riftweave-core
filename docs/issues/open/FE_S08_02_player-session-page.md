@@ -1,5 +1,4 @@
 #### FE_S08_02_player-session-page A player's own session: level up, perks, spells, and crafting (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S08_24_player-level-up-options, BE_S08_25_player-perk-list, BE_S08_26_player-spell-list, APP-27, APP-30
 - Was: APP-31

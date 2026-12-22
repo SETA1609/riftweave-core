@@ -1,5 +1,4 @@
 #### BE_S10_05_battle-grid-steps Online table: a shared battle grid, and the initiative list in sync (backend)
-- Status: todo
 - Priority: low
 - Needs: BE_S10_03_gm-approval-supabase, BE_S08_07_encounter-tracker-cli, GD_S19_02_movement-distance-per-ap
 - Was: APP-35, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S10_06_battle-grid-page`

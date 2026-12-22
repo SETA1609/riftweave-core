@@ -20,3 +20,10 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** story [#263](https://github.com/SETA1609/riftweave-core/issues/263); tasks [`GD_S05_01_loadout-attacks-melee-ladders` #291](https://github.com/SETA1609/riftweave-core/issues/291), [`GD_S05_02_fighting-stances` #292](https://github.com/SETA1609/riftweave-core/issues/292), [`GD_S05_03_defense-perk-ladders` #293](https://github.com/SETA1609/riftweave-core/issues/293), [`GD_S05_04_trip-and-disarm` #294](https://github.com/SETA1609/riftweave-core/issues/294).
 
 **Done when:** every issue above is done, and the combat vectors cover the jab, the full attack, stances, shields, evasion, trip, and disarm.
+
+**Closed issues:**
+
+- [x] `GD_S05_01_loadout-attacks-melee-ladders` Attacks by loadout, the jab, the full attack, and the melee perk ladders (#253, 2026-11-19)
+- [x] `GD_S05_02_fighting-stances` Fighting stances: toggles a perk unlocks (#254, 2026-11-19)
+- [x] `GD_S05_03_defense-perk-ladders` Defense perk ladders: shields, shield bash, evasion, no armor, and armor on casting (#255, 2026-11-20)
+- [x] `GD_S05_04_trip-and-disarm` Trip and disarm: maneuvers a perk unlocks, and rider perks that put one on every attack (#256, 2026-11-20)

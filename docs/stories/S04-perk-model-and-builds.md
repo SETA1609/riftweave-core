@@ -20,3 +20,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** story [#262](https://github.com/SETA1609/riftweave-core/issues/262); tasks [`DE_S04_01_base-perk-schema` #288](https://github.com/SETA1609/riftweave-core/issues/288), [`DE_S04_02_perks-compose-from-base` #289](https://github.com/SETA1609/riftweave-core/issues/289), [`GD_S04_03_perk-skill-bonuses` #290](https://github.com/SETA1609/riftweave-core/issues/290).
 
 **Done when:** every issue above is done, and perks validate against the base schema, compose from a base perk, and the ranged builds are in `ruleset/data/builds/`.
+
+**Closed issues:**
+
+- [x] `PO_S04_06_file-race-builds-pydantic-and-monster-creator` File the race builds, pydantic, and monster creator issues (#595, 2026-12-10)
+- [x] `GD_S04_05_builds-for-other-races` Suggested builds for races other than human, so a build shows how each race plays (#692, 2026-12-17)

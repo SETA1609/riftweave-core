@@ -25,3 +25,13 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** none. S06 was already done when the GitHub story and task issues were filed.
 
 **Done when:** every issue above is done, and vectors pin a bound weapon's material and enchant, and one perk of each summoner style.
+
+**Closed issues:**
+
+- [x] `GD_S06_01_bound-weapon-materials` Bound weapons have a material, perks, and enchants (#248, 2026-11-19)
+- [x] `GD_S06_02_bonded-summoner-perks` Bonded summoner perks: an active summon empowers its caster (#249, 2026-11-19)
+- [x] `GD_S06_03_commander-summoner-perks` Commander summoner perks: the caster spends turns to drive their summons (#251, 2026-11-19)
+- [x] `GD_S06_04_hybrid-summoner-perks` Hybrid summoner perks: a spellblade or arcane archer fights beside their summons (#252, 2026-11-19)
+- [x] `PO_S06_05_file-summons-as-entities` File the summons-as-entities issues (#667, 2026-12-16)
+- [x] `GD_S06_06_summon-entity-rules` A summon is a record with an owner, and a minion is the same record (rules) (#681, 2026-12-16)
+- [x] `DE_S06_07_summon-record-schema` The summon record in the contract and the session (#697, 2026-12-21)

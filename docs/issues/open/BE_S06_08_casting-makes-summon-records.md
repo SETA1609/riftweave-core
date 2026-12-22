@@ -1,5 +1,4 @@
 #### BE_S06_08_casting-makes-summon-records A cast makes summon records, and the limit counts them (backend)
-- Status: todo
 - Priority: high
 - Needs: GD_S06_06_summon-entity-rules, DE_S06_07_summon-record-schema
 - Modified: 2026-12-16

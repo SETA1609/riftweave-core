@@ -1,5 +1,4 @@
 #### FE_S29_06_encounter-builder-page The encounter builder: pick monsters, see the difficulty, save, and run (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S29_05_saved-encounters
 - Modified: 2026-12-06

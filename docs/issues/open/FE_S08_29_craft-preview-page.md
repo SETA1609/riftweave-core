@@ -1,5 +1,4 @@
 #### FE_S08_29_craft-preview-page See what a craft is expected to give (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S08_28_craft-preview-command, FE_S08_04_item-lookup-page
 - Was: split from FE_S08_04_item-lookup-page (APP-32)

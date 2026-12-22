@@ -1,5 +1,4 @@
 #### OPS_S00_03_doc-last-changed-stamp Every doc shows when it last changed
-- Status: todo
 - Priority: medium
 - Needs:
 - Was: M5-53

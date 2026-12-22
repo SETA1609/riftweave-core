@@ -1,5 +1,4 @@
 #### FE_S08_39_arena-summon-board The arena board shows the player's summons, up to four, each with its own turn (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S08_38_arena-summon-fighters, FE_S08_34_arena-page
 - Modified: 2026-12-16

@@ -6,7 +6,7 @@ requires-python = ">=3.13"
 # No local code: everything runs through devops-tools (README.md). The host needs nothing but
 # uv. Pin devops-tools to a full commit SHA; bump it in its own PR.
 dependencies = [
-    "devops-tools @ git+https://github.com/SETA1609/devops_tools@5458d06de23067e53e41a7b883bd3f483bc62a92",
+    "devops-tools @ git+https://github.com/SETA1609/devops_tools@1973f61a0f94c34af393aa73076e5590af129f76",
 ]
 
 [tool.uv]
@@ -15,20 +15,32 @@ package = false
 # Read by devops-tools (roadmap-order, changelog-fragments, rebase-open-branches). Pass this file
 # with --settings-file.
 [tool.devops-tools]
-# Pull requests merge to development; main takes only development (M5-76). The rebase moves open
-# pull requests onto this branch.
-main-branch = "development"
+# One branch per story (S01-release-gates, named after its story file): an issue's pull request
+# squash-merges into its story branch, and the story branch squash-merges into main. The rebase
+# moves open pull requests onto the branch that was pushed (rebase-open-branches.yml passes it);
+# main-branch is its default and the release branch.
+main-branch = "main"
+story-branch-pattern = 'S[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*'
 docs-cache-directory = "cache/docs"
 roadmap-file = "docs/issues/order.md"
 changes-directory = "changes"
 changelog-file = "CHANGELOG.md"
 keep-both-added-lines = ["docs/stories/*.md", "docs/decisions.md", "docs/core/vectors.md"]
-# One file per issue in docs/issues/open and docs/issues/done. close-merged-issue.yml moves an issue
-# to done after its pull request merges and regenerates the table in roadmap-file. The tool needs a
-# file with the markers, so the table lives there and not in ROADMAP.md.
+regenerate-roadmap-on-rebase = true
+# One file per issue, and its directory is its status: docs/issues/open or docs/issues/closed (no
+# Status line). close-merged-issue.yml closes an issue when its pull request merges into the story
+# branch, ticks it in the Closed issues checklist of its story file, and once closed/ holds 10
+# files deletes them; the checklist keeps the id, title, and pull request. It regenerates the
+# table in roadmap-file, which needs a file with the markers, so the table lives there and not in
+# ROADMAP.md.
 issues-directory = "docs/issues"
+closed-issues-directory = "closed"
+issue-status-lines = false
+story-id-pattern = 'S[0-9]{2}'
+story-closed-checklist = true
+flush-closed-issues-at = 10
 # Role ids <ROLE>_<STORY>_<ISSUE>_<short-description> (PO_S00_01_issue-splitting-by-role), then
-# the older ids that done issues keep (M5-01, APP-30, SET-12). The role form comes first so a
+# the older ids that closed issues keep (M5-01, APP-30, SET-12). The role form comes first so a
 # branch named after a role id reads as one id.
 issue-id-pattern = "(?:PO|GD|DE|BE|FE|QA|OPS)_S[0-9]{2}_[0-9]{2}_[a-z0-9]+(?:-[a-z0-9]+)*|[A-Za-z][A-Za-z0-9]*(?:\\.[0-9]+)?-[0-9]+"
 

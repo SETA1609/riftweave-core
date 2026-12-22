@@ -1,5 +1,4 @@
 #### FE_S08_34_arena-page Fight in the arena, turn by turn, in the app (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S08_32_arena-command, FE_S08_16_action-menu-page, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors
 - Modified: 2026-12-16

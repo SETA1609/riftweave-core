@@ -1,5 +1,4 @@
 #### FE_S28_14_conditions-panel-sets-the-status The conditions panel picks the effect, the duration, and its count, then applies
-- Status: todo
 - Priority: medium
 - Needs: BE_S28_13_condition-duration-on-apply
 - Modified: 2026-12-09

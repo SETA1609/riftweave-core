@@ -1,5 +1,4 @@
 #### GD_S04_03_perk-skill-bonuses Perk skill bonuses: two skills or +10, an extra tag skill, and a skill-point ladder
-- Status: todo
 - Priority: medium
 - Needs: M5-67, DE_S04_01_base-perk-schema
 - Was: M5-78

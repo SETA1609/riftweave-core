@@ -1,5 +1,4 @@
 #### GD_S16_02_result-bands-crit-doubles Table module: result bands and crit on doubles
-- Status: todo
 - Priority: medium
 - Needs: GD_S16_01_optional-defence-roll
 - Was: POST-11

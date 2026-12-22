@@ -1,5 +1,4 @@
 #### GD_S20_07_werebeast-templates Werebeast templates: werewolf, werebear, and others
-- Status: todo
 - Priority: medium
 - Needs: GD_S20_05_character-template-model, GD_S20_13_template-slot-naming, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16

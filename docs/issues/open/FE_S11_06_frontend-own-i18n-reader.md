@@ -1,5 +1,4 @@
 #### FE_S11_06_frontend-own-i18n-reader The frontend's own catalog reader in place of i18next, with plurals
-- Status: todo
 - Priority: medium
 - Needs: BE_S11_05_shared-locale-catalogs
 - Modified: 2026-11-27
