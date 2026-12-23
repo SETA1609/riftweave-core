@@ -131,30 +131,27 @@ vectors.
    fewer changed lines does not count. If the counted files grow past 20, split the issue,
    by role first (a `BE` and an `FE` issue in the same story, [ids](docs/stories/README.md#ids)).
    Content-floor issues (perks, spells, monsters) split by color, level band, or skill.
-   A rule issue that also changes the backend may instead split into two PRs for the one
-   issue, by area: `<issue-id>-ruleset-<slug>` (spec, schema, vectors, data, reference) and
-   `<issue-id>-backend-<slug>` (contract and Go core). The ruleset PR merges first and adds
-   the changelog fragment; the backend PR opens on top of it and adds its own bullet to the
-   same fragment. The issue goes to `review` with the first PR and is done when the second
-   merges.
-3. **Each PR leaves `development` green.** `validate.py` and `./scripts/test.sh` pass at the PR's
+   A merged PR always closes its issue, so work that needs two PRs is two issues: a rule issue
+   that also changes the backend is a `GD` issue and a `BE` issue that needs it, not one issue
+   in two PRs. (The old `<issue-id>-ruleset-<slug>` and `<issue-id>-backend-<slug>` branches
+   are gone: a suffix after a role id reads as part of the id.)
+3. **Each PR leaves its story branch green.** `validate.py` and `./scripts/test.sh` pass at the PR's
    last commit.
 4. **Docs in the same PR.** A change to a rule, a decision, or a tag updates the matching
    doc. Record decisions in `docs/decisions/<issue-id>.md`, one file per issue
    ([format](docs/decisions/README.md)); `docs/decisions.md` is the frozen log before 2026-11-04.
-5. **Status and changelog.** Set the issue's `Status` in its file in the PR that
-   changes it. The issue's PR adds a changelog fragment, `changes/<issue-id>.md`
-   ([rules](changes/README.md)), and does not edit [CHANGELOG.md](CHANGELOG.md); CI checks
-   that the branch's issue has one. The owner moves the fragments into the changelog at a
-   release. After merge, a workflow moves an issue in `review` to `docs/issues/done/`
-   ([how](docs/issues/README.md#how-an-issue-closes)).
+5. **No status line; changelog.** An issue file has no `Status` line: its directory is its
+   status, `docs/issues/open/` or `docs/issues/closed/`. The issue's PR adds a changelog
+   fragment, `changes/<issue-id>.md` ([rules](changes/README.md)), and does not edit
+   [CHANGELOG.md](CHANGELOG.md); CI checks that the branch's issue has one. The owner moves the
+   fragments into the changelog at a release. After the merge into the story branch, a workflow
+   closes the issue and ticks it in its story ([how](docs/issues/README.md#how-an-issue-closes)).
 6. **Names.** An issue id is `<ROLE>_<STORY>_<ISSUE>_<short-description>`, e.g.
    `BE_S07_03_character-list-cli`, with one role from [ROLES.md](docs/issues/ROLES.md)
-   ([ids and splitting](docs/stories/README.md#ids)). The branch is the full issue id. An issue
-   that still has an old id uses `<issue-id>-<slug>`, or `<issue-id>-ruleset-<slug>` and
-   `<issue-id>-backend-<slug>` for a split issue (rule 2); the issue id always comes first,
-   because the changelog check reads it there. People and agents use the same names; there is no `agent/<name>/` prefix.
-   PR title `<issue-id> <title>`, with `(ruleset)` or `(backend)` for a split. Pick work from
+   ([ids and splitting](docs/stories/README.md#ids)). The branch is the full issue id and
+   nothing else, because the changelog check and the closing workflow read the id from it. A story branch
+   is the story file's name without `.md` (`S01-release-gates`). People and agents use the same names; there is no `agent/<name>/` prefix.
+   PR title `<issue-id> <title>`. Pick work from
    `roadmap-order show`
    ([order](docs/stories/README.md#order)).
 7. **Describe it for both audiences.** Say *what rule or content* changed and why, so
@@ -162,12 +159,31 @@ vectors.
 8. **AI is a tool, and a human reviews.** A person reads every change before it is
    committed ([AI rules](docs/onboarding/ai.md)).
 
-**Branches** (M5-76). Every issue branch starts from `development` and its pull request
-targets `development`. `main` is protected: only a pull request from `development` merges into
-it, when the owner releases. The workflows that commit after a merge (closing the issue,
-regenerating `order.md`) push to `development`, which is why they work without a token.
+**Branches** (OPS_S00_20, replacing `development`). Every story has one branch, named after its
+story file without `.md` (`S01-release-gates`), made from the latest `main` when its first
+issue starts. Every issue branch starts from its story branch, and its pull request targets the
+story branch and is **squash-merged** into it. When the story is done (or the owner wants its
+finished issues out), the story branch's pull request targets `main` and is **squash-merged**
+into it; `main` is protected and takes only story branches. The workflow that closes an issue
+and regenerates `order.md` pushes to the story branch, never to `main`, which is why it works
+without a token. A story branch needs no changelog fragment of its own: it carries its issues'.
 
-Open pull requests are rebased onto `development` after every push to `development`
+For example, create `S06-bound-weapons-summoners` from the latest `main` once. For each
+issue, start from the latest commit on that story branch. Check the PR base before opening it,
+since GitHub defaults to `main`.
+
+| PR head | PR base | Merge method |
+| --- | --- | --- |
+| `BE_S06_08_casting-makes-summon-records` | `S06-bound-weapons-summoners` | Squash and merge |
+| `S06-bound-weapons-summoners` | `main` | Squash and merge |
+
+Wait for the last issue's closing workflow to update the story branch before merging the
+story PR. If the story continues after that squash, recreate its branch from the updated
+`main`. Move any outstanding issue work onto the fresh branch by rebasing only the issue's
+commits. This keeps previously squashed changes out of the next story PR.
+
+Open issue pull requests are rebased onto their story branch after every push to it, and open
+story pull requests onto `main` after every push to `main`
 (`.github/workflows/rebase-open-branches.yml`). Conflicts where both sides only added
 lines to a story file, `docs/decisions.md`, `docs/core/vectors.md`, or `CHANGELOG.md` keep
 both, the branch's lines first. Pull requests do not touch the generated `docs/issues/order.md`;
@@ -250,7 +266,7 @@ The owner releases; a release is its own pull request, for its own issue (M5-62)
 release moves the MINOR (`0.1.0` to `0.2.0`), or the PATCH for a fix
 ([ROADMAP.md](ROADMAP.md#versions-and-releases)).
 
-1. **Branch** from the latest `development` (M5-76: every pull request merges there).
+1. **Branch** the release issue from its story branch, made from the latest `main`.
 2. **Fragments:** `$DT changelog-fragments $S release --section-title "v<version>"` moves them
    into `CHANGELOG.md` ([changes/README.md](changes/README.md#releasing)), then add the release
    issue's own fragment.
@@ -262,14 +278,14 @@ release moves the MINOR (`0.1.0` to `0.2.0`), or the PATCH for a fix
    keys; each needs a **(breaking)** bullet in the new section that names it.
    `python ruleset/scripts/release_check.py v<version> --previous v<last version>` runs the
    same check the workflow runs.
-5. **Merge** the release pull request into `development`, then `development` into `main`.
+5. **Merge** the release pull request into its story branch, then the story branch into `main`.
 6. **Tag** the merge commit on `main`: `git tag v<version> && git push origin v<version>`.
    `release.yml` checks the tag against `VERSION`, the changelog section, and the key diff, and
    creates the GitHub release with that section as its notes; `pages.yml` publishes the app.
 
 ## Submitting
 
-- Work on an issue branch from `development` and open a pull request against `development`.
+- Work on an issue branch from its story branch and open a pull request against the story branch.
 - Make sure `python ruleset/scripts/validate.py` passes and that any new
   cross-references (effects, skills) resolve.
 

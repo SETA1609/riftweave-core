@@ -1,0 +1,600 @@
+{
+ "about": "GD_S06_06: worked cases of the summon record (docs/core/casting.md#the-summon-record). `state` is what the session holds, `event` what happens, `expect` the result; the sheet numbers are inputs, since the rules here are about records, not about a monster's numbers. Recomputed by scripts/test_summon_records.py.",
+ "cases": [
+  {
+   "name": "a summon cast makes one record, with turns from the duration (120 s is 20 rounds)",
+   "state": {
+    "limit": 1,
+    "counters": {},
+    "records": []
+   },
+   "event": {
+    "op": "cast",
+    "succeeded": true,
+    "kind": "summon",
+    "group": "core:summon/elemental",
+    "monster": "core:monster/fire_elemental",
+    "level": 5,
+    "duration": 120,
+    "count": 1,
+    "sheet": {
+     "hp": 30,
+     "initiative": 4
+    }
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 20
+     }
+    ],
+    "dismissed": []
+   }
+  },
+  {
+   "name": "a second summon past the limit of 1 dismisses the oldest, and the counter does not reuse its number",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "cast",
+    "succeeded": true,
+    "kind": "summon",
+    "group": "core:summon/elemental",
+    "monster": "core:monster/fire_elemental",
+    "level": 5,
+    "duration": 120,
+    "count": 1,
+    "sheet": {
+     "hp": 30,
+     "initiative": 4
+    }
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 2
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-2",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 20
+     }
+    ],
+    "dismissed": [
+     {
+      "id": "Mara-elemental-1",
+      "why": "limit"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a failed cast makes none and dismisses none",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "cast",
+    "succeeded": false,
+    "kind": "summon",
+    "group": "core:summon/elemental",
+    "monster": "core:monster/fire_elemental",
+    "level": 5,
+    "duration": 120,
+    "count": 1,
+    "sheet": {
+     "hp": 30,
+     "initiative": 4
+    }
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ],
+    "dismissed": []
+   }
+  },
+  {
+   "name": "a minion cast of 3 makes 3 minion records and dismisses nothing, though the limit is full",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "cast",
+    "succeeded": true,
+    "kind": "minion",
+    "group": "core:summon/undead",
+    "monster": "core:monster/skeleton",
+    "level": 5,
+    "duration": 120,
+    "count": 3,
+    "sheet": {
+     "hp": 6,
+     "initiative": 2
+    }
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1,
+     "Mara-undead": 3
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     },
+     {
+      "id": "Mara-undead-1",
+      "owner": "Mara",
+      "kind": "minion",
+      "group": "core:summon/undead",
+      "monster": "core:monster/skeleton",
+      "level": 5,
+      "hp": 6,
+      "initiative": 2,
+      "turns_left": 20
+     },
+     {
+      "id": "Mara-undead-2",
+      "owner": "Mara",
+      "kind": "minion",
+      "group": "core:summon/undead",
+      "monster": "core:monster/skeleton",
+      "level": 5,
+      "hp": 6,
+      "initiative": 2,
+      "turns_left": 20
+     },
+     {
+      "id": "Mara-undead-3",
+      "owner": "Mara",
+      "kind": "minion",
+      "group": "core:summon/undead",
+      "monster": "core:monster/skeleton",
+      "level": 5,
+      "hp": 6,
+      "initiative": 2,
+      "turns_left": 20
+     }
+    ],
+    "dismissed": []
+   }
+  },
+  {
+   "name": "damage to 0 hp ends a record as dead; damage short of it only lowers hp",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "damage",
+    "target": "Mara-elemental-1",
+    "amount": 10
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 20,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ],
+    "dismissed": []
+   }
+  },
+  {
+   "name": "damage equal to its hp ends it",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "damage",
+    "target": "Mara-elemental-1",
+    "amount": 30
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [],
+    "dismissed": [
+     {
+      "id": "Mara-elemental-1",
+      "why": "dead"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the end of a round takes 1 from turns_left; at 0 it expires",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 1
+     }
+    ]
+   },
+   "event": {
+    "op": "end_round"
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [],
+    "dismissed": [
+     {
+      "id": "Mara-elemental-1",
+      "why": "expired"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the end of a round with turns left only counts down",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "end_round"
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 11
+     }
+    ],
+    "dismissed": []
+   }
+  },
+  {
+   "name": "banish_summoned ends the record it lands on",
+   "state": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     }
+    ]
+   },
+   "event": {
+    "op": "banish",
+    "target": "Mara-elemental-1"
+   },
+   "expect": {
+    "limit": 1,
+    "counters": {
+     "Mara-elemental": 1
+    },
+    "records": [],
+    "dismissed": [
+     {
+      "id": "Mara-elemental-1",
+      "why": "banished"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the owner falling ends all the owner's records together, in id order",
+   "state": {
+    "limit": 2,
+    "counters": {
+     "Mara-elemental": 2,
+     "Mara-undead": 1
+    },
+    "records": [
+     {
+      "id": "Mara-elemental-1",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 12
+     },
+     {
+      "id": "Mara-undead-1",
+      "owner": "Mara",
+      "kind": "minion",
+      "group": "core:summon/undead",
+      "monster": "core:monster/skeleton",
+      "level": 5,
+      "hp": 6,
+      "initiative": 2,
+      "turns_left": 9
+     },
+     {
+      "id": "Mara-elemental-2",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 20
+     }
+    ]
+   },
+   "event": {
+    "op": "owner_down",
+    "owner": "Mara"
+   },
+   "expect": {
+    "limit": 2,
+    "counters": {
+     "Mara-elemental": 2,
+     "Mara-undead": 1
+    },
+    "records": [],
+    "dismissed": [
+     {
+      "id": "Mara-elemental-1",
+      "why": "owner_down"
+     },
+     {
+      "id": "Mara-elemental-2",
+      "why": "owner_down"
+     },
+     {
+      "id": "Mara-undead-1",
+      "why": "owner_down"
+     }
+    ]
+   }
+  },
+  {
+   "name": "initiative: the owner acts before a record it ties with, then records by owner and counter",
+   "state": {
+    "limit": 3,
+    "counters": {
+     "Mara-elemental": 10
+    },
+    "fighters": [
+     {
+      "id": "Mara",
+      "initiative": 4
+     },
+     {
+      "id": "Oren",
+      "initiative": 4
+     }
+    ],
+    "records": [
+     {
+      "id": "Mara-elemental-10",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 5
+     },
+     {
+      "id": "Mara-elemental-2",
+      "owner": "Mara",
+      "kind": "summon",
+      "group": "core:summon/elemental",
+      "monster": "core:monster/fire_elemental",
+      "level": 5,
+      "hp": 30,
+      "initiative": 4,
+      "turns_left": 5
+     },
+     {
+      "id": "Mara-undead-1",
+      "owner": "Mara",
+      "kind": "minion",
+      "group": "core:summon/undead",
+      "monster": "core:monster/skeleton",
+      "level": 5,
+      "hp": 6,
+      "initiative": 5,
+      "turns_left": 5
+     }
+    ]
+   },
+   "event": {
+    "op": "order"
+   },
+   "expect": {
+    "order": [
+     "Mara-undead-1",
+     "Mara",
+     "Mara-elemental-2",
+     "Mara-elemental-10",
+     "Oren"
+    ]
+   }
+  }
+ ]
+}

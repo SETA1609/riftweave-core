@@ -6679,6 +6679,7 @@
       "label": "Phylactery",
       "description": "Your soul is bound to a vessel, a phylactery kept hidden. When your body is destroyed, you return after a time, unless the vessel is destroyed first.",
       "type": "perk",
+      "template_only": true,
       "category": "magic",
       "prerequisite": {
         "abilities": {},
@@ -6700,6 +6701,7 @@
       "label": "Vampiric Bite",
       "description": "Your bite drains blood: each bite that lands drains hit points from the target and heals you by the same amount. Engine not yet built; the drain is a pending modifier.",
       "type": "perk",
+      "template_only": true,
       "category": "combat",
       "prerequisite": {
         "abilities": {},
@@ -6721,6 +6723,7 @@
       "label": "Fed Regeneration",
       "description": "You regenerate hit points each turn while fed, that is after a recent meal of blood from a living foe, and not otherwise. Engine not yet built; the regeneration is a pending modifier.",
       "type": "perk",
+      "template_only": true,
       "category": "combat",
       "prerequisite": {
         "abilities": {},
@@ -6742,6 +6745,7 @@
       "label": "Night Sight",
       "description": "You can see in dim light as if it were bright light, and in darkness as if it were dim light, out to 12 units.",
       "type": "perk",
+      "template_only": true,
       "category": "combat",
       "prerequisite": {
         "abilities": {},

@@ -1,5 +1,4 @@
 #### FE_S22_05_app-shell-navigation A side navigation on desktop and a tab bar on mobile
-- Status: todo
 - Priority: medium
 - Needs: FE_S22_02_design-tokens-and-fonts, FE_S08_17_pinned-navbar, FE_S08_23_navbar-clean-menu-panel
 - Modified: 2026-12-04

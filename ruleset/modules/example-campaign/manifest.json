@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/module.manifest.schema.json",
+  "id": "example_campaign",
+  "version": "0.1.0",
+  "description": "Example campaign: a lantern-keepers' village, a flooded mine, and a branch on whether the party keeps its light. A campaign is a module (docs/modules/campaigns.md).",
+  "author": "Riftweave Core Team",
+  "requires": [],
+  "extends": {
+    "collections": [
+      "campaigns"
+    ]
+  },
+  "data": [
+    "data/campaign.json"
+  ],
+  "schemas": []
+}

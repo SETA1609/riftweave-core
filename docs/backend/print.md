@@ -79,7 +79,7 @@ sample sheet rendered in Chromium puts nine cards on one A4 page with none overf
 
 ## Custom monsters and NPCs
 
-**A GM's monster** (BE_S09_07) is a row as `monsters/core.json` writes one: flat, or a `base` (a
+**A GM's monster** (BE_S09_07) is a row as the files of `monsters/` write one: flat, or a `base` (a
 creature type or a core monster) with `templates` and `overrides`. It is composed and checked
 before anything is printed, listed, or saved, and a row with problems is refused with all of
 them:

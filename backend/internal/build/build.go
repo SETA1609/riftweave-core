@@ -100,6 +100,7 @@ type Plan struct {
 	CreationPerks      []string          `json:"creation_perks"`
 	Weapon             *Weapon           `json:"weapon,omitempty"`
 	Background         string            `json:"background,omitempty"`
+	Race               string            `json:"race,omitempty"` // the race the build was made for (GD_S04_05), a core:race ref
 	SuggestedTagSkills []string          `json:"suggested_tag_skills"`
 	SkillPriorities    []Priority        `json:"skill_priorities"`
 	Spells             []string          `json:"spells,omitempty"`

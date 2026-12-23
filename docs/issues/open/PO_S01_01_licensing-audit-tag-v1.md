@@ -1,5 +1,4 @@
 #### PO_S01_01_licensing-audit-tag-v1 Licensing and attribution audit, tag v1.0.0
-- Status: todo
 - Priority: high
 - Needs: M2-01, M2-02, M2-03, M2-04, M2-05, M3-02, M3-03, M3-04, M4-03, M4-04, M4-05, M5-01, M5-05, M5-06, M5-07, M5-08, GD_S01_03_perk-throughput-veto, M5-20
 - Was: M5-09, RW-30

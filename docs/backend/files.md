@@ -20,7 +20,7 @@ Anything a person makes in one app can be exported as a file and imported into t
 | `character` | a stored actor (`common.json#/definitions/stored_actor`), with its sync fields in `character` | character creation; the [character list](#the-character-list) |
 | `session` | a session (`common.json#/definitions/session`), the save of APP-16 | a saved game |
 | `spell` | a spell row as `spells/core.json` holds it, which the `author` command accepts (APP-10) | spell creation (APP-22) |
-| `monster` | a monster row as `monsters/core.json` holds it, which `print` composes and checks ([print.md](print.md#custom-monsters-and-npcs), BE_S09_07) | a GM, by hand until the editor (BE_S20_03) |
+| `monster` | a monster row as the files of `monsters/` hold it, which `print` composes and checks ([print.md](print.md#custom-monsters-and-npcs), BE_S09_07) | a GM, by hand until the editor (BE_S20_03) |
 | `build` | a build row as `builds/core.json` holds it (`build.schema.json#/definitions/build`), which `build list` checks and `build apply` makes a character from with `custom` ([builds.md](builds.md), BE_S07_05) | a GM or a player, by hand until the build page (FE_S07_06) |
 
 The **settings** file keeps its own format, which already names its kind (`"riftweave":
@@ -179,7 +179,10 @@ notes, so a file passes from a player's browser to a GM's CLI and back: the expo
 character is its file byte for byte (`character-synced.riftweave.json` round-trips), named as the
 CLI names it (`mira-vell-5f0c7a52.riftweave.json`). The data is checked by the core
 (`stored_actor`) and a module this browser does not load stops the import, as on the Import page.
-[V 2026-11-21, `characters.spec.ts`]
+Before either, the `character` block and the `modules` entries are checked in the CLI's own words
+(`CheckCharacter`: a lowercase UUID id, a name, a whole revision of at least 1, `changed_by`, an RFC
+3339 `changed_at`, and a portrait's type, base64, and 256 KiB), so a bad file is refused with the
+field named and nothing is written (FE_S07_10). [V 2026-11-21, `characters.spec.ts`]
 
 The list is read from summaries, not actors (FE_S27_04, [characters.md](../../frontend/src/app/characters.md)):
 database `riftweave-characters` version 2 adds `character_summaries` (id, name, lowercased name,
@@ -236,7 +239,7 @@ reason. Over MCP the same are `profile_get`, `profile_select`, and `profile_clea
 ## The monster list
 
 A GM's own monsters (BE_S20_03), one written row per key, in `monsters/` beside the settings
-file. A row is a monster as `monsters/core.json` writes one: a `key`, a `base` (a creature type or
+file. A row is a monster as the files of `monsters/` write one: a `key`, a `base` (a creature type or
 a core monster), and `overrides` ([actor-sheet.md](../core/actor-sheet.md#a-custom-monster)).
 
 - **Checked before it is kept:** the core composes the row through its base and templates and

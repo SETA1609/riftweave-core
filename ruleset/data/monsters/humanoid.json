@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "bandit",
+      "base": "core:creature_type/humanoid",
+      "overrides": {
+        "label": "Bandit",
+        "description": "A desperate outlaw who preys on travellers. Uses dirty tricks like leg sweeps to knock foes off balance.",
+        "level": 1,
+        "attributes": { "end": 5, "agi": 4 },
+        "effects": [
+          { "effect": "core:effect/damage_force", "magnitude": 6, "target": "touch" },
+          { "effect": "core:effect/knockdown", "magnitude": 1, "duration": 2, "target": "touch" }
+        ],
+        "tags": ["humanoid", "bandit"],
+        "attacks": [{ "key": "short_sword", "weapon": "core:weapon/shortsword" }]
+      }
+    },
+    {
+      "key": "giant",
+      "base": "core:creature_type/humanoid",
+      "overrides": {
+        "label": "Giant",
+        "description": "A towering brute of the high moors who uproots trees for clubs and boulders to throw.",
+        "phase": "earth",
+        "size": "huge",
+        "level": 13,
+        "loot": [{ "table": "hoard_major", "size": "oversized" }],
+        "tags": ["giant"],
+        "resist": { "bludgeoning": 5 },
+        "attacks": [{ "key": "tree_club", "label": "Tree Club", "weapon": "core:weapon/warhammer" }]
+      }
+    },
+    {
+      "key": "bandit_captain",
+      "base": "core:monster/bandit",
+      "overrides": {
+        "perks": [
+          { "perk": "core:feature/armored_evasion" },
+          { "perk": "core:feature/ever_watchful" }
+        ],
+        "level": 8,
+        "loot": [{ "table": "hoard_major" }, { "table": "bandit_purse" }],
+        "label": "Bandit Captain",
+        "description": "The one the others fear: quick with a blade and quicker with a threat.",
+        "phase": "metal",
+        "attributes": { "str": 6, "end": 6, "per": 6, "wil": 6 },
+        "role": "boss",
+        "attacks": [{ "key": "rapier", "weapon": "core:weapon/rapier", "ability": "agi" }]
+      }
+    },
+    {
+      "key": "storm_giant_youth",
+      "base": "core:monster/giant",
+      "templates": ["storm"],
+      "overrides": {
+        "level": 15,
+        "loot": [{ "table": "hoard_major" }],
+        "label": "Storm Giant Youth",
+        "description": "A giant still learning to call the storm, and already dangerous with it.",
+        "size": "large",
+        "attributes": { "str": 10, "agi": 8, "per": 8, "wil": 8 },
+        "attacks": [
+          {
+            "key": "lightning_strike",
+            "label": "Lightning Strike",
+            "weapon": "core:weapon/warhammer",
+            "phase": "metal"
+          }
+        ],
+        "resist": { "$replace": { "shock": 20, "thunder": 20 } }
+      }
+    },
+    {
+      "key": "frost_giant",
+      "base": "core:monster/giant",
+      "templates": ["frost"],
+      "overrides": {
+        "level": 19,
+        "loot": [
+          { "table": "hoard_major", "size": "oversized", "material": "core:material/steel" },
+          { "table": "hoard_minor" }
+        ],
+        "description": "A giant of the glaciers who wears the ice as armor.",
+        "role": "boss",
+        "attacks": [
+          { "key": "maul", "label": "Maul", "weapon": "core:weapon/warhammer", "phase": "water" }
+        ],
+        "resist": { "$replace": { "frost": 30 } }
+      }
+    },
+    {
+      "key": "goblin_skirmisher",
+      "base": "core:creature_type/humanoid",
+      "overrides": {
+        "label": "Goblin Skirmisher",
+        "description": "A quick, cowardly raider that jabs from behind its friends.",
+        "size": "small",
+        "level": 2,
+        "attributes": { "agi": 6 },
+        "loot": [{ "table": "bandit_purse", "size": "undersized" }],
+        "attacks": [{ "key": "spear", "weapon": "core:weapon/spear", "ability": "agi" }],
+        "tags": ["humanoid", "goblin"]
+      }
+    },
+    {
+      "key": "orc_raider",
+      "base": "core:creature_type/humanoid",
+      "overrides": {
+        "label": "Orc Raider",
+        "description": "A scarred warrior who fights for plunder and the joy of it.",
+        "phase": "fire",
+        "level": 6,
+        "attributes": { "end": 7, "str": 8 },
+        "loot": [{ "table": "hoard_minor", "rolls": 2 }],
+        "attacks": [
+          { "key": "great_axe", "label": "Great Axe", "weapon": "core:weapon/battleaxe" }
+        ],
+        "tags": ["humanoid", "orc"]
+      }
+    },
+    {
+      "key": "troll",
+      "base": "core:creature_type/humanoid",
+      "overrides": {
+        "attributes": { "end": 4 },
+        "perks": [{ "perk": "core:feature/hardened_hide", "rank": 2 }],
+        "maneuvers": ["core:maneuver/heavy_swing"],
+        "label": "Troll",
+        "description": "A towering brute whose wounds close almost as fast as they open.",
+        "size": "large",
+        "level": 13,
+        "loot": [{ "table": "hoard_major" }, { "table": "hoard_minor" }],
+        "role": "boss",
+        "attacks": [
+          {
+            "key": "claws",
+            "label": "Claws",
+            "weapon": "core:natural_weapon/claw",
+            "phase": "wood"
+          }
+        ],
+        "resist": { "acid": 5 },
+        "tags": ["giant"]
+      }
+    }
+  ]
+}

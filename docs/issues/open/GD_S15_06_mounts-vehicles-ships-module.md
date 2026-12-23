@@ -1,5 +1,4 @@
 #### GD_S15_06_mounts-vehicles-ships-module Mounts, vehicles, and ship combat module
-- Status: todo
 - Priority: low
 - Needs: M1-02, PO_S01_01_licensing-audit-tag-v1
 - Was: POST-07, RW-37

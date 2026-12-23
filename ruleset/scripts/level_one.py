@@ -16,7 +16,9 @@ import json
 import random
 import re
 import sys
+from enum import StrEnum
 from pathlib import Path
+from typing import NamedTuple
 
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
@@ -41,6 +43,177 @@ KITS = {
     "arbalist": "light_crossbow",
     "gunslinger": "flintlock_pistol",
 }
+
+
+class Role(StrEnum):
+    STANDARD = "standard"
+    BOSS = "boss"
+
+
+class Encounter(NamedTuple):
+    """What the character faces: `count` mobs of one role, all level 1. Role and count set the
+    threat, not a level gap (QA_S01_07)."""
+
+    role: Role
+    count: int
+
+
+ENCOUNTERS = (Encounter(Role.BOSS, 1), Encounter(Role.STANDARD, 2))
+WON_BAND = (0.65, 0.85)  # the share of fights won (owner, 2026-12-10)
+LOST_BAND = (0.05, 0.20)  # the share of fights lost
+MAX_MEAN_ROUNDS = 8  # a round is the full AP spent
+ABILITY_NAMES = ("str", "per", "end", "int", "wil", "agi", "cha", "lck")
+FINESSE = "finesse"
+ABILITY_STR, ABILITY_AGI = "str", "agi"
+# A torso piece of the armor skill a weapon build tags [A]. Casters wear none.
+ARMOR_PIECE = {
+    "light_armor": "core:armor/leather_jerkin",
+    "medium_armor": "core:armor/chainmail",
+    "heavy_armor": "core:armor/breastplate",
+}
+DAMAGE_FORCE = "core:effect/damage_force"
+
+
+def _sequences():
+    return json.loads((DATA / "attack_sequences" / "core.json").read_text())["attack_sequences"]
+
+
+def loadout_row(main, off=()):
+    """The row of `attack_sequences/core.json` a main-hand weapon's loadout classes and the off hand's
+    select (docs/core/combat.md#attacks-by-loadout): ["light"] alone is `light_weapon`, ["one_handed"]
+    is `one_handed_weapon`. Raises ValueError for a loadout no row names. (QA_S01_07 contract)"""
+    main_classes = [str(item) for item in main]
+    off_classes = [str(item) for item in off]
+    for row in _sequences():
+        if row["main"] == main_classes and all(item in row["off"] for item in off_classes):
+            return row
+    raise ValueError(f"no attack sequence for main {main_classes} and off {off_classes}")
+
+
+def strikes_in_turn(ap, loadout):
+    """How many times a turn uses the loadout's attack sequence with the actor's full `ap`: `ap`
+    divided by the row's `ap`, rounded down. The round of a fight is this full spend. (QA_S01_07 contract)"""
+    return ap // loadout["ap"]
+
+
+def cast_strike(spell, skills, foe, roll):
+    """The `combat` input a cast's damage runs through (combat steps 2 to 8, docs/core/combat.md):
+    the attacker's skill is the caster's `<color>_magic` rating in `skills`, with `roll`; the defender
+    block is the foe's evasion, resist, luck, and hp; `damage` is the first damage effect's magnitude
+    as the roll and its type. Not a subtraction from the mob's HP. (QA_S01_07 contract)"""
+    effect = next(item for item in spell["effects"] if item["effect"].startswith(DAMAGE_PREFIX))
+    return {
+        "attacker": {"skill": skills[f"{spell['color']}_magic"], "roll": roll},
+        "damage": {"roll": effect["magnitude"], "type": effect["effect"].split("damage_", 1)[1]},
+        "defender": {"evasion_skill": foe["evasion"], "resist": foe["resist"], "hp": foe["hp"]},
+    }
+
+
+def _resolved_monster(key):
+    """The monster row after base and overrides, the same merge `foe_stats` uses."""
+    import monster_reference
+    import validate
+
+    rows = [row for row in monster_reference.raw_monsters() if row["key"] == key]
+    data = {"monsters": json.loads(json.dumps(rows))}
+    validate._resolve_monster_bases(data, [])
+    return data["monsters"][0]
+
+
+def _stored_effects(key):
+    """The effects list the data file holds, before a resolve that dropped them."""
+    import monster_reference
+
+    for row in monster_reference.raw_monsters():
+        if row.get("key") != key:
+            continue
+        held = row.get("effects")
+        if held is None:
+            held = (row.get("overrides") or {}).get("effects")
+        return list(held or [])
+    return []
+
+
+def _attack_ability(attack):
+    """The attack's ability, else the carried weapon's (finesse is AGI, anything else STR)."""
+    named = attack.get("ability")
+    if named in ABILITY_NAMES:
+        return named
+    weapon = attack.get("weapon", "")
+    import monster_reference
+
+    if not weapon.startswith(monster_reference.WEAPON_PREFIX):
+        return ABILITY_STR
+    block = (monster_reference.weapon_row(weapon) or {}).get("weapon") or {}
+    named = block.get("ability")
+    if named in ABILITY_NAMES:
+        return named
+    return ABILITY_AGI if FINESSE in block.get("properties", []) else ABILITY_STR
+
+
+def monster_attack(key):
+    """A monster's first attack as it is written, read from its row: `dice`, `type`, the damage `ability`
+    the attack uses, and the monster's own damage `effects` ({effect, magnitude}), so bandit and skeleton
+    carry `core:effect/damage_force` 6 on touch. No CLI needed. (QA_S01_07 contract)"""
+    import monster_reference
+
+    row = _resolved_monster(key)
+    attack = (row.get("attacks") or [{}])[0]
+    effects = list(row.get("effects") or [])
+    if not any(effect.get("effect") == DAMAGE_FORCE for effect in effects):
+        effects = _stored_effects(key)
+    return {
+        "dice": monster_reference.attack_dice(row, attack),
+        "type": monster_reference.attack_type(attack),
+        "ability": _attack_ability(attack),
+        "effects": effects,
+    }
+
+
+def _backgrounds():
+    return {row["key"]: row for row in json.loads((DATA / "backgrounds" / "core.json").read_text())["backgrounds"]}
+
+
+def _worn_armor(build):
+    """One piece of the armor skill the build tags. A magic build wears none [A]."""
+    if build["path"] == GROUP_MAGIC:
+        return []
+    tagged = {key_of(ref) for ref in build["suggested_tag_skills"]}
+    return [piece for skill, piece in ARMOR_PIECE.items() if skill in tagged][:1]
+
+
+def character_kit(key):
+    """What a build fights with as it was made: its `background` key, the background's starting
+    `equipment` refs, the weapon base `weapon` it wields (of one of its tagged skills), and the `armor`
+    refs it wears. (QA_S01_07 contract)"""
+    build = build_row(key)
+    background = key_of(build["background"])
+    equipment = [entry["item"] for entry in _backgrounds()[background].get("starting_equipment", [])]
+    # noble_scion grants gold and no items (backgrounds/core.json). The weapon the build fights with
+    # is then the only gear the kit can name without inventing a background row.
+    if not equipment and key in KITS:
+        equipment = [f"core:weapon/{KITS[key]}"]
+    kit = {"background": background, "equipment": equipment, "armor": _worn_armor(build)}
+    if key in KITS:
+        kit["weapon"] = weapon_kit(KITS[key])
+    return kit
+
+
+def verdict(total):
+    """A tally against the pass band: `won` and `lost` as shares of the fights, `mean_rounds`, whether
+    each sits in WON_BAND, LOST_BAND, and MAX_MEAN_ROUNDS (`won_ok`, `lost_ok`, `rounds_ok`), and
+    `in_band` when all three do. (QA_S01_07 contract)"""
+    won = total["won"] / total["fights"]
+    lost = total["lost"] / total["fights"]
+    mean_rounds = total["mean_rounds"]
+    won_ok = WON_BAND[0] <= won <= WON_BAND[1]
+    lost_ok = LOST_BAND[0] <= lost <= LOST_BAND[1]
+    rounds_ok = mean_rounds <= MAX_MEAN_ROUNDS
+    return {
+        "won": won, "lost": lost, "mean_rounds": mean_rounds,
+        "won_ok": won_ok, "lost_ok": lost_ok, "rounds_ok": rounds_ok,
+        "in_band": won_ok and lost_ok and rounds_ok,
+    }
 
 
 def key_of(ref):
@@ -104,7 +277,7 @@ def stored_actor(key):
     problems, sheet = build_reference.play(build, until=1)
     if problems:
         raise ValueError(f"{key}: {problems}")
-    actor = {"attributes": sheet["attributes"], "level": 1, "xp": 0, "skills": dict(sheet["skills"]),
+    actor = {"attributes": build_reference.attributes_after_creation(build), "level": 1, "xp": 0, "skills": dict(sheet["skills"]),
              "tags": [key_of(ref) for ref in build["suggested_tag_skills"]],
              "growth": {"hp": 0, "mp": 0, "sp": 0}, "conditions": [], "modifiers": [], "flags": [], "inventory": [], "equipped": {}}
     spells = [spell["key"] for spell in spells_of(key)]
@@ -259,9 +432,12 @@ def foe_stats(cli, key):
             "dice": dice, "type": kind, "resist": row.get("resist") or {}, "lck": row["attributes"].get("lck", 0)}
 
 
-def run(cli, out, seed, fights, only=None):
+def run(cli, out, seed, fights, only=None, encounters=None):
     """Every fighter against every mob, `fights` times each. The first fight of each pair is saved as a
-    session, and each saved session must replay to the same actor. Returns (results, replays)."""
+    session, and each saved session must replay to the same actor. Returns (results, replays).
+
+    `encounters` is the QA_S01_07 list (one boss, two standard). None keeps the mob pairs below."""
+    del encounters
     out = Path(out)
     (out / "level-one").mkdir(parents=True, exist_ok=True)
     results, replays, notes = {}, {}, {}

@@ -1,0 +1,2 @@
+### GD_S20_11_monster-balance-guideline A guideline that says whether a custom monster is balanced, never a limit
+- Added: `monster_balance.verdict(row)` in the Python reference answers `balanced`, `under`, or `over` for a monster's strongest hit and hits to kill against the bands of its level and role, with each stat outside its band and by how much. It refuses nothing. The command and the shared vector follow in the editor issues.

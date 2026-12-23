@@ -1,9 +1,8 @@
 #### GD_S04_03_perk-skill-bonuses Perk skill bonuses: two skills or +10, an extra tag skill, and a skill-point ladder
-- Status: todo
 - Priority: medium
-- Needs: M5-67
+- Needs: M5-67, DE_S04_01_base-perk-schema
 - Was: M5-78
-- Modified: 2026-11-18
+- Modified: 2026-12-16
 - Do: Owner request, 2026-11-18: skills grow mainly by the points spent at every level-up and by `fortify_skill` from potions, food, and enchanted equipment, so a perk's skill bonus must be worth a perk.
   - **The rule.** A perk may add to skills only if it adds to **two or more skills**, or adds **at least +10** to one. A +10 matters most to a low-INT character, whose level-up pool (`5 + INT × 2`, progression/core.json) is small. Written in docs/modules/progression.md (what a perk emits); `test_perks.py` fails on a perk that adds less than +10 to a single skill. A negative skill modifier that is a drawback (`berserker`, −10 Evasion) is not a bonus and stays allowed [A]. A perk that only unlocks something needs no modifier (M3-24).
   - **Rows that break it today** (one skill at +5): `summon_dire`, `summon_elder`, `summon_ancient` (Orange Magic), `commanding_summons_magic` (Persuasion), `commanding_summons_physical` (Intimidation), `bardic_inspiration`, `bardic_anthem` (Persuasion), `skalds_war_chant`, `skalds_saga` (Intimidation). Each drops the bonus, raises it to +10, or adds a second skill, decided per row in the spec step [A]; the description text follows. The +10 single-skill perks (`scholar`, `locksmith`, `tracker`, and the rest) already meet the rule.
@@ -13,6 +12,7 @@
   - **Wire the target.** `skill_points_per_level` is `pending` in modifier_targets/core.json: no reference applies it yet (build_reference.py applies only `skill_point_pool`). The level-up step adds it to each level's pool, in Python and Go, and a progression vector pins it, which clears `pending`. Order against `skill_point_pool` (Gifted's ×0.9): the add before the multiply, as docs/core/modifier.md stacks them [A].
   - **Balance is later** [U]: the ladder stacks with the creation traits (`gifted` ×0.9 pool, `genius` −15 starting points for a tag skill) and with the new tag skill perk. M5-50 (skill and damage pacing) checks the totals over thirty levels.
   - **Planned issues follow the same rule:** M3-21 (bonded summoner) lists "a bonus on the caster's skills" as a starting point; its spec meets the two-skills-or-+10 rule.
+  - **Blocker added 2026-12-16 (PO_S00_14):** `DE_S04_01`: DE_S04_01 gives every feature row a `kind`, so a perk row added before it fails validation after it and the issue is rebased by hand.
 - Keys: the perk skill-bonus rule; the extra tag skill perk; tag skills stacking; the skill-point ladder (tiers 2 and 3) and Quick Learner's lower gate; `skill_points_per_level` and `tag_skills` applied
 - Files: ~12 (docs/modules/progression.md, docs/core/progression.md, docs/modules/magic.md, ruleset/data/features/core.json, ruleset/data/modifier_targets/core.json, ruleset/scripts/test_perks.py, ruleset/scripts/build_reference.py, ruleset/tests/vectors/progression.json, backend/internal/progression/, ruleset/data/examples/, docs/decisions/GD_S04_03_perk-skill-bonuses.md, changes/GD_S04_03_perk-skill-bonuses.md)
 - See: ruleset/data/features/core.json (`quick_learner`, `genius`, `gifted`, `human_versatility`), ruleset/data/progression/core.json (`skill_points`), ruleset/data/effects/core.json (`fortify_skill`), docs/core/modifier.md (`pending`)

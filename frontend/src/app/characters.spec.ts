@@ -21,10 +21,23 @@ import {
   type CharacterStore,
   type SavedCharacter,
 } from './characters';
+import { CHARACTER_PROBLEM, MAX_PORTRAIT_BYTES, MODULE_PROBLEM } from './character-block';
 import { StorageStatus } from './storage';
 import { encodeFile, type RiftweaveFile } from './files';
 
 const text = (value: unknown): string => encodeFile(value as RiftweaveFile);
+/** Standard base64 of `bytes` zero-bytes, padding included, so the decoded length is `bytes`. */
+const base64 = (bytes: number): string => {
+  const head = 'A'.repeat(Math.floor(bytes / 3) * 4);
+  switch (bytes % 3) {
+    case 0:
+      return head;
+    case 1:
+      return `${head}AA==`;
+    default:
+      return `${head}AAA=`;
+  }
+};
 /** The synced fixture with its sync fields changed. */
 function edited(change: Record<string, unknown>, data?: Record<string, unknown>): string {
   const file = structuredClone(synced) as Record<string, unknown> & { character: Record<string, unknown>; data: Record<string, unknown> };
@@ -156,6 +169,60 @@ function withDatabase(factory: IDBFactory, version: number, upgrade: (database: 
     };
   });
 }
+
+describe('a character file with a bad sync block (FE_S07_10)', () => {
+  let characters: Characters;
+  let checked: number;
+
+  beforeEach(() => {
+    checked = 0;
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CHARACTER_STORE, useValue: memoryCharacterStore() },
+        { provide: API, useValue: { checkActor: async () => { checked++; return {}; } } },
+      ],
+    });
+    characters = TestBed.inject(Characters);
+  });
+
+  const without = (field: string): string => {
+    const file = structuredClone(synced) as { character: Record<string, unknown> };
+    delete file.character[field];
+    return text(file);
+  };
+  const withModules = (modules: unknown): string => text({ ...structuredClone(synced), modules });
+
+  it.each([
+    ['no id', without('id'), CHARACTER_PROBLEM + 'id "" is not a lowercase UUID'],
+    ['a text revision', edited({ revision: 'three' }), CHARACTER_PROBLEM + 'revision "three" is not a whole number'],
+    ['a name that is a number', edited({ name: 7 }), CHARACTER_PROBLEM + 'name 7 is not a string'],
+    ['an oversized portrait', edited({ portrait: { media_type: 'image/webp', data: base64(MAX_PORTRAIT_BYTES + 3) } }),
+      CHARACTER_PROBLEM + `portrait.data is ${MAX_PORTRAIT_BYTES + 3} bytes, over the ${MAX_PORTRAIT_BYTES} a portrait may be`],
+    ['a module with no version', withModules([{ id: 'wuxing' }]), MODULE_PROBLEM + 'modules[0].version undefined is not a string'],
+  ])('refuses %s with the field named, before the core or the store is touched', async (_, file, message) => {
+    await characters.load();
+    await expect(characters.import(file)).rejects.toThrow(message);
+    expect(checked).toBe(0);
+    expect(characters.list()).toEqual([]);
+  });
+
+  it('leaves what is saved as it was', async () => {
+    await characters.import(text(synced));
+    await expect(characters.import(edited({ revision: 'four' }))).rejects.toThrow('revision "four" is not a whole number');
+    expect(characters.list().map((entry) => entry.character.revision)).toEqual([3]);
+    expect((await characters.export(synced.character.id)).text).toBe(text(synced));
+  });
+
+  it('still adds a good file after a refused one', async () => {
+    await expect(characters.import(without('id'))).rejects.toThrow();
+    expect((await characters.import(text(synced))).outcome).toBe('added');
+  });
+
+  it('still adds a file with no character block as a new character', async () => {
+    const report = await characters.import(text(plain));
+    expect(report.outcome).toBe('added');
+  });
+});
 
 describe('the summary store (FE_S27_04)', () => {
   let factory: IDBFactory;

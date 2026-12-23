@@ -1,6 +1,6 @@
 # MCP server
 
-Modified: 2026-12-10
+Modified: 2026-12-16
 
 `riftweave mcp` is a third front end in the same binary (APP-09): a [Model Context
 Protocol](https://modelcontextprotocol.io) server on stdio, for an agent in an MCP client. Like
@@ -21,12 +21,20 @@ line. Nothing else is written to stdout; a log line goes to stderr. [V 2026-11-1
 | `initialize` | the protocol version (the client's, when the server speaks it, else the newest it speaks), `capabilities.tools`, and `serverInfo` |
 | `notifications/initialized` | none (a notification) |
 | `ping` | `{}` |
-| `tools/list` | every tool, below |
-| `tools/call` | the tool's result as one `text` content block holding the JSON, and the same JSON as `structuredContent`; a rule error is a result with `isError: true` and the `{"error": ...}` JSON |
+| `tools/list` | two tools, `search` and `execute`, with or without `--dev` ([Two tools](#two-tools)) |
+| `tools/call` | `search` or `execute` only; the tool's result as one `text` content block holding the JSON, and the same JSON as `structuredContent`; a rule error is a result with `isError: true` and the `{"error": ...}` JSON |
 
 An unknown method is JSON-RPC error `-32601`, a line that is not JSON `-32700`, and arguments that
 are not a JSON object `-32602`. Bad input to a command (an unknown field, a wrong type) is a tool
 result with `isError: true`, as a rule error is, so the agent reads why. [A]
+
+## Two tools
+
+An agent that connects sees **two tools** (BE_S32_10, story S32): `search` finds a function, `execute` runs a [plan](plan.md) of calls to functions. Every other tool below is a **function** behind them: it keeps its name, input, and result, and is found by `search` and called as a plan step, so `{"steps":[{"id":"s","call":"session_step","input":{"step":{...}}}]}` does what `tools/call session_step` did. Each listed description is under 1 KB and teaches the loop: `search`'s says to match a function, read its schema, then call it through `execute`; `execute`'s says what a plan is, how `$ref` passes a result on, and gives a three-step example.
+
+`tools/call` on any other name is JSON-RPC error `-32602`, `unknown tool "x": use `search` to find it, then `execute``. **This breaks a client that calls a tool by name.** [A] The held session, arena, profile, and monster functions run in one plan in plan order (they mutate, so the plan never runs two beside each other); a plan cannot call `execute`. A refused plan is an error result with the plan package's words, and a step a function refuses is `failed` with its words.
+
+The sections below describe the functions, which `search` still lists under their old names.
 
 ## Tools
 
@@ -100,19 +108,27 @@ tool. [V 2026-11-12, `go test ./mcp`]
 
 Over MCP it searches every tool the server serves, so the session, arena, profile, monster, and dev functions are found too, and a function the server cannot run (no profile store, no `--dev`) is not. Through the CLI or HTTP it searches the contract's commands. The registry (`backend/internal/registry`) builds the contract's entries and holds the standalone-schema code the MCP server used to own. `tools/list` still lists every tool until `BE_S32_10` shows two.
 
+## A bad call never ends the server
+
+A panic in a tool or in a plan step (a plan runs its steps in goroutines) comes back as an error result with the panic's words (`<name> failed: ...`), and the server answers the next call. `arena_start` refuses a null combatant with words naming its index. [V 2026-12-16, `go test ./mcp -race`]
+
 ## Checks
 
-`go test ./mcp` runs every vector in `ruleset/tests/vectors/` through `tools/call` and compares the
-JSON with `core.Run`; it checks that every contract command is a tool with a standalone input
+`go test ./mcp` runs every vector in `ruleset/tests/vectors/` through `execute` (a one-step plan) and compares the
+JSON with `core.Run` (a refusal comes back as a failed step with its words); it checks that `tools/list` is exactly `search` and `execute` under 1 KB each, that an old tool name gets the pointer, and that every contract command is a function with a standalone input
 schema, that a session persists across calls and saves to the JSON the `session` command builds
 from the same steps, and that the dev tools are absent without `--dev` and present with it.
 
 ## Page tools (WebMCP)
 
-The web app will offer the same commands to an agent in the browser through WebMCP
-(story S32): `document.modelContext`, registered through Angular's experimental WebMCP
-providers, one tool per contract command with its `input_schema` and `result_schema`. Read-only
-commands run at once; a session step that changes a saved game waits for the person to confirm
-it in the page. The choices and their sources are in
-[FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the background in
-[theory/webmcp.md](../theory/webmcp.md); nothing is built yet.
+The web app offers an agent in the browser the same two tools, `search` and `execute`, through WebMCP
+(story S32): `document.modelContext`, registered through Angular's experimental WebMCP providers.
+The definitions are one value for both: `registry.Listed` builds them from the contract (name,
+description, `inputSchema`, and `annotations`: `search` is read-only, `execute` is consequential,
+since a plan may change a saved game), the stdio server lists exactly them, and the HTTP API serves
+them at `GET /v1/tools` as `{ "tools": [...] }`. A tool's `outputSchema` is left out: each listed entry
+stays under 1 KB. The page asks the person to confirm a consequential call. `search` answers the same
+over HTTP and stdio for the contract's functions (stdio also finds the adapter's). The choices and
+their sources are in [FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the background in
+[theory/webmcp.md](../theory/webmcp.md). The page's side is FE_S32_05; the WebAssembly build does
+not serve the list yet.

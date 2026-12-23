@@ -40,14 +40,18 @@ const fs = (await import(/* @vite-ignore */ NODE_FS)) as FileSystem;
 const SRC = `${(globalThis as unknown as { process: { cwd(): string } }).process.cwd()}/src`;
 const APP = `${SRC}/app`;
 const LOCALES = `${SRC}/locales`;
+/** The shared areas, which the Go core reads too (BE_S11_05). */
+const SHARED_LOCALES = `${SRC}/../../backend/contract/locales`;
 /** The files every locale folder holds: one per offered language. */
 const LANGUAGE_FILES = LANGUAGES.map((language) => `${language.value}.json`).sort();
 
 /** Every locale folder, by its area: `src/locales/<area>/`, and a page's own `<page>/locales/`. */
 function localeFolders(): Map<string, string> {
   const folders = new Map<string, string>();
-  for (const entry of fs.readdirSync(LOCALES, { withFileTypes: true })) {
-    if (entry.isDirectory()) folders.set(entry.name, `${LOCALES}/${entry.name}`);
+  for (const root of [LOCALES, SHARED_LOCALES]) {
+    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+      if (entry.isDirectory()) folders.set(entry.name, `${root}/${entry.name}`);
+    }
   }
   const walk = (directory: string): void => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -99,8 +103,8 @@ describe('the locale files (FE_S11_08)', () => {
   const folders = localeFolders();
   const en = (area: string) => read(`${folders.get(area)}/en.json`);
 
-  it('hold one area each: no file sits at the top of src/locales', () => {
-    expect(fs.readdirSync(LOCALES, { withFileTypes: true }).filter((entry) => !entry.isDirectory()).map((entry) => entry.name)).toEqual([]);
+  it('hold one area each: no file sits at the top of src/locales or of the shared catalogs', () => {
+    for (const root of [LOCALES, SHARED_LOCALES]) expect(fs.readdirSync(root, { withFileTypes: true }).filter((entry) => !entry.isDirectory()).map((entry) => entry.name)).toEqual([]);
   });
 
   it.each([...localeFolders()].map(([area, path]) => [area, path]))('%s has a file per language with the same keys', (_, path) => {
@@ -109,9 +113,9 @@ describe('the locale files (FE_S11_08)', () => {
     for (const file of LANGUAGE_FILES) expect(keys(read(`${path}/${file}`)).sort(), file).toEqual(source);
   });
 
-  it('keep the shared areas in src/locales, each loaded by i18n.ts', () => {
-    expect([...SHARED_AREAS].sort()).toEqual(['abbr', 'app', 'color', 'language', 'menu', 'modules', 'nav', 'network', 'screen', 'settings', 'theme']);
-    for (const area of SHARED_AREAS) expect(folders.get(area), area).toBe(`${LOCALES}/${area}`);
+  it('keep the shared areas in backend/contract/locales, each loaded by i18n.ts', () => {
+    expect([...SHARED_AREAS].sort()).toEqual(['abbr', 'app', 'color', 'count', 'language', 'menu', 'modules', 'nav', 'network', 'screen', 'settings', 'theme']);
+    for (const area of SHARED_AREAS) expect(folders.get(area), area).toBe(`${SHARED_LOCALES}/${area}`);
   });
 
   it('give every area a file reads to i18n.ts, or to the page that reads it, which registers it', () => {

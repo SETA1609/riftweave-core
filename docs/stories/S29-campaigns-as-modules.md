@@ -19,8 +19,13 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S29_07_homebrew-author-and-module-files` | BE | Homebrew items, perks, races, and backgrounds, checked and packed as a module file (backend) | — | — |
 | `FE_S29_08_homebrew-editors-and-collection` | FE | Homebrew editors and the collection (frontend) | — | BE_S29_07_homebrew-author-and-module-files |
 | `BE_S29_09_templates-and-overrides-authored` | BE | Character templates and overrides of core rows, made, checked, saved, and exported (backend) | — | BE_S29_07_homebrew-author-and-module-files, GD_S20_05_character-template-model, BE_S20_14_template-slot-naming-backend |
-| `FE_S29_10_templates-and-overrides-editors` | FE | Make character templates and overrides of core rows in the app (frontend) | — | BE_S29_09_templates-and-overrides-authored, FE_S29_08_homebrew-editors-and-collection |
+| `FE_S29_10_templates-and-overrides-editors` | FE | Make character templates and overrides of core rows in the app (frontend) | — | BE_S29_09_templates-and-overrides-authored, FE_S29_08_homebrew-editors-and-collection, FE_S20_04_custom-monster-editor-page |
 
 **GitHub:** story [#554](https://github.com/SETA1609/riftweave-core/issues/554); tasks [`PO_S29_01_file-dndbeyond-parity-issues` #546](https://github.com/SETA1609/riftweave-core/issues/546), [`GD_S29_02_campaign-module-format` #547](https://github.com/SETA1609/riftweave-core/issues/547), [`BE_S29_03_campaign-command` #548](https://github.com/SETA1609/riftweave-core/issues/548), [`FE_S29_04_campaign-page` #549](https://github.com/SETA1609/riftweave-core/issues/549), [`BE_S29_05_saved-encounters` #550](https://github.com/SETA1609/riftweave-core/issues/550), [`FE_S29_06_encounter-builder-page` #551](https://github.com/SETA1609/riftweave-core/issues/551), [`BE_S29_07_homebrew-author-and-module-files` #552](https://github.com/SETA1609/riftweave-core/issues/552), [`FE_S29_08_homebrew-editors-and-collection` #553](https://github.com/SETA1609/riftweave-core/issues/553).
 
 **Done when:** every issue above is done, and a GM runs the example campaign from its first chapter through a branch, with its encounters started from the chapter, in the web app, offline, and a homebrew module made in one browser loads in another.
+
+**Closed issues:**
+
+- [x] `PO_S29_01_file-dndbeyond-parity-issues` File the D&D Beyond gaps and the campaign manager as stories (#564, 2026-12-06)
+- [x] `GD_S29_02_campaign-module-format` A campaign as a module: chapters, cues, and exits (#698, 2026-12-20)

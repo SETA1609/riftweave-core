@@ -1,0 +1,328 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "wolf",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Wolf",
+        "description": "A grey hunter of the forests that runs in packs and drags down prey by the legs.",
+        "perks": [{ "perk": "core:feature/low_sweep" }, { "perk": "core:feature/hooking_blows" }],
+        "level": 3,
+        "attributes": { "str": 6, "agi": 5, "per": 6 },
+        "effects": [
+          { "effect": "core:effect/bleed", "magnitude": 2, "duration": 12, "target": "touch" }
+        ],
+        "tags": ["beast", "wolf"],
+        "attacks": [{ "key": "bite", "weapon": "core:natural_weapon/bite", "phase": "wood" }]
+      }
+    },
+    {
+      "key": "dog",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Dog",
+        "description": "A big farm dog or hunting hound, loyal and loud, with a bite worse than its bark.",
+        "level": 3,
+        "attributes": { "str": 6, "end": 3, "agi": 5, "per": 5 },
+        "tags": ["beast", "dog"],
+        "attacks": [{ "key": "bite", "weapon": "core:natural_weapon/bite", "phase": "wood" }]
+      }
+    },
+    {
+      "key": "dire_wolf",
+      "base": "core:monster/wolf",
+      "templates": ["dire"],
+      "overrides": {
+        "description": "A massive wolf the size of a horse, alpha of its pack. Its bite causes deep bleeding and its bulk knocks prey prone.",
+        "size": "large",
+        "level": 3,
+        "loot": [{ "table": "beast_den", "shift": 15 }],
+        "effects": [
+          { "effect": "core:effect/bleed", "magnitude": 3, "duration": 15, "target": "touch" },
+          { "effect": "core:effect/knockdown", "magnitude": 2, "duration": 3, "target": "touch" }
+        ]
+      }
+    },
+    {
+      "key": "storm_hawk",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Storm Hawk",
+        "description": "A grey hawk that rides thunderheads and strikes with a crackle of lightning.",
+        "phase": "metal",
+        "size": "small",
+        "level": 5,
+        "attributes": { "agi": 8 },
+        "attacks": [
+          {
+            "key": "lightning_dive",
+            "label": "Lightning Dive",
+            "weapon": "core:natural_weapon/talons",
+            "ability": "agi",
+            "damage": { "type": "shock" },
+            "phase": "metal"
+          }
+        ],
+        "resist": { "shock": 10 },
+        "tags": ["beast", "bird"]
+      }
+    },
+    {
+      "key": "shadow_hound",
+      "base": "core:monster/dire_wolf",
+      "overrides": {
+        "level": 21,
+        "attributes": {},
+        "loot": [{ "table": "hoard_major" }],
+        "label": "Shadow Hound",
+        "description": "A hound of living darkness that hunts by the fear it smells.",
+        "phase": "water",
+        "size": "medium",
+        "tags": ["beast", "shadow"],
+        "attacks": [
+          {
+            "key": "shadow_bite",
+            "label": "Shadow Bite",
+            "weapon": "core:natural_weapon/bite",
+            "damage": { "type": "necrotic" }
+          }
+        ],
+        "resist": { "necrotic": 15 }
+      }
+    },
+    {
+      "key": "thunderbird",
+      "base": "core:monster/storm_hawk",
+      "overrides": {
+        "level": 25,
+        "loot": [{ "table": "hoard_major" }],
+        "label": "Thunderbird",
+        "description": "A storm-sized bird whose wingbeats are thunder.",
+        "size": "huge",
+        "attacks": [
+          {
+            "key": "thunderclap",
+            "label": "Thunderclap",
+            "weapon": "core:natural_weapon/talons",
+            "damage": { "type": "thunder" },
+            "delivery": "area",
+            "phase": "metal"
+          }
+        ],
+        "resist": { "thunder": 30, "shock": 15 }
+      }
+    },
+    {
+      "key": "elder_wolf",
+      "base": "core:monster/wolf",
+      "templates": ["elder"],
+      "overrides": {
+        "description": "A wolf that has led its pack through a dozen hard winters: scarred, grey at the muzzle, and wise to every trap.",
+        "level": 12
+      }
+    },
+    {
+      "key": "demonic_hound",
+      "base": "core:monster/dog",
+      "templates": ["demonic"],
+      "overrides": {
+        "label": "Demonic Hound",
+        "description": "A hound that has drunk from a fiend's bowl: its eyes smoulder and its bark carries hellfire.",
+        "level": 6
+      }
+    },
+    {
+      "key": "giant_rat",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Giant Rat",
+        "description": "A dog-sized rat from the sewers. Alone it is a nuisance; in a pack it is a danger.",
+        "size": "small",
+        "level": 1,
+        "attributes": { "end": 3, "agi": 7 },
+        "loot": [{ "table": "grave_goods" }],
+        "role": "minion",
+        "attacks": [
+          { "key": "bite", "weapon": "core:natural_weapon/bite", "ability": "agi", "phase": "wood" }
+        ],
+        "resist": { "poison": 5 },
+        "tags": ["beast", "vermin"]
+      }
+    },
+    {
+      "key": "cave_spider",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Cave Spider",
+        "description": "A pale spider the size of a shield that hunts in the dark under the hills.",
+        "phase": "earth",
+        "attributes": { "agi": 6 },
+        "loot": [{ "table": "grave_goods" }],
+        "attacks": [
+          {
+            "key": "venom_bite",
+            "label": "Venom Bite",
+            "weapon": "core:natural_weapon/bite",
+            "ability": "agi",
+            "damage": { "type": "poison" },
+            "phase": "earth"
+          }
+        ],
+        "resist": { "poison": 10 },
+        "tags": ["beast", "spider"]
+      }
+    },
+    {
+      "key": "grove_stalker",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Grove Stalker",
+        "description": "A thorn-skinned predator of the deep wood, its claws weep venomous sap that poisons its prey.",
+        "level": 3,
+        "attributes": { "end": 5, "str": 5, "agi": 7, "per": 6 },
+        "effects": [
+          { "effect": "core:effect/bleed", "magnitude": 2, "duration": 12, "target": "touch" },
+          { "effect": "core:effect/poison", "magnitude": 1, "duration": 20, "target": "touch" }
+        ],
+        "tags": ["beast", "fey"],
+        "core_drop": { "base_chance": 0.07, "min_grade": "minor", "max_grade": "lesser" },
+        "attacks": [
+          {
+            "key": "claws",
+            "label": "Claws",
+            "weapon": "core:natural_weapon/claw",
+            "ability": "agi",
+            "phase": "wood"
+          }
+        ],
+        "resist": { "poison": 5 }
+      }
+    },
+    {
+      "key": "thunder_ram",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Thunder Ram",
+        "description": "A mountain ram whose charge lands with a clap like thunder.",
+        "phase": "earth",
+        "size": "large",
+        "level": 7,
+        "attributes": { "end": 8, "str": 7 },
+        "loot": [{ "table": "beast_den", "shift": 15 }],
+        "attacks": [
+          {
+            "key": "charge",
+            "label": "Charge",
+            "weapon": "core:natural_weapon/gore",
+            "damage": { "type": "thunder" },
+            "phase": "earth"
+          }
+        ],
+        "resist": { "thunder": 10 }
+      }
+    },
+    {
+      "key": "mind_leech",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Mind Leech",
+        "description": "A slick cave grub that feeds on thoughts and leaves its prey dazed.",
+        "phase": "water",
+        "size": "small",
+        "level": 8,
+        "attributes": { "agi": 10 },
+        "loot": [{ "table": "hoard_minor", "rolls": 2 }],
+        "attacks": [
+          {
+            "key": "psychic_lash",
+            "label": "Psychic Lash",
+            "weapon": "core:natural_weapon/tentacle",
+            "ability": "agi",
+            "damage": { "type": "psychic" },
+            "delivery": "instant",
+            "phase": "water"
+          }
+        ],
+        "resist": { "psychic": 15 },
+        "tags": ["aberration"]
+      }
+    },
+    {
+      "key": "harpy",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Harpy",
+        "description": "A shrieking bird-woman whose cry rattles the bones.",
+        "phase": "metal",
+        "level": 11,
+        "loot": [{ "table": "hoard_major" }],
+        "attacks": [
+          {
+            "key": "talons",
+            "weapon": "core:natural_weapon/talons",
+            "damage": { "type": "slashing" }
+          }
+        ],
+        "resist": { "thunder": 5 },
+        "tags": ["beast", "monstrosity"],
+        "effects": [
+          { "effect": "core:effect/damage_thunder", "magnitude": 8, "target": "area", "radius": 2 }
+        ]
+      }
+    },
+    {
+      "key": "basilisk",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Basilisk",
+        "description": "An eight-legged lizard whose stare turns flesh to stone.",
+        "phase": "earth",
+        "level": 14,
+        "loot": [{ "table": "hoard_major" }],
+        "attacks": [{ "key": "bite", "weapon": "core:natural_weapon/bite", "phase": "earth" }],
+        "resist": { "poison": 10 },
+        "tags": ["monstrosity"]
+      }
+    },
+    {
+      "key": "sand_wyrm",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Sand Wyrm",
+        "description": "A burrowing serpent that rises out of the dunes beneath its prey.",
+        "phase": "earth",
+        "size": "huge",
+        "level": 17,
+        "loot": [{ "table": "hoard_major" }],
+        "attacks": [{ "key": "bite", "weapon": "core:natural_weapon/bite", "phase": "earth" }],
+        "resist": { "slashing": 5 },
+        "tags": ["beast", "wyrm"]
+      }
+    },
+    {
+      "key": "acid_hydra",
+      "base": "core:creature_type/beast",
+      "overrides": {
+        "label": "Acid Hydra",
+        "description": "A many-headed swamp serpent that spits caustic venom.",
+        "phase": "water",
+        "size": "huge",
+        "level": 27,
+        "loot": [{ "table": "hoard_major" }, { "table": "hoard_minor" }],
+        "role": "boss",
+        "attacks": [
+          {
+            "key": "acid_bite",
+            "label": "Acid Bite",
+            "weapon": "core:natural_weapon/bite",
+            "damage": { "type": "acid" },
+            "phase": "water"
+          }
+        ],
+        "resist": { "acid": 30 },
+        "tags": ["monstrosity"]
+      }
+    }
+  ]
+}

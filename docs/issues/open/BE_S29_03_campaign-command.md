@@ -1,5 +1,4 @@
 #### BE_S29_03_campaign-command The campaign command: where the table is, as session steps (backend)
-- Status: todo
 - Priority: high
 - Needs: GD_S29_02_campaign-module-format
 - Modified: 2026-12-06

@@ -1,5 +1,4 @@
 #### QA_S01_07_driver-plays-the-rules Make the level 1 driver play the rules, and rerun it
-- Status: todo
 - Priority: high
 - Needs: —
 - Modified: 2026-12-10

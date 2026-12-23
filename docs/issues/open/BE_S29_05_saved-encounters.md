@@ -1,5 +1,4 @@
 #### BE_S29_05_saved-encounters Saved encounters with a difficulty from the encounter budgets (backend)
-- Status: todo
 - Priority: medium
 - Needs: GD_S14_04_gm-encounter-travel-tools
 - Modified: 2026-12-06

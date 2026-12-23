@@ -1,0 +1,41 @@
+{
+  "$schema": "./command.schema.json",
+  "name": "execute",
+  "summary": "Run a plan: calls to functions found with search, the steps whose data is ready running together, each result passed on by a $ref. Answers every step's end in plan order.",
+  "documentation": "docs/backend/plan.md",
+  "input_schema": {
+    "type": "object",
+    "description": "A plan, as backend/contract/plan.schema.json and docs/backend/plan.md define it.",
+    "properties": {
+      "steps": { "type": "array", "minItems": 1, "items": { "type": "object" }, "description": "Steps ({id, call, input?, needs?}) and groups ({id, mode, steps, needs?})." },
+      "return": { "type": "array", "items": { "type": "string" }, "description": "Ids of steps whose result goes in returned." },
+      "on_error": { "type": "string", "enum": ["continue", "stop"], "description": "continue (default): a failed step skips what needs it; stop: it skips every step not yet started." },
+      "dry_run": { "type": "boolean", "description": "Check the plan and answer waves without calling anything." }
+    },
+    "required": ["steps"],
+    "additionalProperties": false
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "steps": {
+        "type": "object",
+        "description": "Each call step's end, in plan order.",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "status": { "type": "string", "enum": ["done", "failed", "skipped"] },
+            "result": { "type": "object" },
+            "error": { "type": "string" }
+          },
+          "required": ["status"],
+          "additionalProperties": false
+        }
+      },
+      "waves": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+      "returned": { "type": "object", "description": "The results of the steps named in return." }
+    },
+    "required": ["waves"],
+    "additionalProperties": false
+  }
+}

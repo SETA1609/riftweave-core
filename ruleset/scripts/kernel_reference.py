@@ -10,11 +10,16 @@ import importlib
 import json
 import math
 from dataclasses import dataclass
+from enum import StrEnum
+from functools import lru_cache
 from pathlib import Path
 
 from pydantic import ValidationError
 
+import collection
 import contract_models
+import monster_reference
+import validate
 from bestiary_reference import run_bestiary
 from casting_reference import cast_ap, run_casting, run_spellcraft, spell_cost, spell_row
 from creation_reference import run_creation
@@ -1880,6 +1885,10 @@ def perk_options(actor, held, points, tags, keys=None):
     return {"skill_points": points, "tag_skills": tags, "options": options}
 
 
+TEMPLATE_ONLY_FLAG = "template_only"
+NEEDS_TEMPLATE = "template"
+
+
 def take_perk(actor, held, key):
     """One perk checked against a sheet (docs/core/progression.md, rule 5): rank, level,
     attributes, skills, and perks, in that order; the next rank is taken only when none fails."""
@@ -1941,6 +1950,9 @@ def take_perk(actor, held, key):
         back = {ref.rsplit("/", 1)[-1] for ref in features.get(other, {}).get("excludes") or []}
         if held[other] > 0 and (other in listed or key in back):
             unmet.append({"needs": "not_excluded", "key": other})
+    # A template-only perk is granted by a character template, never taken at a level up (GD_S20_16).
+    if feature.get(TEMPLATE_ONLY_FLAG):
+        unmet.append({"needs": NEEDS_TEMPLATE})
     if unmet:
         return {"taken": False, "perk": key, "rank": rank, "unmet": unmet}
     return {"taken": True, "perk": key, "rank": rank + 1, "unmet": []}
@@ -2505,14 +2517,135 @@ def arena_play_auto(arena):
             arena_end_turn(arena, True)
 
 
+class Hand(StrEnum):
+    EMPTY = "empty"
+    LIGHT = "light"
+    ONE_HANDED = "one_handed"
+    TWO_HANDED = "two_handed"
+
+
+class Property(StrEnum):
+    FINESSE = "finesse"
+    LIGHT = "light"
+    TWO_HANDED = "two_handed"
+
+
+class Ability(StrEnum):
+    STR = "str"
+    AGI = "agi"
+    LCK = "lck"
+
+
+class Skill(StrEnum):
+    EVASION = "evasion"
+
+
+class Side(StrEnum):
+    FOES = "foes"
+
+
+class Control(StrEnum):
+    MANUAL = "manual"
+
+
+MONSTER_PREFIX = "core:monster/"
+SKILL_PREFIX = "core:skill/"
+GROWTH = "growth"
+ARMOR_DR = 0
+SHEET_FIELDS = ("attributes", "level", "skills", "role", "perks", "maneuvers")
+ENCOUNTER_KEYS = ("id", "initiative", "agi", "lck", "rolls")
+
+
+@lru_cache(maxsize=None)
+def foe_monsters():
+    """Every core monster by its ref, composed as the Go catalog composes it (the fighters are built
+    from that row): its base's fields under its overrides, with the base's attribute growth left out.
+    validate resolves a base's growth, so the growth is taken out of its base cache for this resolve
+    and put back after."""
+    saved = validate._BASE_CACHE
+    validate._BASE_CACHE = {key: {field: value for field, value in base.items() if field != GROWTH}
+                            for key, base in validate._base_cache().items()}
+    try:
+        data = {"monsters": collection.monster_rows(DATA_DIR)}
+        validate._resolve_monster_bases(data, [])
+    finally:
+        validate._BASE_CACHE = saved
+    return {MONSTER_PREFIX + row["key"]: row for row in data["monsters"]}
+
+
+def main_hand(properties):
+    """The main hand a weapon's properties make: two-handed first, then light, else one-handed
+    (docs/core/combat.md#attacks-by-loadout)."""
+    if Property.TWO_HANDED in properties:
+        return Hand.TWO_HANDED
+    if Property.LIGHT in properties:
+        return Hand.LIGHT
+    return Hand.ONE_HANDED
+
+
+def arena_build_foes(foes):
+    """One arena_combatant per foe, per count, built from the monster rows and the commands that
+    already answer each field (docs/backend/sessions.md#building-the-fighters, BE_S08_36). Each is
+    on the foes side; foes made from one entry carry `rolls` that put the lower number first. A
+    refusal is `{"error": ...}`. run_arena's start joins them to the combatants as given."""
+    built = []
+    for foe in foes:
+        ref = foe["monster"]
+        count = foe.get("count", 1)
+        if count < 1:
+            return {"error": f'count {count} of "{ref}" is below 1'}
+        monster = foe_monsters().get(ref)
+        if monster is None:
+            return {"error": f'unknown monster "{ref}"'}
+        if not monster.get("attacks"):
+            return {"error": f'monster "{ref}" has no attacks'}
+        weapon_ref = monster["attacks"][0]["weapon"]
+        weapon_row = monster_reference.weapon_row(weapon_ref)
+        if weapon_row is None:
+            return {"error": f'"{weapon_ref}" is not a weapon'}
+        weapon = weapon_row["weapon"]
+        skill = weapon["skill"].removeprefix(SKILL_PREFIX)
+        sheet = run_monster_sheet({"monster": {field: monster[field] for field in SHEET_FIELDS if field in monster},
+                                   "read_skills": [skill, Skill.EVASION]})
+        if "error" in sheet:
+            return sheet
+        key = ref.removeprefix(MONSTER_PREFIX)
+        properties = list(weapon.get("properties", []))
+        attributes = monster["attributes"]
+        ability = Ability.AGI if Property.FINESSE in properties else Ability.STR
+        for number in range(1, count + 1):
+            built.append({
+                "id": key if count == 1 else f"{key}-{number}",
+                "side": Side.FOES,
+                "control": foe.get("control", Control.MANUAL),
+                "initiative": sheet["initiative"],
+                "agi": attributes.get(Ability.AGI, 0),
+                "lck": attributes.get(Ability.LCK, 0),
+                "ap": sheet["ap"],
+                "hp": sheet["hp"],
+                "menu": {"actor": {"attributes": attributes},
+                         "loadout": {"main": main_hand(properties), "off": Hand.EMPTY, "main_skill": weapon["skill"],
+                                     "weapon_properties": properties}},
+                "attacker": {"skill": sheet["skills"][skill], "attributes": attributes, "weapon_properties": properties},
+                "damage": {"type": weapon["damage"]["type"], "ability": ability},
+                "dice": weapon["damage"]["dice"],
+                "defender": {"evasion_skill": sheet["skills"][Skill.EVASION], "armor_dr": ARMOR_DR},
+                "rolls": [number],
+            })
+    return built
+
+
 def run_arena(vector):
     """The arena command: start a fight, take one menu entry, or end the turn; an auto side plays
     its own turns in the same call."""
     operation = vector["operation"]
     if operation == ARENA_START:
-        combatants = [{**c, "hp_max": c["hp"], "control": c.get("control", "manual")} for c in vector["combatants"]]
+        built = arena_build_foes(vector.get("foes", []))
+        if isinstance(built, dict):
+            return built
+        combatants = [{**c, "hp_max": c["hp"], "control": c.get("control", Control.MANUAL)} for c in vector.get("combatants", []) + built]
         started = run_encounter({"operation": ENCOUNTER_START, "combatants": [
-            {key: c[key] for key in ("id", "initiative", "agi", "lck")} for c in combatants]})
+            {key: c[key] for key in ENCOUNTER_KEYS if key in c} for c in combatants]})
         if "error" in started:
             return started
         arena = {"seed": vector["seed"], "draws": 0, "encounter": started["encounter"], "ledger": [], "combatants": [

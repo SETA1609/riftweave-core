@@ -1,8 +1,7 @@
 #### FE_S20_04_custom-monster-editor-page Build and save a custom monster in the app (frontend)
-- Status: todo
 - Priority: high
-- Needs: BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page
-- Modified: 2026-12-10
+- Needs: BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page, GD_S20_11_monster-balance-guideline
+- Modified: 2026-12-16
 - Do: Owner request, 2026-11-20: the browser half of the custom monster editor (`BE_S20_03_custom-monster-editor-cli`), over the same commands, in the API and the WebAssembly app.
   - **The editor page:** start from blank, a creature type, or a core monster, then edit the level, role, attributes, skills, perks, attacks, resistances, and templates, with no player limits. The editor picks its base, its templates (one per slot), and its overrides from `monster options` (BE_S20_12_custom-monster-template-choice).
   - **Live stat block:** the stat block from `monster_sheet` updates as the GM edits.
@@ -11,6 +10,7 @@
   - **Built from character creation's parts** (owner, 2026-12-10): the steps, the attribute, skill, and perk pickers, and the stat block reuse the components of character creation (`frontend/src/app/ui/` and the creation flow), so a monster is made the way a character is, with **fewer guardrails**: no point-buy, no attribute cap, **no perk cap** and no perk prerequisites, any level. How strong a monster is, is the GM's decision; nothing is refused for being too strong or too weak.
   - **A balance note, not a limit:** beside the stat block the page shows whether the monster is balanced for its level and role, from `GD_S20_11_monster-balance-guideline`, as advice only [A].
   - **The mockups** (2026-12-10, `monster-creator-desktop.html` and `-mobile.html`): four steps (identity and tier, pools and targets, actions and phases, review and export) with a live stat block beside them, Save to the bestiary, and Export JSON. The steps follow character creation's where they can [A]; the mockups' invented words and tiers give way to the core's, as the design README says.
+  - **Blocker added 2026-12-16 (PO_S00_14):** `GD_S20_11`: the page shows the guideline's verdict beside the stat block.
 - Keys: `rw-monster-editor`
 - Files: ~8 (frontend/src/app/monster-editor.ts, .html, .css, .spec.ts, frontend/src/app/app.routes.ts, frontend/e2e/monster-editor.spec.ts, docs/decisions/FE_S20_04_custom-monster-editor-page.md, changes/FE_S20_04_custom-monster-editor-page.md)
 - See: docs/issues/open/BE_S20_03_custom-monster-editor-cli.md, docs/issues/open/FE_S09_08_custom-monster-page.md, docs/issues/open/GD_S20_11_monster-balance-guideline.md, docs/design/mockups/monster-creator-desktop.html

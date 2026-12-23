@@ -1,0 +1,203 @@
+[
+  {
+    "name": "a placeholder is filled in en",
+    "language": "en",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Rules 0.1.0"
+  },
+  {
+    "name": "a placeholder is filled in de",
+    "language": "de",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Regeln 0.1.0"
+  },
+  {
+    "name": "a placeholder is filled in es",
+    "language": "es",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Reglas 0.1.0"
+  },
+  {
+    "name": "a language with a region reads its language",
+    "language": "de-AT",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Regeln 0.1.0"
+  },
+  {
+    "name": "a Spanish region reads Spanish",
+    "language": "es-MX",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Reglas 0.1.0"
+  },
+  {
+    "name": "a language the catalogs lack reads English",
+    "language": "fr",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Rules 0.1.0"
+  },
+  {
+    "name": "no language reads English",
+    "language": "",
+    "key": "nav.rules",
+    "values": {
+      "version": "0.1.0"
+    },
+    "expect": "Rules 0.1.0"
+  },
+  {
+    "name": "a placeholder with no value stays as written",
+    "language": "en",
+    "key": "nav.rules",
+    "values": {},
+    "expect": "Rules {{version}}"
+  },
+  {
+    "name": "a key no catalog has is returned as it is",
+    "language": "de",
+    "key": "nav.nope",
+    "values": {},
+    "expect": "nav.nope"
+  },
+  {
+    "name": "an area no catalog has is returned as it is",
+    "language": "en",
+    "key": "nope.nothing",
+    "values": {},
+    "expect": "nope.nothing"
+  },
+  {
+    "name": "a second placeholder, in German",
+    "language": "de",
+    "key": "theme.switch_to",
+    "values": {
+      "mode": "hell"
+    },
+    "expect": "Wechseln zu hell"
+  },
+  {
+    "name": "en 0 day",
+    "language": "en",
+    "key": "count.day",
+    "values": {
+      "count": 0
+    },
+    "expect": "0 days"
+  },
+  {
+    "name": "en 1 day",
+    "language": "en",
+    "key": "count.day",
+    "values": {
+      "count": 1
+    },
+    "expect": "1 day"
+  },
+  {
+    "name": "en 2 day",
+    "language": "en",
+    "key": "count.day",
+    "values": {
+      "count": 2
+    },
+    "expect": "2 days"
+  },
+  {
+    "name": "en 5 day",
+    "language": "en",
+    "key": "count.day",
+    "values": {
+      "count": 5
+    },
+    "expect": "5 days"
+  },
+  {
+    "name": "de 0 day",
+    "language": "de",
+    "key": "count.day",
+    "values": {
+      "count": 0
+    },
+    "expect": "0 Tage"
+  },
+  {
+    "name": "de 1 day",
+    "language": "de",
+    "key": "count.day",
+    "values": {
+      "count": 1
+    },
+    "expect": "1 Tag"
+  },
+  {
+    "name": "de 2 day",
+    "language": "de",
+    "key": "count.day",
+    "values": {
+      "count": 2
+    },
+    "expect": "2 Tage"
+  },
+  {
+    "name": "de 5 day",
+    "language": "de",
+    "key": "count.day",
+    "values": {
+      "count": 5
+    },
+    "expect": "5 Tage"
+  },
+  {
+    "name": "es 0 day",
+    "language": "es",
+    "key": "count.day",
+    "values": {
+      "count": 0
+    },
+    "expect": "0 días"
+  },
+  {
+    "name": "es 1 day",
+    "language": "es",
+    "key": "count.day",
+    "values": {
+      "count": 1
+    },
+    "expect": "1 día"
+  },
+  {
+    "name": "es 2 day",
+    "language": "es",
+    "key": "count.day",
+    "values": {
+      "count": 2
+    },
+    "expect": "2 días"
+  },
+  {
+    "name": "es 5 day",
+    "language": "es",
+    "key": "count.day",
+    "values": {
+      "count": 5
+    },
+    "expect": "5 días"
+  }
+]

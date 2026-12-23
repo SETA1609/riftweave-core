@@ -1,5 +1,4 @@
 #### FE_S32_05_register-page-tools Register `search` and `execute` as WebMCP tools in the web app (frontend)
-- Status: todo
 - Priority: low
 - Needs: BE_S32_03_contract-tools-for-the-page, BE_S32_09_plan-executor, QA_S32_04_webmcp-e2e-spec
 - Modified: 2026-12-14

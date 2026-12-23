@@ -22,3 +22,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S21_10_srd-pdf-in-app` | OPS | Download the SRD PDF from the app | — | OPS_S21_06_srd-release, FE_S21_09_rules-reader-page |
 
 **Done when:** every issue above is done; a release tag's GitHub release carries `Riftweave_SRD_<version>.pdf`, built in CI from that commit; no PDF is tracked in the repo; the coverage check passes; the app reads the same SRD offline as a wiki at `/rules`, and downloads the release's PDF.
+
+**Closed issues:**
+
+- [x] `PO_S21_01_file-srd-book-issues` File the generated SRD book issues (#424, 2026-11-20; closed by PO_S00_10)

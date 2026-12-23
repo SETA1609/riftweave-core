@@ -1,5 +1,4 @@
 #### FE_S22_09_print-layouts-design Ink-light A4 print for the sheet and the stat block
-- Status: todo
 - Priority: low
 - Needs: FE_S09_04_print-character-page, FE_S09_08_custom-monster-page, FE_S22_02_design-tokens-and-fonts
 - Modified: 2026-11-23

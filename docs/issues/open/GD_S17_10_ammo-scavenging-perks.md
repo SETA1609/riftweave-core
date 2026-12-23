@@ -1,8 +1,7 @@
 #### GD_S17_10_ammo-scavenging-perks Ammunition scavenging perks: more ammunition from the field and from loot
-- Status: todo
 - Priority: medium
-- Needs: GD_S17_09_crossbow-thrown-perk-ladders
-- Modified: 2026-11-18
+- Needs: GD_S17_09_crossbow-thrown-perk-ladders, DE_S04_01_base-perk-schema
+- Modified: 2026-12-16
 - Do: Owner request, 2026-11-18: perks that find more ammunition as loot, and perks that turn what a fight leaves behind into ammunition, so a ranged character can keep shooting without a merchant. They are general perks, so they are also the fillers a ranged build takes in place of magic-table perks (M5-61's gap).
   - `pick_the_field`, tiers no gate / Lv6 / Lv12 (Survival 30): after a fight, recover 75% / 90% / 100% of arrows and bolts instead of GD_S17_02's half [A]; elemental rounds always burst (GD_S17_04), so none of them comes back [A].
   - `magpie_eye` (Lv4, PER 6): whenever you roll on a loot table (`loot/core.json`), roll once more on a new `ammo_cache` table that pays rounds of the kinds your carried weapons load [A].
@@ -11,6 +10,7 @@
   - `bullet_mould` (Lv10, Survival 40, any gun skill 40): at a short rest, cast 10 bullets from scrap metal or spent lead, if you carry powder [A].
   - `make_do` (Lv12, needs `field_fletcher` or `bullet_mould`): fire a near kind at -20 (a bolt from a bow, a stone or shot from a sling or blunderbuss) when your own runs out [A].
   - **Loot:** the `ammo_cache` table is a loot row by level (levels 1, 6, 12, 18 [A]); from level 6 it may pay elemental rounds (GD_S17_04).
+  - **Blocker added 2026-12-16 (PO_S00_14):** `DE_S04_01`: DE_S04_01 gives every feature row a `kind`, so a perk row added before it fails validation after it and the issue is rebased by hand.
 - Keys: `pick_the_field`, `magpie_eye`, `strip_the_fallen`, `field_fletcher`, `bullet_mould`, `make_do`; the `ammo_cache` loot tables; the recovery rate as a modifier target
 - Files: ~10 (docs/modules/progression.md, docs/core/rest.md, docs/core/loot.md, ruleset/data/features/core.json, ruleset/data/loot/core.json, ruleset/data/modifier_targets/core.json, ruleset/tests/vectors/ (loot and combat), ruleset/scripts/test_perks.py, docs/decisions/GD_S17_10_ammo-scavenging-perks.md, changes/GD_S17_10_ammo-scavenging-perks.md)
 - See: docs/issues/open/GD_S17_02_ammunition-items-and-reloading.md (recovery), ruleset/data/loot/core.json, docs/issues/open/GD_S15_01_crafting-module.md

@@ -3,6 +3,5 @@
 # it must be removed when the function is back under the limits; the list only shrinks (story S24).
 cmd/riftweave/play/play.go Model.Update 42 4
 core/author.go refIndex 14 5
-internal/attack/attack.go Run 133 5
 internal/catalog/catalog.go layerModule 16 6
 internal/catalog/catalog.go resolver.base 10 5

@@ -192,6 +192,8 @@ that number: every reader computes it (DE_S02_05). A spell's `level`
 
 ### Summon groups
 
+A summon is a record with an owner and a kind, and a minion is the same record ([casting.md](../core/casting.md#the-summon-record)).
+
 A caster has one summon at a time unless a perk says otherwise: **Retinue** (level 14) allows two,
 and **Host** (level 28, needs Retinue) three, each an `add 1` on `summon_limit`. A new summon past
 the limit dismisses the oldest ([casting.md](../core/casting.md#summons)). [A]
@@ -303,7 +305,7 @@ it is noted here as an extension and not built. [A]
 A bound weapon spell (`bound_blade`, `bound_bow`) conjures the weapon its `bound_weapon` effect
 names. The cast returns the conjured weapon as `bound_weapon` ([casting.md](../core/casting.md#bound-weapons)),
 and the attacks it makes run the combat pipeline like any weapon's. The rules are the same for
-every bound weapon, Bound Bow included. (GD_S06_01, owner rules of 2026-11-14.)
+every bound weapon, Bound Bow included. (GD_S06_01.)
 
 - **It starts as iron.** The weapon is the base it copies (dice, skill, properties) made of
   `core:material/iron` (tier 2, weapon attack +3). The default is written once, in
@@ -572,7 +574,7 @@ The "other phase" can come from three places:
 | Spells (+ spellmaking `custom`) | `spell.schema.json` | `data/spells/core.json` |
 | Phase vocabulary | `schema.json#/definitions/phase` | — |
 | Interaction matrix | `wuxing.schema.json` | `modules/wuxing/data/wuxing.json` |
-| Monster elements | `monster.schema.json` | `data/monsters/core.json` |
+| Monster elements | `monster.schema.json` | `data/monsters/*.json` |
 | Race elements | `race.schema.json` | `data/races/core.json` |
 | Color skills | `skill.schema.json` | `data/skills/core.json` |
 

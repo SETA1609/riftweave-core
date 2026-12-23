@@ -1,5 +1,4 @@
 #### FE_S30_02_game-log-panel The game log panel, shared with the table (frontend)
-- Status: todo
 - Priority: high
 - Needs: BE_S30_01_game-log, FE_S10_02_room-log-client
 - Modified: 2026-12-06

@@ -13,6 +13,7 @@ import (
 	"io/fs"
 	"os"
 	"slices"
+	"sync"
 
 	"github.com/SETA1609/riftweave-core/backend/contract"
 	"github.com/SETA1609/riftweave-core/backend/core"
@@ -34,19 +35,28 @@ const (
 
 const defsPrefix = "#/$defs/"
 
-// Tool is one entry of tools/list.
+// Tool is one function the server runs. Summary and Docs are the contract's own, which search
+// answers as separate fields; Description is the text the tool carries. An adapter's own function
+// has no Docs and no Summary: search takes its Description as its summary.
 type Tool struct {
 	Name        string         `json:"name"`
 	Description string         `json:"description"`
 	InputSchema map[string]any `json:"inputSchema"`
+	Summary     string         `json:"-"`
+	Docs        string         `json:"-"`
 }
 
 // Server is one MCP session over a core: the tools, the game session it holds, and the device's
-// profile when it has one.
+// profile when it has one. tools is every function the server runs (search finds among them, and a
+// plan calls them); listed is what tools/list answers, search and execute only, the registry's
+// definitions the web page gets too (BE_S32_03, BE_S32_10). mu serializes the calls a plan makes,
+// since they share the held session.
 type Server struct {
 	run      Runner
 	dev      bool
 	tools    []Tool
+	listed   []registry.Definition
+	mu       sync.Mutex
 	session  json.RawMessage
 	profiles Profiles
 	monsters Monsters
@@ -81,12 +91,12 @@ func (server *Server) UseMonsters(monsters Monsters) {
 	server.monsters = monsters
 	var key = map[string]any{"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
 	server.tools = append(server.tools,
-		Tool{toolMonsterNew, "Start a GM's own monster from a creature type, a core monster, or a saved custom monster (from: custom:monster/<key>), take templates (slot=key, one per slot) and overrides (fields of the row), save it under key, and show its stat block and where each field came from (overridden, templated, or inherited).", object(map[string]any{"key": key, "from": map[string]any{"type": "string"}, "templates": map[string]any{"type": "array", "items": map[string]any{"type": "string"}}, "overrides": map[string]any{"type": "object"}}, "key", "from")},
-		Tool{toolMonsterOptions, "What a custom monster may choose on a base (from): the template slots still open with the templates that fit each, the slots the base fills already, and the fields an override may change.", object(map[string]any{"from": map[string]any{"type": "string"}}, "from")},
-		Tool{toolMonsterSave, "Check a monster row (key, base, overrides) and save it, replacing the one with its key; the result is the row, composed, and its stat block as monster_sheet gives it. A row with problems is refused with them and not saved. No player limit applies.", object(map[string]any{"monster": map[string]any{"type": "object"}}, "monster")},
-		Tool{toolMonsterList, "The GM's monsters: key, label, level, and role; one that no longer checks with its problem.", object(map[string]any{})},
-		Tool{toolMonsterExport, "A saved monster as a monster file (docs/backend/files.md).", object(map[string]any{"key": key}, "key")},
-		Tool{toolMonsterImport, "Read a monster file and save its monster, replacing the one with its key.", object(map[string]any{"file": map[string]any{"type": "object"}}, "file")},
+		Tool{Name: toolMonsterNew, Description: "Start a GM's own monster from a creature type, a core monster, or a saved custom monster (from: custom:monster/<key>), take templates (slot=key, one per slot) and overrides (fields of the row), save it under key, and show its stat block and where each field came from (overridden, templated, or inherited).", InputSchema: object(map[string]any{"key": key, "from": map[string]any{"type": "string"}, "templates": map[string]any{"type": "array", "items": map[string]any{"type": "string"}}, "overrides": map[string]any{"type": "object"}}, "key", "from")},
+		Tool{Name: toolMonsterOptions, Description: "What a custom monster may choose on a base (from): the template slots still open with the templates that fit each, the slots the base fills already, and the fields an override may change.", InputSchema: object(map[string]any{"from": map[string]any{"type": "string"}}, "from")},
+		Tool{Name: toolMonsterSave, Description: "Check a monster row (key, base, overrides) and save it, replacing the one with its key; the result is the row, composed, and its stat block as monster_sheet gives it. A row with problems is refused with them and not saved. No player limit applies.", InputSchema: object(map[string]any{"monster": map[string]any{"type": "object"}}, "monster")},
+		Tool{Name: toolMonsterList, Description: "The GM's monsters: key, label, level, and role; one that no longer checks with its problem.", InputSchema: object(map[string]any{})},
+		Tool{Name: toolMonsterExport, Description: "A saved monster as a monster file (docs/backend/files.md).", InputSchema: object(map[string]any{"key": key}, "key")},
+		Tool{Name: toolMonsterImport, Description: "Read a monster file and save its monster, replacing the one with its key.", InputSchema: object(map[string]any{"file": map[string]any{"type": "object"}}, "file")},
 	)
 }
 
@@ -139,9 +149,9 @@ func (server *Server) UseProfiles(profiles Profiles) {
 		}
 	}
 	server.tools = append(server.tools,
-		Tool{toolProfileGet, "The profile: the current character's id and when it was selected, with its sync fields; null when none is selected.", object(map[string]any{})},
-		Tool{toolProfileSelect, "Make the saved character with this id the profile.", object(map[string]any{"character_id": map[string]any{"type": "string"}}, "character_id")},
-		Tool{toolProfileClear, "Clear the profile; play then asks which character.", object(map[string]any{})},
+		Tool{Name: toolProfileGet, Description: "The profile: the current character's id and when it was selected, with its sync fields; null when none is selected.", InputSchema: object(map[string]any{})},
+		Tool{Name: toolProfileSelect, Description: "Make the saved character with this id the profile.", InputSchema: object(map[string]any{"character_id": map[string]any{"type": "string"}}, "character_id")},
+		Tool{Name: toolProfileClear, Description: "Clear the profile; play then asks which character.", InputSchema: object(map[string]any{})},
 	)
 }
 
@@ -168,7 +178,7 @@ func New(run Runner, schemaPath string, dev bool) (*Server, error) {
 		if err != nil {
 			return nil, fmt.Errorf("contract for %s: %w", name, err)
 		}
-		server.tools = append(server.tools, Tool{Name: name, Description: entry.Summary + " The rules are in " + entry.Docs + ".", InputSchema: entry.InputSchema})
+		server.tools = append(server.tools, Tool{Name: name, Description: entry.Summary + " The rules are in " + entry.Docs + ".", InputSchema: entry.InputSchema, Summary: entry.Summary, Docs: entry.Docs})
 	}
 	for _, session := range sessionTools(dev) {
 		schema, err := registry.Standalone(session.InputSchema, pool, nil)
@@ -177,6 +187,10 @@ func New(run Runner, schemaPath string, dev bool) (*Server, error) {
 		}
 		session.InputSchema = schema
 		server.tools = append(server.tools, session)
+	}
+	server.listed, err = registry.Listed(shared)
+	if err != nil {
+		return nil, err
 	}
 	return server, nil
 }
@@ -194,15 +208,14 @@ func reference(name string) map[string]any { return map[string]any{"$ref": defsP
 // sessionTools hold one game session between calls (docs/backend/mcp.md#tools).
 func sessionTools(dev bool) []Tool {
 	var tools = append(arenaToolList(), []Tool{
-		{toolSessionStart, "Start a session from a stored actor and hold it.", object(map[string]any{"start": reference("stored_actor")}, "start")},
-		{toolSessionStep, "Run one step of the held session; returns the command's result and the actor after it.", object(map[string]any{"step": reference("session_step")}, "step")},
-		{toolSessionSave, "The held session, as the session command returns it, to save as JSON.", object(map[string]any{})},
-		{toolSessionLoad, "Hold a saved session.", object(map[string]any{"session": reference("session")}, "session")},
-		{toolSessionReplay, "Rebuild the held session from its start and log; matches says whether it equals the saved actor.", object(map[string]any{})},
+		{Name: toolSessionStart, Description: "Start a session from a stored actor and hold it.", InputSchema: object(map[string]any{"start": reference("stored_actor")}, "start")},
+		{Name: toolSessionStep, Description: "Run one step of the held session; returns the command's result and the actor after it.", InputSchema: object(map[string]any{"step": reference("session_step")}, "step")},
+		{Name: toolSessionSave, Description: "The held session, as the session command returns it, to save as JSON.", InputSchema: object(map[string]any{})},
+		{Name: toolSessionLoad, Description: "Hold a saved session.", InputSchema: object(map[string]any{"session": reference("session")}, "session")},
+		{Name: toolSessionReplay, Description: "Rebuild the held session from its start and log; matches says whether it equals the saved actor.", InputSchema: object(map[string]any{})},
 	}...)
 	if dev {
-		tools = append(tools, Tool{toolSessionDev, "Run one dev operation on the held session (docs/backend/dev-mode.md); returns the actor after it.",
-			map[string]any{"type": "object", "properties": map[string]any{"operation": map[string]any{"type": "string"}}, "required": []string{"operation"}}})
+		tools = append(tools, Tool{Name: toolSessionDev, Description: "Run one dev operation on the held session (docs/backend/dev-mode.md); returns the actor after it.", InputSchema: map[string]any{"type": "object", "properties": map[string]any{"operation": map[string]any{"type": "string"}}, "required": []string{"operation"}}})
 	}
 	return tools
 }
@@ -275,7 +288,7 @@ func (server *Server) Handle(line []byte) []byte {
 	case methodPing:
 		return answer(message.ID, map[string]any{})
 	case methodToolsList:
-		return answer(message.ID, map[string]any{"tools": server.tools})
+		return answer(message.ID, map[string]any{"tools": server.listed})
 	case methodToolsCall:
 		var params struct {
 			Name      string          `json:"name"`
@@ -291,10 +304,10 @@ func (server *Server) Handle(line []byte) []byte {
 		if err := json.Unmarshal(params.Arguments, &arguments); err != nil {
 			return failure(message.ID, invalidParams, "arguments must be a JSON object")
 		}
-		if !slices.ContainsFunc(server.tools, func(tool Tool) bool { return tool.Name == params.Name }) {
-			return failure(message.ID, invalidParams, fmt.Sprintf("unknown tool %q", params.Name))
+		if !slices.ContainsFunc(server.listed, func(tool registry.Definition) bool { return tool.Name == params.Name }) {
+			return failure(message.ID, invalidParams, unknownTool(params.Name))
 		}
-		output, err := server.call(params.Name, params.Arguments, arguments)
+		output, err := server.callSafely(params.Name, params.Arguments, arguments)
 		return answer(message.ID, toolResult(output, err))
 	}
 	return failure(message.ID, methodNotFound, fmt.Sprintf("method %q is not served", message.Method))
@@ -314,6 +327,17 @@ func toolResult(output []byte, err error) map[string]any {
 	}
 }
 
+// callSafely runs call, and a panic in the tool comes back as the error the call answers with, so
+// one bad call never ends the server (BE_S08_43).
+func (server *Server) callSafely(name string, raw json.RawMessage, arguments map[string]json.RawMessage) (output []byte, err error) {
+	defer func() {
+		if recovered := recover(); recovered != nil {
+			output, err = nil, fmt.Errorf("%s failed: %v", name, recovered)
+		}
+	}()
+	return server.call(name, raw, arguments)
+}
+
 var errNoSession = errors.New("no session is held; call session_start or session_load first")
 
 // call runs one tool: a command on its arguments, or a session tool on the held session.
@@ -321,6 +345,8 @@ func (server *Server) call(name string, raw json.RawMessage, arguments map[strin
 	switch name {
 	case toolSearch:
 		return server.search(raw)
+	case toolExecute:
+		return server.execute(raw)
 	case toolProfileGet:
 		return server.profiles.Get()
 	case toolProfileSelect:

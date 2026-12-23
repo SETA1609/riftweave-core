@@ -1,5 +1,4 @@
 #### DE_S21_04_srd-generator Generate the SRD's source from the outline and the data
-- Status: todo
 - Priority: medium
 - Needs: GD_S21_02_srd-book-outline, GD_S21_03_srd-entry-layouts
 - Modified: 2026-11-21

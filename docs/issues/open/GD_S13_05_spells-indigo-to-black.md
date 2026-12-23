@@ -1,5 +1,4 @@
 #### GD_S13_05_spells-indigo-to-black Spells for indigo, violet, white, and black: about 65 more
-- Status: todo
 - Priority: medium
 - Needs: GD_S13_03_effect-pool-150
 - Was: M6-06

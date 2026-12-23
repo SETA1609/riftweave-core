@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -86,6 +87,21 @@ type Combatant struct {
 	Damage     json.RawMessage `json:"damage"`
 	Dice       string          `json:"dice"`
 	Defender   json.RawMessage `json:"defender"`
+	// Owner and Kind are set on a summon or a minion: the fighter that cast it, and which it is
+	// (DE_S06_07). A fighter that is neither leaves both out.
+	Owner string `json:"owner,omitempty"`
+	Kind  string `json:"kind,omitempty"`
+	// Rolls break a tie the encounter would refuse: the builder gives identical foes made from one
+	// entry rolls that put the lower number first. Never read from a caller (BE_S08_36).
+	Rolls []int64 `json:"-"`
+}
+
+// Foe is a foe the arena builds from a monster: `core:monster/<key>`, how many (default 1), and
+// who picks its entries (default manual).
+type Foe struct {
+	Monster string  `json:"monster"`
+	Count   int64   `json:"count"`
+	Control Control `json:"control"`
 }
 
 // Fighter is a combatant inside a running fight.
@@ -101,6 +117,9 @@ type Fighter struct {
 	Damage   json.RawMessage `json:"damage"`
 	Dice     string          `json:"dice"`
 	Defender json.RawMessage `json:"defender"`
+	// Owner and Kind carry over from the combatant (DE_S06_07).
+	Owner string `json:"owner,omitempty"`
+	Kind  string `json:"kind,omitempty"`
 }
 
 // Action is one entry taken in a turn.
@@ -143,9 +162,11 @@ type Input struct {
 	Operation  Operation   `json:"operation"`
 	Seed       int64       `json:"seed"`
 	Combatants []Combatant `json:"combatants"`
-	Arena      *State      `json:"arena"`
-	Entry      string      `json:"entry"`
-	Pass       bool        `json:"pass"`
+	// Foes are built from monsters and join the combatants as given (BE_S08_36).
+	Foes  []Foe  `json:"foes"`
+	Arena *State `json:"arena"`
+	Entry string `json:"entry"`
+	Pass  bool   `json:"pass"`
 }
 
 // Current is whose turn it is and the AP they have left.
@@ -273,22 +294,28 @@ func newTurn(state State, id string) Turn {
 }
 
 func start(ruleset *data.Ruleset, input Input) (Result, error) {
+	built, err := buildFoes(ruleset, input.Foes)
+	if err != nil {
+		return Result{}, err
+	}
+	var all []Combatant = append(slices.Clone(input.Combatants), built...)
 	var combatants []encounter.Combatant
-	for _, each := range input.Combatants {
-		combatants = append(combatants, encounter.Combatant{ID: each.ID, Initiative: each.Initiative, Agility: each.Agility, Luck: each.Luck})
+	for _, each := range all {
+		combatants = append(combatants, encounter.Combatant{ID: each.ID, Initiative: each.Initiative, Agility: each.Agility, Luck: each.Luck, Rolls: each.Rolls})
 	}
 	started, err := encounter.Run(ruleset, encounter.Input{Operation: encounter.OperationStart, Combatants: combatants})
 	if err != nil {
 		return Result{}, err
 	}
 	var state State = State{Seed: input.Seed, Encounter: started.Encounter, Ledger: []Ledger{}}
-	for _, each := range input.Combatants {
+	for _, each := range all {
 		var control Control = each.Control
 		if control == "" {
 			control = ControlManual
 		}
 		state.Combatants = append(state.Combatants, Fighter{ID: each.ID, Side: each.Side, Control: control, HP: each.HP, HPMax: each.HP,
-			AP: each.AP, Menu: each.Menu, Attacker: each.Attacker, Damage: each.Damage, Dice: each.Dice, Defender: each.Defender})
+			AP: each.AP, Menu: each.Menu, Attacker: each.Attacker, Damage: each.Damage, Dice: each.Dice, Defender: each.Defender,
+			Owner: each.Owner, Kind: each.Kind})
 	}
 	state.Turn = newTurn(state, started.Current.ID)
 	if err := playAuto(ruleset, &state); err != nil {

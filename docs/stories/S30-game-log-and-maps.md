@@ -18,3 +18,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 **GitHub:** story [#559](https://github.com/SETA1609/riftweave-core/issues/559); tasks [`BE_S30_01_game-log` #555](https://github.com/SETA1609/riftweave-core/issues/555), [`FE_S30_02_game-log-panel` #556](https://github.com/SETA1609/riftweave-core/issues/556), [`BE_S30_03_map-state` #557](https://github.com/SETA1609/riftweave-core/issues/557), [`FE_S30_04_map-page` #558](https://github.com/SETA1609/riftweave-core/issues/558).
 
 **Done when:** every issue above is done, and a GM and two players in one room see each other's rolls in the log and play an encounter on a shared map.
+
+**Closed issues:**
+
+- [x] `BE_S30_01_game-log` The game log: a readable line for every roll and step (backend) (#598, 2026-12-10)

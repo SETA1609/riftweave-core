@@ -320,8 +320,13 @@ and `e2e/app.spec.ts` over both transports]
   `de.json`, and `es.json`, each with that area's keys without the area's name. All are bundled
   with the app, so a static build needs no fetch; a key missing from a language falls back to
   English. A menu entry's key is `menu.<key of backend/contract/menu.json>`.
-  - **Shared areas** (`abbr`, `app`, `language`, `menu`, `modules`, `nav`, `network`, `screen`,
-    `settings`, `theme`) live in `frontend/src/locales/<area>/` and `i18n.ts` loads them.
+  - **Shared areas** (`abbr`, `app`, `color`, `count`, `language`, `menu`, `modules`, `nav`, `network`,
+    `screen`, `settings`, `theme`) live in `backend/contract/locales/<area>/`, beside `menu.json`, and
+    `i18n.ts` loads them. The Go core reads the same files (`backend/internal/i18n`: `Translate(language,
+    key, values)`, English as the fallback, a plural as `<key>_one` and `<key>_other`), so the
+    frontend, the CLI's printouts, and the PDF exports say the same words. The shared cases are
+    `ruleset/tests/i18n/vectors.json`, run by `go test` and, from FE_S11_06, by Vitest. The agent
+    CLI's JSON and the MCP results are the command contract and stay English.
   - **A page's own area** lives with the page: `frontend/src/app/<page>/locales/` for a page in a
     folder (`bestiary`, `encounter`), `frontend/src/locales/<area>/` for a screen that is one file
     (`sheet.ts`). The page registers it in its constructor,
@@ -345,7 +350,7 @@ and `e2e/app.spec.ts` over both transports]
   returns them. The settings file's rule messages are the Go CLI's words, shared with it
   ([settings.md](settings.md)). [A]
 - **Checked by tests.** `i18n.spec.ts` fails when a locale file sits at the top of
-  `src/locales/`, when a locale folder lacks a language or a language's keys differ from
+  `src/locales/` or `backend/contract/locales/`, when a locale folder lacks a language or a language's keys differ from
   `en.json`'s, when a file reads an area that is neither shared nor registered by its page, when a
   menu entry has no key, and when a
   template shows a literal word or a written-out `label`, `title`, `message`, `placeholder`,

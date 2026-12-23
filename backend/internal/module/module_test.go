@@ -138,7 +138,7 @@ func TestTheRepositorysModulesDiscoverAndKeepTheirManifests(t *testing.T) {
 	}
 	var found = ids(registry.Modules())
 	slices.Sort(found)
-	if !slices.Equal(found, []string{"example_module", "factions", "wuxing"}) {
+	if !slices.Equal(found, []string{"example_campaign", "example_module", "factions", "wuxing"}) {
 		t.Errorf("modules %v", found)
 	}
 	for _, found := range registry.Modules() {

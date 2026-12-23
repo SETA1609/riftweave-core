@@ -1,5 +1,4 @@
 #### FE_S21_09_rules-reader-page Read the SRD in the app like a wiki
-- Status: todo
 - Priority: medium
 - Needs: DE_S21_08_srd-web-export, FE_S08_12_back-on-every-screen
 - Modified: 2026-11-27

@@ -17,6 +17,7 @@ Session
   start     the actor snapshot when the run began
   log[]     every command, in order: { command, input }
   actor     the current snapshot
+  summons[] the live summons and minions, oldest first (casting.md#the-summon-record)
 ```
 
 ## Rules
@@ -35,6 +36,17 @@ Session
 
 What this gives: a save file, a replay, a bug report that reproduces, and a way to turn a real
 run into vectors, all from one mechanism.
+
+## Summon records in a session
+
+A summon or a minion is its own entity, tied to its owner, so it is a record of the session and not a
+field of the actor: a session still holds one stored actor. The record is `summon_instance` in
+`backend/contract/common.json` (fields in [casting.md](casting.md#the-summon-record)), and `summons` holds
+them oldest first. An arena fighter that is a record carries `owner` and `kind` too. A session is refused,
+with the record named, when a record names a group `core:summon/<key>` the data does not define, a
+monster its group does not list, or an owner that is not a fighter of the session: `actor` (the session's own
+actor), a party character's `id` or `name`, or an arena fighter's `id`. [A: `actor` as the name of the session's
+own actor, since a stored actor has no name; DE_S06_07]
 
 ## The stored actor
 

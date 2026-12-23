@@ -7,7 +7,7 @@ Run `python ruleset/scripts/contract_diagram.py --write` after a contract change
 `test_contract_diagram.py` fails until the page matches. What the contract is:
 [README.md](README.md#commands) and [contract.md](../core/contract.md).
 
-37 commands. Each is a class diagram of its input and its result; a field whose type is
+38 commands. Each is a class diagram of its input and its result; a field whose type is
 a shared type of `common.json` links to it, and the shared types are drawn once, below.
 
 ## Shared types
@@ -51,9 +51,16 @@ classDiagram
         integer hp
         string id
         integer initiative
+        summon_kind kind
         integer lck
         object menu
+        string owner
         enum side
+    }
+    class arena_foe {
+        enum control
+        integer count
+        string monster
     }
     class attributes {
     }
@@ -144,6 +151,7 @@ classDiagram
         string rules_version
         object ruleset
         stored_actor start
+        List~summon_instance~ summons
     }
     class session_step {
         enum as
@@ -157,14 +165,14 @@ classDiagram
         string background
         key build_key
         integer coins
-        List~object~ conditions
+        actor_conditions conditions
         object equipped
         List~key~ flags
         pools growth
         List~item_instance~ inventory
         List~key~ known_effects
         integer level
-        List~object~ modifiers
+        actor_modifiers modifiers
         object perks
         string race
         object resources
@@ -174,6 +182,19 @@ classDiagram
         List~key~ tags
         List~held_template~ templates
         integer xp
+    }
+    class summon_instance {
+        actor_conditions conditions
+        string group
+        integer hp
+        string id
+        integer initiative
+        summon_kind kind
+        integer level
+        actor_modifiers modifiers
+        string monster
+        string owner
+        integer turns_left
     }
     actor --> attributes : attributes
     actor --> skills : skills
@@ -188,6 +209,7 @@ classDiagram
     session --> session_step : log
     session --> stored_actor : actor
     session --> stored_actor : start
+    session --> summon_instance : summons
     stored_actor --> attributes : attributes
     stored_actor --> held_template : templates
     stored_actor --> item_instance : inventory
@@ -313,6 +335,7 @@ classDiagram
         arena arena
         List~arena_combatant~ combatants
         string entry
+        List~arena_foe~ foes
         enum operation
         boolean pass
         integer seed
@@ -324,8 +347,10 @@ classDiagram
     }
     class arena
     class arena_combatant
+    class arena_foe
     arena_input --> arena : arena
     arena_input --> arena_combatant : combatants
+    arena_input --> arena_foe : foes
     arena_result --> arena : arena
 ```
 
@@ -799,6 +824,25 @@ classDiagram
     class encounter
     encounter_input --> encounter : encounter
     encounter_result --> encounter : encounter
+```
+
+## execute
+
+Run a plan: calls to functions found with search, the steps whose data is ready running together, each result passed on by a $ref. Answers every step's end in plan order.
+
+```mermaid
+classDiagram
+    class execute_input {
+        boolean dry_run
+        enum on_error
+        List~string~ return
+        List~object~ steps
+    }
+    class execute_result {
+        object returned
+        object steps
+        List~List~string~~ waves
+    }
 ```
 
 ## formula

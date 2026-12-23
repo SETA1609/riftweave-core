@@ -1,5 +1,4 @@
 #### GD_S21_02_srd-book-outline The SRD book's outline, and which prose a player reads
-- Status: todo
 - Priority: medium
 - Needs: —
 - Modified: 2026-11-21

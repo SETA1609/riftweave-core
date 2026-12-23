@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "ooze",
+      "base": "core:creature_type/ooze",
+      "overrides": {
+        "label": "Ooze",
+        "description": "A blind, quivering mass that flows over the cave floor and engulfs whatever it touches.",
+        "resist": { "slashing": 3, "piercing": 3 },
+        "effects": [{ "effect": "core:effect/damage_acid", "magnitude": 6, "target": "touch" }]
+      }
+    },
+    {
+      "key": "acid_ooze",
+      "base": "core:monster/ooze",
+      "templates": ["acid"],
+      "overrides": {
+        "attributes": { "end": 6 },
+        "level": 4,
+        "description": "A quivering mass that dissolves whatever it engulfs."
+      }
+    },
+    {
+      "key": "frost_ooze",
+      "base": "core:monster/ooze",
+      "templates": ["frost"],
+      "overrides": {
+        "attributes": { "end": 6 },
+        "description": "An ooze from the glacier caves, half slush, that numbs whatever it swallows.",
+        "level": 4
+      }
+    },
+    {
+      "key": "fire_ooze",
+      "base": "core:monster/ooze",
+      "templates": ["fire"],
+      "overrides": {
+        "attributes": { "end": 6 },
+        "description": "An ooze that soaked up a fire vent; it boils as it flows and sets alight what it engulfs.",
+        "level": 5
+      }
+    }
+  ]
+}

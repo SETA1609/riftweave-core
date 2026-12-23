@@ -1,0 +1,273 @@
+{
+  "$schema": "../../schemas/monster.schema.json",
+  "monsters": [
+    {
+      "key": "fire_elemental",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Fire Elemental",
+        "description": "A roiling mass of living flame that scorches everything in its path and leaves its victims burning.",
+        "level": 5,
+        "loot": [
+          { "table": "hoard_minor", "rolls": 2 },
+          { "item": "core:consumable/potion_fire_resistance", "chance": 30 }
+        ],
+        "attributes": { "str": 7, "agi": 6, "per": 4 },
+        "effects": [
+          { "effect": "core:effect/damage_fire", "magnitude": 7, "target": "ranged" },
+          { "effect": "core:effect/damage_fire", "magnitude": 6, "target": "touch" },
+          { "effect": "core:effect/burn", "magnitude": 3, "duration": 8, "target": "touch" }
+        ],
+        "tags": ["elemental", "fire"],
+        "core_drop": { "base_chance": 0.1, "min_grade": "lesser", "max_grade": "greater" },
+        "attacks": [
+          {
+            "key": "slam",
+            "weapon": "core:natural_weapon/slam",
+            "damage": { "type": "bludgeoning" },
+            "phase": "fire"
+          }
+        ],
+        "resist": { "fire": 20, "poison": 20 }
+      }
+    },
+    {
+      "key": "ember_drake",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Ember Drake",
+        "description": "A lesser dragon wreathed in living flame. Its breath sets the air alight and its touch leaves lingering burns.",
+        "size": "large",
+        "level": 6,
+        "loot": [{ "table": "hoard_major" }, { "table": "hoard_minor" }],
+        "attributes": { "end": 7, "str": 7, "per": 5 },
+        "effects": [
+          { "effect": "core:effect/damage_fire", "magnitude": 12, "target": "area", "radius": 3 },
+          {
+            "effect": "core:effect/burn",
+            "magnitude": 4,
+            "duration": 10,
+            "target": "area",
+            "radius": 3
+          }
+        ],
+        "tags": ["dragon", "elemental"],
+        "core_drop": { "base_chance": 0.09, "min_grade": "lesser", "max_grade": "common" },
+        "role": "boss",
+        "attacks": [{ "key": "claw", "weapon": "core:natural_weapon/claw", "phase": "fire" }],
+        "resist": { "fire": 10 }
+      }
+    },
+    {
+      "key": "storm_elemental",
+      "base": "core:monster/fire_elemental",
+      "templates": ["storm"],
+      "overrides": {
+        "label": "Storm Elemental",
+        "description": "A knot of wind and lightning that leaps between its foes.",
+        "level": 5,
+        "loot": [
+          { "table": "hoard_minor", "rolls": 2 },
+          { "item": "core:consumable/potion_minor_healing", "chance": 30 }
+        ],
+        "effects": [
+          { "effect": "core:effect/damage_shock", "magnitude": 7, "target": "ranged" },
+          { "effect": "core:effect/damage_shock", "magnitude": 6, "target": "touch" }
+        ],
+        "resist": { "$replace": { "shock": 20, "poison": 20 } },
+        "tags": ["elemental", "storm"]
+      }
+    },
+    {
+      "key": "acid_elemental",
+      "base": "core:monster/fire_elemental",
+      "templates": ["acid"],
+      "overrides": {
+        "label": "Acid Elemental",
+        "description": "A slumping mass of living acid that eats what it touches.",
+        "level": 5,
+        "loot": [
+          { "table": "hoard_minor", "rolls": 2 },
+          { "item": "core:consumable/potion_minor_healing", "chance": 30 }
+        ],
+        "effects": [
+          { "effect": "core:effect/damage_acid", "magnitude": 7, "target": "ranged" },
+          { "effect": "core:effect/damage_acid", "magnitude": 6, "target": "touch" }
+        ],
+        "resist": { "$replace": { "acid": 20, "poison": 20 } },
+        "tags": ["elemental", "acid"]
+      }
+    },
+    {
+      "key": "venom_elemental",
+      "base": "core:monster/fire_elemental",
+      "templates": ["venom"],
+      "overrides": {
+        "label": "Venom Elemental",
+        "description": "A coiling haze of poison in a body that will not hold still.",
+        "level": 5,
+        "loot": [
+          { "table": "hoard_minor", "rolls": 2 },
+          { "item": "core:consumable/potion_minor_healing", "chance": 30 }
+        ],
+        "effects": [
+          { "effect": "core:effect/damage_poison", "magnitude": 7, "target": "ranged" },
+          { "effect": "core:effect/damage_poison", "magnitude": 6, "target": "touch" },
+          { "effect": "core:effect/poison", "magnitude": 1, "duration": 25, "target": "touch" }
+        ],
+        "resist": { "$replace": { "poison": 20 } },
+        "tags": ["elemental", "venom"]
+      }
+    },
+    {
+      "key": "magma_titan",
+      "base": "core:monster/fire_elemental",
+      "overrides": {
+        "level": 26,
+        "loot": [{ "table": "hoard_major" }, { "table": "hoard_minor" }],
+        "label": "Magma Titan",
+        "description": "A walking mountain of molten rock.",
+        "size": "huge",
+        "role": "boss",
+        "attacks": [
+          {
+            "key": "magma_fist",
+            "label": "Magma Fist",
+            "weapon": "core:natural_weapon/slam",
+            "damage": { "type": "fire" },
+            "phase": "fire"
+          }
+        ],
+        "resist": { "$replace": { "fire": 40, "acid": 15 } }
+      }
+    },
+    {
+      "key": "ancient_dragon",
+      "base": "core:monster/ember_drake",
+      "overrides": {
+        "level": 30,
+        "label": "Ancient Dragon",
+        "description": "The oldest of the drakes, whose breath ends armies.",
+        "size": "huge",
+        "attacks": [{ "key": "bite", "weapon": "core:natural_weapon/bite", "phase": "fire" }],
+        "resist": { "fire": 30, "slashing": 5, "piercing": 5 }
+      }
+    },
+    {
+      "key": "ice_elemental",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Ice Elemental",
+        "description": "A frigid being of living ice that freezes the air around it and slows those who draw near.",
+        "phase": "water",
+        "loot": [
+          { "table": "hoard_minor" },
+          { "item": "core:consumable/coating_frost", "chance": 40 }
+        ],
+        "attributes": { "str": 6, "agi": 4 },
+        "effects": [
+          { "effect": "core:effect/damage_frost", "magnitude": 7, "target": "ranged" },
+          { "effect": "core:effect/damage_frost", "magnitude": 6, "target": "touch" },
+          { "effect": "core:effect/slow", "magnitude": 4, "duration": 10, "target": "ranged" }
+        ],
+        "tags": ["elemental", "ice"],
+        "core_drop": { "base_chance": 0.09, "min_grade": "lesser", "max_grade": "greater" },
+        "attacks": [
+          {
+            "key": "slam",
+            "weapon": "core:natural_weapon/slam",
+            "damage": { "type": "bludgeoning" },
+            "phase": "water"
+          }
+        ],
+        "resist": { "frost": 20 }
+      }
+    },
+    {
+      "key": "wisp",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Wisp",
+        "description": "A drifting mote of light that lures travellers off the path and burns them.",
+        "size": "tiny",
+        "level": 7,
+        "role": "minion",
+        "resist": { "radiant": 15 },
+        "effects": [{ "effect": "core:effect/damage_radiant", "magnitude": 8, "target": "ranged" }]
+      }
+    },
+    {
+      "key": "salamander",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Salamander",
+        "description": "A serpent-bodied warrior of the burning deep.",
+        "level": 12,
+        "attributes": { "str": 9 },
+        "loot": [
+          { "table": "hoard_major" },
+          { "item": "core:consumable/potion_fire_resistance", "chance": 30 }
+        ],
+        "attacks": [
+          {
+            "key": "fire_spear",
+            "label": "Fire Spear",
+            "weapon": "core:weapon/spear",
+            "damage": { "type": "fire" },
+            "phase": "fire"
+          }
+        ],
+        "resist": { "fire": 25 },
+        "tags": ["elemental", "fire"]
+      }
+    },
+    {
+      "key": "radiant_seraph",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Radiant Seraph",
+        "description": "A winged herald of a forgotten court, terrible in its certainty.",
+        "phase": "metal",
+        "level": 18,
+        "attributes": { "str": 12 },
+        "loot": [{ "table": "hoard_major" }],
+        "attacks": [
+          {
+            "key": "radiant_spear",
+            "label": "Radiant Spear",
+            "weapon": "core:weapon/spear",
+            "damage": { "type": "radiant" },
+            "phase": "metal"
+          }
+        ],
+        "resist": { "radiant": 25, "necrotic": 10 },
+        "tags": ["celestial"]
+      }
+    },
+    {
+      "key": "void_horror",
+      "base": "core:creature_type/elemental",
+      "overrides": {
+        "label": "Void Horror",
+        "description": "A thing from between the stars that unmakes minds by looking at them.",
+        "phase": "water",
+        "size": "large",
+        "level": 24,
+        "attributes": { "str": 15 },
+        "loot": [{ "table": "hoard_major" }],
+        "attacks": [
+          {
+            "key": "mind_rend",
+            "label": "Mind Rend",
+            "weapon": "core:natural_weapon/tentacle",
+            "damage": { "type": "psychic" },
+            "delivery": "instant",
+            "phase": "water"
+          }
+        ],
+        "resist": { "psychic": 30, "force": 10 },
+        "tags": ["aberration"]
+      }
+    }
+  ]
+}

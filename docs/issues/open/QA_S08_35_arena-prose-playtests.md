@@ -1,14 +1,14 @@
 #### QA_S08_35_arena-prose-playtests Arena playtests written in prose, run by an agent that checks every round's AP
-- Status: todo
 - Priority: medium
-- Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster
-- Modified: 2026-12-11
+- Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors, QA_S01_07_driver-plays-the-rules
+- Modified: 2026-12-16
 - Do: Owner request, 2026-12-11: combat playtests read better as prose in Markdown than as vectors, and an agent can run them. A vector checks one rule; a playtest checks that a fight plays as the rules say.
   - **The script format** (`docs/playtests/arena/README.md`): one Markdown file per playtest, in prose: who fights (character, build, loadout, level), against what (monsters, counts, `control`), the seed, what the agent tries each turn, what must hold every round, and the expected result or band. No code and no JSON in a script.
   - **The standing check:** in every round, every actor spends all the AP it was given: `arena_audit` is `ok` after each round, and a `passed` turn is allowed only where the script says so. A turn whose verdict is `unspent` fails the run.
   - **The runner:** an agent reads a script, fights it through the arena MCP tools, calls `arena_audit` after each round, (after S32: the arena functions, found by `search` and called in `execute` plans) and writes a run log beside it (`docs/playtests/arena/runs/<script>-<date>.md`): each round's actions, AP, and verdicts, the result, and pass or fail with the reason. The saved session goes in `docs/playtests/sessions/` so the run replays.
   - **First scripts:** the level 1 encounters of QA_S01_07 (one boss-role mob; two standard mobs) for a melee, a ranged, and a magic character; one with a two-strike light weapon (AGI 10 fencer), so a round of two strikes is checked; one with a turn passed on purpose.
   - What the arena could not do, or a rule read two ways, is filed as an issue.
+  - **Blocker added 2026-12-16 (PO_S00_14):** `QA_S01_07`: its first scripts are the level 1 encounters of QA_S01_07.
 - Keys: the prose script format; `docs/playtests/arena/`
 - Files: ~10 (docs/playtests/arena/README.md, the scripts, docs/playtests/arena/runs/, docs/playtests/sessions/, docs/playtests/README.md, docs/decisions/QA_S08_35_arena-prose-playtests.md)
 - See: docs/issues/open/BE_S08_33_arena-mcp-tools.md, docs/issues/open/QA_S01_07_driver-plays-the-rules.md, docs/issues/open/QA_S01_14_level-one-agent-human-pass.md, docs/playtests/README.md

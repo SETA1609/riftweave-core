@@ -1,5 +1,4 @@
 #### BE_S30_03_map-state Maps: an image, tokens, fog of war, and templates as session steps (backend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S10_05_battle-grid-steps
 - Modified: 2026-12-06

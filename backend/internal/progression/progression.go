@@ -55,6 +55,8 @@ const (
 	NeedsPerk        Needs = "perk"
 	NeedsWeapon      Needs = "weapon"
 	NeedsNotExcluded Needs = "not_excluded"
+	// NeedsTemplate is the entry of a perk only a character template grants (GD_S20_16, BE_S20_17).
+	NeedsTemplate Needs = "template"
 )
 
 type unmet struct {
@@ -424,6 +426,11 @@ func takePerk(ruleset *data.Ruleset, sheet *actor.Actor, held map[string]int64, 
 	sort.Strings(others)
 	for _, other := range others {
 		failed = append(failed, unmet{Needs: NeedsNotExcluded, Key: other})
+	}
+	// A template-only perk is granted by a character template, never taken at a level up
+	// (docs/core/progression.md, TEMPLATE_ONLY_FLAG in kernel_reference.py).
+	if feature.TemplateOnly {
+		failed = append(failed, unmet{Needs: NeedsTemplate})
 	}
 	if len(failed) > 0 {
 		return perkResult{Perk: key, Rank: rank, Unmet: failed}, nil

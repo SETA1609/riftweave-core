@@ -20,7 +20,7 @@ changelog. The owner moves the fragments into the changelog at a release.
   [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) category: `Added:`, `Changed:`,
   `Deprecated:`, `Removed:`, `Fixed:`, or `Security:`. A renamed or removed key breaks
   consumers, so add **(breaking)** to that bullet.
-- **No other headings**, no `Status:` line (status lives in the issue file), and no
+- **No other headings**, no `Status:` line (an issue's status is its directory), and no
   `Last updated:` line (a release sets it).
 - End the file with a newline.
 - Work with no issue gets no fragment: add its file to `docs/issues/open/` first.
@@ -44,7 +44,7 @@ From the repo root (`DT` is `uv run --project tools/devops --locked --no-dev dev
 
 The owner releases in a pull request of its own, for its own issue; the whole procedure, with
 the version and the tag, is in [CONTRIBUTING.md](../CONTRIBUTING.md#releasing). Run `release` on
-a branch made from the latest `development`, so the squash-merge subjects that added the fragments give the PR
+a branch made from the latest `main`, so the squash-merge subjects that added the fragments give the PR
 numbers, then add that issue's own fragment (it goes into the next release), so the branch check
 passes.
 

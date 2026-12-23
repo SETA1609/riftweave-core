@@ -7,7 +7,7 @@ on:
     inputs:
       base:
         description: The branch to compare against
-        default: development
+        default: main
       threshold:
         description: The slowdown in percent that fails
         default: "5"

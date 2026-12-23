@@ -11,7 +11,7 @@ Layering rules live in [armor-layering.md](armor-layering.md).
 
 The armor system replaces the legacy D&D-style AC model with a **damage reduction (DR)**
 model. Armor is organized by **slot**, **layer**, and **material** — each piece provides
-a flat DR value that stacks with other worn pieces.
+a flat DR value that stacks with other worn pieces. A worn set's band scales by tier ([combat.md](./combat.md) §10): early light 1–3, medium 2–4, heavy 3–6 (under hits of 4–7); mid light 2–4, medium 3–6, heavy 5–10 (under 7–12); high light 3–5, medium 5–8, heavy 8–14 (under 10–16); endgame light 4–6, medium 6–10, heavy 10–18 (under 14–22).
 
 Data lives in [`ruleset/data/equipment/armor.json`](../../ruleset/data/equipment/armor.json),
 governed by `equipment.schema.json`. Materials that modify armor are in

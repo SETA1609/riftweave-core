@@ -55,7 +55,7 @@ Recommended creation order (see [`character-creation.md`](./character-creation.m
 ### Flat bonuses
 
 A background raises at least three skills by a flat amount, once, at creation, so those start higher
-than the rest (owner, 2026-12-11, GD_S01_15). There is no choice to make: the bonuses are the
+than the rest. There is no choice to make: the bonuses are the
 background's. Weapon variety comes from having more backgrounds that raise a weapon
 ([GD_S01_16](../issues/open/GD_S01_16_weapon-backgrounds.md)), not from picking one skill of a list.
 

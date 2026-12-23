@@ -9,3 +9,7 @@ Roadmap: [M6](../../ROADMAP.md#m6-content-parity). Format and rules: [README.md]
 **Spec:** `docs/core/` for kernel rules, `docs/modules/` for module rules.
 
 **Done when:** the content targets above are met and pass the balance checks; a referee can budget an encounter and a day of travel from data; six pre-built characters exist; three tabletop sessions with new players are logged (M6-13).
+
+**Closed issues:**
+
+- [x] `M6-01` File the content parity and tabletop plan (#163, 2026-11-13)

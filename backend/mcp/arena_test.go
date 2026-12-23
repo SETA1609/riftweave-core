@@ -97,14 +97,13 @@ func affordableAttack(t *testing.T, served *Server) string {
 
 func TestTheArenaToolsAreListedWithTheSessionTools(t *testing.T) {
 	served, _ := server(t, false)
-	names := strings.Join(toolNames(t, served), " ")
 	for _, name := range arenaTools {
-		if !strings.Contains(names, name) {
-			t.Errorf("tools/list has no %s", name)
+		if !hasFunction(t, served, name) {
+			t.Errorf("search finds no %s", name)
 		}
 	}
-	if !strings.Contains(names, "arena ") && !strings.Contains(names, " arena") {
-		t.Error("the arena command keeps its generated tool")
+	if !hasFunction(t, served, "arena") {
+		t.Error("the arena command keeps its function")
 	}
 }
 

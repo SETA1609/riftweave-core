@@ -26,6 +26,7 @@ What the API should become, resource by resource, is the proposal in
 | --- | --- | --- |
 | `POST /v1/commands/{command}` | the command's input ([README.md](README.md#commands)) | the command's result; every command but `dev` |
 | `GET /v1/commands` | none | every command with its contract summary, sorted by name |
+| `GET /v1/tools` | none | `{ "tools": [...] }`: the two tool definitions the page registers, the same as the stdio MCP server lists (BE_S32_03) |
 | `POST /v1/sessions` | `{ "start": <stored actor> }` | the `session` command's `start` |
 | `POST /v1/sessions/step` | `{ "session", "step" }` | the `session` command's `step` |
 | `POST /v1/sessions/replay` | `{ "session" }` | the `session` command's `replay` |
@@ -92,6 +93,8 @@ accessories, consumables, gear, materials, gems, crafted_items, monsters, spells
 races, backgrounds, skills, conditions, and effects. It holds no rule; it reads rows.
 
 - **`price_copper`** (BE_S08_27) is a computed field on every row that has a `cost`: the cost in copper, so a filter and a sort compare prices written in different coins. No row stores it. A `crafted_items` row is composed from its base, material, and gem: its `phase` is the gem's, else the material's, else the base's, and its `price_copper` is the base's times the material's `value_factor`, rounded down (the gem adds nothing [A]).
+
+- **`features` columns** (BE_S01_21): `prerequisite.level` is the level a perk needs, and `changes` lists the targets of its `modifiers`, then the keys its `unlocks` name (`hp`, `ap`, `heavy_swing`), each once, in the data's order; a perk that changes nothing has an empty list. Both are display: no row stores `changes`, and it holds no rule. A filter takes `prerequisite.level` as a range and `changes` as one word; both sort.
 
 - **`collections`** lists them in that order, each with its label, its row count, and its columns.
 - **`list`** returns one collection's rows. A row is resolved as validate.py composes it

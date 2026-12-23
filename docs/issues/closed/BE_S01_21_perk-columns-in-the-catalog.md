@@ -1,0 +1,13 @@
+#### BE_S01_21_perk-columns-in-the-catalog The perk table shows a perk's level and what it changes (backend)
+- Merged: #696, 2026-12-22
+- Priority: medium
+- Needs: —
+- Modified: 2026-12-16
+- Do: Owner request, 2026-12-16: the perk veto (`GD_S01_03_perk-throughput-veto`) judges each perk by what it does, checked by hand in the compendium. The `features` collection's columns are `label`, `type`, `category`, `prerequisite`, `ranks` [V 2026-12-16, `backend/internal/catalog/catalog.go`]: the level a perk needs is inside `prerequisite`, and what it changes (its `modifiers`, `unlocks`, `rider`) is in no column, so a table cannot be sorted or read for throughput.
+  - **Columns:** add the level (`prerequisite.level`) and a `changes` column that lists the targets of the perk's `modifiers`, then its `unlocks`, as words the page can show (`hp`, `ap`, `damage`, a maneuver), each once, in the data's order. Display only: the column holds no rule and no number the rules compute.
+  - **Filters and sort** already take a dotted path into the resolved row; a vector pins that `prerequisite.level` filters by range and sorts, and that `changes` filters by one target.
+  - The collection's `ranks`, `type`, and `category` columns stay.
+- Keys: the `features` collection's columns
+- Files: ~6 (backend/internal/catalog/catalog.go, its test, ruleset/tests/vectors/catalog.json, docs/backend/api.md, docs/decisions/BE_S01_21_perk-columns-in-the-catalog.md, changes/BE_S01_21_perk-columns-in-the-catalog.md)
+- See: backend/internal/catalog/catalog.go, docs/backend/api.md, docs/issues/done/BE_S08_10_compendium-catalog-cli.md
+- Done when: `catalog collections` names the new columns for `features`; a vector lists perks filtered to levels 5 to 10 and to one target, sorted by level, in Python and in Go; the tests pass.

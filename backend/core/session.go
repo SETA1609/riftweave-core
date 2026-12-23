@@ -14,6 +14,7 @@ import (
 	"github.com/SETA1609/riftweave-core/backend/internal/data"
 	"github.com/SETA1609/riftweave-core/backend/internal/encounter"
 	"github.com/SETA1609/riftweave-core/backend/internal/stored"
+	"github.com/SETA1609/riftweave-core/backend/internal/summon"
 )
 
 // SessionStep is one command in a session's log, with its input as it was given.
@@ -49,6 +50,9 @@ type Session struct {
 	// Arena is the playtest fight (docs/backend/sessions.md#the-arena): arena steps change it, and a
 	// replay rebuilds it from the log, seed and all.
 	Arena *arena.State `json:"arena,omitempty"`
+	// Summons are the live summons and minions, oldest first (DE_S06_07). The actor does not change:
+	// a session still holds one actor.
+	Summons []summon.Instance `json:"summons,omitempty"`
 }
 
 // SessionBestiary is the bestiary's marks in a session.
@@ -121,6 +125,11 @@ func init() { commands["session"] = bind(runSession) }
 
 // runSession is the `session` command (docs/backend/sessions.md). It holds no rule.
 func runSession(ruleset *data.Ruleset, input sessionInput) (sessionResult, error) {
+	if input.Session != nil {
+		if err := checkSummons(ruleset, input.Session); err != nil {
+			return sessionResult{}, err
+		}
+	}
 	switch input.Operation {
 	case operationStart:
 		if input.Start == nil {
@@ -692,14 +701,30 @@ func writeBestiary(session *Session, result map[string]any) {
 	session.Bestiary = &SessionBestiary{Knowledge: knowledge}
 }
 
+// decodeStepInput decodes a step's input as the JSON object its command reads. A missing or null
+// input is {}; any other value that is not an object is bad input, named for the step's command.
+func decodeStepInput(step SessionStep) (map[string]any, error) {
+	if len(step.Input) == 0 {
+		return map[string]any{}, nil
+	}
+	var input map[string]any
+	if err := json.Unmarshal(step.Input, &input); err != nil {
+		return nil, fmt.Errorf("%w: session step %s input must be a JSON object: %v", ErrInput, step.Command, err)
+	}
+	if input == nil {
+		return map[string]any{}, nil
+	}
+	return input, nil
+}
+
 // applySessionStep runs one step on the session: its state fills the input, the actor runs the
 // step, and the state keeps the result. A step that fails changes nothing.
 func applySessionStep(ruleset *data.Ruleset, session *Session, step SessionStep) (json.RawMessage, error) {
 	var run SessionStep = step
 	adapter, stateful := sessionStateAdapters[step.Command]
 	if stateful {
-		var input map[string]any
-		if err := json.Unmarshal(step.Input, &input); err != nil {
+		input, err := decodeStepInput(step)
+		if err != nil {
 			return nil, err
 		}
 		adapter.fill(session, input)
@@ -744,8 +769,8 @@ func applyStep(ruleset *data.Ruleset, current stored.Actor, step SessionStep) (s
 	if err != nil {
 		return stored.Actor{}, nil, err
 	}
-	var input map[string]any
-	if err := json.Unmarshal(step.Input, &input); err != nil {
+	input, err := decodeStepInput(step)
+	if err != nil {
 		return stored.Actor{}, nil, err
 	}
 	var adapter sessionAdapter = sessionAdapters[step.Command]

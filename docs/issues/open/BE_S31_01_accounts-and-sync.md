@@ -1,13 +1,13 @@
 #### BE_S31_01_accounts-and-sync Accounts, sync between devices, and share links (backend)
-- Status: todo
 - Priority: medium
-- Needs: —
-- Modified: 2026-12-06
+- Needs: BE_S10_01_room-log-supabase
+- Modified: 2026-12-16
 - Do: D&D Beyond keeps a player's characters and campaigns in an account on every device; here they live in one browser or in files. The API guide (docs/backend/api-guide.yml) left sign-in open.
   - **Sign-in** through the same provider rooms use (BE_S10_01) [A, decided in the issue's spec step], optional: the app stays fully usable offline and without an account.
   - **Sync:** characters, saved games, saved encounters, campaigns, and homebrew modules as the resources of the API guide, merged by the existing sync rule (revisions, diverged kept for the person to choose).
   - **Share links:** a read-only link to a character or a homebrew module.
   - **Roles:** the open questions of the API guide on who may call what are answered here.
+  - **Blocker added 2026-12-16 (PO_S00_14):** `BE_S10_01`: sign-in uses the provider rooms chose (BE_S10_01's spec step), so it cannot start before it.
 - Keys: accounts; the sync endpoints; share links
 - Files: ~16 (backend/cmd/riftweave-server/ auth and sync handlers and tests, backend/contract/common.json, docs/backend/api.md, docs/backend/api-guide.yml, docs/backend/accounts.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
 - See: docs/backend/api-guide.yml, docs/backend/files.md#the-character-list

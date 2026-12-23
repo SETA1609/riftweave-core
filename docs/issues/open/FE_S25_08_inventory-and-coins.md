@@ -1,5 +1,4 @@
 #### FE_S25_08_inventory-and-coins Inventory, equipment, and coins on the sheet (frontend)
-- Status: todo
 - Priority: high
 - Needs: FE_S25_07_current-character-profile-page
 - Modified: 2026-12-06

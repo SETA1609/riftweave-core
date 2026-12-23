@@ -175,10 +175,13 @@ class TestBestiary(unittest.TestCase):
                 self.assertTrue(errors)
 
     def test_bases_then_variants_then_one_off_monsters(self):
-        rows = raw_monsters()
-        parent = {row["key"]: row["base"].removeprefix("core:monster/") for row in rows if row["base"].startswith("core:monster/")}
-        group = [0 if row["key"] in parent.values() else 1 if row["key"] in parent else 2 for row in rows]
-        self.assertEqual(group, sorted(group))
+        # In each family file (GD_S02_10 split core.json by family).
+        parent = {row["key"]: row["base"].removeprefix("core:monster/") for row in raw_monsters() if row["base"].startswith("core:monster/")}
+        for path in sorted(p for p in (DATA / "monsters").glob("*.json") if p.name != "templates.json"):
+            with self.subTest(path.name):
+                rows = json.loads(path.read_text())["monsters"]
+                group = [0 if row["key"] in parent.values() else 1 if row["key"] in parent else 2 for row in rows]
+                self.assertEqual(group, sorted(group))
 
     def test_no_name_from_another_franchise(self):
         for row in monsters():

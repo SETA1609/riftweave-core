@@ -774,6 +774,9 @@ type Feature struct {
 	Excludes []string `json:"excludes"`
 	// Rider is the maneuver ref a rider perk puts on plain attacks; empty for most.
 	Rider string `json:"rider"`
+	// TemplateOnly marks a perk only a character template grants: take_perk refuses it at a level
+	// up with the unmet entry needs template (GD_S20_16, BE_S20_17).
+	TemplateOnly bool `json:"template_only"`
 }
 
 // Race is what character creation needs of one row of races/core.json (BE_S07_08).

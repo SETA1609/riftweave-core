@@ -199,8 +199,11 @@ export class Encounter {
   async picked(actor: MenuActor, entry: Picked): Promise<void> {
     const session = this.session();
     if (!session) return;
-    const answer = await this.call(() => this.api.step(session, { command: 'actions', input: { actor: { attributes: actor.attributes }, actions: [entry.key] } as unknown as SessionStep['input'] }));
-    if (answer) await this.saves.record(answer.session);
+    const id = this.saves.current()?.id;
+    await this.call(async () => {
+      const answer = await this.api.step(session, { command: 'actions', input: { actor: { attributes: actor.attributes }, actions: [entry.key] } as unknown as SessionStep['input'] });
+      if (id) await this.saves.record(id, answer.session);
+    });
   }
 
   update(id: string, field: 'surprise' | 'hp' | 'mp' | 'ap', value: boolean | number): void {
@@ -248,10 +251,14 @@ export class Encounter {
   private async run(input: EncounterInput): Promise<Fight | null> {
     const session = this.session();
     if (!session) return this.call(() => this.api.encounter(input));
+    const id = this.saves.current()?.id;
     const sent = input.operation === ENCOUNTER.TurnEnd ? { operation: ENCOUNTER.TurnEnd } : input;
-    const answer = await this.call(() => this.api.step(session, encounterStep(sent as EncounterInput)));
+    const answer = await this.call(async () => {
+      const step = await this.api.step(session, encounterStep(sent as EncounterInput));
+      if (id) await this.saves.record(id, step.session);
+      return step;
+    });
     if (!answer) return null;
-    await this.saves.record(answer.session);
     return answer.result as unknown as Fight;
   }
 }

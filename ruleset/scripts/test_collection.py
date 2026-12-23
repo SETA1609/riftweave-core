@@ -97,7 +97,7 @@ class TestTheDirectoryReader(unittest.TestCase):
         self.assertTrue(str(caught.exception).startswith("a.json: "))
 
     def test_one_core_file_reads_as_before(self):
-        for name in ("monsters", "features", "spells", "effects", "maneuvers", "builds", "stances"):
+        for name in ("features", "spells", "effects", "maneuvers", "builds", "stances"):
             with self.subTest(name):
                 core = json.loads((DATA / name / "core.json").read_text())[name]
                 self.assertEqual(collection.collection_rows(DATA / name, name), core)

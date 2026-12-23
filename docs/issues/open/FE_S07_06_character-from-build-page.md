@@ -1,5 +1,4 @@
 #### FE_S07_06_character-from-build-page A new character from a suggested build, in both apps (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S07_05_character-from-build-cli, M5-47, FE_S08_02_player-session-page, FE_S07_04_character-list-page, FE_S25_05_creation-flow-page
 - Modified: 2026-11-23

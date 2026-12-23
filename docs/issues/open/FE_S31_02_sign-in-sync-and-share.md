@@ -1,5 +1,4 @@
 #### FE_S31_02_sign-in-sync-and-share Sign in, sync, and share links in the app (frontend)
-- Status: todo
 - Priority: medium
 - Needs: BE_S31_01_accounts-and-sync, FE_S27_04_character-summary-store
 - Modified: 2026-12-06

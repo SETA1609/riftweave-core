@@ -1,12 +1,13 @@
 #### QA_S32_11_agent-with-two-tools An agent plays with only `search` and `execute`
-- Status: todo
 - Priority: medium
-- Needs: BE_S32_10_mcp-two-tools
-- Modified: 2026-12-14
+- Needs: BE_S32_10_mcp-two-tools, QA_S08_35_arena-prose-playtests, QA_S01_14_level-one-agent-human-pass
+- Modified: 2026-12-16
 - Do: Owner request, 2026-12-14: the two tools are only good if an agent finds its way with nothing else.
   - **The run:** an agent given no list of functions makes a character, reads its sheet, fights one `core:monster/bandit` in the arena for three rounds, and saves the session, using `search` to find each function and `execute` to call them, with at least one plan that runs two calls at once. The run log (`docs/playtests/mcp/runs/<date>.md`) records each `search` pattern, each plan, what failed, and how many tokens the tool descriptions and results used.
   - **Report:** whether the agent found every function with one or two searches; the plans that were refused and why (a missing `needs`, a bad `$ref`); descriptions and errors worth rewording. What it could not do is filed as issues.
   - **Replaces** the tool names in `QA_S01_14` and `QA_S08_35`, which now run through `execute`.
+  - **Blocker added 2026-12-16 (PO_S00_14):** `QA_S08_35`: it replaces the tool names inside this playtest, so the playtest exists first.
+  - **Blocker added 2026-12-16 (PO_S00_14):** `QA_S01_14`: it replaces the tool names inside this playtest, so the playtest exists first.
 - Keys: `docs/playtests/mcp/`
 - Files: ~4 (docs/playtests/mcp/README.md and runs/, docs/decisions/QA_S32_11_agent-with-two-tools.md, changes/QA_S32_11_agent-with-two-tools.md)
 - See: docs/playtests/README.md, docs/backend/mcp.md
