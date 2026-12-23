@@ -168,6 +168,20 @@ into it; `main` is protected and takes only story branches. The workflow that cl
 and regenerates `order.md` pushes to the story branch, never to `main`, which is why it works
 without a token. A story branch needs no changelog fragment of its own: it carries its issues'.
 
+For example, create `S06-bound-weapons-summoners` from the latest `main` once. For each
+issue, start from the latest commit on that story branch. Check the PR base before opening it,
+since GitHub defaults to `main`.
+
+| PR head | PR base | Merge method |
+| --- | --- | --- |
+| `BE_S06_08_casting-makes-summon-records` | `S06-bound-weapons-summoners` | Squash and merge |
+| `S06-bound-weapons-summoners` | `main` | Squash and merge |
+
+Wait for the last issue's closing workflow to update the story branch before merging the
+story PR. If the story continues after that squash, recreate its branch from the updated
+`main`. Move any outstanding issue work onto the fresh branch by rebasing only the issue's
+commits. This keeps previously squashed changes out of the next story PR.
+
 Open issue pull requests are rebased onto their story branch after every push to it, and open
 story pull requests onto `main` after every push to `main`
 (`.github/workflows/rebase-open-branches.yml`). Conflicts where both sides only added
