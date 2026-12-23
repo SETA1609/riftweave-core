@@ -1827,5 +1827,335 @@
     "expect": {
       "error": "the fight is over"
     }
+  },
+  {
+    "name": "start with foes: a manual fighter and two bandits built from the monster, bandit-1 before bandit-2 (BE_S08_36)",
+    "operation": "start",
+    "seed": 7,
+    "combatants": [
+      {
+        "id": "Mara",
+        "side": "party",
+        "control": "manual",
+        "initiative": 5,
+        "agi": 5,
+        "lck": 5,
+        "ap": 3,
+        "hp": 59,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "str": 6,
+              "per": 5,
+              "end": 5,
+              "int": 5,
+              "wil": 5,
+              "agi": 5,
+              "cha": 5,
+              "lck": 5
+            }
+          },
+          "loadout": {
+            "main": "one_handed",
+            "off": "empty",
+            "main_skill": "core:skill/blades",
+            "weapon_properties": [
+              "versatile"
+            ]
+          }
+        },
+        "attacker": {
+          "skill": 40,
+          "attributes": {
+            "str": 6,
+            "per": 5,
+            "end": 5,
+            "int": 5,
+            "wil": 5,
+            "agi": 5,
+            "cha": 5,
+            "lck": 5
+          },
+          "weapon_properties": [
+            "versatile"
+          ]
+        },
+        "damage": {
+          "type": "slashing",
+          "ability": "str"
+        },
+        "dice": "1d8",
+        "defender": {
+          "evasion_skill": 15,
+          "armor_dr": 0
+        }
+      }
+    ],
+    "foes": [
+      {
+        "monster": "core:monster/bandit",
+        "count": 2,
+        "control": "auto"
+      }
+    ],
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 0,
+        "encounter": {
+          "round": 1,
+          "order": [
+            "Mara",
+            "bandit-1",
+            "bandit-2"
+          ],
+          "turn": 0,
+          "acted": [],
+          "surprise": []
+        },
+        "ledger": [],
+        "combatants": [
+          {
+            "id": "Mara",
+            "side": "party",
+            "control": "manual",
+            "hp": 59,
+            "hp_max": 59,
+            "ap": 3,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "str": 6,
+                  "per": 5,
+                  "end": 5,
+                  "int": 5,
+                  "wil": 5,
+                  "agi": 5,
+                  "cha": 5,
+                  "lck": 5
+                }
+              },
+              "loadout": {
+                "main": "one_handed",
+                "off": "empty",
+                "main_skill": "core:skill/blades",
+                "weapon_properties": [
+                  "versatile"
+                ]
+              }
+            },
+            "attacker": {
+              "skill": 40,
+              "attributes": {
+                "str": 6,
+                "per": 5,
+                "end": 5,
+                "int": 5,
+                "wil": 5,
+                "agi": 5,
+                "cha": 5,
+                "lck": 5
+              },
+              "weapon_properties": [
+                "versatile"
+              ]
+            },
+            "damage": {
+              "type": "slashing",
+              "ability": "str"
+            },
+            "dice": "1d8",
+            "defender": {
+              "evasion_skill": 15,
+              "armor_dr": 0
+            }
+          },
+          {
+            "id": "bandit-1",
+            "side": "foes",
+            "control": "auto",
+            "hp": 23,
+            "hp_max": 23,
+            "ap": 3,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "str": 4,
+                  "end": 5,
+                  "agi": 4,
+                  "per": 4,
+                  "wil": 4
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty",
+                "main_skill": "core:skill/blades",
+                "weapon_properties": [
+                  "light",
+                  "finesse"
+                ]
+              }
+            },
+            "attacker": {
+              "skill": 30,
+              "attributes": {
+                "str": 4,
+                "end": 5,
+                "agi": 4,
+                "per": 4,
+                "wil": 4
+              },
+              "weapon_properties": [
+                "light",
+                "finesse"
+              ]
+            },
+            "damage": {
+              "type": "slashing",
+              "ability": "agi"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 30,
+              "armor_dr": 0
+            }
+          },
+          {
+            "id": "bandit-2",
+            "side": "foes",
+            "control": "auto",
+            "hp": 23,
+            "hp_max": 23,
+            "ap": 3,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "str": 4,
+                  "end": 5,
+                  "agi": 4,
+                  "per": 4,
+                  "wil": 4
+                }
+              },
+              "loadout": {
+                "main": "light",
+                "off": "empty",
+                "main_skill": "core:skill/blades",
+                "weapon_properties": [
+                  "light",
+                  "finesse"
+                ]
+              }
+            },
+            "attacker": {
+              "skill": 30,
+              "attributes": {
+                "str": 4,
+                "end": 5,
+                "agi": 4,
+                "per": 4,
+                "wil": 4
+              },
+              "weapon_properties": [
+                "light",
+                "finesse"
+              ]
+            },
+            "damage": {
+              "type": "slashing",
+              "ability": "agi"
+            },
+            "dice": "1d6",
+            "defender": {
+              "evasion_skill": 30,
+              "armor_dr": 0
+            }
+          }
+        ],
+        "turn": {
+          "id": "Mara",
+          "ap_start": 3,
+          "ap": 3,
+          "actions": []
+        }
+      },
+      "current": {
+        "id": "Mara",
+        "ap": 3
+      }
+    }
+  },
+  {
+    "name": "start with foes: an unknown monster is refused by name",
+    "operation": "start",
+    "seed": 7,
+    "combatants": [
+      {
+        "id": "Mara",
+        "side": "party",
+        "control": "manual",
+        "initiative": 5,
+        "agi": 5,
+        "lck": 5,
+        "ap": 3,
+        "hp": 59,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "str": 6,
+              "per": 5,
+              "end": 5,
+              "int": 5,
+              "wil": 5,
+              "agi": 5,
+              "cha": 5,
+              "lck": 5
+            }
+          },
+          "loadout": {
+            "main": "one_handed",
+            "off": "empty",
+            "main_skill": "core:skill/blades",
+            "weapon_properties": [
+              "versatile"
+            ]
+          }
+        },
+        "attacker": {
+          "skill": 40,
+          "attributes": {
+            "str": 6,
+            "per": 5,
+            "end": 5,
+            "int": 5,
+            "wil": 5,
+            "agi": 5,
+            "cha": 5,
+            "lck": 5
+          },
+          "weapon_properties": [
+            "versatile"
+          ]
+        },
+        "damage": {
+          "type": "slashing",
+          "ability": "str"
+        },
+        "dice": "1d8",
+        "defender": {
+          "evasion_skill": 15,
+          "armor_dr": 0
+        }
+      }
+    ],
+    "foes": [
+      {
+        "monster": "core:monster/nope"
+      }
+    ],
+    "expect": {
+      "error": "unknown monster \"core:monster/nope\""
+    }
   }
 ]
