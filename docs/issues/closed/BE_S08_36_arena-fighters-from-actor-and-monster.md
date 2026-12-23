@@ -1,4 +1,5 @@
 #### BE_S08_36_arena-fighters-from-actor-and-monster The arena builds its fighters from a stored actor and a monster key (backend)
+- Merged: #695, 2026-12-23
 - Priority: medium
 - Needs: BE_S08_32_arena-command, GD_S08_41_arena-fighter-build-rules
 - Modified: 2026-12-16

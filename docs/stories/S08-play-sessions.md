@@ -96,3 +96,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `GD_S08_41_arena-fighter-build-rules` The arena builds a fighter from who it is: the rules (ruleset) (#680, 2026-12-16)
 - [x] `BE_S08_43_session-step-null-input-and-panic-recovery` A session step with a null input no longer panics, and a panic cannot kill the MCP server (backend) (#687, 2026-12-17)
 - [x] `FE_S08_44_confirm-before-deleting-a-save` Deleting a saved game asks first (frontend) (#689, 2026-12-17)
+- [x] `BE_S08_36_arena-fighters-from-actor-and-monster` The arena builds its fighters from a stored actor and a monster key (backend) (#695, 2026-12-23)

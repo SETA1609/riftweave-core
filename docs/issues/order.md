@@ -14,7 +14,7 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 0 | S04 | ready | — | 3 |
 | 0 | S06 | ready | — | 2 |
 | 1 | S07 | first (5), blocked | S08 | 1 |
-| 0 | S08 | ready | S01, S06, S15 | 10 |
+| 0 | S08 | ready | S01, S06, S15 | 9 |
 | 0 | S09 | ready | — | 2 |
 | 0 | S10 | ready | — | 6 |
 | 0 | S11 | ready | — | 2 |
