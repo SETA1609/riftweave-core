@@ -1,4 +1,5 @@
 #### PO_S00_53_retain-story-branches Keep merged story branches as the issue history
+- Merged: #707, 2026-12-24
 - Priority: high
 - Needs: OPS_S00_20_story-branch-flow
 - Modified: 2026-12-24
