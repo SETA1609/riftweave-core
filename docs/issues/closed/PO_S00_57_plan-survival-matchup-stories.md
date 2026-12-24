@@ -1,4 +1,5 @@
 #### PO_S00_57_plan-survival-matchup-stories Give survival and damage matchups their own stories
+- Merged: #712, 2026-12-24
 - Priority: high
 - Needs: PO_S00_51_incremental-feature-delivery
 - Do: Move survival needs to S37 and both matchup modules to S38, where the damage-type rule decides their overlap before either ships.
