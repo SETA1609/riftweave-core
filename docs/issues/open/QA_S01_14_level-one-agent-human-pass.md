@@ -1,10 +1,11 @@
 #### QA_S01_14_level-one-agent-human-pass Play the level 1 fight as an agent through MCP and as a person in the app
 - Priority: medium
-- Needs: GD_S01_13_level-one-damage-and-cost, GD_S01_16_weapon-backgrounds, FE_S08_16_action-menu-page, FE_S29_06_encounter-builder-page
+- Needs: GD_S01_13_level-one-damage-and-cost, GD_S01_16_weapon-backgrounds, FE_S08_16_action-menu-page, FE_S28_04_spellbook-cast-and-learn
 - Modified: 2026-12-11
+- Delivery: Use the same party, opponents and rolls in the HTTP replay. The budget-based encounter builder stays in the later S14 and S29 work. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner decision, 2026-12-10: the opening fight is checked by an agent and by a person once MCP, the tooling, and the web app cover it, not by the driver alone. The human pass runs in the web app.
   - **Agent pass:** an agent makes the recommended characters and fights the QA_S01_07 encounters through the MCP tools (`session_start`, `session_step`) (after S32: `search`, then `execute` plans that call them), choosing its own actions each turn; the sessions are saved and replay.
-  - **Human pass:** a person makes a melee, a ranged, and a magic character in the app, builds the two encounters in the encounter builder, and fights them with the action menu; at least five fights each, logged.
+  - **Human pass:** a person makes a melee, a ranged, and a magic character in the app, sets up the two fixed QA_S01_07 encounters in the tracker, and plays them with the action menu and spellbook. Log at least five fights each.
   - **Report:** wins, losses, rounds, and what felt wrong, against the pass band, beside the driver's numbers; what MCP or the app could not do is filed as issues.
 - Keys: none
 - Files: ~4 (docs/playtests/README.md, docs/playtests/level-one-agent/, docs/playtests/level-one-human.md, docs/decisions/QA_S01_14_level-one-agent-human-pass.md)

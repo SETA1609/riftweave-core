@@ -1,7 +1,8 @@
 #### QA_S08_35_arena-prose-playtests Arena playtests written in prose, run by an agent that checks every round's AP
 - Priority: medium
-- Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors, QA_S01_07_driver-plays-the-rules
+- Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors, QA_S01_07_driver-plays-the-rules, FE_S08_34_arena-page, FE_S32_05_register-page-tools
 - Modified: 2026-12-16
+- Delivery: Repeat the opening round on the arena page and through HTTP and MCP. Compare AP, order, damage and the replayed state. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-11: combat playtests read better as prose in Markdown than as vectors, and an agent can run them. A vector checks one rule; a playtest checks that a fight plays as the rules say.
   - **The script format** (`docs/playtests/arena/README.md`): one Markdown file per playtest, in prose: who fights (character, build, loadout, level), against what (monsters, counts, `control`), the seed, what the agent tries each turn, what must hold every round, and the expected result or band. No code and no JSON in a script.
   - **The standing check:** in every round, every actor spends all the AP it was given: `arena_audit` is `ok` after each round, and a `passed` turn is allowed only where the script says so. A turn whose verdict is `unspent` fails the run.

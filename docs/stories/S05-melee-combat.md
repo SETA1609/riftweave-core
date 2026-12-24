@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Attacks follow the loadout, and melee, stances, defence, and maneuvers have their perk ladders.
 
+**Delivery:** Core. Run a fixed strike and shield block through `combat`, the S28 attack form and QA_S08_35. Compare the defense band, DR and HP before S16 adds variants. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

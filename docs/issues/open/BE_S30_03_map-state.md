@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: BE_S10_05_battle-grid-steps
 - Modified: 2026-12-06
+- Delivery: Give FE_S30_04 one legal move and a hidden token fixture. Verify visibility and AP after replay. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond's Maps VTT has uploaded maps, tokens, fog of war, area templates, and ping. BE_S10_05 gives a shared battle grid; this adds what is drawn on it.
   - **A map:** an image (from a campaign module's `maps` or a file the GM adds) with its grid scale.
   - **Tokens** for actors and monsters, which show HP, AC, and conditions from the actor.

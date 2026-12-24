@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: GD_S20_05_character-template-model, GD_S20_13_template-slot-naming, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16
+- Delivery: Apply and remove one template via character_template and the character sheet. Compare derived values after each step. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-20: the `nature` templates of the `lycanthropy` family (a template is named by its slot, GD_S20_13_template-slot-naming), written as data in the model of `GD_S20_05_character-template-model`.
   - **The werebeasts:** at least werewolf and werebear, then others (wererat, weretiger, wereboar) as the owner picks.
   - **Each adds** attributes and skills of its beast:

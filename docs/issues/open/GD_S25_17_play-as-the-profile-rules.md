@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: BE_S25_04_current-character-profile, FE_S25_15_profile-store-write
 - Modified: 2026-12-16
+- Delivery: Follow the stored actor into FE_S25_07, FE_S25_18 and FE_S25_19. Verify which revision is written after a session. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: split out of `FE_S25_07` (2026-12-16, PO_S00_14): the play pages run on a saved game today (`saves.current()`), and the profile is a separate record (`characters.current`). Write in `docs/backend/sessions.md` and `docs/core/state.md` (or the doc that holds the stored actor): **(1)** what "play as the profile" starts: a new session from the profile's stored actor, or the saved game that character last had, and what the player is asked when both exist; **(2)** what a session writes back (the actor's level, pools, inventory) and when (on save, on a step), with the new `revision` and `changed_by`; **(3)** what two devices or two tabs do when the character's revision moved (refuse and name it, as `BE_S25_14` does for a stale write); **(4)** what a play page with no profile does, and how it returns to where it was.
   - **Blocked by (stories):** S25 (`BE_S25_04`, `FE_S25_15`, both done) and S08 (the session model it writes into). It blocks `FE_S25_07`, `FE_S25_18`, `FE_S25_19`, and `FE_S25_08` (inventory).
 - Keys: the start and the write-back of a profile session, in `docs/backend/sessions.md`

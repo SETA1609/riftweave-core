@@ -14,6 +14,11 @@ An issue file has **no status line: its directory is its status** (OPS_S00_20).
 Every closed issue is also ticked in the **Closed issues** checklist at the end of its story file,
 with its title and pull request, so it stays visible after its file is flushed.
 
+## Feature delivery
+
+A feature follows [rules → backend → frontend → MCP and servers](../../ROADMAP.md#feature-delivery).
+Each issue closes its own stage. Use [the story format](../stories/README.md#story-and-issue-format) to record the final check and make a later override depend on it.
+
 ## How an issue closes
 
 An issue's pull request targets its story branch and is squash-merged into it

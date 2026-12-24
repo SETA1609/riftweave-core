@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: BE_S28_13_condition-duration-on-apply
 - Modified: 2026-12-09
+- Delivery: Compare the applied effect and remaining turns on the sheet with conditions after a tick and reload. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-09: the conditions panel should hold everything needed before the status is set, so it selects the duration type and the rest, and the effect list should show the condition's name, not `a → b`.
   - **What it does today** [V 2026-12-09, `conditions-panel.html`, `conditions-panel.ts`, `play-sheet.html`]: one select of effects, labelled `<effect key> → <condition names>`, and Apply; the duration is a select on the separate Status card, one per held condition, and only a rest reads it.
   - **The panel before Apply:** the effect (listed by the condition's name in the language, one line each, no key, no arrow), the **duration type** (turns, uses, while equipped, while applied, permanent, each named in the language), and a **count** that shows for `turns` and `uses` only. Apply sends them as one event (BE_S28_13). The held list under it shows the name, the duration, and the turns left.

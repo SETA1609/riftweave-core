@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: M5-61, GD_S17_13_ranger-switch-mixed-ladders
 - Modified: 2026-11-18
+- Delivery: Open a suggested build and play a shot. Compare the selected ladder, AP and remaining ammunition after reload. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: M5-61's ranged builds were written with the perks of 2026-11-18 and run out of ranged perks at level 18 (`docs/decisions/M5-61.md`). Rework them onto S17's ladders and add the two builds the new ladders make worth suggesting. Every page still says it is a suggestion and that nothing is gated.
   - **The archer takes the longbow line** (GD_S17_07): Full Draw, Bodkin Point, Held Breath, Arrow Storm, Far Mark, Heart Seeker.
   - **A new skirmisher takes the shortbow line**: Loose and Step, Quick Nock, Split Nock, Parting Shot, Running Archer, so the longbow and the shortbow archer differ in every tier.

@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Bound weapons work like other weapons, and the three summoner styles have their perks.
 
+**Delivery:** Core. GD_S06_06 and DE_S06_07 define the record. BE_S06_08, BE_S06_09 and BE_S08_38 use it in casting and the arena. FE_S08_39 shows it. QA_S08_40 verifies the turn and dismissal before companions. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

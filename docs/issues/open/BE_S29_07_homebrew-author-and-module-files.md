@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-10
+- Delivery: Give FE_S29_08 the author command fixture and exported module for the round trip. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond lets a player create homebrew of every kind, keep a collection, and share it with a campaign. Here `author` checks spells only, and custom monsters are S20's.
   - **`author` kinds:** `item`, `perk`, `race`, and `background`, beside `spell`, each checked as validate.py checks a core row (schema, refs, the 2NF gate, a perk's prerequisites), with the message naming the field.
   - **Choose what goes in** (owner, 2026-12-10): before an export the user picks which homebrew rows this module keeps; every row not picked stays in the collection, unchanged, for a future module. A row may be marked for a module that is not exported yet, so the next export of that module starts from it [A]. `author export` takes the chosen rows only.
