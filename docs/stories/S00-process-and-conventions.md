@@ -18,6 +18,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S00_07_dispatch-and-string-constants` | OPS | Dispatch by switch or table, and named constants for meaningful strings | — | — |
 | `FE_S00_09_frontend-unit-test-gaps` | FE | Unit specs for the frontend code that has none | — | — |
 | `PO_S00_10_close-stuck-po-issues` | PO | Close the four PO issues that merged as todo | — | — |
+| `PO_S00_52_flush-closed-issues` | PO | Flush closed issues and document the ten-file limit | — | OPS_S00_20_story-branch-flow |
 | `PO_S00_11_json-schema-theory` | PO | A theory page on JSON Schema: how it works, why, and for what | — | — |
 | `PO_S00_12_file-collection-split-issues` | PO | File the split of a collection into many files | — | — |
 

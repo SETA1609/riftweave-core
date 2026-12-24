@@ -27,8 +27,7 @@ issue from the branch name and:
 
 1. moves it from `open/` to `closed/`, with its `Merged:` line under the heading;
 2. ticks it in its story's **Closed issues** checklist: ``- [x] `<issue-id>` <title> (#<PR>, <date>)``;
-3. once `closed/` holds 10 files, deletes the ones ticked in a story (the **flush**): the
-   checklist keeps the id, title, and pull request, and git history keeps the file;
+3. [flushes the batch](#closed-issue-limit) when the tenth file arrives, keeping the story checklist;
 4. regenerates the table in [order.md](order.md), and commits all of it to the story branch.
 
 The story PR puts one squash commit on `main`. [Keep the story branch](../../CONTRIBUTING.md#branches-and-retained-history)
@@ -39,6 +38,23 @@ counts a ticked issue as merged, so a flushed issue never blocks the issues that
 **Dropping** an issue: move its file to `closed/` with a `Dropped: <reason> (<who>, <date>)` line
 and tick it in its story as ``- [x] `<issue-id>` <title> (dropped, <date>)``, in the pull request
 that decides it.
+
+## Closed issue limit
+
+**At most 10 issue files may accumulate in `closed/` across all stories.** The tenth
+closure triggers a flush of the entire batch. The workflow removes every file whose ID
+is ticked in a story’s **Closed issues** checklist. A complete batch leaves zero files.
+Git may omit the empty directory until the next closure.
+
+The [workflow settings](../../tools/devops/pyproject.toml) set `flush-closed-issues-at = 10`.
+Leave files without a matching tick in place and reconcile them with the merge or drop
+record before pruning. For an explicitly requested early flush, verify each issue’s ID,
+title and merge or drop details against its own story first. Preserve every checklist entry.
+
+After a flush, read the checklist for closure and run `roadmap-order show` to check
+dependencies. To find the last committed file, replace `<issue-id>` with the full ID in
+`git log --all -- docs/issues/closed/<issue-id>.md docs/issues/open/<issue-id>.md`.
+Use `git show <commit>:<path>` at a revision containing the file.
 
 ## Older issues
 
