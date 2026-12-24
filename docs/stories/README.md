@@ -32,7 +32,7 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S12-observability.md](S12-observability.md) | S12 Observability and dev tools |
 | [S13-content-perks-spells.md](S13-content-perks-spells.md) | S13 Content parity: perks, effects, and spells |
 | [S14-content-bestiary-table.md](S14-content-bestiary-table.md) | S14 Content parity: bestiary, items, and the table |
-| [S15-optional-modules.md](S15-optional-modules.md) | S15 Optional modules |
+| [S15-optional-modules.md](S15-optional-modules.md) | S15 Take a breakthrough on level-up |
 | [S35-persistent-companion.md](S35-persistent-companion.md) | S35 Bring a companion to a second fight |
 | [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
 | [S37-survival-needs.md](S37-survival-needs.md) | S37 Eat and drink before resting |

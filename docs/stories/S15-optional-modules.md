@@ -1,19 +1,24 @@
-# S15 Optional modules
+# S15 Take a breakthrough on level-up
 
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
-## S15 Optional modules
+## S15 Take a breakthrough on level-up
 
-**Goal:** The post-1.0 modules extend core through modifiers and rows, and core never needs them.
+**Goal:** Take one optional breakthrough on the level-up page. Prove eligibility, payment and replay before expanding the rewards.
 
-**Delivery:** Optional overrides after 1.0. Each row extends a [verified core action](../../ROADMAP.md#feature-sequence). Use its command and page, filing BE and FE issues for any missing support before calling that module playable. Compare only one new mechanic at a time. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+**Overrides:** After the S08 level-up check and 1.0, replace the progression threshold policy by key in the module manifest. GD_S15_04 settles the key. Test with the module absent, enabled and disabled again.
+
+**Delivery:** GD_S15_04 defines the threshold → BE_S15_10 resolves it in `progression` → FE_S15_11 presents it → QA_S15_12 compares the saved result over HTTP and MCP.
 
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
 | `GD_S15_04_breakthrough-advancement-module` | GD | Breakthrough advancement module | POST-04 | M1-03, PO_S01_01_licensing-audit-tag-v1, FE_S08_02_player-session-page |
-
-**GitHub:** story [#272](https://github.com/SETA1609/riftweave-core/issues/272); tasks [`GD_S15_01_crafting-module` #347](https://github.com/SETA1609/riftweave-core/issues/347), [`GD_S15_02_alchemy-module` #348](https://github.com/SETA1609/riftweave-core/issues/348), [`GD_S15_03_enchanting-module` #349](https://github.com/SETA1609/riftweave-core/issues/349), [`GD_S15_04_breakthrough-advancement-module` #350](https://github.com/SETA1609/riftweave-core/issues/350), [`GD_S15_05_companions-module` #351](https://github.com/SETA1609/riftweave-core/issues/351), [`GD_S15_06_mounts-vehicles-ships-module` #352](https://github.com/SETA1609/riftweave-core/issues/352), [`GD_S15_07_survival-needs-module` #353](https://github.com/SETA1609/riftweave-core/issues/353), [`GD_S15_08_weapon-advantage-module` #354](https://github.com/SETA1609/riftweave-core/issues/354).
+| `BE_S15_10_breakthrough` | BE | Resolve breakthrough through progression | — | GD_S15_04_breakthrough-advancement-module |
+| `FE_S15_11_breakthrough` | FE | Show breakthrough on the level-up page | — | BE_S15_10_breakthrough |
+| `QA_S15_12_breakthrough` | QA | Verify breakthrough across the page and servers | — | FE_S15_11_breakthrough |
 
 **Done when:** Each module validates independently. Its report identifies the keys overridden, a changed result with the module on, a rejected input and the original core result after disabling. Run each scenario through the command, Angular, HTTP and MCP.
+
+**GitHub:** story [#272](https://github.com/SETA1609/riftweave-core/issues/272); tasks [`GD_S15_01_crafting-module` #347](https://github.com/SETA1609/riftweave-core/issues/347), [`GD_S15_02_alchemy-module` #348](https://github.com/SETA1609/riftweave-core/issues/348), [`GD_S15_03_enchanting-module` #349](https://github.com/SETA1609/riftweave-core/issues/349), [`GD_S15_04_breakthrough-advancement-module` #350](https://github.com/SETA1609/riftweave-core/issues/350), [`GD_S15_05_companions-module` #351](https://github.com/SETA1609/riftweave-core/issues/351), [`GD_S15_06_mounts-vehicles-ships-module` #352](https://github.com/SETA1609/riftweave-core/issues/352), [`GD_S15_07_survival-needs-module` #353](https://github.com/SETA1609/riftweave-core/issues/353), [`GD_S15_08_weapon-advantage-module` #354](https://github.com/SETA1609/riftweave-core/issues/354).
