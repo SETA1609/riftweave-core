@@ -1,4 +1,5 @@
 #### PO_S00_54_plan-basic-crafting-story Give the basic craft its own story
+- Merged: #709, 2026-12-24
 - Priority: high
 - Needs: PO_S00_51_incremental-feature-delivery
 - Do: Move the one-recipe craft from S08 to S33, and keep the saved fighter, the turn ledger and summons in S08.

@@ -69,3 +69,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_53_retain-story-branches` Keep merged story branches as the issue history (#707, 2026-12-24)
 - [x] `PO_S00_51_incremental-feature-delivery` Plan playable core features and their optional overrides (#705, 2026-12-24)
 - [x] `PO_S00_52_flush-closed-issues` Flush closed issues and document the ten-file limit (#706, 2026-12-24)
+- [x] `PO_S00_54_plan-basic-crafting-story` Give the basic craft its own story (#709, 2026-12-24)
