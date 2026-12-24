@@ -1,4 +1,5 @@
 #### PO_S00_52_flush-closed-issues Flush closed issues and document the ten-file limit
+- Merged: #706, 2026-12-24
 - Priority: medium
 - Needs: OPS_S00_20_story-branch-flow
 - Modified: 2026-12-24
