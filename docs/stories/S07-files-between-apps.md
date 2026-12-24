@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A file, a character, or a build made in one app opens in the other, and a character is created in either app through one form that the core checks step by step. The form became a step-by-step flow in S25 (FE_S07_09 dropped for FE_S25_05, 2026-11-24).
 
+**Delivery:** Core. Use one suggested build with `build` and `file`, FE_S07_06 and the agent tools. Compare the exported actor after opening it in both clients. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

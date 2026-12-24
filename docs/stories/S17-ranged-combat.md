@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Ranged weapons spend ammunition, the bow, the crossbow, the gun, and thrown weapons each have their own perk ladder, and the ranged builds take them to level 30.
 
+**Delivery:** Core. Use the same loadout and seed for `attack_sequence`, the S28 attack form and an MCP plan. Compare ammunition, AP and damage type after a shot and a reload. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

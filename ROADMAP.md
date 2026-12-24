@@ -1,11 +1,11 @@
 # Roadmap
 
-Modified: 2026-11-20
+Modified: 2026-12-24
 
 The core SRD is **finished** when it is tagged `v1.0.0` and every item under
 [Definition of finished](#definition-of-finished) is true. This file is the source of truth for
-scope; the story files it links to are the source of truth for work. Linear mirrors both and links
-back here (see [docs/stories/README.md](docs/stories/README.md)).
+scope. [Stories](docs/stories/README.md) define the work. Only the [issue directories](docs/issues/README.md)
+and each story’s **Closed issues** checklist track issue status.
 
 ## What "core SRD" means
 
@@ -19,20 +19,67 @@ second implementation that disagrees with the vectors is wrong.
 modifiers and conditions, creation and level 1 to 30 progression, combat, casting, equipment,
 economy and loot, a bestiary, hazards, and the guides to use them.
 
-**Not in core (post-1.0 modules):** crafting, alchemy, magic crafting, breakthrough
-advancement, factions, companions, mounts and vehicles, survival needs, psionics, and alignment.
-A module may extend core through modifiers and rows but core never requires one
-([contract](docs/core/contract.md), [overrides](docs/core/overrides.md)).
+**Optional extensions** include split armor, crafting stations and quality, alchemy,
+enchanting, breakthroughs, factions, companions, vehicles, survival, psionics and alignment.
+Core runs without any of them. A basic action can ship in core after 1.0. Its placement in
+core says what it requires, independently of its release date.
 
-**In this repo, not a 1.0 gate:** the reference backend (story APP): a Go implementation of the
-kernel behind one command contract, exposed as an agent CLI, a human CLI, an HTTP API, and an
-Angular frontend. It is a way to call and test the ruleset, not a game. One exception: the alpha
-playtest (M5-18) runs through its sessions, its human CLI, and its dev mode
-(APP-04, APP-05, APP-08), so those gate 1.0; the HTTP API and the frontend do not.
+**Release scope.** The checks below decide when a feature is usable. The existing
+[SRD release criteria](#definition-of-finished) still decide the tag. The alpha playtest
+depends on sessions and dev mode. New human workflows use the web app. The terminal UI is
+frozen. Optional expansions and hosted services do not block the core SRD.
 
 **Out of scope for this repo:** game engines and virtual tabletop code. A Zig or other second
 implementation is the long-term conformance proof, but it lives elsewhere. The 1.0 gate is that
 the vectors fully specify the kernel, not that a second implementation exists.
+
+## Feature delivery
+
+Start with one action a player or GM can finish using core alone. Follow **rules → backend →
+frontend → MCP and servers** in the [story and issue tracker](docs/stories/README.md#story-and-issue-format).
+Carry one starting save, fixed inputs and rolls, expected result and refusal through all four stages.
+
+| Stage | What to verify before handing off |
+| --- | --- |
+| Rules (GD, DE) | Write the spec, schema, failing vector and keyed rows. Validate the data and run success and boundary cases in Python. |
+| Backend (BE) | Run the same vector through the Go command contract and agent CLI. Compare results, errors and state changes. Expose the operation to HTTP, WebAssembly and the command registry. |
+| Frontend (FE) | Complete the action on the Angular page over HTTP and WebAssembly. Display the command result, handle refusal, then reload the saved state. |
+| MCP and servers (QA) | Repeat from the original save through [HTTP](docs/backend/api.md) and [stdio MCP](docs/backend/mcp.md). Use `search` to discover the function and `execute` to run a plan. Repeat through [WebMCP](docs/stories/S32-webmcp-page-tools.md) where supported. |
+
+Compare the HTTP `POST /v1/commands/{command}` result with the corresponding plan step and
+the page. A refusal must leave state intact. Replay logged steps and compare the resulting
+actor. Record the fixture, module selection, command, page, plan and observed results in
+the final issue's test or playtest report. A discrepancy keeps the feature open. Reuse an
+existing command and page when they already cover the action. The same checks still apply.
+
+### Optional complexity
+
+Plan extra choices in a separate story that starts after the core scenario passes. Its first
+issue depends on the core verification issue. Identify the core keys it replaces in the
+manifest's [`overrides`](docs/core/overrides.md). Reject undeclared duplicates and resolve
+declared replacements in load order. Run the same four stages again. Run the original
+fixture with the module absent, installed but disabled, enabled, and disabled again. Only
+the enabled run may differ from core. If a save needs a missing module, preserve it and
+explain what the player needs to load it.
+
+### Feature sequence
+
+These paths share some prerequisites. Each `Needs` line in the
+[open issues](docs/issues/README.md) determines what can start.
+
+| First usable action | Command and page | Verify before extending | Later optional story |
+| --- | --- | --- | --- |
+| [S41](docs/stories/S41-whole-set-armor.md) Equip one item representing the entire armor set | Equip on the inventory panel, then resolve a hit in the arena | QA_S41_04 checks a swap, removal, shield DR and replay | [S42](docs/stories/S42-split-armor-module.md) Replace the equipment policy with slots and compatible layers |
+| [S08](docs/stories/S08-play-sessions.md) Preview and craft one recipe with one roll | Preview and craft from the item page | QA_S08_46 compares the inventory and failed checks | [S15](docs/stories/S15-optional-modules.md) Add stations, time and quality before alchemy or enchanting |
+| [S06](docs/stories/S06-bound-weapons-summoners.md) Summon one fighter | Cast and issue an order on the S08 arena board | QA_S08_40 checks initiative, dismissal and replay | S15 adds persistent followers |
+| [S05](docs/stories/S05-melee-combat.md), [S17](docs/stories/S17-ranged-combat.md), [S19](docs/stories/S19-turn-economy.md) Play a turn | Attack, spend AP and advance initiative in the arena | QA_S08_35 compares the ledger and turn order | [S16](docs/stories/S16-table-module.md) changes defense and initiative. S15 adds mounted movement and matchup rules |
+| [S04](docs/stories/S04-perk-model-and-builds.md), [S25](docs/stories/S25-character-roster-and-creation-flow.md) Advance a character | Take a perk on the S08 level-up page | Compare choices, costs and saved skills with progression | S15 adds breakthroughs |
+| [S28](docs/stories/S28-frontend-parity.md) Eat, rest and apply a condition | Consume and rest on the play sheet | Check remaining turns and resources on reload | S15 adds hunger and thirst |
+
+S41 describes a **planned migration**. The current [combat rule](docs/core/combat.md) and
+[session rules](docs/backend/sessions.md) sum worn pieces [V 2026-12-24]. S41 must account
+for those saved characters and replays before changing the default. S42 owns the extra
+equipment choices. Shields stay separate in both stories.
 
 ## Definition of finished
 
@@ -57,21 +104,8 @@ All of these are checked by a person or by CI. None is a feeling.
 
 ## Where we are
 
-Open work is grouped by story and role (`S00` to `S32`, [docs/stories/README.md](docs/stories/README.md#files)); the milestone files below keep each milestone's goal and its done issues.
-
-Foundations are done. Milestone M0 below is complete; its issues are ticked in
-[docs/stories/01-kernel.md](docs/stories/01-kernel.md); what remains is closing the kernel, then filling content.
-
-| Milestone | State |
-| --- | --- |
-| M0 Foundations | Done: kernel contract, resolution, derived stats, action budget, modifiers, conditions, formula AST, golden vectors (resolution, derived HP), module overrides, one namespaced key format (SET-6 to SET-25) |
-| M1 Kernel closed | Done |
-| M2 Characters | In progress |
-| M3 Combat and magic playable | In progress |
-| M4 World | In progress |
-| M5 Release 1.0 | In progress |
-| M6 Content parity | Not started: after `v1.0.0` |
-| APP Reference backend | In progress |
+Use the [story index](docs/stories/README.md#files) for active work. The milestones below
+retain release scope and historical issue references.
 
 Content today, for scale: 171 features, 75 spells, 59 monsters, 3 recipes, 13 accessories,
 24 consumables, 44 skills, 12 races, 8 backgrounds.
@@ -82,7 +116,7 @@ Content today, for scale: 171 features, 75 spells, 59 monsters, 3 recipes, 13 ac
 progression are data, and CI enforces it. This is the highest-leverage milestone: content
 written before it must be rechecked after.
 
-Issues, in order: [docs/stories/01-kernel.md](docs/stories/01-kernel.md).
+See the [kernel milestone](docs/stories/01-kernel.md).
 
 ## M2 Characters
 
@@ -90,7 +124,7 @@ Issues, in order: [docs/stories/01-kernel.md](docs/stories/01-kernel.md).
 skill, race, background, and equipment floors are met, and two multi-level characters are
 vectors.
 
-Issues, in order: [docs/stories/02-characters.md](docs/stories/02-characters.md).
+See the [character milestone](docs/stories/02-characters.md).
 
 ## M3 Combat and magic playable
 
@@ -98,43 +132,41 @@ Issues, in order: [docs/stories/02-characters.md](docs/stories/02-characters.md)
 Optional mechanics (cover, called shots, counterspell, and the like) are each either core with
 vectors or a named module.
 
-Issues, in order: [docs/stories/03-combat-magic.md](docs/stories/03-combat-magic.md).
+See the [combat and magic milestone](docs/stories/03-combat-magic.md).
 
 ## M4 World
 
 **Exit:** buy, sell, loot, and fight monsters across levels 1 to 30, with hazards. Prices,
 treasure, and monster stats are consistent under checkable balance bands.
 
-Issues, in order: [docs/stories/04-world.md](docs/stories/04-world.md).
+See the [world milestone](docs/stories/04-world.md).
 
 ## M5 Release 1.0
 
-**Exit:** items 3, 5, 6, 7, and 8 of the definition hold, and `v1.0.0` is tagged.
+**Exit:** The release criteria hold, the [S01](docs/stories/S01-release-gates.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
 
-Issues, in order: [docs/stories/05-release.md](docs/stories/05-release.md).
+See the [release milestone](docs/stories/05-release.md).
 
 ## M6 Content parity
 
 **Exit:** after `v1.0.0`, core content reaches the size of the D&D SRD 5.2, counted the way Riftweave builds content from parts, and the rules run well at a table: about 220 perks, about 200 spells over about 150 effects, about 150 base monsters, about 100 named items, encounter budgets, travel, pre-built characters, and a logged tabletop playtest. Not a 1.0 gate.
 
-Issues, in order: [docs/stories/08-content.md](docs/stories/08-content.md).
+See the [content milestone](docs/stories/08-content.md).
 
 ## APP Reference backend
 
-One fast backend for every consumer, in Go: a language-neutral command contract, a Go core
-that passes every vector in CI, and an agent CLI, a human CLI, an HTTP API, and an Angular
-frontend as thin adapters. The Go core is a second implementation of the kernel, so the vectors
-now prove themselves inside this repo. It starts after M1 closes; the Python reference stays
-the reference until 1.0. Not a 1.0 gate.
+The Go core serves the same command contract to the agent CLI, Angular over HTTP or
+WebAssembly, and the two MCP tools. The Python reference and Go share the vectors.
+Each feature story owns delivery across these interfaces. [S32](docs/stories/S32-webmcp-page-tools.md)
+provides the shared tools.
 
-Issues, in order: [docs/stories/07-backend.md](docs/stories/07-backend.md).
+See the [backend milestone](docs/stories/07-backend.md).
 
 ## Post-1.0 modules
 
-Each ships as an optional module with a manifest, is written against the kernel contract, and
-does not change core. Order is by demand, not commitment.
+Each module follows the [verified core action](#optional-complexity) it extends. Pick modules by demand.
 
-Issues, in order: [docs/stories/06-modules.md](docs/stories/06-modules.md).
+See the [module milestone](docs/stories/06-modules.md).
 
 Also parked with no issue yet: psionics, alignment and morality, birthsigns. Open one when it
 is picked up.
@@ -163,15 +195,14 @@ tag is checked, and the tag on the merge commit runs the release and Pages workf
   complete game.
 - Casting extras (components, concentration, counterspell, ritual, spell failure) are left to
   M3-01 to decide.
-- Crafting, alchemy, and breakthroughs are modules, not core, because core level-up must not
-  name them (SET-14, SET-17).
+- Basic crafting is a standalone action outside the 1.0 gate [A]. Core level-up stays independent
+  of crafting, alchemy and breakthroughs (SET-14, SET-17).
 - A second implementation is not a 1.0 gate; complete vectors are.
-- Issue ids are story-scoped (`M1-01`), so they cannot collide with Linear's `SET-` numbers.
+- Issue ids are story-scoped (`GD_S41_01_whole-set-armor`), so they cannot collide with Linear's `SET-` numbers.
   Archived `SET-` and `RW-` ids are unchanged.
 
 ## Updating this file
 
-Move work between milestones only by renumbering the issue into that story, with a note in
-the issue. Issues close by themselves ([docs/issues/README.md](docs/issues/README.md#how-an-issue-closes)),
+Move work between stories by giving the issue its new story ID and recording the old ID in `Was`. Issues close by themselves ([docs/issues/README.md](docs/issues/README.md#how-an-issue-closes)),
 so this file does not change when an issue closes. Change the definition of finished only in
 a PR that says why.

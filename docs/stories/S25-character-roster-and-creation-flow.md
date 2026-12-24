@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A player makes a character through a flow of pages, one step or a group of steps at a time, in the order the core gives (who: name and sex; race; background; traits; attributes; tag skills; perks; review). The character is saved to a roster that tracks every saved character, as the bestiary tracks monsters, and a single player selects one as the profile: the current character every play page starts from.
 
+**Delivery:** Core. Start with one stored actor, select it on the profile page and compare the saved revision after a session step. S41 adds complete armor sets to the inventory panel. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

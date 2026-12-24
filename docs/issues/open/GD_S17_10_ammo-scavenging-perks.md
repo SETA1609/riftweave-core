@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: GD_S17_09_crossbow-thrown-perk-ladders, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16
+- Delivery: Check a spent round and a recovered round through ammunition and the attack page, including the inventory after replay. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: perks that find more ammunition as loot, and perks that turn what a fight leaves behind into ammunition, so a ranged character can keep shooting without a merchant. They are general perks, so they are also the fillers a ranged build takes in place of magic-table perks (M5-61's gap).
   - `pick_the_field`, tiers no gate / Lv6 / Lv12 (Survival 30): after a fight, recover 75% / 90% / 100% of arrows and bolts instead of GD_S17_02's half [A]; elemental rounds always burst (GD_S17_04), so none of them comes back [A].
   - `magpie_eye` (Lv4, PER 6): whenever you roll on a loot table (`loot/core.json`), roll once more on a new `ammo_cache` table that pays rounds of the kinds your carried weapons load [A].

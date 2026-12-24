@@ -2,6 +2,7 @@
 - Priority: low
 - Needs: BE_S32_03_contract-tools-for-the-page, BE_S32_09_plan-executor, QA_S32_04_webmcp-e2e-spec
 - Modified: 2026-12-14
+- Delivery: Keep the browser adapter shared. Use the same search and execute definitions as stdio MCP. Confirm mutations and check cancellation before recording results. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-09: the web app registers its commands as page tools, so an agent in the browser can call them.
   - **An adapter, `webmcp.ts`:** if the browser has WebMCP (the spike's entry point), it registers two tools, `search` and `execute` (reworked 2026-12-14, PO_S32_06), with the definitions of BE_S32_03. Each runs the core command of that name through the app's transport (the API or the WebAssembly core, `api.ts`), and returns the answer as JSON; the core validates the plan, not the adapter. Without WebMCP it does nothing.
   - **A plan with a step that changes a saved game** (a function with `mutates`) asks the person to confirm in the page before it runs, naming each such step, and an agent cannot confirm for them [A]. A plan of read-only steps runs at once.

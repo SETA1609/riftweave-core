@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: GD_S14_04_gm-encounter-travel-tools
 - Modified: 2026-12-06
+- Delivery: Pass both party levels and the stored encounter to FE_S29_06. Keep the S01 fixed fight independent of budget generation. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond's encounter builder saves encounters and shows their difficulty for the party; the encounter tracker here starts a fight but nothing builds or keeps one.
   - **`encounter build`:** monsters with counts and the party's levels give the encounter's budget and difficulty, from the budgets GD_S14_04 adds.
   - **A saved encounter** is a named list (`common.json#/definitions/saved_encounter`), kept beside saved characters, and a campaign chapter's `encounters` use the same shape.

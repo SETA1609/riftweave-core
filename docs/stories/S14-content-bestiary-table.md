@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** After `v1.0.0`, monsters and magic items reach SRD size, a referee has GM tools and pre-built characters, and new players test it at a table.
 
+**Delivery:** Content. Check a monster in the bestiary and arena. For encounter budgets follow GD_S14_04 → BE_S29_05 → FE_S29_06 and compare the same party through `encounter`. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

@@ -140,8 +140,8 @@ vectors.
 4. **Docs in the same PR.** A change to a rule, a decision, or a tag updates the matching
    doc. Record decisions in `docs/decisions/<issue-id>.md`, one file per issue
    ([format](docs/decisions/README.md)); `docs/decisions.md` is the frozen log before 2026-11-04.
-5. **No status line; changelog.** An issue file has no `Status` line: its directory is its
-   status, `docs/issues/open/` or `docs/issues/closed/`. The issue's PR adds a changelog
+5. **Issue tracking and changelog.** Only `docs/issues/open/`, `docs/issues/closed/` and the story’s
+   **Closed issues** checklist track status. Omit manual status fields. The issue’s PR adds a changelog
    fragment, `changes/<issue-id>.md` ([rules](changes/README.md)), and does not edit
    [CHANGELOG.md](CHANGELOG.md); CI checks that the branch's issue has one. The owner moves the
    fragments into the changelog at a release. After the merge into the story branch, a workflow

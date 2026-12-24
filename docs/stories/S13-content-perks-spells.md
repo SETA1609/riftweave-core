@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** After `v1.0.0`, perks, effects, and spells reach the size of the D&D SRD 5.2 (plan: `docs/decisions/M6-01.md`).
 
+**Delivery:** Content. Check a representative new perk or spell in the catalog, on the sheet and through progression or casting. A new mechanic needs its own core story. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

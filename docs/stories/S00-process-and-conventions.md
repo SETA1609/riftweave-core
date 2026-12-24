@@ -37,6 +37,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | `PO_S00_15_backend-review-session-1` | PO | Backend code review, session 1: the findings | — | — |
 | `OPS_S00_20_story-branch-flow` | OPS | One branch per story, issues without a status line, and flushed closed issues | — | — |
+| `PO_S00_51_incremental-feature-delivery` | PO | Plan playable core features and their optional overrides | — | OPS_S00_20_story-branch-flow |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 

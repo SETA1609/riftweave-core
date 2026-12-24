@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: FE_S25_07_current-character-profile-page, GD_S25_17_play-as-the-profile-rules
 - Modified: 2026-12-16
+- Delivery: Start a session and check the same actor opens on the sheet and in the first logged step. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: the playing half of `FE_S25_07` (split 2026-12-16, PO_S00_14): these pages start from the profile's character without asking which one, as `GD_S25_17` says; with no profile a play page asks the player to pick one from the roster or make a new one, and goes back where it was after. The Playwright spec is the first commit.
   - **Blocked by (stories):** S25 (`FE_S25_07`, `GD_S25_17`) and S08 (`FE_S08_16` action menu and the play pages it touches). `FE_S25_13` (drop the Quick sheet) is also waiting on S25.
 - Keys: the profile guard on the play routes

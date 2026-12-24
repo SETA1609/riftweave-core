@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Players and GMs author spells and monsters and print characters, spell cards, and stat blocks from the web app, over commands an agent also calls (PO_S23_02).
 
+**Delivery:** Core. Author a spell or monster and compare the `print` output to the page and the agent result for the same saved row. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

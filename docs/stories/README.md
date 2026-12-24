@@ -2,16 +2,15 @@
 
 The [roadmap](../../ROADMAP.md) broken into **stories** (a goal that delivers something
 you can check) and **issues** (one role and one pull request each). The repo is the source of truth for
-both. Linear mirrors them and links back; it does not own scope.
+both. Track issue status only in the [issue directories](../issues/README.md) and each story’s **Closed issues** checklist.
 
-Open work lives in the story files `S00` to `S32`, each with a full issue table. The milestone
+Open work lives in the story files listed below, each with a full issue table. The milestone
 files below (`01-kernel.md` to `08-content.md`) keep the goals of the old milestones; they take
 no new issues.
 
 ## Files
 
-Open work is grouped in **stories** `S00` to `S32`, one file each: its goal, the table of its
-issues (role, old id, `Needs`), and its done-when. The issues themselves are one file each in
+Each story lists its goal, issues, dependencies and acceptance checks. The issues themselves are one file each in
 [docs/issues/](../issues/README.md), and every issue has one role ([ROLES.md](../issues/ROLES.md)).
 
 | File | Story |
@@ -42,7 +41,6 @@ issues (role, old id, `Needs`), and its done-when. The issues themselves are one
 | [S23-retire-the-terminal-app.md](S23-retire-the-terminal-app.md) | S23 Retire the terminal app |
 | [S24-go-refactor.md](S24-go-refactor.md) | S24 Go refactor: state machines, dispatch tables, and hash sets |
 | [S25-character-roster-and-creation-flow.md](S25-character-roster-and-creation-flow.md) | S25 Saved characters, the profile, and a step-by-step creation flow |
-
 | [S26-api-guide.md](S26-api-guide.md) | S26 A resource API guide |
 | [S27-browser-storage.md](S27-browser-storage.md) | S27 Browser storage: IndexedDB laid out for how it is read |
 | [S28-frontend-parity.md](S28-frontend-parity.md) | S28 Frontend parity |
@@ -50,6 +48,8 @@ issues (role, old id, `Needs`), and its done-when. The issues themselves are one
 | [S30-game-log-and-maps.md](S30-game-log-and-maps.md) | S30 The game log and maps |
 | [S31-accounts-and-sync.md](S31-accounts-and-sync.md) | S31 Accounts, sync, and share links |
 | [S32-webmcp-page-tools.md](S32-webmcp-page-tools.md) | S32 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page |
+| [S41-whole-set-armor.md](S41-whole-set-armor.md) | S41 Wear one complete armor set in core |
+| [S42-split-armor-module.md](S42-split-armor-module.md) | S42 Choose armor by slot and layer after S41 |
 
 The milestone files below hold the goals of the milestones whose done issues kept their old ids
 (before 2026-11-18). They take no new issues; the [roadmap](../../ROADMAP.md) still names its
@@ -70,11 +70,10 @@ milestones by them.
 
 Focus: S01, S02, S19, S17, S07
 
-The `Focus:` line is the owner's order. S05 and S06 are done on `main`. S01 and S02 are the
-highest-priority open work that can start; S19 and S17 finish the turn and ranged rules that S05
-left open; S07 unblocks files between the apps. Everything else about order is computed from each
-issue's directory (open or closed), its story's closed checklist, and its `Needs`, so it never
-goes stale by hand:
+The `Focus:` line is the owner's order. Only open issues with satisfied dependencies
+are ready. A story may still need a cross-interface check after its rule issues close.
+The tool derives order from the issue directories, story checklists and `Needs` lines.
+Readiness, delivery steps, test reports and external links do not determine issue status.
 
 | Keyword | Meaning |
 | --- | --- |
@@ -133,11 +132,7 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
   `<issue-id>-<slug>`. No branch without an issue; if work has none, add its file to
   `docs/issues/open/` first.
 - **PR title:** `<issue-id> <issue title>`.
-- **Tooling:** `issue-id-pattern` in `tools/devops/pyproject.toml` accepts both forms. devops-tools
-  still reads an issue's story from the text before its last `-`, so the story column of
-  [order.md](../issues/order.md) and `Focus:` group the new ids only once devops-tools reads
-  `_S<NN>_` ([decision](../decisions/PO_S00_01_issue-splitting-by-role.md)); waves, `ready`, and
-  `blocked by` work per issue already.
+- **Tooling:** `issue-id-pattern` in `tools/devops/pyproject.toml` accepts both forms. Use `roadmap-order show` to check focus, waves and blockers after editing `Needs`.
 
 ### Old to new
 
@@ -235,8 +230,9 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 The five steps (spec, schema, vector, data, review) and the pull request rules are in
 [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow). In short:
 
-1. **File:** pick the role ([ROLES.md](../issues/ROLES.md)) and the story, add `docs/issues/open/<issue-id>.md` (no `Status` line: the directory is the status), and add its row to the story's issue table. Optionally create the Linear
-   issue with a link to the story anchor and add `Linear:` to the issue.
+1. **File:** choose the [role](../issues/ROLES.md) and story. Add `docs/issues/open/<issue-id>.md`
+   and its row to the story’s issue table. Keep the row for scope and dependencies. Omit
+   status fields, manual progress summaries and separate checklists for open work.
 2. **Story branch:** the story's branch is its file name without `.md` (`S01-release-gates`). If
    it does not exist yet, make it from the latest `main`.
 3. **Work:** branch `<issue-id>` from the story branch. Add the issue's changelog fragment,
@@ -257,11 +253,28 @@ starts. Decisions go to `docs/decisions/<issue-id>.md`, one file per issue ([for
 
 ## Story and issue format
 
+Plan one playable action per new feature story. Keep role-sized PRs and order them with
+`Needs`. A rules PR can merge while the feature remains open. The [delivery checks](../../ROADMAP.md#feature-delivery)
+belong to the story, including when a page or command is already shared with another story.
+
+1. Choose a core scenario with a fixed input, expected result and refusal. List the rules,
+   command, page and final server check in order. Cite existing work by ID where it applies.
+2. File separate issues for missing stages. The final QA issue needs the page. For an
+   existing path, a named test and its results in the last issue can provide the evidence.
+   If a check fails, file the fix under the responsible role and repeat the check.
+3. Put additional complexity in a later optional story. Name its core story, verification
+   issue and the keys to override. Its first `Needs` includes that verification issue.
+   [S41](S41-whole-set-armor.md) and [S42](S42-split-armor-module.md) are worked examples.
+4. Existing groups such as S08 and S15 track several actions. Check each independently.
+   Process, maintenance, infrastructure and publishing issues keep their own acceptance
+   tests. New mechanics within a content batch follow the full feature path.
+
 ```
 ## <Story ID> <Title>
-**Goal:** <what exists afterwards>
+**Goal:** <one action and its expected result>
+**Delivery:** <core or optional override, source story and keys, stages and issue IDs>
 **Issues:** <table: issue id, role, title, was, needs>
-**Done when:** every issue above is done, and <checkable result for the whole story>
+**Done when:** <scenario, refusal, replay, evidence across the four stages and module-on/off outcomes for overrides>
 **Closed issues:** <checklist, kept by close-merged-issue.yml: - [x] `<issue-id>` <title> (#<PR>, <date>)>
 ```
 
@@ -272,6 +285,7 @@ An issue is its own file, `docs/issues/open/<issue-id>.md`:
 - Priority: medium        (high | medium-high | medium | low)
 - Needs: <issue ids that must be merged first, or —>
 - Was: <old id, only for renamed or split issues>
+- Delivery: <the scenario, this issue’s stage and the next issue or final evidence>
 - Do: <what changes and why>
 - Keys: <main keys, collections, or schema properties introduced, if any>
 - Files: ~<count> (<main paths>)

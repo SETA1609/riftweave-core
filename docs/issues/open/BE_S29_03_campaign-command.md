@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: GD_S29_02_campaign-module-format
 - Modified: 2026-12-06
+- Delivery: Pass the same chapter, move and refused exit to FE_S29_04 and compare the session log. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: The campaign is content; where the table is in it is state, kept in the session as the encounter and the bestiary are (docs/backend/sessions.md).
   - **`campaign` operations:**
     - `start`: a campaign from an enabled module.

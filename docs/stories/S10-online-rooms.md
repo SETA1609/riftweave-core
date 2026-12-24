@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A GM and up to four players share one session log online, with GM approval and a shared battle grid.
 
+**Delivery:** Shared play extends local sessions. Verify local replay first. Use one log entry in the room, approval and grid issues, then compare the same session through the servers. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

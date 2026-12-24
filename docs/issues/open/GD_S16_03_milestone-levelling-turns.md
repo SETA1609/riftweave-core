@@ -1,7 +1,8 @@
 #### GD_S16_03_milestone-levelling-turns Table module: milestone levelling and standard turns
 - Priority: low
-- Needs: GD_S16_01_optional-defence-roll
+- Needs: GD_S16_01_optional-defence-roll, FE_S08_02_player-session-page
 - Was: POST-12
+- Delivery: Replay one S08 level-up and one S19 turn on their pages. Compare costs and choices with presets enabled and disabled. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Two more table helpers. Milestone levelling: the referee grants a level at story points instead of tracking the XP curve (450 x L x (L - 1)). Standard turns: printed presets such as attack + move or cast + step, so the AP pool stays but nobody adds it up every round.
 - Keys: levelling and turn-preset rows in `ruleset/modules/table/`
 - Files: ~5 (ruleset/modules/table/, docs/modules/table.md, ruleset/tests/vectors/, docs/guide/gm.md)

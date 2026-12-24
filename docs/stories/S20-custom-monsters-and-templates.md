@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A GM builds their own monster the way a player builds a character: the same attributes, skills, perks, and derived stats from the same formulas, with none of a player's limits (no point-buy, no attribute cap, no perk prerequisites, any level). And a character can take on a template later in play, such as a lich, a vampire, or a werebeast (wolf, bear, and others), which adds attributes, skills, pools (HP, MP, SP, AP), and perks on top of what the character already is, and can be taken off again.
 
+**Delivery:** Core. Apply one template using `character_template`, inspect the character sheet and remove it again. Compare `derived` before, during and after the change. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

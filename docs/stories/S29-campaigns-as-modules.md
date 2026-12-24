@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A campaign is a module: its acts and chapters, each with read-aloud text, cues, NPCs, encounters, loot, hazards, maps, and exits to the chapters that may follow, load and validate like any module. The GM's campaign page shows where the table is, the cues and help for this session, and moves the table on, through an exit or by a jump, with every change a session step. Encounters are built, rated for the party, saved, and run in the tracker. Players see what the GM reveals once rooms carry it (S10). Homebrew of every kind (items, perks, races, backgrounds, beside spells) is checked by the core as a core row is, kept in a collection, and shared as a module file another table imports and enables.
 
+**Delivery:** Core authoring and play. Open a single chapter before branching. Check `campaign` with FE_S29_04, `encounter` with FE_S29_06 and `author` with FE_S29_08 and FE_S29_10. Test override conflicts separately from adding a new row. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
