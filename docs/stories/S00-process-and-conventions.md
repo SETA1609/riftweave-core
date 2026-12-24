@@ -77,3 +77,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_55_plan-workshop-story` Put the workshop upgrades behind the basic craft (#710, 2026-12-24)
 - [x] `PO_S00_56_plan-companion-mount-stories` Give companions and riding their own stories (#711, 2026-12-24)
 - [x] `PO_S00_57_plan-survival-matchup-stories` Give survival and damage matchups their own stories (#712, 2026-12-24)
+- [x] `PO_S00_58_plan-breakthrough-story` Plan the breakthrough path in S15 (#713, 2026-12-24)

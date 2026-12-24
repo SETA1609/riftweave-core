@@ -1,4 +1,5 @@
 #### PO_S00_58_plan-breakthrough-story Plan the breakthrough path in S15
+- Merged: #713, 2026-12-24
 - Priority: high
 - Needs: PO_S00_51_incremental-feature-delivery
 - Do: S15 now holds one optional breakthrough, from rule to level-up page to server check.
