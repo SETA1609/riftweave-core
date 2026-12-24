@@ -29,8 +29,9 @@ issue from the branch name and:
    checklist keeps the id, title, and pull request, and git history keeps the file;
 4. regenerates the table in [order.md](order.md), and commits all of it to the story branch.
 
-The story branch carries those commits to `main` when it is squash-merged. A merged pull request
-always closes its issue, so work that needs two pull requests is two issues. `roadmap-order`
+The story PR puts one squash commit on `main`. [Keep the story branch](../../CONTRIBUTING.md#branches-and-retained-history)
+to preserve each issue's squash and closure commits. Only the issue PR triggers closure.
+Work that needs two issue PRs is two issues. `roadmap-order`
 counts a ticked issue as merged, so a flushed issue never blocks the issues that need it.
 
 **Dropping** an issue: move its file to `closed/` with a `Dropped: <reason> (<who>, <date>)` line
