@@ -33,6 +33,8 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S13-content-perks-spells.md](S13-content-perks-spells.md) | S13 Content parity: perks, effects, and spells |
 | [S14-content-bestiary-table.md](S14-content-bestiary-table.md) | S14 Content parity: bestiary, items, and the table |
 | [S15-optional-modules.md](S15-optional-modules.md) | S15 Optional modules |
+| [S35-persistent-companion.md](S35-persistent-companion.md) | S35 Bring a companion to a second fight |
+| [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
 | [S16-table-module.md](S16-table-module.md) | S16 Table module |
 | [S17-ranged-combat.md](S17-ranged-combat.md) | S17 Ranged combat |
 | [S18-app-environments.md](S18-app-environments.md) | S18 App environments |
@@ -219,8 +221,8 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | POST-02 | `GD_S34_05_alchemy-module` | moved from `GD_S15_02_alchemy-module` |
 | POST-03 | `GD_S34_09_enchanting-module` | moved from `GD_S15_03_enchanting-module` |
 | POST-04 | `GD_S15_04_breakthrough-advancement-module` | renamed |
-| POST-06 | `GD_S15_05_companions-module` | renamed |
-| POST-07 | `GD_S15_06_mounts-vehicles-ships-module` | renamed |
+| POST-06 | `GD_S35_01_companions-module` | moved from `GD_S15_05_companions-module` |
+| POST-07 | `GD_S36_01_mounts-vehicles-ships-module` | moved from `GD_S15_06_mounts-vehicles-ships-module` |
 | POST-08 | `GD_S15_07_survival-needs-module` | renamed |
 | POST-09 | `GD_S15_08_weapon-advantage-module` | renamed |
 | POST-10 | `GD_S16_01_optional-defence-roll` | renamed |

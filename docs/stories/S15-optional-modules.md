@@ -13,8 +13,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
 | `GD_S15_04_breakthrough-advancement-module` | GD | Breakthrough advancement module | POST-04 | M1-03, PO_S01_01_licensing-audit-tag-v1, FE_S08_02_player-session-page |
-| `GD_S15_05_companions-module` | GD | Companions and followers module | POST-06 | M1-03, PO_S01_01_licensing-audit-tag-v1, QA_S08_40_arena-summoner-playtests |
-| `GD_S15_06_mounts-vehicles-ships-module` | GD | Mounts, vehicles, and ship combat module | POST-07 | M1-02, PO_S01_01_licensing-audit-tag-v1, QA_S08_35_arena-prose-playtests |
 | `GD_S15_07_survival-needs-module` | GD | Survival needs module | POST-08 | M1-04, M1-05, M2-07, PO_S01_01_licensing-audit-tag-v1, FE_S28_14_conditions-panel-sets-the-status |
 | `GD_S15_08_weapon-advantage-module` | GD | Weapon advantage module: the guard cycle | POST-09 | M3-03, PO_S01_01_licensing-audit-tag-v1, M5-20, GD_S15_09_damage-type-triangle |
 | `GD_S15_09_damage-type-triangle` | GD | Damage-type triangle: the physical types beat and lose to each other | — | GD_S17_15_ammunition-holds-damage-type, QA_S08_35_arena-prose-playtests, PO_S01_01_licensing-audit-tag-v1 |
