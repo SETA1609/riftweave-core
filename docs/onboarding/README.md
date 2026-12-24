@@ -66,11 +66,13 @@ its file to `docs/issues/open/` first.
 - The pull request does one issue and has at most 20 counted changed files.
 - If you used AI, a person has reviewed every change ([AI rules](ai.md)).
 
-Open it against the story branch, titled `<issue-id> <issue title>`; it is squash-merged there,
-and the story branch is squash-merged into `main` when the story is done. Open branches are
+Open one PR per issue against the story branch, titled `<issue-id> <issue title>`.
+Squash-merge it there. After the final issue closes, squash-merge the story PR into
+`main` and [keep the remote story branch](../../CONTRIBUTING.md#branches-and-retained-history)
+for its issue history. Branches with open PRs are
 rebased automatically after every push to their target branch, so run `git pull --rebase` before
-committing on one. Issues have no status line: the issue closes itself when the pull request
-merges ([how](../issues/README.md#how-an-issue-closes)).
+committing on one. Read issue status only from the [issue directories](../issues/README.md)
+and the story’s **Closed issues** checklist. The [merge workflow](../issues/README.md#how-an-issue-closes) updates both.
 
 Contributions are accepted under the project's licenses; see
 [LICENSING.md](../../LICENSING.md).

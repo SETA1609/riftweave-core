@@ -3,6 +3,7 @@
 - Needs: M5-67, DE_S04_01_base-perk-schema
 - Was: M5-78
 - Modified: 2026-12-16
+- Delivery: Take a perk through progression and the level-up page. Check the new tag price and that earlier spending stays unchanged. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: skills grow mainly by the points spent at every level-up and by `fortify_skill` from potions, food, and enchanted equipment, so a perk's skill bonus must be worth a perk.
   - **The rule.** A perk may add to skills only if it adds to **two or more skills**, or adds **at least +10** to one. A +10 matters most to a low-INT character, whose level-up pool (`5 + INT × 2`, progression/core.json) is small. Written in docs/modules/progression.md (what a perk emits); `test_perks.py` fails on a perk that adds less than +10 to a single skill. A negative skill modifier that is a drawback (`berserker`, −10 Evasion) is not a bonus and stays allowed [A]. A perk that only unlocks something needs no modifier (M3-24).
   - **Rows that break it today** (one skill at +5): `summon_dire`, `summon_elder`, `summon_ancient` (Orange Magic), `commanding_summons_magic` (Persuasion), `commanding_summons_physical` (Intimidation), `bardic_inspiration`, `bardic_anthem` (Persuasion), `skalds_war_chant`, `skalds_saga` (Intimidation). Each drops the bonus, raises it to +10, or adds a second skill, decided per row in the spec step [A]; the description text follows. The +10 single-skill perks (`scholar`, `locksmith`, `tracker`, and the rest) already meet the rule.

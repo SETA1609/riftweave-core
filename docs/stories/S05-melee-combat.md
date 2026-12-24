@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Attacks follow the loadout, and melee, stances, defence, and maneuvers have their perk ladders.
 
+**Delivery:** Core. Run a fixed strike and shield block through `combat`, the S28 attack form and QA_S08_35. Compare the defense band, DR and HP before S16 adds variants. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
@@ -14,8 +16,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S05_02_fighting-stances` | GD | Fighting stances: toggles a perk unlocks | M3-29 | M3-27, GD_S05_01_loadout-attacks-melee-ladders |
 | `GD_S05_03_defense-perk-ladders` | GD | Defense perk ladders: shields, shield bash, evasion, no armor, and armor on casting | M3-30 | M3-27, GD_S05_02_fighting-stances, M5-47 |
 | `GD_S05_04_trip-and-disarm` | GD | Trip and disarm: maneuvers a perk unlocks, and rider perks that put one on every attack | M3-31 | M3-24, GD_S05_01_loadout-attacks-melee-ladders |
-
-**Status:** all issues done on `development` and `main` (#253 to #256, then #391).
 
 **GitHub:** story [#263](https://github.com/SETA1609/riftweave-core/issues/263); tasks [`GD_S05_01_loadout-attacks-melee-ladders` #291](https://github.com/SETA1609/riftweave-core/issues/291), [`GD_S05_02_fighting-stances` #292](https://github.com/SETA1609/riftweave-core/issues/292), [`GD_S05_03_defense-perk-ladders` #293](https://github.com/SETA1609/riftweave-core/issues/293), [`GD_S05_04_trip-and-disarm` #294](https://github.com/SETA1609/riftweave-core/issues/294).
 

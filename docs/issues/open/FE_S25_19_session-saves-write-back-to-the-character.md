@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: FE_S25_18_play-pages-start-from-the-profile
 - Modified: 2026-12-16
+- Delivery: Compare the saved character revision after a session write and replay. A rejected write leaves the original intact. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: the write-back half of `FE_S25_07` (split 2026-12-16, PO_S00_14): when the player saves, the session's changes go to the character with a new `revision`, as `GD_S25_17` says, and a stale revision is refused with words.
   - **Blocked by (stories):** S25 (`FE_S25_18`, `GD_S25_17`) and S27 (browser storage, `FE_S27_03` the append-only save log, done).
 - Keys: the write-back from a session to `CharacterStore`

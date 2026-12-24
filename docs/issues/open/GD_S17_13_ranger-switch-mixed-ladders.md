@@ -2,6 +2,7 @@
 - Priority: medium
 - Needs: GD_S17_11_bound-ranged-weapons-ammo, DE_S04_01_base-perk-schema
 - Modified: 2026-12-16
+- Delivery: Replay a bow-to-melee switch on the attack page. Compare the unlocked choices and AP charge. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: the ranger fights in one of two ways. The **switcher** uses one weapon or the other: a bow at range, a blade when the foe closes. The **mixed hand** holds a one-handed melee weapon and a one-handed ranged weapon together: a light thrown weapon, a pistol, or a hand crossbow. M5-61's ranger only splits its points between Bows and Blades; give each form a perk line. Held-weapon prerequisites as in GD_S17_07; names are our own (M5-67).
   - **Swapping weapons** (a rule no document has today): stowing what is held and drawing another weapon costs 1 AP [A], as a new `swap` row in `actions/core.json`; dropping a weapon costs nothing. Drawing a thrown weapon as part of a throw is GD_S17_09's `hand_to_throw`, not a swap.
   - **Switcher line** (a two-handed ranged weapon and a melee weapon carried):

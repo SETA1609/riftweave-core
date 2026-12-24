@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Every roll and step reads as a line of a game log the whole table sees, and a map with tokens, fog of war, and area templates is shared through a room (S10), as D&D Beyond's game log and Maps VTT do, while each change stays a replayable session step.
 
+**Delivery:** Show one replayed session step in the log before adding map movement. Compare the step order, rolls and token state after reconnecting. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

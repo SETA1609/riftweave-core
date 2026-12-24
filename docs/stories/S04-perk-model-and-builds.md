@@ -6,6 +6,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Perks share one base schema and compose from it, perks can grant skill bonuses, and every play style has a suggested build.
 
+**Delivery:** Core. Use the same build in `progression`, the level-up page (FE_S08_02) and an agent plan. Check perk eligibility, tagged skills and points after reload. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

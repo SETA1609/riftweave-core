@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: FE_S25_07_current-character-profile-page
 - Modified: 2026-12-06
+- Delivery: Keep the general inventory usable independently. FE_S41_03 adds the single armor choice, FE_S42_03 the optional slots. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond's sheet manages a character's equipment and money. The stored actor already holds `inventory`, `equipped`, and `coins`, but no page lets a player change them.
   - **On the sheet of the current character:**
     - the inventory with weight and carry capacity from `derived`;

@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: BE_S20_03_custom-monster-editor-cli, BE_S20_12_custom-monster-template-choice, FE_S09_08_custom-monster-page, GD_S20_11_monster-balance-guideline
 - Modified: 2026-12-16
+- Delivery: Create a monster and verify the saved template and stats against author and monster_sheet. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-20: the browser half of the custom monster editor (`BE_S20_03_custom-monster-editor-cli`), over the same commands, in the API and the WebAssembly app.
   - **The editor page:** start from blank, a creature type, or a core monster, then edit the level, role, attributes, skills, perks, attacks, resistances, and templates, with no player limits. The editor picks its base, its templates (one per slot), and its overrides from `monster options` (BE_S20_12_custom-monster-template-choice).
   - **Live stat block:** the stat block from `monster_sheet` updates as the GM edits.

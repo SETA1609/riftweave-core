@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: BE_S29_03_campaign-command
 - Modified: 2026-12-06
+- Delivery: Open a chapter, advance once and compare the saved campaign position with the campaign command. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-05: a GM sees which chapter the table is at, the cues and help for that session, and moves chapters.
   - **The outline:** acts and chapters, with the current one marked and the visited ones ticked.
   - **The current chapter:** the read-aloud text, the cues as a checklist, the NPCs, and buttons that start its encounter in the encounter tracker, roll its loot, set off its hazards, or reveal a monster in the bestiary.

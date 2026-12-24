@@ -9,32 +9,40 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | Wave | Story | Keyword | Blocked by | Open issues |
 |---|---|---|---|---|
 | 0 | S00 | ready | — | 3 |
-| 0 | S01 | first (1), ready, critical | S29 | 8 |
+| 0 | S01 | first (1), ready, critical | — | 8 |
 | 0 | S03 | ready | — | 2 |
 | 0 | S04 | ready | — | 3 |
 | 0 | S06 | ready | — | 2 |
 | 1 | S07 | first (5), blocked | S08 | 1 |
-| 0 | S08 | ready | S01, S06, S15 | 9 |
+| 0 | S08 | ready | S01, S06, S32 | 7 |
 | 0 | S09 | ready | — | 2 |
 | 0 | S10 | ready | — | 6 |
 | 0 | S11 | ready | — | 2 |
 | 0 | S12 | ready | S23 | 2 |
-| 3 | S13 | blocked | S01, S04 | 6 |
-| 3 | S14 | blocked, critical | S01, S13, S16 | 6 |
-| 3 | S15 | blocked | S01 | 9 |
-| 3 | S16 | blocked | S01 | 3 |
+| 4 | S13 | blocked | S01, S04 | 6 |
+| 4 | S14 | blocked | S01, S13, S16 | 6 |
+| 4 | S15 | blocked | S01, S08 | 1 |
+| 4 | S16 | blocked | S01, S08 | 3 |
 | 1 | S17 | first (4), blocked | S04 | 4 |
 | 0 | S18 | ready | — | 1 |
-| 4 | S19 | first (3), blocked | S16 | 1 |
+| 5 | S19 | first (3), blocked | S16 | 1 |
 | 1 | S20 | blocked | S04, S09 | 2 |
 | 0 | S21 | ready | — | 9 |
 | 0 | S22 | ready | S09, S20 | 5 |
 | 0 | S23 | ready | — | 1 |
 | 0 | S25 | ready | — | 6 |
 | 0 | S28 | ready | — | 1 |
-| 0 | S29 | ready, critical | S14, S20 | 8 |
+| 0 | S29 | ready | S14, S20 | 8 |
 | 2 | S30 | blocked | S10 | 3 |
 | 1 | S31 | blocked | S10 | 2 |
-| 0 | S32 | ready, critical | S01, S08 | 3 |
+| 0 | S32 | ready | S01, S08 | 3 |
+| 0 | S33 | ready | S32 | 4 |
+| 4 | S34 | blocked, critical | S01, S33 | 12 |
+| 4 | S35 | blocked | S01, S08 | 4 |
+| 4 | S36 | blocked | S01, S08 | 4 |
+| 4 | S37 | blocked | S01, S28 | 4 |
+| 4 | S38 | blocked | S01, S08 | 5 |
+| 0 | S41 | ready | S08, S25, S32 | 4 |
+| 5 | S42 | blocked | S01, S32, S41 | 4 |
 
 <!-- roadmap-order end -->

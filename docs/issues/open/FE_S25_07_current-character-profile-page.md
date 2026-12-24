@@ -2,6 +2,7 @@
 - Priority: high
 - Needs: BE_S25_04_current-character-profile, FE_S25_06_character-roster-page, FE_S25_15_profile-store-write, GD_S25_17_play-as-the-profile-rules
 - Modified: 2026-12-16
+- Delivery: Select a character and verify the stored actor used by the next session. Repeat after changing profiles. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-24: later a single player selects the profile, and the profile is the current selected character.
   - **Narrowed 2026-12-16 (PO_S00_14): the header switcher.** This issue is the selecting: the switcher in the header (name, level, the others), `select` from the end of the creation flow, and the `current` signal the pages read. Playing as the profile is `FE_S25_18` and the write-back `FE_S25_19`, after the rules of `GD_S25_17`.
   - **Blocked by (stories):** S25 (`GD_S25_17`, the rules); S22 for the header's look (`FE_S22_05_app-shell-navigation`, open) [A].
