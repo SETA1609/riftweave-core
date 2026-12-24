@@ -4,8 +4,8 @@ Modified: 2026-12-24
 
 The core SRD is **finished** when it is tagged `v1.0.0` and every item under
 [Definition of finished](#definition-of-finished) is true. This file is the source of truth for
-scope; the story files it links to are the source of truth for work. Linear mirrors both and links
-back here (see [docs/stories/README.md](docs/stories/README.md)).
+scope. [Stories](docs/stories/README.md) define the work. Only the [issue directories](docs/issues/README.md)
+and each story’s **Closed issues** checklist track issue status.
 
 ## What "core SRD" means
 
@@ -104,20 +104,8 @@ All of these are checked by a person or by CI. None is a feeling.
 
 ## Where we are
 
-Use the [story index](docs/stories/README.md#files) for active work. The milestones below retain release scope and historical issue references.
-
-The [foundation and kernel milestones](docs/stories/01-kernel.md) are complete.
-
-| Milestone | State |
-| --- | --- |
-| M0 Foundations | Done: kernel contract, resolution, derived stats, action budget, modifiers, conditions, formula AST, golden vectors (resolution, derived HP), module overrides, one namespaced key format (SET-6 to SET-25) |
-| M1 Kernel closed | Done |
-| M2 Characters | In progress |
-| M3 Combat and magic playable | In progress |
-| M4 World | In progress |
-| M5 Release 1.0 | In progress |
-| M6 Content parity | Not started: after `v1.0.0` |
-| APP Reference backend | In progress |
+Use the [story index](docs/stories/README.md#files) for active work. The milestones below
+retain release scope and historical issue references.
 
 Content today, for scale: 171 features, 75 spells, 59 monsters, 3 recipes, 13 accessories,
 24 consumables, 44 skills, 12 races, 8 backgrounds.

@@ -71,8 +71,8 @@ Squash-merge it there. After the final issue closes, squash-merge the story PR i
 `main` and [keep the remote story branch](../../CONTRIBUTING.md#branches-and-retained-history)
 for its issue history. Branches with open PRs are
 rebased automatically after every push to their target branch, so run `git pull --rebase` before
-committing on one. Issues have no status line: the issue closes itself when the pull request
-merges ([how](../issues/README.md#how-an-issue-closes)).
+committing on one. Read issue status only from the [issue directories](../issues/README.md)
+and the story’s **Closed issues** checklist. The [merge workflow](../issues/README.md#how-an-issue-closes) updates both.
 
 Contributions are accepted under the project's licenses; see
 [LICENSING.md](../../LICENSING.md).

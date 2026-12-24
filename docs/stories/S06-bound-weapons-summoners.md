@@ -6,8 +6,6 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Bound weapons work like other weapons, and the three summoner styles have their perks.
 
-**Delivery:** Core. GD_S06_06 and DE_S06_07 define the record. BE_S06_08, BE_S06_09 and BE_S08_38 use it in casting and the arena. FE_S08_39 shows it. QA_S08_40 verifies the turn and dismissal before companions. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
-
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
@@ -22,9 +20,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S06_08_casting-makes-summon-records` | BE | A cast makes summon records, and the limit counts them (backend) | — | GD_S06_06_summon-entity-rules, DE_S06_07_summon-record-schema |
 | `BE_S06_09_commanding-and-bonds-on-records` | BE | `command_summons` and the bonded rules read the owner's records (backend) | — | BE_S06_08_casting-makes-summon-records |
 
-**Status:** the four perk issues are done on `development` and `main` (#248, #249, #251, #252, then #257 / #391); the summons-as-entities issues are open (2026-12-16).
-
-**GitHub:** none. S06 was already done when the GitHub story and task issues were filed.
+**Delivery:** Core. GD_S06_06 and DE_S06_07 define the record. BE_S06_08, BE_S06_09 and BE_S08_38 use it in casting and the arena. FE_S08_39 shows it. QA_S08_40 verifies the turn and dismissal before companions. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Done when:** every issue above is done, and vectors pin a bound weapon's material and enchant, and one perk of each summoner style.
 

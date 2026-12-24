@@ -2,7 +2,7 @@
 
 The [roadmap](../../ROADMAP.md) broken into **stories** (a goal that delivers something
 you can check) and **issues** (one role and one pull request each). The repo is the source of truth for
-both. Linear mirrors them and links back; it does not own scope.
+both. Track issue status only in the [issue directories](../issues/README.md) and each story’s **Closed issues** checklist.
 
 Open work lives in the story files listed below, each with a full issue table. The milestone
 files below (`01-kernel.md` to `08-content.md`) keep the goals of the old milestones; they take
@@ -72,7 +72,8 @@ Focus: S01, S02, S19, S17, S07
 
 The `Focus:` line is the owner's order. Only open issues with satisfied dependencies
 are ready. A story may still need a cross-interface check after its rule issues close.
-The tool computes order from the open issues, closed checklists and `Needs` lines.
+The tool derives order from the issue directories, story checklists and `Needs` lines.
+Readiness, delivery steps, test reports and external links do not determine issue status.
 
 | Keyword | Meaning |
 | --- | --- |
@@ -229,8 +230,9 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 The five steps (spec, schema, vector, data, review) and the pull request rules are in
 [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow). In short:
 
-1. **File:** pick the role ([ROLES.md](../issues/ROLES.md)) and the story, add `docs/issues/open/<issue-id>.md` (no `Status` line: the directory is the status), and add its row to the story's issue table. Optionally create the Linear
-   issue with a link to the story anchor and add `Linear:` to the issue.
+1. **File:** choose the [role](../issues/ROLES.md) and story. Add `docs/issues/open/<issue-id>.md`
+   and its row to the story’s issue table. Keep the row for scope and dependencies. Omit
+   status fields, manual progress summaries and separate checklists for open work.
 2. **Story branch:** the story's branch is its file name without `.md` (`S01-release-gates`). If
    it does not exist yet, make it from the latest `main`.
 3. **Work:** branch `<issue-id>` from the story branch. Add the issue's changelog fragment,
