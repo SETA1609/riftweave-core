@@ -35,6 +35,8 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S15-optional-modules.md](S15-optional-modules.md) | S15 Optional modules |
 | [S35-persistent-companion.md](S35-persistent-companion.md) | S35 Bring a companion to a second fight |
 | [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
+| [S37-survival-needs.md](S37-survival-needs.md) | S37 Eat and drink before resting |
+| [S38-physical-matchups.md](S38-physical-matchups.md) | S38 Choose an attack by damage type |
 | [S16-table-module.md](S16-table-module.md) | S16 Table module |
 | [S17-ranged-combat.md](S17-ranged-combat.md) | S17 Ranged combat |
 | [S18-app-environments.md](S18-app-environments.md) | S18 App environments |
@@ -223,8 +225,8 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | POST-04 | `GD_S15_04_breakthrough-advancement-module` | renamed |
 | POST-06 | `GD_S35_01_companions-module` | moved from `GD_S15_05_companions-module` |
 | POST-07 | `GD_S36_01_mounts-vehicles-ships-module` | moved from `GD_S15_06_mounts-vehicles-ships-module` |
-| POST-08 | `GD_S15_07_survival-needs-module` | renamed |
-| POST-09 | `GD_S15_08_weapon-advantage-module` | renamed |
+| POST-08 | `GD_S37_01_survival-needs-module` | moved from `GD_S15_07_survival-needs-module` |
+| POST-09 | `GD_S38_02_weapon-advantage-module` | moved from `GD_S15_08_weapon-advantage-module` |
 | POST-10 | `GD_S16_01_optional-defence-roll` | renamed |
 | POST-11 | `GD_S16_02_result-bands-crit-doubles` | renamed |
 | POST-12 | `GD_S16_03_milestone-levelling-turns` | renamed |
@@ -232,6 +234,7 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `BE_S08_28_craft-preview-command` | `BE_S33_02_craft-preview-command` | moved |
 | `FE_S08_29_craft-preview-page` | `FE_S33_03_craft-preview-page` | moved |
 | `QA_S08_46_verify-basic-craft` | `QA_S33_04_verify-basic-craft` | moved |
+| `GD_S15_09_damage-type-triangle` | `GD_S38_01_damage-type-triangle` | moved |
 
 ## Workflow
 
