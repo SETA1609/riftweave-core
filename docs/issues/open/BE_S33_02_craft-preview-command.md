@@ -1,0 +1,11 @@
+#### BE_S33_02_craft-preview-command Preview and craft a basic recipe (backend)
+- Priority: low
+- Needs: BE_S08_27_item-lookup-catalog, GD_S33_01_basic-craft
+- Was: BE_S08_28_craft-preview-command, split from BE_S08_03_item-lookup-craft-preview (APP-32)
+- Modified: 2026-12-24
+- Do: Serve the S33 recipe through a read-only preview and a session step that crafts once. Read the active recipe and check from data. Share resolution and validation across the two operations. Expose both through the registry and update the generated API bindings.
+- Delivery: Give FE_S33_03 the same success and refusal fixtures as GD_S33_01.
+- Keys: `craft_preview` and `craft` [A], with the existing `search` and `execute` tools
+- Files: ~12 (backend/contract/, backend/core/, backend/internal/, ruleset/tests/vectors/, frontend/src/api/, docs/backend/sessions.md)
+- See: docs/issues/open/GD_S33_01_basic-craft.md, docs/backend/mcp.md
+- Done when: Go matches the preview, craft, refusal and replay vectors from GD_S33_01. The command works over HTTP and WASM without the S34 module.
