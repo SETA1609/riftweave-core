@@ -159,17 +159,13 @@ vectors.
 8. **AI is a tool, and a human reviews.** A person reads every change before it is
    committed ([AI rules](docs/onboarding/ai.md)).
 
-**Branches** (OPS_S00_20, replacing `development`). Every story has one branch, named after its
-story file without `.md` (`S01-release-gates`), made from the latest `main` when its first
-issue starts. Every issue branch starts from its story branch, and its pull request targets the
-story branch and is **squash-merged** into it. When the story is done (or the owner wants its
-finished issues out), the story branch's pull request targets `main` and is **squash-merged**
-into it; `main` is protected and takes only story branches. The workflow that closes an issue
-and regenerates `order.md` pushes to the story branch, never to `main`, which is why it works
-without a token. A story branch needs no changelog fragment of its own: it carries its issues'.
+### Branches and retained history
 
-For example, create `S06-bound-weapons-summoners` from the latest `main` once. For each
-issue, start from the latest commit on that story branch. Check the PR base before opening it,
+`main ← story PR (squash) ← issue PR (squash)`
+
+Create the story branch once from the latest `main`, using its story filename without
+`.md`. Branch each issue from the current story tip. Give each issue its own PR targeting
+that story branch and choose **Squash and merge**. Check the base before opening the PR,
 since GitHub defaults to `main`.
 
 | PR head | PR base | Merge method |
@@ -177,10 +173,19 @@ since GitHub defaults to `main`.
 | `BE_S06_08_casting-makes-summon-records` | `S06-bound-weapons-summoners` | Squash and merge |
 | `S06-bound-weapons-summoners` | `main` | Squash and merge |
 
-Wait for the last issue's closing workflow to update the story branch before merging the
-story PR. If the story continues after that squash, recreate its branch from the updated
-`main`. Move any outstanding issue work onto the fresh branch by rebasing only the issue's
-commits. This keeps previously squashed changes out of the next story PR.
+Each issue merge runs the [closing workflow](docs/issues/README.md#how-an-issue-closes)
+on the story branch. Wait for the final checklist and order update. When the story is
+complete, open its PR against `main` and choose **Squash and merge**. Only story branches
+target `main`. The story carries its issues' changelog fragments.
+
+**Keep the remote story branch after the PR merges.** Leave it at the merged tip. Do
+not delete it, reset it to `main`, recreate it or rebase it during cleanup. The single
+commit on `main` records the story. The retained branch preserves each issue's squash
+commit and the workflow commits between them. To inspect that history after fetching,
+use `git log --first-parent --oneline origin/<story-branch>` with the story branch name.
+
+For issue status, consult the [issue directories and story checklist](docs/issues/README.md).
+The rebase workflow follows open PRs only.
 
 Open issue pull requests are rebased onto their story branch after every push to it, and open
 story pull requests onto `main` after every push to `main`
@@ -278,7 +283,7 @@ release moves the MINOR (`0.1.0` to `0.2.0`), or the PATCH for a fix
    keys; each needs a **(breaking)** bullet in the new section that names it.
    `python ruleset/scripts/release_check.py v<version> --previous v<last version>` runs the
    same check the workflow runs.
-5. **Merge** the release pull request into its story branch, then the story branch into `main`.
+5. **Squash and merge** the release issue PR into its story branch, then the story PR into `main`. Keep the story branch for its history.
 6. **Tag** the merge commit on `main`: `git tag v<version> && git push origin v<version>`.
    `release.yml` checks the tag against `VERSION`, the changelog section, and the key diff, and
    creates the GitHub release with that section as its notes; `pages.yml` publishes the app.

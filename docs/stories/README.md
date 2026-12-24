@@ -246,8 +246,11 @@ The five steps (spec, schema, vector, data, review) and the pull request rules a
    [close-merged-issue](../issues/README.md#how-an-issue-closes) workflow moves the issue to
    `docs/issues/closed/` with `Merged: #<PR>, <date>`, ticks it in the story's **Closed issues**
    checklist, and flushes `closed/` once it holds 10 files. A PR never moves an issue file itself.
-5. **Merge the story:** when the story is done, or the owner wants its finished issues out, the
-   story branch's PR targets `main` and is squash-merged.
+5. **Merge the story.** Wait for the final issue's closing workflow. Squash-merge the
+   completed story's PR into `main`.
+6. **Keep the story branch.** Leave the remote branch at its merged tip. It preserves
+   the individual issue squashes and checklist updates behind the single story commit
+   on `main`. See [branches and retained history](../../CONTRIBUTING.md#branches-and-retained-history).
 
 Design questions that need a spec go to `docs/core/` or `docs/modules/` before the issue
 starts. Decisions go to `docs/decisions/<issue-id>.md`, one file per issue ([format](../decisions/README.md)).

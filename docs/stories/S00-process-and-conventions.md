@@ -28,6 +28,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `QA_S00_13_unit-specs-start-with-clean-storage` | QA | Every unit spec starts with empty storage, so a saved setting cannot leak between spec files | — | — |
 | `PO_S00_13_issue-and-story-bookkeeping` | PO | Close the issues the closer missed, and bring the story tables in line with the issues | — | — |
 | `PO_S00_14_file-deferred-issue-splits` | PO | File the splits of the three issues the 2026-12-16 run deferred | — | — |
+| `PO_S00_53_retain-story-branches` | PO | Keep merged story branches as the issue history | — | OPS_S00_20_story-branch-flow |
 | `PO_S00_18_file-review-high-findings` | PO | File the high findings of the three reviews, and tie the ones an issue already covers | — | — |
 
 | `PO_S00_17_design-review-session-1` | PO | Game design review, session 1: the findings | — | — |
