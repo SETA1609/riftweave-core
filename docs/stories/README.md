@@ -25,6 +25,7 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S07-files-between-apps.md](S07-files-between-apps.md) | S07 Files and characters between apps |
 | [S08-play-sessions.md](S08-play-sessions.md) | S08 Play sessions in both apps |
 | [S33-basic-crafting.md](S33-basic-crafting.md) | S33 Forge one item from a recipe |
+| [S34-crafting-workshops.md](S34-crafting-workshops.md) | S34 Improve a recipe at a workshop |
 | [S09-custom-content-printing.md](S09-custom-content-printing.md) | S09 Custom content and printing |
 | [S10-online-rooms.md](S10-online-rooms.md) | S10 Online rooms |
 | [S11-localization.md](S11-localization.md) | S11 Localization |
@@ -214,9 +215,9 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | M6-11 | `GD_S13_06_d100-bonus-multiples-of-5` | renamed |
 | M6-12 | `GD_S14_05_prebuilt-characters` | renamed |
 | M6-13 | `QA_S14_06_tabletop-playtest` | renamed |
-| POST-01 | `GD_S15_01_crafting-module` | renamed |
-| POST-02 | `GD_S15_02_alchemy-module` | renamed |
-| POST-03 | `GD_S15_03_enchanting-module` | renamed |
+| POST-01 | `GD_S34_01_crafting-module` | moved from `GD_S15_01_crafting-module` |
+| POST-02 | `GD_S34_05_alchemy-module` | moved from `GD_S15_02_alchemy-module` |
+| POST-03 | `GD_S34_09_enchanting-module` | moved from `GD_S15_03_enchanting-module` |
 | POST-04 | `GD_S15_04_breakthrough-advancement-module` | renamed |
 | POST-06 | `GD_S15_05_companions-module` | renamed |
 | POST-07 | `GD_S15_06_mounts-vehicles-ships-module` | renamed |

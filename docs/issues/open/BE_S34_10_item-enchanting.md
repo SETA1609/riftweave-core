@@ -1,0 +1,7 @@
+#### BE_S34_10_item-enchanting Resolve item enchanting through craft and catalog
+- Priority: medium
+- Needs: GD_S34_09_enchanting-module
+- Do: Apply an eligible enchantment or make a stock-spell item. Reject a full slot or a custom spell on a fixed recipe. Read the active policy from the module registry. Keep the core response unchanged when disabled.
+- Keys: craft and catalog
+- Files: backend/contract/, backend/core/, backend/internal/, ruleset/tests/vectors/, frontend/src/api/
+- Done when: Run the rule fixtures in Go and Python. Results must agree. The slot count, spell reference, remaining uses and refusal agree. Cover refusal, session replay and command discovery.
