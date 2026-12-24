@@ -65,3 +65,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_19_docs-without-owner-provenance` The rules documents state rules, not who asked for them (#694, 2026-12-18)
 - [x] `OPS_S00_20_story-branch-flow` One branch per story, issues without a status line, and flushed closed issues (#701; ticked by hand, the last pull request into `development`)
 - [x] `PO_S00_53_retain-story-branches` Keep merged story branches as the issue history (#707, 2026-12-24)
+- [x] `PO_S00_51_incremental-feature-delivery` Plan playable core features and their optional overrides (#705, 2026-12-24)

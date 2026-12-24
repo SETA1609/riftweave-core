@@ -1,4 +1,5 @@
 #### PO_S00_51_incremental-feature-delivery Plan playable core features and their optional overrides
+- Merged: #705, 2026-12-24
 - Priority: high
 - Needs: OPS_S00_20_story-branch-flow
 - Modified: 2026-12-24
