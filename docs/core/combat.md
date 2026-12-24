@@ -442,7 +442,7 @@ the weapon's damage die up the dice ladder before rolling it. A hand crossbow ge
 - **The Smoke Pot** deals no damage, so it is no attack: its effect fills the area and blocks
   sight for 3 turns (`smoke_screen`, 15 seconds). [A]
 - **No toxicity:** a grenade is thrown, not drunk. Merchants stock them by level; crafting them
-  belongs to the alchemy module (GD_S15_02). [A]
+  belongs to the alchemy module (GD_S34_05). [A]
 
 | Grenade | Damage | Radius | On a hit |
 | --- | --- | --- | --- |
