@@ -16,6 +16,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S00_02_format-data-files` | OPS | Format the data files | M5-52 | M5-51 |
 | `PO_S00_56_plan-companion-mount-stories` | PO | Give companions and riding their own stories | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_57_plan-survival-matchup-stories` | PO | Give survival and damage matchups their own stories | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_58_plan-breakthrough-story` | PO | Plan the breakthrough path in S15 | — | PO_S00_51_incremental-feature-delivery |
 | `OPS_S00_03_doc-last-changed-stamp` | OPS | Every doc shows when it last changed | M5-53 | — |
 | `OPS_S00_04_refresh-stale-story-docs` | OPS | Refresh the story and issue docs after S05 and S06 landed | — | — |
 | `OPS_S00_06_faster-python-checks` | OPS | Faster Python checks: reuse validators, cache loot values, run test files side by side | — | — |
