@@ -1,0 +1,7 @@
+#### FE_S38_04_physical-matchups Show physical matchups on the attack form
+- Priority: medium
+- Needs: BE_S38_03_physical-matchups
+- Do: Explain the comparison and multiplier beside ordinary armor resistance. Preview a different round before firing. Hide module choices when disabled.
+- Keys: combat and attack_sequence results
+- Files: frontend/src/app/, frontend/e2e/, frontend/src/locales/
+- Done when: Vitest and Playwright cover the action and refusal over HTTP and WASM. One type adjustment appears per eligible hit. Neutral attacks match core.
