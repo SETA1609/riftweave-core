@@ -12,7 +12,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S15_01_crafting-module` | GD | Crafting module: recipes, quality, stations | POST-01 | M1-07, PO_S01_01_licensing-audit-tag-v1, QA_S08_46_verify-basic-craft |
+| `GD_S15_01_crafting-module` | GD | Crafting module: recipes, quality, stations | POST-01 | M1-07, PO_S01_01_licensing-audit-tag-v1, QA_S33_04_verify-basic-craft |
 | `GD_S15_02_alchemy-module` | GD | Alchemy module: quality formula and discovery | POST-02 | GD_S15_01_crafting-module |
 | `GD_S15_03_enchanting-module` | GD | Magic crafting module: enchanting | POST-03 | GD_S15_01_crafting-module, M3-01 |
 | `GD_S15_04_breakthrough-advancement-module` | GD | Breakthrough advancement module | POST-04 | M1-03, PO_S01_01_licensing-audit-tag-v1, FE_S08_02_player-session-page |

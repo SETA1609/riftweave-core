@@ -1,0 +1,11 @@
+#### FE_S33_03_craft-preview-page Preview and craft a basic recipe (frontend)
+- Priority: low
+- Needs: BE_S33_02_craft-preview-command, FE_S08_04_item-lookup-page
+- Was: FE_S08_29_craft-preview-page, split from FE_S08_04_item-lookup-page (APP-32)
+- Modified: 2026-12-24
+- Do: Choose a recipe in the item view. Show inputs, output and odds from `craft_preview`, then submit one `craft` session step and display the roll and returned inventory. Keep the first view independent of module fields.
+- Delivery: Pass the recipe fixture from BE_S33_02 to QA_S33_04.
+- Keys: the frontend view and its route; no new contract keys
+- Files: ~10 (frontend/src/app/items/, app.routes.ts, locales, an end-to-end spec)
+- See: docs/issues/open/BE_S33_02_craft-preview-command.md
+- Done when: Vitest and Playwright cover preview, success, failure, missing ingredients and reload on both transports. Pass the same starting save to QA_S33_04.

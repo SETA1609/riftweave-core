@@ -24,6 +24,7 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S06-bound-weapons-summoners.md](S06-bound-weapons-summoners.md) | S06 Bound weapons and summoners |
 | [S07-files-between-apps.md](S07-files-between-apps.md) | S07 Files and characters between apps |
 | [S08-play-sessions.md](S08-play-sessions.md) | S08 Play sessions in both apps |
+| [S33-basic-crafting.md](S33-basic-crafting.md) | S33 Forge one item from a recipe |
 | [S09-custom-content-printing.md](S09-custom-content-printing.md) | S09 Custom content and printing |
 | [S10-online-rooms.md](S10-online-rooms.md) | S10 Online rooms |
 | [S11-localization.md](S11-localization.md) | S11 Localization |
@@ -224,6 +225,10 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | POST-10 | `GD_S16_01_optional-defence-roll` | renamed |
 | POST-11 | `GD_S16_02_result-bands-crit-doubles` | renamed |
 | POST-12 | `GD_S16_03_milestone-levelling-turns` | renamed |
+| `GD_S08_45_basic-craft` | `GD_S33_01_basic-craft` | moved |
+| `BE_S08_28_craft-preview-command` | `BE_S33_02_craft-preview-command` | moved |
+| `FE_S08_29_craft-preview-page` | `FE_S33_03_craft-preview-page` | moved |
+| `QA_S08_46_verify-basic-craft` | `QA_S33_04_verify-basic-craft` | moved |
 
 ## Workflow
 
