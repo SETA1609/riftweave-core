@@ -37,6 +37,7 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
 | [S37-survival-needs.md](S37-survival-needs.md) | S37 Eat and drink before resting |
 | [S38-physical-matchups.md](S38-physical-matchups.md) | S38 Choose an attack by damage type |
+| [S39-weapon-advantage-module.md](S39-weapon-advantage-module.md) | S39 Weapon advantage module |
 | [S40-homebrew-and-overrides.md](S40-homebrew-and-overrides.md) | S40 Homebrew and overrides |
 | [S16-table-module.md](S16-table-module.md) | S16 Table module |
 | [S17-ranged-combat.md](S17-ranged-combat.md) | S17 Ranged combat |
@@ -244,6 +245,8 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `FE_S29_08_homebrew-editors-and-collection` | `FE_S40_02_homebrew-editors-and-collection` | moved |
 | `BE_S29_09_templates-and-overrides-authored` | `BE_S40_03_templates-and-overrides-authored` | moved |
 | `FE_S29_10_templates-and-overrides-editors` | `FE_S40_04_templates-and-overrides-editors` | moved |
+| `GD_S19_10_side-initiative-table-module` | `GD_S16_04_side-initiative-table-module` | moved |
+| `GD_S38_02_weapon-advantage-module` | `GD_S39_01_weapon-advantage-module` | moved |
 
 ## Workflow
 

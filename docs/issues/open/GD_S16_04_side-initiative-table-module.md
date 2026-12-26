@@ -1,5 +1,6 @@
-#### GD_S19_10_side-initiative-table-module Side initiative for the table: fast foes, players, slow foes
+#### GD_S16_04_side-initiative-table-module Side initiative for the table: fast foes, players, slow foes
 - Priority: low
+- Was: GD_S19_10_side-initiative-table-module
 - Needs: GD_S19_09_initiative-ties, GD_S16_01_optional-defence-roll
 - Modified: 2026-11-19
 - Delivery: Extend S19 individual initiative in S16. Compare the same tied roll in encounter and on the tracker, then restore the core order. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).

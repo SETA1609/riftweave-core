@@ -4,6 +4,17 @@
 
 **Goal:** Recruit one follower, give an order, end combat and see the same follower in a second encounter.
 
+**Type:** module, overrides S06
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass with the module on and off; off, every core vector is unchanged.
+2. **Backend:** `riftweave arena` with the module enabled answers as the module's vectors say.
+3. **Page:** `./scripts/app.sh`, then enable the module at `/modules`; a companion takes its turn on the arena board; disable it and the page is as before.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "companion|arena"}`; `execute` the same call with the module on, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Overrides:** The S06 roster lifetime policy. Ordinary summons still expire. List replaced keys in the manifest’s [`overrides`](../core/overrides.md). Reject undeclared duplicates. The first rule issue settles the exact keys [A].
 
 | Stage | Issue | Result |
