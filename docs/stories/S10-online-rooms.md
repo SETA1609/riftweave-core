@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A GM and up to four players share one session log online, with GM approval and a shared battle grid.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `cd backend && go test ./...` passes; the room vectors replay a log.
+2. **Backend:** The room commands accept, approve, and replay steps.
+3. **Page:** `./scripts/app.sh`, then five browsers in one room share the log, the GM approves a step, and the grid stays in sync.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "room"}`; `execute` reads the room's log and replays it to the same state.
+
+**Checked:** not yet
+
 **Delivery:** Shared play extends local sessions. Verify local replay first. Use one log entry in the room, approval and grid issues, then compare the same session through the servers. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

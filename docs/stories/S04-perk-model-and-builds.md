@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Perks share one base schema and compose from it, perks can grant skill bonuses, and every play style has a suggested build.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `progression`, `share`, and `list_perks` vectors pass in Python and Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave catalog` lists Bardic Anthem with its base's fields and its own overrides.
+3. **Page:** `./scripts/app.sh`, then `/play/compendium`: the perk table shows Bardic Anthem's level and what it changes; a level-up takes the extra tag skill perk.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "catalog|progression"}` finds both; `execute` a plan that lists the perks and levels a character, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core. Use the same build in `progression`, the level-up page (FE_S08_02) and an agent plan. Check perk eligibility, tagged skills and points after reload. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

@@ -55,6 +55,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S00_20_story-branch-flow` | OPS | One branch per story, issues without a status line, and flushed closed issues | — | — |
 | `PO_S00_51_incremental-feature-delivery` | PO | Plan playable core features and their optional overrides | — | OPS_S00_20_story-branch-flow |
 | `PO_S00_59_story-types-and-checks` | PO | Give every story a type, and a check a person runs | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_60_checks-for-core-stories` | PO | Say how each core story is checked | — | PO_S00_51_incremental-feature-delivery |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 

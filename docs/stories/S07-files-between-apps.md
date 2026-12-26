@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A file, a character, or a build made in one app opens in the other, and a character is created in either app through one form that the core checks step by step. The form became a step-by-step flow in S25 (FE_S07_09 dropped for FE_S25_05, 2026-11-24).
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `build`, `creation`, and `characters` vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave build` makes a character from a suggested build; `riftweave file` exports it.
+3. **Page:** `./scripts/app.sh`, then `/characters`: a new character from a build, exported, then imported back at `/import`.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "build|file"}`; `execute` builds and exports a character, and the file opens in the app.
+
+**Checked:** not yet
+
 **Delivery:** Core. Use one suggested build with `build` and `file`, FE_S07_06 and the agent tools. Compare the exported actor after opening it in both clients. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

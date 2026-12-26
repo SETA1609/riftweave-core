@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A turn at the table is a set of small, priced choices, as in Fallout and Divinity: Original Sin 2, not one attack or one spell. A move goes a set distance; drawing, swapping, and readying a weapon each have a cost; unspent AP either guards you or carries a little, never into a burst; a fight starts on a partial pool; perks, traits, and conditions can change the pool; a minor spell costs less AP than a major one; and initiative ties break one way everywhere.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `actions` and `action_menu` vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave action_menu` prices a move, a draw, a swap, and a guard at pool 3 and pool 4.
+3. **Page:** `./scripts/app.sh`, then the action menu shows at least two choices each turn for every loadout, and passing a turn banks or guards.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "action"}`; `execute` the same menu, and the prices match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core. Verify individual initiative and a priced move via `encounter`, `actions`, the tracker and QA_S08_35. GD_S19_10 is tracked here under its original ID and belongs to the later S16 module check. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**
