@@ -6,6 +6,15 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** One app for people and one interface for agents. The interactive terminal app (the Charm TUI, APP-05) is removed: people play in the web app, which runs the same core in the browser, and agents use the JSON commands and the MCP server. Nothing the terminal app did is lost: its rule steps live in core commands, and its flow tests live on as vectors and web end-to-end tests. Each feature is then built once in the core and once in the web app, not twice.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `go.mod` has no Charm module.
+2. `cd backend && go test ./...` passes; the agent CLI and the MCP server pass their tests as before.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

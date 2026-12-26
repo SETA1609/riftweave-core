@@ -6,6 +6,15 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** The frontend reads one typed environment per build, so a local run and the GitHub Pages site each use their own API mode, dev tools, rooms project, telemetry defaults, and log level, and the Pages build can never ship a local value.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `ng serve`, `./scripts/app.sh`, `./scripts/app-container.sh`, and the Pages build each run with their own environment.
+2. CI fails a Pages build that carries a localhost URL or the dev console.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

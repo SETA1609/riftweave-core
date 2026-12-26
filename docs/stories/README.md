@@ -262,6 +262,18 @@ The five steps (spec, schema, vector, data, review) and the pull request rules a
 Design questions that need a spec go to `docs/core/` or `docs/modules/` before the issue
 starts. Decisions go to `docs/decisions/<issue-id>.md`, one file per issue ([format](../decisions/README.md)).
 
+## Story types and when a story is done
+
+Every story is one of three types, written in its `**Type:**` line:
+
+- **core**: one feature, in its simplest version, from the rules to the agent tools.
+- **module**: more complexity for a core story, as a module that overrides core rows by key. It names that story, starts after it is checked, and is checked with the module on and off.
+- **foundation**: work with no feature of its own (release, process, tooling, language, look, content volume). It sits outside the feature order.
+
+A story is done when a person has run its **Check it** steps and written the date on its
+`**Checked:**` line. Merged issues alone do not finish it. The four steps of a core or module
+story are **Rules**, **Backend**, **Page** and **Agent**.
+
 ## Story and issue format
 
 Plan one playable action per new feature story. Keep role-sized PRs and order them with
@@ -283,6 +295,9 @@ belong to the story, including when a page or command is already shared with ano
 ```
 ## <Story ID> <Title>
 **Goal:** <one action and its expected result>
+**Type:** <core | module, overrides S<NN> | foundation>
+**Check it:** <steps a person runs>
+**Checked:** <date, or not yet>
 **Delivery:** <core or optional override, source story and keys, stages and issue IDs>
 **Issues:** <table: issue id, role, title, was, needs>
 **Done when:** <scenario, refusal, replay, evidence across the four stages and module-on/off outcomes for overrides>

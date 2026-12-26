@@ -6,6 +6,16 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** The frontend and the printouts speak English, German, and Spanish, from one set of catalogs the Go core and the frontend both read (owner, 2026-11-27). Sharing the locale files with the terminal app was dropped with that app (BE_S11_02 and FE_S11_03, PO_S23_02).
 
+**Type:** foundation
+
+**Check it:**
+
+1. `cd backend && go test ./...` passes; the shared locale vectors give the same answers in Go and TypeScript.
+2. `riftweave print` with `locale` `de` and `es` prints every word from the catalogs.
+3. `./scripts/app.sh`, then switch the language in `/settings`; the pages and the print page follow.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

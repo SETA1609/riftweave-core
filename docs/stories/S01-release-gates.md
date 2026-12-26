@@ -6,6 +6,16 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** The SRD is playtested, balanced, legally clean, and tagged `v1.0.0`.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `python ruleset/scripts/level_one.py` puts every level 1 build inside the opening fight band.
+2. The QA_S01_14 report shows the same fight through `execute` and in the app.
+3. The licence audit is done and `v1.0.0` is tagged (`PO_S01_01_licensing-audit-tag-v1`).
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
