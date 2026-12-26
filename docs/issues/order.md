@@ -23,7 +23,7 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 4 | S14 | blocked | S01, S13, S16 | 6 |
 | 4 | S15 | blocked | S01, S08 | 4 |
 | 4 | S16 | blocked | S01, S08 | 3 |
-| 1 | S17 | first (4), blocked | S04 | 4 |
+| 0 | S17 | first (4), ready | S04 | 5 |
 | 0 | S18 | ready | — | 1 |
 | 5 | S19 | first (3), blocked | S16 | 1 |
 | 1 | S20 | blocked | S04, S09 | 2 |
