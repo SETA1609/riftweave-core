@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Take one optional breakthrough on the level-up page. Prove eligibility, payment and replay before expanding the rewards.
 
+**Type:** module, overrides S08
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass with the module on and off; off, every core vector is unchanged.
+2. **Backend:** `riftweave progression` with the module enabled answers as the module's vectors say.
+3. **Page:** `./scripts/app.sh`, then enable the module at `/modules`; the level-up page offers a breakthrough; disable it and the page is as before.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "progression|level"}`; `execute` the same call with the module on, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Overrides:** After the S08 level-up check and 1.0, replace the progression threshold policy by key in the module manifest. GD_S15_04 settles the key. Test with the module absent, enabled and disabled again.
 
 **Delivery:** GD_S15_04 defines the threshold → BE_S15_10 resolves it in `progression` → FE_S15_11 presents it → QA_S15_12 compares the saved result over HTTP and MCP.

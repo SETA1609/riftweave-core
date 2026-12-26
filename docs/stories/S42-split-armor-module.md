@@ -4,6 +4,17 @@
 
 **Goal:** Mix body pieces and compatible layers when the module is active. The same equipment command and sheet still work for a core character.
 
+**Type:** module, overrides S41
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass with the module on and off; off, the armor set vectors are unchanged.
+2. **Backend:** `riftweave combat` with the module on resolves the slot and layer that was hit.
+3. **Page:** `./scripts/app.sh`, then enable the module at `/modules`, wear pieces by slot and layer; disable it and the whole set is back.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "equip|combat"}`; `execute` the same hit with the module on, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Optional override of [S41](S41-whole-set-armor.md). Start after `QA_S41_04_verify-armor-set` passes and the 1.0 tag lands. Replace the equipment policy by key in the manifest.
 
 | Stage | Work |

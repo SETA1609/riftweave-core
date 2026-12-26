@@ -4,6 +4,17 @@
 
 **Goal:** Move once on foot and once mounted. Decide whether the extra reach justifies the AP.
 
+**Type:** module, overrides S19
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass with the module on and off; off, every core vector is unchanged.
+2. **Backend:** `riftweave action_menu` with the module enabled answers as the module's vectors say.
+3. **Page:** `./scripts/app.sh`, then enable the module at `/modules`; the action menu shows the mounted moves; disable it and the page is as before.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "action"}`; `execute` the same call with the module on, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Overrides:** The S19 movement policy for a rider on an eligible mount. List replaced keys in the manifest’s [`overrides`](../core/overrides.md). Reject undeclared duplicates. The first rule issue settles the exact keys [A].
 
 | Stage | Issue | Result |

@@ -4,6 +4,17 @@
 
 **Goal:** Make a better item at a station. After the first graded item works, brewing and enchanting each get a separate release check.
 
+**Type:** module, overrides S33
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass with each module on and off; with them off the S33 vectors are unchanged.
+2. **Backend:** `riftweave craft` with the crafting module on returns a quality grade, a time, and a station; off, the S33 result.
+3. **Page:** `./scripts/app.sh`, then enable the module at `/modules`; the craft page shows the quality; disable it and it shows the simple craft.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "craft"}`; `execute` the same craft with the module on, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Overrides:** S33 recipe resolution after QA_S33_04 and the 1.0 tag. The alchemy and enchanting manifests extend the station policy independently. List replaced keys in the manifest’s [`overrides`](../core/overrides.md). Reject undeclared duplicates. The first rule issue settles the exact keys [A].
 
 | Stage | Issue | Result |
