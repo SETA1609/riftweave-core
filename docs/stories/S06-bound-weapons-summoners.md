@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Bound weapons work like other weapons, and the three summoner styles have their perks.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `casting` and `command_summons` vectors make and order summon records in Python and Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave casting` for a summon spell returns `summoned` records with hp and initiative.
+3. **Page:** `./scripts/app.sh`, then the arena page: a summoner's summons sit on the board, up to four, each with its own turn.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "casting|summon|arena"}`; the QA_S06_12 playtests replay through `execute`.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
@@ -19,8 +30,11 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `DE_S06_07_summon-record-schema` | DE | The summon record in the contract and the session | — | GD_S06_06_summon-entity-rules |
 | `BE_S06_08_casting-makes-summon-records` | BE | A cast makes summon records, and the limit counts them (backend) | — | GD_S06_06_summon-entity-rules, DE_S06_07_summon-record-schema |
 | `BE_S06_09_commanding-and-bonds-on-records` | BE | `command_summons` and the bonded rules read the owner's records (backend) | — | BE_S06_08_casting-makes-summon-records |
+| `BE_S06_10_arena-summon-fighters` | BE | A summon is a fighter in the arena, with its own initiative (backend) | BE_S08_38_arena-summon-fighters | BE_S06_08_casting-makes-summon-records, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors |
+| `FE_S06_11_arena-summon-board` | FE | The arena board shows the player's summons, up to four, each with its own turn (frontend) | FE_S08_39_arena-summon-board | BE_S06_10_arena-summon-fighters, FE_S08_34_arena-page, BE_S06_09_commanding-and-bonds-on-records |
+| `QA_S06_12_arena-summoner-playtests` | QA | Arena playtests of the three summoner styles and the minion spells | QA_S08_40_arena-summoner-playtests | BE_S06_10_arena-summon-fighters, BE_S06_09_commanding-and-bonds-on-records, QA_S08_35_arena-prose-playtests, FE_S06_11_arena-summon-board |
 
-**Delivery:** Core. GD_S06_06 and DE_S06_07 define the record. BE_S06_08, BE_S06_09 and BE_S08_38 use it in casting and the arena. FE_S08_39 shows it. QA_S08_40 verifies the turn and dismissal before companions. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+**Delivery:** Core. GD_S06_06 and DE_S06_07 define the record. BE_S06_08, BE_S06_09 and BE_S06_10 use it in casting and the arena. FE_S06_11 shows it. QA_S06_12 verifies the turn and dismissal before companions. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Done when:** every issue above is done, and vectors pin a bound weapon's material and enchant, and one perk of each summoner style.
 

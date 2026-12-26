@@ -4,12 +4,23 @@
 
 **Goal:** Start an arena fight from a saved character and a monster key. Spend the turn, inspect the ledger and return to the character.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `arena`, `action_menu`, and `progression` vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave arena` starts a fight from a stored actor and a monster key and runs a round with its AP audit.
+3. **Page:** `./scripts/app.sh`, then the level-up page takes a level, and the arena page fights the same monster turn by turn.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "arena|level"}`; the QA_S08_35 playtests replay through `execute`, every round's AP accounted for.
+
+**Checked:** not yet
+
 | Stage | Issue | Result |
 | --- | --- | --- |
 | Rules | Existing contract | Use GD_S08_41 fighter construction, the S19 AP rules and the S06 summon record. |
-| Backend | `BE_S08_42`, `BE_S08_38` | Build a party from actors. Cast a summon into the same turn order after the ordinary fighter works. |
-| Frontend | `FE_S08_34`, `FE_S08_02`, `FE_S08_39` | Play a round on the board, inspect the character’s advancement options and take an ordered summon turn. |
-| MCP and HTTP | `QA_S08_35`, `QA_S08_40` | Audit a fixed fight first. Repeat with the three summoner styles and check removal on expiry. |
+| Backend | `BE_S08_42` | Build a party from actors. |
+| Frontend | `FE_S08_34`, `FE_S08_02` | Play a round on the board, inspect the character’s advancement options. |
+| MCP and HTTP | `QA_S08_35` | Audit a fixed fight first. |
 
 **Done when:** A player and an agent spend the same AP and reach the same HP and initiative order. A failed action changes nothing. Replay reproduces the ledger. [Compare the same fixture across interfaces](../../ROADMAP.md#feature-delivery).
 
@@ -18,12 +29,9 @@
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
 | `BE_S08_42_arena-party-fighters-from-actors` | BE | The arena builds the party's fighters from stored actors (backend) | — | BE_S08_36_arena-fighters-from-actor-and-monster, GD_S08_41_arena-fighter-build-rules |
-| `BE_S08_38_arena-summon-fighters` | BE | A summon is a fighter in the arena, with its own initiative (backend) | — | BE_S06_08_casting-makes-summon-records, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors |
 | `FE_S08_34_arena-page` | FE | Fight in the arena, turn by turn, in the app (frontend) | — | BE_S08_32_arena-command, FE_S08_16_action-menu-page, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors |
 | `FE_S08_02_player-session-page` | FE | Advance the saved character in the player session | APP-31 | BE_S08_24_player-level-up-options, BE_S08_25_player-perk-list, BE_S08_26_player-spell-list, APP-27, APP-30 |
-| `FE_S08_39_arena-summon-board` | FE | The arena board shows the player's summons, up to four, each with its own turn (frontend) | — | BE_S08_38_arena-summon-fighters, FE_S08_34_arena-page, BE_S06_09_commanding-and-bonds-on-records |
 | `QA_S08_35_arena-prose-playtests` | QA | Arena playtests written in prose, run by an agent that checks every round's AP | — | BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S08_42_arena-party-fighters-from-actors, QA_S01_07_driver-plays-the-rules, FE_S08_34_arena-page, FE_S32_05_register-page-tools |
-| `QA_S08_40_arena-summoner-playtests` | QA | Arena playtests of the three summoner styles and the minion spells | — | BE_S08_38_arena-summon-fighters, BE_S06_09_commanding-and-bonds-on-records, QA_S08_35_arena-prose-playtests, FE_S08_39_arena-summon-board |
 
 ### Earlier work
 
