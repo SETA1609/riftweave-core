@@ -1,12 +1,13 @@
-#### BE_S29_07_homebrew-author-and-module-files Homebrew items, perks, races, and backgrounds, checked and packed as a module file (backend)
+#### BE_S40_01_homebrew-author-and-module-files Homebrew items, perks, races, and backgrounds, checked and packed as a module file (backend)
 - Priority: medium
+- Was: BE_S29_07_homebrew-author-and-module-files
 - Needs: —
 - Modified: 2026-12-10
-- Delivery: Give FE_S29_08 the author command fixture and exported module for the round trip. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
+- Delivery: Give FE_S40_02 the author command fixture and exported module for the round trip. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond lets a player create homebrew of every kind, keep a collection, and share it with a campaign. Here `author` checks spells only, and custom monsters are S20's.
   - **`author` kinds:** `item`, `perk`, `race`, and `background`, beside `spell`, each checked as validate.py checks a core row (schema, refs, the 2NF gate, a perk's prerequisites), with the message naming the field.
   - **Choose what goes in** (owner, 2026-12-10): before an export the user picks which homebrew rows this module keeps; every row not picked stays in the collection, unchanged, for a future module. A row may be marked for a module that is not exported yet, so the next export of that module starts from it [A]. `author export` takes the chosen rows only.
-  - **A module is opened and changed again** (owner, 2026-12-10): an imported module, or one the user made, unpacks back into its rows, which are edited as homebrew and exported again as the same module at a new version (the manifest's `version`), so a table can take another's module and modify it [A]. Templates and overrides join the module through BE_S29_09.
+  - **A module is opened and changed again** (owner, 2026-12-10): an imported module, or one the user made, unpacks back into its rows, which are edited as homebrew and exported again as the same module at a new version (the manifest's `version`), so a table can take another's module and modify it [A]. Templates and overrides join the module through BE_S40_03.
   - **A homebrew collection is a module:** `author export` packs chosen custom rows into a module file, a **zip** laid out as a module directory is (`manifest.json` at the top, with `rules_version` and the modules it needs, and its `data/` files, as `ruleset/modules/example-module/` is; owner, 2026-12-10), and importing one enables it as a module, so the table that loads it gets the same content.
 - Keys: `author` kinds; the module zip (`.zip`, a manifest and its data)
 - Files: ~12 (backend/contract/author.json, file.json, backend/core/author.go and its test, backend/cmd/riftweave/files/, ruleset/scripts/author_reference.py, ruleset/tests/vectors/author.json, docs/backend/authoring.md, docs/backend/files.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)

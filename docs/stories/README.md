@@ -37,6 +37,7 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
 | [S37-survival-needs.md](S37-survival-needs.md) | S37 Eat and drink before resting |
 | [S38-physical-matchups.md](S38-physical-matchups.md) | S38 Choose an attack by damage type |
+| [S40-homebrew-and-overrides.md](S40-homebrew-and-overrides.md) | S40 Homebrew and overrides |
 | [S16-table-module.md](S16-table-module.md) | S16 Table module |
 | [S17-ranged-combat.md](S17-ranged-combat.md) | S17 Ranged combat |
 | [S18-app-environments.md](S18-app-environments.md) | S18 App environments |
@@ -235,6 +236,14 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `FE_S08_29_craft-preview-page` | `FE_S33_03_craft-preview-page` | moved |
 | `QA_S08_46_verify-basic-craft` | `QA_S33_04_verify-basic-craft` | moved |
 | `GD_S15_09_damage-type-triangle` | `GD_S38_01_damage-type-triangle` | moved |
+| `BE_S08_38_arena-summon-fighters` | `BE_S06_10_arena-summon-fighters` | moved |
+| `FE_S08_39_arena-summon-board` | `FE_S06_11_arena-summon-board` | moved |
+| `QA_S08_40_arena-summoner-playtests` | `QA_S06_12_arena-summoner-playtests` | moved |
+| `GD_S14_04_gm-encounter-travel-tools` | `GD_S29_11_gm-encounter-travel-tools` | moved |
+| `BE_S29_07_homebrew-author-and-module-files` | `BE_S40_01_homebrew-author-and-module-files` | moved |
+| `FE_S29_08_homebrew-editors-and-collection` | `FE_S40_02_homebrew-editors-and-collection` | moved |
+| `BE_S29_09_templates-and-overrides-authored` | `BE_S40_03_templates-and-overrides-authored` | moved |
+| `FE_S29_10_templates-and-overrides-editors` | `FE_S40_04_templates-and-overrides-editors` | moved |
 
 ## Workflow
 
