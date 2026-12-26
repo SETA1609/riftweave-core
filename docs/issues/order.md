@@ -10,7 +10,6 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 |---|---|---|---|---|
 | 0 | S00 | ready | — | 3 |
 | 0 | S01 | first (1), ready, critical | — | 8 |
-| 0 | S03 | ready | — | 2 |
 | 0 | S04 | ready | — | 3 |
 | 0 | S06 | ready | S08 | 5 |
 | 1 | S07 | first (5), blocked | S08 | 1 |
@@ -26,7 +25,7 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 0 | S17 | first (4), ready | S04 | 5 |
 | 0 | S18 | ready | — | 1 |
 | 1 | S20 | blocked | S04, S09 | 2 |
-| 0 | S21 | ready | — | 9 |
+| 0 | S21 | ready | — | 11 |
 | 0 | S22 | ready | S09, S20 | 5 |
 | 0 | S23 | ready | — | 1 |
 | 0 | S25 | ready | — | 6 |
