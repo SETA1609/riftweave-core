@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A player makes a character through a flow of pages, one step or a group of steps at a time, in the order the core gives (who: name and sex; race; background; traits; attributes; tag skills; perks; review). The character is saved to a roster that tracks every saved character, as the bestiary tracks monsters, and a single player selects one as the profile: the current character every play page starts from.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `creation` and `stored_actor` vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave creation` leads a draft step by step to a finished character.
+3. **Page:** `./scripts/app.sh`, then make a character at `/play/character_creation`, find it at `/characters`, play as it, change its inventory and coins, and switch to another, all offline.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "creation|profile"}`; `execute` makes the same character, and its sheet matches step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core. Start with one stored actor, select it on the profile page and compare the saved revision after a session step. S41 adds complete armor sets to the inventory panel. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

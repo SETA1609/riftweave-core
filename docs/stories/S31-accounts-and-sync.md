@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** An optional account keeps a person's characters, saved games, encounters, campaigns, and homebrew on every device they sign in on, merged by the sync rule, and a read-only link shares a character or a homebrew module. Without an account the app works offline as it does today.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `cd backend && go test ./...` passes.
+2. **Backend:** The sync rule merges two devices' changes as `BE_S31_01` specifies.
+3. **Page:** `./scripts/app.sh`, then a character changed on one signed-in device shows on another; a share link opens read-only.
+4. **Agent:** n/a (see the Chain).
+
+**Checked:** not yet
+
 **Delivery:** Start with a working local save. Check the same actor and session after a sync. Exercise account permissions through the service and keep secrets out of gameplay commands. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

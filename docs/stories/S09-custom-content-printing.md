@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Players and GMs author spells and monsters and print characters, spell cards, and stat blocks from the web app, over commands an agent also calls (PO_S23_02).
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `cd backend && go test ./...` passes; the print tests check the numbers' `data-` attributes.
+2. **Backend:** `riftweave print` prints a character, a spell card sheet, and a custom monster.
+3. **Page:** `./scripts/app.sh`, then `/play/spell_creation` authors a spell; the print pages show the same numbers as step 2.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "print|author"}`; `execute` prints the same character, and the numbers match.
+
+**Checked:** not yet
+
 **Delivery:** Core. Author a spell or monster and compare the `print` output to the page and the agent result for the same saved row. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

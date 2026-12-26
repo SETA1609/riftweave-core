@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Ranged weapons spend ammunition, the bow, the crossbow, the gun, and thrown weapons each have their own perk ladder, and the ranged builds take them to level 30.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; every ranged build passes the legality test to level 30; the ranged vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave attack_sequence` shoots, spends a round, and reloads.
+3. **Page:** `./scripts/app.sh`, then `/play/attack`: a shot spends ammunition, a reload costs AP, a grenade bursts.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "ammunition|attack"}`; `execute` a shot and a reload, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core. Use the same loadout and seed for `attack_sequence`, the S28 attack form and an MCP plan. Compare ammunition, AP and damage type after a shot and a reload. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**
@@ -28,6 +39,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `GD_S17_14_weapon-families-for-perks` | GD | Weapon families: a perk names a pistol or a long gun once | — | GD_S17_07_bow-perk-ladders, GD_S17_08_firearm-perk-ladders |
 | `GD_S17_15_ammunition-holds-damage-type` | GD | Ammunition holds the damage type of a ranged shot | — | GD_S17_04_elemental-bolts-and-bullets, GD_S17_09_crossbow-thrown-perk-ladders |
 | `PO_S17_02_file-weapon-family-issues` | PO | File the weapon family, ammunition type, and damage-type triangle issues | — | — |
+| `QA_S17_16_verify-ranged-combat` | QA | Verify ranged combat across the page and servers | — | — |
 
 **GitHub:** story [#274](https://github.com/SETA1609/riftweave-core/issues/274); tasks [`PO_S17_01_file-ranged-combat-issues` #358](https://github.com/SETA1609/riftweave-core/issues/358), [`GD_S17_02_ammunition-items-and-reloading` #359](https://github.com/SETA1609/riftweave-core/issues/359), [`GD_S17_03_thrown-grenades` #360](https://github.com/SETA1609/riftweave-core/issues/360), [`GD_S17_04_elemental-bolts-and-bullets` #361](https://github.com/SETA1609/riftweave-core/issues/361), [`GD_S17_05_ranged-full-attack` #362](https://github.com/SETA1609/riftweave-core/issues/362), [`GD_S17_06_ranged-maneuvers` #363](https://github.com/SETA1609/riftweave-core/issues/363), [`GD_S17_07_bow-perk-ladders` #364](https://github.com/SETA1609/riftweave-core/issues/364), [`GD_S17_08_firearm-perk-ladders` #365](https://github.com/SETA1609/riftweave-core/issues/365), [`GD_S17_09_crossbow-thrown-perk-ladders` #366](https://github.com/SETA1609/riftweave-core/issues/366), [`GD_S17_10_ammo-scavenging-perks` #367](https://github.com/SETA1609/riftweave-core/issues/367), [`GD_S17_11_bound-ranged-weapons-ammo` #368](https://github.com/SETA1609/riftweave-core/issues/368), [`GD_S17_12_ranged-builds-new-ladders` #369](https://github.com/SETA1609/riftweave-core/issues/369), [`GD_S17_13_ranger-switch-mixed-ladders` #370](https://github.com/SETA1609/riftweave-core/issues/370).
 

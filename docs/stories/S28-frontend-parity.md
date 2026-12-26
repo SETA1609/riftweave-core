@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Every command of the contract a player or a GM uses has a screen in the web app, laid out after the [design mockups](../design/README.md). Parity also needs the open page issues of other stories: creation (S25), the roster and entity pages (S25, S08), the player session, item lookup, and action menu (S08), spell cards and custom monsters (S09, S20), templates (S20), and rooms (S10).
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `rest`, `consume`, and `conditions` vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave conditions` applies a condition with a duration and counts it down.
+3. **Page:** `./scripts/app.sh`, then the play sheet rests, uses a potion, and applies a condition with its duration from the panel.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "rest|consume|condition"}`; `execute` the same steps, and the sheet matches step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core. Compare one rest, meal and expiring condition in `rest`, `consume`, `conditions` and the sheet. Use this baseline before S15 adds meters. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

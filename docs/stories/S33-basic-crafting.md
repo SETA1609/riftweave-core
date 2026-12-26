@@ -4,6 +4,17 @@
 
 **Goal:** Preview the cost of a steel longsword and decide whether to risk the ingredients on a single skill check.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the crafting vectors pass in Python and Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave craft` previews a recipe's item and odds, then crafts it with a seeded roll.
+3. **Page:** `./scripts/app.sh`, then the craft page previews the recipe, crafts it, and the item shows in the inventory.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "craft"}` finds `craft`; `execute` a plan that previews and crafts, and the result matches step 2.
+
+**Checked:** not yet
+
 | Stage | Issue | Result |
 | --- | --- | --- |
 | Rules | `GD_S33_01` | Define the cost of a failed roll, the required materials and the success output. |

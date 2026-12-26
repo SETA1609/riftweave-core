@@ -4,6 +4,17 @@
 
 **Goal:** Equip one item for the entire body, replace it or remove it. A shield stays in the offhand. A player can fight and replay a session with no module installed.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the armor set vectors pass in Python and Go.
+2. **Backend:** `riftweave combat` resolves a hit against the equipped set and shows the reduction it used.
+3. **Page:** `./scripts/app.sh`, then equip one set from the inventory panel, take a hit in the arena, swap it and reload.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "equip|combat"}`; `execute` the same swap and hit, and the numbers match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core
 
 | Stage | Work |

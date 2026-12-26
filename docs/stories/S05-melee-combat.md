@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Attacks follow the loadout, and melee, stances, defence, and maneuvers have their perk ladders.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the `combat`, `stance`, and `attack_sequence` vectors pass in Go (`cd backend && go test ./...` passes).
+2. **Backend:** `riftweave attack_sequence` runs a full attack and a jab with their AP.
+3. **Page:** `./scripts/app.sh`, then `/play/attack`: a full attack, a stance toggle, a shield block, a trip, and a disarm each show the command's numbers.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "attack|stance"}`; `execute` a plan that toggles a stance and attacks; the numbers match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Core. Run a fixed strike and shield block through `combat`, the S28 attack form and QA_S08_35. Compare the defense band, DR and HP before S16 adds variants. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**
