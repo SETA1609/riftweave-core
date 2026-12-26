@@ -22,10 +22,9 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 4 | S13 | blocked | S01, S04 | 6 |
 | 4 | S14 | blocked | S01, S13, S16 | 5 |
 | 4 | S15 | blocked | S01, S08 | 4 |
-| 4 | S16 | blocked | S01, S08 | 3 |
+| 4 | S16 | blocked | S01, S08 | 7 |
 | 0 | S17 | first (4), ready | S04 | 5 |
 | 0 | S18 | ready | — | 1 |
-| 5 | S19 | first (3), blocked | S16 | 1 |
 | 1 | S20 | blocked | S04, S09 | 2 |
 | 0 | S21 | ready | — | 9 |
 | 0 | S22 | ready | S09, S20 | 5 |
@@ -41,7 +40,8 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 4 | S35 | blocked | S01, S06 | 4 |
 | 4 | S36 | blocked | S01, S08 | 4 |
 | 4 | S37 | blocked | S01, S28 | 4 |
-| 4 | S38 | blocked | S01, S08 | 5 |
+| 4 | S38 | blocked | S01, S08 | 4 |
+| 8 | S39 | blocked | S01, S38 | 4 |
 | 0 | S40 | ready | S20 | 4 |
 | 0 | S41 | ready | S08, S25, S32 | 4 |
 | 5 | S42 | blocked | S01, S32, S41 | 4 |

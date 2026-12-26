@@ -95,3 +95,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_59_story-types-and-checks` Give every story a type, and a check a person runs (#714, 2026-12-26)
 - [x] `PO_S00_60_checks-for-core-stories` Say how each core story is checked (#715, 2026-12-26)
 - [x] `PO_S00_61_move-issues-to-their-feature` Move issues to the feature they serve (#716, 2026-12-26)
+- [x] `PO_S00_62_modules-over-core-stories` Name the core story each module overrides (#717, 2026-12-26)
