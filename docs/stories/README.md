@@ -247,6 +247,8 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `FE_S29_10_templates-and-overrides-editors` | `FE_S40_04_templates-and-overrides-editors` | moved |
 | `GD_S19_10_side-initiative-table-module` | `GD_S16_04_side-initiative-table-module` | moved |
 | `GD_S38_02_weapon-advantage-module` | `GD_S39_01_weapon-advantage-module` | moved |
+| `DE_S03_01_data-model-diagram-areas` | `DE_S21_11_data-model-diagram-areas` | moved |
+| `OPS_S03_02_diagrams-as-svg` | `OPS_S21_12_diagrams-as-svg` | moved |
 
 ## Workflow
 

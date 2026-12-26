@@ -1,7 +1,7 @@
-#### DE_S03_01_data-model-diagram-areas The data model diagram, one area at a time
+#### DE_S21_11_data-model-diagram-areas The data model diagram, one area at a time
 - Priority: low
 - Needs: —
-- Was: M5-65
+- Was: DE_S03_01_data-model-diagram-areas, M5-65
 - Modified: 2026-11-16
 - Do: Owner request, 2026-11-16: the M5-57 page draws 43 collections in one diagram, too many to read. Keep it, and add one diagram per area: combat, magic, characters (races, backgrounds, features, skills, progression), monsters (types, templates, summons), items and crafting (equipment, materials, gems, tiers, recipes), and world (economy, loot, hazards, rest). The areas are a table in the generator, and a collection no area names fails the test, so a new collection must be placed [A]. A collection referenced from another area is drawn as a small stub box linking to its own area.
 - Keys: the area table in `data_model_diagram.py`

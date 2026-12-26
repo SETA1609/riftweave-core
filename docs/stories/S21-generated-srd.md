@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** A System Reference Document as a PDF, like the D&D 5.1 SRD, built by code from `ruleset/data/` and the rules docs on every release and never kept by hand. Its numbers come from the same core the app runs, its prose from the rules docs without the builder's notes, and a check proves every entry is in it once.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `QA_S21_07_srd-coverage-check` passes: every entry once, no builder's notes.
+2. **Backend:** A release tag's GitHub release carries `Riftweave_SRD_<version>.pdf`, built in CI.
+3. **Page:** `./scripts/app.sh`, then `/rules` reads the SRD offline and downloads the release's PDF.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "catalog"}`; an entry `execute` returns matches the book's.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
@@ -20,6 +31,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `DE_S21_08_srd-web-export` | DE | The SRD as web chapters and a search index for the app | — | DE_S21_04_srd-generator |
 | `FE_S21_09_rules-reader-page` | FE | Read the SRD in the app like a wiki | — | DE_S21_08_srd-web-export, FE_S08_12_back-on-every-screen |
 | `OPS_S21_10_srd-pdf-in-app` | OPS | Download the SRD PDF from the app | — | OPS_S21_06_srd-release, FE_S21_09_rules-reader-page |
+| `DE_S21_11_data-model-diagram-areas` | DE | The data model diagram, one area at a time | DE_S03_01_data-model-diagram-areas | — |
+| `OPS_S21_12_diagrams-as-svg` | OPS | The Mermaid diagrams as SVG for print and the PDF | OPS_S03_02_diagrams-as-svg | M5-63, M5-64 |
 
 **Done when:** every issue above is done; a release tag's GitHub release carries `Riftweave_SRD_<version>.pdf`, built in CI from that commit; no PDF is tracked in the repo; the coverage check passes; the app reads the same SRD offline as a wiki at `/rules`, and downloads the release's PDF.
 
