@@ -6,6 +6,16 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** An AI agent in the browser can call the web app's commands as tools the page registers (WebMCP, a proposed browser API), over the same contract the MCP server already serves, with no rule in the page. Owner request, 2026-12-09. Where the browser has no WebMCP the app works as before. [U] The API is early and may change ([Chrome's WebMCP docs](https://developer.chrome.com/docs/ai/webmcp/imperative-api), [the community draft](https://webmachinelearning.github.io/webmcp/)), so the first issue reads the spec before the rest is built.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `riftweave mcp`: `tools/list` shows `search` and `execute` only.
+2. In a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; without WebMCP nothing changes.
+3. `QA_S32_11_agent-with-two-tools`: an agent plays a fight with only the two tools, and its session replays.
+
+**Checked:** not yet
+
 **Reworked 2026-12-14** (owner, PO_S32_06): the MCP server no longer lists one tool per command. It exposes two, as Cloudflare's does: `search` (a regular expression over the functions, answered with the matches and their schemas) and `execute` (a plan of calls, some at once, as a DAG with nested steps). The web page offers the same two through WebMCP.
 
 **Issues:**

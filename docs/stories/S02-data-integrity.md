@@ -4,6 +4,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 ## S02 Normal forms and data integrity
 
+**Type:** foundation. **Closed 2026-12-24:** no open issues. It takes no new issues.
+
 **Goal:** The schemas and data meet the third normal form, with one casing for properties, and an integrity gate keeps them there.
 
 **Issues:**

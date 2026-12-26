@@ -4,6 +4,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 ## S27 Browser storage: IndexedDB laid out for how it is read
 
+**Type:** foundation. **Closed 2026-12-24:** no open issues. It takes no new issues.
+
 **Goal:** The web app keeps characters, saved games, the profile, and drafts in IndexedDB the data-oriented way ([docs/theory/indexeddb.md](../theory/indexeddb.md)): small records split by who reads them, an index for each filter and sort a page has, one record per game step instead of the whole game rewritten, one transaction per user action, versioned upgrades tested from every old version, and persistent storage asked for when it matters. The core gets a column index for its lists only where a benchmark shows it pays.
 
 **Issues:**

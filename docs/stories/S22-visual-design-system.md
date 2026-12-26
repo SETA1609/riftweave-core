@@ -6,6 +6,16 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** The Angular app takes the look of the owner's mockups ([design guide](../design/README.md)): the guide's tokens and bundled fonts in plain CSS, shared components for the colors, phases, roll targets, and meters, a side navigation and a mobile tab bar, and the sheet, spell editor, bestiary, and print pages laid out as in the mockups. Every number still comes from the core.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `./scripts/app.sh`, then the app renders in the guide's look in dark and light mode with the network off.
+2. The sheet, the spell editor, and the bestiary follow their mockups at 1280px and 375px.
+3. The sheet and a monster print on one A4 page each.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |

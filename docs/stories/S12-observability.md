@@ -6,6 +6,15 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** The server, the CLIs, and the frontend send OpenTelemetry data you can look at locally, and the dev build opens the app in the browser console.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `./scripts/app.sh` with the local telemetry stack shows traces, metrics, and logs from the server, the agent CLI, and the frontend.
+2. The dev build opens the app's objects in the browser console.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
