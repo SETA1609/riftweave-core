@@ -9,11 +9,11 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | Wave | Story | Keyword | Blocked by | Open issues |
 |---|---|---|---|---|
 | 0 | S00 | ready | — | 3 |
-| 0 | S01 | first (1), ready, critical | — | 8 |
-| 0 | S04 | ready | — | 3 |
-| 0 | S06 | ready | S08 | 5 |
-| 1 | S07 | first (5), blocked | S08 | 1 |
-| 0 | S08 | ready | S01, S32 | 4 |
+| 0 | S01 | ready, critical | — | 8 |
+| 0 | S04 | first (5), ready | — | 3 |
+| 0 | S06 | first (9), ready | S08 | 5 |
+| 1 | S07 | first (4), blocked | S08 | 1 |
+| 0 | S08 | first (6), ready | S01, S32 | 4 |
 | 0 | S09 | ready | — | 2 |
 | 0 | S10 | ready | — | 6 |
 | 0 | S11 | ready | — | 2 |
@@ -22,13 +22,13 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 4 | S14 | blocked | S01, S13, S16 | 5 |
 | 4 | S15 | blocked | S01, S08 | 4 |
 | 4 | S16 | blocked | S01, S08 | 7 |
-| 0 | S17 | first (4), ready | S04 | 5 |
+| 0 | S17 | first (8), ready | S04 | 5 |
 | 0 | S18 | ready | — | 1 |
 | 1 | S20 | blocked | S04, S09 | 2 |
 | 0 | S21 | ready | — | 11 |
 | 0 | S22 | ready | S09, S20 | 5 |
 | 0 | S23 | ready | — | 1 |
-| 0 | S25 | ready | — | 6 |
+| 0 | S25 | first (3), ready | — | 6 |
 | 0 | S28 | ready | — | 1 |
 | 0 | S29 | ready | S01 | 5 |
 | 2 | S30 | blocked | S10 | 3 |
@@ -39,10 +39,10 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 4 | S35 | blocked | S01, S06 | 4 |
 | 4 | S36 | blocked | S01, S08 | 4 |
 | 4 | S37 | blocked | S01, S28 | 4 |
-| 4 | S38 | blocked | S01, S08 | 4 |
+| 4 | S38 | first (10), blocked | S01, S08 | 4 |
 | 8 | S39 | blocked | S01, S38 | 4 |
 | 0 | S40 | ready | S20 | 4 |
-| 0 | S41 | ready | S08, S25, S32 | 4 |
+| 0 | S41 | first (7), ready | S08, S25, S32 | 4 |
 | 5 | S42 | blocked | S01, S32, S41 | 4 |
 
 <!-- roadmap-order end -->

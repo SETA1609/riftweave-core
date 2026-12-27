@@ -99,3 +99,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_61_move-issues-to-their-feature` Move issues to the feature they serve (#716, 2026-12-26)
 - [x] `PO_S00_62_modules-over-core-stories` Name the core story each module overrides (#717, 2026-12-26)
 - [x] `PO_S00_63_roadmap-in-check-order` Order the roadmap by what a person can check (#718, 2026-12-26)
+- [x] `PO_S00_64_focus-in-check-order` Point the focus line at the check order (#720, 2026-12-27)
