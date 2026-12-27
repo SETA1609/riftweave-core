@@ -1,0 +1,50 @@
+// The current character in the header (FE_S25_07): a character made in the flow is selected when the
+// player plays as it, the header shows its name and level, and another is picked there.
+import { expect, test, type Page } from '@playwright/test';
+
+const fixture = '../ruleset/tests/fixtures/files/character-synced.riftweave.json';
+
+const switcher = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('combobox', { name: 'Character' });
+const chosen = (page: Page) => switcher(page).locator('option:checked');
+
+async function makeBrunna(page: Page, wide: boolean): Promise<void> {
+  await page.goto('/#/play/character_creation');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await page.getByRole('textbox', { name: 'name' }).fill('Brunna');
+  if (!wide) await next.click();
+  await page.getByRole('button', { name: /^Female/ }).click();
+  await next.click();
+  await page.getByRole('button', { name: /^Hill Dwarf/ }).click();
+  if (!wide) await next.click();
+  await page.getByRole('button', { name: /^Scout/ }).click();
+  await next.click();
+  await page.getByRole('button', { name: /^Small Frame/ }).click();
+  if (!wide) await next.click();
+  for (const [ability, count] of [['str', 2], ['per', 1], ['end', 2], ['agi', 3], ['lck', 2]] as const)
+    for (let spent = 0; spent < count; spent++) await page.getByRole('button', { name: `${ability} +`, exact: true }).click();
+  if (!wide) await next.click();
+  for (const skill of ['Survival', 'Stealth', 'Bows']) await page.getByRole('button', { name: new RegExp(`^${skill}`) }).click();
+  await next.click();
+  await expect(page.getByRole('heading', { name: 'Starting perk', exact: true })).toBeVisible();
+  await next.click();
+  await expect(page.getByRole('heading', { name: 'Review', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+}
+
+for (const width of [1280, 375]) {
+  test(`the header shows the current character and switches it at ${width}px (FE_S25_07)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await makeBrunna(page, width >= 768);
+    await page.getByRole('button', { name: 'Play as this character' }).click();
+    await expect(chosen(page)).toHaveText('Brunna · level 1');
+
+    await page.goto('/#/characters');
+    await page.locator('.drop input[type=file]').setInputFiles(fixture);
+    await expect(switcher(page).locator('option')).toHaveCount(2);
+    const mira = await switcher(page).locator('option', { hasText: 'Mira Vell' }).textContent();
+    await switcher(page).selectOption({ label: mira!.trim() });
+    await page.reload();
+    await expect(chosen(page)).toContainText('Mira Vell · level');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}

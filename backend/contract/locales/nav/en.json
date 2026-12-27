@@ -10,5 +10,8 @@
   "print": "Print sheet",
   "view_character_creation": "Attributes and stats",
   "view_spell_creation": "Spell editor",
-  "view_bestiary": "Stat blocks"
+  "view_bestiary": "Stat blocks",
+  "character": "Character",
+  "pick_character": "Pick a character",
+  "character_option": "{{name}} · level {{level}}"
 }

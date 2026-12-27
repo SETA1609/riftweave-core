@@ -10,5 +10,8 @@
   "print": "Imprimir hoja",
   "view_character_creation": "Atributos y valores",
   "view_spell_creation": "Editor de hechizos",
-  "view_bestiary": "Bloques de criaturas"
+  "view_bestiary": "Bloques de criaturas",
+  "character": "Personaje",
+  "pick_character": "Elige un personaje",
+  "character_option": "{{name}} · nivel {{level}}"
 }
