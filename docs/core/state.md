@@ -83,4 +83,6 @@ the terminal app's dev panel built this by hand; both read it from the core now,
 one change. A call gives `actor` (to check it) or `new` (to make one), never both. [V 2026-11-24, the
 `stored_actor` vectors in Python and Go]
 
+A character in the character list holds one stored actor. When a saved game reads it and writes it back is in [sessions.md](../backend/sessions.md#playing-as-the-profile).
+
 The session's JSON schema is `session` in the backend's contract, and its command is in [sessions.md](../backend/sessions.md).
