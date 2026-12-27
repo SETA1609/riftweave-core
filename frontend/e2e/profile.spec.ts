@@ -36,14 +36,27 @@ for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 900 });
     await makeBrunna(page, width >= 768);
     await page.getByRole('button', { name: 'Play as this character' }).click();
+    // Playing navigates when the game has started; leaving before then would be overridden.
+    await expect(page).toHaveURL(/#\/play\/character$/);
+    // A phone keeps the bar to one row, so the switcher is in the menu there.
+    const menu = async () => {
+      const burger = page.getByRole('button', { name: 'Menu' });
+      if (width < 768 && (await burger.getAttribute('aria-expanded')) !== 'true') await burger.click();
+    };
+    await menu();
     await expect(chosen(page)).toHaveText('Brunna · level 1');
 
     await page.goto('/#/characters');
     await page.locator('.drop input[type=file]').setInputFiles(fixture);
+    await expect(page.locator('rw-entity-card')).toHaveCount(2);
+    await menu();
     await expect(switcher(page).locator('option')).toHaveCount(2);
     const mira = await switcher(page).locator('option', { hasText: 'Mira Vell' }).textContent();
     await switcher(page).selectOption({ label: mira!.trim() });
+    // The roster marks the profile once it is stored.
+    await expect(page.locator('rw-entity-card').filter({ hasText: 'Mira Vell' }).locator('.current-mark')).toHaveCount(1);
     await page.reload();
+    await menu();
     await expect(chosen(page)).toContainText('Mira Vell · level');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

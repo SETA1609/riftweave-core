@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from '../api';
 import { CHARACTER_STORE, Characters, memoryCharacterStore, type CharacterStore } from '../characters';
+import { AppContext } from '../context';
 import { ProfileSwitcher } from './profile-switcher';
 
 let store: CharacterStore;
@@ -75,5 +76,41 @@ describe('the profile switcher', () => {
     expect((await store.profile())?.character_id).toBe(bran.id);
     expect(characters.current()?.character_id).toBe(bran.id);
     expect(chosen(element)).toBe('Bran · level 7');
+  });
+});
+
+describe('the profile switcher, later changes', () => {
+  it('asks again when the profile character is deleted', async () => {
+    const mira = await make('Mira Vell', 3);
+    await make('Bran', 7);
+    await characters.select(mira.id);
+    const { fixture, element } = await page();
+    await characters.remove(mira.id);
+    await settle(fixture);
+    expect(chosen(element)).toBe('Pick a character');
+    expect(words(element)).toEqual(['Pick a character', 'Bran · level 7']);
+  });
+
+  it('lists a character saved after the header was drawn', async () => {
+    const { fixture, element } = await page();
+    await make('Kaelen', 5);
+    await settle(fixture);
+    expect(words(element)).toEqual(['Pick a character', 'Kaelen · level 5']);
+  });
+
+  it('keeps the profile when the asking entry is chosen', async () => {
+    await make('Bran', 7);
+    const { fixture, element } = await page();
+    await choose(fixture, element, 'Pick a character');
+    expect(await store.profile()).toBeUndefined();
+  });
+
+  it('follows the language', async () => {
+    await make('Bran', 7);
+    const { fixture, element } = await page();
+    TestBed.inject(AppContext).locale.set('de');
+    await settle(fixture);
+    expect(words(element)).toEqual(['Charakter wählen', 'Bran · Stufe 7']);
+    expect(element.querySelector('.form-label')!.textContent!.trim()).toBe('Charakter');
   });
 });
