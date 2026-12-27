@@ -59,6 +59,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S00_61_move-issues-to-their-feature` | PO | Move issues to the feature they serve | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_62_modules-over-core-stories` | PO | Name the core story each module overrides | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_63_roadmap-in-check-order` | PO | Order the roadmap by what a person can check | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_64_focus-in-check-order` | PO | Point the focus line at the check order | — | PO_S00_51_incremental-feature-delivery |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 
@@ -98,3 +99,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_61_move-issues-to-their-feature` Move issues to the feature they serve (#716, 2026-12-26)
 - [x] `PO_S00_62_modules-over-core-stories` Name the core story each module overrides (#717, 2026-12-26)
 - [x] `PO_S00_63_roadmap-in-check-order` Order the roadmap by what a person can check (#718, 2026-12-26)
+- [x] `PO_S00_64_focus-in-check-order` Point the focus line at the check order (#720, 2026-12-27)

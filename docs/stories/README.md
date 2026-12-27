@@ -76,9 +76,10 @@ milestones by them.
 
 ## Order
 
-Focus: S01, S02, S19, S17, S07
+Focus: S05, S19, S25, S07, S04, S08, S41, S17, S06, S38
 
-The `Focus:` line is the owner's order. Only open issues with satisfied dependencies
+The `Focus:` line is the owner's order; it follows the first three steps of the
+[check order](../../ROADMAP.md#feature-sequence). Only open issues with satisfied dependencies
 are ready. A story may still need a cross-interface check after its rule issues close.
 The tool derives order from the issue directories, story checklists and `Needs` lines.
 Readiness, delivery steps, test reports and external links do not determine issue status.
