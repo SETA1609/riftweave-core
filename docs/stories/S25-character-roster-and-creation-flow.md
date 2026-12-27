@@ -62,3 +62,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `BE_S25_14_race-and-background-on-the-stored-actor` A stored actor keeps its race and its background (backend) (#634, 2026-12-13)
 - [x] `FE_S25_15_profile-store-write` Select and clear the current character in the web app (frontend) (#635, 2026-12-13)
 - [x] `FE_S25_06_character-roster-page` The character roster: saved characters tracked like the bestiary (frontend) (#644, 2026-12-13)
+- [x] `GD_S25_17_play-as-the-profile-rules` How play starts from the profile and writes back to the character (rules) (#722, 2026-12-27)
