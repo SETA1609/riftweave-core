@@ -226,6 +226,10 @@ needs subordinate ids for the user in `/etc/subuid` and `/etc/subgid`; the scrip
 prints the fix. [V 2026-11-14: `app.sh`, and `app-container.sh` with docker, each served the app
 and the first combat vector's result; with podman, only the check ran, see docs/decisions/APP-21.md]
 
+## The current character
+
+The header's switcher (`rw-profile-switcher`, FE_S25_07) names the profile and its level and picks another; **Play as this character** at the end of creation selects the new one. It renders nothing while no character is saved. What playing as it does is in [sessions.md](sessions.md#playing-as-the-profile).
+
 ## Conventions
 
 Every change to `frontend/` follows these (owner, 2026-11-14):
