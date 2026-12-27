@@ -32,11 +32,13 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S12-observability.md](S12-observability.md) | S12 Observability and dev tools |
 | [S13-content-perks-spells.md](S13-content-perks-spells.md) | S13 Content parity: perks, effects, and spells |
 | [S14-content-bestiary-table.md](S14-content-bestiary-table.md) | S14 Content parity: bestiary, items, and the table |
-| [S15-optional-modules.md](S15-optional-modules.md) | S15 Optional modules |
+| [S15-optional-modules.md](S15-optional-modules.md) | S15 Take a breakthrough on level-up |
 | [S35-persistent-companion.md](S35-persistent-companion.md) | S35 Bring a companion to a second fight |
 | [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
 | [S37-survival-needs.md](S37-survival-needs.md) | S37 Eat and drink before resting |
 | [S38-physical-matchups.md](S38-physical-matchups.md) | S38 Choose an attack by damage type |
+| [S39-weapon-advantage-module.md](S39-weapon-advantage-module.md) | S39 Weapon advantage module |
+| [S40-homebrew-and-overrides.md](S40-homebrew-and-overrides.md) | S40 Homebrew and overrides |
 | [S16-table-module.md](S16-table-module.md) | S16 Table module |
 | [S17-ranged-combat.md](S17-ranged-combat.md) | S17 Ranged combat |
 | [S18-app-environments.md](S18-app-environments.md) | S18 App environments |
@@ -235,6 +237,18 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `FE_S08_29_craft-preview-page` | `FE_S33_03_craft-preview-page` | moved |
 | `QA_S08_46_verify-basic-craft` | `QA_S33_04_verify-basic-craft` | moved |
 | `GD_S15_09_damage-type-triangle` | `GD_S38_01_damage-type-triangle` | moved |
+| `BE_S08_38_arena-summon-fighters` | `BE_S06_10_arena-summon-fighters` | moved |
+| `FE_S08_39_arena-summon-board` | `FE_S06_11_arena-summon-board` | moved |
+| `QA_S08_40_arena-summoner-playtests` | `QA_S06_12_arena-summoner-playtests` | moved |
+| `GD_S14_04_gm-encounter-travel-tools` | `GD_S29_11_gm-encounter-travel-tools` | moved |
+| `BE_S29_07_homebrew-author-and-module-files` | `BE_S40_01_homebrew-author-and-module-files` | moved |
+| `FE_S29_08_homebrew-editors-and-collection` | `FE_S40_02_homebrew-editors-and-collection` | moved |
+| `BE_S29_09_templates-and-overrides-authored` | `BE_S40_03_templates-and-overrides-authored` | moved |
+| `FE_S29_10_templates-and-overrides-editors` | `FE_S40_04_templates-and-overrides-editors` | moved |
+| `GD_S19_10_side-initiative-table-module` | `GD_S16_04_side-initiative-table-module` | moved |
+| `GD_S38_02_weapon-advantage-module` | `GD_S39_01_weapon-advantage-module` | moved |
+| `DE_S03_01_data-model-diagram-areas` | `DE_S21_11_data-model-diagram-areas` | moved |
+| `OPS_S03_02_diagrams-as-svg` | `OPS_S21_12_diagrams-as-svg` | moved |
 
 ## Workflow
 
@@ -262,6 +276,18 @@ The five steps (spec, schema, vector, data, review) and the pull request rules a
 Design questions that need a spec go to `docs/core/` or `docs/modules/` before the issue
 starts. Decisions go to `docs/decisions/<issue-id>.md`, one file per issue ([format](../decisions/README.md)).
 
+## Story types and when a story is done
+
+Every story is one of three types, written in its `**Type:**` line:
+
+- **core**: one feature, in its simplest version, from the rules to the agent tools.
+- **module**: more complexity for a core story, as a module that overrides core rows by key. It names that story, starts after it is checked, and is checked with the module on and off.
+- **foundation**: work with no feature of its own (release, process, tooling, language, look, content volume). It sits outside the feature order.
+
+A story is done when a person has run its **Check it** steps and written the date on its
+`**Checked:**` line. Merged issues alone do not finish it. The four steps of a core or module
+story are **Rules**, **Backend**, **Page** and **Agent**.
+
 ## Story and issue format
 
 Plan one playable action per new feature story. Keep role-sized PRs and order them with
@@ -283,6 +309,9 @@ belong to the story, including when a page or command is already shared with ano
 ```
 ## <Story ID> <Title>
 **Goal:** <one action and its expected result>
+**Type:** <core | module, overrides S<NN> | foundation>
+**Check it:** <steps a person runs>
+**Checked:** <date, or not yet>
 **Delivery:** <core or optional override, source story and keys, stages and issue IDs>
 **Issues:** <table: issue id, role, title, was, needs>
 **Done when:** <scenario, refusal, replay, evidence across the four stages and module-on/off outcomes for overrides>

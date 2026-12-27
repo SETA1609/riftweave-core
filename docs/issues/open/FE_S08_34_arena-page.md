@@ -7,7 +7,7 @@
   - **Set up:** pick a saved character and one or more monsters from the bestiary with counts, a seed (shown, so the fight can be shared and replayed), and whether the monsters play themselves or the person plays them.
   - **The fight:** both sides' HP, SP, mana, and conditions; the round and whose turn; the action menu panel (`rw-action-menu`, FE_S08_16) for the actor on turn, with the AP left as a bar.
   - **The ledger:** each finished round lists, per actor, the AP it had, each action and its cost, and the verdict; `unspent` and `passed` stand out by text and an icon, not by colour alone. Ending a turn with an affordable entry left asks to confirm the pass.
-  - **Summons (2026-12-16, PO_S06_05):** the page leaves a row for the owner's summons beside each fighter; `FE_S08_39` fills it.
+  - **Summons (2026-12-16, PO_S06_05):** the page leaves a row for the owner's summons beside each fighter; `FE_S06_11` fills it.
   - **Holds no rule:** every number comes from the `arena` command, in the API and the WebAssembly app alike. The fight saves as a session and replays.
 - Keys: the `play/arena` route, `rw-arena`, `rw-ap-ledger`
 - Files: ~12 (frontend/src/app/arena/ arena.ts, .html, .css, .md, arena.spec.ts, ap-ledger.ts and its files, api.ts, app.routes.ts, the menu entry, locales, frontend/e2e/arena.spec.ts, docs/backend/frontend.md, changes/FE_S08_34_arena-page.md)

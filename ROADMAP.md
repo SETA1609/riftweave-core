@@ -64,22 +64,23 @@ explain what the player needs to load it.
 
 ### Feature sequence
 
-These paths share some prerequisites. Each `Needs` line in the
-[open issues](docs/issues/README.md) determines what can start.
+Check a feature before building the next one on it. A story is done when you have run its
+**Check it** steps ([story types](docs/stories/README.md#story-types-and-when-a-story-is-done)).
 
-| First usable action | Command and page | Verify before extending | Later optional story |
-| --- | --- | --- | --- |
-| [S41](docs/stories/S41-whole-set-armor.md) Equip one item representing the entire armor set | Equip on the inventory panel, then resolve a hit in the arena | QA_S41_04 checks a swap, removal, shield DR and replay | [S42](docs/stories/S42-split-armor-module.md) Replace the equipment policy with slots and compatible layers |
-| [S33](docs/stories/S33-basic-crafting.md) Preview and craft one recipe with one roll | Preview and craft from the item page | QA_S33_04 compares the inventory and failed checks | [S34](docs/stories/S34-crafting-workshops.md) Add stations, time and quality before alchemy or enchanting |
-| [S06](docs/stories/S06-bound-weapons-summoners.md) Summon one fighter | Cast and issue an order on the S08 arena board | QA_S08_40 checks initiative, dismissal and replay | [S35](docs/stories/S35-persistent-companion.md) adds persistent followers |
-| [S05](docs/stories/S05-melee-combat.md), [S17](docs/stories/S17-ranged-combat.md), [S19](docs/stories/S19-turn-economy.md) Play a turn | Attack, spend AP and advance initiative in the arena | QA_S08_35 compares the ledger and turn order | [S16](docs/stories/S16-table-module.md) changes defense and initiative. [S36](docs/stories/S36-mounted-movement.md) adds mounted movement. [S38](docs/stories/S38-physical-matchups.md) adds matchup rules |
-| [S04](docs/stories/S04-perk-model-and-builds.md), [S25](docs/stories/S25-character-roster-and-creation-flow.md) Advance a character | Take a perk on the S08 level-up page | Compare choices, costs and saved skills with progression | S15 adds breakthroughs |
-| [S28](docs/stories/S28-frontend-parity.md) Eat, rest and apply a condition | Consume and rest on the play sheet | Check remaining turns and resources on reload | [S37](docs/stories/S37-survival-needs.md) adds hunger and thirst |
+| Order | Core stories | What you check |
+| --- | --- | --- |
+| 1. Check what is built | [S05](docs/stories/S05-melee-combat.md), [S19](docs/stories/S19-turn-economy.md) | Run Check it. File a fix for each step that fails. |
+| 2. A character | [S25](docs/stories/S25-character-roster-and-creation-flow.md), [S07](docs/stories/S07-files-between-apps.md), [S04](docs/stories/S04-perk-model-and-builds.md) | Make one, move it between apps, take a perk. |
+| 3. A fight | [S08](docs/stories/S08-play-sessions.md), [S41](docs/stories/S41-whole-set-armor.md), [S17](docs/stories/S17-ranged-combat.md), [S06](docs/stories/S06-bound-weapons-summoners.md), [S38](docs/stories/S38-physical-matchups.md) | Fight a round, wear armor, shoot, summon, use damage types. |
+| 4. Between fights | [S28](docs/stories/S28-frontend-parity.md), [S33](docs/stories/S33-basic-crafting.md) | Rest, use items, craft one. |
+| 5. The referee | [S29](docs/stories/S29-campaigns-as-modules.md), [S20](docs/stories/S20-custom-monsters-and-templates.md), [S40](docs/stories/S40-homebrew-and-overrides.md), [S09](docs/stories/S09-custom-content-printing.md) | Run a campaign, build monsters, make homebrew, print. |
+| 6. Sharing and reading | [S10](docs/stories/S10-online-rooms.md), [S30](docs/stories/S30-game-log-and-maps.md), [S31](docs/stories/S31-accounts-and-sync.md), [S21](docs/stories/S21-generated-srd.md) | Play online, sync, read the rules. |
 
-S41 describes a **planned migration**. The current [combat rule](docs/core/combat.md) and
-[session rules](docs/backend/sessions.md) sum worn pieces [V 2026-12-24]. S41 must account
-for those saved characters and replays before changing the default. S42 owns the extra
-equipment choices. Shields stay separate in both stories.
+Modules come after the core story they override: [S42](docs/stories/S42-split-armor-module.md) after [S41](docs/stories/S41-whole-set-armor.md), [S34](docs/stories/S34-crafting-workshops.md) after [S33](docs/stories/S33-basic-crafting.md), [S15](docs/stories/S15-optional-modules.md) after [S08](docs/stories/S08-play-sessions.md), [S35](docs/stories/S35-persistent-companion.md) after [S06](docs/stories/S06-bound-weapons-summoners.md), [S36](docs/stories/S36-mounted-movement.md) after [S19](docs/stories/S19-turn-economy.md), [S37](docs/stories/S37-survival-needs.md) after [S28](docs/stories/S28-frontend-parity.md), [S39](docs/stories/S39-weapon-advantage-module.md) after [S38](docs/stories/S38-physical-matchups.md), [S16](docs/stories/S16-table-module.md) after [S05](docs/stories/S05-melee-combat.md).
+Foundation stories run beside this order. Each `Needs` line decides what can start.
+
+The arena and combat rules currently sum worn armor pieces [V 2026-12-24]. S41 must carry saved
+characters and replays over before it changes that default.
 
 ## Definition of finished
 

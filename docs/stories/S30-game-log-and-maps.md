@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Every roll and step reads as a line of a game log the whole table sees, and a map with tokens, fog of war, and area templates is shared through a room (S10), as D&D Beyond's game log and Maps VTT do, while each change stays a replayable session step.
 
+**Type:** core
+
+**Check it:**
+
+1. **Rules:** `cd backend && go test ./...` passes; a map's steps replay.
+2. **Backend:** The game log command gives a readable line for every roll of a session.
+3. **Page:** `./scripts/app.sh`, then a GM and two players in one room see each other's rolls in the log and play an encounter on a shared map.
+4. **Agent:** `riftweave mcp`: `search` `{"pattern": "log|map"}`; `execute` reads the same lines.
+
+**Checked:** not yet
+
 **Delivery:** Show one replayed session step in the log before adding map movement. Compare the step order, rolls and token state after reconnecting. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

@@ -6,6 +6,17 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** After `v1.0.0`, perks, effects, and spells reach the size of the D&D SRD 5.2 (plan: `docs/decisions/M6-01.md`).
 
+**Type:** foundation
+
+**Check it:**
+
+1. `python ruleset/scripts/validate.py` and `./scripts/test.sh` pass; the balance checks pass on the new rows.
+2. `riftweave catalog` counts about 220 perks, 150 effects, and 200 spells.
+3. `./scripts/app.sh`, then `/play/compendium` and `/play/spellbook` list them.
+4. `riftweave mcp`: `search` `{"pattern": "catalog"}`; `execute` the catalog and the counts match step 2.
+
+**Checked:** not yet
+
 **Delivery:** Content. Check a representative new perk or spell in the catalog, on the sheet and through progression or casting. A new mechanic needs its own core story. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**

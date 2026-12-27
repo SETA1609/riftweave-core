@@ -4,6 +4,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 ## S24 Go refactor: state machines, dispatch tables, and hash sets
 
+**Type:** foundation. **Closed 2026-12-24:** no open issues. It takes no new issues.
+
 **Goal:** The Go backend is faster to change and to read, and no slower to run. The branched functions become state machines, pipelines, and lists of named rules; a handler picked by a name is a table lookup; a membership test that is hot is a hash set; a value with its modifiers is one line; modules come from one registry that orders them by `requires` and loads every module's rows. Behaviour does not change: every vector passes before and after, the benchmarks show each change is no slower, and a complexity gate keeps the functions small from then on.
 
 **Issues:**

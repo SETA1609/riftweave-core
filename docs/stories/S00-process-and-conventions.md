@@ -6,6 +6,16 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Issues are easy to file, split, and find: one role per issue, a story for each goal, and tools that read the ids.
 
+**Type:** foundation
+
+**Check it:**
+
+1. `uv run --project tools/devops --locked --no-dev devops-tools roadmap-order --settings-file tools/devops/pyproject.toml show` prints the graph, and no `Needs` names an id no issue has (the tool counts an unknown id as open, so it blocks quietly).
+2. Every story file has a Type and Check it ([format](README.md#story-format)).
+3. `devops-tools changelog-fragments ... check --branch <issue branch>` passes on an issue branch.
+
+**Checked:** not yet
+
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
@@ -16,6 +26,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S00_02_format-data-files` | OPS | Format the data files | M5-52 | M5-51 |
 | `PO_S00_56_plan-companion-mount-stories` | PO | Give companions and riding their own stories | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_57_plan-survival-matchup-stories` | PO | Give survival and damage matchups their own stories | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_58_plan-breakthrough-story` | PO | Plan the breakthrough path in S15 | — | PO_S00_51_incremental-feature-delivery |
 | `OPS_S00_03_doc-last-changed-stamp` | OPS | Every doc shows when it last changed | M5-53 | — |
 | `OPS_S00_04_refresh-stale-story-docs` | OPS | Refresh the story and issue docs after S05 and S06 landed | — | — |
 | `OPS_S00_06_faster-python-checks` | OPS | Faster Python checks: reuse validators, cache loot values, run test files side by side | — | — |
@@ -43,6 +54,11 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S00_15_backend-review-session-1` | PO | Backend code review, session 1: the findings | — | — |
 | `OPS_S00_20_story-branch-flow` | OPS | One branch per story, issues without a status line, and flushed closed issues | — | — |
 | `PO_S00_51_incremental-feature-delivery` | PO | Plan playable core features and their optional overrides | — | OPS_S00_20_story-branch-flow |
+| `PO_S00_59_story-types-and-checks` | PO | Give every story a type, and a check a person runs | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_60_checks-for-core-stories` | PO | Say how each core story is checked | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_61_move-issues-to-their-feature` | PO | Move issues to the feature they serve | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_62_modules-over-core-stories` | PO | Name the core story each module overrides | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_63_roadmap-in-check-order` | PO | Order the roadmap by what a person can check | — | PO_S00_51_incremental-feature-delivery |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 
@@ -76,3 +92,9 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `PO_S00_55_plan-workshop-story` Put the workshop upgrades behind the basic craft (#710, 2026-12-24)
 - [x] `PO_S00_56_plan-companion-mount-stories` Give companions and riding their own stories (#711, 2026-12-24)
 - [x] `PO_S00_57_plan-survival-matchup-stories` Give survival and damage matchups their own stories (#712, 2026-12-24)
+- [x] `PO_S00_58_plan-breakthrough-story` Plan the breakthrough path in S15 (#713, 2026-12-24)
+- [x] `PO_S00_59_story-types-and-checks` Give every story a type, and a check a person runs (#714, 2026-12-26)
+- [x] `PO_S00_60_checks-for-core-stories` Say how each core story is checked (#715, 2026-12-26)
+- [x] `PO_S00_61_move-issues-to-their-feature` Move issues to the feature they serve (#716, 2026-12-26)
+- [x] `PO_S00_62_modules-over-core-stories` Name the core story each module overrides (#717, 2026-12-26)
+- [x] `PO_S00_63_roadmap-in-check-order` Order the roadmap by what a person can check (#718, 2026-12-26)
