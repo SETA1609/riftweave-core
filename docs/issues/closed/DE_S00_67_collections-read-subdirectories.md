@@ -1,4 +1,5 @@
 #### DE_S00_67_collections-read-subdirectories Collections read their folders, one row per file
+- Merged: #729, 2026-12-28
 - Priority: high
 - Needs: —
 - Modified: 2026-12-28
