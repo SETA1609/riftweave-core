@@ -7,9 +7,13 @@ Run with:
 """
 
 import json
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import collection
 import validate
@@ -64,6 +68,38 @@ class TestFoldersAreRead(Temporary):
         self.assertEqual(validate.check_collection_files(self.data), [expected])
 
 
+class TestTheSchemaOfADeeperFile(Temporary):
+    def put(self, relative, schema, key):
+        path = self.data / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"$schema": schema, "monsters": [{"key": key}]}) + "\n")
+
+    def test_a_longer_path_to_the_same_schema_is_the_same_schema(self):
+        self.put("monsters/templates_one.json", "../../schemas/monster.schema.json", "goblin")
+        self.put("monsters/undead/skeleton.json", "../../../schemas/monster.schema.json", "skeleton")
+        self.assertEqual(self.keys(), ["goblin", "skeleton"])
+
+    def test_another_schema_is_still_refused(self):
+        self.put("monsters/beast/wolf.json", "../../../schemas/monster.schema.json", "wolf")
+        self.put("monsters/undead/skeleton.json", "../../../schemas/spell.schema.json", "skeleton")
+        with self.assertRaises(collection.CollectionError) as caught:
+            self.keys()
+        self.assertEqual(str(caught.exception), "undead/skeleton.json: $schema differs from beast/wolf.json")
+
+
+class TestABaseInAnotherFolder(Temporary):
+    def test_a_file_in_a_folder_resolves_against_the_whole_collection(self):
+        write(self.data, "monsters/beast/dog.json", "monsters", "dog")
+        write(self.data, "monsters/undead/hound.json", "monsters", "hound")
+        fp = self.data / "monsters" / "undead" / "hound.json"
+        data = json.loads(fp.read_text())
+        seen = []
+        with mock.patch.object(validate, "DATA_DIR", self.data):
+            validate._resolve_in_collection(fp, data, "monsters", lambda whole, errors: seen.append([row["key"] for row in whole["monsters"]]), [])
+        self.assertEqual(seen, [["dog", "hound"]])
+        self.assertEqual([row["key"] for row in data["monsters"]], ["hound"])
+
+
 class TestOneRowPerFileInAFolder(Temporary):
     def test_a_file_in_a_folder_is_named_after_its_key(self):
         write(self.data, "monsters/undead/bones.json", "monsters", "skeleton")
@@ -93,6 +129,24 @@ class TestOneRowPerFileInAFolder(Temporary):
     def test_equipment_keeps_its_own_layout(self):
         write(self.data, "equipment/weapons/shield.json", "equipment", "a", "b")
         self.assertEqual(validate.check_collection_files(self.data), [])
+
+class TestTheRulesetWithOneMonsterPerFile(unittest.TestCase):
+    def test_validate_passes_with_two_families_split_into_folders(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "ruleset"
+            shutil.copytree(Path(__file__).resolve().parent.parent, root, ignore=shutil.ignore_patterns("__pycache__"))
+            monsters = root / "data" / "monsters"
+            for family in ("undead", "beast"):
+                whole = monsters / f"{family}.json"
+                if not whole.exists():
+                    continue
+                (monsters / family).mkdir(exist_ok=True)
+                for row in json.loads(whole.read_text())["monsters"]:
+                    wrapper = {"$schema": "../../../schemas/monster.schema.json", "monsters": [row]}
+                    (monsters / family / f"{row['key']}.json").write_text(json.dumps(wrapper) + "\n")
+                whole.unlink()
+            done = subprocess.run([sys.executable, str(root / "scripts" / "validate.py")], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stdout[-3000:] + done.stderr[-3000:])
 
 
 if __name__ == "__main__":

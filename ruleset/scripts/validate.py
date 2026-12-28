@@ -1985,8 +1985,9 @@ def _resolve_in_collection(fp, data, array, resolve, errors):
     """Resolve the bases of a collection file against every file of its directory (DE_S02_08):
     a base may name a row of another file of the same collection. The file keeps its own rows."""
     own = data.get(array)
-    directory = fp.parent
-    if not isinstance(own, list) or directory.name != array or directory.parent != DATA_DIR:
+    # the collection's directory, however many folders down the file is
+    directory = next((parent for parent in fp.parents if parent.parent == DATA_DIR), None)
+    if not isinstance(own, list) or directory is None or directory.name != array:
         resolve(data, errors)
         return
     try:

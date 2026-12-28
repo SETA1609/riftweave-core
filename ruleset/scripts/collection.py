@@ -28,6 +28,11 @@ def collection_files(directory):
     return sorted(files, key=lambda path: path.relative_to(directory).parts)
 
 
+def _schema_file(reference):
+    """The schema file a `$schema` points at: a file in a folder needs a longer path to the same one."""
+    return str(reference).rsplit("/", 1)[-1]
+
+
 def merge_collection(files, array, identity=IDENTITY_KEY, replaces=frozenset()):
     """The rows of `array` across `files`, a list of (file name, wrapper object), in order."""
     rows, owners, positions = [], {}, {}
@@ -38,7 +43,7 @@ def merge_collection(files, array, identity=IDENTITY_KEY, replaces=frozenset()):
         file_rows = wrapper[array]
         if not isinstance(file_rows, list):
             raise CollectionError(f"{name}: {array} is not an array")
-        if first_schema and SCHEMA_KEY in wrapper and wrapper[SCHEMA_KEY] != first_schema[1]:
+        if first_schema and SCHEMA_KEY in wrapper and _schema_file(wrapper[SCHEMA_KEY]) != _schema_file(first_schema[1]):
             raise CollectionError(f"{name}: {SCHEMA_KEY} differs from {first_schema[0]}")
         if first_schema is None and SCHEMA_KEY in wrapper:
             first_schema = (name, wrapper[SCHEMA_KEY])
