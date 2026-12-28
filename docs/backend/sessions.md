@@ -47,7 +47,7 @@ entry (`common.json#/definitions/log_entry`). It adds no state and changes nothi
 - **Filters** (`log_filter`): `actor` and `kind` keep the entries that match; `last` keeps the last
   n after them. A kind that is not one of the five is bad input.
 - **Every transport** answers the same, since each calls the core's `session` command; rooms
-  (S37) carry the same entries to the table. [V 2026-12-10, `go test ./...` with
+  (S38) carry the same entries to the table. [V 2026-12-10, `go test ./...` with
   `ruleset/tests/session_log.json`]
 
 ## The party

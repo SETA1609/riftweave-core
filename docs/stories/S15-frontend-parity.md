@@ -4,7 +4,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 ## S15 Frontend parity
 
-**Goal:** Every command of the contract a player or a GM uses has a screen in the web app, laid out after the [design mockups](../design/README.md). Parity also needs the open page issues of other stories: creation (S00), the roster and entity pages (S00, S12), the player session, item lookup, and action menu (S12), spell cards and custom monsters (S17, S16), templates (S16), and rooms (S37).
+**Goal:** Every command of the contract a player or a GM uses has a screen in the web app, laid out after the [design mockups](../design/README.md). Parity also needs the open page issues of other stories: creation (S00), the roster and entity pages (S00, S12), the player session, item lookup, and action menu (S12), spell cards and custom monsters (S17, S16), templates (S16), and rooms (S38).
 
 **Type:** core
 

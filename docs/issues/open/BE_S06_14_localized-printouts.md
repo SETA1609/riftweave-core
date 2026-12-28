@@ -10,5 +10,5 @@
   - The `data-` attributes the tests read do not change, so a test of the numbers reads every language.
 - Keys: `print` input `locale`; `print.*` catalog keys
 - Files: ~10 (backend/contract/print.json, backend/core/print.go and its test, the print MCP tool's description, backend/contract/locales/en.json, de.json, es.json, frontend/src/app/files.ts, docs/backend/print.md, docs/decisions/BE_S06_14_localized-printouts.md, changes/BE_S06_14_localized-printouts.md)
-- See: docs/backend/print.md, docs/issues/open/BE_S11_05_shared-locale-catalogs.md, docs/stories/S35-generated-srd.md
+- See: docs/backend/print.md, docs/issues/open/BE_S11_05_shared-locale-catalogs.md, docs/stories/S36-generated-srd.md
 - Done when: a sheet, a spell, a monster, and a condition print in en, de, and es with every word of the page from the catalogs; an absent or unknown locale prints English; the numbers' `data-` attributes are the same in every language; the Go tests and the frontend's print e2e pass.

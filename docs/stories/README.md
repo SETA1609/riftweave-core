@@ -48,13 +48,14 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S30-survival-needs.md](S30-survival-needs.md) | S30 Eat and drink before resting |
 | [S31-optional-modules.md](S31-optional-modules.md) | S31 Take a breakthrough on level-up |
 | [S32-table-module.md](S32-table-module.md) | S32 Table module |
-| [S33-content-perks-spells.md](S33-content-perks-spells.md) | S33 Content parity: perks, effects, and spells |
-| [S34-content-bestiary-table.md](S34-content-bestiary-table.md) | S34 Content parity: bestiary, items, and the table |
-| [S35-generated-srd.md](S35-generated-srd.md) | S35 Generated SRD |
-| [S36-redesign-and-frontend-fixes.md](S36-redesign-and-frontend-fixes.md) | S36 Redesign and front-end fixes |
-| [S37-online-rooms.md](S37-online-rooms.md) | S37 Online rooms |
-| [S38-game-log-and-maps.md](S38-game-log-and-maps.md) | S38 The game log and maps |
-| [S39-accounts-and-sync.md](S39-accounts-and-sync.md) | S39 Accounts, sync, and share links |
+| [S33-threat-rating.md](S33-threat-rating.md) | S33 Rate how dangerous a monster is |
+| [S34-content-perks-spells.md](S34-content-perks-spells.md) | S34 Content parity: perks, effects, and spells |
+| [S35-content-bestiary-table.md](S35-content-bestiary-table.md) | S35 Content parity: bestiary, items, and the table |
+| [S36-generated-srd.md](S36-generated-srd.md) | S36 Generated SRD |
+| [S37-redesign-and-frontend-fixes.md](S37-redesign-and-frontend-fixes.md) | S37 Redesign and front-end fixes |
+| [S38-online-rooms.md](S38-online-rooms.md) | S38 Online rooms |
+| [S39-game-log-and-maps.md](S39-game-log-and-maps.md) | S39 The game log and maps |
+| [S40-accounts-and-sync.md](S40-accounts-and-sync.md) | S40 Accounts, sync, and share links |
 
 The milestone files below hold the goals of the milestones whose done issues kept their old ids
 (before 2026-11-18). They take no new issues; the [roadmap](../../ROADMAP.md) still names its
@@ -390,6 +391,43 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `FE_S30_04_map-page` | `FE_S38_08_map-page` | renumbered, 2026-12-28 |
 | `BE_S31_01_accounts-and-sync` | `BE_S39_05_accounts-and-sync` | renumbered, 2026-12-28 |
 | `FE_S31_02_sign-in-sync-and-share` | `FE_S39_06_sign-in-sync-and-share` | renumbered, 2026-12-28 |
+| `GD_S33_05_combat-stealth-perks` | `GD_S34_21_combat-stealth-perks` | renumbered, 2026-12-28 |
+| `GD_S33_06_magic-social-perks` | `GD_S34_22_magic-social-perks` | renumbered, 2026-12-28 |
+| `GD_S33_07_effect-pool-150` | `GD_S34_23_effect-pool-150` | renumbered, 2026-12-28 |
+| `GD_S33_08_spells-red-to-blue` | `GD_S34_24_spells-red-to-blue` | renumbered, 2026-12-28 |
+| `GD_S33_09_spells-indigo-to-black` | `GD_S34_25_spells-indigo-to-black` | renumbered, 2026-12-28 |
+| `GD_S33_10_d100-bonus-multiples-of-5` | `GD_S34_26_d100-bonus-multiples-of-5` | renumbered, 2026-12-28 |
+| `GD_S34_13_bestiary-levels-1-15` | `GD_S35_16_bestiary-levels-1-15` | renumbered, 2026-12-28 |
+| `GD_S34_14_bestiary-levels-16-30` | `GD_S35_17_bestiary-levels-16-30` | renumbered, 2026-12-28 |
+| `GD_S34_15_named-magic-items` | `GD_S35_18_named-magic-items` | renumbered, 2026-12-28 |
+| `GD_S34_16_prebuilt-characters` | `GD_S35_19_prebuilt-characters` | renumbered, 2026-12-28 |
+| `QA_S34_17_tabletop-playtest` | `QA_S35_20_tabletop-playtest` | renumbered, 2026-12-28 |
+| `BE_S34_18_saved-encounters` | `BE_S35_21_saved-encounters` | renumbered, 2026-12-28 |
+| `FE_S34_19_encounter-builder-page` | `FE_S35_22_encounter-builder-page` | renumbered, 2026-12-28 |
+| `GD_S34_20_gm-encounter-travel-tools` | `GD_S35_23_gm-encounter-travel-tools` | renumbered, 2026-12-28 |
+| `GD_S35_05_srd-book-outline` | `GD_S36_06_srd-book-outline` | renumbered, 2026-12-28 |
+| `GD_S35_06_srd-entry-layouts` | `GD_S36_07_srd-entry-layouts` | renumbered, 2026-12-28 |
+| `DE_S35_07_srd-generator` | `DE_S36_08_srd-generator` | renumbered, 2026-12-28 |
+| `OPS_S35_08_srd-typesetting` | `OPS_S36_09_srd-typesetting` | renumbered, 2026-12-28 |
+| `OPS_S35_09_srd-release` | `OPS_S36_10_srd-release` | renumbered, 2026-12-28 |
+| `QA_S35_10_srd-coverage-check` | `QA_S36_11_srd-coverage-check` | renumbered, 2026-12-28 |
+| `DE_S35_11_srd-web-export` | `DE_S36_12_srd-web-export` | renumbered, 2026-12-28 |
+| `FE_S35_12_rules-reader-page` | `FE_S36_13_rules-reader-page` | renumbered, 2026-12-28 |
+| `OPS_S35_13_srd-pdf-in-app` | `OPS_S36_14_srd-pdf-in-app` | renumbered, 2026-12-28 |
+| `DE_S35_14_data-model-diagram-areas` | `DE_S36_15_data-model-diagram-areas` | renumbered, 2026-12-28 |
+| `OPS_S35_15_diagrams-as-svg` | `OPS_S36_16_diagrams-as-svg` | renumbered, 2026-12-28 |
+| `PO_S36_05_file-redesign-and-bug-list` | `PO_S37_11_file-redesign-and-bug-list` | renumbered, 2026-12-28 |
+| `BE_S37_05_room-log-supabase` | `BE_S38_09_room-log-supabase` | renumbered, 2026-12-28 |
+| `FE_S37_06_room-log-client` | `FE_S38_10_room-log-client` | renumbered, 2026-12-28 |
+| `BE_S37_07_gm-approval-supabase` | `BE_S38_11_gm-approval-supabase` | renumbered, 2026-12-28 |
+| `FE_S37_08_gm-approval-table` | `FE_S38_12_gm-approval-table` | renumbered, 2026-12-28 |
+| `BE_S37_09_battle-grid-steps` | `BE_S38_13_battle-grid-steps` | renumbered, 2026-12-28 |
+| `FE_S37_10_battle-grid-page` | `FE_S38_14_battle-grid-page` | renumbered, 2026-12-28 |
+| `FE_S38_06_game-log-panel` | `FE_S39_07_game-log-panel` | renumbered, 2026-12-28 |
+| `BE_S38_07_map-state` | `BE_S39_08_map-state` | renumbered, 2026-12-28 |
+| `FE_S38_08_map-page` | `FE_S39_09_map-page` | renumbered, 2026-12-28 |
+| `BE_S39_05_accounts-and-sync` | `BE_S40_05_accounts-and-sync` | renumbered, 2026-12-28 |
+| `FE_S39_06_sign-in-sync-and-share` | `FE_S40_06_sign-in-sync-and-share` | renumbered, 2026-12-28 |
 
 ## Workflow
 
