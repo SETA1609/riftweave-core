@@ -1,6 +1,6 @@
 # Versioning
 
-Modified: 2026-11-17
+Modified: 2026-12-28
 
 The ruleset is versioned with [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`. A consumer (an engine, a module, a tabletop table) depends on **keys**: `core:weapon/shortsword` in a save file or a module row names an entry by its key, and a rename breaks it silently, because JSON Schema does not check cross-references ([keys.md](keys.md)). This file says what counts as breaking and how a key leaves.
 
@@ -35,7 +35,7 @@ Before `1.0.0` any minor release may break, but every breaking change is still m
 ## Where the version lives
 
 One version names the whole project (ROADMAP.md#versions-and-releases): `VERSION` at the repo
-root (`0.1.0` first). The Go core embeds a copy (`go generate ./core` writes
+root (`0.0.1` first; the minor number follows the story, [ROADMAP.md](../../ROADMAP.md#versions-and-releases)). The Go core embeds a copy (`go generate ./core` writes
 `backend/core/VERSION`; a Go embed cannot reach outside its module), and `frontend/package.json`
 and an exported module manifest (the `author` command) carry the same string.
 `TestTheVersionIsTheRepoVersion` and `TestTheAuthorManifestStartsAtTheVersion` fail when any of

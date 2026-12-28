@@ -33,7 +33,7 @@
     "id": "authored",
     "requires": [],
     "schemas": [],
-    "version": "0.1.0"
+    "version": "0.0.1"
   },
   "path": "ruleset/modules/authored/data/spells.json",
   "refs": [
