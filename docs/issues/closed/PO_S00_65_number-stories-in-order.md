@@ -1,4 +1,5 @@
 #### PO_S00_65_number-stories-in-order Number the stories in the order of work
+- Merged: #725, 2026-12-28
 - Priority: high
 - Needs: —
 - Modified: 2026-12-28
