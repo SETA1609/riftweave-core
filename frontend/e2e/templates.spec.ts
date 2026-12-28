@@ -15,6 +15,7 @@ test('a template is taken on outside the rules, changes the sheet, and is remove
   await createCharacter(page);
   const panel = page.locator('rw-templates-panel');
   await expect(panel).toContainText('No templates held');
+  await expect(hp(page)).toContainText(/\/ \d+/);
   const before = (await hp(page).textContent())!.split('/')[1].trim();
   expect(before).toMatch(/^\d+$/);
 

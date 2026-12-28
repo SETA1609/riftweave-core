@@ -220,6 +220,7 @@ export class Creation {
   play(): Promise<void> {
     return this.attempt(async () => {
       const finished = this.finished()!;
+      await this.characters.select(finished.character.id);
       const saved = await this.store.get(finished.character.id);
       await this.saves.begin(finished.name, await this.api.startSession(saved!.data));
       await this.router.navigateByUrl(PLAY_ROUTE);
