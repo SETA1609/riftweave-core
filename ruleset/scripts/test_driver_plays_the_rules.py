@@ -22,7 +22,7 @@ from level_one import Encounter, Role  # noqa: E402
 ROOT = _SCRIPTS.parent.parent
 DATA = _SCRIPTS.parent / "data"
 BINARY = ROOT / "cache" / "riftweave"
-RECORD = ROOT / "docs" / "decisions" / "QA_S01_07_driver-plays-the-rules.md"
+RECORD = ROOT / "docs" / "decisions" / "QA_S02_15_driver-plays-the-rules.md"
 README = ROOT / "docs" / "playtests" / "README.md"
 DAMAGE_FORCE = ("core:effect/damage_force", 6)
 

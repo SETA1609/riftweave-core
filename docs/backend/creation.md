@@ -106,5 +106,5 @@ race or a background, + and − add or remove a point, the perk and tag skill ro
 keys (`small_frame`, `survival stealth bows`), and Finish sends the draft to `finish`. Every
 change runs `check`, so the points left, the sheet, and the problems are always the core's.
 The created character is the one a dev session and the attack form start from. The screen is
-frozen (S23) and has no sex or perks row: it sends the first of `creation.sexes` and no starting
+frozen (S03) and has no sex or perks row: it sends the first of `creation.sexes` and no starting
 perks (BE_S25_03).

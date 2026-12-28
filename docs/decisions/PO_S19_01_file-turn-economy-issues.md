@@ -13,7 +13,7 @@ Date: 2026-11-19
   - swap and draw, and ready with opportunity attacks, are medium-high: since GD_S05_01 a loadout change matters, and opportunity attacks are written in docs/modules/combat.md §2 but not built;
   - the side initiative module is low.
 - **New `Needs` edges:**
-  - `BE_S10_05_battle-grid-steps` needs `GD_S19_02` (the unit of a move);
+  - `BE_S37_09_battle-grid-steps` needs `GD_S19_02` (the unit of a move);
   - `BE_S08_07_encounter-tracker-cli` needs `GD_S19_09`: it breaks ties by AGI, LCK, then the GM, while docs/modules/combat.md §7 says AGI, then a d100 roll-off [V 2026-11-19].
 - **Roles:** each issue is GD (spec, data, vectors, Python reference). Go runs every vector file, so an issue's Go side lands in the same pull request, as GD_S05_01 did, unless it needs a new contract command.
 - **Numbers are proposals** [A], to be settled in each issue's spec step and a playtest: a move covers `floor(speed / 2)` squares; carry pool + 2 and +5 evasion per further unspent AP; a fight starts on pool − 1; an Action Boy-like perk +1 AP at level 12 and up; a cast costs 2, 3, or 4 AP by spell level.

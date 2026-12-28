@@ -106,7 +106,7 @@ What the table says:
 
 A pass band is the owner's call. Proposed [A]: a recommended character wins 60 to 90 percent of level 1 fights, loses at most 10 percent, and finishes in 8 rounds or fewer. By that band the shield-bearer, two-handed, arbalist, and gunslinger builds are in, the blaster is above it, and the fencer and the support build are below it. Those are findings for GD_S01_04 (pacing) or a new issue; no rule changed here.
 
-The owner's level 1 pass (2026-12-10) is one boss and two standard level 1 mobs: 65 to 85 percent of fights won, 5 to 20 percent lost, and a mean of 8 rounds or fewer (`level_one.verdict`). The table above is still the one-strike run against one mob; the driver does not play the two encounters yet (QA_S01_07, [decision](../decisions/QA_S01_07_driver-plays-the-rules.md)).
+The owner's level 1 pass (2026-12-10) is one boss and two standard level 1 mobs: 65 to 85 percent of fights won, 5 to 20 percent lost, and a mean of 8 rounds or fewer (`level_one.verdict`). The table above is still the one-strike run against one mob; the driver does not play the two encounters yet (QA_S01_07, [decision](../decisions/QA_S02_15_driver-plays-the-rules.md)).
 
 The review of these results, the owner's decisions of 2026-12-10, and the issues they filed: [level-one-review.md](level-one-review.md).
 
@@ -138,9 +138,9 @@ check on each file].
 
 | Finding | Filed as |
 | --- | --- |
-| No fight of 240 was lost, though monsters now hit 73 to 81 percent of their attacks (M5-18: 24 to 32; the quarter evasion band, GD_S01_09, and the level 1 pool, GD_S01_08). The driver strikes once a round, gives no build armor, gear, or background, and rests to full before every fight; the same gaps the level 1 review found in its own driver. | [QA_S01_07](../issues/open/QA_S01_07_driver-plays-the-rules.md), [level 1 review](level-one-review.md) |
-| Weapon builds leave 17 to 22 of 30 fights unfinished after 12 rounds; casters 4 to 20. Main skills still reach 100 by level 5 to 9, and weapon damage does not grow. | [GD_S01_04](../issues/open/GD_S01_04_skill-damage-pacing.md) |
-| 25 of 232 level-ups had no eligible perk for the build (M5-18: 94). 118 of 185 perks were never taken, and 81 name only targets no rule reads yet (`pending`). | [GD_S01_03](../issues/open/GD_S01_03_perk-throughput-veto.md), through the perk table in the [decision record](../decisions/QA_S01_02_alpha-playtest-human-cli.md) |
+| No fight of 240 was lost, though monsters now hit 73 to 81 percent of their attacks (M5-18: 24 to 32; the quarter evasion band, GD_S01_09, and the level 1 pool, GD_S01_08). The driver strikes once a round, gives no build armor, gear, or background, and rests to full before every fight; the same gaps the level 1 review found in its own driver. | [QA_S01_07](../issues/open/QA_S02_15_driver-plays-the-rules.md), [level 1 review](level-one-review.md) |
+| Weapon builds leave 17 to 22 of 30 fights unfinished after 12 rounds; casters 4 to 20. Main skills still reach 100 by level 5 to 9, and weapon damage does not grow. | [GD_S01_04](../issues/open/GD_S20_19_skill-damage-pacing.md) |
+| 25 of 232 level-ups had no eligible perk for the build (M5-18: 94). 118 of 185 perks were never taken, and 81 name only targets no rule reads yet (`pending`). | [GD_S01_03](../issues/open/GD_S20_18_perk-throughput-veto.md), through the perk table in the [decision record](../decisions/QA_S01_02_alpha-playtest-human-cli.md) |
 | The driver had stopped running (a spell's `cost.mana` was removed in DE_S02_05) and nothing noticed: no test runs it. | decision, no change |
 
 No run produced a result that contradicts a vector, so no new vector came from these runs.

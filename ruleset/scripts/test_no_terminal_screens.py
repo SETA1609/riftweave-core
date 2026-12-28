@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""PO_S23_02 (docs/stories/S23-retire-the-terminal-app.md): the terminal app is retired, so no open
-issue outside S23 asks for a terminal screen. A feature is a core command, an MCP tool, and a web
-page. An issue's title is its frozen name and is not read; S23's own issues name the app they retire,
+"""PO_S23_02 (docs/stories/S03-retire-the-terminal-app.md): the terminal app is retired, so no open
+issue outside S03 asks for a terminal screen. A feature is a core command, an MCP tool, and a web
+page. An issue's title is its frozen name and is not read; S03's own issues name the app they retire,
 and a dropped issue builds nothing.
 """
 import re
@@ -23,9 +23,9 @@ def screen_lines(text):
 
 
 class TestNoTerminalScreens(unittest.TestCase):
-    def test_no_open_issue_outside_s23_builds_a_terminal_screen(self):
+    def test_no_open_issue_outside_s03_builds_a_terminal_screen(self):
         for path in sorted(OPEN.glob("*.md")):
-            if "_S23_" in path.name:
+            if "_S03_" in path.name:
                 continue
             with self.subTest(issue=path.stem):
                 self.assertEqual(screen_lines(path.read_text(encoding="utf-8")), [])

@@ -16,48 +16,45 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | File | Story |
 | --- | --- |
 | [S00-process-and-conventions.md](S00-process-and-conventions.md) | S00 Process and conventions |
-| [S01-release-gates.md](S01-release-gates.md) | S01 Release 1.0 gates |
-| [S02-data-integrity.md](S02-data-integrity.md) | S02 Normal forms and data integrity |
-| [S03-diagrams.md](S03-diagrams.md) | S03 Diagrams |
-| [S04-perk-model-and-builds.md](S04-perk-model-and-builds.md) | S04 Perk model and builds |
-| [S05-melee-combat.md](S05-melee-combat.md) | S05 Melee combat |
-| [S06-bound-weapons-summoners.md](S06-bound-weapons-summoners.md) | S06 Bound weapons and summoners |
-| [S07-files-between-apps.md](S07-files-between-apps.md) | S07 Files and characters between apps |
-| [S08-play-sessions.md](S08-play-sessions.md) | S08 Play sessions in both apps |
-| [S33-basic-crafting.md](S33-basic-crafting.md) | S33 Forge one item from a recipe |
-| [S34-crafting-workshops.md](S34-crafting-workshops.md) | S34 Improve a recipe at a workshop |
-| [S09-custom-content-printing.md](S09-custom-content-printing.md) | S09 Custom content and printing |
-| [S10-online-rooms.md](S10-online-rooms.md) | S10 Online rooms |
-| [S11-localization.md](S11-localization.md) | S11 Localization |
-| [S12-observability.md](S12-observability.md) | S12 Observability and dev tools |
-| [S13-content-perks-spells.md](S13-content-perks-spells.md) | S13 Content parity: perks, effects, and spells |
-| [S14-content-bestiary-table.md](S14-content-bestiary-table.md) | S14 Content parity: bestiary, items, and the table |
-| [S15-optional-modules.md](S15-optional-modules.md) | S15 Take a breakthrough on level-up |
-| [S35-persistent-companion.md](S35-persistent-companion.md) | S35 Bring a companion to a second fight |
-| [S36-mounted-movement.md](S36-mounted-movement.md) | S36 Ride one mount across the board |
-| [S37-survival-needs.md](S37-survival-needs.md) | S37 Eat and drink before resting |
-| [S38-physical-matchups.md](S38-physical-matchups.md) | S38 Choose an attack by damage type |
-| [S39-weapon-advantage-module.md](S39-weapon-advantage-module.md) | S39 Weapon advantage module |
-| [S40-homebrew-and-overrides.md](S40-homebrew-and-overrides.md) | S40 Homebrew and overrides |
-| [S16-table-module.md](S16-table-module.md) | S16 Table module |
-| [S17-ranged-combat.md](S17-ranged-combat.md) | S17 Ranged combat |
-| [S18-app-environments.md](S18-app-environments.md) | S18 App environments |
-| [S19-turn-economy.md](S19-turn-economy.md) | S19 Turn-based action economy |
-| [S20-custom-monsters-and-templates.md](S20-custom-monsters-and-templates.md) | S20 Custom monsters and character templates |
-| [S21-generated-srd.md](S21-generated-srd.md) | S21 Generated SRD |
-| [S22-visual-design-system.md](S22-visual-design-system.md) | S22 Visual design system |
-| [S23-retire-the-terminal-app.md](S23-retire-the-terminal-app.md) | S23 Retire the terminal app |
-| [S24-go-refactor.md](S24-go-refactor.md) | S24 Go refactor: state machines, dispatch tables, and hash sets |
-| [S25-character-roster-and-creation-flow.md](S25-character-roster-and-creation-flow.md) | S25 Saved characters, the profile, and a step-by-step creation flow |
-| [S26-api-guide.md](S26-api-guide.md) | S26 A resource API guide |
-| [S27-browser-storage.md](S27-browser-storage.md) | S27 Browser storage: IndexedDB laid out for how it is read |
-| [S28-frontend-parity.md](S28-frontend-parity.md) | S28 Frontend parity |
-| [S29-campaigns-as-modules.md](S29-campaigns-as-modules.md) | S29 Campaigns and homebrew as modules, and the GM's prep |
-| [S30-game-log-and-maps.md](S30-game-log-and-maps.md) | S30 The game log and maps |
-| [S31-accounts-and-sync.md](S31-accounts-and-sync.md) | S31 Accounts, sync, and share links |
-| [S32-webmcp-page-tools.md](S32-webmcp-page-tools.md) | S32 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page |
-| [S41-whole-set-armor.md](S41-whole-set-armor.md) | S41 Wear one complete armor set in core |
-| [S42-split-armor-module.md](S42-split-armor-module.md) | S42 Choose armor by slot and layer after S41 |
+| [S01-webmcp-page-tools.md](S01-webmcp-page-tools.md) | S01 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page |
+| [S02-check-tools.md](S02-check-tools.md) | S02 Tools to check the rules |
+| [S03-retire-the-terminal-app.md](S03-retire-the-terminal-app.md) | S03 Retire the terminal app |
+| [S04-app-environments.md](S04-app-environments.md) | S04 App environments |
+| [S05-observability.md](S05-observability.md) | S05 Observability and dev tools |
+| [S06-localization.md](S06-localization.md) | S06 Localization |
+| [S07-visual-design-system.md](S07-visual-design-system.md) | S07 Visual design system |
+| [S08-rule-parity-audit.md](S08-rule-parity-audit.md) | S08 Check every existing rule has a backend, a page, and an agent path |
+| [S09-buy-carry-equip.md](S09-buy-carry-equip.md) | S09 Buy, carry, and equip items |
+| [S10-files-between-apps.md](S10-files-between-apps.md) | S10 Files and characters between apps |
+| [S11-perk-model-and-builds.md](S11-perk-model-and-builds.md) | S11 Perk model and builds |
+| [S12-play-sessions.md](S12-play-sessions.md) | S12 Fight a round with a saved character |
+| [S13-ranged-combat.md](S13-ranged-combat.md) | S13 Ranged combat |
+| [S14-bound-weapons-summoners.md](S14-bound-weapons-summoners.md) | S14 Bound weapons and summoners |
+| [S15-frontend-parity.md](S15-frontend-parity.md) | S15 Frontend parity |
+| [S16-custom-monsters-and-templates.md](S16-custom-monsters-and-templates.md) | S16 Custom monsters and character templates |
+| [S17-custom-content-printing.md](S17-custom-content-printing.md) | S17 Custom content and printing |
+| [S18-homebrew-and-overrides.md](S18-homebrew-and-overrides.md) | S18 Homebrew and overrides |
+| [S19-campaigns-as-modules.md](S19-campaigns-as-modules.md) | S19 Campaigns and homebrew as modules, and the GM's prep |
+| [S20-play-level-1-to-30.md](S20-play-level-1-to-30.md) | S20 A character plays well from level 1 to 30 |
+| [S21-release-gates.md](S21-release-gates.md) | S21 Release 1.0 gates |
+| [S22-basic-crafting.md](S22-basic-crafting.md) | S22 Forge one item from a recipe |
+| [S23-crafting-workshops.md](S23-crafting-workshops.md) | S23 Improve a recipe at a workshop |
+| [S24-whole-set-armor.md](S24-whole-set-armor.md) | S24 Wear one complete armor set |
+| [S25-split-armor-module.md](S25-split-armor-module.md) | S25 Choose armor by slot and layer |
+| [S26-physical-matchups.md](S26-physical-matchups.md) | S26 Choose an attack by damage type |
+| [S27-weapon-advantage-module.md](S27-weapon-advantage-module.md) | S27 Weapon advantage module |
+| [S28-persistent-companion.md](S28-persistent-companion.md) | S28 Bring a companion to a second fight |
+| [S29-mounted-movement.md](S29-mounted-movement.md) | S29 Ride one mount across the board |
+| [S30-survival-needs.md](S30-survival-needs.md) | S30 Eat and drink before resting |
+| [S31-optional-modules.md](S31-optional-modules.md) | S31 Take a breakthrough on level-up |
+| [S32-table-module.md](S32-table-module.md) | S32 Table module |
+| [S33-content-perks-spells.md](S33-content-perks-spells.md) | S33 Content parity: perks, effects, and spells |
+| [S34-content-bestiary-table.md](S34-content-bestiary-table.md) | S34 Content parity: bestiary, items, and the table |
+| [S35-generated-srd.md](S35-generated-srd.md) | S35 Generated SRD |
+| [S36-redesign-and-frontend-fixes.md](S36-redesign-and-frontend-fixes.md) | S36 Redesign and front-end fixes |
+| [S37-online-rooms.md](S37-online-rooms.md) | S37 Online rooms |
+| [S38-game-log-and-maps.md](S38-game-log-and-maps.md) | S38 The game log and maps |
+| [S39-accounts-and-sync.md](S39-accounts-and-sync.md) | S39 Accounts, sync, and share links |
 
 The milestone files below hold the goals of the milestones whose done issues kept their old ids
 (before 2026-11-18). They take no new issues; the [roadmap](../../ROADMAP.md) still names its
@@ -76,10 +73,10 @@ milestones by them.
 
 ## Order
 
-Focus: S05, S19, S25, S07, S04, S08, S41, S17, S06, S38
+Focus: S01, S02, S03, S04, S05, S06, S07
 
-The `Focus:` line is the owner's order; it follows the first three steps of the
-[check order](../../ROADMAP.md#feature-sequence). Only open issues with satisfied dependencies
+A story's number is its place in the order of work ([roadmap](../../ROADMAP.md#feature-sequence)).
+The `Focus:` line lists the current phase. Only open issues with satisfied dependencies
 are ready. A story may still need a cross-interface check after its rule issues close.
 The tool derives order from the issue directories, story checklists and `Needs` lines.
 Readiness, delivery steps, test reports and external links do not determine issue status.
@@ -116,7 +113,7 @@ BE_S07_03_character-list-cli
 | Part | Rule | Example |
 | --- | --- | --- |
 | `ROLE` | One of `PO`, `GD`, `DE`, `BE`, `FE`, `QA`, `OPS` ([ROLES.md](../issues/ROLES.md)) | `BE` |
-| `STORY` | `S` plus two digits: the story file the issue belongs to | `S07` |
+| `STORY` | `S` plus two digits: the story file the issue belongs to | `S10` |
 | `ISSUE` | Two digits, restarting at `01` in each story, whatever the role. Next id = highest number in that story (in [open/, closed/](../issues/README.md), or the story's Closed issues checklist), plus one. Numbers are never reused; a dropped issue moves to `docs/issues/closed` with a one-line `Dropped:` reason and is ticked in its story | `03` |
 | `short-description` | Lowercase kebab-case, at most five words, fixed when the issue is filed | `character-list-cli` |
 
@@ -250,6 +247,149 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `GD_S38_02_weapon-advantage-module` | `GD_S39_01_weapon-advantage-module` | moved |
 | `DE_S03_01_data-model-diagram-areas` | `DE_S21_11_data-model-diagram-areas` | moved |
 | `OPS_S03_02_diagrams-as-svg` | `OPS_S21_12_diagrams-as-svg` | moved |
+| `QA_S32_04_webmcp-e2e-spec` | `QA_S01_23_webmcp-e2e-spec` | renumbered, 2026-12-28 |
+| `FE_S32_05_register-page-tools` | `FE_S01_24_register-page-tools` | renumbered, 2026-12-28 |
+| `QA_S01_07_driver-plays-the-rules` | `QA_S02_15_driver-plays-the-rules` | renumbered, 2026-12-28 |
+| `FE_S01_22_perk-review-in-the-compendium` | `FE_S02_16_perk-review-in-the-compendium` | renumbered, 2026-12-28 |
+| `BE_S23_05_remove-tui` | `BE_S03_03_remove-tui` | renumbered, 2026-12-28 |
+| `OPS_S18_03_environment-values-in-ci-scripts` | `OPS_S04_07_environment-values-in-ci-scripts` | renumbered, 2026-12-28 |
+| `BE_S12_03_cli-observability` | `BE_S05_05_cli-observability` | renumbered, 2026-12-28 |
+| `FE_S12_04_frontend-observability` | `FE_S05_06_frontend-observability` | renumbered, 2026-12-28 |
+| `FE_S11_06_frontend-own-i18n-reader` | `FE_S06_13_frontend-own-i18n-reader` | renumbered, 2026-12-28 |
+| `BE_S11_07_localized-printouts` | `BE_S06_14_localized-printouts` | renumbered, 2026-12-28 |
+| `FE_S22_05_app-shell-navigation` | `FE_S07_11_app-shell-navigation` | renumbered, 2026-12-28 |
+| `FE_S22_06_character-sheet-design` | `FE_S07_12_character-sheet-design` | renumbered, 2026-12-28 |
+| `FE_S22_07_spell-editor-design` | `FE_S07_13_spell-editor-design` | renumbered, 2026-12-28 |
+| `FE_S25_08_inventory-and-coins` | `FE_S09_09_inventory-and-coins` | renumbered, 2026-12-28 |
+| `FE_S07_06_character-from-build-page` | `FE_S10_07_character-from-build-page` | renumbered, 2026-12-28 |
+| `FE_S08_02_player-session-page` | `FE_S10_08_player-session-page` | renumbered, 2026-12-28 |
+| `DE_S04_01_base-perk-schema` | `DE_S11_09_base-perk-schema` | renumbered, 2026-12-28 |
+| `DE_S04_02_perks-compose-from-base` | `DE_S11_10_perks-compose-from-base` | renumbered, 2026-12-28 |
+| `GD_S04_03_perk-skill-bonuses` | `GD_S11_11_perk-skill-bonuses` | renumbered, 2026-12-28 |
+| `FE_S08_34_arena-page` | `FE_S12_07_arena-page` | renumbered, 2026-12-28 |
+| `QA_S08_35_arena-prose-playtests` | `QA_S12_08_arena-prose-playtests` | renumbered, 2026-12-28 |
+| `BE_S08_42_arena-party-fighters-from-actors` | `BE_S12_09_arena-party-fighters-from-actors` | renumbered, 2026-12-28 |
+| `GD_S17_10_ammo-scavenging-perks` | `GD_S13_07_ammo-scavenging-perks` | renumbered, 2026-12-28 |
+| `GD_S17_11_bound-ranged-weapons-ammo` | `GD_S13_08_bound-ranged-weapons-ammo` | renumbered, 2026-12-28 |
+| `GD_S17_12_ranged-builds-new-ladders` | `GD_S13_09_ranged-builds-new-ladders` | renumbered, 2026-12-28 |
+| `GD_S17_13_ranger-switch-mixed-ladders` | `GD_S13_10_ranger-switch-mixed-ladders` | renumbered, 2026-12-28 |
+| `QA_S17_16_verify-ranged-combat` | `QA_S13_11_verify-ranged-combat` | renumbered, 2026-12-28 |
+| `BE_S06_08_casting-makes-summon-records` | `BE_S14_07_casting-makes-summon-records` | renumbered, 2026-12-28 |
+| `BE_S06_09_commanding-and-bonds-on-records` | `BE_S14_08_commanding-and-bonds-on-records` | renumbered, 2026-12-28 |
+| `BE_S06_10_arena-summon-fighters` | `BE_S14_09_arena-summon-fighters` | renumbered, 2026-12-28 |
+| `FE_S06_11_arena-summon-board` | `FE_S14_10_arena-summon-board` | renumbered, 2026-12-28 |
+| `QA_S06_12_arena-summoner-playtests` | `QA_S14_11_arena-summoner-playtests` | renumbered, 2026-12-28 |
+| `FE_S28_14_conditions-panel-sets-the-status` | `FE_S15_13_conditions-panel-sets-the-status` | renumbered, 2026-12-28 |
+| `FE_S09_08_custom-monster-page` | `FE_S16_08_custom-monster-page` | renumbered, 2026-12-28 |
+| `FE_S20_04_custom-monster-editor-page` | `FE_S16_09_custom-monster-editor-page` | renumbered, 2026-12-28 |
+| `GD_S20_07_werebeast-templates` | `GD_S16_10_werebeast-templates` | renumbered, 2026-12-28 |
+| `FE_S22_08_bestiary-design` | `FE_S16_11_bestiary-design` | renumbered, 2026-12-28 |
+| `FE_S09_06_spell-cards-page` | `FE_S17_17_spell-cards-page` | renumbered, 2026-12-28 |
+| `FE_S22_09_print-layouts-design` | `FE_S17_18_print-layouts-design` | renumbered, 2026-12-28 |
+| `BE_S40_01_homebrew-author-and-module-files` | `BE_S18_04_homebrew-author-and-module-files` | renumbered, 2026-12-28 |
+| `FE_S40_02_homebrew-editors-and-collection` | `FE_S18_05_homebrew-editors-and-collection` | renumbered, 2026-12-28 |
+| `BE_S40_03_templates-and-overrides-authored` | `BE_S18_06_templates-and-overrides-authored` | renumbered, 2026-12-28 |
+| `FE_S40_04_templates-and-overrides-editors` | `FE_S18_07_templates-and-overrides-editors` | renumbered, 2026-12-28 |
+| `BE_S29_03_campaign-command` | `BE_S19_11_campaign-command` | renumbered, 2026-12-28 |
+| `FE_S29_04_campaign-page` | `FE_S19_12_campaign-page` | renumbered, 2026-12-28 |
+| `GD_S01_03_perk-throughput-veto` | `GD_S20_18_perk-throughput-veto` | renumbered, 2026-12-28 |
+| `GD_S01_04_skill-damage-pacing` | `GD_S20_19_skill-damage-pacing` | renumbered, 2026-12-28 |
+| `GD_S01_13_level-one-damage-and-cost` | `GD_S20_20_level-one-damage-and-cost` | renumbered, 2026-12-28 |
+| `QA_S01_14_level-one-agent-human-pass` | `QA_S20_21_level-one-agent-human-pass` | renumbered, 2026-12-28 |
+| `GD_S01_18_monster-skill-growth-across-skills` | `GD_S20_22_monster-skill-growth-across-skills` | renumbered, 2026-12-28 |
+| `QA_S32_11_agent-with-two-tools` | `QA_S20_23_agent-with-two-tools` | renumbered, 2026-12-28 |
+| `PO_S01_01_licensing-audit-tag-v1` | `PO_S21_13_licensing-audit-tag-v1` | renumbered, 2026-12-28 |
+| `GD_S33_01_basic-craft` | `GD_S22_15_basic-craft` | renumbered, 2026-12-28 |
+| `BE_S33_02_craft-preview-command` | `BE_S22_16_craft-preview-command` | renumbered, 2026-12-28 |
+| `FE_S33_03_craft-preview-page` | `FE_S22_17_craft-preview-page` | renumbered, 2026-12-28 |
+| `QA_S33_04_verify-basic-craft` | `QA_S22_18_verify-basic-craft` | renumbered, 2026-12-28 |
+| `GD_S34_01_crafting-module` | `GD_S23_06_crafting-module` | renumbered, 2026-12-28 |
+| `BE_S34_02_station-crafting` | `BE_S23_07_station-crafting` | renumbered, 2026-12-28 |
+| `FE_S34_03_station-crafting` | `FE_S23_08_station-crafting` | renumbered, 2026-12-28 |
+| `QA_S34_04_station-crafting` | `QA_S23_09_station-crafting` | renumbered, 2026-12-28 |
+| `GD_S34_05_alchemy-module` | `GD_S23_10_alchemy-module` | renumbered, 2026-12-28 |
+| `BE_S34_06_potion-brewing` | `BE_S23_11_potion-brewing` | renumbered, 2026-12-28 |
+| `FE_S34_07_potion-brewing` | `FE_S23_12_potion-brewing` | renumbered, 2026-12-28 |
+| `QA_S34_08_potion-brewing` | `QA_S23_13_potion-brewing` | renumbered, 2026-12-28 |
+| `GD_S34_09_enchanting-module` | `GD_S23_14_enchanting-module` | renumbered, 2026-12-28 |
+| `BE_S34_10_item-enchanting` | `BE_S23_15_item-enchanting` | renumbered, 2026-12-28 |
+| `FE_S34_11_item-enchanting` | `FE_S23_16_item-enchanting` | renumbered, 2026-12-28 |
+| `QA_S34_12_item-enchanting` | `QA_S23_17_item-enchanting` | renumbered, 2026-12-28 |
+| `GD_S41_01_whole-set-armor` | `GD_S24_18_whole-set-armor` | renumbered, 2026-12-28 |
+| `BE_S41_02_equip-armor-set` | `BE_S24_19_equip-armor-set` | renumbered, 2026-12-28 |
+| `FE_S41_03_armor-set-on-sheet` | `FE_S24_20_armor-set-on-sheet` | renumbered, 2026-12-28 |
+| `QA_S41_04_verify-armor-set` | `QA_S24_21_verify-armor-set` | renumbered, 2026-12-28 |
+| `GD_S42_01_split-armor-module` | `GD_S25_21_split-armor-module` | renumbered, 2026-12-28 |
+| `BE_S42_02_resolve-armor-layers` | `BE_S25_22_resolve-armor-layers` | renumbered, 2026-12-28 |
+| `FE_S42_03_armor-slots-and-layers` | `FE_S25_23_armor-slots-and-layers` | renumbered, 2026-12-28 |
+| `QA_S42_04_verify-split-armor` | `QA_S25_24_verify-split-armor` | renumbered, 2026-12-28 |
+| `GD_S38_01_damage-type-triangle` | `GD_S26_02_damage-type-triangle` | renumbered, 2026-12-28 |
+| `BE_S38_03_physical-matchups` | `BE_S26_03_physical-matchups` | renumbered, 2026-12-28 |
+| `FE_S38_04_physical-matchups` | `FE_S26_04_physical-matchups` | renumbered, 2026-12-28 |
+| `QA_S38_05_physical-matchups` | `QA_S26_05_physical-matchups` | renumbered, 2026-12-28 |
+| `GD_S39_01_weapon-advantage-module` | `GD_S27_07_weapon-advantage-module` | renumbered, 2026-12-28 |
+| `BE_S39_02_go-plays-weapon-advantage` | `BE_S27_08_go-plays-weapon-advantage` | renumbered, 2026-12-28 |
+| `FE_S39_03_show-weapon-advantage` | `FE_S27_09_show-weapon-advantage` | renumbered, 2026-12-28 |
+| `QA_S39_04_verify-weapon-advantage` | `QA_S27_10_verify-weapon-advantage` | renumbered, 2026-12-28 |
+| `GD_S35_01_companions-module` | `GD_S28_17_companions-module` | renumbered, 2026-12-28 |
+| `BE_S35_02_persistent-companion` | `BE_S28_18_persistent-companion` | renumbered, 2026-12-28 |
+| `FE_S35_03_persistent-companion` | `FE_S28_19_persistent-companion` | renumbered, 2026-12-28 |
+| `QA_S35_04_persistent-companion` | `QA_S28_20_persistent-companion` | renumbered, 2026-12-28 |
+| `GD_S36_01_mounts-vehicles-ships-module` | `GD_S29_12_mounts-vehicles-ships-module` | renumbered, 2026-12-28 |
+| `BE_S36_02_mounted-movement` | `BE_S29_13_mounted-movement` | renumbered, 2026-12-28 |
+| `FE_S36_03_mounted-movement` | `FE_S29_14_mounted-movement` | renumbered, 2026-12-28 |
+| `QA_S36_04_mounted-movement` | `QA_S29_15_mounted-movement` | renumbered, 2026-12-28 |
+| `GD_S37_01_survival-needs-module` | `GD_S30_05_survival-needs-module` | renumbered, 2026-12-28 |
+| `BE_S37_02_survival-needs` | `BE_S30_06_survival-needs` | renumbered, 2026-12-28 |
+| `FE_S37_03_survival-needs` | `FE_S30_07_survival-needs` | renumbered, 2026-12-28 |
+| `QA_S37_04_survival-needs` | `QA_S30_08_survival-needs` | renumbered, 2026-12-28 |
+| `GD_S15_04_breakthrough-advancement-module` | `GD_S31_03_breakthrough-advancement-module` | renumbered, 2026-12-28 |
+| `BE_S15_10_breakthrough` | `BE_S31_04_breakthrough` | renumbered, 2026-12-28 |
+| `FE_S15_11_breakthrough` | `FE_S31_05_breakthrough` | renumbered, 2026-12-28 |
+| `QA_S15_12_breakthrough` | `QA_S31_06_breakthrough` | renumbered, 2026-12-28 |
+| `GD_S16_01_optional-defence-roll` | `GD_S32_12_optional-defence-roll` | renumbered, 2026-12-28 |
+| `GD_S16_02_result-bands-crit-doubles` | `GD_S32_13_result-bands-crit-doubles` | renumbered, 2026-12-28 |
+| `GD_S16_03_milestone-levelling-turns` | `GD_S32_14_milestone-levelling-turns` | renumbered, 2026-12-28 |
+| `GD_S16_04_side-initiative-table-module` | `GD_S32_15_side-initiative-table-module` | renumbered, 2026-12-28 |
+| `BE_S16_05_go-plays-table-module` | `BE_S32_16_go-plays-table-module` | renumbered, 2026-12-28 |
+| `FE_S16_06_show-table-module` | `FE_S32_17_show-table-module` | renumbered, 2026-12-28 |
+| `QA_S16_07_verify-table-module` | `QA_S32_18_verify-table-module` | renumbered, 2026-12-28 |
+| `GD_S13_01_combat-stealth-perks` | `GD_S33_05_combat-stealth-perks` | renumbered, 2026-12-28 |
+| `GD_S13_02_magic-social-perks` | `GD_S33_06_magic-social-perks` | renumbered, 2026-12-28 |
+| `GD_S13_03_effect-pool-150` | `GD_S33_07_effect-pool-150` | renumbered, 2026-12-28 |
+| `GD_S13_04_spells-red-to-blue` | `GD_S33_08_spells-red-to-blue` | renumbered, 2026-12-28 |
+| `GD_S13_05_spells-indigo-to-black` | `GD_S33_09_spells-indigo-to-black` | renumbered, 2026-12-28 |
+| `GD_S13_06_d100-bonus-multiples-of-5` | `GD_S33_10_d100-bonus-multiples-of-5` | renumbered, 2026-12-28 |
+| `GD_S14_01_bestiary-levels-1-15` | `GD_S34_13_bestiary-levels-1-15` | renumbered, 2026-12-28 |
+| `GD_S14_02_bestiary-levels-16-30` | `GD_S34_14_bestiary-levels-16-30` | renumbered, 2026-12-28 |
+| `GD_S14_03_named-magic-items` | `GD_S34_15_named-magic-items` | renumbered, 2026-12-28 |
+| `GD_S14_05_prebuilt-characters` | `GD_S34_16_prebuilt-characters` | renumbered, 2026-12-28 |
+| `QA_S14_06_tabletop-playtest` | `QA_S34_17_tabletop-playtest` | renumbered, 2026-12-28 |
+| `BE_S29_05_saved-encounters` | `BE_S34_18_saved-encounters` | renumbered, 2026-12-28 |
+| `FE_S29_06_encounter-builder-page` | `FE_S34_19_encounter-builder-page` | renumbered, 2026-12-28 |
+| `GD_S29_11_gm-encounter-travel-tools` | `GD_S34_20_gm-encounter-travel-tools` | renumbered, 2026-12-28 |
+| `GD_S21_02_srd-book-outline` | `GD_S35_05_srd-book-outline` | renumbered, 2026-12-28 |
+| `GD_S21_03_srd-entry-layouts` | `GD_S35_06_srd-entry-layouts` | renumbered, 2026-12-28 |
+| `DE_S21_04_srd-generator` | `DE_S35_07_srd-generator` | renumbered, 2026-12-28 |
+| `OPS_S21_05_srd-typesetting` | `OPS_S35_08_srd-typesetting` | renumbered, 2026-12-28 |
+| `OPS_S21_06_srd-release` | `OPS_S35_09_srd-release` | renumbered, 2026-12-28 |
+| `QA_S21_07_srd-coverage-check` | `QA_S35_10_srd-coverage-check` | renumbered, 2026-12-28 |
+| `DE_S21_08_srd-web-export` | `DE_S35_11_srd-web-export` | renumbered, 2026-12-28 |
+| `FE_S21_09_rules-reader-page` | `FE_S35_12_rules-reader-page` | renumbered, 2026-12-28 |
+| `OPS_S21_10_srd-pdf-in-app` | `OPS_S35_13_srd-pdf-in-app` | renumbered, 2026-12-28 |
+| `DE_S21_11_data-model-diagram-areas` | `DE_S35_14_data-model-diagram-areas` | renumbered, 2026-12-28 |
+| `OPS_S21_12_diagrams-as-svg` | `OPS_S35_15_diagrams-as-svg` | renumbered, 2026-12-28 |
+| `BE_S10_01_room-log-supabase` | `BE_S37_05_room-log-supabase` | renumbered, 2026-12-28 |
+| `FE_S10_02_room-log-client` | `FE_S37_06_room-log-client` | renumbered, 2026-12-28 |
+| `BE_S10_03_gm-approval-supabase` | `BE_S37_07_gm-approval-supabase` | renumbered, 2026-12-28 |
+| `FE_S10_04_gm-approval-table` | `FE_S37_08_gm-approval-table` | renumbered, 2026-12-28 |
+| `BE_S10_05_battle-grid-steps` | `BE_S37_09_battle-grid-steps` | renumbered, 2026-12-28 |
+| `FE_S10_06_battle-grid-page` | `FE_S37_10_battle-grid-page` | renumbered, 2026-12-28 |
+| `FE_S30_02_game-log-panel` | `FE_S38_06_game-log-panel` | renumbered, 2026-12-28 |
+| `BE_S30_03_map-state` | `BE_S38_07_map-state` | renumbered, 2026-12-28 |
+| `FE_S30_04_map-page` | `FE_S38_08_map-page` | renumbered, 2026-12-28 |
+| `BE_S31_01_accounts-and-sync` | `BE_S39_05_accounts-and-sync` | renumbered, 2026-12-28 |
+| `FE_S31_02_sign-in-sync-and-share` | `FE_S39_06_sign-in-sync-and-share` | renumbered, 2026-12-28 |
 
 ## Workflow
 
@@ -302,7 +442,7 @@ belong to the story, including when a page or command is already shared with ano
    If a check fails, file the fix under the responsible role and repeat the check.
 3. Put additional complexity in a later optional story. Name its core story, verification
    issue and the keys to override. Its first `Needs` includes that verification issue.
-   [S41](S41-whole-set-armor.md) and [S42](S42-split-armor-module.md) are worked examples.
+   [S41](S24-whole-set-armor.md) and [S42](S25-split-armor-module.md) are worked examples.
 4. Existing groups such as S08 and S15 track several actions. Check each independently.
    Process, maintenance, infrastructure and publishing issues keep their own acceptance
    tests. New mechanics within a content batch follow the full feature path.

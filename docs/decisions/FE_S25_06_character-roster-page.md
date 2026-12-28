@@ -9,5 +9,5 @@ Date: 2026-12-13
 - **Words for a race or background are made from the ref** (`core:background/town_watch` is "Town watch"), because no catalog label is loaded on this page. A module race shows the same way. A catalog label can replace `refWord` later. [A]
 - **Delete asks in the page**, not with `window.confirm`: one card asks at a time, "Yes, delete" or "Cancel". The existing Playwright test `entity-card.spec.ts` that deleted at once now confirms. [V 2026-12-13]
 - **The profile:** a character is selected through `Characters.select`; removing the profile's character already cleared the profile in both stores (FE_S25_15), and a test now pins it through `Characters.remove`. [V 2026-12-13]
-- **Not done:** the empty page offers the creation flow (a "New character" link, always shown) but no prebuilt character, because `GD_S14_05_prebuilt-characters` does not exist yet. The `Import` button is unchanged. [U]
+- **Not done:** the empty page offers the creation flow (a "New character" link, always shown) but no prebuilt character, because `GD_S34_16_prebuilt-characters` does not exist yet. The `Import` button is unchanged. [U]
 - **Not checked:** the German and Spanish words are machine-written and need a native reader. The look follows the bestiary's filter bar, with no roster mockup to follow. [U]

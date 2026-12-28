@@ -8,7 +8,7 @@ This file provides guidance to AI coding agents (Grok, Claude Code, Cursor, etc.
 
 - All game content lives as **JSON** under `ruleset/data/`.
 - All content is validated against **JSON Schema (draft-07)** under `ruleset/schemas/`.
-- There is **no game engine** here. The deliverable is the data + schemas + documentation. A reference backend in Go (story APP, `docs/stories/07-backend.md`, in `backend/`) serves the ruleset to an agent CLI, an MCP server, an HTTP API, and an Angular frontend; it adds no rules. A new feature is a core command (found by `search`, run by `execute`) and a web page, never a terminal screen: the human CLI (the Charm TUI) is frozen and is being retired (story S23, PO_S23_02).
+- There is **no game engine** here. The deliverable is the data + schemas + documentation. A reference backend in Go (story APP, `docs/stories/07-backend.md`, in `backend/`) serves the ruleset to an agent CLI, an MCP server, an HTTP API, and an Angular frontend; it adds no rules. A new feature is a core command (found by `search`, run by `execute`) and a web page, never a terminal screen: the human CLI (the Charm TUI) is frozen and is being retired (story S03, PO_S23_02).
 - Design ethos: **declarative data first**. New mechanics are expressed as JSON + schema extensions, not code or special-cased behavior.
 
 The same data is intended to drive both computer games and TTRPG/virtual tabletop use.
@@ -232,7 +232,7 @@ AI is welcome as a tool, and a human always reviews before committing ([AI rules
 - `docs/core/data-model.md` — the shape of the data; `docs/theory/data-models.md` — why
 - `docs/theory/dispatch.md` — why dispatch is a switch or a table and meaningful strings are constants
 - `docs/theory/indexeddb.md` — how the web app keeps data in IndexedDB, store by store, and data-oriented design
-- `docs/theory/webmcp.md` — WebMCP: a web page as a tool server for agents, what the browser checks and what it does not, and what that means for story S32
+- `docs/theory/webmcp.md` — WebMCP: a web page as a tool server for agents, what the browser checks and what it does not, and what that means for story S01
 - `docs/theory/json-schema.md` — how JSON Schema validates and resolves `$ref`, why the ruleset uses it, and where draft-07 surprises
 - `docs/core/` — kernel rules; `docs/modules/` — core systems in detail and modules (start here before adding new mechanics)
 - `ruleset/schemas/schema.json` — shared definitions

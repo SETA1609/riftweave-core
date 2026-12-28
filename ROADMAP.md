@@ -1,6 +1,6 @@
 # Roadmap
 
-Modified: 2026-12-24
+Modified: 2026-12-28
 
 The core SRD is **finished** when it is tagged `v1.0.0` and every item under
 [Definition of finished](#definition-of-finished) is true. This file is the source of truth for
@@ -44,7 +44,7 @@ Carry one starting save, fixed inputs and rolls, expected result and refusal thr
 | Rules (GD, DE) | Write the spec, schema, failing vector and keyed rows. Validate the data and run success and boundary cases in Python. |
 | Backend (BE) | Run the same vector through the Go command contract and agent CLI. Compare results, errors and state changes. Expose the operation to HTTP, WebAssembly and the command registry. |
 | Frontend (FE) | Complete the action on the Angular page over HTTP and WebAssembly. Display the command result, handle refusal, then reload the saved state. |
-| MCP and servers (QA) | Repeat from the original save through [HTTP](docs/backend/api.md) and [stdio MCP](docs/backend/mcp.md). Use `search` to discover the function and `execute` to run a plan. Repeat through [WebMCP](docs/stories/S32-webmcp-page-tools.md) where supported. |
+| MCP and servers (QA) | Repeat from the original save through [HTTP](docs/backend/api.md) and [stdio MCP](docs/backend/mcp.md). Use `search` to discover the function and `execute` to run a plan. Repeat through [WebMCP](docs/stories/S01-webmcp-page-tools.md) where supported. |
 
 Compare the HTTP `POST /v1/commands/{command}` result with the corresponding plan step and
 the page. A refusal must leave state intact. Replay logged steps and compare the resulting
@@ -64,23 +64,25 @@ explain what the player needs to load it.
 
 ### Feature sequence
 
-Check a feature before building the next one on it. A story is done when you have run its
-**Check it** steps ([story types](docs/stories/README.md#story-types-and-when-a-story-is-done)).
+A story's number is its place here: finish the lowest open story first. A story is done when
+you have run its **Check it** steps
+([story types](docs/stories/README.md#story-types-and-when-a-story-is-done)).
+[S00](docs/stories/S00-process-and-conventions.md) records what is done and how the plan changed.
 
-| Order | Core stories | What you check |
+| Phase | Stories | What you get |
 | --- | --- | --- |
-| 1. Check what is built | [S05](docs/stories/S05-melee-combat.md), [S19](docs/stories/S19-turn-economy.md) | Run Check it. File a fix for each step that fails. |
-| 2. A character | [S25](docs/stories/S25-character-roster-and-creation-flow.md), [S07](docs/stories/S07-files-between-apps.md), [S04](docs/stories/S04-perk-model-and-builds.md) | Make one, move it between apps, take a perk. |
-| 3. A fight | [S08](docs/stories/S08-play-sessions.md), [S41](docs/stories/S41-whole-set-armor.md), [S17](docs/stories/S17-ranged-combat.md), [S06](docs/stories/S06-bound-weapons-summoners.md), [S38](docs/stories/S38-physical-matchups.md) | Fight a round, wear armor, shoot, summon, use damage types. |
-| 4. Between fights | [S28](docs/stories/S28-frontend-parity.md), [S33](docs/stories/S33-basic-crafting.md) | Rest, use items, craft one. |
-| 5. The referee | [S29](docs/stories/S29-campaigns-as-modules.md), [S20](docs/stories/S20-custom-monsters-and-templates.md), [S40](docs/stories/S40-homebrew-and-overrides.md), [S09](docs/stories/S09-custom-content-printing.md) | Run a campaign, build monsters, make homebrew, print. |
-| 6. Sharing and reading | [S10](docs/stories/S10-online-rooms.md), [S30](docs/stories/S30-game-log-and-maps.md), [S31](docs/stories/S31-accounts-and-sync.md), [S21](docs/stories/S21-generated-srd.md) | Play online, sync, read the rules. |
+| 1. Tooling | [S01](docs/stories/S01-webmcp-page-tools.md), [S02](docs/stories/S02-check-tools.md), [S03](docs/stories/S03-retire-the-terminal-app.md), [S04](docs/stories/S04-app-environments.md), [S05](docs/stories/S05-observability.md), [S06](docs/stories/S06-localization.md), [S07](docs/stories/S07-visual-design-system.md) | The tools to check every rule in the web app and through an agent. |
+| 2. Parity with the existing rules | [S08](docs/stories/S08-rule-parity-audit.md), [S09](docs/stories/S09-buy-carry-equip.md), [S10](docs/stories/S10-files-between-apps.md), [S11](docs/stories/S11-perk-model-and-builds.md), [S12](docs/stories/S12-play-sessions.md), [S13](docs/stories/S13-ranged-combat.md), [S14](docs/stories/S14-bound-weapons-summoners.md), [S15](docs/stories/S15-frontend-parity.md), [S16](docs/stories/S16-custom-monsters-and-templates.md), [S17](docs/stories/S17-custom-content-printing.md), [S18](docs/stories/S18-homebrew-and-overrides.md), [S19](docs/stories/S19-campaigns-as-modules.md) | Every rule that exists can be used in the backend, on a page, and by an agent. |
+| 3. SRD 1.0 | [S20](docs/stories/S20-play-level-1-to-30.md), [S21](docs/stories/S21-release-gates.md) | A character plays well from level 1 to 30, and `v1.0.0` is tagged. |
+| 4. New rules, after 1.0 | [S22](docs/stories/S22-basic-crafting.md), [S23](docs/stories/S23-crafting-workshops.md), [S24](docs/stories/S24-whole-set-armor.md), [S25](docs/stories/S25-split-armor-module.md), [S26](docs/stories/S26-physical-matchups.md), [S27](docs/stories/S27-weapon-advantage-module.md), [S28](docs/stories/S28-persistent-companion.md), [S29](docs/stories/S29-mounted-movement.md), [S30](docs/stories/S30-survival-needs.md), [S31](docs/stories/S31-optional-modules.md), [S32](docs/stories/S32-table-module.md) | One story per rule. A module follows the core story it overrides. |
+| 5. Content | [S33](docs/stories/S33-content-perks-spells.md), [S34](docs/stories/S34-content-bestiary-table.md) | More perks, spells, monsters, and items. |
+| 6. The SRD book | [S35](docs/stories/S35-generated-srd.md) | The rules as a PDF and an in-app reader. |
+| 7. Redesign and fixes | [S36](docs/stories/S36-redesign-and-frontend-fixes.md) | The web app redesigned where it needs it, and its bugs fixed. |
+| 8. Online, always last | [S37](docs/stories/S37-online-rooms.md), [S38](docs/stories/S38-game-log-and-maps.md), [S39](docs/stories/S39-accounts-and-sync.md) | Rooms, the shared log and maps, accounts, and sync. |
 
-Modules come after the core story they override: [S42](docs/stories/S42-split-armor-module.md) after [S41](docs/stories/S41-whole-set-armor.md), [S34](docs/stories/S34-crafting-workshops.md) after [S33](docs/stories/S33-basic-crafting.md), [S15](docs/stories/S15-optional-modules.md) after [S08](docs/stories/S08-play-sessions.md), [S35](docs/stories/S35-persistent-companion.md) after [S06](docs/stories/S06-bound-weapons-summoners.md), [S36](docs/stories/S36-mounted-movement.md) after [S19](docs/stories/S19-turn-economy.md), [S37](docs/stories/S37-survival-needs.md) after [S28](docs/stories/S28-frontend-parity.md), [S39](docs/stories/S39-weapon-advantage-module.md) after [S38](docs/stories/S38-physical-matchups.md), [S16](docs/stories/S16-table-module.md) after [S05](docs/stories/S05-melee-combat.md).
-Foundation stories run beside this order. Each `Needs` line decides what can start.
-
-The arena and combat rules currently sum worn armor pieces [V 2026-12-24]. S41 must carry saved
-characters and replays over before it changes that default.
+Story issues' `Needs` lines still decide what can start. The arena and combat rules currently
+sum worn armor pieces [V 2026-12-24]. S24 must carry saved characters and replays over before
+it changes that default.
 
 ## Definition of finished
 
@@ -144,7 +146,7 @@ See the [world milestone](docs/stories/04-world.md).
 
 ## M5 Release 1.0
 
-**Exit:** The release criteria hold, the [S01](docs/stories/S01-release-gates.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
+**Exit:** The release criteria hold, the [S21](docs/stories/S21-release-gates.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
 
 See the [release milestone](docs/stories/05-release.md).
 
@@ -158,7 +160,7 @@ See the [content milestone](docs/stories/08-content.md).
 
 The Go core serves the same command contract to the agent CLI, Angular over HTTP or
 WebAssembly, and the two MCP tools. The Python reference and Go share the vectors.
-Each feature story owns delivery across these interfaces. [S32](docs/stories/S32-webmcp-page-tools.md)
+Each feature story owns delivery across these interfaces. [S01](docs/stories/S01-webmcp-page-tools.md)
 provides the shared tools.
 
 See the [backend milestone](docs/stories/07-backend.md).
@@ -199,7 +201,7 @@ tag is checked, and the tag on the merge commit runs the release and Pages workf
 - Basic crafting is a standalone action outside the 1.0 gate [A]. Core level-up stays independent
   of crafting, alchemy and breakthroughs (SET-14, SET-17).
 - A second implementation is not a 1.0 gate; complete vectors are.
-- Issue ids are story-scoped (`GD_S41_01_whole-set-armor`), so they cannot collide with Linear's `SET-` numbers.
+- Issue ids are story-scoped (`GD_S24_18_whole-set-armor`), so they cannot collide with Linear's `SET-` numbers.
   Archived `SET-` and `RW-` ids are unchanged.
 
 ## Updating this file
