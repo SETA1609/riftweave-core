@@ -281,3 +281,4 @@ number. Open issues were renamed and name their old id in `Was`.
 - [x] `PO_S00_65_number-stories-in-order` Number the stories in the order of work (#725, 2026-12-28)
 - [x] `PO_S00_66_release-v0-0-1` Release v0.0.1 (#727, 2026-12-28)
 - [x] `DE_S00_67_collections-read-subdirectories` Collections read their folders, one row per file (#729, 2026-12-28)
+- [x] `PO_S00_68_add-threat-rating-story` File the threat rating story (#730, 2026-12-28)

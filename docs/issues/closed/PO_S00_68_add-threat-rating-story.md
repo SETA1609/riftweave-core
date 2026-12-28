@@ -1,4 +1,5 @@
 #### PO_S00_68_add-threat-rating-story File the threat rating story
+- Merged: #730, 2026-12-28
 - Priority: medium
 - Needs: —
 - Modified: 2026-12-28
