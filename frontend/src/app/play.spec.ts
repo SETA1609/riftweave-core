@@ -4,8 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { Router, UrlTree, provideRouter, type ActivatedRouteSnapshot, type RouterStateSnapshot } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from './api';
-import { CHARACTER_STORE, Characters, memoryCharacterStore, type CharacterStore } from './characters';
+import { CHARACTER_STORE, Characters, WRITE_BACK, memoryCharacterStore, type CharacterStore } from './characters';
 import { PLAY, Play } from './play';
+import { PlayGame } from './play-game';
 import { profileGuard } from './profile-guard';
 import { SAVE_STORE, Saves, memoryStore } from './saves';
 
@@ -116,6 +117,84 @@ describe('playing as the profile', () => {
     await made('Mira', 3);
     await play().open();
     expect(saves().current()?.name).toBe('Mira');
+  });
+
+  describe('saving to the character', () => {
+    /** The game in play after a step that changed the actor. */
+    async function played(change: Record<string, unknown> = { conditions: [{ key: 'blinded', stacks: 1 }] }) {
+      const record = saves().current()!;
+      await saves().record(record.id, { ...record.session, actor: { ...record.session.actor, ...change } as never });
+    }
+
+    it('writes the actor to the character at the next revision and moves the link', async () => {
+      const brunna = await made('Brunna');
+      await play().open();
+      await played();
+      await play().save();
+      const stored = (await store.get(brunna.id))!;
+      expect(stored.character).toMatchObject({ name: 'Brunna', revision: 2, changed_by: 'player' });
+      expect((stored.data as unknown as { conditions: unknown[] }).conditions).toHaveLength(1);
+      expect(saves().current()?.character).toEqual({ id: brunna.id, revision: 2 });
+      expect(play().written()?.outcome).toBe(WRITE_BACK.Written);
+      expect(await play().open()).toBe(PLAY.Ready);
+      expect(started).toHaveLength(1);
+    });
+
+    it('writes nothing when the actor is the stored one, whatever the order of its keys', async () => {
+      const brunna = await made('Brunna');
+      await play().open();
+      await played({ level: undefined });
+      await played({ level: 1 });
+      await play().save();
+      expect((await store.get(brunna.id))!.character.revision).toBe(1);
+      expect(play().written()?.outcome).toBe(WRITE_BACK.Unchanged);
+    });
+
+    it('refuses when the character changed elsewhere, and keeps the game', async () => {
+      const brunna = await made('Brunna');
+      await play().open();
+      await played();
+      await revise(brunna.id);
+      await play().save();
+      const stored = (await store.get(brunna.id))!;
+      expect(stored.character.revision).toBe(2);
+      expect(stored.data).toEqual(actor(1));
+      expect(play().written()).toMatchObject({ outcome: WRITE_BACK.Changed, character: { revision: 2, changed_by: 'player' } });
+      expect(saves().current()?.character).toEqual({ id: brunna.id, revision: 1 });
+    });
+
+    it('says a deleted character is gone and makes no new one', async () => {
+      const brunna = await made('Brunna');
+      await play().open();
+      await played();
+      await characters().remove(brunna.id);
+      await play().save();
+      expect(play().written()?.outcome).toBe(WRITE_BACK.Gone);
+      expect(await store.all()).toHaveLength(0);
+    });
+
+    it('writes nothing for a game with no character', async () => {
+      const brunna = await made('Brunna');
+      const loose = await saves().begin('Loose', session(actor(9)) as never, { choose: false });
+      await saves().resume(loose.id);
+      await play().open();
+      await play().save();
+      expect((await store.get(brunna.id))!.character.revision).toBe(1);
+      expect(play().written()).toBeNull();
+    });
+
+    it('does not name the profile on a game that is not its character\'s', async () => {
+      await made('Brunna');
+      const loose = await saves().begin('Loose', session(actor(9)) as never, { choose: false });
+      await saves().resume(loose.id);
+      const fixture = TestBed.createComponent(PlayGame);
+      await play().open();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const text = (fixture.nativeElement as HTMLElement).textContent!;
+      expect(text).not.toContain('Playing as');
+      expect(text).not.toContain('Save to character');
+    });
   });
 
   describe('the guard', () => {

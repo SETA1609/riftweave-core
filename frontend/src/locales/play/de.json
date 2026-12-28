@@ -6,5 +6,10 @@
   "new_game": "Neues Spiel",
   "changed": "{{name}} wurde geändert, seit dieses Spiel gespeichert wurde.",
   "start_new": "Neues Spiel beginnen",
-  "resume": "Spiel fortsetzen"
+  "resume": "Spiel fortsetzen",
+  "save": "Im Charakter speichern",
+  "saved": "In {{name}} gespeichert.",
+  "unchanged": "Nichts zu speichern: {{name}} ist aktuell.",
+  "changed_elsewhere": "{{name}} wurde am {{when}} geändert ({{who}}). Nichts wurde geschrieben; das Spiel bleibt erhalten.",
+  "gone": "Dieser Charakter wurde gelöscht. Nichts wurde geschrieben."
 }

@@ -6,5 +6,10 @@
   "new_game": "Nueva partida",
   "changed": "{{name}} cambió desde que se guardó esta partida.",
   "start_new": "Empezar una partida nueva",
-  "resume": "Continuar la partida"
+  "resume": "Continuar la partida",
+  "save": "Guardar en el personaje",
+  "saved": "Guardado en {{name}}.",
+  "unchanged": "Nada que guardar: {{name}} está al día.",
+  "changed_elsewhere": "{{name}} fue cambiado ({{who}}) el {{when}}. No se escribió nada; la partida se conserva.",
+  "gone": "Ese personaje fue borrado. No se escribió nada."
 }

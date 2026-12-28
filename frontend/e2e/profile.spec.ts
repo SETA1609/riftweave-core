@@ -79,6 +79,54 @@ for (const width of [1280, 375]) {
   });
 }
 
+/** The one saved character's revision and conditions, as the roster stores them. */
+const stored = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<{ revision: number; conditions: number }>((resolve, reject) => {
+        const open = indexedDB.open('riftweave-characters');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const all = open.result.transaction('characters').objectStore('characters').getAll();
+          all.onsuccess = () => resolve({ revision: all.result[0].character.revision, conditions: (all.result[0].data.conditions ?? []).length });
+        };
+      }),
+  );
+
+async function blind(page: Page): Promise<void> {
+  await page.getByRole('region', { name: 'Conditions' }).getByRole('combobox', { name: 'effect' }).selectOption('core:effect/blind');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByRole('region', { name: 'Conditions' }).getByRole('button', { name: 'Remove' })).toBeVisible();
+}
+
+for (const width of [1280, 375]) {
+  test(`a game is saved to the character, and an older tab is refused at ${width}px (FE_S25_19)`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await makeBrunna(page, width >= 768);
+    await page.getByRole('button', { name: 'Play as this character' }).click();
+    await expect(page.getByRole('main')).toContainText('Playing as Brunna');
+
+    const older = await context.newPage();
+    await older.setViewportSize({ width, height: 900 });
+    await older.goto('/#/play/character');
+    await expect(older.getByRole('main')).toContainText('Playing as Brunna');
+
+    await blind(page);
+    expect(await stored(page)).toEqual({ revision: 1, conditions: 0 });
+    await page.getByRole('button', { name: 'Save to character' }).click();
+    await expect(page.getByRole('status')).toContainText('Saved to Brunna.');
+    await page.reload();
+    await expect(page.getByRole('main')).toContainText('Playing as Brunna');
+    expect(await stored(page)).toEqual({ revision: 2, conditions: 1 });
+
+    await blind(older);
+    await older.getByRole('button', { name: 'Save to character' }).click();
+    await expect(older.getByRole('status')).toContainText('Brunna was changed by the player');
+    expect(await stored(older)).toEqual({ revision: 2, conditions: 1 });
+    expect(await older.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}
+
 for (const width of [1280, 375]) {
   test(`the header shows the current character and switches it at ${width}px (FE_S25_07)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

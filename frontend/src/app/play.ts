@@ -1,7 +1,7 @@
 // See play.md.
 import { Service, inject, signal } from '@angular/core';
 import { API } from './api';
-import { Characters, type SavedCharacter } from './characters';
+import { Characters, WRITE_BACK, type SavedCharacter, type WriteBack } from './characters';
 import { Saves, type SaveRecord } from './saves';
 
 export const PLAY = { Opening: 'opening', Ready: 'ready', Ask: 'ask', NoProfile: 'no_profile' } as const;
@@ -22,6 +22,14 @@ export class Play {
   readonly question = signal<PlayQuestion | null>(null);
   readonly character = signal<SavedCharacter | null>(null);
   returnTo: string | null = null;
+  /** How the last save to the character ended; null before one, and after another game opens. */
+  readonly written = signal<WriteBack | null>(null);
+  private writtenFor: string | null = null;
+
+  /** Write the game in play back to the character it is linked to. */
+  save(): Promise<void> {
+    return this.serial(() => this.saveNow());
+  }
 
   /** One play operation at a time, so overlapping opens never start two games. */
   private pending: Promise<unknown> = Promise.resolve();
@@ -44,6 +52,29 @@ export class Play {
     return next;
   }
 
+  private async saveNow(): Promise<void> {
+    const current = this.saves.current();
+    const link = current?.character;
+    if (current === null || link === undefined) return;
+    const result = await this.characters.writeBack(link.id, link.revision, current.session.actor);
+    if (result.outcome === WRITE_BACK.Written || result.outcome === WRITE_BACK.Unchanged) {
+      const revision = result.character?.revision ?? link.revision;
+      await this.saves.setLink(current.id, { id: link.id, revision });
+      this.character.set(this.characters.list().find((saved) => saved.character.id === link.id) ?? null);
+    }
+    this.writtenFor = current.id;
+    this.written.set(result);
+  }
+
+  private openedSave(id: string): void {
+    if (this.writtenFor !== null && this.writtenFor !== id) this.clearWritten();
+  }
+
+  private clearWritten(): void {
+    this.writtenFor = null;
+    this.written.set(null);
+  }
+
   private profileCharacter(profile: string | undefined): SavedCharacter | null {
     if (profile === undefined) return null;
     return this.characters.list().find((saved) => saved.character.id === profile) ?? null;
@@ -61,6 +92,7 @@ export class Play {
     if (this.state() !== PLAY.Ready || this.character()?.character.id !== profile) this.state.set(PLAY.Opening);
     const chosen = this.saves.chosen();
     if (chosen !== null && chosen.profile === profile && !this.belongsTo(chosen.id, profile)) {
+      this.openedSave(chosen.id);
       this.character.set(this.profileCharacter(profile));
       await this.saves.makeCurrent(chosen.id);
       this.question.set(null);
@@ -79,6 +111,7 @@ export class Play {
     await this.saves.load();
     const games = this.saves.list().filter((game) => game.character?.id === character.character.id);
     if (games.length === 0) {
+      this.clearWritten();
       const session = await this.api.startSession(character.data);
       await this.saves.begin(character.character.name, session, {
         link: { id: character.character.id, revision: character.character.revision },
@@ -90,6 +123,7 @@ export class Play {
     }
     const latest = games[0];
     if (latest.character?.revision === character.character.revision) {
+      this.openedSave(latest.id);
       await this.saves.makeCurrent(latest.id);
       this.question.set(null);
       this.state.set(PLAY.Ready);
@@ -105,6 +139,7 @@ export class Play {
     const character = this.profileCharacter(this.characters.current()?.character_id);
     if (character === null) return;
     const session = await this.api.startSession(character.data);
+    this.clearWritten();
     await this.saves.begin(character.character.name, session, {
       link: { id: character.character.id, revision: character.character.revision },
       choose: false,
@@ -117,6 +152,7 @@ export class Play {
   private async resumeAsked(): Promise<void> {
     const question = this.question();
     if (question === null) return;
+    this.openedSave(question.game.id);
     const link = { id: question.character.character.id, revision: question.character.character.revision };
     await this.saves.setLink(question.game.id, link);
     await this.saves.makeCurrent(question.game.id);
