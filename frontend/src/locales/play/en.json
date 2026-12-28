@@ -1,0 +1,10 @@
+{
+  "pick_title": "Pick a character",
+  "pick_hint": "A play page starts from your current character.",
+  "play_as": "Play as {{name}}",
+  "playing_as": "Playing as {{name}}",
+  "new_game": "New game",
+  "changed": "{{name}} changed since this game was saved.",
+  "start_new": "Start a new game",
+  "resume": "Resume the game"
+}

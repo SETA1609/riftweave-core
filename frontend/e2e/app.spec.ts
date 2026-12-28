@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import combat from '../../ruleset/tests/vectors/combat.json' with { type: 'json' };
-import { createCharacter, inCard } from './helpers';
+import { createCharacter, inCard, pickCharacter } from './helpers';
 
 /** The value of an entry of a card: a stat tile for a number, a table cell for the rest (helpers.ts). */
 const cell = inCard;
@@ -21,7 +21,9 @@ test('an attack shows the result its vector expects', async ({ page }) => {
   const vector = combat[0] as { attacker: { skill: number; roll: number; attributes: { lck: number } };
     defender: { evasion_skill: number; armor_dr: number; hp: number }; damage: { roll: number; type: string };
     expect: Record<string, unknown> };
+  await pickCharacter(page);
   await page.goto('/#/play/attack');
+  await expect(page.getByRole('main')).toContainText('Playing as Mira Vell');
   await page.getByLabel('skill', { exact: true }).fill(String(vector.attacker.skill));
   await page.getByLabel('d100', { exact: true }).fill(String(vector.attacker.roll));
   await page.getByLabel('LCK', { exact: true }).fill(String(vector.attacker.attributes.lck));
@@ -221,6 +223,7 @@ test('switching the language changes the play and character screens without a re
     ['/#/characters', 'Import a character file', 'Charakterdatei importieren'],
     ['/#/import', 'Open file', 'Datei öffnen'],
   ];
+  await pickCharacter(page);
   for (const [path, english, german] of screens) {
     await page.goto(path);
     await expect(page.getByText(english).first(), path).toBeVisible();

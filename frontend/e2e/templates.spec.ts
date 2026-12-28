@@ -1,13 +1,7 @@
 // Templates on the play sheet (FE_S20_09): a template is taken on only after the person says they build
 // outside the rules, the sheet's maximum HP changes by the template's number, and removing it changes it back.
 import { expect, test, type Page } from '@playwright/test';
-
-async function createCharacter(page: Page) {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
-  await page.goto('/#/play/character');
-}
+import { createCharacter } from './helpers';
 
 const hp = (page: Page) => page.locator('[data-pool="hp"] .figures');
 

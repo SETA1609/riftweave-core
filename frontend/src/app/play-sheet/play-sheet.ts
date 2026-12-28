@@ -3,6 +3,8 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { RouterLink } from '@angular/router';
 import { API, type Session, type SessionStep } from '../api';
 import { I18n } from '../i18n';
+import { PLAY, Play } from '../play';
+import { PlayGame } from '../play-game';
 import { Saves } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { inTurns } from '../turns';
@@ -64,7 +66,7 @@ export function consumeStep(item: string, turns: number): SessionStep {
 }
 
 @Component({
-  imports: [Alert, Card, ConditionNamePipe, PanelGrid, PoolBar, ConditionsPanel, TemplatesPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, ConditionNamePipe, PanelGrid, PlayGame, PoolBar, ConditionsPanel, TemplatesPanel, RecordView, NumberField, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-play-sheet',
   styleUrl: './play-sheet.css',
   templateUrl: './play-sheet.html',
@@ -73,6 +75,7 @@ export class PlaySheet {
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   private readonly i18n = inject(I18n);
+  private readonly playService = inject(Play);
 
   readonly occasions: readonly Option[] = rules.rest.map((row) => ({ value: row.key, label: row.label }));
   readonly occasion = signal(rules.rest[0].key);
@@ -89,7 +92,9 @@ export class PlaySheet {
   private readonly maxima = signal<Pools>({});
 
   readonly save = computed(() => this.saves.current());
-  readonly actor = computed(() => (this.save()?.session.actor ?? null) as Actor | null);
+  readonly game = computed(() => (this.playService.state() === PLAY.Ready ? this.save() : null));
+  readonly noGame = computed(() => this.playService.state() === PLAY.NoProfile || (this.playService.state() === PLAY.Ready && this.save() === null));
+  readonly actor = computed(() => (this.game()?.session.actor ?? null) as Actor | null);
   readonly pools = computed(() => POOLS.map((key) => ({ key, value: this.actor()?.resources?.[key] ?? 0, max: this.maxima()[key] ?? null, tone: POOL_TONES[key] })));
   readonly conditions = computed(() => this.actor()?.conditions ?? []);
   readonly templates = computed(() => (this.actor()?.templates ?? []) as readonly HeldTemplate[]);
@@ -114,7 +119,7 @@ export class PlaySheet {
     this.i18n.register('play_sheet', { en, de, es });
     this.ready = this.start();
     effect(() => {
-      const id = this.save()?.id;
+      const id = this.game()?.id;
       untracked(() => {
         if (id) void this.readMaxima();
       });
@@ -122,6 +127,7 @@ export class PlaySheet {
   }
 
   private async start(): Promise<void> {
+    await this.playService.open().catch((failure) => this.error.set(String(failure)));
     await this.attempt(async () => {
       const listed = await this.api.catalog({ operation: 'list', collection: 'consumables' } as never);
       const rows = (listed.rows ?? []).map((entry) => {
@@ -135,7 +141,7 @@ export class PlaySheet {
   }
 
   private async readMaxima(): Promise<void> {
-    const session = this.save()?.session;
+    const session = this.game()?.session;
     if (!session) return;
     await this.attempt(async () => this.maxima.set((await this.api.step(session, step(COMMAND.Derived, {}))).result as Pools));
   }
@@ -174,9 +180,10 @@ export class PlaySheet {
   }
 
   async play(next: SessionStep): Promise<void> {
-    const session: Session | undefined = this.save()?.session;
+    const game = this.game();
+    const session: Session | undefined = game?.session;
     if (!session || this.busy()) return;
-    const id = this.saves.current()?.id;
+    const id = game?.id;
     this.busy.set(true);
     this.result.set(null);
     this.changed.set(null);

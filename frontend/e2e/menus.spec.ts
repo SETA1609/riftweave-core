@@ -1,11 +1,13 @@
 // The app layout (docs/backend/app-layout.md): the home page, the tools page, and every route,
 // with the menus built from backend/contract/menu.json and the pending entries disabled.
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { pickCharacter } from './helpers';
 
 const menu = (page: Page, name: string) => page.getByRole('navigation', { name });
 
 test('the app opens on the home page, and Start opens the tools', async ({ page }) => {
-  await page.goto('/');
+  await pickCharacter(page);
+  await page.goto('/#/');
   const home = menu(page, 'Riftweave');
   for (const label of ['Start', 'Characters', 'Settings', 'Modules', 'Network']) {
     await expect(home.getByRole('link', { name: label, exact: true })).toBeVisible();
@@ -49,6 +51,7 @@ test('every screen shows its title and Back, which goes to its parent menu, also
     ['/play/attack', 'Resolve an attack', '/play/gm_tools', 'GM tools'],
     ['/play/playthrough', 'Playthrough', '/play/gm_tools', 'GM tools'],
   ];
+  await pickCharacter(page);
   for (const [path, title, parent, parentMenu] of screens) {
     await page.goto(`/#${path}`);
     await expect(page.locator('rw-screen-header').getByRole('heading', { level: 2 }), path).toHaveText(title);
@@ -86,6 +89,7 @@ test('every tool route renders', async ({ page }) => {
     ['character_creation', 'Discard draft'], ['quick_sheet', 'Compute stats'], ['skill_resolution', 'Roll d100'], ['saved_games', 'Open file'],
     ['attack', 'Resolve'], ['playthrough', 'Run the playthrough'], ['spell_creation', 'Load'],
   ];
+  await pickCharacter(page);
   for (const [route, button] of screens) {
     await page.goto(`/#/play/${route}`);
     await expect(page.getByText(button, { exact: true }).first(), route).toBeVisible();

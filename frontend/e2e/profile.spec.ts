@@ -32,6 +32,54 @@ async function makeBrunna(page: Page, wide: boolean): Promise<void> {
 }
 
 for (const width of [1280, 375]) {
+  test(`a play page asks for a character and returns at ${width}px (FE_S25_18)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#/characters');
+    await page.locator('.drop input[type=file]').setInputFiles(fixture);
+    await expect(page.locator('rw-entity-card')).toHaveCount(1);
+    await page.goto('/#/play/attack');
+    await expect(page).toHaveURL(/#\/play\/pick_character$/);
+    await page.getByRole('button', { name: 'Play as Mira Vell' }).click();
+    await expect(page).toHaveURL(/#\/play\/attack$/);
+    await expect(page.getByRole('main')).toContainText('Playing as Mira Vell');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test(`a made character plays on the attack form and the sheet at ${width}px (FE_S25_18)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await makeBrunna(page, width >= 768);
+    await page.getByRole('button', { name: 'Play as this character' }).click();
+    const main = page.getByRole('main');
+    await expect(main).toContainText('Playing as Brunna');
+    await expect(page.locator('[data-pool="hp"] .figures')).toContainText(/\d+ \/ \d+/);
+
+    await page.goto('/#/play/attack');
+    await expect(main).toContainText('Playing as Brunna');
+    // Brunna's own luck, not the form's default.
+    const luck = await page.evaluate(
+      () =>
+        new Promise<number>((resolve, reject) => {
+          const open = indexedDB.open('riftweave-characters');
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const all = open.result.transaction('characters').objectStore('characters').getAll();
+            all.onsuccess = () => resolve(all.result[0].data.attributes.lck);
+          };
+        }),
+    );
+    expect(luck).toBeGreaterThan(0);
+    await expect(page.getByLabel('LCK')).toHaveValue(String(luck));
+
+    // A reload resumes the same game, and New game starts one beside it.
+    await page.reload();
+    await expect(main).toContainText('Playing as Brunna');
+    await page.getByRole('button', { name: 'New game' }).click();
+    await page.goto('/#/play/saved_games');
+    await expect(page.getByRole('main').getByText('Brunna', { exact: false })).toHaveCount(2);
+  });
+}
+
+for (const width of [1280, 375]) {
   test(`the header shows the current character and switches it at ${width}px (FE_S25_07)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await makeBrunna(page, width >= 768);

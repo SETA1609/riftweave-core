@@ -1,15 +1,9 @@
 // The play sheet (FE_S28_02, frontend/src/app/play-sheet/play-sheet.md): a saved character rests and
 // uses an item, the pools are the core's, a reload resumes them, and the saved session replays.
 import { expect, test, type Page } from '@playwright/test';
+import { createCharacter } from './helpers';
 
 const REPLAY = 'http://127.0.0.1:8080/v1/sessions/replay';
-
-async function createCharacter(page: Page) {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
-  await page.goto('/#/play/character');
-}
 
 /** Lowers the saved character's pool, as a fight would, and reloads the page on it. */
 async function wound(page: Page, pool: string, to: number) {

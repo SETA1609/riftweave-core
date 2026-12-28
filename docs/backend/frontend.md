@@ -369,3 +369,7 @@ its file in every locale folder and its entry in `LANGUAGES`; the missing-key te
 
 Styling past a readable layout, sharing saves between devices (APP-17 rooms, APP-30 files), and the human CLI's level-up flow.
 The app reads the session JSON the server returns and keeps it in memory only. [A]
+
+## Play pages and the profile
+
+The character sheet, the spellbook, and the attack form start from the current character ([sessions.md](sessions.md#playing-as-the-profile), `frontend/src/app/play.md`).

@@ -1,0 +1,4 @@
+:host { display: block; }
+.play-game { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.play-game p { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

@@ -1,0 +1,10 @@
+{
+  "pick_title": "Elige un personaje",
+  "pick_hint": "Una página de juego empieza con tu personaje actual.",
+  "play_as": "Jugar como {{name}}",
+  "playing_as": "Juegas como {{name}}",
+  "new_game": "Nueva partida",
+  "changed": "{{name}} cambió desde que se guardó esta partida.",
+  "start_new": "Empezar una partida nueva",
+  "resume": "Continuar la partida"
+}

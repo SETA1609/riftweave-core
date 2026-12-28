@@ -5,7 +5,7 @@ import { API } from '../api';
 import { CHARACTER_STORE, Characters, DRAFT_ID, type CharacterSync } from '../characters';
 import { download } from '../files';
 import { I18n } from '../i18n';
-import { Saves } from '../saves';
+import { Play } from '../play';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
@@ -44,7 +44,7 @@ export class Creation {
   private readonly api = inject(API);
   private readonly store = inject(CHARACTER_STORE);
   private readonly characters = inject(Characters);
-  private readonly saves = inject(Saves);
+  private readonly playService = inject(Play);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
   readonly options = inject(CreationOptions);
@@ -221,9 +221,9 @@ export class Creation {
     return this.attempt(async () => {
       const finished = this.finished()!;
       await this.characters.select(finished.character.id);
-      const saved = await this.store.get(finished.character.id);
-      await this.saves.begin(finished.name, await this.api.startSession(saved!.data));
-      await this.router.navigateByUrl(PLAY_ROUTE);
+      const target = this.playService.returnTo ?? PLAY_ROUTE;
+      this.playService.returnTo = null;
+      await this.router.navigateByUrl(target);
     });
   }
 

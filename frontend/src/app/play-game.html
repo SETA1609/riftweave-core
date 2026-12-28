@@ -1,0 +1,15 @@
+<rw-alert [message]="error()" />
+@if (readyCharacter(); as character) {
+  <div class="play-game">
+    <p>{{ 'play.playing_as' | t: { name: character.character.name } }}</p>
+    <button type="button" class="btn btn-outline btn-sm" [disabled]="busy()" (click)="newGame()">{{ 'play.new_game' | t }}</button>
+  </div>
+} @else if (question(); as asked) {
+  <div class="play-game">
+    <p>{{ 'play.changed' | t: { name: asked.character.character.name } }}</p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary btn-sm" [disabled]="busy()" (click)="newGame()">{{ 'play.start_new' | t }}</button>
+      <button type="button" class="btn btn-outline btn-sm" [disabled]="busy()" (click)="resumeGame()">{{ 'play.resume' | t }}</button>
+    </div>
+  </div>
+}

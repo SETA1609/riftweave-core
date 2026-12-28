@@ -713,7 +713,9 @@ describe('the screen header (FE_S08_12)', () => {
   });
 
   it('show Back and the title on a screen, and nothing on the main menu', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: SAVE_STORE, useValue: memoryStore() }, { provide: CHARACTER_STORE, useValue: memoryCharacterStore() }] });
+    // A play page needs a character or a game started by hand (FE_S25_18).
+    await TestBed.inject(Saves).begin('By hand', { rules_version: 'test', ruleset: {}, start: {}, log: [], actor: {} } as never);
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(ScreenHeader);
     await router.navigateByUrl('/play/attack');

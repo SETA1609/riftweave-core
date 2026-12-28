@@ -5,6 +5,7 @@
 // step is one record in `steps`, keyed [save id, index] (FE_S27_03, saves.md).
 import { InjectionToken, Service, inject, signal } from '@angular/core';
 import { API, type Session } from './api';
+import { Characters } from './characters';
 import { StorageStatus, openDatabase, type OpenOptions } from './storage';
 
 /** One saved game: the session and what the list shows of it. Dates are ISO strings. */
@@ -17,6 +18,25 @@ export interface SaveRecord {
   session: Session;
   /** On a list entry only: how many steps the save holds; its `session.log` is then empty (FE_S27_03). */
   steps?: number;
+  /** The character the game was started from (FE_S25_18): its id and the revision last read. */
+  character?: SaveLink;
+}
+
+export interface SaveLink {
+  id: string;
+  revision: number;
+}
+
+/** `link` ties a new save to a character; `choose: false` leaves it to the play page to pick. */
+export interface BeginOptions {
+  link?: SaveLink;
+  choose?: boolean;
+}
+
+/** A game the player started or resumed by hand, under the profile current at that moment. */
+export interface ChosenSave {
+  id: string;
+  profile: string | undefined;
 }
 
 /** Where saves live. IndexedDB in the browser; a map in the unit specs. */
@@ -364,11 +384,14 @@ function isSession(value: unknown): value is Session {
 export class Saves {
   private readonly store = inject(SAVE_STORE);
   private readonly api = inject(API);
+  private readonly characters = inject(Characters);
 
   /** Every save, the latest played first, without their logs. */
   readonly list = signal<SaveRecord[]>([]);
   /** The save in play, in full: a reload resumes it. */
   readonly current = signal<SaveRecord | null>(null);
+  /** The game the player started or resumed by hand, until the profile changes. */
+  readonly chosen = signal<ChosenSave | null>(null);
   private readonly storage = inject(StorageStatus);
   /** Whether the browser agreed to keep this site's storage; null before it is asked. */
   readonly persisted = this.storage.persisted;
@@ -382,7 +405,7 @@ export class Saves {
   }
 
   /** A new save for a session that just started; it is in the store when this returns. */
-  async begin(name: string, session: Session): Promise<SaveRecord> {
+  async begin(name: string, session: Session, options: BeginOptions = {}): Promise<SaveRecord> {
     const record: SaveRecord = {
       id: crypto.randomUUID(),
       name,
@@ -390,9 +413,11 @@ export class Saves {
       last_played: new Date().toISOString(),
       last_backup: null,
       session,
+      ...(options.link === undefined ? {} : { character: options.link }),
     };
     await this.write(record);
     void this.persist();
+    this.chosen.set(options.choose === false ? null : { id: record.id, profile: options.link?.id ?? this.characters.current()?.character_id });
     return record;
   }
 
@@ -408,10 +433,31 @@ export class Saves {
     await this.write({ ...current, session, last_played: new Date().toISOString() });
   }
 
+  /** Make a save current and the latest played, without choosing it by hand. */
+  async makeCurrent(id: string): Promise<void> {
+    const record = await this.store.get(id);
+    if (record !== undefined) {
+      await this.write({ ...record, last_played: new Date().toISOString() });
+    }
+  }
+
   async resume(id: string): Promise<void> {
     const record = await this.store.get(id);
     if (record !== undefined) {
       await this.write({ ...record, last_played: new Date().toISOString() });
+      this.chosen.set({ id, profile: this.characters.current()?.character_id });
+    }
+  }
+
+  /** Set or clear the character a save is linked to. */
+  async setLink(id: string, link: SaveLink | undefined): Promise<void> {
+    const record = await this.store.get(id);
+    if (record === undefined) return;
+    const { character: _old, ...rest } = record;
+    await this.store.put(link === undefined ? rest : { ...rest, character: link });
+    this.list.set(await this.store.list());
+    if (this.current()?.id === id) {
+      this.current.set((await this.store.get(id)) ?? null);
     }
   }
 

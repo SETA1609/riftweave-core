@@ -65,6 +65,8 @@ test('a game keeps its steps as one record each, and the database is at version 
 
 test('a version 1 database upgrades, its save lists with its step count, and its backup is what version 1 gave (FE_S27_03)', async ({ page }) => {
   await page.goto('/#/play/saved_games');
+  // The app renders once it has read the saves, so dropping the database cannot race its open.
+  await expect(page.locator('input[type=file]')).toBeAttached();
   await page.evaluate(
     (session) =>
       new Promise<void>((resolve, reject) => {
