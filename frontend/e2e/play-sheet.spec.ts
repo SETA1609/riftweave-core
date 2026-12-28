@@ -41,9 +41,15 @@ function savedSession(page: Page) {
         const open = indexedDB.open('riftweave');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
-          const all = open.result.transaction('saves').objectStore('saves').getAll();
-          all.onsuccess = () => resolve(all.result[0].session);
-          all.onerror = () => reject(all.error);
+          const transaction = open.result.transaction(['saves', 'steps']);
+          const saves = transaction.objectStore('saves').getAll();
+          const steps = transaction.objectStore('steps').getAll();
+          transaction.oncomplete = () => {
+            const save = saves.result[0];
+            const log = steps.result.filter((step) => step.save_id === save.id).map((step) => step.entry);
+            resolve({ ...save.session, log });
+          };
+          transaction.onerror = () => reject(transaction.error);
         };
       }),
   );
