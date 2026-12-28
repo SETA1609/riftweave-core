@@ -80,7 +80,7 @@
       "xp": 450
     },
     "log": [],
-    "rules_version": "0.1.0",
+    "rules_version": "0.0.1",
     "ruleset": {
       "modules": []
     },
@@ -166,5 +166,5 @@
   },
   "modules": [],
   "riftweave": "session",
-  "rules_version": "0.1.0"
+  "rules_version": "0.0.1"
 }

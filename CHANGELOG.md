@@ -18,6 +18,1515 @@ There are no tagged releases yet. `[Unreleased]` becomes `[1.0.0]` when the road
 [ROADMAP.md](ROADMAP.md) for what remains. Ids: `SET-NN` were tracked in Linear,
 `RW-NN` are tracked in this repo ([docs/stories/](docs/stories/README.md)).
 
+## v0.0.1
+
+### PO_S00_65_number-stories-in-order Number the stories in the order of work (#725)
+- Changed: stories are renumbered so their number is the order of work, and open issues are renamed to match (old ids in `Was`).
+
+### QA_S02_15_driver-plays-the-rules Make the level 1 driver play the rules, and rerun it
+- Added: the level 1 driver's helpers for the loadout table, a cast's combat input, a monster's attack as written, a build's kit, and the pass band; the driver does not use them yet.
+
+### FE_S25_07_current-character-profile-page Play as the current character (#724)
+- Added: The header shows the current character with its level and switches to another; playing a new character at the end of creation selects it.
+
+### FE_S25_13_drop-the-quick-sheet Drop the Quick sheet: the creation flow makes, exports, and prints the character (frontend) (#724)
+- Removed: **(breaking)** the Quick sheet page (`play/quick_sheet`), its menu entry, and the leave-with-unsaved-work question only it used. Characters are made in the creation flow and exported or printed from the roster.
+
+### FE_S25_18_play-pages-start-from-the-profile The sheet, the attack form, the playthrough, and a new session start from the profile (frontend) (#724)
+- Changed: the character sheet, the spellbook, and the attack form open the current character's game, ask when the character changed since it was saved, and ask for a character when none is picked.
+- Changed: **Play as** resumes the character's game instead of starting another one; **New game** starts one.
+
+### FE_S25_19_session-saves-write-back-to-the-character A session's changes are written back to the profile's character (frontend) (#724)
+- Added: **Save to character** on the play pages writes the game back to its character at the next revision, and refuses when the character changed elsewhere.
+- Fixed: a game resumed by hand that belongs to no or another character is no longer headed "Playing as" the current one.
+
+### GD_S25_17_play-as-the-profile-rules How play starts from the profile and writes back to the character (#724)
+- Added: The rules for playing as the current character: what a play page opens, what saving writes to the character, and what a stale or missing character does.
+
+### QA_S25_20_green-frontend-ci The frontend check passes again (frontend) (#724)
+- Fixed: the generated API types follow the contract again, and the play sheet's end-to-end tests read a save's log from where it is stored.
+
+### PO_S00_64_focus-in-check-order Point the focus line at the check order (#720)
+- Changed: The `Focus:` line lists the core stories of check-order steps 1 to 3, so `roadmap-order show` puts them first. S01 and the closed S02 leave it.
+
+### PO_S00_63_roadmap-in-check-order Order the roadmap by what a person can check (#718)
+- Changed: The roadmap lists core stories in the order to check them, then each module after its core story. The diagram issues move from S03 to S21.
+
+### PO_S00_62_modules-over-core-stories Name the core story each module overrides (#717)
+- Changed: Module stories name what they override. The damage-type triangle (S38) is core and weapon advantage is its module (S39). S16 gets backend, page and check issues.
+
+### PO_S00_61_move-issues-to-their-feature Move issues to the feature they serve (#716)
+- Changed: Arena summons move from S08 to S06, travel tools from S14 to S29, and homebrew from S29 to a new S40.
+
+### PO_S00_60_checks-for-core-stories Say how each core story is checked (#715)
+- Changed: Core stories that keep their issues get Check it steps; S17 gets the issue that runs them.
+
+### PO_S00_59_story-types-and-checks Give every story a type, and a check a person runs (#714)
+- Changed: Stories are core, module or foundation. Done means the Check it steps were run. Foundation stories get their checks; S02, S24, S26 and S27 close.
+
+### PO_S00_58_plan-breakthrough-story Plan the breakthrough path in S15 (#713)
+- Changed: S15 now holds one optional breakthrough, from rule to level-up page to server check.
+
+### PO_S00_57_plan-survival-matchup-stories Give survival and damage matchups their own stories (#712)
+- Changed: Move survival needs to S37 and both matchup modules to S38, where the damage-type rule decides their overlap before either ships.
+
+### PO_S00_56_plan-companion-mount-stories Give companions and riding their own stories (#711)
+- Changed: Move the companion and mount modules from S15 to S35 and S36, each with one playable action and a return to core.
+
+### PO_S00_55_plan-workshop-story Put the workshop upgrades behind the basic craft (#710)
+- Changed: Move station, alchemy and enchanting modules from S15 to S34, each with its backend, page and server checks after the S33 check.
+
+### PO_S00_54_plan-basic-crafting-story Give the basic craft its own story (#709)
+- Changed: Move the one-recipe craft from S08 to S33, and keep the saved fighter, the turn ledger and summons in S08.
+
+### PO_S00_52_flush-closed-issues Flush closed issues and document the ten-file limit (#706)
+- Changed: documented how the tenth closure flushes the batch and how to recover a file from Git.
+- Removed: two closed files after verifying the permanent S01 and S08 checklist entries.
+
+### PO_S00_51_incremental-feature-delivery Plan playable core features and their optional overrides (#705)
+- Changed: feature stories now follow a single scenario through rules, backend, frontend, MCP and HTTP before optional complexity starts.
+- Added: S41 for one complete armor set and S42 for the optional slot and layer override.
+- Changed: basic crafting precedes stations and quality. Arena and summon checks now depend on their pages.
+- Changed: removed manual issue status summaries. The issue directory and story checklist track closure.
+
+### PO_S00_53_retain-story-branches Keep merged story branches as the issue history (#707)
+- Changed: keep each remote story branch after its squash into `main` so the individual issue squashes and closure commits stay available.
+
+### BE_S01_21_perk-columns-in-the-catalog The perk table shows a perk's level and what it changes (#702)
+- Added: the `features` collection of `catalog` has two columns, `prerequisite.level` and `changes` (the targets of a perk's modifiers, then the keys it unlocks, each once), so the compendium can filter by level range and by one change, and sort by level.
+
+### BE_S08_36_arena-fighters-from-actor-and-monster The arena builds its foes from a monster key (#702)
+- Added: `arena start` takes `foes: [{ monster, count?, control? }]` and builds each foe from the monster row, as `docs/backend/sessions.md#building-the-fighters` says; identical foes from one entry are ordered by `rolls`.
+- Changed: `combatants` on `arena start` needs at least 1 fighter, not 2, since the party half can stand beside foes.
+
+### BE_S08_43_session-step-null-input-and-panic-recovery A session step with a null input no longer panics, and a panic cannot kill the MCP server (backend) (#702)
+- Fixed: a session step with `"input": null` runs as `{}` and a non-object input is bad input; `arena_start` refuses a null combatant; `dev attribute` works on an actor stored without `attributes`; a panic in an MCP tool or a plan step comes back as an error result and the server keeps answering.
+
+### BE_S11_05_shared-locale-catalogs One set of locale catalogs for the Go core and the frontend (#702)
+- Changed: the frontend's shared locale areas moved from `frontend/src/locales/` to `backend/contract/locales/`, where the frontend and the Go core both read them; the frontend's imports point there.
+- Added: `backend/internal/i18n` (`Translate(language, key, values)`: `{{name}}` placeholders, English fallback, CLDR plural forms, no new dependency), the shared `count` area, and the shared cases in `ruleset/tests/i18n/vectors.json`.
+
+### BE_S20_17_take-perk-refuses-template-only-perks The Go take_perk refuses a perk only a template grants (backend) (#702)
+- Changed: `take_perk` refuses a perk marked `template_only` with the unmet entry `needs: template`, as the Python reference does; the progression contract lists the new `needs` value.
+
+### BE_S24_04_attack-sequence-state-machine The attack sequence as a state machine with a per-action table (#702)
+- Changed: `attack.Run` is a set-up and a short loop over a `sequence` and a per-action table; no behaviour changes.
+
+### BE_S32_03_contract-tools-for-the-page The registry and its two tools, for the page as well as the MCP server (#702)
+- Added: `registry.Listed` builds the two tool definitions (`search`, `execute`, with annotations) from the contract once; the stdio MCP server lists them and `GET /v1/tools` serves the same value to the page.
+- Changed: over stdio, `search` answers a contract function with the same summary and docs as the core's `search` command.
+
+### BE_S32_09_plan-executor `execute` runs a plan: waves in parallel, results in plan order (backend) (#702)
+- Added: the `execute` command and `plan.Run`: waves on up to 8 goroutines, `$ref` results passed on, failed steps skip what needs them, and a 30 s and 1 MiB limit.
+
+### BE_S32_10_mcp-two-tools `tools/list` shows `search` and `execute`, and nothing else (backend) (#702)
+- Changed: the MCP server lists two tools, `search` and `execute`; the other tools are functions run through `execute`, and calling one by name is an unknown tool with a pointer. This breaks clients that call a tool by name.
+
+### DE_S06_07_summon-record-schema The summon record in the contract and the session (#702)
+- Added: `summon_instance` in the contract, and `summons` (the live records, oldest first) in a session beside the actor; `arena_combatant` takes `owner` and `kind`. A session whose record names an unknown group, a monster its group does not list, or an owner that is not a fighter of the session is refused with words, in `validate.summon_record_errors` and in the Go `session` command.
+
+### FE_S07_10_import-checks-the-character-block Importing a character file checks its sync block before anything is stored (frontend) (#702)
+- Fixed: importing a character file whose sync block is wrong (no id, a text revision, an oversized or mistyped portrait, a bad module entry) is refused with the field named, in the CLI's words, before anything is stored; the page no longer says storage is unavailable.
+
+### FE_S08_44_confirm-before-deleting-a-save Deleting a saved game asks first (frontend) (#702)
+- Changed: Delete on the saved games screen asks "Delete <name> and its <n> steps?" with Yes and Cancel before it removes the save and its log, as the character list does.
+
+### FE_S27_06_record-names-the-save-it-writes A step is recorded into the save it came from, never into whichever save is current (frontend) (#702)
+- Fixed: `Saves.record(id, session)` writes only into the save it names and refuses with words when that save is no longer the current one; every caller passes the id it started with. The playthrough disables its Run button while it runs and stops when the page is left, so resuming another save mid-run no longer overwrites it.
+
+### GD_S01_19_worn-armor-against-the-damage-bands A worn armor set no longer stops every hit the damage bands allow (ruleset) (#702)
+- Changed: the worn-set DR bands scale by tier (early heavy 3-6 up to endgame heavy 10-18, each floor under its tier's top expected hit) instead of one band at every tier.
+- Added: the `worn_set_vs_damage` balance gate, and `worn_set_dr` is now a gate instead of a warning.
+
+### GD_S02_10_split-monsters-by-family Split monsters/core.json by family (#702)
+- Changed: the 59 monsters move from `monsters/core.json` into eight files by creature type, with no row edited.
+
+### GD_S04_05_builds-for-other-races Suggested builds for races other than human, so a build shows how each race plays (#702)
+- Added: a build may name the race it was made for (`race`); `build_reference.play` checks it with that race's attribute modifiers, and says so for a race that is not playable. The shield-bearer (mountain dwarf), two-handed fighter (wolfman), arbalist (green elf), and gunslinger (catman) each reach level 30 with theirs. The builds README says what each race does to each build. The Go `build list` keeps the race; the Go check and a `build apply` vector with a race follow.
+
+### GD_S06_06_summon-entity-rules A summon is a record with an owner, and a minion is the same record (rules) (#702)
+- Added: the summon record's rules in `casting.md` (fields, ends, 6 s rounds, initiative ties) and worked cases checked by a Python test.
+
+### GD_S08_41_arena-fighter-build-rules The arena builds a fighter from who it is: the rules (ruleset) (#702)
+- Added: the arena's fighter-building rules in `sessions.md` (entries, the source of every number, ids, ties, refusals) and two worked fighters, checked by a Python test.
+
+### GD_S17_15_ammunition-holds-damage-type A round overrides a ranged shot's damage type; the weapon still holds it (#702)
+- Changed: the rule in `docs/core/combat.md#ammunition` says the weapon holds the damage type and a round with a `damage_type` only overrides it; four vectors pin it (plain arrow, fire round, thrown axe).
+
+### GD_S20_11_monster-balance-guideline A guideline that says whether a custom monster is balanced, never a limit (#702)
+- Added: `monster_balance.verdict(row)` in the Python reference answers `balanced`, `under`, or `over` for a monster's strongest hit and hits to kill against the bands of its level and role, with each stat outside its band and by how much. It refuses nothing. The command and the shared vector follow in the editor issues.
+
+### GD_S20_16_template-only-perks A perk only a template grants cannot be taken at a level up (ruleset) (#702)
+- Changed: a feature row may carry `template_only: true`; Phylactery, Vampiric Bite, Fed Regeneration, and Night Sight do. The Python `take_perk` refuses them with `{needs: template}`, and `validate.py` fails a flagged row that is not a perk or that no template grants. The Go `take_perk` follows in BE_S20_17.
+
+### GD_S29_02_campaign-module-format A campaign as a module: chapters, cues, and exits (#702)
+- Added: `campaign.schema.json` and the `campaigns` collection for a module (acts, chapters, scenes, cues, NPCs, encounters, loot, hazards, handouts, maps, exits with flag conditions, milestones), the spec `docs/modules/campaigns.md`, and the example module `example-campaign` (five chapters, one branch).
+- Added: `validate.py` refuses a chapter key used twice, an exit to a chapter that is not there, a chapter not reachable from the first, and a loot table that is not defined; any `core:` ref in a campaign must resolve.
+
+### OPS_S00_20_story-branch-flow One branch per story, issues without a status line, and flushed closed issues (#702)
+- Changed: `development` is retired once it is merged into `main`. Each story has one branch (`S01-release-gates`); an issue's pull request squash-merges into its story branch, and the story branch squash-merges into `main` (CONTRIBUTING.md, AGENTS.md, docs/stories/README.md, docs/onboarding/README.md).
+- Changed: an issue file has no `Status` line; its directory is its status, `docs/issues/open/` or `docs/issues/closed/` (was `done/`). A merged pull request always closes its issue, so work that needs two pull requests is two issues.
+- Added: each story file ends with a **Closed issues** checklist; `close-merged-issue.yml` ticks an issue there when it closes and flushes `docs/issues/closed/` once it holds 10 files. The 396 issues closed so far are ticked in their stories and flushed.
+- Changed: the workflows run for `main` and the story branches; devops-tools is pinned to its issue 12, which adds the settings this needs. `docs/issues/order.md` now groups issues by story.
+
+### PO_S00_14_file-deferred-issue-splits File the splits of the three issues the 2026-12-16 run deferred (#702)
+- Added: five issues split out of `BE_S08_36` and `FE_S25_07`, and `BE_S32_03` gains its two prerequisites, each with a line naming the stories that block it.
+- Changed: 15 more open issues name the issue they wait on, found by a review of every open issue.
+
+### PO_S00_15_backend-review-session-1 Backend code review, session 1: the findings (#702)
+- Added: `docs/reviews/backend.md`, the findings of a read-only review of the backend (session 1 of more).
+
+### PO_S00_16_frontend-review-session-1 Frontend code review, session 1: the findings (#702)
+- Added: `docs/reviews/frontend.md`, the findings of a read-only review (session 1 of more).
+
+### PO_S00_17_design-review-session-1 Game design review, session 1: the findings (#702)
+- Added: `docs/reviews/design.md`, the findings of a read-only review (session 1 of more).
+
+### PO_S00_18_file-review-high-findings File the high findings of the three reviews, and tie the ones an issue already covers (#702)
+- Added: eight issues for the high findings of the backend, frontend, and design reviews; two findings were already covered and got a note.
+
+### PO_S00_19_docs-without-owner-provenance The rules documents state rules, not who asked for them (#702)
+- Changed: `docs/core/` and `docs/modules/` no longer name the owner's request or decision as the source of a rule; the rules are unchanged.
+
+### PO_S01_20_file-perk-review-issues File what the perk veto needs from the web app (#702)
+- Changed: the perk veto (GD_S01_03) now needs the compendium to present and try perks; BE_S01_21 adds the perk table's level and changes columns, and FE_S01_22 adds the filters, the Taken column, the key toggle, and a Try panel.
+
+### BE_S02_09_go-loader-reads-collection-files The Go loader reads every file of a collection (#669)
+- Added: a collection split over several files in its directory loads as one table in file-name order; a repeated key names both files.
+
+### BE_S02_11_go-monster-readers-read-collection-files The Go readers of monsters and the catalog read every file of a collection (#669)
+- Changed: `data.CollectionRows` reads a collection from every file of its directory; the monster levels and loot, the monster composition, and the catalog use it, so monsters can be split by family.
+
+### BE_S24_03_modifier-applier One helper applies a target's modifiers (#669)
+- Changed: `modifier.On(...).To(target, base)` replaces 26 `Value`/`Target` call pairs; results and errors are unchanged.
+
+### BE_S24_05_combat-strike-pipeline One combat strike as a pipeline of stages (#669)
+- Changed: `combat.strike` walks a list of named stages; results and errors are unchanged, a strike allocates about 2.8 KB more.
+
+### BE_S24_06_command-dispatch-tables Dispatch tables for commands, operations, routes, and dev steps (#669)
+- Changed: the CLI, the server routes, `progression`, `rest`, and `dev` pick a handler from a map; an unknown progression operation now lists the ones that exist.
+
+### BE_S24_08_rule-check-lists The casting and creation checks as lists of named rules (#669)
+- Changed: `casting.Run` and `creation.check` walk lists of named rule functions; the results and errors are unchanged.
+
+### BE_S24_09_shared-adapter-helpers One copy of the helpers the binaries share (#669)
+- Changed: `rulesetDirectory` and `retarget` live once in `internal/adapter`, used by the agent CLI, the server, the OpenAPI writer, and the MCP server.
+
+### BE_S24_10_module-registry One module registry that discovers, orders, and loads every module (#669)
+- Changed: one registry finds, parses, and orders the modules for the core, the WebAssembly opener, and the CLI; a module's rows reach the ruleset as `ModuleRows`.
+
+### BE_S24_13_combat-vocabularies Named types for the attack and combat vocabularies (#669)
+- Changed: the attack and combat words (action, hand, delivery, stance, outcome, range) are typed constants; JSON is unchanged.
+
+### BE_S24_14_pool-and-progression-vocabularies Named types for pools, rest, consumables, and progression (#669)
+- Changed: the pool, rest, consume, formula, and start words are named constants (`data.Pool` is a type); JSON is unchanged.
+
+### BE_S24_15_world-vocabularies Named types for economy, hazards, loot, spellcraft, and the smaller packages (#669)
+- Changed: the words these packages compare are named (typed operations in economy, hazard, and spellcraft); JSON is unchanged.
+
+### BE_S32_07_contract-diagram-lists-search The contract diagram lists the `search` command (#669)
+- Fixed: `docs/backend/contract-diagram.md` is regenerated, so `test_contract_diagram.py` passes again after `search` was added.
+
+### BE_S32_07_function-registry-and-search One registry of functions, and `search` over it (#669)
+- Added: the `search` command and MCP tool, a regular expression over the functions' names, summaries, and input fields, answered with each match and its input schema; an empty pattern is refused, never the whole list.
+
+### BE_S32_08_execute-plan-spec The plan format: steps, nested steps, and a DAG (#669)
+- Added: the plan format `execute` will take (`docs/backend/plan.md`, `plan.schema.json`), its checks in `internal/plan`, and good and bad plan fixtures.
+
+### DE_S02_08_collection-in-many-files A collection can live in many files, merged into one array (#669)
+- Added: `collection.py` and an integrity gate: a collection's rows are those of every file of its directory, and a key repeated across files fails. No data moved.
+
+### DE_S02_13_python-reads-monsters-through-collection-rows The Python scripts and tests read the monsters through collection_rows (#669)
+- Changed: the Python scripts and tests read the monsters through one helper, `collection.monster_rows`, so `monsters/core.json` can be split by family.
+
+### FE_S00_09_frontend-unit-test-gaps Unit specs for the frontend code that had none (#669)
+- Added: specs for the saved games, the import screen, the app shell, and the `t` pipe; no behavior changes.
+
+### FE_S20_09_templates-on-the-sheet-page A character's templates on the sheet in the app (#669)
+- Added: the play sheet lists a character's templates with what each adds, takes one on only after the "outside the rules" box is checked, and removes one.
+
+### FE_S25_06_character-roster-page The character roster: saved characters tracked like the bestiary (#669)
+- Added: the character list is now a roster: race and background on each card, filters on name, race, background, and level, a sort, a current-character mark with a select button, and a delete that asks first.
+
+### FE_S25_15_openapi-types Bring the API types up to the contract (#669)
+- Fixed: `frontend/src/api/openapi.d.ts` now has the stored actor's `race` and `background` (BE_S25_14) and the `core:template/` wording, so the Frontend check passes again.
+
+### FE_S27_03_append-only-save-log An append-only save log in the browser (#669)
+- Changed: a game's autosave writes one step record instead of the whole log, and saves from the old storage upgrade on open; backups are unchanged.
+
+### PO_S00_12_file-collection-split-issues File the split of a collection into many files (#669)
+- Changed: three issues are filed for a collection that can live in many files merged into one array, starting with the monsters.
+
+### PO_S00_13_issue-and-story-bookkeeping Close the issues the closer missed, and bring the story tables in line with the issues (#669)
+- Changed: four finished issues move to `done/`, and ten story rows and two missing rows match their issues.
+
+### PO_S02_12_file-go-monster-readers File the Go monster readers that GD_S02_10 needs (#669)
+- Added: issue `BE_S02_11` for the Go readers that still name `monsters/core.json`; the monsters split waits for it.
+
+### PO_S02_14_split-the-monsters-scripts-first File the Python half of the monsters split (#669)
+- Added: issue `DE_S02_13` for the Python readers of `monsters/core.json`; the monsters split waits for it.
+
+### PO_S06_05_file-summons-as-entities File the summons-as-entities issues (#669)
+- Added: seven issues that make a summon, and a minion, a record with an owner and its own initiative, and show up to four on the arena board.
+
+### PO_S08_37_file-arena-fighter-builder File the arena's missing step: fighters from an actor and a monster (#669)
+- Changed: the arena page and the prose playtests now wait for an issue that builds the arena's fighters from a stored actor and a monster key.
+
+### PO_S32_06_file-search-and-execute-issues File the two-tool MCP: search the functions, execute a plan (#669)
+- Added: issues `BE_S32_07` to `BE_S32_10` and `QA_S32_11` for an MCP server with two tools, `search` and `execute`; the old S32 issues now use the same two.
+
+### BE_S07_05_character-from-build-cli A new character from a suggested build (backend) (#566)
+- Added: the `build` command, with its MCP tool: `list` gives the core and module builds, filtered by path and sub-path, each with its page and the first level it cannot reach, and checks custom builds the same way; `apply` makes a character from a build at a level from 1 to 30, through creation and then one level-up at a time by the rules, stopping at a level the build cannot reach legally. A stored actor keeps the `build_key` it was made from, and a build can be shared as a file of kind `build`.
+
+### BE_S08_01_player-session-cli A player's own session, split by area (#566)
+- Changed: `BE_S08_01` is split into the level-up, perk list, and spell list issues.
+
+### BE_S08_03_item-lookup-craft-preview Item lookup and craft preview, split (#566)
+- Changed: `BE_S08_03` is split into the item lookup and craft preview issues, and the crafting view has its own page issue.
+
+### BE_S08_15_action-menu-command-cli What a character can do on their turn, and what it costs: the action menu command and the CLI screen (backend) (#566)
+- Added: the `action_menu` command in Go, through the agent CLI, HTTP, WebAssembly, and its MCP tool: every action, attack, maneuver, stance, spell, and order an actor holds, with its AP, stamina, and mana, and why one is not available now.
+
+### BE_S08_24_player-level-up-options What a character can take at a level up (#566)
+- Added: `progression` operation `options`, which lists each perk as `take_perk` words it with the unspent skill points and tag skills, in the Python reference, the Go core, and as an MCP tool.
+
+### BE_S08_25_player-perk-list The perks a character holds, their ranks, and what each modifies (backend) (#566)
+- Added: `progression` `operation: held`: every feature a character holds (perks, creation perks, race traits) with its label, type, rank, and the modifiers it emits at that rank, in Go, the Python reference, and every transport.
+
+### BE_S08_26_player-spell-list A character's spells with their cost, and the spells it researched (backend) (#566)
+- Added: `spellcraft list`: each known spell's cast AP, the mana it costs this caster, and its cast threshold, the same numbers `casting` spends.
+- Fixed: a session writes a successful `spellcraft research` to the actor's known effects, so it replays and exports.
+
+### BE_S08_27_item-lookup-catalog Every item in the catalog, crafted ones too, and a price in copper (#566)
+- Added: the `catalog` collection `crafted_items`, composed from base, material, and gem with a computed phase, and a computed `price_copper` on every priced row to filter and sort across coins.
+
+### BE_S08_30_unpend-modifier-targets-in-vectors The modifier targets the perk-list vector applies are no longer pending (backend) (#566)
+- Fixed: ruleset validation failed on `development`: three modifier targets a golden vector now uses were still marked pending, and the contract diagram was missing the game log.
+
+### BE_S08_32_arena-command An arena: one character against a monster, turn by turn, with every round's AP accounted for (backend) (#566)
+- Added: the `arena` command in Go and Python, through the agent CLI, HTTP, WebAssembly, MCP, and as a session step: a fight over `encounter`, `action_menu`, and `attack_sequence`, with every roll drawn from a seed so a run replays, an AP ledger per turn (`spent`, `held`, `passed`), and `auto` sides that play their own turns.
+
+### BE_S08_33_arena-mcp-tools Fight in the arena from MCP: held arena tools and the AP audit (#566)
+- Added: the held MCP tools `arena_start`, `arena_menu`, `arena_act`, `arena_end_turn`, `arena_state`, and `arena_audit`, so an agent fights in the arena turn by turn and checks the AP after every round.
+
+### BE_S09_05_spell-cards-print Spell cards, nine to a page (#566)
+- Changed: `print` lays spells out as cards, nine to a page, from a key or a checked spell row, and `spells` prints a sheet of them.
+
+### BE_S09_07_custom-monster-print Custom NPCs and monsters, printed (#566)
+- Added: A GM's own monsters are composed, checked, printed, listed in the bestiary, and traded as `monster` files, and `print` kind `npc` lays out NPC blocks.
+
+### BE_S20_03_custom-monster-editor-cli Build and save a custom monster in the CLI and the TUI (backend) (#566)
+- Added: a GM's own monster list: `riftweave monster new|edit|show|list|export|import` and the `monster_*` MCP tools build a monster from a creature type or a core monster, check it with no player limit, save it with its stat block, and trade it as a monster file.
+
+### BE_S20_08_templates-on-a-character-cli Take on and remove a template on a saved character (backend) (#566)
+- Added: the `character_template` command, `take` and `remove`, in Python and Go, through the agent CLI, HTTP, WebAssembly, and its MCP tool: the GM grants a template, a player takes one only outside the rules, and one per family always holds.
+- Added: `character_template` as a session step: it reads the actor's held templates and writes them back, so the sheet shows the template while it is held and the sheet before once it comes off.
+
+### BE_S20_12_custom-monster-template-choice A custom monster picks its templates and its base (backend) (#566)
+- Added: a custom monster takes templates (one per slot), overrides, and a saved custom monster as its base, the answer says where each field came from, and `monster options` / `monster_options` list the choices.
+
+### BE_S20_14_template-slot-naming-backend One name for templates in the core (backend) (#566)
+- Changed: the core reads a template as `core:template/<key>` and holds one per family; a saved character with an old `core:character_template/` ref is read, and saved, as the new one.
+
+### BE_S24_17_crud-op-names CRUD names for the contract's read operations, starting with `held` (#566)
+- Changed: `progression` `operation: held` is now `list_perks`, and its result key `held` is now `perks`; the vectors are `list_perks.json` (breaking).
+- Changed: the Go and Python names of a character's perks follow: `listPerks`, `perkModifiers`, `list_perks`, `build_perk_modifiers`; the docs say "a character's perks", not "held".
+
+### BE_S25_10_session-derived-with-creation-perks A session's `derived` counts a creation perk's modifiers, like the check and the stored resources (backend) (#566)
+- Fixed: a character finished with a starting perk stored pools below the maximum its session reports (hp 91 against 106 with Hardened Hide); the check's `derived` now counts the starting perks.
+
+### BE_S25_14_race-and-background-on-the-stored-actor A stored actor keeps its race and its background (#566)
+- Added: a stored actor's optional `race` and `background`, written by the creation flow and by `build`, so a character list can show and filter on them.
+
+### BE_S28_13_condition-duration-on-apply A condition holds its duration from the moment it is applied (#566)
+- Added: the `conditions` apply event takes `duration` and `count`, and `conditions` and `rest` carry and answer `held`; `rest` clears by the held durations, with its `conditions` list as an override. Both the Python reference and the Go core.
+
+### BE_S30_01_game-log The game log: a readable line for every roll and step (backend) (#566)
+- Added: the `session` operation `log`: each step of a session as an entry (who acted, an attack, a check, a cast, an encounter turn, or another step, with its roll, target, outcome, and a locale key with its values), filtered by actor, kind, and the last n; `common.json#/definitions/log_entry`.
+
+### DE_S02_06_pydantic-models-in-python Typed models in the Python scripts with pydantic (#566)
+- Added: pydantic models generated from the command contract (`ruleset/scripts/contract_models.py`), starting with `derived`; the Python reference refuses a derived input with an unknown field or a wrong type, as the Go core does.
+
+### DE_S02_07_pydantic-models-for-creation Typed models for the creation command in Python (#566)
+- Added: pydantic models for the `creation` command, generated from `backend/contract/creation.json` (`ruleset/scripts/models/creation.py`); the Python reference refuses a creation input with an unknown field, an operation that is not defined, or a wrong type, as the Go core does. The creation vectors pass unchanged.
+
+### FE_S08_04_item-lookup-page Look up items (frontend) (#566)
+- Added: the web app's item lookup (`/play/items`, Start → Items): every item kind of `catalog` in one table, filtered by kind, slot, material, phase, tier, and a price range in copper, and a row that opens with its resolved fields and links to the compendium.
+
+### FE_S08_16_action-menu-page What a character can do on their turn, and what it costs: the action menu in the app (frontend) (#566)
+- Added: the action menu panel, `rw-action-menu`: the entries `action_menu` lists, by kind, with their AP and mana, the AP left as a bar, an entry that is not available disabled with its reason in words, and a pick that takes its AP off and asks the menu again. The encounter tracker shows it on a saved character's turn.
+
+### FE_S08_20_expandable-entity-card A list card that expands to show a character or a monster (frontend) (#566)
+- Added: a saved character in the list opens in place to its portrait, pools, attributes, and skills, one card at a time; a player sets a character's portrait from any image, stored as 256×256 WebP.
+- Changed: the character list shows cards instead of a table.
+
+### FE_S08_21_character-and-monster-pages A page for one character and one monster (frontend) (#566)
+- Added: a page for one saved character (`/characters/:id`: its card, its sheet, and Play as) and one monster (`/play/bestiary/:monster`: its card, sheet, attacks, reactions, and loot as far as the viewer may see them), each reached by "Open the page" or by its URL, with "Not found" for an id or key that is not there.
+
+### FE_S18_02_frontend-build-environments One typed environment per frontend build (#566)
+- Changed: the frontend's API, dev console, and service worker come from one typed `Environment` per build (`local`, `local-api`, `container`, `pages`) instead of `define` values; the container no longer builds the dev console on. `npm start` and `app.sh` use `local-api`.
+- Added: a level-filtered logger.
+
+### FE_S22_03_color-and-phase-badges Badges for the nine colors and the five phases (#566)
+- Added: shared `rw-color-badge`, `rw-phase-badge`, `rw-phase-matrix`, and the `*rwIfModule` gate, with the `color` locale area, and the phase words in the wuxing module's own locale area, in en, de, and es.
+
+### FE_S22_04_roll-target-and-meters The roll target, the resource meter, and the stepper (#566)
+- Added: `rw-roll-target` (the target from the core, the base and each modifier with its source, situational modifier buttons, a roll and a physical roll, and the roll, margin, and `CRIT`, `PASS`, `FAIL`, or `FUMBLE` tag the core gives), `rw-resource-meter` (a bar and its exact fraction, with a model), and `rw-stepper` (− and + buttons of at least 36px, larger steps, and the arrow, page, Home, and End keys). The skill resolution screen rolls through the roll target.
+
+### FE_S22_10_equal-size-panels Panels of one size (#566)
+- Changed: the play sheet's cards sit in one `rw-panel-grid` of equal size (width, height, at most three a row), and every card of a creation step's choice list is one size.
+
+### FE_S22_11_wuxing-words-in-the-module Every wuxing word and screen part lives in the wuxing module folder and loads only when the module is on (#566)
+- Changed: the combat-support phase block, and the bestiary's phase filter and column, show and load only with the `wuxing` module on; their words are the module's `wuxing` area.
+
+### FE_S22_13_items-phase-behind-the-module The item lookup shows the phase only with the wuxing module on (frontend) (#566)
+- Fixed: the item lookup showed each item's phase, its column, and its filter with the wuxing module off; they now show only while the module is on, headed by the module's own word.
+
+### FE_S25_09_adopt-creator-components Use the creator's shared components in the bestiary, the sheet, and the roster (frontend) (#566)
+- Added: `rw-record`, which shows a record's numbers as stat tiles and its other values as a list, and the `numbers` and `notNumbers` pipes.
+- Changed: the character sheet, the bestiary, the attack, resolution, and spell pages, the attack and combat-support panels, the GM-world blocks, and the play sheet show their numbers as stat tiles.
+
+### FE_S25_11_turns-only-in-the-web-app The web app shows turns, never seconds (frontend) (#566)
+- Changed: the web app shows every effect time in turns (12 seconds as 3 turns, an instant effect as instant) in the compendium, the bestiary, the spell editor, and every answer shown whole; the spell editor's duration is typed in turns.
+- Added: one shared `inTurns` helper, replacing the play sheet's own.
+
+### FE_S25_12_drop-stamina-from-the-web-app The web app has no stamina pool, as a table plays turns (frontend) (#566)
+- Changed: the encounter tracker keeps hp, mp, and ap per combatant, with no stamina column.
+- Changed: no list of named values or stored actor shown by the web app has `sp` or `stamina`; the core keeps both.
+
+### FE_S25_15_profile-store-write Select and clear the current character in the web app (#566)
+- Added: `Characters.select`, `unselect`, and the `current` signal over the `profile` store, so the roster and the profile switcher can write the current character.
+
+### FE_S28_09_pass-turn-and-status Pass turn and a changes summary on the play sheet (#566)
+- Added: a Pass turn control on the play sheet, and a Changes card that lists each pool and condition a pass, rest, or item moved.
+
+### FE_S28_11_spellbook-page-and-cast-list A spell list on the play sheet, and a spellbook page (frontend) (#566)
+- Changed: the play sheet's Spellbook card is a list of the character's spells, each with the core's mana cost and a Cast button, one d100 roll, armor, and shield for all of them, and a link to the new spellbook page (`/play/spellbook`, Start → Spellbook), where learning, research, and crafting a spell now live. The spellbook page and the spell creation page share one effect editor and one cost card.
+
+### FE_S32_02_webmcp-spec-spike Read the WebMCP spec and settle the shape of the adapter (#566)
+- Added: the WebMCP decision record: `document.modelContext` through Angular's experimental providers, contract commands as tools, read-only ones at once, and a confirmation in the page before any change to a saved game.
+- Added: `docs/theory/webmcp.md`, what WebMCP is, what the browser checks and what it does not, the spec's risks, and what that means for the web app, with the sources' URLs.
+
+### GD_S01_08_monster-level-one-pool A monster's fighting skills count its first level (#566)
+- Fixed: a level 1 monster fought at its bare starting skills, so it hit level 1 players only on crits; its unwritten fighting skills now grow by 17 for every level, the first included.
+
+### GD_S01_09_evasion-quarter-band The evasion band is a quarter of the Evasion skill (#566)
+- Changed: the evasion band (`evasion_rate`) is the Evasion skill divided by 4, not 2, so a level 1 attack is no longer mostly cancelled and a maxed dodger can still be hit.
+
+### GD_S01_10_background-trained-skill Every background trains one fighting skill, and so does every monster (#566)
+- Added: `trained_skills` on backgrounds, `trained_skill_bonus` (20) in progression, and `background` and `trained_skill` on every suggested build; `validate.py` checks that every weapon skill and color has a background.
+- Added: the Python reference adds the bonus to a creation draft's trained skill and to a monster's `trained_skill`; `main_attack_skill` names a monster's.
+
+### GD_S01_15_flat-background-bonuses Backgrounds give flat bonuses, with no trained-skill choice (#566)
+- Changed: a background gives flat bonuses to at least three skills (the former soldier gains athletics), and the trained skill of backgrounds, builds, and monsters is removed.
+
+### GD_S01_16_weapon-backgrounds A background for every weapon skill (#566)
+- Added: six backgrounds (pit fighter, town watch, gunner, caravan guard, knife thrower, duellist), so every combat weapon skill is raised by one, with a creation vector for each.
+
+### GD_S08_14_action-menu-rules What a character can do on their turn, and what it costs: the action menu rules (#566)
+- Added: the `action_menu` kernel rule (`docs/core/actions.md#the-action-menu`), its Python reference, and its vectors: every action, attack, maneuver, stance, spell, and order the actor holds, with its AP, stamina, and mana, whether it can be taken now, and why not.
+
+### GD_S17_07_bow-perk-ladders Bow perk ladders: the longbow and the shortbow (#566)
+- Added: two bow ladders to level 24, the longbow line (Full Draw, Bodkin Point in three tiers, Arrow Storm, Far Mark, Heart Seeker) and the shortbow line (Loose and Step, Quick Nock, Parting Shot, Running Archer, Three on the String, and a second tier of Two on the String), and the Arrow Storm maneuver.
+- Added: a perk's `prerequisite.weapon`, the held weapon by skill and properties, read by `take_perk` from `actor.weapon`, and checked by `validate.py`.
+- Added: `moved_heavy_attack` (-10) on a ranged shot with a `heavy` weapon after a move, and `attack_sequence`'s `range_band` input and `zone` result.
+
+### GD_S17_08_firearm-perk-ladders Firearm perk ladders: pistols, long guns, and the blunderbuss (#566)
+- Added: three gun lines, the pistol (Brace of Pistols, Barrel to the Ribs, Reversed Grip, Practiced Ramrod), the long gun (Shoulder Brace, Ball Through Plate in three tiers, Through and Through) and the blunderbuss (Tight Choke, Powder Kick, Wide Mouth, Breach Load), and Hot Loads for any gun. Hip Shot is now for pistols.
+- Added: the `scatter` weapon property, with a cone rule in `combat` (`cone_distance`, `choke`; `cone` and `dice_bonus` in the answer), and a build's `weapon`.
+- Changed: the weapon properties are one `weaponProperty` list in `schema.json`, used by the weapon, perk and maneuver schemas; a weapon row with an unknown property now fails validation.
+
+### GD_S17_09_crossbow-thrown-perk-ladders Crossbow and thrown-weapon perk ladders (#566)
+- Added: thirteen crossbow and thrower perks, the Knife Fan maneuver, and the hand and heavy crossbow weapon families.
+- Added: Lobbing Arm (thrown damage modifiers add to a grenade) and Windlass Draw (`combat` takes `attacker.weapon_skill` and returns `dice_step`), in the reference and the Go core.
+
+### GD_S17_14_weapon-families-for-perks Weapon families: a perk names a pistol or a long gun once (#566)
+- Added: a `weapon_families` table (pistol, long gun, blunderbuss), and `prerequisite.weapon` may name a family instead of a skill and properties; the twelve gun perks do. A weapon's family is computed from its skill and properties, never stored on a weapon row.
+- Changed: a refused perk names the family (`{ needs: weapon, family: pistol }`).
+- Changed: a weapon requirement's `with_properties` and `without_properties` are now `allow_properties` and `deny_properties`.
+
+### GD_S20_06_undead-templates Undead templates: lich and vampire (#566)
+- Added: the `lich` and `vampire` character templates (the undeath family), their four granted perks, the sunlight-weakness condition, and the `template_power` balance check.
+
+### GD_S20_13_template-slot-naming One name for templates (ruleset) (#566)
+- Changed: a template is named by its slot (`element`, `power`, `nature`) for a monster and a character alike, and its ref is `core:template/<key>`; a character's `undeath` and `lycanthropy` are families, one template held per family.
+
+### OPS_S00_12_code-check-findings Clear the findings of an external code check (#566)
+- Fixed: a test UUID, three sentences in decisions and issues, and the print-sheet mockup screenshot no longer trip an external code check; the mockup links its HTML.
+
+### OPS_S12_05_local-telemetry-stack A local stack to look at the telemetry (#566)
+- Added: `scripts/observe.sh`, a pinned Grafana stack for the traces, metrics, and logs of a local run, and `./scripts/app.sh --observe` to point the server at it. Development only.
+
+### PO_S01_06_file-level-one-fight-issue File the level 1 opening fight issue (#566)
+- Added: an issue for a level 1 fight between the recommended caster, melee, and ranged builds and a level 1 mob (S01).
+
+### PO_S01_17_file-flat-background-issues Replace the trained skill with flat background bonuses and weapon backgrounds (#566)
+- Changed: the trained-skill choice is withdrawn; GD_S01_15 removes it and requires three flat bonuses per background, GD_S01_16 adds a background for each weapon skill, and BE_S01_11 and FE_S01_12 are dropped.
+
+### PO_S04_06_file-race-builds-pydantic-and-monster-creator File the race builds, pydantic, and monster creator issues (process) (#566)
+- Added: two issues: suggested builds made for races other than human, checked to level 30 with their race (`GD_S04_05_builds-for-other-races`), typed pydantic models in the Python scripts (`DE_S02_06_pydantic-models-in-python`), and a guideline that says whether a custom monster is balanced, never a limit (`GD_S20_11_monster-balance-guideline`); the bestiary and monster creator issues point to new mockups, and the creator reuses character creation's parts with no perk cap. Two more issues let a user make character templates and overrides of core rows, save and export them, and bundle them into a module (`BE_S29_09_templates-and-overrides-authored`, `FE_S29_10_templates-and-overrides-editors`); a module can be imported and modified, and before an export the user picks which homebrew creations it keeps and which wait for a future module; an exported module is a zip of its manifest and data.
+
+### PO_S08_31_file-arena-issues File the arena issues (#566)
+- Added: issues for an arena to playtest combat turn by turn, one character against a monster: the `arena` command with a per-round AP ledger (BE), the held arena MCP tools and `arena_audit` (BE), the arena page (FE), and playtests written in prose that an agent runs, checking every round that each side spent its AP (QA).
+
+### PO_S17_02_file-weapon-family-issues File the weapon family, ammunition type, and damage-type triangle issues (#566)
+- Added: three issues, weapon families for perks (S17), ammunition holding the damage type (S17), and a damage-type triangle (S15).
+
+### PO_S20_15_file-template-naming-issues File the template naming issues and update the issues that use the old words (#566)
+- Changed: a base, an element, a nature, and a power are named the same for a monster and a character (issues filed: GD_S20_13, BE_S20_14, and BE_S20_12); the open issues that said "character template" or the old slots use the new words.
+
+### PO_S22_10_file-equal-size-panels File the equal-size panels issue (#566)
+- Added: an issue for panels of one size on the play sheet, filled in columns with a cap per row (S22).
+
+### PO_S22_11_equal-size-choice-cards Add the creation flow's cards to the equal-size panels issue (#566)
+- Changed: the equal-size panels issue also covers the cards of the creation flow: sex, race, background, traits, tagged skills, and starting perks.
+
+### PO_S22_12_file-wuxing-words-in-the-module File the issue that moves every wuxing word into the module folder (#566)
+- Added: `FE_S22_11_wuxing-words-in-the-module`, so the wuxing screen parts and words live in the frontend module folder and load only when the module is on.
+
+### PO_S22_14_newer-mockup-replaces-older A newer mockup replaces the older one of the same screen (#566)
+- Changed: the design guide says a newer mockup of a screen replaces and deletes the older one; the older bestiary mockup is gone, and FE_S22_08 asks for the bestiary table with the stat block in a modal.
+
+### PO_S25_16_file-roster-prerequisites File what the roster needs: race and background on the actor, and a profile write (#566)
+- Changed: the roster page now waits for two filed issues, race and background on the stored actor and a profile write in the web app's character store.
+
+### PO_S28_10_file-pass-turn-issue File the pass-turn and status issue (#566)
+- Added: an issue for a Pass turn control on the play sheet and a summary of what a turn or a rest changed (S28).
+
+### PO_S28_12_file-spellbook-page-issue File the spellbook page and cast list issue (#566)
+- Added: an issue for a compact spell list with a Cast button on the play sheet, and a spellbook page that shares its components with the spell-crafting page (S28).
+
+### PO_S28_15_file-conditions-panel-issues File the conditions panel issues (#566)
+- Added: two issues, a condition holding its duration from the moment it is applied (backend) and a conditions panel that sets the effect, duration, and count before applying (frontend), in S28.
+
+### PO_S32_01_file-webmcp-story File the WebMCP story (#566)
+- Added: story S32, the web app's commands as WebMCP page tools, with a spec spike, a shared tool-definition builder, a Playwright spec written first, and the adapter.
+
+### QA_S00_13_unit-specs-start-with-clean-storage Every unit spec starts with empty storage (#566)
+- Fixed: frontend unit tests failed on and off in CI, in a different spec each run, because a language or module saved by one spec file leaked into another; storage is now cleared before every test.
+
+### QA_S01_02_alpha-playtest-human-cli Alpha playtest through the human CLI (#566)
+- Changed: the alpha pass is agent-played through the agent CLI; eight builds reach level 30 and replay, with the findings filed against QA_S01_07, GD_S01_03, and GD_S01_04.
+- Fixed: the playtest driver prices a spell from its effects and lets the `casting` command apply a cast's damage.
+
+### QA_S01_05_level-one-opening-fight A level 1 recommended character fights a level 1 mob (#566)
+- Added: `playtest_driver.py --level-one`, which fights nine recommended builds at level 1 against the bandit and the skeleton through the agent CLI, and the saved sessions and results table in `docs/playtests/`.
+- Changed: `build_reference.play` takes an optional `until` level.
+- Added: `docs/playtests/level-one-review.md`, the review of the level 1 results with the owner's decisions, and the issues QA_S01_07 to QA_S01_14 that follow from it.
+
+### QA_S28_16_fix-stale-e2e-specs Fix the e2e specs the stat tiles, the creation rail, and the pool bar left stale (#566)
+- Fixed: thirteen e2e specs that read the old markup (a table row for a number, the creation rail's Race step, the quick sheet's Create character button, the pool bar's value class); a shared `helpers.ts` reads a record entry whether it is a tile or a row.
+
+### BE_S08_19_character-portrait A portrait on the character file (backend) (#523)
+- Added: an optional `portrait` on a character file's sync fields (`common.json#/definitions/character`): a WebP, PNG, or JPEG image of at most 256 KiB in base64. A larger one, another type, or bad base64 is refused with the field named; a changed portrait is a change to the sync rule, and a duplicate keeps it.
+
+### BE_S24_07_table-driven-data-loader A table-driven ruleset loader (#523)
+- Changed: `data.Load` runs one ordered list of the files it reads (`tableFiles` in `backend/internal/data/load.go`); a keyed collection is one row read by the generic `loadTable`, which decodes the file once, checks each row, and builds the table, so a new data file is one row. `loadItems` splits into equipment, ammunition, materials, and monster levels and loot. Loading the core ruleset is no slower (4.71 ms against 4.72 ms).
+
+### BE_S24_16_command-and-cli-names Named constants for command names, operations, MCP methods, and CLI words (#523)
+- Changed: `core`, `mcp`, the agent CLI, and the HTTP server compare no string literals: command names (`core.Command`), dev operations and pools, print kinds, session operations, MCP methods and session tools, the CLI's subcommands, flags, and character and profile words, file kinds, and JSON Schema keywords are named constants (`core/names.go` and each package's own). `backend/tools/literals/allow.txt` loses every line of those packages, so the gate passes again after BE_S25_04's profile command.
+- Changed: the agent CLI picks its subcommand with one `switch` instead of a chain of `if`s.
+
+### BE_S25_03_creation-flow-steps The creation command leads a draft step by step (backend) (#523)
+- Added: `creation rules` returns `flow`, the creation steps in order (name, sex, race, background, creation perks, attributes, tag skills, perks, review), each with its group and the draft fields it sets; `creation check` returns `steps` (each step `todo`, `problems`, or `done`, with its messages) and `next`, the first step not done.
+- Added: the draft's `sex` (`male` or `female` from `creation.sexes`) and `perks`, the starting perks: up to `starting_perks`, each a perk whose prerequisites the draft meets, checked as `progression take_perk` checks a level-up perk. `finish` stores `sex` and the starting perks (rank 1) on the stored actor, which gains an optional `sex`.
+- Changed: a check lists its problems in the flow's order, so `background` comes before `attributes`; a draft needs a sex to be complete; and an attribute under `attribute_min` after race and perks is an `attributes` problem.
+
+### BE_S25_04_current-character-profile The profile: the current character of a single player (backend) (#523)
+- Added: the profile, `common.json#/definitions/profile`: `riftweave characters select <id>`, `current`, and `unselect`, kept per device beside the character list; deleting the profile's character clears it; a `session` start with no actor starts from the profile's character.
+- Added: the MCP tools `profile_get`, `profile_select`, and `profile_clear`; `session_start` may leave out `start` to begin from the profile.
+
+### BE_S27_05_catalog-column-index A measured column index for catalog lists (backend) (#523)
+- Added: `BenchmarkCatalogList` measures every catalog collection listed whole and the filtered lists the bestiary and the tables send; `go-benchmarks.yml` runs it in Go and through the WebAssembly build.
+- Changed: no column index is built: the slowest list takes 0.54 ms in WebAssembly, under the 16 ms a page needs (docs/decisions/BE_S27_05_catalog-column-index.md has the numbers).
+
+### FE_S08_06_bestiary-page A bestiary, and the GM decides what the players know (frontend) (#523)
+- Added: the web app's Bestiary at `/play/bestiary`: the monsters of core and the enabled modules, filtered by creature type, phase, level, and words; the GM's view with every mark, and a player's view that follows "Players see only what they know"; marks for the table or a player, and a Lore check, as `bestiary` steps of the game in play; and a full entry with its row and its sheet.
+- Changed: the Start menu's Bestiary entry is no longer pending in the web app.
+
+### FE_S08_08_encounter-tracker-page An offline encounter tracker: initiative and whose turn it is (frontend) (#523)
+- Added: the web app's encounter tracker (GM tools): saved characters, monsters by key, and anyone at the table, with their derived initiative; the roll-off made at the start and kept in the step; the initiative order, the round and the surprise round, whose turn it is and who is next, and the first turn's partial pool; and, with a game in play, every start and end of turn as an `encounter` step of its session.
+- Changed: the Encounter tracker menu entry is no longer pending in the web app; it stays pending in the terminal app.
+
+### FE_S08_11_compendium-tables-page A compendium of every table to study a build (frontend) (#523)
+- Added: the Compendium page (`/play/compendium`): every catalog collection as a table that sorts and filters by words, a choice, or a range; a row opens with links to the rows it names, and its URL can be shared. Monsters follow the bestiary's setting on what players see. It works offline.
+- Added: `rw-data-table`, a reusable table with sort, a filter row, and rows that open.
+
+### FE_S08_12_back-on-every-screen A Back button on every screen (#523)
+- Added: a screen header on every screen but the home page, with the screen's title and Back to its parent menu from the menu tree, also when the screen was opened by its URL; Esc does the same unless a field or a dialog has focus; character creation asks before leaving with changes no character was created from.
+- Changed: the menus no longer end with a Back card; the screen header's Back replaces it.
+
+### FE_S08_17_pinned-navbar A navbar pinned on top, with a burger menu on mobile (#523)
+- Added: a navbar pinned to the top of the window, laid out as the design mockups from small phones to a desktop: an icon tile and the game's name home, the language (flag and code) and the theme in the bar at every size, the rules version and the game in play from tablet width, the main menu inline from 1024px, and below that a burger that opens the main menu and the GitHub link; Escape, a click outside, and a followed link close it.
+- Added: the dependency `@fortawesome/free-brands-svg-icons` 7.3.1, for the GitHub icon.
+
+### FE_S08_23_navbar-clean-menu-panel A clean navbar: every entry in one menu panel (#523)
+- Changed: the navbar holds no inline links; one menu button opens a panel with the views, the rest of the main menu, Import, and Print.
+
+### FE_S11_04_frontend-screen-strings Localize the play and character screens (#523)
+- Added: German and Spanish for the character sheet, skill resolution, attack, playthrough, import, the character list, and saved games, including the notices and errors they show, which follow a language switch even when already on screen; the game's abbreviations have keys of their own.
+- Changed: every template is now checked for literal words (`PENDING` in `i18n.spec.ts` is empty).
+
+### FE_S11_08_split-locale-files One locale folder per area, so a new page adds its own words without touching shared files (#523)
+- Changed: the frontend's words are one folder per area with a file per language (`frontend/src/locales/<area>/en.json`, or `<page>/locales/` beside a page in a folder); a page registers its own area with `I18n.register`, so a new page touches no shared locale file. The keys did not change.
+
+### FE_S22_02_design-tokens-and-fonts The design guide's tokens and fonts in styles.css (#523)
+- Changed: the web app takes the design guide's look: its dark and light colors, the nine color and five phase hues as tokens, Space Grotesk for headings and JetBrains Mono for text and numbers, 4px radius, keylines with no shadows, and 44px buttons on small screens; every text pair reaches WCAG AA, and two light colors were darkened to get there.
+- Added: the dependencies `@fontsource/space-grotesk` and `@fontsource/jetbrains-mono` 5.3.0, bundled so the fonts work offline, with their licenses in NOTICE.
+
+### FE_S25_05_creation-flow-page Character creation as a step-by-step flow (#523)
+- Added: character creation in the web app is a step-by-step flow with a kept draft, and the old one-page form is the Quick sheet.
+- Changed: the creator follows the Stitch mockups, shows one rail tab per group on a wide screen, and shows an attribute as the sheet has it.
+- Added: shared components `rw-panel`, `rw-stat-tile`, `rw-stat-grid`, and `rw-select-card`, and condition names in the language on the play sheet.
+- Changed: the play sheet counts turns, not seconds.
+- Fixed: a session's derived stats count an attribute's own modifiers, so a character with a creation perk such as Gifted no longer has more hit points than its maximum.
+- Changed: the play sheet shows hp, mp, and ap as coloured pool bars, and no stamina.
+- Fixed: a button beside form fields lines up with the inputs and is as tall as they are.
+- Changed: the creator's side sheet shows no stamina and names its derived stats from the locales.
+
+### FE_S27_02_versioned-storage-upgrades Versioned IndexedDB upgrades, tabs, failures, and persistent storage (frontend) (#523)
+- Added: both browser databases open at a named version with a step-per-version upgrade; a tab closes its connection when another tab upgrades and says to reload, and says to close other tabs when an open is blocked.
+- Added: a write that fails (full storage, a private window, an aborted write) is kept in memory with a message to export now, so the page keeps working.
+- Added: the first saved game or character asks the browser for persistent storage once; Settings shows whether storage is persistent and how much is used.
+
+### FE_S27_04_character-summary-store The roster's summary store and its indexes (frontend) (#523)
+- Added: database `riftweave-characters` version 2: `character_summaries` (id, name, lowercased name, sex, race, background, level, revision, `changed_at`) with indexes on `name_lower`, `race`, `level`, `changed_at`, and `[race, level]`, and the `profile` and `drafts` stores; the upgrade from version 1 builds a summary for every saved character.
+- Added: the character store reads a list through one index with a count (`summaries`), and one full character only when it is opened (`get`).
+- Changed: saving a character writes `characters` and `character_summaries` in one transaction, and deleting one also clears the profile that names it, so a failed write changes neither store.
+
+### FE_S28_02_play-sheet-rest-consume Rest and use items on the character in play (#523)
+- Added: the play sheet (`play/character`): the pools of the character in play against the core's maxima, rest, and using an item, each saved as a session step.
+
+### FE_S28_03_conditions-panel Conditions on the character in play, and their printed cards (#523)
+- Added: a conditions panel on the play sheet: apply by effect, remove, and print a condition's card.
+
+### FE_S28_04_spellbook-cast-and-learn Cast, learn, craft, and research spells (#523)
+- Added: a spellbook on the play sheet: cast a known spell, learn one, research an effect, and check a crafted spell.
+
+### FE_S28_05_attack-sequences-ammunition-actions Attack sequences, ammunition, and the AP budget (#523)
+- Added: the attack screen resolves a whole attack action, recovers ammunition, and prices a list of actions.
+
+### FE_S28_06_stances-overwatch-party-support Stances, overwatch, summon orders, sharing, and the phase cycle (#523)
+- Added: a GM tools screen for `stance`, `overwatch`, `command_summons`, `share`, and, with its module, `wuxing`.
+
+### FE_S28_07_gm-hazards-loot-economy Hazards, loot, and trade for the GM (#523)
+- Added: a GM tools screen for `hazard`, `loot`, and `economy`.
+
+### GD_S25_02_sex-and-starting-perks Sex and the starting perk as creation rules (#523)
+- Added: the `creation` block of `progression/core.json` gains `sexes` (male, female), `sexless_creature_types` (construct, undead, elemental, ooze, plant: read as none, "it"), and `starting_perks` (0), with the modifier target `starting_perks`.
+- Changed: a human's *Ambition* adds a starting perk (a normal perk whose prerequisites the character meets) instead of a creation perk, so a human takes up to 2 creation perks like anyone else.
+- Removed: the `creation_perks` modifier target, which no core row names any more (breaking).
+
+### PO_S08_22_file-navbar-redesign-issue File the navbar redesign issue (#523)
+- Added: the owner's new navbar mockups in the design guide, and `FE_S08_23_navbar-clean-menu-panel`, which replaces the dropped `FE_S08_18_navbar-primary-links`.
+
+### PO_S24_11_file-string-constant-issues File the string constant gate and its conversion issues (#523)
+- Added: issues for a gate on string literals used as meanings in Go, and four issues that replace today's 269 such literals with named types and constants.
+
+### PO_S28_01_file-frontend-parity-issues File the frontend parity issues (#523)
+- Added: story S28, six frontend issues for the backend commands that have no web screen.
+
+### PO_S28_08_close-landed-parity-issues Close the landed parity issues (#523)
+- Changed: the S28 issues that landed through #538 are in `docs/issues/done/`.
+
+### PO_S29_01_file-dndbeyond-parity-issues File the D&D Beyond gaps and the campaign manager as stories (#523)
+- Added: stories S29 (campaigns and homebrew as modules, saved encounters), S30 (game log and maps), S31 (accounts and sync), and an inventory issue in S25.
+
+### QA_S23_04_port-tui-flow-tests Keep the terminal app's flow tests as core vectors and web end-to-end tests (#523)
+- Added: `TestDevStepsChainThroughTheAgentCLI` (four dev steps on one session through the agent CLI) and the end-to-end test "roll for me rolls a d100 for the check, sent as its input"; every other test of the terminal app has a named replacement in a vector, a core or CLI test, or a web end-to-end test (docs/decisions/QA_S23_04_port-tui-flow-tests.md).
+- Changed: `TestCharmStaysOutOfTheCore` and `TestTelemetryStaysOutOfTheCore` move to `core_imports_test.go`, so removing the terminal app's tests keeps them.
+
+### QA_S24_12_string-literal-gate A gate on string literals used as meanings in Go (#523)
+- Added: `backend/tools/literals`, run by `go test ./...`: a non-test Go function may not compare, switch on, or look up a string literal unless `allow.txt` lists it, and that list (83 functions on 2026-11-30) only shrinks.
+
+### BE_S08_05_bestiary-knowledge-cli A bestiary, and the GM decides what the players know (backend) (#501)
+- Added: the `bestiary` command: `reveal` sets the table's or a player's mark of a monster (`unknown`, `seen`, `known`) or rolls a Lore check that marks it known; `view` shows monsters as the GM or a player sees them, following `settings.bestiary.players_see_only_known`.
+- Added: a session keeps the marks in `bestiary.knowledge`; a `bestiary` step is filled from them, a reveal writes them back, and a replay rebuilds them.
+- Added: the human CLI's Bestiary: lists and filters the monsters (`type:`, `level:`, `phase:`), marks them for the table, and shows the players' view.
+- Fixed: the missing `menu.compendium` locale key in en, de, and es.
+
+### BE_S08_07_encounter-tracker-cli An offline encounter tracker: initiative and whose turn it is (backend) (#501)
+- Added: the `encounter` command (`start`, `turn_end`): the initiative order with the tie rule's roll-off as input, the surprise round, whose turn it is with its `start` for `actions`, and the round.
+- Added: a session keeps its `encounter`, filled into `turn_end` steps and rebuilt on replay.
+
+### BE_S12_02_server-observability The server is observable: OpenTelemetry traces, metrics, and logs, and health endpoints (#501)
+- Added: `riftweave-server` traces each request (continuing an incoming `traceparent`) with a child span per command, measures `riftweave.command.duration` and the Go runtime, and logs JSON lines with the trace id, bridged to OpenTelemetry logs; off unless `OTEL_EXPORTER_OTLP_ENDPOINT` or `--telemetry <file>`.
+- Added: `GET /healthz`, `/readyz`, and `/version`, in the OpenAPI document.
+- Changed: `golang.org/x/text` v0.14.0 to v0.42.0, raised by the OpenTelemetry modules.
+
+### BE_S23_03_tui-flow-audit Move every rule step that lives only in the terminal app into the core (#501)
+- Added: `stored_actor`'s `new`: a whole new stored actor from attributes (and an optional level and tags), with xp 0, nothing held, and every pool full at the derived maximum.
+- Changed: the web app's new character and the terminal app's dev panel get their new actor from the core instead of building it by hand; the audit of the terminal app found no other rule step.
+
+### DE_S02_05_spell-mana-computed Third normal form: a spell's mana is computed, and every reader shows the number (#501)
+- Removed (breaking): `cost.mana` on spells. No spell row or override stores its mana; a row or a draft that writes it is refused by `validate.py` and the spell author.
+- Changed: the cast, the balance report, the compendium's spell table, and the spell card compute a spell's mana with the spellcraft cost formula, a summon block priced as its summon effect.
+
+### FE_S09_02_spell-editor-page A spell editor page over the author command (frontend) (#501)
+- Added: the spell editor at `/play/spell_creation`: load a spell, pick effects from its color's pool, edit the row and its effects, see the cost, problems, and warnings as you type, and download the core export.
+- Changed: the web menu reads `issue_apps` as the CLI does, so an entry pending only in the CLI is a link in the browser.
+- Fixed: the missing `menu.compendium` locale key in en, de, and es.
+
+### FE_S09_04_print-character-page Print the current character from both apps (frontend) (#501)
+- Added: Print and Print fresh on the character sheet and on each row of the character list: the `print` command's sheet, as the session holds it or at full resources, opened in a new tab with the browser's print dialog.
+- Fixed: the missing `menu.compendium` locale key in en, de, and es.
+
+### GD_S17_02_ammunition-items-and-reloading Ammunition items, the reload action, and recovering spent ammunition (#501)
+- Added: the `ammoKind` vocabulary and `weapon.ammo` on every weapon base with the `ammunition` property; five ammunition bundles in `equipment/ammunition.json` (`core:ammunition/<key>`).
+- Added: `combat`'s optional `ammunition` input: a shot spends a round, and a weapon with none left, or a `loading` weapon not loaded, cannot attack.
+- Added: the `reload` action at 2 AP, and the `ammunition` command's `recover`: half the arrows and bolts back, rounded down, no bullets, scatter, or stones, every thrown weapon.
+- Changed: Fast Reload emits `add reload -1` on the `reload` action. Removed: the pending `reload_cost` modifier target (breaking).
+
+### GD_S17_03_thrown-grenades Grenades: thrown flasks with a fixed area damage (#501)
+- Added: the `grenade` item type and five grenades in `equipment/consumables.json`: the Fire, Frost, Thunder, and Acid Flasks and the Smoke Pot, with a consumable's `damage`, `radius`, and throwing ranges for a thrown item.
+- Added: `combat`'s `grenade` and `burst_distance`: an area attack with the grenade's own dice and type, the `outside` outcome past its radius, and its riders in `effects` on a hit.
+- Added: the `grenade` effect channel, gated by `validate.py`, on `burn`, `slow`, `stagger`, and `sunder_armor`, and the new `smoke_screen` effect. Changed: `sunder_armor` is no longer reserved.
+
+### GD_S17_04_elemental-bolts-and-bullets Elemental bolts and bullets: a grenade's burst at the weapon's damage (#501)
+- Added: Fire, Frost, Thunder, and Acid Bolts and Bullets, ammunition rows with a `burst_radius`.
+- Added: `combat`'s `round` and `burst`: a round's damage type and riders apply to the shot, and each creature in the burst takes an area roll at the shot's damage roll and crit.
+- Added: `validate.py` checks that only bolts and bullets burst and that their riders have the grenade channel.
+
+### GD_S17_05_ranged-full-attack The full attack and the extra-strike perks with ranged weapons (#501)
+- Added: the ranged hand kinds `bow`, `hand_gun`, `long_gun`, and `light_thrown`, and six ranged rows in `attack_sequences/core.json`, from a bow to the mixed hand of a melee weapon and a hand crossbow.
+- Added: `attack_sequence`'s `ammunition` per hand and a foe's `in_reach`: a ranged strike spends a round and may go to a foe in range, a loading hand reloads inside a full attack's budget (1 AP more with the other hand full), and the result's `ammunition`, `reloads`, and `stopped`.
+- Changed: Follow-Up, Press On, Carry Through, and Reaping Arc work with ranged strikes; a ranged main hand makes no opportunity attack (`reason: ranged`); a melee strike may not aim at a foe out of reach.
+
+### GD_S17_06_ranged-maneuvers Ranged maneuvers: the split nock, the held breath, pinning fire, and the trigger watch (#501)
+- Added: the Split Nock, Held Breath, Pinning Shot, Pinning Fire, and Trigger Watch maneuvers, the Two on the String, Still Hunter, Heads Down (two tiers), and Watchful Aim perks, and the `pinned` effect.
+- Added: the `overwatch` command for Pinning Fire and Trigger Watch, `attack_sequence`'s `maneuver`, and `combat`'s `moved`, `attacker.range_normal`, and `attacker.maneuvers`.
+- Changed: a maneuver is refused when the given perks (or a monster's maneuvers) do not unlock it, or when it belongs to another command.
+
+### GD_S19_06_combat-start-ap A fight starts on a partial pool (#501)
+- Added: `pool.combat_start` in `actions/core.json` and the `actions` command's `start`: a fight's first turn has `pool - 1` AP (at least 2), an ambusher's surprise round the full pool, and either refuses carried AP.
+
+### GD_S19_07_ap-perks-traits-haste-slow Perks, creation traits, and conditions that change the AP pool (#501)
+- Added: the Battle Tempo perk (level 12, +1 AP), the Heavy Handed (more melee damage, −1 AP) and Glass Frame (+1 AP, less HP) creation perks, and the hasted condition (+2 AP) with the haste effect.
+- Changed: modifiers on `ap` change the `actions` command's `pool` as they do the derived `ap`, and both are kept between `pool.floor` (1) and `pool.cap` (10).
+
+### GD_S20_05_character-template-model Character templates: a reusable change that adds attributes, skills, pools, and perks (#501)
+- Added: the `character_templates` collection and schema (slot, attributes, skills, innate modifiers, granted perks, creature type), with the Revenant and Ghoul as examples, and its `validate.py` gate.
+- Added: `derived`'s `templates` input, one template per slot, and a stored actor's `templates` with how each came (`granted` or `outside_rules`).
+
+### PO_S00_10_close-stuck-po-issues Close the four PO issues that merged as todo (#501)
+- Fixed: `PO_S20_10`, `PO_S21_01`, `PO_S23_01`, and `PO_S24_01` move to `docs/issues/done/`; they merged with `Status: todo`, so the close workflow left them open and the roadmap listed them as ready.
+- Added: `test_issue_files.py`, which fails an issue in both folders or a done issue without its merge, and an AGENTS.md line that a filing PR sets its own issue to `review`.
+
+### PO_S00_11_json-schema-theory A theory page on JSON Schema: how it works, why, and for what (#501)
+- Added: `docs/theory/json-schema.md`, on JSON Schema (from the draft-07 specification, the `jsonschema` and `referencing` documentation, and json-schema.org): what it is, why the ruleset uses it, how validation and `$ref` work, how `validate.py` wires them, the draft-07 behaviours that surprise, what a schema cannot check, and rules for writing schemas here.
+
+### PO_S23_01_file-tui-retirement-issues File the issues that retire the terminal app (#501)
+- Added: story S23 Retire the terminal app, with issues to rewrite the open terminal-screen issues as a command and an MCP tool, move any rule step out of the terminal app into the core, keep its flow tests as vectors and web end-to-end tests, and then remove it and its Charm modules.
+
+### PO_S23_02_cli-issues-to-command-and-mcp Rewrite the open terminal-screen issues as a command and an MCP tool (#501)
+- Changed: every open issue that built a terminal screen now builds its core command and its MCP tool, with the web page as the way people use it; AGENTS.md and the backend spec say a feature is a command, an MCP tool, and a web page.
+- Removed: the shared-locale issues `BE_S11_02` and `FE_S11_03` are dropped, since the terminal app was their only second reader.
+- Added: `test_no_terminal_screens.py`, which fails an open issue outside S23 that asks for a terminal screen.
+
+### PO_S24_01_file-go-refactor-issues File the Go refactor issues (#501)
+- Added: story S24 Go refactor, with issues for benchmarks and a complexity gate, a modifier helper, the attack sequence as a state machine, the combat strike as a pipeline, dispatch tables, a table-driven data loader, the casting and creation checks as rule lists, one copy of the binaries' shared helpers, and a module registry that discovers, orders, and loads every module.
+
+### PO_S25_01_file-character-roster-issues File the character roster, profile, and creation flow issues (#501)
+- Added: story S25, with issues for sex and the starting perk as creation rules, the creation command leading a draft step by step, the profile (the current character), the step-by-step creation page, the character roster page, and playing as the current character.
+- Changed: FE_S07_09 (one creation page laid out like a CV) is dropped for the step-by-step flow, FE_S25_05.
+
+### PO_S26_01_api-guide Write the resource API guide (#501)
+- Added: `docs/backend/api-guide.yml`, a proposal of the API by resource (rules, characters, creation drafts, the profile, saved games, the encounter, the bestiary, settings, files, authoring), with the command behind each endpoint and whether it exists, and story S26.
+
+### PO_S27_01_indexeddb-theory-and-storage-issues A theory page on IndexedDB, and the storage issues (#501)
+- Added: `docs/theory/indexeddb.md`, on IndexedDB (from the W3C specification, MDN, web.dev, and the Chrome team) and data-oriented design, with the stores the web app should have and why; and story S27, for versioned upgrades, an append-only save log, the roster's summary store, and a measured catalog column index.
+
+### QA_S24_02_go-benchmarks-and-complexity-gate Benchmarks and a complexity gate before the Go refactor (#501)
+- Added: the Go complexity gate (`backend/tools/complexity`): a function over a complexity of 40 or a nesting depth of 4 fails `go test`, except the 10 in its allow list, which may only shrink.
+- Added: benchmarks of the hot commands and of opening the ruleset, `tools/benchdiff`, and the on-request `Go benchmarks` workflow that compares a branch with a base.
+
+### BE_S08_10_compendium-catalog-cli A compendium of every table to study a build: the catalog command and the CLI screen (backend) (#443)
+- Added: the `catalog` command lists fifteen collections (weapons to effects), each row resolved through its base and overrides, from core and every loaded module, with generic filters and a sort, and gets one row by its ref.
+- Added: a Compendium entry under Start in the human CLI: a table per collection, a text filter, and one row opened in full; the web app's page is FE_S08_11.
+
+### BE_S09_01_spell-author-wasm A spell editor page over the author command (backend) (#443)
+- Added: `author` operation `effects` lists the effects a spell of a color may use: on that color or on none, with the spell channel, each as written in effects/core.json.
+- Fixed: the browser core embeds `ruleset/schemas` and opens with them, so `author` checks a draft in the page instead of refusing.
+
+### BE_S09_03_print-character-cli Print the current character from both apps (backend) (#443)
+- Added: `print` sheet takes `state`: `current` (the default) prints the HP, mana, and stamina left, the conditions, the held modifiers, and the gear; `fresh` prints full resources with no condition or held modifier.
+- Added: the human CLI prints a saved character from the character list with `w`, to an HTML file, `--fresh` for a fresh sheet; the browser half is FE_S09_04.
+
+### FE_S11_01_frontend-i18next Localize the frontend with i18next (#443)
+- Added: the frontend speaks English, German, and Spanish through i18next 26.7.2, with the locale files in `frontend/src/locales/` bundled into the app; a language select in the header switches every localized string without a reload, sets `<html lang>`, and is saved.
+- Added: the app shell, the menus and Back, the theme toggle, the page titles, and the Settings, Modules, and Network screens use locale keys; the play and character screens follow in FE_S11_04_frontend-screen-strings.
+- Added: `i18n.spec.ts` fails on a key missing from a language, a menu entry without a key, or a literal string in a template.
+- Changed: the i18n code keeps one pointer line per file; its explanations and references are in sibling `.md` files (`i18n.md`, `translate-pipe.md`, `ui/language-select.md`; a spec keeps its comments), the convention in frontend.md#conventions; the rest of `frontend/` is FE_S00_08.
+- Added: the language select shows each language with its flag (flag-icons) in a menu of its own, and the theme toggle shows a sun, a moon, or a half circle (Font Awesome).
+
+### FE_S22_01_design-guide-and-issues A design guide from the mockups, and its issues (#443)
+- Added: the owner's frontend mockups in `docs/design/mockups/`, a design guide from them in `docs/design/README.md` (tokens, fonts, components, layouts, print, and how a Tailwind class becomes plain CSS), and story S22 Visual design system with issues for the tokens and fonts, the color and phase badges, the roll target and meters, the side navigation and tab bar, and the sheet, spell editor, bestiary, and print layouts.
+
+### GD_S19_04_ready-and-opportunity-attacks Opportunity attacks as reactions in the pipeline (#443)
+- Added: `attack_sequence` runs `opportunity`, one melee attack of the loadout when a foe leaves reach without disengaging, a reaction at no AP; Disengage or no reaction left means no attack and nothing spent, and the result gives `fired` and `reason`.
+- Added: reactions: everyone has `reactions_per_round` (1) between two turns, counted by the caller as `reactions_used` (`no_reaction_left` when spent); the perk Watchful Blade (level 6, AGI 7) grants `reactions_from_agi`, making it the AGI modifier, at least 1. In real time an engine fires opportunity attacks automatically or leaves them out.
+- Changed: Phalanx adds a reaction a round (`add reactions_per_round 1`) instead of lowering an opportunity attack's AP; docs/modules/combat.md section 2 makes an opportunity attack a melee reaction, not 3 AP from the carried pool. Overwatch, the ranged attacker's held AP, is GD_S17_06's Trigger Watch.
+- Removed: the `opportunity_attack_cost` modifier target, since an opportunity attack costs no AP (breaking).
+
+### GD_S20_02_custom-monster-rules A custom monster computes like a character, without a player's limits (#443)
+- Added: docs/core/actor-sheet.md#a-custom-monster says what a GM's own monster skips (point-buy, the attribute maximum, perk prerequisites and ranks, the skill pool) and what it keeps; `monster_sheet` vectors cover a monster past each player limit.
+- Changed: `monster_sheet` refuses a level over `max_level` and a written skill over `skill_cap`, in Python and Go.
+- Fixed: the Python reference refuses an unknown perk with Go's sentence instead of raising.
+- Added: `custom_monster_problems` in `monster_reference.py` reports every problem of a written monster row at once.
+
+### BE_S07_08_character-creation-command Character creation as one command that checks a draft step by step (backend) (#433)
+- Added: the `creation` command: `rules`, `check` (each step's problems, the points left, the attributes, skills, and derived stats), and `finish` (a stored actor); the `creation_draft` shape in `common.json`.
+- Added: races and backgrounds in the Go core, for creation.
+- Changed: the human CLI's Character creation is a screen over `check` and `finish` (name, race, background, points, creation perks, tag skills), not eight numbers through `derived`.
+
+### FE_S07_04_character-list-page A character list, and characters travel between players and the GM as files (frontend) (#433)
+- Added: the Characters page: the characters saved in this browser, with export, import by the sync rule, duplicate, and delete; a lower revision is refused and a diverged one asks which side to keep.
+- Changed: Characters is no longer pending on the web app's home page.
+
+### GD_S19_02_movement-distance-per-ap How far one move goes: squares per AP from the race's speed (#433)
+- Added: `speed_divisor` on an action row; `move` has 2, so one move covers `floor(speed / 2)` squares (2 or 3 at today's speeds).
+- Added: the `actions` command takes `speed` and returns `squares`; modifiers on `move` change its AP, not its squares.
+- Changed: a race's `speed` is no longer a distance per round; [actions.md](docs/core/actions.md#how-far-a-move-goes) has the rule.
+
+### GD_S19_03_swap-draw-costs Drawing, sheathing, and swapping a loadout cost AP (#433)
+- Added: the `draw` (1 AP), `sheathe` (1), `drop` (0), and `swap` (1) actions, marked `changes_loadout`.
+- Added: the Drilled Hands perk: a swap costs 1 AP less.
+- Added: a `stance` loadout event takes `by`, the action that paid for it, and the step costs that action's AP.
+
+### GD_S19_05_ap-bank-cap-and-guard Carry a little AP, and turn the rest into guard (#433)
+- Changed: `pool.carry` is the integer 2, the most held AP that carries into the next turn, not the string `min(unspent, cap)` (breaking).
+- Added: `pool.guard_per_ap` 5: each held AP gives +5 evasion until the next turn.
+- Added: the `actions` command takes `carried` and `held_spent` and returns `available`, `held`, `guard`, `carry`, and `next_pool`.
+
+### GD_S19_08_spell-ap-by-level A minor spell costs less AP than a major one (#433)
+- Changed: a cast costs AP by the spell's level, 2 for levels 1 to 5, 3 for 6 to 20, and 4 for 21 and up, never below 1 (`cast_ap` in `casting/core.json`).
+- Added: the `casting` command returns `ap` and `stamina`.
+
+### GD_S19_09_initiative-ties One rule for initiative ties (#433)
+- Changed: an initiative tie breaks by AGI, then LCK, then a d100 roll-off made when the encounter starts; the rule lives only in `docs/core/derived.md#initiative-ties`.
+- Added: `test_initiative_ties.py` fails a rule doc that states its own tie rule.
+
+### OPS_S00_07_dispatch-and-string-constants Dispatch by switch or table, and named constants for meaningful strings (#433)
+- Added: AGENTS.md rules for dispatch (switch in Go and TypeScript, a dict in Python, state machines as integer states and tables) and for named string constants.
+- Added: `docs/theory/dispatch.md`, the compilers' own sources for those rules.
+
+### PO_S21_01_file-srd-book-issues File the generated SRD book issues (#433)
+- Added: story S21 Generated SRD, with issues for the book's outline and player prose, the entry layouts shared with printing, the generator from the outline and the data, the typesetting into a PDF, building it in CI and attaching it to each release, and a check that every entry is in it once without builder's notes.
+
+### BE_S07_03_character-list-cli A character list, and characters travel between players and the GM as files (backend) (#415)
+- Added: a character file's sync fields, `character` in the file envelope (`id`, `name`, `revision`, `changed_by`, `changed_at`); a character file without them imports as a new character.
+- Added: `riftweave characters list|show|export|import|duplicate|delete`, the CLI's character list in the settings directory's `characters/`, with the sync rule on import: a higher revision replaces, a lower one is refused, and a diverged one shows both sides until one is kept (`--keep`).
+- Added: a session's `party` (each member's sync fields and actor as loaded, and its actor now), carried by `start`, `step`, and `replay`; `riftweave characters party add` and `party export`, one file per player, a revision higher when the session changed it.
+- Added: the Characters screen in `riftweave play`: list, open, export, import with the sync rule, duplicate, delete, add to the open session's party, and export the party.
+- Changed: `menu.json` entries may name `issue_apps`; Characters is live in the CLI and pending on `FE_S07_04_character-list-page` in the browser.
+
+### DE_S02_01_one-property-casing One property casing (#415)
+- Changed: every schema property and data key is `snake_case`; 35 camelCase properties are renamed (`drBase` to `dr_base`, `parentRace` to `parent_race`, `valueFactor` to `value_factor`, ...) in schemas, data, modules, the reference code and the Go `json` tags **(breaking)**.
+- Added: `validate.py` `check_property_casing` fails a camelCase schema property or data key (`CONTRIBUTING.md#naming`).
+
+### DE_S02_02_second-normal-form Second normal form: a reference is the key alone (#415)
+- Added: integrity gate 8: `validate.py` fails a field beside a `core:` reference that repeats the same field of the row it names (`docs/core/integrity.md#8-a-reference-is-the-key-alone`).
+- Removed: `label` in race `traits` (now `{ id }`), and a crafted item's `phase` and `engraving_jewel.phase`; the phase is the gem's, else the material's **(breaking)**.
+- Changed: a monster attack's `label` is optional and defaults to its weapon's label, and its `phase` defaults to a carried weapon's; 19 copied attack labels and 2 copied phases are removed, and the `print` monster stat block reads the weapon row's label **(breaking)**.
+
+### DE_S02_03_monster-hp-computed Third normal form: monster hit points are computed (#415)
+- Removed: `hitPoints` on monster rows, overrides and creature-type bases, `growth.hitPointsPerLevel`, and the minion template's `hit_points_multiplier`; `validate.py` fails any of them (`check_monster_hit_points`) **(breaking)**.
+- Added: `monster_hp_multiplier` in `progression/core.json` (standard 0.4, boss 0.8, minion 0.2) and a template's `role`; the minion template sets `role: minion`.
+- Changed: a monster's HP is the player formula before perks times its role's multiplier, rounded down and at least 1, then its perks' hp modifiers; the `monster_sheet` and `print` inputs take `role` instead of `hitPoints` **(breaking)**.
+- Changed: END on 15 monster rows so their HP stays within 20% of the old authored value and inside the hits-to-kill band; the wolf example rows keep their attributes and move about 60% down (`docs/decisions/DE_S02_03_monster-hp-computed.md`).
+
+### DE_S02_04_descriptions-without-numbers Third normal form: a description does not restate its numbers (#415)
+- Added: integrity gate 9: `validate.py` fails a feature description that says a number its row does not hold (`docs/core/integrity.md#9-a-description-says-only-its-rows-numbers`).
+- Changed: 16 feature descriptions name the table a number lives in instead of restating it; Sunless Sight now says its darkvision reaches 12 units farther, as its modifier adds.
+
+### FE_S00_05_regenerate-openapi-types Regenerate the frontend's API types from the current contract (#415)
+- Changed: `frontend/src/api/openapi.d.ts` is regenerated from the current contract with `npm run generate`; it gains the `attack_sequence`, `command_summons`, and `stance` commands and the enums and fields added since 2026-11-16.
+- Added: the frontend workflow regenerates the API types against the server it starts and fails when `openapi.d.ts` differs, keeping the regenerated file as an artifact (`openapi-types`).
+
+### GD_S07_07_creation-rules-as-data The character creation numbers as data (#415)
+- Added: a `creation` block in `progression/core.json` (`attribute_start` 4, `attribute_min` 1, `attribute_points` 10, `attribute_max` 10, `creation_perks_max` 2) with its schema; docs/modules/character-creation.md quotes it and docs/core/progression.md#character-creation is the rule.
+- Added: the `progression` command's `point_buy` operation, in Python and Go, checks a point-buy against the block and returns `spent` and `left`; an attribute may be lowered to 1, each point under 4 freeing one to spend elsewhere; vectors reject 11 points, an attribute of 11 before race, an attribute of 0, and a missing one.
+- Changed: the suggested-build checker reads the point-buy and the creation-perk cap from the data instead of constants.
+
+### OPS_S00_04_refresh-stale-story-docs Refresh the story and issue docs after S05 and S06 landed (#415)
+- Changed: the story focus, the reserved old-id rows, the roadmap content counts, and the combat commentary now match the work that landed with S05 and S06; four issue files that the close workflow missed move to `done/`; each story file links its GitHub story and task issues.
+
+### OPS_S00_06_faster-python-checks Faster Python checks (#415)
+- Changed: `validate.py` reuses one schema validator per schema and resolves `$ref`s through a `referencing` registry instead of the deprecated `RefResolver`, with the same error lines.
+- Changed: the unit tests run one process per file in parallel (`ruleset/scripts/run_tests.py`, used by CI); `test_contract` reuses one validator per command, the loot reference caches item values, and the format test formats each file once and leaves out npm's lockfile.
+
+### PO_S20_01_file-custom-monster-and-template-issues File the custom monster and character template issues (#415)
+- Added: story S20 Custom monsters and character templates, with issues for the rule that a custom monster computes like a character without a player's limits, its editor in the CLI, TUI, and app, a character template model (attributes, skills, HP, MP, SP, AP, and perks added; one per slot; removable), lich and vampire templates, werebeast templates, and templates on a saved character and its sheet.
+
+### PO_S20_10_template-grant-answer Record who may take a character template (#415)
+- Changed: character templates are granted by the GM through a story or game event, not picked by a player; the app's outside-the-rules checkbox lets someone build a supposed character with one anyway, recorded as such on the sheet.
+
+### GD_S05_01_loadout-attacks-melee-ladders Attacks by loadout, the jab, the full attack, and the melee perk ladders (#391)
+- Added: the `attack_sequences` collection (schema and data): per loadout, the attack's AP and its strikes in order, and the off-hand jab; the loadout vocabulary (`mainHand`, `offHand`, `loadout`) in `schema.json`.
+- Added: the `attack_sequence` command and kernel function (Python and Go): the attack, the jab, the full attack, and the circle cut, each strike its own `combat` run with its hand's weapon properties and effects and the action's `situations` and `summoning`, with carries, free strikes, and Scissor Cut; `attack_sequence.json` vectors.
+- Added: the `jab`, `full_attack`, and `circle_cut` actions; the `full_attack_strikes`, `full_attack_off_strikes`, `mainhand_penalty`, `offhand_penalty`, and `two_weapon_evasion_band` modifier targets and the `carry_through`, `reaping_arc`, `scissor_cut`, and `can_circle_cut` flags.
+- Added: the perks Reaping Arc, Circle Cut, Follow-Up, Press On, Off-Hand Drill, Crossed Guard, Twin Rhythm, and Scissor Cut.
+- Changed: `combat` takes an optional `loadout` (a maneuver's AP is the loadout's attack AP plus its own) and `defender.loadout` (Crossed Guard widens the band).
+- Changed (breaking): `power_attack` is `full_weight` (open to Blades, Blunt, or Piercing 40), `cleave` is `carry_through` (needs Full Weight), the `cleave_on_kill` target is `carry_through`, and the reserved effect `cleave` is `spillover`.
+
+### GD_S05_02_fighting-stances Fighting stances: toggles a perk unlocks (#391)
+- Added: the `stances` collection (schema and data) with Fencer's Measure, Espada y Daga, Buckler Play, Phalanx, Long Guard, Bare Knuckle, Forward Guard, and Low Guard; a perk of the same key unlocks each (`core:stance/<key>` in `unlocks`).
+- Added: the `stance` command and kernel function (Python and Go): take, change (free at the start of the turn, 1 AP mid-turn), end, and a loadout change that ends a stance it no longer fits; `stance.json` vectors.
+- Added: the `evasion_band`, `attack_after_parry`, `opportunity_attack_cost` (pending) modifier targets and the `parry`, `block_with_weapon`, `off_hand_parries`, `carry_on_crit`, `full_weight_doubled` (pending), and `shield_cover_to_ally` (pending) flags; optional `main_skill` and `off_skill` on the loadout.
+- Changed: `combat` takes `defender.weapon_skill` and returns `parry_rate` and `parried`; `attack_sequence` reads `attack_roll`, `attack_single_opponent`, `attack_after_parry` (with the new `after_parry` input), and `unarmed_damage` from the attacker's modifiers.
+- Changed (breaking): the perk `duelist` is `fencers_measure` (it unlocks the stance instead of emitting a modifier), and the build `duelist` is `fencer`.
+
+### GD_S05_03_defense-perk-ladders Defense perk ladders: shields, shield bash, evasion, no armor, and armor on casting (#391)
+- Added: `rank_levels` (a level gate per tier) and `rank_values` (a value per tier) on features; `take_perk` gates each tier, and `validate.py` checks the gates and every build's tiers.
+- Added: the tiered Shield Training, Shield Wall, Spell Ward, Guardian (pending), Boss Strike, Armored Evasion, Unarmored Grace, and Mailed Casting, and the Flowing Step perk (pending); the `block_band`, `spell_ward`, `boss_strike`, `unarmored_evasion_band`, `guardian`, and `flowing_step` targets.
+- Added: the shield bash (`shield_bash` in `attack_sequences/core.json`; `attacker.shield_dr` (and `off_skill`, the Shields skill, both required for a bash) and `after_block` inputs; `bash` and `stagger_ap` on a strike), the `shield_penalty` casting table and `caster.shield`, and `defender.armor` on `combat`.
+- Changed (breaking): Spell Ward wards a magic hit in the block band (`warded`, `ward_percent`; `spell_ward_percent` and `spell_ward_table` in `pipeline.json`) instead of blocking it in a half band; `magic_block_rate` and `block_magic` are removed. Casting armor penalties are 0 / -5 / -15 / -30.
+- Removed (breaking): the `acrobat` perk and `dodge_stamina`, `block_reduction`; `battle_mage` is `mailed_casting`. Bulwark needs Shield Training tier 2 instead of Spell Ward.
+
+### GD_S05_04_trip-and-disarm Trip and disarm: maneuvers a perk unlocks, and rider perks that put one on every attack (#391)
+- Added: the `trip` and `disarm` maneuvers and their ranged twins `tripping_shot` and `disarming_shot` (`save_bonus` and `events` on the maneuver schema; `knockdown` gains the `maneuver` channel), unlocked by Low Sweep, Bind and Wrench, Low Aim, and Knuckle Shot.
+- Added: the maneuver attempt: a hit makes a save the defender rolls against the weapon's attribute x `maneuver_save_multiplier` (10) + `save_bonus`; `combat` returns `save`.
+- Added: the rider perks Hooking Blows, Wrenching Blows, Hamstring Shots, and Stripping Shots (`rider` on features); `combat` takes `attacker.perks` and returns `rider`, `effects`, `events`, and `save` on a plain hit the rider fits; `attack_sequence` passes `attacker.perks` to every strike, which reports the same fields.
+- Added: `excludes` on features: the trip and disarm lines of a range, and the summon natures, exclude each other (`take_perk` unmet `not_excluded`); the summon power is the highest rung held. The perk respec rule, with no limit, in docs/core/progression.md.
+- Added: monsters hold the same perks; `monster_sheet` returns `maneuvers` and `riders` and fails an excluded pair; `validate.py` checks exclusions both ways and on monsters. The wolf trips.
+
+### PO_S08_13_file-action-menu-issues File the action menu issues (#391)
+- Added: issues for an action menu in combat, listing which actions a character has unlocked and what each costs in AP, stamina, and mana: the `action_menu` rules and vectors (GD), the command and the CLI screen (BE), and the panel in the app (FE).
+
+### PO_S19_01_file-turn-economy-issues File the turn-based action economy issues (#391)
+- Added: story S19 Turn-based action economy, with issues for movement distance per AP, swap and draw costs, a readied attack and opportunity attacks, a carry cap with guard, a partial pool at the start of a fight, AP perks, traits, and conditions, spell AP by level, one initiative tie rule, and side initiative for the table module.
+- Changed: the battle grid needs the movement rule, and the encounter tracker needs the tie rule.
+
+### GD_S06_01_bound-weapon-materials Bound weapons have a material, perks, and enchants (#248)
+- Added: the `magic` damage type, reduced by armor DR and by `resist` `magic`; a bound weapon spell's cast returns the conjured weapon (`bound_weapon`), iron by default (`casting/core.json`), with no phase and `magic` damage until a coating or an elemental enchantment sets the type and phase.
+- Added: the bound weapon perk ladder (Tempered, Piercing, Lingering, Hallowed, and Glassfire Conjuring, and Unbinding Edge), with `bound_weapon_effects` on features and the effects `bane`, `banish_summoned`, and `lingering_damage`; the combat pipeline reads `attacker.weapon_effects` and `defender.creature_type`.
+- Changed: `armor_pierce` is no longer reserved; the Lich Acolyte gains a Bound Blade attack and resists `magic`.
+
+### GD_S06_02_bonded-summoner-perks Bonded summoner perks: an active summon empowers its caster (#249)
+- Added: the `while_summoning` modifier duration, held only while the caster has an active summon: the shared live step drops it unless the command knows the summons (`casting` does), so `derived`, `combat`, `actions` and `share` never count it.
+- Added: the bonded summoner perks Kindred Focus (+10 to every magic skill), Shared Wellspring (spells cost 20% less), and Elemental Kinship (+4 to a damage packet of an active summon's element, `bonded_element_damage`), and `caster.summon_templates` on the `casting` command.
+
+### GD_S06_03_commander-summoner-perks Commander summoner perks: the caster spends turns to drive their summons (#251)
+- Added: the `command_summons` command (docs/core/commanding.md): an order (the new `command` action, 2 AP) gives the summons it reaches AP for their next turn, and a held command spell gives every summon a bonus to attack while held.
+- Added: the commander perks Field Command, Sharp Orders, Voice of the Host, and Iron Drill (a `command` object on features), the held command spell Steady the Host, and the `command_summons` effect.
+
+### GD_S06_04_hybrid-summoner-perks Hybrid summoner perks: a spellblade or arcane archer fights beside their summons (#252)
+- Added: the hybrid summoner perks, a melee path (Bonded Vanguard, Vanguard Ascendant: STR and END) and a ranged path (Bonded Marksman, Marksman Ascendant: AGI and PER), Kindred Mind (INT and WIL), and Pincer Strike (+10 to attack beside a summon), all while a summon is out.
+- Added: the `beside_summon` situation and the `adds` field on situations; `summoning` on the `modifiers` and `combat` commands.
+
+### APP-30 A file made in one app opens in the other (#245)
+- Added: one file envelope for characters, sessions, and spells (`backend/contract/file.json`, `docs/backend/files.md`), with `riftweave export` and `riftweave import`, and Import in the human CLI's main menu. A file from other rules warns; a file that names a module this device does not load stops with the rows at stake until the module is enabled or the loss confirmed.
+- Added: Import on the frontend home page, and Export character and Export file (a saved game) in the frontend, on the same envelope and fixtures.
+
+### APP-43 Telemetry in the OpenTelemetry format, and a telemetry setting both apps share (#245)
+- Added: `docs/backend/observability.md`, the OpenTelemetry resource, spans, metrics, and log records each component emits, and that none is about the player.
+- Added: the `telemetry` key of the settings file (`mode` off, local, or export; `endpoint`), checked alike in Go and TypeScript, `off` by default.
+- Added: a test that keeps OpenTelemetry out of the core.
+
+### APP-48 The frontend's objects and functions in the browser console, in a dev build (#245)
+- Added: `globalThis.rw` in a dev build of the frontend: the app context, the API, the saves, the router, the current screen, and `rw.help()` (`docs/backend/dev-mode.md#in-the-browser-console`). The Pages build has none.
+
+### M5-61 Suggested builds: the ranged path, the arcane archer, and the ranger (#245)
+- Added: the archer, arbalist, and gunslinger builds (`docs/modules/builds/ranged.md`) and the arcane trickster and ranger (`docs/modules/builds/hybrids.md`), each legal from creation to level 30. The builds page lists all twelve.
+
+### M5-70 First normal form: one kind of value per field (#245)
+- Changed: a perk's skill requirement is `{ any_of, min }` (was `{ id, label, min }` with `id` a ref or a list), and a prerequisite perk is always `{ perk, rank }` (was a bare ref or that object). **(breaking)**
+- Added: integrity gate 7, a field path holds one JSON type across every row (`validate.py`, `test_integrity.py`).
+
+### PO_S00_01_issue-splitting-by-role Better documentation on how issues should be split, with a table reference (#245)
+- Added: `docs/issues/ROLES.md` with the roles PO, GD, DE, BE, FE, QA, and OPS, and stories `S00` to `S16`, one file each in `docs/stories/`.
+- Changed: new issues are named `<ROLE>_<STORY>_<ISSUE>_<short-description>`; the open issues are renamed with a `Was:` line, and full-stack issues are split into a backend and a frontend issue. Old ids resolve through the table in `docs/stories/README.md`.
+- Removed: the prefix proposal of M5-77 (dropped).
+
+### PO_S08_09_file-compendium-creation-form-issues File the compendium, back button, and creation form issues (#245)
+- Added: issues for a compendium of every table (a `catalog` command, the CLI screen, and the tables page), a Back button on every screen, and character creation as a CV-like form over a `creation` command, with the creation numbers as data.
+- Changed: the item lookup and the bestiary need the catalog command; the build issues need the creation command and the form.
+
+### PO_S17_01_file-ranged-combat-issues File the ranged combat issues (#245)
+- Added: story S17 Ranged combat and its issues: ammunition and reloading, grenades, elemental bolts and bullets, the ranged full attack, ranged maneuvers, the bow, firearm, crossbow, and thrown perk ladders, ammunition scavenging perks, bound ranged weapons and Bound Ammunition, the ranger's switch and mixed-hand ladders, and the ranged builds on the new ladders.
+- Changed: the extra-strike perks of `GD_S05_01_loadout-attacks-melee-ladders` work with any weapon.
+
+### PO_S18_01_file-app-environment-issues File the app environment issues (#245)
+- Added: story S18 App environments, with one typed frontend environment per build (local, local with the server, container, and Pages) and the workflow and scripts that supply their values.
+- Changed: the frontend rooms and telemetry issues need the environment issue.
+
+### APP-36 The command contract drawn in Mermaid (#236)
+- Added: `docs/backend/contract-diagram.md`, generated by `ruleset/scripts/contract_diagram.py`: a class diagram of each command's input and result, the shared types of `common.json`, and a flowchart of what each session step reads and writes. A test fails when the page is stale.
+
+### APP-42 File the observability and dev console issues, and raise the data-integrity priorities (#236)
+- Added: issues APP-43 to APP-48: telemetry in the OpenTelemetry format with a shared setting, the server, the CLIs, and the frontend observable, a local stack to look at it, and the frontend's objects in the browser console in a dev build. M5-70, M5-71, and M5-74 are now high priority; M5-75, M5-58, and M5-59 medium.
+
+### APP-26 The human CLI opens on a main menu, and Start opens the tools (#233)
+- Added: `riftweave play` opens on a main menu (Start, Characters, Settings, Modules, Network, Quit); Start opens the tools (GM tools, Character creation, Spell creation, Skill resolution, Bestiary). Entries whose issue is not merged are shown dimmed with its id.
+- Added: `backend/contract/menu.json`, the menu tree both apps show.
+- Added: the Settings, Modules, and Network screens edit and save the settings file; in `server` mode commands go to the HTTP API.
+- Added: Skill resolution, a form over the `resolution` command that rolls a blank roll.
+- Changed: Create a character and Resolve an attack moved under Start (Resolve an attack under GM tools).
+
+### APP-27 The Angular app opens on a home page, and Start opens the tools (#233)
+- Changed: the tab bar gives way to the Angular router; the app opens on the home page (Start, Characters, Settings, Modules, Network), and Start (`/play`) opens the tools. The character sheet, the attack resolver, the playthrough, and the saved games each have a route under `/play`.
+- Added: `rw-menu-grid`, one component for every menu, built from `backend/contract/menu.json`; pending entries are disabled with their issue id. Menu entries take `apps` when only one app shows them (Quit in the CLI; Saved games and Playthrough in the browser).
+- Added: the Settings, Modules, and Network pages edit the settings file; the network setting switches the API transport between the core in the page and a server.
+- Added: Skill resolution, a form over the `resolution` command.
+
+### M5-64 Composition drawn as class diagrams: bases, templates, and kinds (#233)
+- Added: `docs/core/composition-diagram.md`, generated by `data_model_diagram.py --write`: a Mermaid class diagram of each family that builds rows on a base (equipment, monsters, spells), the rows that build on each base, and the monster template slots. The perk kinds are drawn once M5-58 merges.
+
+### M5-67 Original perk names: rename the ones taken from other games (#233)
+- Changed (breaking): ten perk keys and labels are renamed: `toughness` → `hardened_hide`, `alert` → `ever_watchful`, `iron_will` → `unshaken`, `lucky` → `fates_reprieve`, `quick_draw` → `ready_hand`, `spell_penetration` → `ward_breaker`, `second_wind` → `catch_breath`, `light_foot` → `easy_stride`, `gunslinger` → `hip_shot`, `deadeye` → `gap_finder`. Their rules are unchanged.
+- Changed (breaking): the `second_wind` and `second_wind_hp` modifier targets are `catch_breath` and `catch_breath_hp`.
+- Added: CONTRIBUTING.md lists perk names not to use.
+
+### M5-72 A domain written once: enums and their tables (#233)
+- Changed: `ability.schema.json` and `derived.schema.json` refer to `schema.json#/definitions/ability` instead of repeating the eight abilities.
+- Added: a test that fails when a schema repeats a shared enum, or when the ability, damage type, phase, or color enum differs from its table.
+
+### APP-25 One settings file that both apps read, export, and import (#220)
+- Added: the settings file format, `backend/contract/settings.schema.json`: locale, theme, enabled modules, network, and the bestiary setting; unknown keys survive a round trip.
+- Added: `riftweave settings export [file]` and `riftweave settings import <file>`, and `exportSettings()` and `importSettings()` on the frontend's `AppContext`; a file from either imports into the other and exports back byte for byte.
+
+### M3-24 Combat maneuvers: actions that apply effects for AP and stamina, not mana (#221)
+- Added: the `maneuvers` collection, with Heavy Swing (one more AP, −10, ×1.5 damage, staggers) and Quick Strike (one AP less, half damage, a light weapon). The combat command takes `maneuver` and returns its AP, stamina, and effects.
+- Added: the `maneuver` effect channel, checked by `validate.py`; `stagger` declares it.
+- Added: `maneuvers` on monster rows and templates; the troll has Heavy Swing.
+- Added: every maneuver needs a perk that unlocks it, checked by `validate.py`: Wind-Up unlocks Heavy Swing, Snap Cut unlocks Quick Strike.
+
+### M5-60 Suggested builds: the magic path, and the magic swordsman (#222)
+- Added: the blaster, summoner, and support builds (`docs/modules/builds/magic.md`) and the magic swordsman (`docs/modules/builds/hybrids.md`), each legal from creation to level 30.
+- Added: an optional `spells` list on a build, the spells it leans on.
+
+### M5-62 One project version, and a release that tags it (#223)
+- Added: `VERSION` (`0.1.0`), the one project version; the Go core embeds it, and a test fails when the core, `frontend/package.json`, or the author manifest disagree.
+- Added: `.github/workflows/release.yml` and `ruleset/scripts/release_check.py`: a `v*` tag is released only when it matches `VERSION`, `CHANGELOG.md` has its section, and every removed key is marked breaking.
+- Changed: `frontend/package.json` says `0.1.0`; the release steps are in `CONTRIBUTING.md#releasing`.
+
+### M5-63 Perk ladders and formula trees drawn as Mermaid flowcharts (#224)
+- Added: `ruleset/scripts/data_flowcharts.py`, which draws `docs/core/perk-ladders.md` (one chart per perk category, with each perk's gates and its prerequisite ranks) and `docs/core/formula-trees.md` (every formula tree in the data) from the rows; a test fails when either page is stale.
+
+### M5-73 Third normal form: an override lists only what differs (#225)
+- Changed: an override object merges field by field into its base's, in Python and Go; `{"$replace": value}` replaces a field whole. **Breaking** for consumers that merge overrides themselves.
+- Removed: 119 override and subrace values equal to what the row inherits; every merged row is unchanged.
+- Added: integrity gate 5, which fails an override or subrace field equal to what it inherits.
+
+### M5-77 Issue id prefixes that say what an issue is about (#218)
+- Added: issue M5-77, which proposes prefixes by area: `B` backend, `F` frontend, `T` tooling, and `D` data integrity, with milestones `M1` to `M6` kept for release content.
+
+### M5-76 A development branch takes every merge, and main takes only development (#217)
+- Changed: pull requests target `development`; `main` takes only `development` at a release. The close, changelog, and rebase workflows run against `development`.
+- Fixed: closing a merged issue no longer fails on the protected `main`; the 18 issues it failed to close move to `docs/issues/done/`.
+
+### M5-47 Suggested builds: the frame, and the melee path (#207)
+- Added: the `builds` collection (`build.schema.json`) and three melee builds: the shield-bearer, the two-handed fighter, and the duelist.
+- Added: `build_reference.py` plays a build from creation to level 30 at the lowest luck roll; `test_builds.py` fails on any build that breaks a rule.
+- Added: `docs/modules/builds/README.md` and `melee.md`, linked from the quick-start guide and character creation; every page says a build is only a suggestion.
+
+### M5-69 File the normal-form issues, with the theory page (#213)
+- Added: `docs/theory/normal-forms.md`, on the first three normal forms and how they apply to the ruleset's JSON rows, and issues M5-70 to M5-75 for the gaps an audit of the data found.
+
+### APP-37 File the build import and printing issues (#214)
+- Added: issues APP-38 to APP-41: make a character from a suggested build in the apps, print the current character, spell cards with custom spells, and custom NPCs and monsters printed.
+
+### M5-68 File the melee and defense perk issues (#212)
+- Added: issues M3-28 (attacks by loadout, the jab, the full attack, and the melee perk ladders), M3-29 (fighting stances), M3-30 (defense perk ladders), and M5-67 (original perk names); M3-30 moves the melee builds of M5-47 onto the new perks.
+
+### APP-16 Saves in the browser: IndexedDB with JSON export and import (#205)
+- Added: the app saves every session step to IndexedDB before the next runs and resumes the latest save; a saved-games screen lists saves and marks one with no recent backup.
+- Added: "Download backup" writes the session JSON as `<name>.riftweave.json`; "Open file" or a drop replays a file and flags an edited one or one from other rules.
+- Added: a session's `rules_version`, recorded at start and stamped by a replay (`backend/core/session.go`).
+- Changed: the app's rolls come from `crypto.getRandomValues`.
+
+### APP-23 An app context with a light and dark mode toggle (#204)
+- Added: `AppContext` (`frontend/src/app/context.ts`), the viewer's mode and language as signals, saved in `localStorage` with every access guarded.
+- Added: `rw-theme-toggle` in the header cycles light, dark, and the system's mode; the mode is `data-theme` on `<html>`.
+- Changed: `docs/backend/frontend.md#conventions` says to generate components and services with `ng generate`, and how.
+
+### APP-15 The frontend is published on GitHub Pages (#206)
+- Added: `.github/workflows/pages.yml` publishes the app with the core and its ruleset built in, on a release tag, through the official Pages actions pinned by commit.
+- Added: the `pages` build configuration with a service worker, a web manifest, and an icon, so the app works offline after one visit and can be installed.
+- Added: the footer shows the rules version (the tag, or `dev`); the guide says how a player opens and installs the app.
+
+### M3-25 Raise Horde and Conjured Legion call minions, not summons (#203)
+- Changed: a summon spell writes a `summon` block (`group`, `duration`) instead of a `core:effect/summon` entry in `effects`, which may now be empty beside it **(breaking)**.
+- Changed: Raise Horde and Conjured Legion are composed from Raise Thrall and Summon Elemental and call `1d3+1` minions (the caller passes `count_roll`), which join `caster.minions` outside the summon limit.
+- Added: the `minion` monster template (slot `minion`, attributes −2, `hit_points_multiplier` 0.25); a minion takes no power, nature, or Commanding Summons bonus.
+- Added: `count_roll` and `caster.minions` on the casting input, `minions` on the result, and eight casting vectors.
+
+### M3-27 One attack roll: defense is a band, a shield is DR, block and dodge are declared stances (#202)
+- Changed: an attack is one d100 roll; the defender's evasion is a band of the attacker's margin (half the Evasion skill), with no defender roll **(breaking)**.
+- Changed: `defender.reaction` is replaced by `defender.stance` (`dodge` doubles the evasion band; `block` adds a band of half the shields skill and needs `shield_dr` and `shields_skill`); `reaction_tags` is gone from the result, which gains `evasion_rate`, `block_rate`, `stagger_ap`, and the `blocked` outcome **(breaking)**.
+- Changed: a carried shield's `shield_dr` adds to armor DR against physical types with no action.
+- Changed: Riposte and Bulwark read a window of their stance's band; Bulwark staggers the attacker for 2 AP; Spell Ward gives a block band of half the width against magic.
+- Added: the band trees `evasion_rate`, `dodge_evasion_rate`, `block_rate`, `magic_block_rate`, and `bulwark_stagger_ap` in `combat/pipeline.json`, and 54 combat vectors for the bands.
+
+### M5-56 A monster's effects, and the shields skill (#194)
+- Changed: a monster's applied effects are `effects`, not `abilities` **(breaking)**.
+- Changed: the shield skill is `core:skill/shields`, not `core:skill/block`; the block reaction reads modifiers on `shields` **(breaking)**.
+- Added: a combat vector where a perk on `shields` turns a failed block into a block.
+
+### APP-14 The core runs in the browser as WebAssembly (#191)
+- Added: `backend/cmd/riftweave-wasm` and `scripts/build-wasm.sh`: the Go core with the ruleset embedded, built to WebAssembly (9.3 MB, 2.3 MB gzipped), with one `riftweave.run(command, input)` entry point over `core.Run`.
+- Changed: the frontend's default build runs the core in the page and needs no server; the `api` configuration (`npm start`, `scripts/app.sh`, the container) keeps using the HTTP API. The specs and the Playwright tests run through both.
+- Added: `docs/theory/webassembly.md`, how WebAssembly and Go's js/wasm target work, with the upstream sources quoted.
+
+### M3-14 Charisma empowers allies: bard and skald perks (#192)
+- Added: the `share` kernel function and command (`docs/core/share.md`): a bard or skald lends half, then all, of CHA − 5 to an ally's INT and WIL or STR, END, and AGI within 6 units for 3 turns, as a morale modifier, so two sharers keep only the stronger.
+- Added: the perks Bardic Inspiration and Skald's War Chant (level 18, after Leader) and the `inspire` action (2 AP).
+- Added: tier 2, Bardic Anthem and Skald's Saga (level 28, after the tier-1 perk at rank 2 and Persuasion or Intimidation 60): all of CHA − 5 over 12 units for 5 turns; tier 1 also needs Persuasion or Intimidation 30.
+- Added: a prerequisite perk may name the rank it must be held at.
+
+### M5-57 Data model diagrams in Mermaid, generated from the schemas (#195)
+- Added: `docs/core/data-model-diagram.md`, Mermaid ER diagrams of the collections and their references (an overview and four areas), generated from `ruleset/schemas/` by `ruleset/scripts/data_model_diagram.py --write`; a test fails when the page falls behind the schemas.
+
+### APP-10 Spell authoring in the backend and frontend, with JSON export (#190)
+- Added: the `author` command (`docs/backend/authoring.md`): checks draft spells as `validate.py` would (schema, refs, channels, parameters), gives the spellcraft cost with a warning when the authored mana differs, loads a spell, and exports a core or a module data file.
+- Added: the Go backend depends on `github.com/santhosh-tekuri/jsonschema/v6` v6.0.3 for the schema check; `core.Open` reads `ruleset/schemas`.
+- Fixed: `validate.py` crashed on a module data file holding spells; module rows now resolve against the ref index.
+
+### M5-37 One word per concept (#193)
+- Changed: coin units are `copper`, `silver`, `gold`, and `platinum` in every cost, denomination, schema, and the command contract, so `sp` is only stamina **(breaking)**.
+- Changed: cover, flanking, prone, unseen, and called-shot bonuses target the new modifier target `attack_roll`; `attack` is only the attack action's AP cost **(breaking)**.
+
+### M3-18 A cast's damage resolves through the combat pipeline (#189)
+- Added: `casting` with a target that has `hp` runs each damage effect through combat steps 2 to 8 (reaction by delivery, crit, armor DR where the type takes it, resist) and returns `damage` per packet and the target's `hp`.
+- Changed: the casting target's save `roll` is needed only by an instant spell.
+
+### M5-51 One JSON format, checked in CI (#188)
+- Added: `ruleset/scripts/format_json.py` and `scripts/format-json.sh` lay out JSON in one format (2-space indent, one line when it fits in 100 columns, nothing rewritten); CI checks the paths in `ruleset/scripts/format_paths.txt`, empty until M5-52; `CONTRIBUTING.md#json-format` states the rules.
+
+### M5-55 Move merged issues to done, second pass (#187)
+- Changed: 31 merged issues move from `docs/issues/open/` to `docs/issues/done/` with their `Merged:` lines (APP-04 to APP-21, M2-09, M2-10, M3-06 to M3-26, M5-35 to M5-54, M6-01), links follow them, and `docs/issues/order.md` is regenerated.
+
+### M5-54 Theory: string keys, hashing, and interning (#186)
+- Added: `docs/theory/keys.md` explains hashing and interning, why the data keeps `core:<category>/<key>` strings, and how code should resolve them to indices once at load; `docs/core/keys.md` and `docs/theory/data-models.md` link it.
+
+### APP-11 Printouts generated from the data (#178)
+- Added: the `print` command renders a character sheet (raised skills with their targets), a spell card, a monster stat block (to-hit worked out), or a condition card as a printable HTML page, every number from another command's result.
+
+### M3-20 Perks raise the number of active summons (#180)
+- Added: `casting` takes the caster's active summons and returns `summons` and `dismissed`: a new summon past `summon_limit` (1) dismisses the oldest.
+- Added: the Retinue (level 14) and Host (level 28) perks each raise the limit by one.
+
+### APP-13 A session step applies the actor's perks, held modifiers, and gear (#183)
+- Changed: a session fills `derived`, `casting`, and `combat` with the actor's perks at their rank and its held modifiers, the attack's skill from the equipped weapon, and the defender's armor DR from the worn pieces.
+
+### M3-15 Monsters and NPCs take perks (#183)
+- Added: `perks` on monster rows and templates (`{ perk, rank }`); `monster_sheet` applies their modifiers at their rank, in Python and Go; a template's perks add to the row's.
+- Added: `validate.py` fails a perk rank past its `ranks` and warns on a social or utility perk on a monster.
+
+### M3-19 Commanding Summons has two ranks: half, then the full CHA modifier (#182)
+- Changed: the Commanding Summons perks have two ranks: rank 1 adds half the caster's CHA − 5, rounded down, and rank 2 all of it (`rank_share` on the summon bonus rows).
+
+### APP-20 Playwright end-to-end tests for the frontend (#179)
+- Added: `npm run e2e` (Playwright, Chromium) creates a character, resolves an attack against its vector, and runs the playthrough through the real app and server; CI runs it.
+
+### APP-21 Scripts run the frontend locally or in a container (#176)
+- Added: `scripts/app.sh` runs the frontend and its API on the host, and `scripts/app-container.sh` builds and runs them as one image (`container/app.Dockerfile`, nginx in front) with docker or podman.
+
+### APP-19 The frontend follows its conventions: split files, reusable components, a Bootstrap look in raw CSS (#174)
+- Added: the frontend conventions in `docs/backend/frontend.md`, linked from `AGENTS.md`.
+- Changed: the frontend's screens are built from reusable components (fields, card, alert, key-value list), each in `.ts`, `.html`, and `.css`, with a Bootstrap-like look in the app's own CSS.
+
+### APP-07 Angular frontend (#172)
+- Added: `frontend/`, an Angular app over the HTTP API with a client typed from `/openapi.json`: a character sheet, an attack resolver, and a playthrough runner.
+- Added: the Frontend workflow builds the server and the app and runs the app's specs against the server.
+
+### M3-26 Spells compose from a base spell (#171)
+- Added: a spell row may name `base` (another spell in the file) and `overrides`; it resolves to the base plus the overrides, an object field such as `cost` merging per field, in Python and Go.
+- Changed: `greater_unlock` is written as `unlock` plus its level, effects, and cost; it casts as before.
+
+### M3-16 Natural weapons are unarmed attacks (#170)
+- Changed: every natural weapon rolls to hit with `unarmed` (`natural_weapons/core.json` names `skill`), and the unarmed perks (`unarmed_damage`, `unarmed_strike_damage`) change its damage; a creature with no attack slams.
+- Changed: a feature's `natural_weapon` is a `core:natural_weapon/<key>` ref, sized by the actor's size; `catman_claws` names `claw` **(breaking)**.
+
+### APP-12 Sessions record skill purchases, perks, and learned spells (#169)
+- Added: `progression take_perk` checks a perk's rank, level, attributes, skills, and prerequisite perks and returns `taken`, `rank`, and `unmet`, in Python and Go.
+- Added: session adapters: `progression spend` with a skill `key` adds the bought ranks to that skill, `take_perk` sets the perk's rank, and `spellcraft learn` adds the spell and its effects, so a level-up needs no dev step.
+- Changed: the playtest driver plays every build with no dev step.
+
+### M3-17 Monster attack and defense skills grow with level (#168)
+- Added: `monster_skill_growth` in `progression/core.json`: a monster's unwritten combat and magic skills gain 17 per level above 1, up to 100, so a level-matched monster keeps within 15 points of a player's main skill; other skills stay at their starting value, and a written skill does not grow.
+- Fixed: the two Commanding Summons modifiers name `operation`, as every modifier must since M5-46; `main` failed validation after M3-13 merged.
+
+### M3-13 Charisma strengthens summons through a perk (#158)
+- Added: the Commanding Summons perks, `commanding_summons_magic` and `commanding_summons_physical`: a creature you summon adds your CHA − 5, never below 0, to its INT and WIL or to its STR, END, and AGI, after its power and nature.
+- Added: the `summon_bonuses` collection (`summons/bonuses.json`), its `core:summon_bonus/<key>` ref, and `summon_bonus` on a feature.
+
+### M5-46 Spell out op and the formula tree's short names (#164)
+- Changed: formula trees spell out their names: `op` is `operation`, `args` `arguments`, `lit` `literal`, `attr` `attribute`, `var` `variable`, `expr` `expression`, and the operations `sub`, `mul`, `div` are `subtract`, `multiply`, `divide`; the action pool and derived rows read `attribute` and `per_level_attribute`, and the luck roll `max_attribute` **(breaking)**.
+- Changed: a modifier in the data names `operation` in place of `op`, and the operation `mul` is `multiply` **(breaking)**; readers accept `op` until the vectors move.
+- Changed: vectors, results, and the contract name a modifier's `operation`; `op` is no longer read on a modifier **(breaking)**.
+- Changed: the `progression`, `economy`, `hazard`, and `spellcraft` commands take `operation`; contract files name `documentation`; `damage_mul`, `effect_magnitude_mult`, and an item instance's `mods` are `damage_multiplier`, `effect_magnitude_multiplier`, and `added_effects` **(breaking)**.
+
+### M6-01 File the content parity and tabletop plan (#163)
+- Added: story M6 Content parity with issues M6-02 to M6-13, the table module issues POST-10 to POST-12, and APP-11 printouts, from the post-1.0 plan in `docs/decisions/M6-01.md`.
+
+### APP-09 MCP server over the command contract (#157)
+- Added: `riftweave mcp`, a Model Context Protocol server on stdio: one tool per contract command, generated from `backend/contract/` with a standalone input schema; `session_start`, `session_step`, `session_save`, `session_load`, and `session_replay`, which hold the open session between calls; and, only with `--dev`, the `dev` and `session_dev` tools.
+
+### M5-35 A feature's bonus is written once (#160)
+- Changed: a feature states its mechanics once, in `modifiers`; the ten creation traits (`gifted`, `genius`, the phobias, the allergies, and the rest) now emit modifiers, with the same source and origin as a perk.
+- Removed: the `effects` list on features, and the seven effects only it used (`allergy`, `exotic_material_affinity`, `attack_speed`, `aimed_shots_restriction`, `skill_points_modifier`, `tag_skills_increase`, `carry_capacity_modifier`) **(breaking)**.
+- Added: fourteen pending modifier targets for the traits: the phobia and allergy flags, `cannot_aim`, `exotic_material_affinity`, `magic_resistance`, `undead_resistance`, `ranged_attack_speed`, `skill_point_pool`, `starting_skill_points`, and `spell_absorption_chance`.
+
+### M5-49 Core skills for a lighter tabletop sheet (#162)
+- Added: a sheet tracks only the skills a character has raised, and any other skill reads its starting value, `skill_start`, as a monster's does (`docs/core/progression.md`, the quick start, and the GM guide).
+- Added: the optional grouped sheet. The `skill_groups` collection puts every skill in exactly one of 20 groups (one per magic color, armor untracked), with the `core:skill_group/<key>` ref; a member skill reads its start plus its group's ranks.
+- Added: `skill_group_cost` on progression (`members_per_step` 2): a group rank costs the skill cost times `ceil(members / 2)`.
+- Added: the `progression` command's `read_skill` op and `group` on `spend`, in Python and Go.
+
+### M3-11 One rule set for turn-based and real-time play (#149)
+- Added: `stamina_per_ap` (5) in `actions/core.json`; `actions` returns the real-time `stamina` cost, and `consume` with `at_table` turns a stamina restore into AP that arrives next turn, up to the pool cap.
+- Added: seven pending modifier targets for condition rules (`checks`, `perception_checks`, `agility_checks`, `social_defense`, `incoming_damage`, `armor_dr`, `action_cost`), and the food `fresh_apple`.
+- Removed: `effects.ttrpg` and `effects.video_game` on conditions, and `cost.stamina` on spells **(breaking)**.
+- Changed: each condition states its rule once, in `description` and as modifiers; the module docs give one stamina formula, `10 + END × 5 + level × 2`.
+
+### M2-10 A rest ends food buffs unless you eat during it (#153)
+- Added: a `food` row on every rest occasion; a short or long rest ends running food effects, and end of combat keeps them.
+- Added: `running` and `meal` on the `rest` command, and `running` and `refused` in its result: a meal eaten at rest starts fresh when the rest ends.
+
+### APP-06 HTTP API server (#150)
+- Added: `riftweave-server`, the HTTP API: `POST /v1/commands/{command}` for every command, `GET /v1/commands`, the session endpoints, and `GET /openapi.json`, an OpenAPI 3.1 document built from `backend/contract/`.
+
+### M3-10 Power and nature templates for summons and monsters (#148)
+- Added: template slots (`element`, `power`, `nature`) and the templates `dire`, `elder`, `ancient`, `demonic`, `angelic`, and `otherworldly`, which add attributes, resistances, spells, and tags; generated monsters (a row plus a power and a nature) and the summon perks that unlock them through the new `unlocks` field.
+- Added: the `natural_weapons` collection (dice by creature size), `ability` and `weapon` on monster attacks, `damagePerLevel` on creature growth, INT on elementals, and the effect `damage_poison`.
+- Added: the example rows `dog`, `wolf`, `elder_wolf`, `demonic_hound`, and `undead_horse`; `dire_wolf` is now `wolf` plus `dire`.
+- Removed: `damage.amount` on monster attacks; an attack rolls its weapon's dice plus its attribute modifier **(breaking)**.
+- Changed: monster attributes have no maximum, and level growth no longer stops at 10.
+- Changed: oozes and breath, bolt, and touch attacks are spell-like abilities that pay mana and the cast AP.
+
+### M5-48 Balance checks for potions, magic, and scrolls (#152)
+- Added: `formulas/toxicity.json` (the spell cost of a drink's instant effects plus half that of its over-time restores) and four gate checks: `toxicity_formula`, `instant_toxicity_above_over_time`, `stock_potion_below_magic`, `scroll_price`.
+- Added: scrolls (`type: scroll`, `delivery: read`, `consumable.spell`) and `scroll_fire_bolt`; `variables` on the `formula` command.
+- Changed: the Potion of Mana's toxicity is 8 (was 20); the fire and frost resistance potions last 40 seconds (was 120).
+
+### M2-09 Potion toxicity limits repeat drinking (#141)
+- Added: `toxicity` on every drink (0 for cures, 10, 20, or 35), toxicity in `consume` (`current.toxicity`, `max.toxicity`, and `toxicity` and `conditions` in the result) and in `rest`, falling 1 a second and emptied by a short or long rest.
+- Added: the derived row `toxicity_limit` (`20 + END × 5`) and the condition `overdosed`, applied while toxicity is above the limit.
+
+### M5-44 Weight has a neutral unit (#143)
+- Changed: every weight is in weight units, read as 0.5 kg each at a table (`docs/core/contract.md#weight`); no number changes.
+- Changed: the `carry` row's `unit` is `weight_units`, not `lb`.
+- Changed: the naming rule puts a unit in a name only when it is not the neutral one (units, seconds, weight units).
+
+### APP-08 Dev mode: inflict state on a session for testing (#142)
+- Added: `riftweave --dev dev <operation>`, which changes a session's actor directly for testing (resources, XP and level, attributes, skills, conditions, effects with an origin, items, turns), logs each operation, and marks the session `dev: true`; without `--dev` it is refused.
+- Added: `dev` on the session schema.
+- Added: the `rest`, `perk`, `learn`, and `gold` dev operations; `perks`, `spells`, `known_effects`, and `coins` on the stored actor.
+- Added: the human CLI's dev panel (`riftweave --dev play`) with `:give`, `:inflict`, `:level`, and `:roll`, which queues the next roll prompts.
+
+### M5-41 A base with no changes is its own row (#139)
+- Added: `is_item` on every equipment base; a base with `is_item: true` is the item of its own key, so a row is written only where it changes the base.
+- Removed: 34 weapon rows and 23 armor rows that had empty overrides; every resolved item is unchanged.
+- Fixed: `gold_necklace` reads "Gold Necklace", not its base's "Necklace".
+
+### APP-04 Session state and the play chain (#129)
+- Added: the `session` command, whose `operation` is `start`, `step`, or `replay`: a chain of commands on one stored actor that saves as JSON and replays to the same result.
+
+### M5-45 Move merged issues to done (#137)
+- Changed: eight merged issues move to `docs/issues/done/` with their `Merged:` lines, and `data-model.md` drops the metres exception M5-33 removed.
+
+### M3-05 Spell delivery and save rolls for instant spells (#128)
+- Added: `delivery` on every offensive spell and `save` on instant ones, naming an attribute or a skill.
+- Added: an optional `target` on the `casting` command rolls the save; `save` in the result says whether it failed, was partial, or was full.
+
+### M5-36 Composition bases are typed references (#132)
+- Changed: a monster's `base` is `core:creature_type/<key>` or `core:monster/<key>`, an equipment row's is `core:weapon_base/<key>`, `core:armor_base/<key>`, or `core:accessory_base/<key>`, and every `default_materials` entry is `core:material/<key>` **(breaking)**.
+- Added: the reference gate walks the base files and resolves these references.
+
+### M5-43 A one-page design document (#134)
+- Added: `docs/gdd.md`, the one-page design: the motto, the pillars, the loop, the systems, and what Riftweave is not.
+
+### M5-05 Player and GM guide (#130)
+- Added: `docs/guide/`, a quick start for making a character, taking a turn, and running an encounter, and a guide to pacing, difficulty, and ruling on unlisted actions.
+
+### M5-33 Percentages are `mul`, and distances are units (#131)
+- Changed: the `*_percent` modifier targets are renamed, and 23 of them are now `mul` on what they scale; `mana_cost_percent` is `spell_cost` **(breaking)**.
+- Changed: `barter_percent`, `fence_percent`, and the poison and disease resistances keep `add`, as `barter_shift`, `fence_shift`, `poison_resistance`, and `disease_resistance` **(breaking)**.
+- Changed: `safe_fall_meters` is `safe_fall`, and it and `darkvision_range` hold units **(breaking)**.
+
+### M5-39 Core docs match the data (#133)
+- Fixed: `contract.md` no longer shows numeric sources or forbids listed overrides, and its durations match the schema; `data-model.md` drops the numeric-id exception and lists authored HP growth, unschema'd formulas, and metres.
+
+### M5-34 Retire the legacy combat table (#127)
+- Removed: `combat/base_resolution.json`, with its second copy of the crit, fumble, and AP numbers and its `videoGame` block, and the `resolution` half of `combat.schema.json` **(breaking)**.
+- Removed: `ruleset/scripts/combat_reference.py`, which no test ran and which rolled a second d100 to confirm a crit.
+
+### M5-42 One file per issue, closed when its pull request merges (#126)
+- Changed: issues are one file each in `docs/issues/open` and `docs/issues/done`; `docs/stories/` keeps each story's goal and spec, and `docs/stories/done.md` is gone.
+- Added: `close-merged-issue.yml` moves an issue in `review` to `done` after its pull request merges and regenerates the table, now in `docs/issues/order.md`.
+- Removed: pull requests no longer run `roadmap-order write`, and the staleness check and table regeneration during rebases are gone.
+- Removed: the story table from `ROADMAP.md`; `roadmap-order show` is the way to see what can start.
+- Changed: devops-tools is pinned to `5458d06`.
+
+### M2-07 Effects over time and food (#120)
+- Added: the `consume` kernel function, for instant and over-time effects, with `seconds_per_turn` (5) in `actions/core.json`.
+- Added: the `food` origin and the `replace` stacking policy: a new dish removes every running effect of the last one, and food is refused in combat.
+
+### M4-08 Drops live on the monster, with defaults from the creature type (#121)
+- Changed: a monster's loot lives on the bestiary: creature-type defaults, base-monster inheritance, template rows, and a row's own `loot` **(breaking)**.
+- Added: `rolls_by_level` in `loot/core.json`; a table row with no `rolls` follows it.
+- Changed: `drops` in a loot file is now only an override, and core ships none.
+
+### M3-12 An attribute modifier adds to attack damage (#119)
+- Added: the attribute modifier `attribute − 5` (`formulas/attribute_modifier.json`) and `damage.ability` on the combat input.
+- Added: `ability` on ranged weapons, and the repeating crossbow, throwing hammer, and thrown rock.
+
+### APP-05 Human CLI (#125)
+- Added: `riftweave play`, an interactive terminal UI built with Bubble Tea, Bubbles, and Lip Gloss, to create a character and resolve an attack.
+
+### M5-04 Reference playthrough vector chain (#124)
+- Added: `ruleset/tests/vectors/playthrough.json`, one chain on core rows from character creation to recovery, checked in Python and Go.
+
+### M5-38 The stored actor has a schema (#122)
+- Added: `stored_actor` in `backend/contract/common.json` and a `stored_actor` command that round-trips it.
+- Changed: `contract.md`'s actor now lists what a session stores; the actor `id` is gone and stamina is `sp`.
+
+### M3-07 Cast cost by skill and perks (#105)
+- Changed: a cast pays `cost.mana` less the skill discount (`<color>_magic / 200`, capped at 0.45) and the modifiers on `spell_cost`, at least 1 **(breaking)**.
+
+### M3-08 Summon spells name defined creatures (#104)
+- Added: the `summons` collection, a familiar base and three familiars, and storm, acid, and venom elementals.
+- Changed: a `summon` effect's `parameter` is `core:summon/<key>`, not a free word **(breaking)**.
+
+### M5-32 Modifier targets are rows (#118)
+- Added: `ruleset/data/modifier_targets/core.json` and `modifier_target.schema.json`: every modifier target that no other table holds, with its kind (`number` or `flag`) and `pending` while no golden vector uses it.
+- Added: integrity gate 4 in `validate.py`: a modifier target names one row of the kind its op needs, every `modifier_targets` row is used, and `pending` matches the vectors.
+- Changed: the factions module registers its 8 flags in its own `modifier_targets` file. A module whose modifiers name an unregistered target now fails validation.
+
+### M5-31 File the data model review (#117)
+- Added: issues M5-32 to M5-41 from a review of the data against `docs/core/data-model.md`, and the review in `docs/decisions/M5-31.md`.
+
+### M5-30 Remove numeric row ids (#115)
+- Removed: numeric `id` from the remaining rows and from the schemas **(breaking)**. A tier keeps its integer `id`, which is its rank.
+
+### M5-29 The key is the only row identity (#114)
+- Changed: module conflicts are detected by `key`, no schema requires a numeric `id`, and monsters, spells, features, skills, and equipment no longer have one **(breaking)**.
+
+### M5-28 Monsters and players share one actor shape (#113)
+- Added: the `monster_sheet` command, `skills` on monster rows, and `skill_start` in progression; `docs/core/actor-sheet.md` states the rule.
+
+### M5-27 One way to compose a row (#112)
+- Added: `docs/core/composition.md` and `compose_row`, now used for monsters and equipment; no resolved row changed.
+
+### M5-26 References are typed by category (#111)
+- Changed: a reference field accepts only its own category, and an effect can require a kind of `parameter` with `parameter_category` **(breaking)**.
+- Fixed: three accessories named a skill by a bare word in `fortify_skill`.
+
+### M5-25 Game state is a snapshot and a log (#109)
+- Added: `docs/core/state.md`: a session is a starting actor and a log of commands, separate from the ruleset's tables.
+
+### M5-24 Define the data model (#110)
+- Added: `docs/core/data-model.md`, which names the data model and its parts, and `docs/theory/data-models.md`, with the types of data models and why ours is shaped as it is.
+
+### M5-22 Move fetch-docs to devops-tools (#106)
+- Changed: `devops-tools fetch-docs` replaces `tools/fetch-docs/`, and `docs-cache-directory` is set to `cache/docs`.
+- Removed: `tools/fetch-docs/` and its tests.
+
+### M5-23 Drop the old material columns (#103)
+- Removed: `appliesTo` and `modifiers` on materials **(breaking)**; read `weapon.attack`, `armor.defense`, and `ingredient.effectMagnitude`.
+
+### M5-06 Entry docs and review archive sync (#102)
+- Changed: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`, and the module docs match the repo, and `CONTRIBUTING.md` says which document wins.
+- Changed: `plan.md`, `issues.md`, and `docs/review/` moved to `docs/archive/` as history.
+- Added: `docs/onboarding/`, with how to get started and the AI rules: AI is welcome as a tool, and a human always reviews before committing.
+
+### M4-07 Loot composes items: default materials and size (#95)
+- Changed: a loot row's `material` lands only on items whose `default_materials` include it; any other item drops in its first default material, valued by the material that landed.
+- Added: `size` on loot rows (`undersized`, `normal`, `oversized`): a weapon moves its dice one rung and its attack by ±10, and is valued at 75 or 150 percent; the loot result names a sized weapon's `size`, `dice`, and `attack`. Giants drop oversized weapons, the goblin skirmisher undersized ones.
+- Changed: a row's overrides may list `default_materials`; the elven wood longbow is found only in elven wood.
+
+### M5-03 Move the container runner and agent image to devops-tools (#96)
+- Changed: the toolchain and agent containers run through `devops-tools container`, configured by `[tool.devops-tools.container]` in `tools/devops/pyproject.toml`; every shim in `scripts/` is one call to it; `container/Dockerfile` builds on the devops-tools base image.
+- Removed: the local `devops` CLI and its tests, `container/agent.Dockerfile`, and `container/entrypoint.sh` (breaking for anyone calling `devops` directly).
+- Changed: the toolchain Python is 3.13.12 (was 3.13.18), the base image's; the pip cache volume is a uv cache volume, `riftweave-uv-cache`.
+- Added: `scripts/devcontainer-image.sh` builds the agent image for the devcontainer and tags it `riftweave-agent:devcontainer`.
+
+### APP-03 Agent CLI (#98)
+- Added: the `riftweave` agent CLI (`backend/cmd/riftweave`): `list`, `describe <command>`, and `<command> [file]` with JSON in and out; errors as JSON on stderr, with exit codes 0 ok, 1 rule error, 2 bad input, 3 no ruleset; `docs/backend/cli.md`.
+- Added: `backend/contract` embeds the contract files in the binary.
+
+### M2-08 Luck growth of HP, mana, and stamina (#99)
+- Added: issue M2-08: each level-up after the first adds a luck roll from 0 to half LCK to HP, mana, and stamina on top of their fixed growth, stored as growth on the actor; stamina becomes a derived stat; the progression docs are made to match the data.
+- Changed: `level_up` requires `hp_roll`, `mp_roll`, and `sp_roll` and returns `gain`; the actor stores `growth`, and `sp` is a derived stat **(breaking)**.
+
+### M5-21 Move merged issues to done.md: M2, M3-01, M4-03, M5-17, APP-02 (#94)
+- Changed: eight merged issues (M2-01, M2-03, M2-05, M2-06, M3-01, M4-03, M5-17, APP-02) move from their story files to `docs/stories/done.md`, with the PR number and merge date.
+
+### M5-20 Wuxing becomes a module, the reference for cross-cutting modules (#93)
+- Changed: `ruleset/data/wuxing/` moved to `ruleset/modules/wuxing/`, with its vectors and the bestiary's phase-coverage test **(breaking)**.
+- Changed: `phase` is optional on monsters, monster templates, races, gems, crafted items, and engraving jewels.
+- Added: the Go backend loads modules; `core.Open` loads every module beside `ruleset/data`, and `wuxing` is a rule error with the module off.
+- Added: a Wuxing walkthrough in `docs/modules/module-system.md`.
+
+### M4-03 Bestiary to the content floor (#84)
+- Added: 37 monsters (48 in all) from level 1 to 30; monsters have `attacks`, `resist`, and `role`; every phase and damage type is used as an attack and as a resistance; `ruleset/scripts/test_bestiary.py` checks the floor; a drop row for each.
+- Changed: the 11 older monsters' HP and damage are in their tier's bands; `monster_damage` and `monster_hits_to_kill` are gates and read the role; base growth caps an attribute at 10.
+- Added: derived monsters: a monster's `base` may be another monster (`core:monster/<key>`), whose merged entry it inherits, with attributes and HP moved by the type's growth on a level change; `templates` on a row and `monsters/templates.json` with five element templates (`fire`, `frost`, `storm`, `acid`, `venom`) that set the phase, the attacks' damage type, resistance, tags, and a label prefix; the `ooze` creature type; the ooze, fire ooze, frost ooze, and giant.
+- Changed: 13 monsters derive from a family's base monster (acid ooze from the ooze, the frost and storm giants from the giant, and so on); the frost giant's maul deals frost; monster names come from folklore, and `test_bestiary.py` rejects names from other games.
+- Added: issue M4-08: drops move onto monster rows, with a default per creature type, inheritance through base monsters and templates, and rolls that scale with level; the loot file keeps the tables and an optional `drops` override for modules.
+
+### M5-18 Alpha playtest through the human CLI (#92)
+- Added: an agent playtest driver (`ruleset/scripts/playtest_driver.py`) and eight agent-played sessions to level 30 that replay to the same actor (`docs/playtests/`); the human pass is still to come.
+- Added: issues APP-12, APP-13, M3-17, M3-18, and M5-50 from the runs' findings.
+
+### M2-06 Gated block and dodge perks (#90)
+- Added: the Shield Training, Spell Ward, and Bulwark block perks and the Sidestep, Armored Evasion, and Riposte dodge perks, with combat and actions vectors.
+- Added: combat reads `defender.modifiers` (adds on `evasion`, `block`, `shield_dr`; the `block_magic`, `bulwark`, and `riposte` grants) and returns `counter`; the actions command reads `add` modifiers on an action's key.
+
+### M3-02 Spell list to the content floor (#91)
+- Changed: the issue now also covers spells that disarm traps, dispel arcane hazards, and unlock locks, and hazard kinds (`mechanical`, `natural`, `arcane`) that pick the detect and disarm skill; it needs M4-04.
+- Added: 62 spells (70 in all, 5 to 9 per color, levels 1 to 30), among them Disarm Trap, Greater Disarm, Unlock, Greater Unlock, Dispel Ward, and Greater Dispel; the effects `damage_radiant`, `damage_necrotic`, `damage_psychic`, `damage_thunder`, `damage_acid`, `disarm_hazard`, and `unlock`; `ruleset/scripts/test_spells.py`.
+- Added: hazard `nature` (`mechanical`, `natural`, `arcane`) and, for arcane hazards, `color`: an arcane hazard is detected and disarmed with its color's magic skill; the hazard command's `spell` op.
+- Changed: `summon` has no default color; seven reserved effects are now used; a spell effect's parameter may name equipment (`core:weapon/<key>`).
+- Changed: a spell's mana cost comes from its effects alone (`0.1 × baseCost × magnitude × duration`, an area term, and a target multiplier, after Morrowind and Daggerfall), never the caster's level; `baseCost` on every spell effect; `spell_cost` in `casting/core.json`; every spell repriced (fire bolt 6, was 5).
+
+### M3-06 Spell knowledge, template spells, and uncraftable effects (#89)
+- Added: issue M3-06: learned spells and the Research downtime action teach effects for spellcrafting; `craftable` and `uncraftable_parameters` on effects (mana regen, teleport, mark and recall, pocket storage, bound weapons, and summons are uncraftable; absorb and drain stay craftable); `template` spells that show the cost formula.
+- Added: `craftable` and `uncraftable_parameters` on effects, `template` on spells, and the `research` costs in `casting/core.json`.
+- Added: the `spellcraft` command (`craft`, `learn`, `research`) in Python and Go, with its vectors in `spellcraft.json`.
+- Added: the `teleport`, `mark`, `recall`, and `storage` effects and the Divine Intervention, Mark, Recall, and Pocket Storage spells.
+- Added: `docs/core/casting.md` says what the `world` target reaches.
+
+### M2-01 Perk catalogue to the content floor (#86)
+- Added: 62 perks (76 in all) across five level tiers, every attribute, and the combat, magic, social, stealth, knowledge, survival, and utility groups; `ruleset/scripts/test_perks.py` checks the floor.
+- Changed: every perk emits `modifiers` (source `feature:<key>`, origin `trained`), the 14 older perks included; ranked values are per rank.
+
+### M2-03 Multi-level example characters as vectors (#86)
+- Added: `ruleset/data/examples/characters.json` (`character_example.schema.json`), Borin and Sefa from creation to level 10; `ruleset/scripts/test_characters.py` replays them and generates `ruleset/tests/vectors/characters.json` and the tables in `character-creation.md`.
+
+### M3-01 Casting procedure: decide scope, then specify (#88)
+- Added: `docs/core/casting.md`, `ruleset/data/casting/core.json` (`casting.schema.json`), and the `casting` command (gate, mana and reagent cost, one resolution on the color skill with an armor penalty, concentration, dispel) in Python and Go, with its vectors.
+- Added: spells have a required `level` and an optional `concentration`; the `dispel` effect and the `dispel_magic` spell.
+- Changed: `silenced` blocks every cast; verbal and somatic components, counterspell, and margin-scaled magnitudes are not core.
+
+### M2-05 Equipment to the content floor (#87)
+- Added: 13 weapons (every weapon skill has three, across price tiers), 10 accessories, 15 consumables, and `equipment/gear.json` with tools and adventuring gear (`core:gear/<key>`); `docs/modules/equipment.md`; `ruleset/scripts/test_equipment.py`.
+- Added: an optional `gear` block on equipment (`modifiers`, `uses`); a tool emits `add` on its skill, origin `equipment`.
+- Fixed: the `crossbow` base names its skill.
+- Changed: healing potions restore 20, 40, and 80 HP (were 50, 100, 200), the mana potion 15 (was 40), the stamina potion 30 (was 60); food heals over time, and a duration on a restore effect makes its magnitude per second.
+- Added: weapon `size` (`undersized`, `normal` by default, `oversized`), one rung down or up `combat/dice_ladder.json`, with +10 or −10 to the attack and 75% or 150% of the price; a sized weapon is composed from its base, not a row.
+- Changed: every distance is in units (grid squares; 1.5 m for tabletop play): race speed, weapon range, area radius, and distances in descriptions.
+- Changed: equipment bases list `default_materials` (was `valid_materials`): what a base is found and sold in, not a limit. Any material may be crafted onto any base.
+- Changed: an applied effect's `duration` is whole seconds from 1, and 1, the default, is instant (was 0 or omitted); magnitude is per second.
+
+### M5-17 Move merged issues to done.md and focus M3 (#78)
+- Changed: six merged issues move from their story files to `docs/stories/done.md`, with the PR number and merge date; the focus moves from M1, now closed, to M3.
+
+### M2-04 Races and backgrounds emit modifiers only (#79)
+- Added: `modifiers` on all 18 racial traits and an optional `natural_weapon` on features (catman claws); `ruleset/scripts/ancestry_reference.py` reads a race, its lineage, its traits, and a background as contract modifiers; `test_ancestry.py` covers the lineage schema rules for every role.
+
+### M4-04 Traps and environmental hazards (#81)
+- Added: `ruleset/data/hazards/core.json` (`hazard.schema.json`) with twelve traps and environment hazards; `docs/core/hazards.md`; the `hazard` command (detect, disarm, trigger) and its vectors.
+- Changed: `core:check/<key>` references are checked by `validate.py`; `poison_weakness` is no longer reserved.
+- Added: the `hazard` command in the Go core (`backend/internal/hazard`), with the hazards and their check rows resolved to skills when the data loads; every vector passes in Go as well as in Python.
+
+### M3-03 Cover, flanking, terrain, and called shots as modifiers (#80)
+- Added: `ruleset/data/combat/situations.json` (`situation.schema.json`): nine situations (cover, flanking, prone, unseen, shooting into melee) and five called-shot locations as attack modifiers; the `stand_up` action; the `combat` command takes `range`, `situations`, `called_shot`, and attacker and defender `flags`, and returns `riders`.
+- Changed: `resolution` stacks its attack modifiers by the one stacking rule instead of summing them.
+- Changed: the Go core (`backend/`) reads `combat/situations.json` and takes the new `combat` inputs, and its `resolution` stacks attack modifiers the same way, so every vector passes in Go as well as in Python.
+
+### M4-05 Encounter and balance validation (#82)
+- Added: `ruleset/data/balance/core.json` (`balance.schema.json`): the combat guideline bands as tiers and five checks, each a `gate` or a `warn`, with accepted findings; `ruleset/scripts/balance_report.py`, run in CI with `--gate`; `docs/core/balance.md`.
+
+### APP-02 Go core: the kernel in Go, every vector in CI (#83)
+- Added: `backend/`, a Go module (standard library only) that loads `ruleset/data/` into flat tables, compiles formulas to flat programs, and implements all 12 commands; `go test ./...` runs every golden vector through it and checks the command list against `backend/contract/`.
+- Changed: CI has a `backend` job (gofmt, vet, vectors in Go); a new kernel function needs a Go command as well as a runner, a checklist row, and a contract file.
+- Added: the Go core's rule errors carry a type an adapter can match with `errors.As`: `core.NotDefinedError` (an unknown key) and `core.MissingInputError` (input a rule needs); the error text is unchanged. Loading the ruleset reports every broken file and row in one run, not only the first.
+
+### M4-06 Looter shift: Luck and perks on loot rolls (#77)
+- Added: the looter shift: Luck (`formulas/loot_luck.json`, `(LCK - 5) * 2`) and `add loot_roll` modifiers move every loot table roll and every `chance`; the Scavenger perk (+10 per rank); the `loot` command takes `actor` and `modifiers` and returns `looter_shift`.
+
+### M5-14 Work the backend alongside the rules (#72)
+- Changed: the APP story no longer waits on core issues; a rule issue that adds or changes a function also updates the backend contract and, once it exists, the Go core.
+- Changed: an issue over 20 files that changes both the ruleset and the backend splits into `<issue-id>-ruleset-<slug>` and `<issue-id>-backend-<slug>`, the ruleset PR first, sharing one changelog fragment.
+- Changed: branches are `<issue-id>-<slug>` for people and agents alike; the `agent/<name>/` prefix is dropped.
+
+### M5-11 Gate post-1.0 modules on the 1.0 release (#69)
+- Changed: every post-1.0 module issue without a parent in its story needs M5-09, so `roadmap-order` blocks post-1.0 modules until `v1.0.0`.
+
+### M4-02 Loot and treasure tables (#71)
+- Added: `ruleset/data/loot/core.json` and `loot.schema.json`: five d100 loot tables, loot rows for every core monster (a table or an item, with `rolls`, `chance`, `shift`, and `material`), and a treasure budget per encounter level as a formula tree; `docs/core/loot.md`; `loot` vectors; `test_loot.py` checks coverage, entry order, and the budget per table and per monster.
+
+### M1-05 Modifier stacking and condition vectors (#73)
+- Added: `docs/core/modifier.md` fixes the order (expire, dedupe, add, mul, set) and how conditions are applied and removed; `conditions` vectors for all 24 conditions and more `modifiers` vectors for every op.
+- Added: `ruleset/data/origins/core.json` with twelve origins (arcane, divine, primal, alchemy, enchantment, martial, morale, environment, equipment, trained, innate, condition), each `highest` or `add`; an optional `origin` on modifiers and applied effects.
+- Changed: a modifier's `duration` is an enum (`turns`, `uses`, `while_equipped`, `while_applied`, `permanent`) with an optional `turns` count.
+- Fixed: same-source modifiers on two different targets no longer replace each other.
+- Changed: same source keeps the strongest modifier, not the latest; modifiers of one `highest` origin on one target keep only the strongest bonus and penalty, and different origins stack.
+
+### M5-16 Move merged issues to done.md (#76)
+- Changed: eighteen merged issues move from their story files to `docs/stories/done.md`, with the PR number and merge date.
+
+### M1-01 Reconcile docs/modules/combat.md with the kernel (#70)
+- Changed: `docs/modules/combat.md` is commentary on `docs/core/`: one rule set, no bonus action, reaction slot, d20 initiative, crit confirmation, or per-mode columns; real-time clients get a presentation section; the HP table matches `derived/core.json`.
+- Added: the two worked examples as `combat` vectors (`example 1a` to `example 2c`).
+- Fixed: `armor.md` subtracts shield DR and armor DR on a block, as the pipeline does; condition and effect descriptions no longer name bonus actions or a reaction slot.
+
+### APP-01 Command contract: commands and their schemas as data (#74)
+- Added: `backend/contract/`: a command file with input and result schemas for each of the 12 kernel and module functions, a meta-schema, and shared definitions; `docs/backend/README.md`; `test_contract.py` checks every vector and reference result against them.
+- Changed: CI also runs on changes under `backend/` and `docs/backend/`; a new kernel function needs a contract file as well as a runner and a checklist row.
+
+### M5-15 One file per decision (#75)
+- Changed: decisions go in `docs/decisions/<issue-id>.md`, one file per issue; `docs/decisions.md` is frozen as the log up to 2026-11-04.
+
+### M5-13 Use devops-tools v0.3: regenerate the roadmap table on rebase (#68)
+- Changed: devops-tools and its reusable workflows move to v0.3.0; the rebase regenerates the `ROADMAP.md` story table instead of merging it, and keeps both sides of added lines in `docs/core/vectors.md`.
+
+### M3-04 Wuxing interaction vectors (#59)
+- Added: `wuxing` golden vectors for all 20 ordered phase pairs, identity, missing phases, and the insulting gate; `ruleset/scripts/wuxing_reference.py`; a `gate` on the insulting cycle in `wuxing.schema.json` and `core.json`.
+- Removed: the unreachable reverse-cycle (`1 / multiplier`) lookup and the two copies of the interaction function in the combat and crafting simulators.
+
+### M5-07 Key stability and versioning policy (#56)
+- Added: `docs/core/versioning.md` (semver, what is breaking, the deprecation window) and `ruleset/scripts/key_diff.py`, which lists the keys removed and added between two git refs and exits 1 on a removal.
+
+### M1-04 Rest and recovery rules as data (#54)
+- Added: `ruleset/data/rest/` with short rest, long rest, and end-of-combat recovery for hp, mp, stamina, ap, and conditions; `rest.schema.json`; `docs/core/rest.md`; the `rest` golden vectors and reference runner.
+
+### M5-12 Put the reference backend in scope (#65)
+- Added: story APP (`docs/stories/07-backend.md`): a Go reference backend behind a language-neutral command contract, with an agent CLI, a human CLI, an HTTP API server, and an Angular frontend; the Go core runs every vector in CI; not a 1.0 gate.
+- Changed: ROADMAP, AGENTS, and CLAUDE no longer put every UI out of scope; game engines and VTT code still are.
+
+### M4-01 Economy: currency, price formula, merchants (#58)
+- Added: `docs/core/economy.md`; `ruleset/data/economy/` with denominations, the barter check, and two merchants; `economy.schema.json`; the `price` formula; the `economy` golden vectors and reference runner.
+
+### M1-02 Combat pipeline as data, formulas, and vectors (#60)
+- Added: `docs/core/combat.md` (the order of operations), `ruleset/data/combat/pipeline.json` (crit and pierce trees), a `pipeline` object in `combat.schema.json`, a `formulaNode` definition in `schema.json` and a `var` formula leaf, and the `combat` golden vectors with a reference runner.
+- Changed: `docs/modules/combat.md` points at the pipeline as the authority for the physical tree.
+- Changed: evasion is a defender reaction rolled after a hit, contested on margin like block, against the raw evasion skill; the defender takes one reaction per attack, evade or block. The `combat` vectors take `defender.reaction` (`kind` `evade` or `block`) instead of `defender.block`, and report `evaded`.
+- Changed: the attack's `delivery` decides the reaction: `single` is evaded whole, an evade halves `area` damage (`area_evade_damage` tree), and `instant` takes no evade or block. Evade is no longer limited to physical damage types; block is. Adds issues M3-05 (spell delivery and save rolls) and M2-06 (gated block and dodge perks).
+- Changed: evade and block rolls use the d100 resolution function: a reaction roll of 100 fumbles, and the defender's LCK crit window tags `crit` in `reaction_tags` (no effect yet).
+
+### M5-08 Integrity gates (#62)
+- Added: `validate.py` fails on any `core:<category>/<key>` string that does not resolve, anywhere in the data or modules, and on a core effect that is neither referenced nor marked `reserved`; `reserved` on `effect.schema.json`; `namespacedRef` in `schema.json`; `docs/core/integrity.md`; `test_integrity.py`.
+- Changed: reference properties in the background, condition, crafted item, effect, feature, ingredient, race, recipe, and spell schemas require a namespaced reference instead of any string. **(breaking)** for data that used a bare string there.
+- Changed: 26 effects no data uses yet are marked `reserved`.
+
+### M1-08 CI runs unit tests and vectors (#61)
+- Changed: the validate workflow also runs the unit tests and the golden vectors, and its path filter covers `ruleset/**`, `.github/**`, `Dockerfile`, `docs/core/**`, and `docs/stories/**`.
+
+### M1-03 Progression as data: XP, skill points, perk cadence (#57)
+- Added: `ruleset/data/progression/` with the XP and skill-point formulas, level and skill caps, tag-skill cost ratio, and perk cadence; `progression.schema.json`; a `formulaNode` definition in `schema.json` and a `var` formula leaf; `docs/core/progression.md`; the `progression` golden vectors and reference runner.
+- Changed: `docs/modules/progression.md` cites the data for these numbers.
+
+### M1-07 One test runs every vector file (#48)
+- Added: One test runs every vector file; a checklist in `docs/core/vectors.md` names each kernel function's vectors.
+
+### POST-05 Factions and reputation module (#51)
+- Added: Factions and reputation module: `factions` collection and schema, three factions, standings and ranks that emit contract modifiers, one-hop spillover, and vectors.
+
+### M5-10 Keep both sides of decision-log additions in the rebase (#53)
+- Fixed: the rebase workflow keeps both sides when open pull requests only add sections to `docs/decisions.md`, so it no longer leaves every such branch for a person; devops-tools and both shared workflows are pinned to `v0.2.0`.
+
+### M2-02 Skill audit: no orphan skills (#49)
+- Added: Skill audit: every skill has a governing attribute and a consumer; `checks` collection (35 rows), `bound_weapon` effect, `skill_audit.py`; `attributes.md` seeds match the data.
+
+### M1-06 Resolve the traits vs features fork (#52)
+- Changed: Racial traits are `racial_trait` rows in `features`; `traits/core.json` and `trait.schema.json` are removed and race traits use `core:feature/<key>` refs **(breaking)**.
+
+### M5-02 Changelog fragments instead of CHANGELOG edits (#50)
+- Changed: each pull request adds `changes/<issue-id>.md` instead of a `CHANGELOG.md` line, so parallel pull requests no longer conflict on the changelog; the owner moves the fragments into `CHANGELOG.md` with `devops-tools changelog-fragments release`. Rules in `changes/README.md`; CI checks every pull request.
+
 ## [Unreleased]
 
 ### Added

@@ -132,8 +132,8 @@ test('an edited backup is flagged, and one from other rules says so', async ({ p
   const flagged = await openFresh(browser, baseURL!, 'edited.riftweave.json', edited);
   await expect(flagged.getByText('This file does not replay to the character it holds')).toBeVisible();
   await expect(flagged.getByRole('button', { name: 'Keep the saved character' })).toBeVisible();
-  const older = await openFresh(browser, baseURL!, 'older.riftweave.json', { ...saved, rules_version: '0.0.1' });
-  await expect(older.getByText(/made with rules 0\.0\.1 and was replayed under rules \S+; the result is the same/)).toBeVisible();
+  const older = await openFresh(browser, baseURL!, 'older.riftweave.json', { ...saved, rules_version: '0.0.0' });
+  await expect(older.getByText(/made with rules 0\.0\.0 and was replayed under rules \S+; the result is the same/)).toBeVisible();
 });
 
 test('a dev build puts rw in the console (APP-48)', async ({ page }) => {
