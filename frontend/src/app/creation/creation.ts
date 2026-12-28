@@ -5,7 +5,7 @@ import { API } from '../api';
 import { CHARACTER_STORE, Characters, DRAFT_ID, type CharacterSync } from '../characters';
 import { download } from '../files';
 import { I18n } from '../i18n';
-import { Saves } from '../saves';
+import { Play } from '../play';
 import { TranslatePipe } from '../translate-pipe';
 import { Alert } from '../ui/alert';
 import { Card } from '../ui/card';
@@ -15,7 +15,7 @@ import { PointStepper } from '../ui/point-stepper';
 import { StatGrid } from '../ui/stat-grid';
 import { STEP_STATUS, StepProgress, type ProgressStep } from '../ui/step-progress';
 import { TextField } from '../ui/text-field';
-import { ask } from '../unsaved-work-guard';
+import { ask } from '../ask';
 import { ChoiceList, type Choice } from './choice-list';
 import { OPERATION, STEP, shownSteps, stepAfter, stepBefore, toggled, type Check, type Draft, type Rules } from './flow';
 import { COLLECTION, CreationOptions, type Row } from './options';
@@ -44,7 +44,7 @@ export class Creation {
   private readonly api = inject(API);
   private readonly store = inject(CHARACTER_STORE);
   private readonly characters = inject(Characters);
-  private readonly saves = inject(Saves);
+  private readonly playService = inject(Play);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
   readonly options = inject(CreationOptions);
@@ -220,9 +220,10 @@ export class Creation {
   play(): Promise<void> {
     return this.attempt(async () => {
       const finished = this.finished()!;
-      const saved = await this.store.get(finished.character.id);
-      await this.saves.begin(finished.name, await this.api.startSession(saved!.data));
-      await this.router.navigateByUrl(PLAY_ROUTE);
+      await this.characters.select(finished.character.id);
+      const target = this.playService.returnTo ?? PLAY_ROUTE;
+      this.playService.returnTo = null;
+      await this.router.navigateByUrl(target);
     });
   }
 

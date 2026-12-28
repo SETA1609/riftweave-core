@@ -1,6 +1,7 @@
+<rw-play-game />
 <rw-alert [message]="error()" />
-@if (save(); as game) {
-  <rw-card [title]="game.name">
+@if (game(); as active) {
+  <rw-card [title]="active.name">
     <div class="pools">
       @for (pool of pools(); track pool.key) {
         <rw-pool-bar [attr.data-pool]="pool.key" [attr.data-tone]="pool.tone" [label]="'abbr.' + pool.key | t" [value]="pool.value" [max]="pool.max" [tone]="pool.tone" />
@@ -55,6 +56,6 @@
         <rw-card [title]="'play_sheet.result' | t"><rw-record [entries]="shown" /></rw-card>
       }
   </rw-panel-grid>
-} @else {
+} @else if (noGame()) {
   <p>{{ 'play_sheet.no_game' | t }} <a routerLink="/play/character_creation">{{ 'menu.character_creation' | t }}</a></p>
 }

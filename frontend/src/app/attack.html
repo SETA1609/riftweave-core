@@ -1,10 +1,11 @@
+<rw-play-game />
 <rw-card [title]="'attack.title' | t">
   <fieldset>
     <legend>{{ 'attack.attacker' | t }}</legend>
-    <rw-number-field [label]="'attack.skill' | t" [(value)]="attackerSkill" />
+    <rw-number-field [label]="'attack.skill' | t" [(value)]="attackerSkill" (input)="typed.skill = true" />
     <rw-number-field [label]="'abbr.d100' | t" [min]="1" [max]="100" [(value)]="attackerRoll" />
     <button type="button" class="btn btn-outline btn-sm" (click)="rollAttack()">{{ 'attack.roll_button' | t }}</button>
-    <rw-number-field [label]="'abbr.LCK' | t" [(value)]="luck" />
+    <rw-number-field [label]="'abbr.LCK' | t" [(value)]="luck" (input)="typed.luck = true" />
   </fieldset>
   <fieldset>
     <legend>{{ 'attack.defender' | t }}</legend>

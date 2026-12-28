@@ -3,25 +3,18 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import combat from '../../ruleset/tests/vectors/combat.json' with { type: 'json' };
-import { createCharacter, inCard } from './helpers';
+import { createCharacter, inCard, pickCharacter } from './helpers';
 
 /** The value of an entry of a card: a stat tile for a number, a table cell for the rest (helpers.ts). */
 const cell = inCard;
-
-test('the sheet computes stats and creates a character', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByLabel('str', { exact: true }).fill('7');
-  await page.getByRole('button', { name: 'Compute stats' }).click();
-  await expect(cell(page, 'Derived stats', 'hp')).toHaveText(/^\d+$/);
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"str": 7');
-});
 
 test('an attack shows the result its vector expects', async ({ page }) => {
   const vector = combat[0] as { attacker: { skill: number; roll: number; attributes: { lck: number } };
     defender: { evasion_skill: number; armor_dr: number; hp: number }; damage: { roll: number; type: string };
     expect: Record<string, unknown> };
+  await pickCharacter(page);
   await page.goto('/#/play/attack');
+  await expect(page.getByRole('main')).toContainText('Playing as Mira Vell');
   await page.getByLabel('skill', { exact: true }).fill(String(vector.attacker.skill));
   await page.getByLabel('d100', { exact: true }).fill(String(vector.attacker.roll));
   await page.getByLabel('LCK', { exact: true }).fill(String(vector.attacker.attributes.lck));
@@ -102,9 +95,7 @@ test('a playthrough is saved as it runs, and a reload resumes it', async ({ page
 
 /** Create a character, then download its backup; returns the file's JSON. */
 async function backup(page: Page): Promise<Record<string, unknown>> {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await createCharacter(page);
   await page.goto('/#/play/saved_games');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download backup' }).click();
@@ -146,8 +137,8 @@ test('an edited backup is flagged, and one from other rules says so', async ({ p
 });
 
 test('a dev build puts rw in the console (APP-48)', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await expect(page.getByRole('button', { name: 'Create character' })).toBeVisible();
+  await page.goto('/#/');
+  await expect(page.getByRole('heading', { name: 'Riftweave' })).toBeVisible();
   // The console module loads after bootstrap, by a dynamic import.
   await page.waitForFunction(() => 'rw' in globalThis);
   const help = await page.evaluate(() => (globalThis as unknown as { rw: { help(): string } }).rw.help());
@@ -178,13 +169,12 @@ test('Import opens a character file, and stops on a module this browser does not
 });
 
 test('character creation exports a file in the one layout both apps write (APP-30)', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await createCharacter(page);
+  await page.goto('/#/characters');
   const downloading = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export character' }).click();
+  await page.locator('rw-entity-card').getByRole('button', { name: 'Export' }).click();
   const file = await downloading;
-  expect(file.suggestedFilename()).toBe('character.riftweave.json');
+  expect(file.suggestedFilename()).toMatch(/^brunna-[0-9a-f]{8}\.riftweave\.json$/);
   const text = await readFile(await file.path(), 'utf8');
   const sortKeys = (value: unknown): unknown => Array.isArray(value) ? value.map(sortKeys)
     : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, sortKeys((value as Record<string, unknown>)[key])])) : value;
@@ -214,13 +204,13 @@ test('the spell editor loads fire_bolt, flags a broken ref as you type, and down
 
 test('switching the language changes the play and character screens without a reload (FE_S11_04)', async ({ page }) => {
   const screens: [string, string, string][] = [
-    ['/#/play/quick_sheet', 'Compute stats', 'Werte berechnen'],
     ['/#/play/skill_resolution', 'Roll d100', 'W100 würfeln'],
     ['/#/play/attack', 'Defender', 'Verteidiger'],
     ['/#/play/saved_games', 'Download a backup to keep a game safe', 'Lade eine Sicherung herunter'],
     ['/#/characters', 'Import a character file', 'Charakterdatei importieren'],
     ['/#/import', 'Open file', 'Datei öffnen'],
   ];
+  await pickCharacter(page);
   for (const [path, english, german] of screens) {
     await page.goto(path);
     await expect(page.getByText(english).first(), path).toBeVisible();
@@ -236,7 +226,7 @@ test('switching the language changes the play and character screens without a re
 
 test('the navbar stays on top while a long screen scrolls (FE_S08_17)', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 600 });
-  await page.goto('/#/play/quick_sheet');
+  await page.goto('/#/settings');
   const navbar = page.locator('rw-navbar');
   await expect(navbar).toBeVisible();
   // Make the screen longer than the window, then scroll to its end.

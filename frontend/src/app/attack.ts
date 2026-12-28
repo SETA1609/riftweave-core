@@ -1,9 +1,11 @@
 // The attack resolver: every combat input is a field, every roll an input, and the result is shown
 // in pipeline order (docs/core/combat.md).
-import { Component, computed, inject, signal } from '@angular/core';
-import { API, type CombatInput, type CombatResult } from './api';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { API, type CombatInput, type CombatResult, type StoredActor } from './api';
 import { I18n } from './i18n';
-import { rollD100 } from './saves';
+import { PLAY, Play } from './play';
+import { PlayGame } from './play-game';
+import { Saves, rollD100 } from './saves';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
@@ -22,11 +24,12 @@ import de from '../locales/attack/de.json';
 import en from '../locales/attack/en.json';
 import es from '../locales/attack/es.json';
 
+const UNARMED = 'unarmed';
 const STEPS = ['outcome', 'target', 'margin', 'crit', 'evasion_rate', 'block_rate', 'evaded', 'blocked', 'damage', 'hp', 'counter', 'stagger_ap'] as const;
 
 @Component({
   selector: 'rw-attack',
-  imports: [Alert, Ammunition, ApBudget, AttackSequence, Card, RecordView, NumberField, SelectField, TextField, TranslatePipe],
+  imports: [Alert, Ammunition, ApBudget, AttackSequence, Card, PlayGame, RecordView, NumberField, SelectField, TextField, TranslatePipe],
   templateUrl: './attack.html',
   styleUrl: './attack.css',
 })
@@ -34,10 +37,22 @@ export class Attack {
   constructor() {
     inject(I18n).register('attack', { en, de, es });
     inject(I18n).register('attack_panels', { en: panelsEn, de: panelsDe, es: panelsEs });
+    effect(() => {
+      const state = this.play.state();
+      const save = this.saves.current();
+      if (state !== PLAY.Ready || save === null || save.id === this.prefilled) return;
+      this.prefilled = save.id;
+      const actor = save.session.actor;
+      untracked(() => void this.prefill(actor));
+    });
   }
 
   private readonly api = inject(API);
   private readonly i18n = inject(I18n);
+  private readonly play = inject(Play);
+  private readonly saves = inject(Saves);
+  private prefilled = '';
+  readonly typed = { skill: false, luck: false };
   /** The stances by their rule keys, which stay as the data writes them; only "none" is a word of the app. */
   readonly stances = computed<readonly Option[]>(() => [{ value: '', label: this.i18n.translate('attack.no_stance') }, { value: 'dodge', label: 'dodge' }, { value: 'block', label: 'block' }]);
   readonly deliveries = computed<readonly Option[]>(() => [{ value: 'single', label: 'single' }, { value: 'area', label: 'area' }, { value: 'instant', label: 'instant' }]);
@@ -68,6 +83,32 @@ export class Attack {
 
   rollAttack(): void {
     this.attackerRoll.set(rollD100());
+  }
+
+  private async prefill(actor: StoredActor): Promise<void> {
+    try {
+      const skill = await this.skillOf(actor);
+      const value = await this.api.readSkill(actor, skill);
+      // A number the player typed is theirs.
+      if (!this.typed.skill) this.attackerSkill.set(value);
+      const luck = (actor.attributes as unknown as Record<string, unknown> | undefined)?.lck;
+      if (typeof luck === 'number' && !this.typed.luck) this.luck.set(luck);
+    } catch {
+      // Leave the form's defaults when the core cannot answer.
+    }
+  }
+
+  /** The equipped weapon's skill, the first by slot name, else unarmed, as a session step reads it. */
+  private async skillOf(actor: StoredActor): Promise<string> {
+    const { equipped = {}, inventory = [] } = actor as unknown as { equipped?: Record<string, number>; inventory?: readonly { id: number; base: string }[] };
+    const held = Object.keys(equipped)
+      .sort()
+      .map((slot) => inventory.find((item) => item.id === equipped[slot])?.base);
+    if (held.length === 0) return UNARMED;
+    const listed = await this.api.catalog({ operation: 'list', collection: 'weapons' } as never);
+    const skills = new Map((listed.rows ?? []).map(({ ref, row }) => [ref, (row as { weapon?: { skill?: string } }).weapon?.skill]));
+    const skill = held.map((base) => (base === undefined ? undefined : skills.get(base))).find((one) => one !== undefined);
+    return skill === undefined ? UNARMED : skill.slice(skill.lastIndexOf('/') + 1);
   }
 
   /** The `combat` input the form describes; a field the form leaves out is left out. */

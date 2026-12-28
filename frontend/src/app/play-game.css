@@ -1,0 +1,5 @@
+:host { display: block; }
+.play-game { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.play-game p { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.write-back { margin: 0 0 var(--space-2); padding: var(--space-2) var(--space-3); font: var(--body-sm); color: var(--muted); background: var(--surface-container); border: 1px solid var(--outline-variant); border-radius: var(--radius); overflow-wrap: anywhere; }

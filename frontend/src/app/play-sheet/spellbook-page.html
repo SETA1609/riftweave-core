@@ -1,5 +1,6 @@
+<rw-play-game />
 <rw-alert [message]="error()" />
-@if (save()) {
+@if (game()) {
   <rw-panel-grid>
     @for (book of [actor()]; track book) {
       <rw-spellbook [actor]="book" [busy]="busy()" [linked]="false" (act)="play($event)" />
@@ -29,6 +30,6 @@
       <rw-card [title]="'play_sheet.result' | t"><rw-record [entries]="shown" /></rw-card>
     }
   </rw-panel-grid>
-} @else {
+} @else if (noGame()) {
   <p>{{ 'play_sheet.no_game' | t }} <a routerLink="/play/character_creation">{{ 'menu.character_creation' | t }}</a></p>
 }

@@ -1,15 +1,9 @@
 // The play sheet (FE_S28_02, frontend/src/app/play-sheet/play-sheet.md): a saved character rests and
 // uses an item, the pools are the core's, a reload resumes them, and the saved session replays.
 import { expect, test, type Page } from '@playwright/test';
+import { createCharacter } from './helpers';
 
 const REPLAY = 'http://127.0.0.1:8080/v1/sessions/replay';
-
-async function createCharacter(page: Page) {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
-  await page.goto('/#/play/character');
-}
 
 /** Lowers the saved character's pool, as a fight would, and reloads the page on it. */
 async function wound(page: Page, pool: string, to: number) {
@@ -41,9 +35,15 @@ function savedSession(page: Page) {
         const open = indexedDB.open('riftweave');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
-          const all = open.result.transaction('saves').objectStore('saves').getAll();
-          all.onsuccess = () => resolve(all.result[0].session);
-          all.onerror = () => reject(all.error);
+          const transaction = open.result.transaction(['saves', 'steps']);
+          const saves = transaction.objectStore('saves').getAll();
+          const steps = transaction.objectStore('steps').getAll();
+          transaction.oncomplete = () => {
+            const save = saves.result[0];
+            const log = steps.result.filter((step) => step.save_id === save.id).map((step) => step.entry);
+            resolve({ ...save.session, log });
+          };
+          transaction.onerror = () => reject(transaction.error);
         };
       }),
   );

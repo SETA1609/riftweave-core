@@ -10,5 +10,8 @@
   "print": "Bogen drucken",
   "view_character_creation": "Attribute und Werte",
   "view_spell_creation": "Zaubereditor",
-  "view_bestiary": "Werteblöcke"
+  "view_bestiary": "Werteblöcke",
+  "character": "Charakter",
+  "pick_character": "Charakter wählen",
+  "character_option": "{{name}} · Stufe {{level}}"
 }

@@ -8,7 +8,6 @@ import { API, type Api } from './api';
 import { Characters, type SavedCharacter } from './characters';
 import { I18n } from './i18n';
 import { portraitSource } from './portrait';
-import { Saves } from './saves';
 import { TranslatePipe } from './translate-pipe';
 import { Alert } from './ui/alert';
 import { Card } from './ui/card';
@@ -45,7 +44,6 @@ export class CharacterPage {
 
   private readonly api = inject(API);
   private readonly characters = inject(Characters);
-  private readonly saves = inject(Saves);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
   private readonly route = inject(ActivatedRoute);
@@ -85,12 +83,12 @@ export class CharacterPage {
     }
   }
 
-  /** Begin a game as this character and go to its sheet. */
+  /** Make this character the profile and go to its sheet; the play page starts the game. */
   async playAs(): Promise<void> {
     const saved = this.saved();
     if (!saved) return;
     try {
-      await this.saves.begin(saved.character.name, await this.api.startSession(saved.data));
+      await this.characters.select(saved.character.id);
       await this.router.navigateByUrl(PLAY_ROUTE);
     } catch (failure) {
       this.error.set(String(failure));

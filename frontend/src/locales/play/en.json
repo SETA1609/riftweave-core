@@ -1,0 +1,15 @@
+{
+  "pick_title": "Pick a character",
+  "pick_hint": "A play page starts from your current character.",
+  "play_as": "Play as {{name}}",
+  "playing_as": "Playing as {{name}}",
+  "new_game": "New game",
+  "changed": "{{name}} changed since this game was saved.",
+  "start_new": "Start a new game",
+  "resume": "Resume the game",
+  "save": "Save to character",
+  "saved": "Saved to {{name}}.",
+  "unchanged": "Nothing to save: {{name}} is up to date.",
+  "changed_elsewhere": "{{name}} was changed by the {{who}} on {{when}}. Nothing was written; the game is kept.",
+  "gone": "That character was deleted. Nothing was written."
+}

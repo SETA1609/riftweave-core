@@ -41,7 +41,18 @@ export async function createCharacter(page: Page): Promise<void> {
   await next.click();
   await page.getByRole('button', { name: 'Finish', exact: true }).click();
   await page.getByRole('button', { name: 'Play as this character' }).click();
+  await expect(page.locator('[data-pool="hp"] .figures')).toContainText(/\d+ \/ \d+/);
   if (size) await page.setViewportSize(size);
+}
+
+/** A character imported and picked, for a play page that needs one (FE_S25_18). */
+export async function pickCharacter(page: Page): Promise<void> {
+  await page.goto('/#/characters');
+  await page.locator('.drop input[type=file]').setInputFiles('../ruleset/tests/fixtures/files/character-synced.riftweave.json');
+  await expect(page.locator('rw-entity-card')).toHaveCount(1);
+  await page.goto('/#/play/pick_character');
+  await page.getByRole('button', { name: 'Play as Mira Vell' }).click();
+  await expect(page).toHaveURL(/#\/play\/character$/);
 }
 
 export { expect };

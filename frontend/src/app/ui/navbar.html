@@ -8,6 +8,8 @@
     <span class="pill" [title]="name"><span class="dot" aria-hidden="true"></span><span class="label">{{ 'nav.playing' | t }}</span> <span class="who">{{ name }}</span></span>
   }
 
+  <rw-profile-switcher class="in-bar" />
+
   <div class="controls">
     <rw-language-select [compact]="true" />
     <rw-theme-toggle />
@@ -48,6 +50,7 @@
           <p class="heading">{{ 'nav.session' | t }}</p>
           <span class="rules">{{ 'nav.rules' | t: { version: rulesVersion } }}</span>
         </div>
+        <rw-profile-switcher class="in-menu" />
         <p class="playing">
           @if (playing(); as name) {
             <span class="muted">{{ 'nav.playing' | t }}</span> {{ name }}

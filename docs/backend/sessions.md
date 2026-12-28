@@ -1,6 +1,6 @@
 # Sessions
 
-Modified: 2026-12-10
+Modified: 2026-12-27
 
 A session is one run of the game as [docs/core/state.md](../core/state.md) defines it: a starting actor and a log of commands, with the current snapshot beside them. The `session` command holds no rule. It fills a step's input from the actor, calls the same core command as any other caller, and writes the result back.
 
@@ -217,6 +217,41 @@ checked against the same file. [V 2026-12-16, `python test_arena_fighters.py`]
   written turn rule is a GD question. [U]
 - **The end.** A fight ends when a side has no fighter above 0 HP: `winner` is the other side.
   After 50 rounds it ends as `draw`. A step after the end is refused. A fighter at 0 HP is skipped.
+
+## Playing as the profile
+
+The profile is the current character of a single player ([files.md](files.md#the-character-list)). These are the web app's rules for the play pages (GD_S25_17); `FE_S25_07`, `FE_S25_18`, and `FE_S25_19` build them. The core, the contract, and the backup file are unchanged. [A]
+
+A saved game started from a character keeps a **link** beside its session, in the save's header: the character's `id` and the `revision` it last read or wrote.
+
+**What opens.** A play page takes the profile's character and looks for the saved games linked to it, the latest played first.
+
+| The character has | The play page |
+| --- | --- |
+| no linked game | starts a session from the character's stored actor, linked at its revision |
+| a linked game at the character's revision | resumes it |
+| a linked game at another revision | asks: **start a new game** from the character as it is now, or **resume the game**, whose actor replaces the character's at the next save |
+
+**New game** starts from the character's stored actor whatever games exist; the older games stay in the list. Choosing **resume the game** in the last row sets the link to the character's revision, so the next save is not refused. A game with no link (made before these rules, or restored from a backup file, which holds the session only) stays in the saved-games list and is never picked up or written back.
+
+**What is written back, and when.** Only when the player saves: a step autosaves the game and leaves the character alone. The character's stored actor becomes the session's `actor` (level, experience, pools, conditions, inventory, and the rest), `revision` goes up by one, `changed_by` is `player`, and `changed_at` is the time. The name and portrait stay. An actor equal to the stored one writes nothing and keeps the revision. The link takes the new revision.
+
+**A character that changed elsewhere.** The write compares the stored revision with the link's in the same transaction. If they differ (another tab, an import, an edit outside the game), nothing is written and the page says the character changed, naming who changed it and when; the game is kept. A link to a deleted character writes nothing and says the character is gone.
+
+**No profile.** A play page asks the player to pick a character from the roster or make one, selects it, and returns to the page it came from.
+
+One character, made, played, saved, and played again:
+
+```
+characters.select(id)                          profile = id, revision 1
+start      { start: character.data }           save linked (id, 1)
+step …                                         autosave; the character is still revision 1
+save                                           character.data = session.actor, revision 2; link (id, 2)
+(reload) open a play page                      revision 2 = link 2: the game resumes
+step …, save                                   revision 3; link (id, 3)
+```
+
+The agent CLI and MCP already fill a `session` `start` with no actor from the profile (BE_S25_04). Their games carry no link and write nothing back to the character list. [V 2026-12-27, `docs/decisions/BE_S25_04_current-character-profile.md`]
 
 ## The rules version
 

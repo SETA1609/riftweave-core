@@ -11,6 +11,7 @@ import { TranslatePipe } from '../translate-pipe';
 import { Alert } from './alert';
 import { LanguageSelect } from './language-select';
 import { MENU, type MenuEntry, pathOf } from './menu-grid';
+import { ProfileSwitcher } from './profile-switcher';
 import { ThemeToggle } from './theme-toggle';
 
 export const REPOSITORY_URL = 'https://github.com/SETA1609/riftweave-core';
@@ -37,7 +38,7 @@ export function navViews(entries: readonly MenuEntry[]): View[] {
 declare const RIFTWEAVE_RULES_VERSION: string;
 
 @Component({
-  imports: [Alert, FaIconComponent, LanguageSelect, RouterLink, RouterLinkActive, ThemeToggle, TranslatePipe],
+  imports: [Alert, FaIconComponent, LanguageSelect, ProfileSwitcher, RouterLink, RouterLinkActive, ThemeToggle, TranslatePipe],
   selector: 'rw-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',

@@ -3,6 +3,7 @@
 // computed for the session, and `fresh` the same character at full resources with no condition.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import { createCharacter } from './helpers';
 
 const fixture = '../ruleset/tests/fixtures/files/character-synced.riftweave.json';
 
@@ -32,11 +33,10 @@ test('the character list prints a wounded character as the session holds it, and
   await expect(fresh.locator('[data-condition]')).toHaveCount(0);
 });
 
-test('the sheet prints the character in play (FE_S09_04)', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
-  const sheet = await printed(page, () => page.getByRole('button', { name: 'Print', exact: true }).click());
+test('the navbar prints the character in play (FE_S09_04)', async ({ page }) => {
+  await createCharacter(page);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const sheet = await printed(page, () => page.locator('#rw-navbar-menu').getByRole('button', { name: 'Print' }).click());
   const most = await sheet.locator('[data-stat="hp"]').textContent();
   await expect(sheet.locator('[data-current="hp"]')).toHaveText(most!);
 });
