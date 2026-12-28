@@ -28,7 +28,7 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 0 | S21 | ready | — | 11 |
 | 0 | S22 | ready | S09, S20 | 5 |
 | 0 | S23 | ready | — | 1 |
-| 0 | S25 | first (3), ready | — | 5 |
+| 0 | S25 | first (3), ready | — | 6 |
 | 0 | S28 | ready | — | 1 |
 | 0 | S29 | ready | S01 | 5 |
 | 2 | S30 | blocked | S10 | 3 |
