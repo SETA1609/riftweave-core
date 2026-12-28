@@ -230,9 +230,20 @@ def check_collection_files(data_dir=DATA_DIR):
             continue
         files = []
         for path in collection.collection_files(directory):
+            relative = path.relative_to(directory)
+            name = relative.as_posix()
             wrapper = _wrapper_or_none(path)
             if isinstance(wrapper, dict) and isinstance(wrapper.get(directory.name), list):
-                files.append((path.name, wrapper))
+                rows = wrapper[directory.name]
+                if len(relative.parts) > 1:
+                    if len(rows) != 1:
+                        problems.append(
+                            f"{directory.name}: {name} holds {len(rows)} rows, and a file in a folder holds one"
+                        )
+                    elif isinstance(rows[0], dict) and "key" in rows[0] and rows[0]["key"] != path.stem:
+                        key = rows[0]["key"]
+                        problems.append(f"{directory.name}: {name} holds the key {key}, so it is named {key}.json")
+                files.append((name, wrapper))
         if len(files) < 2:
             continue
         try:

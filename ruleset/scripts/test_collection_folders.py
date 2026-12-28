@@ -87,7 +87,7 @@ class TestOneRowPerFileInAFolder(Temporary):
         )
 
     def test_a_file_directly_in_the_directory_may_hold_many_rows(self):
-        write(self.data, "monsters/core.json", "monsters", "goblin", "orc")
+        write(self.data, "monsters/many.json", "monsters", "goblin", "orc")
         self.assertEqual(validate.check_collection_files(self.data), [])
 
     def test_equipment_keeps_its_own_layout(self):

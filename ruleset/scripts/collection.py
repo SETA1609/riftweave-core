@@ -13,14 +13,19 @@ class CollectionError(ValueError):
 
 
 def collection_files(directory):
-    """The *.json files directly in a collection's directory, in file-name order."""
+    """The *.json files at any depth below a collection's directory, skipping bases and hidden
+    files and folders, ordered by their path parts relative to the directory."""
     directory = Path(directory)
     if not directory.is_dir():
         return []
-    return sorted(
-        (path for path in directory.glob("*.json") if path.is_file() and not path.name.startswith(".")),
-        key=lambda path: path.name,
-    )
+    files = []
+    for path in directory.rglob("*.json"):
+        relative = path.relative_to(directory)
+        if any(part == "bases" or part.startswith(".") for part in relative.parts):
+            continue
+        if path.is_file():
+            files.append(path)
+    return sorted(files, key=lambda path: path.relative_to(directory).parts)
 
 
 def merge_collection(files, array, identity=IDENTITY_KEY, replaces=frozenset()):
@@ -55,20 +60,22 @@ def merge_collection(files, array, identity=IDENTITY_KEY, replaces=frozenset()):
     return rows
 
 
-def _parse(path):
+def _parse(path, name=None):
     try:
         return json.loads(path.read_text())
     except ValueError as error:
-        raise CollectionError(f"{path.name}: {error}") from error
+        raise CollectionError(f"{name or path.name}: {error}") from error
 
 
 def collection_rows(directory, array, identity=IDENTITY_KEY, replaces=frozenset()):
     """The rows of `array` across every file of `directory`, merged as merge_collection does."""
+    directory = Path(directory)
     files = []
     for path in collection_files(directory):
-        wrapper = _parse(path)
+        name = path.relative_to(directory).as_posix()
+        wrapper = _parse(path, name)
         if isinstance(wrapper, dict) and array in wrapper:
-            files.append((path.name, wrapper))
+            files.append((name, wrapper))
     return merge_collection(files, array, identity, replaces)
 
 
