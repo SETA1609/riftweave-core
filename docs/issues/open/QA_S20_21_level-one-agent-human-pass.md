@@ -3,7 +3,7 @@
 - Needs: GD_S20_20_level-one-damage-and-cost, GD_S01_16_weapon-backgrounds, FE_S08_16_action-menu-page, FE_S28_04_spellbook-cast-and-learn
 - Was: QA_S01_14_level-one-agent-human-pass
 - Modified: 2026-12-11
-- Delivery: Use the same party, opponents and rolls in the HTTP replay. The budget-based encounter builder stays in the later S34 and S19 work. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
+- Delivery: Use the same party, opponents and rolls in the HTTP replay. The budget-based encounter builder stays in the later S35 and S19 work. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner decision, 2026-12-10: the opening fight is checked by an agent and by a person once MCP, the tooling, and the web app cover it, not by the driver alone. The human pass runs in the web app.
   - **Agent pass:** an agent makes the recommended characters and fights the QA_S01_07 encounters through the MCP tools (`session_start`, `session_step`) (after S01: `search`, then `execute` plans that call them), choosing its own actions each turn; the sessions are saved and replay.
   - **Human pass:** a person makes a melee, a ranged, and a magic character in the app, sets up the two fixed QA_S01_07 encounters in the tracker, and plays them with the action menu and spellbook. Log at least five fights each.

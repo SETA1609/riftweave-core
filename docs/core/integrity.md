@@ -78,7 +78,7 @@ Signs are ignored, so "-10 evasion" matches a value of -10. A number that belong
 
 ## 10. The files of one collection share one keyspace
 
-A collection may live in many files ([data-model.md](data-model.md#a-collection-in-many-files)). `check_collection_files` in `validate.py` merges the files of each directory that has two or more holding the array named like the directory, and fails a key that appears twice, naming both files (`monsters: key goblin is in both a.json and b.json`). `equipment/` is skipped: its keys are per category. Tested in `test_collection.py`, on temporary directories and on a copy of the ruleset with `maneuvers` and `builds` split in two. [V 2026-12-13]
+A collection may live in many files ([data-model.md](data-model.md#a-collection-in-many-files)). `check_collection_files` in `validate.py` merges the files of each directory that has two or more holding the array named like the directory, and fails a key that appears twice, naming both files (`monsters: key goblin is in both a.json and b.json`). `equipment/` is skipped: its keys are per category. The files of a collection's folders count too, and a file in a folder must hold exactly one row and be named `<key>.json` (DE_S00_67, `test_collection_folders.py`). Tested in `test_collection.py`, on temporary directories and on a copy of the ruleset with `maneuvers` and `builds` split in two. [V 2026-12-13]
 
 ## Not covered
 
