@@ -22,10 +22,8 @@ import { Playthrough } from './playthrough';
 import { Resolution } from './resolution';
 import { SavedGames } from './saved-games';
 import { SettingsScreens } from './settings-screens';
-import { Sheet } from './sheet';
 import { Spells } from './spells';
 import { MenuGrid } from './ui/menu-grid';
-import { unsavedWorkGuard } from './unsaved-work-guard';
 
 export const routes: Routes = [
   { path: '', component: MenuGrid, data: { parent: 'main' }, title: 'Riftweave' },
@@ -38,7 +36,6 @@ export const routes: Routes = [
   { path: 'play', component: MenuGrid, data: { parent: 'start' }, title: 'menu.start' },
   { path: 'play/gm_tools', component: MenuGrid, data: { parent: 'gm_tools' }, title: 'menu.gm_tools' },
   { path: 'play/character_creation', component: Creation, title: 'menu.character_creation' },
-  { path: 'play/quick_sheet', component: Sheet, title: 'menu.quick_sheet', canDeactivate: [unsavedWorkGuard] },
   { path: 'play/character', component: PlaySheet, title: 'menu.character', canActivate: [profileGuard] },
   { path: 'play/pick_character', component: PickCharacter, title: 'menu.character' },
   { path: 'play/spellbook', component: SpellbookPage, title: 'menu.spellbook', canActivate: [profileGuard] },

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from '../api';
 import { CHARACTER_STORE, memoryCharacterStore, type CharacterStore } from '../characters';
 import { SAVE_STORE, memoryStore } from '../saves';
-import { ask } from '../unsaved-work-guard';
+import { ask } from '../ask';
 import { Creation } from './creation';
 
 const FLOW = [

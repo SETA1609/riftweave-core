@@ -28,7 +28,6 @@ Main menu
 │   │   ├── Encounter tracker          APP-34
 │   │   └── Playthrough                web only
 │   ├── Character creation
-│   ├── Quick sheet                    web only, FE_S25_05
 │   ├── Character                      web only, FE_S28_02
 │   ├── Spellbook                      web only, FE_S28_11
 │   ├── Spell creation                 APP-22 in the CLI
@@ -56,8 +55,7 @@ In the Angular app the main menu is the home page at `/`, Start is `/play`, a to
   `rw-screen-header`, with the screen's title and **Back**. Back goes to the menu the screen's
   entry sits in, read from this file, not to the browser's history, so a screen opened by its URL
   still has a way back; a path with no entry goes to the menu its parent path names. Esc does the
-  same unless a field or an open dialog has focus. A screen that holds unsaved work (the web
-  app's quick sheet, while its form has edits no character was created from) asks before leaving.
+  same unless a field or an open dialog has focus.
   [V 2026-11-27, `e2e/menus.spec.ts` walks every screen and back]
 - **Keys** are the menu keys of the file. The i18n keys of APP-28 hang off the same keys. [A]
 
@@ -67,7 +65,7 @@ In the Angular app the main menu is the home page at `/`, Start is `/play`, a to
   tracker. On a turn, the action menu (`action_menu`, [actions.md](../core/actions.md#the-action-menu))
   lists what the actor can do and what it costs; an agent asks for it through its MCP tool, and
   the web page is FE_S08_16.
-- **Character creation** is the step-by-step flow of the `creation` command in the web app (FE_S25_05, [creation.md](creation.md#the-flow)). The web app's **Quick sheet** is eight attributes and a level, run through `derived`.
+- **Character creation** is the step-by-step flow of the `creation` command in the web app (FE_S25_05, [creation.md](creation.md#the-flow)).
 - **Skill resolution** is one d100 check through `resolution`: the skill and its value, LCK, a
   target modifier (an `add` on the skill, source `situation:gm`), and the roll. A blank roll is
   rolled by the app, and the input it sends names that roll, so the check can be replayed with

@@ -73,20 +73,9 @@ test('Esc goes back one menu, but not from a field (FE_S08_12)', async ({ page }
   await expect(menu(page, 'Riftweave')).toBeVisible();
 });
 
-test('character creation asks before leaving with changes no character was made from (FE_S08_12)', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByLabel('str', { exact: true }).fill('8');
-  page.once('dialog', (dialog) => dialog.dismiss());
-  await back(page).click();
-  await expect(page).toHaveURL(/#\/play\/quick_sheet$/);
-  page.once('dialog', (dialog) => dialog.accept());
-  await back(page).click();
-  await expect(menu(page, 'Start')).toBeVisible();
-});
-
 test('every tool route renders', async ({ page }) => {
   const screens: [string, string][] = [
-    ['character_creation', 'Discard draft'], ['quick_sheet', 'Compute stats'], ['skill_resolution', 'Roll d100'], ['saved_games', 'Open file'],
+    ['character_creation', 'Discard draft'], ['skill_resolution', 'Roll d100'], ['saved_games', 'Open file'],
     ['attack', 'Resolve'], ['playthrough', 'Run the playthrough'], ['spell_creation', 'Load'],
   ];
   await pickCharacter(page);

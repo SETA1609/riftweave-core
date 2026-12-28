@@ -15,7 +15,7 @@ import { PointStepper } from '../ui/point-stepper';
 import { StatGrid } from '../ui/stat-grid';
 import { STEP_STATUS, StepProgress, type ProgressStep } from '../ui/step-progress';
 import { TextField } from '../ui/text-field';
-import { ask } from '../unsaved-work-guard';
+import { ask } from '../ask';
 import { ChoiceList, type Choice } from './choice-list';
 import { OPERATION, STEP, shownSteps, stepAfter, stepBefore, toggled, type Check, type Draft, type Rules } from './flow';
 import { COLLECTION, CreationOptions, type Row } from './options';

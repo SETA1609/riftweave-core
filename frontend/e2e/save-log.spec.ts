@@ -1,6 +1,7 @@
 // The append-only save log (FE_S27_03): a game's steps are one record each in IndexedDB, a version 1
 // database upgrades with its saves still opening, and a backup file is the same JSON as before.
 import { expect, test, type Page } from '@playwright/test';
+import { createCharacter } from './helpers';
 
 /** What the `steps` store holds, by key, read in the page. */
 async function stepKeys(page: Page): Promise<unknown[]> {
@@ -40,9 +41,7 @@ const SESSION = {
 };
 
 test('a game keeps its steps as one record each, and the database is at version 2 (FE_S27_03)', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await createCharacter(page);
   await page.goto('/#/play/saved_games');
   await expect(page.getByRole('row', { name: /steps\)/ })).toBeVisible();
   const version = await page.evaluate(
@@ -95,9 +94,7 @@ test('a version 1 database upgrades, its save lists with its step count, and its
 
 test('leaving a playthrough, then resuming another save, leaves that save unchanged (FE_S27_06)', async ({ page }) => {
   // The other save has no steps, so any step the playthrough writes into it shows.
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await createCharacter(page);
   const mine = await page.evaluate(
     () =>
       new Promise<string>((resolve) => {
@@ -132,9 +129,7 @@ test('leaving a playthrough, then resuming another save, leaves that save unchan
 });
 
 test('Delete asks first: Cancel keeps the save, Yes removes it (FE_S08_44)', async ({ page }) => {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await createCharacter(page);
   await page.goto('/#/play/saved_games');
   const row = page.getByRole('row', { name: /steps\)/ });
   await expect(row).toBeVisible();

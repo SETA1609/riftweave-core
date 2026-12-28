@@ -23,9 +23,7 @@ import { RollTarget } from './ui/roll-target';
 import { MODULE_IDS, SettingsScreens } from './settings-screens';
 import { MENU, MenuGrid, pathOf } from './ui/menu-grid';
 import { ScreenHeader, escapeIsTaken, keyOf, parentPath } from './ui/screen-header';
-import { ask, unsavedWorkGuard } from './unsaved-work-guard';
 import { SelectField } from './ui/select-field';
-import { Sheet } from './sheet';
 import { Spells } from './spells';
 import { SAVE_STORE, Saves, memoryStore } from './saves';
 import { pages, sheetPrint } from './files';
@@ -186,7 +184,7 @@ beforeEach(() => {
 
 describe('the screens', () => {
   it('build their forms from the shared field components', () => {
-    const screens: [Type<unknown>, number][] = [[Sheet, 9], [Attack, 27]];
+    const screens: [Type<unknown>, number][] = [[Attack, 27]];
     for (const [screen, fields] of screens) {
       const fixture = TestBed.createComponent(screen);
       fixture.detectChanges();
@@ -206,13 +204,6 @@ describe('the screens', () => {
       damage: { roll: 8, type: 'slashing' },
       delivery: 'single',
     } }]);
-  });
-
-  it('send the sheet attributes to derived', async () => {
-    const fixture = TestBed.createComponent(Sheet);
-    fixture.detectChanges();
-    await fixture.componentInstance.compute();
-    expect(sent).toEqual([{ command: 'derived', input: { attributes: { str: 6, per: 5, end: 6, int: 5, wil: 4, agi: 5, cha: 4, lck: 5 }, level: 1 } }]);
   });
 
   it("load a spell into the spell editor, list its color's effect pool, and check the draft (FE_S09_02)", async () => {
@@ -257,11 +248,7 @@ describe('the screens', () => {
     expect(sheetPrint(actor as never, 'fresh')).toEqual({ kind: 'sheet', actor, state: 'fresh' });
   });
 
-  it('offer Print on the sheet only once a character is in play (FE_S09_04)', () => {
-    const fixture = TestBed.createComponent(Sheet);
-    fixture.detectChanges();
-    expect(fixture.componentInstance.printInput('current')).toBeNull();
-  });
+
 });
 describe('the app context', () => {
   const root = (): HTMLElement => document.documentElement;
@@ -360,7 +347,7 @@ describe('the menus of backend/contract/menu.json', () => {
   });
 
   it('show the tools page and GM tools, with Back in the screen header (FE_S08_12)', () => {
-    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Quick sheet', 'Character', 'Spellbook', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Items', 'Saved games']);
+    expect(cards(menu('start'))).toEqual(['GM tools', 'Character creation', 'Character', 'Spellbook', 'Spell creation', 'Skill resolution', 'Bestiary', 'Compendium', 'Items', 'Saved games']);
     TestBed.resetTestingModule();
     expect(cards(menu('gm_tools'))).toEqual(['Resolve an attack', 'Hazards, loot, and trade', 'Stances and support', 'Encounter tracker', 'Playthrough']);
   });
@@ -746,26 +733,7 @@ describe('the screen header (FE_S08_12)', () => {
     field.remove();
   });
 
-  it('ask before leaving a screen with unsaved work, and not without', () => {
-    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: fakeApi }] });
-    const confirm = vi.spyOn(ask, 'confirm').mockReturnValue(false);
-    const guard = (unsaved: boolean) => TestBed.runInInjectionContext(() => unsavedWorkGuard({ hasUnsavedWork: () => unsaved }, null as never, null as never, null as never));
-    expect(guard(false)).toBe(true);
-    expect(confirm).not.toHaveBeenCalled();
-    expect(guard(true)).toBe(false);
-    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Leave anyway?'));
-    confirm.mockRestore();
-  });
 
-  it('count edits to the character form as unsaved until a character is created from it', async () => {
-    TestBed.configureTestingModule({ providers: [{ provide: API, useValue: { ...fakeApi, newCharacter: async () => ({}), startSession: async () => ({ log: [] }) } }, { provide: SAVE_STORE, useValue: memoryStore() }] });
-    const sheet = TestBed.createComponent(Sheet).componentInstance;
-    expect(sheet.hasUnsavedWork()).toBe(false);
-    sheet.set('str', 8);
-    expect(sheet.hasUnsavedWork()).toBe(true);
-    await sheet.create();
-    expect(sheet.hasUnsavedWork()).toBe(false);
-  });
 });
 
 describe('the bestiary (FE_S08_06)', () => {
@@ -872,17 +840,6 @@ describe('the stat grid on the pages (FE_S25_09)', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: API, useValue: fakeApi }, { provide: SAVE_STORE, useValue: memoryStore() }] });
-  });
-
-  it('shows the derived stats of the sheet as stat tiles, not as a key-value list', async () => {
-    const fixture = TestBed.createComponent(Sheet);
-    fixture.detectChanges();
-    await fixture.componentInstance.compute();
-    fixture.detectChanges();
-    const card = (fixture.nativeElement as HTMLElement).querySelector('rw-card')!.parentElement!;
-    const tiles = Array.from(card.querySelectorAll('rw-stat-grid rw-stat-tile .label')).map((label) => label.textContent!.trim());
-    expect(tiles).toEqual(expect.arrayContaining(['hp', 'mp', 'ap']));
-    expect(card.querySelector('rw-key-value-list')).toBeNull();
   });
 
   it("shows a monster's sheet numbers as stat tiles and its skills and maneuvers as a list", async () => {

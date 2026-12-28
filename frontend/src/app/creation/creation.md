@@ -14,7 +14,6 @@ Modified: 2026-12-27
 - **Starting perks:** every `catalog` perk is checked as the draft's starting perk, eight at a time, when the step opens; the ones with no message are offered (`options.ts`). There is no command that lists them.
 - **The draft** and the open step are kept in the characters database's `drafts` store ([characters.md](../characters.md)), so a reload or leaving keeps them.
 - **Finish** calls `finish`, saves the character to the list, and drops the draft. Then: **Play as this character** makes it the profile (`characters.select`), starts a game with it, and opens the play sheet; **Export character** downloads its file.
-- **The old one-page sheet** (attributes and level, `derived`, a quick session) is now the route `play/quick_sheet`.
 - **Not here yet:** a race that reads no sex.
 
 References: [FE_S25_05](../../../../docs/issues/open/FE_S25_05_creation-flow-page.md). [V] 2026-12-04, `creation.spec.ts` and `e2e/creation.spec.ts`
