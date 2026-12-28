@@ -275,3 +275,4 @@ number. Open issues were renamed and name their old id in `Was`.
 - [x] `FE_S27_03_append-only-save-log` An append-only save log: one record per step (frontend) (#647, 2026-12-13)
 - [x] `FE_S27_06_record-names-the-save-it-writes` A step is recorded into the save it came from, never into whichever save is current (frontend) (#690, 2026-12-17)
 - [x] `PO_S00_65_number-stories-in-order` Number the stories in the order of work (#725, 2026-12-28)
+- [x] `PO_S00_66_release-v0-0-1` Release v0.0.1 (#727, 2026-12-28)
