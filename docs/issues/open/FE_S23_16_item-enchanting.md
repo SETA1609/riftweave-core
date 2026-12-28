@@ -1,0 +1,8 @@
+#### FE_S23_16_item-enchanting Show item enchanting on the item page
+- Priority: medium
+- Needs: BE_S23_15_item-enchanting
+- Was: FE_S34_11_item-enchanting
+- Do: Preview slot cost and remaining charges. Explain why a forbidden spell cannot be selected. Hide module choices when disabled.
+- Keys: craft and catalog results
+- Files: frontend/src/app/, frontend/e2e/, frontend/src/locales/
+- Done when: Vitest and Playwright cover the action and refusal over HTTP and WASM. The slot count, spell reference, remaining uses and refusal agree.

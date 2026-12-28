@@ -30,7 +30,7 @@ result with `isError: true`, as a rule error is, so the agent reads why. [A]
 
 ## Two tools
 
-An agent that connects sees **two tools** (BE_S32_10, story S32): `search` finds a function, `execute` runs a [plan](plan.md) of calls to functions. Every other tool below is a **function** behind them: it keeps its name, input, and result, and is found by `search` and called as a plan step, so `{"steps":[{"id":"s","call":"session_step","input":{"step":{...}}}]}` does what `tools/call session_step` did. Each listed description is under 1 KB and teaches the loop: `search`'s says to match a function, read its schema, then call it through `execute`; `execute`'s says what a plan is, how `$ref` passes a result on, and gives a three-step example.
+An agent that connects sees **two tools** (BE_S32_10, story S01): `search` finds a function, `execute` runs a [plan](plan.md) of calls to functions. Every other tool below is a **function** behind them: it keeps its name, input, and result, and is found by `search` and called as a plan step, so `{"steps":[{"id":"s","call":"session_step","input":{"step":{...}}}]}` does what `tools/call session_step` did. Each listed description is under 1 KB and teaches the loop: `search`'s says to match a function, read its schema, then call it through `execute`; `execute`'s says what a plan is, how `$ref` passes a result on, and gives a three-step example.
 
 `tools/call` on any other name is JSON-RPC error `-32602`, `unknown tool "x": use `search` to find it, then `execute``. **This breaks a client that calls a tool by name.** [A] The held session, arena, profile, and monster functions run in one plan in plan order (they mutate, so the plan never runs two beside each other); a plan cannot call `execute`. A refused plan is an error result with the plan package's words, and a step a function refuses is `failed` with its words.
 
@@ -104,7 +104,7 @@ tool. [V 2026-11-12, `go test ./mcp`]
 
 ## `search`
 
-`search` is a contract command, so the agent CLI, HTTP, and WebAssembly have it too, and over MCP it is a tool. It finds the functions an agent can call (BE_S32_07, story S32): `pattern` is a Go RE2 regular expression, case-insensitive, matched against a function's name, its summary, and the names of its input's properties; `limit` (1 to 50, default 10) cuts the list; `detail` is `full` (the default: each match carries its standalone `input_schema`) or `names`. `pattern` is required: an empty pattern is an error, never the whole list, so a search cannot fill an agent's context; a pattern such as `.` matches everything but is cut at `limit`. The answer is `{count, matches: [{name, summary, docs, mutates, input_schema}]}`: `count` is every match, name matches come first, then the rest, each by name. `mutates` says whether calling it changes the held session or a stored list. A pattern that does not compile is an error with the compiler's words. [V 2026-12-14, `go test ./core ./mcp ./internal/registry`]
+`search` is a contract command, so the agent CLI, HTTP, and WebAssembly have it too, and over MCP it is a tool. It finds the functions an agent can call (BE_S32_07, story S01): `pattern` is a Go RE2 regular expression, case-insensitive, matched against a function's name, its summary, and the names of its input's properties; `limit` (1 to 50, default 10) cuts the list; `detail` is `full` (the default: each match carries its standalone `input_schema`) or `names`. `pattern` is required: an empty pattern is an error, never the whole list, so a search cannot fill an agent's context; a pattern such as `.` matches everything but is cut at `limit`. The answer is `{count, matches: [{name, summary, docs, mutates, input_schema}]}`: `count` is every match, name matches come first, then the rest, each by name. `mutates` says whether calling it changes the held session or a stored list. A pattern that does not compile is an error with the compiler's words. [V 2026-12-14, `go test ./core ./mcp ./internal/registry`]
 
 Over MCP it searches every tool the server serves, so the session, arena, profile, monster, and dev functions are found too, and a function the server cannot run (no profile store, no `--dev`) is not. Through the CLI or HTTP it searches the contract's commands. The registry (`backend/internal/registry`) builds the contract's entries and holds the standalone-schema code the MCP server used to own. `tools/list` still lists every tool until `BE_S32_10` shows two.
 
@@ -122,7 +122,7 @@ from the same steps, and that the dev tools are absent without `--dev` and prese
 ## Page tools (WebMCP)
 
 The web app offers an agent in the browser the same two tools, `search` and `execute`, through WebMCP
-(story S32): `document.modelContext`, registered through Angular's experimental WebMCP providers.
+(story S01): `document.modelContext`, registered through Angular's experimental WebMCP providers.
 The definitions are one value for both: `registry.Listed` builds them from the contract (name,
 description, `inputSchema`, and `annotations`: `search` is read-only, `execute` is consequential,
 since a plan may change a saved game), the stdio server lists exactly them, and the HTTP API serves

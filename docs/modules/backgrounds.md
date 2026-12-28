@@ -69,7 +69,7 @@ A monster has no background, and its skills are what its row writes
 - **The size.** Bonuses stay at today's 6 to 12; the former soldier gains athletics at 8 for its
   third. The +20 of the old trained skill is gone, so a level 1 character starts weaker in its main
   skill than the [level 1 review](../playtests/level-one-review.md) measured. Whether a main skill
-  takes a larger flat bonus is `GD_S01_13_level-one-damage-and-cost`'s to retune with the damage and
+  takes a larger flat bonus is `GD_S20_20_level-one-damage-and-cost`'s to retune with the damage and
   the cost. [U]
 - **The builds** name a `background`, not a skill (`builds/core.json`).
 

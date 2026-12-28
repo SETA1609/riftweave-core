@@ -170,7 +170,7 @@ since GitHub defaults to `main`.
 
 | PR head | PR base | Merge method |
 | --- | --- | --- |
-| `BE_S06_08_casting-makes-summon-records` | `S06-bound-weapons-summoners` | Squash and merge |
+| `BE_S14_07_casting-makes-summon-records` | `S06-bound-weapons-summoners` | Squash and merge |
 | `S06-bound-weapons-summoners` | `main` | Squash and merge |
 
 Each issue merge runs the [closing workflow](docs/issues/README.md#how-an-issue-closes)
