@@ -61,6 +61,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S00_63_roadmap-in-check-order` | PO | Order the roadmap by what a person can check | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_64_focus-in-check-order` | PO | Point the focus line at the check order | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_65_number-stories-in-order` | PO | Number the stories in the order of work | — | — |
+| `PO_S00_66_release-v0-0-1` | PO | Release v0.0.1 | — | — |
 
 **GitHub:** story [#258](https://github.com/SETA1609/riftweave-core/issues/258); tasks [`OPS_S00_02_format-data-files` #276](https://github.com/SETA1609/riftweave-core/issues/276), [`OPS_S00_03_doc-last-changed-stamp` #277](https://github.com/SETA1609/riftweave-core/issues/277).
 
@@ -274,3 +275,4 @@ number. Open issues were renamed and name their old id in `Was`.
 - [x] `FE_S27_03_append-only-save-log` An append-only save log: one record per step (frontend) (#647, 2026-12-13)
 - [x] `FE_S27_06_record-names-the-save-it-writes` A step is recorded into the save it came from, never into whichever save is current (frontend) (#690, 2026-12-17)
 - [x] `PO_S00_65_number-stories-in-order` Number the stories in the order of work (#725, 2026-12-28)
+- [x] `PO_S00_66_release-v0-0-1` Release v0.0.1 (#727, 2026-12-28)

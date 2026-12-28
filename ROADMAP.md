@@ -146,7 +146,7 @@ See the [world milestone](docs/stories/04-world.md).
 
 ## M5 Release 1.0
 
-**Exit:** The release criteria hold, the [S21](docs/stories/S21-release-gates.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
+**Exit:** The release criteria hold, the [S20](docs/stories/S20-play-level-1-to-30.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
 
 See the [release milestone](docs/stories/05-release.md).
 
@@ -181,16 +181,21 @@ published app, because the app ships the core and the data of the same commit. T
 [semantic](docs/core/versioning.md), kept in one file, `VERSION`, and released as a `v`-tag on
 `main` (M5-62).
 
+Before 1.0 the minor number is the story number: `v0.N.0` is tagged when story `SN` is done,
+which means a person has run its **Check it** steps. So the version says how far the order of
+work has come.
+
 | Tag | When | What it means |
 | --- | --- | --- |
-| `v0.MINOR.0` | Before 1.0, when a batch of merged work is worth playing (about one per closed milestone or larger feature, and always after a breaking change) | A stable rules version for players: the Pages app (APP-15) publishes it, and saves record it (APP-16). Any minor may break before 1.0, marked **(breaking)** in the changelog |
-| `v0.MINOR.PATCH` | A fix to a released version: a data correction, a doc, a bug | Nothing a save or a module depends on changes |
-| `v1.0.0` | The definition of finished holds (M5 exit) | The SRD is stable; from here a breaking change is a MAJOR |
+| `v0.0.1` | The first release | The baseline: what was built when the stories were numbered ([S00](docs/stories/S00-process-and-conventions.md)). Its checks have not all been run |
+| `v0.N.0` | Story `SN` is checked, `S01` to `S20` | A stable rules version for players: the Pages app (APP-15) publishes it, and saves record it (APP-16). Any minor may break before 1.0, marked **(breaking)** in the changelog |
+| `v0.N.PATCH` | A fix between stories: a data correction, a doc, a bug | Nothing a save or a module depends on changes |
+| `v1.0.0` | `S21`: the definition of finished holds (M5 exit) | The SRD is stable; from here a breaking change is a MAJOR |
 
 A release is its own pull request: the changelog fragments move into `CHANGELOG.md`
 ([changes/README.md](changes/README.md#releasing)), `VERSION` moves, the key diff from the last
 tag is checked, and the tag on the merge commit runs the release and Pages workflows
-([CONTRIBUTING.md](CONTRIBUTING.md#releasing)). M5-62 is done: `VERSION` is `0.1.0`, and the first release tag `v0.1.0` is still uncut.
+([CONTRIBUTING.md](CONTRIBUTING.md#releasing)). M5-62 is done, and the first release is `v0.0.1`.
 
 ## Assumptions (change any of these)
 
