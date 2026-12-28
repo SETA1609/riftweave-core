@@ -1,11 +1,12 @@
 // The attack panels (FE_S28_05, frontend/src/app/attack-panels/attack-panels.md): a full attack with
 // a roll per strike, recovered rounds, and an action list over its budget.
 import { expect, test } from '@playwright/test';
-import { entry } from './helpers';
+import { entry, pickCharacter } from './helpers';
 
 for (const width of [1280, 375]) {
   test(`a full attack, recovered arrows, and an over-budget turn at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await pickCharacter(page);
     await page.goto('/#/play/attack');
     const sequence = page.getByRole('region', { name: 'Attack sequence' });
     await sequence.getByRole('combobox', { name: 'action' }).selectOption('full_attack');

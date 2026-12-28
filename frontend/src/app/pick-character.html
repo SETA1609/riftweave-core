@@ -1,0 +1,10 @@
+<rw-card [title]="'play.pick_title' | t">
+  <p class="hint">{{ 'play.pick_hint' | t }}</p>
+  <div class="choices">
+    @for (saved of characters.list(); track saved.character.id) {
+      <button type="button" class="btn btn-primary" (click)="pick(saved.character.id)">{{ 'play.play_as' | t: { name: saved.character.name } }}</button>
+    }
+  </div>
+  <a routerLink="/play/character_creation">{{ 'menu.character_creation' | t }}</a>
+  <rw-alert [message]="error()" />
+</rw-card>

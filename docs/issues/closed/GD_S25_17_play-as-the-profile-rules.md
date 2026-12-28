@@ -1,4 +1,5 @@
 #### GD_S25_17_play-as-the-profile-rules How play starts from the profile and writes back to the character (rules)
+- Merged: #722, 2026-12-27
 - Priority: high
 - Needs: BE_S25_04_current-character-profile, FE_S25_15_profile-store-write
 - Modified: 2026-12-16

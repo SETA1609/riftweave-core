@@ -17,6 +17,9 @@
 .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
 
 .controls { display: flex; align-items: center; gap: 2px; flex: none; }
+/* The current-character switcher: in the menu panel on a phone, where the bar is one row; in the bar from 768px. */
+.in-bar { display: none; }
+.in-menu { margin-bottom: var(--space-2); }
 .burger.open { color: var(--primary); border-color: var(--primary); }
 .word { display: none; }
 
@@ -58,6 +61,8 @@
   .pill .label, .pill .who { white-space: nowrap; }
   .who { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .controls { gap: var(--space-1); margin-left: auto; }
+  .in-bar { display: block; flex: 0 1 auto; }
+  .in-menu { display: none; }
 }
 
 /* A tablet on its side and a desktop: the menu's word, a divider before the pill, and a popover. */

@@ -106,6 +106,14 @@ export interface Profile {
   selected_at: string;
 }
 
+/** How a game's write-back to its character ended (FE_S25_19, sessions.md#playing-as-the-profile). */
+export const WRITE_BACK = { Written: 'written', Unchanged: 'unchanged', Changed: 'changed', Gone: 'gone' } as const;
+export interface WriteBack {
+  outcome: (typeof WRITE_BACK)[keyof typeof WRITE_BACK];
+  /** The character as it is stored afterwards; none when it is gone. */
+  character?: CharacterSync;
+}
+
 /** The one creation draft the drafts store holds (FE_S25_05). */
 export const DRAFT_ID = 'creation';
 export interface CreationDraft {
@@ -120,6 +128,8 @@ export interface CharacterStore {
   /** One full character, read only when it is opened. */
   get(id: string): Promise<SavedCharacter | undefined>;
   put(saved: SavedCharacter): Promise<void>;
+  /** Put `data` on the character if its revision is still `revision`, comparing and writing in one transaction. */
+  writeBack(id: string, revision: number, data: StoredActor, changedAt: string): Promise<WriteBack>;
   remove(id: string): Promise<void>;
   summaries(query: SummaryQuery): Promise<SummaryPage>;
   profile(): Promise<Profile | undefined>;
@@ -199,6 +209,22 @@ type SyncState = (typeof SYNC)[keyof typeof SYNC];
 /** Whether two sides hold the same character: the same name and actor. Who and when are not content. */
 function sameContent(left: SavedCharacter, right: SavedCharacter): boolean {
   return left.character.name === right.character.name && left.character.portrait?.data === right.character.portrait?.data && encodeFile(makeFile(CHARACTER, left.data, '')) === encodeFile(makeFile(CHARACTER, right.data, ''));
+}
+
+/** An actor with its object keys sorted and undefined fields left out, so values compare regardless of either. */
+function actorKey(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(actorKey);
+  if (value === null || typeof value !== 'object') return value;
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, field]) => field !== undefined)
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+    .map(([key, field]) => [key, actorKey(field)]);
+  return Object.fromEntries(entries);
+}
+
+/** Whether two stored actors hold the same values, whatever their key order or undefined fields. */
+function sameActor(left: unknown, right: unknown): boolean {
+  return JSON.stringify(actorKey(left)) === JSON.stringify(actorKey(right));
 }
 
 function request<T>(call: IDBRequest<T>): Promise<T> {
@@ -305,6 +331,40 @@ export function indexedDbCharacterStore(name: string = CHARACTERS_DATABASE.name,
         transaction.objectStore(CHARACTERS).put(saved);
         transaction.objectStore(SUMMARIES).put(summaryOf(saved));
       }),
+    writeBack: async (id, revision, data, changedAt) => {
+      const transaction = (await database()).transaction([CHARACTERS, SUMMARIES], 'readwrite');
+      return new Promise<WriteBack>((resolve, reject) => {
+        let result: WriteBack = { outcome: WRITE_BACK.Gone };
+        transaction.oncomplete = () => resolve(result);
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error ?? new DOMException('the write was aborted', 'AbortError'));
+        const characters = transaction.objectStore(CHARACTERS);
+        const summaries = transaction.objectStore(SUMMARIES);
+        const read = characters.get(id) as IDBRequest<SavedCharacter | undefined>;
+        read.onsuccess = () => {
+          const saved = read.result;
+          if (saved === undefined) return;
+          if (saved.character.revision !== revision) {
+            result = { outcome: WRITE_BACK.Changed, character: saved.character };
+            return;
+          }
+          if (sameActor(saved.data, data)) {
+            result = { outcome: WRITE_BACK.Unchanged, character: saved.character };
+            return;
+          }
+          const character: CharacterSync = {
+            ...saved.character,
+            revision: saved.character.revision + 1,
+            changed_by: AUTHOR.Player,
+            changed_at: changedAt,
+          };
+          const updated: SavedCharacter = { ...saved, character, data };
+          characters.put(updated);
+          summaries.put(summaryOf(updated));
+          result = { outcome: WRITE_BACK.Written, character };
+        };
+      });
+    },
     remove: (id) =>
       write([CHARACTERS, SUMMARIES, PROFILE], (transaction) => {
         transaction.objectStore(CHARACTERS).delete(id);
@@ -345,6 +405,21 @@ export function memoryCharacterStore(): CharacterStore {
     all: async () => [...records.values()].map((saved) => structuredClone(saved)),
     get: async (id) => (records.has(id) ? structuredClone(records.get(id)) : undefined),
     put: async (saved) => void records.set(saved.character.id, structuredClone(saved)),
+    writeBack: async (id, revision, data, changedAt) => {
+      const saved = records.get(id);
+      if (saved === undefined) return { outcome: WRITE_BACK.Gone };
+      if (saved.character.revision !== revision) return { outcome: WRITE_BACK.Changed, character: structuredClone(saved.character) };
+      if (sameActor(saved.data, data)) return { outcome: WRITE_BACK.Unchanged, character: structuredClone(saved.character) };
+      const character: CharacterSync = {
+        ...saved.character,
+        revision: saved.character.revision + 1,
+        changed_by: AUTHOR.Player,
+        changed_at: changedAt,
+      };
+      const updated: SavedCharacter = { ...saved, character, data: structuredClone(data) };
+      records.set(id, structuredClone(updated));
+      return { outcome: WRITE_BACK.Written, character: structuredClone(character) };
+    },
     remove: async (id) => {
       records.delete(id);
       if (current?.character_id === id) current = undefined;
@@ -522,6 +597,13 @@ export class Characters {
     const character: CharacterSync = { ...saved.character, portrait, revision: saved.character.revision + 1, changed_by: changedBy, changed_at: this.now() };
     await this.put({ ...saved, character });
     return character;
+  }
+
+  /** Write a game's actor back to its character (FE_S25_19). */
+  async writeBack(id: string, revision: number, data: StoredActor): Promise<WriteBack> {
+    const result = await this.store.writeBack(id, revision, data, this.now());
+    await this.load();
+    return result;
   }
 
   async remove(id: string): Promise<void> {

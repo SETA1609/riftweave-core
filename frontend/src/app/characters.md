@@ -37,6 +37,17 @@ Saving, importing, and deleting are one transaction over every store they change
 `characters` and `character_summaries`; a delete removes both and clears `profile` when it names
 that character. A write that fails in either store aborts the transaction, so neither changes.
 
+`writeBack(id, revision, data, changedAt)` writes a game's actor back to its character in one
+transaction over the `characters` and `character_summaries` stores (FE_S25_19). It reads the
+character inside the transaction, so the comparison and write cannot race another tab: a missing
+character is `{ outcome: 'gone' }`; a stored revision other than the one given is
+`{ outcome: 'changed', character }`, with the stored sync fields; an actor equal to the stored one
+(the same values, whatever their key order or undefined fields) is `{ outcome: 'unchanged',
+character }`; otherwise the actor is stored at `revision + 1` with `changed_by: 'player'` and the
+given `changed_at`, keeping the name, portrait, `rules_version`, and `modules`, and the summary is
+updated with it. `Characters.writeBack(id, revision, data)` calls the store with `now()`, reloads
+the list, and returns the result.
+
 An import checks the file before it writes (FE_S07_10, [character-block.md](character-block.md)): the `character` block and the `modules` entries, in the Go CLI's words, so a bad file is refused with the field named and never reaches a transaction. A file that fails there says what is wrong with it, not that storage is unavailable.
 
 ## Reads

@@ -3,6 +3,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { API, type Session, type SessionStep, type StoredActor } from '../api';
 import { I18n } from '../i18n';
+import { PLAY, Play } from '../play';
+import { PlayGame } from '../play-game';
 import { Saves, rollD100 } from '../saves';
 import { TranslatePipe } from '../translate-pipe';
 import { inTurns } from '../turns';
@@ -38,7 +40,7 @@ function keyOfRef(ref: string, prefix: string): string {
 }
 
 @Component({
-  imports: [Alert, Card, CostCard, EffectEditor, NumberField, PanelGrid, RecordView, RouterLink, SelectField, Spellbook, TranslatePipe],
+  imports: [Alert, Card, CostCard, EffectEditor, NumberField, PanelGrid, PlayGame, RecordView, RouterLink, SelectField, Spellbook, TranslatePipe],
   selector: 'rw-spellbook-page',
   styleUrl: './spellbook-page.css',
   templateUrl: './spellbook-page.html',
@@ -47,10 +49,13 @@ export class SpellbookPage {
   private readonly api = inject(API);
   private readonly saves = inject(Saves);
   private readonly i18n = inject(I18n);
+  private readonly playService = inject(Play);
+  readonly ready: Promise<void>;
 
   constructor() {
     this.i18n.register('play_sheet', { en, de, es });
     this.i18n.register('spells', { en: spellsEn, de: spellsDe, es: spellsEs });
+    this.ready = this.start();
   }
 
   readonly newSpell = signal('');
@@ -65,7 +70,9 @@ export class SpellbookPage {
   private readonly spells = signal<readonly Entry[]>([]);
   private readonly effects = signal<readonly Entry[]>([]);
   readonly save = computed(() => this.saves.current());
-  readonly actor = computed(() => (this.save()?.session.actor ?? null) as Caster | null);
+  readonly game = computed(() => (this.playService.state() === PLAY.Ready ? this.save() : null));
+  readonly noGame = computed(() => this.playService.state() === PLAY.NoProfile || (this.playService.state() === PLAY.Ready && this.save() === null));
+  readonly actor = computed(() => (this.game()?.session.actor ?? null) as Caster | null);
   readonly unknown = computed<readonly Option[]>(() => this.spells()
     .filter((entry) => !this.actor()?.spells?.includes(entry.key))
     .map((entry) => ({ value: entry.key, label: entry.label })));
@@ -76,13 +83,16 @@ export class SpellbookPage {
   });
   readonly cost = computed(() => costOf(this.crafted()));
 
-  readonly ready: Promise<void> = this.attempt(async () => {
-    const [spells, effects] = await Promise.all([this.list('spells', SPELL_PREFIX), this.list('effects', EFFECT_PREFIX)]);
-    this.spells.set(spells);
-    this.effects.set(effects);
-    this.effect.set(effects[0]?.ref ?? '');
-    this.picked.set(effects[0]?.ref ?? '');
-  });
+  private async start(): Promise<void> {
+    await this.playService.open().catch(() => undefined);
+    await this.attempt(async () => {
+      const [spells, effects] = await Promise.all([this.list('spells', SPELL_PREFIX), this.list('effects', EFFECT_PREFIX)]);
+      this.spells.set(spells);
+      this.effects.set(effects);
+      this.effect.set(effects[0]?.ref ?? '');
+      this.picked.set(effects[0]?.ref ?? '');
+    });
+  }
 
   private async list(collection: string, prefix: string): Promise<Entry[]> {
     const listed = await this.api.catalog({ operation: 'list', collection } as never);
@@ -143,9 +153,10 @@ export class SpellbookPage {
   }
 
   private async submit(build: () => Promise<SessionStep>, feedsCost: boolean): Promise<void> {
-    const session: Session | undefined = this.save()?.session;
+    const game = this.game();
+    const session: Session | undefined = game?.session;
     if (!session || this.busy()) return;
-    const id = this.saves.current()?.id;
+    const id = game?.id;
     this.busy.set(true);
     this.result.set(null);
     this.error.set('');

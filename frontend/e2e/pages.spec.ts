@@ -4,15 +4,16 @@
 import { expect, test } from '@playwright/test';
 
 test('the Pages build plays with no server and shows its rules version', async ({ page }) => {
-  await page.goto('./#/play/quick_sheet');
+  await page.goto('./#/play/skill_resolution');
   await expect(page.locator('footer')).toHaveText(/^Rules \S+$/);
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await page.getByLabel('value', { exact: true }).fill('50');
+  await page.getByRole('button', { name: 'Roll d100' }).click();
+  await expect(page.locator('[data-tag]')).toHaveText(/^\S+/);
 });
 
 test('after one visit the Pages build works offline', async ({ page, context }) => {
-  await page.goto('./#/play/quick_sheet');
-  await expect(page.getByRole('button', { name: 'Create character' })).toBeVisible();
+  await page.goto('./#/play/skill_resolution');
+  await expect(page.getByRole('button', { name: 'Roll d100' })).toBeVisible();
   // Wait until the service worker controls the page and has cached the app and the core.
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -28,14 +29,15 @@ test('after one visit the Pages build works offline', async ({ page, context }) 
   });
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toBeVisible();
+  await page.getByLabel('value', { exact: true }).fill('50');
+  await page.getByRole('button', { name: 'Roll d100' }).click();
+  await expect(page.locator('[data-tag]')).toHaveText(/^\S+/);
   await context.setOffline(false);
 });
 
 test('the Pages build has no dev console (APP-48)', async ({ page }) => {
-  await page.goto('./#/play/quick_sheet');
-  await expect(page.getByRole('button', { name: 'Create character' })).toBeVisible();
+  await page.goto('./#/play/skill_resolution');
+  await expect(page.getByRole('button', { name: 'Roll d100' })).toBeVisible();
   expect(await page.evaluate(() => 'rw' in globalThis)).toBe(false);
 });
 

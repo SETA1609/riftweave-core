@@ -435,6 +435,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/commands/execute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run a plan: calls to functions found with search, the steps whose data is ready running together, each result passed on by a $ref. Answers every step's end in plan order.
+         * @description The rules are in docs/backend/plan.md.
+         */
+        post: operations["execute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/commands/formula": {
         parameters: {
             query?: never;
@@ -629,6 +649,26 @@ export interface paths {
          * @description The rules are in docs/core/rest.md.
          */
         post: operations["rest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/commands/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Find the functions an agent can call: a regular expression over their names, summaries, and input fields, answered with each match and its input schema.
+         * @description The rules are in docs/backend/mcp.md.
+         */
+        post: operations["search"];
         delete?: never;
         options?: never;
         head?: never;
@@ -842,6 +882,16 @@ export interface components {
                 skill: string;
             };
         };
+        /** @description The conditions a creature holds, each with its stacks. */
+        actor_conditions: {
+            key: components["schemas"]["key"];
+            stacks: number;
+        }[];
+        /** @description The modifiers a creature carries, each with the turns it has run. */
+        actor_modifiers: {
+            modifier: components["schemas"]["ruleset_modifier"];
+            turns_elapsed: number;
+        }[];
         /** @description One turn's AP (BE_S08_32): what the actor had, every action with its cost, what was left, and the verdict. */
         ap_ledger_turn: {
             actions: {
@@ -871,7 +921,10 @@ export interface components {
                 hp: number;
                 hp_max: number;
                 id: string;
+                kind?: components["schemas"]["summon_kind"];
                 menu: Record<string, never>;
+                /** @description On a summon or a minion: the fighter that cast it. */
+                owner?: string;
                 /** @enum {string} */
                 side: "party" | "foes";
             }[];
@@ -917,11 +970,25 @@ export interface components {
             hp: number;
             id: string;
             initiative: number;
+            kind?: components["schemas"]["summon_kind"];
             lck: number;
             /** @description The action_menu input without ap and turn_start: actor, loadout, and optional stamina, mana, summons, modifiers. */
             menu: Record<string, never>;
+            /** @description On a summon or a minion: the fighter that cast it. */
+            owner?: string;
             /** @enum {string} */
             side: "party" | "foes";
+        };
+        /** @description A foe the arena builds from a monster (BE_S08_36, docs/backend/sessions.md#building-the-fighters): its monster ref, how many, and who picks its entries. */
+        arena_foe: {
+            /**
+             * @description Default manual.
+             * @enum {string}
+             */
+            control?: "manual" | "auto";
+            /** @description How many of it; default 1. More than one gets the ids key-1, key-2, and so on. */
+            count?: number;
+            monster: string;
         };
         /** @description Attribute values by ability key; a missing attribute reads as 0. */
         attributes: {
@@ -1289,6 +1356,8 @@ export interface components {
                 modules: components["schemas"]["key"][];
             };
             start: components["schemas"]["stored_actor"];
+            /** @description The live summons and minions, oldest first (DE_S06_07). The stored actor does not change: a session still holds one actor. */
+            summons?: components["schemas"]["summon_instance"][];
         };
         /** @description One command in a session's log. */
         session_step: {
@@ -1313,10 +1382,7 @@ export interface components {
             build_key?: components["schemas"]["key"];
             /** @description Coins, in copper. */
             coins?: number;
-            conditions: {
-                key: components["schemas"]["key"];
-                stacks: number;
-            }[];
+            conditions: components["schemas"]["actor_conditions"];
             /** @description An inventory id by slot. */
             equipped: {
                 [key: string]: number;
@@ -1327,10 +1393,7 @@ export interface components {
             /** @description Effects the actor knows for spellcrafting, by effect key. */
             known_effects?: components["schemas"]["key"][];
             level: number;
-            modifiers: {
-                modifier: components["schemas"]["ruleset_modifier"];
-                turns_elapsed: number;
-            }[];
+            modifiers: components["schemas"]["actor_modifiers"];
             /** @description Rank by feature key (docs/core/state.md#the-stored-actor). */
             perks?: {
                 [key: string]: number;
@@ -1356,6 +1419,30 @@ export interface components {
             templates?: components["schemas"]["held_template"][];
             xp: number;
         };
+        /** @description One live summon or minion (GD_S06_06, DE_S06_07, docs/core/casting.md#the-summon-record): whose it is and what changes in play. Its numbers are monster_sheet of its monster at its level, not stored. */
+        summon_instance: {
+            conditions: components["schemas"]["actor_conditions"];
+            /** @description The summon group, core:summon/<key>. */
+            group: string;
+            hp: number;
+            /** @description <owner>-<group key>-<n>; n counts per owner and group and is never reused. */
+            id: string;
+            initiative: number;
+            kind: components["schemas"]["summon_kind"];
+            /** @description The caster's level when cast. */
+            level: number;
+            modifiers: components["schemas"]["actor_modifiers"];
+            /** @description The variant the caster picked; the group lists it. */
+            monster: string;
+            /** @description A fighter of the same session: an arena fighter's id, a party character's id or name, or actor for the session's own actor. */
+            owner: string;
+            turns_left: number;
+        };
+        /**
+         * @description A summon counts against its owner's limit; a minion does not (docs/core/casting.md#the-summon-record).
+         * @enum {string}
+         */
+        summon_kind: "summon" | "minion";
         tags: ("crit" | "fumble")[];
     };
     responses: never;
@@ -1734,10 +1821,12 @@ export interface operations {
                 "application/json": {
                     /** @description With act and turn_end: the fight; a session step fills it from the session. */
                     arena?: components["schemas"]["arena"];
-                    /** @description With start: every fighter, both sides; initiatives must not tie. */
+                    /** @description With start: fighters as given, either side; with foes, the party half. Together with the built foes there are at least two, and initiatives must not tie. */
                     combatants?: components["schemas"]["arena_combatant"][];
                     /** @description With act: the menu entry to take. The arena resolves the attack entries (attack, jab, full_attack, circle_cut). */
                     entry?: string;
+                    /** @description With start: foes built from a monster ref (docs/backend/sessions.md#building-the-fighters), after the combatants as given. */
+                    foes?: components["schemas"]["arena_foe"][];
                     /** @enum {string} */
                     operation: "start" | "act" | "turn_end";
                     /** @description With turn_end: end the turn with an affordable entry left; recorded as passed. Default false. */
@@ -3660,6 +3749,91 @@ export interface operations {
             };
         };
     };
+    execute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Check the plan and answer waves without calling anything. */
+                    dry_run?: boolean;
+                    /**
+                     * @description continue (default): a failed step skips what needs it; stop: it skips every step not yet started.
+                     * @enum {string}
+                     */
+                    on_error?: "continue" | "stop";
+                    /** @description Ids of steps whose result goes in returned. */
+                    return?: string[];
+                    /** @description Steps ({id, call, input?, needs?}) and groups ({id, mode, steps, needs?}). */
+                    steps: Record<string, never>[];
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description The results of the steps named in return. */
+                        returned?: Record<string, never>;
+                        /** @description Each call step's end, in plan order. */
+                        steps?: {
+                            [key: string]: {
+                                error?: string;
+                                result?: Record<string, never>;
+                                /** @enum {string} */
+                                status: "done" | "failed" | "skipped";
+                            };
+                        };
+                        waves: string[][];
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
     formula: {
         parameters: {
             query?: never;
@@ -4196,7 +4370,7 @@ export interface operations {
                     actor?: components["schemas"]["stored_actor"];
                     /** @description With condition: a key in conditions/core.json. */
                     condition?: components["schemas"]["key"];
-                    /** @description With monster, instead of monster: a row as a GM writes it (monsters/core.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems. */
+                    /** @description With monster, instead of monster: a row as a GM writes it (the rows of monsters/*.json: flat, or base, templates, and overrides). It is composed and checked, and refused with its problems. */
                     custom?: Record<string, never>;
                     /** @enum {string} */
                     kind: "sheet" | "spell" | "spells" | "monster" | "npc" | "condition";
@@ -4393,7 +4567,7 @@ export interface operations {
                                 max?: number;
                                 min?: number;
                                 /** @enum {string} */
-                                needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
+                                needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded" | "template";
                                 /** @description A weapon requirement: the skill key of the weapon the perk needs. */
                                 skill?: string;
                             }[];
@@ -4439,7 +4613,7 @@ export interface operations {
                             max?: number;
                             min?: number;
                             /** @enum {string} */
-                            needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded";
+                            needs: "rank" | "level" | "attribute" | "skill" | "perk" | "weapon" | "not_excluded" | "template";
                             /** @description A weapon requirement: the skill key of the weapon the perk needs. */
                             skill?: string;
                         }[];
@@ -4645,6 +4819,87 @@ export interface operations {
                         };
                         stamina: number;
                         toxicity?: number;
+                    };
+                };
+            };
+            /** @description The body is not the command's input, or a rule needs an input it was not given. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description No such command, or the input names a key that does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The body is over 1 MiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description The command refused for another rule reason. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description full (default) returns each match's input schema; names leaves it out.
+                     * @enum {string}
+                     */
+                    detail?: "names" | "full";
+                    /** @description At most this many matches; default 10. */
+                    limit?: number;
+                    /** @description A Go RE2 regular expression, case-insensitive, matched against a function's name, summary, and the names of its input's properties. Required: an empty pattern is refused, never answered with the whole list. */
+                    pattern: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Every function that matched, past the limit too. */
+                        count: number;
+                        matches: {
+                            docs?: string;
+                            input_schema?: Record<string, never>;
+                            /** @description Whether calling it changes the held session or a stored list. */
+                            mutates: boolean;
+                            name: string;
+                            summary: string;
+                        }[];
                     };
                 };
             };

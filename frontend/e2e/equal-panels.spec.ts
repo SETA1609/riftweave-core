@@ -1,15 +1,9 @@
 // Panels of one size (FE_S22_10): the play sheet's cards share one width and one height, and in a
 // creation step every choice card does, at 360px, 768px, and 1280px.
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { createCharacter } from './helpers';
 
 const WIDTHS = [360, 768, 1280];
-
-async function createCharacter(page: Page) {
-  await page.goto('/#/play/quick_sheet');
-  await page.getByRole('button', { name: 'Create character' }).click();
-  await expect(page.getByRole('region', { name: 'Stored actor' })).toContainText('"resources"');
-  await page.goto('/#/play/character');
-}
 
 /** The distinct widths and heights, to the pixel, of the elements a locator finds. */
 async function sizes(items: Locator) {

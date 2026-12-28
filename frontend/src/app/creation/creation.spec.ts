@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { API } from '../api';
 import { CHARACTER_STORE, memoryCharacterStore, type CharacterStore } from '../characters';
 import { SAVE_STORE, memoryStore } from '../saves';
-import { ask } from '../unsaved-work-guard';
+import { ask } from '../ask';
 import { Creation } from './creation';
 
 const FLOW = [
@@ -44,6 +44,7 @@ describe('the creation flow', () => {
           creation: async (input: { operation: string; draft?: Draft }) =>
             input.operation === 'rules' ? RULES : input.operation === 'check' ? check(input.draft!) : { name: input.draft!.name, actor: { level: 1 } },
           catalog: async () => ({ rows: [] }),
+          startSession: async (actor: unknown) => ({ ruleset: { modules: [] }, start: actor, log: [], actor }),
         } },
       ],
     });
@@ -120,5 +121,15 @@ describe('the creation flow', () => {
   it('shows the derived stats a table plays, under their abbreviations and without stamina', async () => {
     const page = await opened();
     expect(Object.keys(page.derivedLabels())).toEqual(['HP', 'tox limit']);
+  });
+
+  it('makes the new character the profile when the player plays as it (FE_S25_07)', async () => {
+    const page = await opened();
+    await page.change({ name: 'Brunna' });
+    await page.change({ sex: 'female' });
+    await page.change({ race: 'core:race/human' });
+    await page.finish();
+    await page.play();
+    expect((await store.profile())?.character_id).toBe(page.finished()!.character.id);
   });
 });

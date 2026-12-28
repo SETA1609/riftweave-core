@@ -28,7 +28,7 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 0 | S21 | ready | — | 11 |
 | 0 | S22 | ready | S09, S20 | 5 |
 | 0 | S23 | ready | — | 1 |
-| 0 | S25 | first (3), ready | — | 6 |
+| 0 | S25 | first (3), ready | — | 5 |
 | 0 | S28 | ready | — | 1 |
 | 0 | S29 | ready | S01 | 5 |
 | 2 | S30 | blocked | S10 | 3 |
@@ -43,6 +43,6 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 8 | S39 | blocked | S01, S38 | 4 |
 | 0 | S40 | ready | S20 | 4 |
 | 0 | S41 | first (7), ready | S08, S25, S32 | 4 |
-| 5 | S42 | blocked | S01, S32, S41 | 4 |
+| 4 | S42 | blocked | S01, S32, S41 | 4 |
 
 <!-- roadmap-order end -->

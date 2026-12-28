@@ -50,7 +50,7 @@ export class Playthrough {
       if (this.stopped) return;
       let session: Session = await this.api.startSession(actor);
       if (this.stopped) return;
-      const id = (await this.saves.begin('Playthrough', session)).id;
+      const id = (await this.saves.begin('Playthrough', session, { choose: false })).id;
       if (this.stopped) return;
       for (const vector of playthrough as Vector[]) {
         const { name, function: command, expect, ...input } = vector;
