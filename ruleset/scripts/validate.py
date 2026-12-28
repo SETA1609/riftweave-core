@@ -230,9 +230,20 @@ def check_collection_files(data_dir=DATA_DIR):
             continue
         files = []
         for path in collection.collection_files(directory):
+            relative = path.relative_to(directory)
+            name = relative.as_posix()
             wrapper = _wrapper_or_none(path)
             if isinstance(wrapper, dict) and isinstance(wrapper.get(directory.name), list):
-                files.append((path.name, wrapper))
+                rows = wrapper[directory.name]
+                if len(relative.parts) > 1:
+                    if len(rows) != 1:
+                        problems.append(
+                            f"{directory.name}: {name} holds {len(rows)} rows, and a file in a folder holds one"
+                        )
+                    elif isinstance(rows[0], dict) and "key" in rows[0] and rows[0]["key"] != path.stem:
+                        key = rows[0]["key"]
+                        problems.append(f"{directory.name}: {name} holds the key {key}, so it is named {key}.json")
+                files.append((name, wrapper))
         if len(files) < 2:
             continue
         try:
@@ -1974,8 +1985,9 @@ def _resolve_in_collection(fp, data, array, resolve, errors):
     """Resolve the bases of a collection file against every file of its directory (DE_S02_08):
     a base may name a row of another file of the same collection. The file keeps its own rows."""
     own = data.get(array)
-    directory = fp.parent
-    if not isinstance(own, list) or directory.name != array or directory.parent != DATA_DIR:
+    # the collection's directory, however many folders down the file is
+    directory = next((parent for parent in fp.parents if parent.parent == DATA_DIR), None)
+    if not isinstance(own, list) or directory is None or directory.name != array:
         resolve(data, errors)
         return
     try:
