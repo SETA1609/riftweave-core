@@ -3,7 +3,7 @@
 Modified: 2026-12-11
 
 How the Angular app looks: the colors, type, shapes, components, and layouts every screen
-uses (story [S22](../stories/S22-visual-design-system.md)). The guide is adapted from a set of
+uses (story [S22](../stories/S07-visual-design-system.md)). The guide is adapted from a set of
 mockups the owner made with Google Stitch (2026-11-23), named "Tactical Arcane Codex": obsidian
 surfaces, teal and cyan accents, amber for hazards, and numbers that never need arithmetic at
 the table. How the code is written stays in [frontend.md](../backend/frontend.md#conventions).

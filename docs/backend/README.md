@@ -59,9 +59,9 @@ change under `ruleset/`, `backend/`, or `docs/backend/`. **A rule issue that add
 function updates the Python reference, the Go package, and the contract in the same pull
 request.** [V 2026-11-06, run in this change: 256 of 256 vectors pass in Go]
 
-**A feature is a command, an MCP tool, and a web page** (owner, 2026-11-23, PO_S23_02): people use the web app, which runs the same core through WebAssembly, and agents use the JSON commands and `riftweave mcp`. No issue builds a terminal screen; `test_no_terminal_screens.py` keeps the open issues to that, and story S23 removes the human CLI below.
+**A feature is a command, an MCP tool, and a web page** (owner, 2026-11-23, PO_S23_02): people use the web app, which runs the same core through WebAssembly, and agents use the JSON commands and `riftweave mcp`. No issue builds a terminal screen; `test_no_terminal_screens.py` keeps the open issues to that, and story S03 removes the human CLI below.
 
-**Human CLI (frozen, retired by S23).** The interactive mode (APP-05) is a terminal UI built with Charm: Bubble Tea, Bubbles, and Lip Gloss. It lives in `backend/cmd/` as an adapter and calls `core.Run` like every other adapter, so it holds no rule and the core and `internal/` never import Charm. The agent CLI must not import it either, so a script that calls the binary thousands of times pays no TUI start cost. [A: owner decision 2026-11-06; the exact libraries and whether `cmd/` needs its own `go.mod` to keep the core dependency-free are settled in APP-05]
+**Human CLI (frozen, retired by S03).** The interactive mode (APP-05) is a terminal UI built with Charm: Bubble Tea, Bubbles, and Lip Gloss. It lives in `backend/cmd/` as an adapter and calls `core.Run` like every other adapter, so it holds no rule and the core and `internal/` never import Charm. The agent CLI must not import it either, so a script that calls the binary thousands of times pays no TUI start cost. [A: owner decision 2026-11-06; the exact libraries and whether `cmd/` needs its own `go.mod` to keep the core dependency-free are settled in APP-05]
 
 Modules: `core.Open` loads each module beside `ruleset/data`, and `internal/wuxing` reads the
 Wuxing module's data. Other modules load their manifest only. [V 2026-11-11]
@@ -105,7 +105,7 @@ Rolls are inputs, as in the vectors: the caller rolls, or a client draws them fr
 
 ## Checks
 
-**The complexity gate and the benchmarks** (QA_S24_02, story S24). `tools/complexity` fails a non-test
+**The complexity gate and the benchmarks** (QA_S24_02, story S00). `tools/complexity` fails a non-test
 function over a cyclomatic complexity of 40 (1, each `if`, loop, `case`, and `&&` or `||`) or a nesting depth
 of 4; `tools/complexity/allow.txt` lists the functions over them on 2026-11-24, which may not grow and leave
 the list when they are back under, so it only shrinks. `go test ./...` runs it, so CI does. `BenchmarkCommand`
@@ -114,10 +114,10 @@ the list when they are back under, so it only shrinks. `go test ./...` runs it, 
 base and `tools/benchdiff` fails a slowdown over the threshold (5% by default). `go run ./tools/complexity -list`
 prints every function over the limits.
 
-**The string literal gate** (QA_S24_12, story S24). A string that means something to the code is a named
+**The string literal gate** (QA_S24_12, story S00). A string that means something to the code is a named
 constant (AGENTS.md#code-dispatch-and-string-literals), and `tools/literals` checks it. It fails a non-test
 function that compares a value with a non-empty string literal (`==`, `!=`), uses one as a `case`, or looks one
-up with `slices.Contains` or `slices.Index`. It skips `tools/` and the frozen `cmd/riftweave/play`, which S23
+up with `slices.Contains` or `slices.Index`. It skips `tools/` and the frozen `cmd/riftweave/play`, which S03
 deletes, and it does not count messages, JSON tags, map keys, or a prefix in `strings.HasPrefix`.
 `tools/literals/allow.txt` lists each function that had literals on 2026-11-30 with its count. A count may not
 grow, a lower one must be written down, and a function at zero leaves the list, so it only shrinks (BE_S24_13 to
