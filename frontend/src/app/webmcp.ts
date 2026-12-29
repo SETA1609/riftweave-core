@@ -29,6 +29,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function inputKeys(name: ToolName): ReadonlySet<string> {
+  const definition = PAGE_TOOLS.find((tool) => tool.name === name);
+  const properties = definition?.inputSchema['properties'];
+  return new Set(isRecord(properties) ? Object.keys(properties) : []);
+}
+
+const INPUT_KEYS: Record<ToolName, ReadonlySet<string>> = {
+  search: inputKeys('search'),
+  execute: inputKeys('execute'),
+};
+
 function collectSteps(value: unknown, steps: PlanStep[]): void {
   if (!isRecord(value) || !Array.isArray(value['steps'])) return;
   for (const item of value['steps']) {
@@ -74,6 +85,11 @@ async function changingSteps(steps: readonly PlanStep[], host: ToolHost): Promis
  */
 export async function runTool(name: 'search' | 'execute', input: Record<string, unknown>, host: ToolHost): Promise<Record<string, unknown>> {
   try {
+    if (!isRecord(input)) return { error: 'The input must be an object.' };
+    const unexpected = Object.keys(input).filter((key) => !INPUT_KEYS[name].has(key));
+    if (unexpected.length > 0) {
+      return { error: `Unexpected input field${unexpected.length === 1 ? '' : 's'} for ${name}: ${unexpected.join(', ')}.` };
+    }
     if (name === 'execute' && input['dry_run'] !== true) {
       const changing = await changingSteps(callSteps(input), host);
       if (changing.length > 0 && !(await host.confirm(changing))) {

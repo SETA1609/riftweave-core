@@ -10,6 +10,7 @@ Walks a plan's `steps` in order and collects each call step as `{ id, call }`, d
 
 ## `runTool`
 
+- Before anything else, every own top-level key of `input` must exactly match one of the `properties` of that tool's `inputSchema` in `page-tools.json` (the allowed keys are read from the definitions). Any other key, including a differently cased spelling such as `Steps` or `Dry_run`, returns `{ error }` and runs nothing, so the Go core's case-insensitive key reading cannot act without the person being asked.
 - `search` goes straight to `host.command('search', input)`.
 - `execute`, unless `dry_run` is exactly `true`, collects the distinct called function names from the plan and asks `host.command('search', { pattern: '^<escaped name>$', detail: 'names' })` for each. A step whose function has `mutates: true` is a changing step.
 - When any step changes something, `host.confirm` receives those steps only. A `false` answer returns `{ error }` without running the plan.
