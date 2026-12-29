@@ -1,0 +1,10 @@
+#### QA_S22_22_verify-tactical-ap-module Verify core and `tactical_ap` across the servers
+- Priority: high
+- Needs: FE_S22_21_show-tactical-ap-module, FE_S01_24_register-page-tools
+- Modified: 2026-12-29
+- Delivery: Record the final comparison in the playtest report.
+- Do: Run one scenario with the module absent, off, on and off again through the CLI, the page and MCP.
+- Keys: `search`, `execute`
+- Files: ~4 (docs/playtests/, backend/mcp/, frontend/e2e/)
+- See: docs/backend/mcp.md
+- Done when: Only the enabled run differs from core, and the interfaces agree.

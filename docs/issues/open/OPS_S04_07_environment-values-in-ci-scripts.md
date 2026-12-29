@@ -1,12 +1,12 @@
 #### OPS_S04_07_environment-values-in-ci-scripts The Pages workflow and the local scripts supply each environment's values
 - Priority: medium
 - Needs: FE_S18_02_frontend-build-environments
-- Modified: 2026-12-28
+- Modified: 2026-12-29
 - Was: OPS_S18_03_environment-values-in-ci-scripts
 - Do: Owner request, 2026-11-18: the Pages site uses its own configuration and a local run another. FE_S18_02 adds the environment files; this issue makes every way of running the app pick the right one, and supplies the values that must not be committed.
   - **Pages workflow** (`.github/workflows/pages.yml`): builds `--configuration pages`, and writes the hosted rooms project's URL and anon key into the build from **repository variables** (`vars.RIFTWEAVE_ROOMS_URL`, `vars.RIFTWEAVE_ROOMS_ANON_KEY` [A]), not secrets, since both are public in the built site anyway. With the variables unset, `rooms` stays `null` and the site plays offline only. How the values reach the build (a generated `environment.pages.ts` or a `define`) is decided in the spec step [A].
   - **A guard on the built site:** after `ng build`, a step fails if `dist/` contains `localhost`, `127.0.0.1`, or the dev console's `globalThis.rw`, or anything shaped like a Supabase service-role key [A].
-  - **Local scripts:** `./scripts/app.sh` runs `local-api`; `npm run start:wasm` runs `local`; `./scripts/app-container.sh` builds `container`; `npm run preview:pages` keeps `pages`. When local Supabase (S38) is added, `app.sh --rooms` starts it and the `local` files already point at it.
+  - **Local scripts:** `./scripts/app.sh` runs `local-api`; `npm run start:wasm` runs `local`; `./scripts/app-container.sh` builds `container`; `npm run preview:pages` keeps `pages`. When local Supabase (S45) is added, `app.sh --rooms` starts it and the `local` files already point at it.
   - **CI:** `.github/workflows/frontend.yml` builds every configuration, so a broken environment file fails the pull request, not the release.
   - **Docs:** the run table in docs/backend/frontend.md names the environment of each command; CONTRIBUTING.md says where the Pages variables are set (Settings → Secrets and variables → Actions → Variables).
   - Pin every action by commit, with its tag in a comment.

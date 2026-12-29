@@ -1,12 +1,12 @@
 # S15 Frontend parity
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
 ## S15 Frontend parity
 
-**Goal:** Every command of the contract a player or a GM uses has a screen in the web app, laid out after the [design mockups](../design/README.md). Parity also needs the open page issues of other stories: creation (S00), the roster and entity pages (S00, S12), the player session, item lookup, and action menu (S12), spell cards and custom monsters (S17, S16), templates (S16), and rooms (S38).
+**Goal:** Every command of the contract a player or a GM uses has a screen in the web app, laid out after the [design mockups](../design/README.md). Parity also needs the open page issues of other stories: creation (S00), the roster and entity pages (S00, S12), the player session, item lookup, and action menu (S12), spell cards and custom monsters (S17, S16), templates (S16), and rooms (S45).
 
 **Type:** core
 
@@ -19,7 +19,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Checked:** not yet
 
-**Delivery:** Core. Compare one rest, meal and expiring condition in `rest`, `consume`, `conditions` and the sheet. Use this baseline before S31 adds meters. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
+**Delivery:** Core. Compare one rest, meal and expiring condition in `rest`, `consume`, `conditions` and the sheet. Use this baseline before S38 adds meters. [Verify across interfaces](../../ROADMAP.md#feature-delivery).
 
 **Issues:**
 

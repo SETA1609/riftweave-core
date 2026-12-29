@@ -1,7 +1,7 @@
 #### QA_S12_08_arena-prose-playtests Arena playtests written in prose, run by an agent that checks every round's AP
 - Priority: medium
 - Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S12_09_arena-party-fighters-from-actors, QA_S02_15_driver-plays-the-rules, FE_S12_07_arena-page, FE_S01_24_register-page-tools
-- Modified: 2026-12-28
+- Modified: 2026-12-29
 - Was: QA_S08_35_arena-prose-playtests
 - Delivery: Repeat the opening round on the arena page and through HTTP and MCP. Compare AP, order, damage and the replayed state. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-11: combat playtests read better as prose in Markdown than as vectors, and an agent can run them. A vector checks one rule; a playtest checks that a fight plays as the rules say.
@@ -13,5 +13,5 @@
   - **Blocker added 2026-12-16 (PO_S00_14):** `QA_S01_07`: its first scripts are the level 1 encounters of QA_S01_07.
 - Keys: the prose script format; `docs/playtests/arena/`
 - Files: ~10 (docs/playtests/arena/README.md, the scripts, docs/playtests/arena/runs/, docs/playtests/sessions/, docs/playtests/README.md, docs/decisions/QA_S12_08_arena-prose-playtests.md)
-- See: docs/issues/open/BE_S08_33_arena-mcp-tools.md, docs/issues/open/QA_S02_15_driver-plays-the-rules.md, docs/issues/open/QA_S20_21_level-one-agent-human-pass.md, docs/playtests/README.md
+- See: docs/issues/open/BE_S08_33_arena-mcp-tools.md, docs/issues/open/QA_S02_15_driver-plays-the-rules.md, docs/issues/open/QA_S27_14_level-one-agent-human-pass.md, docs/playtests/README.md
 - Done when: at least six scripts exist; an agent's run of each has a log and a saved session that replays; every round of every passing run has `arena_audit` `ok`; a script that breaks the AP check on purpose makes its run fail.

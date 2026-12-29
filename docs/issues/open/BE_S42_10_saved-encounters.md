@@ -1,0 +1,14 @@
+#### BE_S42_10_saved-encounters Saved encounters with a difficulty from the encounter budgets (backend)
+- Priority: medium
+- Needs: GD_S42_12_gm-encounter-travel-tools
+- Modified: 2026-12-29
+- Was: BE_S35_21_saved-encounters, BE_S34_18_saved-encounters, BE_S29_05_saved-encounters
+- Delivery: Pass both party levels and the stored encounter to FE_S29_06. Keep the S28 fixed fight independent of budget generation. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
+- Do: D&D Beyond's encounter builder saves encounters and shows their difficulty for the party; the encounter tracker here starts a fight but nothing builds or keeps one.
+  - **`encounter build`:** monsters with counts and the party's levels give the encounter's budget and difficulty, from the budgets GD_S29_11 adds.
+  - **A saved encounter** is a named list (`common.json#/definitions/saved_encounter`), kept beside saved characters, and a campaign chapter's `encounters` use the same shape.
+  - **Starting a saved encounter** gives the tracker's `start` its combatants, with the monsters' initiative.
+- Keys: the `build` operation; `saved_encounter`
+- Files: ~10 (backend/contract/encounter.json, common.json, backend/internal/encounter/, ruleset/scripts/kernel_reference.py, ruleset/tests/vectors/encounter.json, docs/backend/sessions.md, frontend/src/api/openapi.d.ts, the decision, the changelog fragment)
+- See: docs/issues/open/GD_S42_12_gm-encounter-travel-tools.md
+- Done when: vectors give the difficulty of an encounter for a party of four at two levels, and start a saved encounter in the tracker, in Python and Go.

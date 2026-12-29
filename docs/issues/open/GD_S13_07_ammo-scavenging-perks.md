@@ -1,7 +1,7 @@
 #### GD_S13_07_ammo-scavenging-perks Ammunition scavenging perks: more ammunition from the field and from loot
 - Priority: medium
 - Needs: GD_S17_09_crossbow-thrown-perk-ladders, DE_S11_09_base-perk-schema
-- Modified: 2026-12-28
+- Modified: 2026-12-29
 - Was: GD_S17_10_ammo-scavenging-perks
 - Delivery: Check a spent round and a recovered round through ammunition and the attack page, including the inventory after replay. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: perks that find more ammunition as loot, and perks that turn what a fight leaves behind into ammunition, so a ranged character can keep shooting without a merchant. They are general perks, so they are also the fillers a ranged build takes in place of magic-table perks (M5-61's gap).
@@ -15,7 +15,7 @@
   - **Blocker added 2026-12-16 (PO_S00_14):** `DE_S04_01`: DE_S04_01 gives every feature row a `kind`, so a perk row added before it fails validation after it and the issue is rebased by hand.
 - Keys: `pick_the_field`, `magpie_eye`, `strip_the_fallen`, `field_fletcher`, `bullet_mould`, `make_do`; the `ammo_cache` loot tables; the recovery rate as a modifier target
 - Files: ~10 (docs/modules/progression.md, docs/core/rest.md, docs/core/loot.md, ruleset/data/features/core.json, ruleset/data/loot/core.json, ruleset/data/modifier_targets/core.json, ruleset/tests/vectors/ (loot and combat), ruleset/scripts/test_perks.py, docs/decisions/GD_S13_07_ammo-scavenging-perks.md, changes/GD_S13_07_ammo-scavenging-perks.md)
-- See: docs/issues/open/GD_S17_02_ammunition-items-and-reloading.md (recovery), ruleset/data/loot/core.json, docs/issues/open/GD_S23_06_crafting-module.md
+- See: docs/issues/open/GD_S17_02_ammunition-items-and-reloading.md (recovery), ruleset/data/loot/core.json, docs/issues/open/GD_S30_09_crafting-module.md
 - Done when:
   - A vector recovers arrows at each tier of `pick_the_field`.
   - A loot vector rolls a bandit's purse with `magpie_eye` and pays one extra `ammo_cache` roll of the carried weapon's kind.
