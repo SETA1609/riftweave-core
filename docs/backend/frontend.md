@@ -152,6 +152,10 @@ One typed `Environment` per build (FE_S18_02), swapped in by `fileReplacements`;
 
 `RIFTWEAVE_RULES_VERSION` is the one remaining `define`, set to the release tag on Pages. The `container` and `pages` configurations also swap `app/dev-console-loader.ts` for a no-op, so the dev console is not in their bundles.
 
+## Page tools for agents
+
+In a browser with WebMCP the app registers two tools, `search` and `execute`, that run the core commands of those names over the app's transport (`webmcp.ts`, [FE_S01_24](../decisions/FE_S01_24_register-page-tools.md); background: [webmcp.md](../theory/webmcp.md)). A plan with a step that changes something waits for the person in a confirmation panel. Without WebMCP the app is unchanged.
+
 ## Tests
 
 `npm test` runs the specs (Vitest, through `@angular/build:unit-test`). The API specs run twice,
