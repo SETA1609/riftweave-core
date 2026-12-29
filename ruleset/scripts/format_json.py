@@ -11,7 +11,8 @@
 
 Usage:
   format_json.py [--check] [--width N] [PATH ...]
-With no PATH it reads the paths listed in ruleset/scripts/format_paths.txt. A PATH that is a
+With no PATH it reads the paths listed in ruleset/scripts/format_paths.txt, where a line that
+starts with "!" leaves a path out; a PATH given here is formatted as given. A PATH that is a
 directory means every *.json file under it. --check writes nothing, lists the files it would
 change, and exits 1 if there are any. A file that is not JSON exits 2.
 """
@@ -25,6 +26,7 @@ ROOT = SCRIPTS.parent.parent
 PATHS_FILE = SCRIPTS / "format_paths.txt"
 WIDTH = 100
 INDENT = "  "
+EXCLUDE = "!"
 
 
 class Number(str):
@@ -89,11 +91,15 @@ def _files(paths):
             yield path
 
 
-def _listed_paths():
+def _listed_files():
+    """The files of the list: each path's files, without those under a path the list excludes with "!"."""
     if not PATHS_FILE.exists():
         return []
-    entries = [line.strip() for line in PATHS_FILE.read_text(encoding="utf-8").splitlines()]
-    return [ROOT / entry for entry in entries if entry and not entry.startswith("#")]
+    lines = [line.strip() for line in PATHS_FILE.read_text(encoding="utf-8").splitlines()]
+    entries = [line for line in lines if line and not line.startswith("#")]
+    excluded = [ROOT / entry[1:] for entry in entries if entry.startswith(EXCLUDE)]
+    listed = [ROOT / entry for entry in entries if not entry.startswith(EXCLUDE)]
+    return [path for path in _files(listed) if not any(path.is_relative_to(out) for out in excluded)]
 
 
 def main(argv=None):
@@ -103,9 +109,8 @@ def main(argv=None):
     parser.add_argument("--width", type=int, default=WIDTH, help=f"columns a one-line object or array may use (default {WIDTH})")
     args = parser.parse_args(argv)
 
-    paths = args.paths or _listed_paths()
     changed, broken = [], []
-    for path in _files(paths):
+    for path in _files(args.paths) if args.paths else _listed_files():
         text = path.read_text(encoding="utf-8")
         try:
             formatted = format_text(text, width=args.width)

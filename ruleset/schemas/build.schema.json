@@ -4,19 +4,10 @@
   "description": "A worked plan for reaching one style of play from creation to level 30 (docs/modules/builds/README.md). A suggestion: it gates nothing, and every perk it names is an ordinary feature row.",
   "type": "object",
   "properties": {
-    "$schema": {
-      "type": "string"
-    },
-    "builds": {
-      "type": "array",
-      "items": {
-        "$ref": "#/definitions/build"
-      }
-    }
+    "$schema": { "type": "string" },
+    "builds": { "type": "array", "items": { "$ref": "#/definitions/build" } }
   },
-  "required": [
-    "builds"
-  ],
+  "required": ["builds"],
   "additionalProperties": false,
   "definitions": {
     "build": {
@@ -24,9 +15,16 @@
       "properties": {
         "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
         "label": { "type": "string" },
-        "description": { "type": "string", "description": "The style of play, in a sentence or two." },
+        "description": {
+          "type": "string",
+          "description": "The style of play, in a sentence or two."
+        },
         "path": { "type": "string", "enum": ["melee", "magic", "ranged", "hybrid"] },
-        "sub_path": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "The style inside the path; a hybrid names its two paths in its page." },
+        "sub_path": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "The style inside the path; a hybrid names its two paths in its page."
+        },
         "attributes": {
           "type": "object",
           "description": "The point buy of character creation step 2: 4 in every attribute plus 10 points, none over 10, before race modifiers and creation perks.",
@@ -94,7 +92,18 @@
         },
         "source": { "$ref": "schema.json#/definitions/sourceRef" }
       },
-      "required": ["key", "label", "description", "path", "sub_path", "attributes", "creation_perks", "suggested_tag_skills", "skill_priorities", "perks_by_level"],
+      "required": [
+        "key",
+        "label",
+        "description",
+        "path",
+        "sub_path",
+        "attributes",
+        "creation_perks",
+        "suggested_tag_skills",
+        "skill_priorities",
+        "perks_by_level"
+      ],
       "additionalProperties": false
     }
   }

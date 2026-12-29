@@ -4,7 +4,14 @@
   "expression": {
     "operation": "divide",
     "arguments": [
-      { "operation": "multiply", "arguments": [{ "variable": "base_cp" }, { "variable": "value_percent" }, { "variable": "percent" }] },
+      {
+        "operation": "multiply",
+        "arguments": [
+          { "variable": "base_cp" },
+          { "variable": "value_percent" },
+          { "variable": "percent" }
+        ]
+      },
       { "literal": 10000 }
     ]
   }

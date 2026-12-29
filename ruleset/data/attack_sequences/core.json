@@ -1,6 +1,11 @@
 {
   "$schema": "../../schemas/attack_sequence.schema.json",
-  "full_attack": { "min_extra_ap": 1, "extra_main_attacks": [-20, -30], "extra_off_attack": -10, "one_handed_reload_extra": 1 },
+  "full_attack": {
+    "min_extra_ap": 1,
+    "extra_main_attacks": [-20, -30],
+    "extra_off_attack": -10,
+    "one_handed_reload_extra": 1
+  },
   "circle_cut": { "attack": -10, "main": ["two_handed"] },
   "ranged_hands": ["bow", "hand_gun", "long_gun", "light_thrown"],
   "shield_bash": {

@@ -1,76 +1,32 @@
 [
   {
     "name": "agi 6, one attack",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 3
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack"],
+    "expect": { "pool": 4, "cost": 3 }
   },
   {
     "name": "agi 9, aimed attack adds 2",
-    "actor": {
-      "attributes": {
-        "agi": 9
-      }
-    },
-    "actions": [
-      "attack",
-      "aimed"
-    ],
-    "expect": {
-      "pool": 5,
-      "cost": 5
-    }
+    "actor": { "attributes": { "agi": 9 } },
+    "actions": ["attack", "aimed"],
+    "expect": { "pool": 5, "cost": 5 }
   },
   {
     "name": "agi 3, double move is two moves",
-    "actor": {
-      "attributes": {
-        "agi": 3
-      }
-    },
-    "actions": [
-      "move",
-      "move"
-    ],
-    "expect": {
-      "pool": 3,
-      "cost": 2
-    }
+    "actor": { "attributes": { "agi": 3 } },
+    "actions": ["move", "move"],
+    "expect": { "pool": 3, "cost": 2 }
   },
   {
     "name": "standing up from prone costs 2",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "stand_up"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 2
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["stand_up"],
+    "expect": { "pool": 4, "cost": 2 }
   },
   {
     "name": "sidestep: a dodge costs 1 AP less",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "dodge"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["dodge"],
     "modifiers": [
       {
         "target": "dodge",
@@ -80,22 +36,12 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 2
-    }
+    "expect": { "pool": 4, "cost": 2 }
   },
   {
     "name": "sidestep: an attack and a dodge cost 3 and 2",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack",
-      "dodge"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack", "dodge"],
     "modifiers": [
       {
         "target": "dodge",
@@ -105,21 +51,12 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 5
-    }
+    "expect": { "pool": 4, "cost": 5 }
   },
   {
     "name": "a cost never falls below 0",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "move"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["move"],
     "modifiers": [
       {
         "target": "move",
@@ -129,126 +66,53 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 0
-    }
+    "expect": { "pool": 4, "cost": 0 }
   },
   {
     "name": "real time: an attack costs its 3 AP times stamina_per_ap, 15 stamina",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 3,
-      "stamina": 15
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack"],
+    "expect": { "pool": 4, "cost": 3, "stamina": 15 }
   },
   {
     "name": "real time: a move and a dodge cost 4 AP, 20 stamina",
-    "actor": {
-      "attributes": {
-        "agi": 3
-      }
-    },
-    "actions": [
-      "move",
-      "dodge"
-    ],
-    "expect": {
-      "pool": 3,
-      "cost": 4,
-      "stamina": 20
-    }
+    "actor": { "attributes": { "agi": 3 } },
+    "actions": ["move", "dodge"],
+    "expect": { "pool": 3, "cost": 4, "stamina": 20 }
   },
   {
     "name": "speed 5: one move covers 2 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 5,
-    "actions": [
-      "move"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 1,
-      "squares": 2
-    }
+    "actions": ["move"],
+    "expect": { "pool": 4, "cost": 1, "squares": 2 }
   },
   {
     "name": "speed 6: one move covers 3 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 6,
-    "actions": [
-      "move"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 1,
-      "squares": 3
-    }
+    "actions": ["move"],
+    "expect": { "pool": 4, "cost": 1, "squares": 3 }
   },
   {
     "name": "speed 7: one move covers 3 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 7,
-    "actions": [
-      "move"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 1,
-      "squares": 3
-    }
+    "actions": ["move"],
+    "expect": { "pool": 4, "cost": 1, "squares": 3 }
   },
   {
     "name": "speed 6: a pool of 4 spent on moving covers 12 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 6,
-    "actions": [
-      "move",
-      "move",
-      "move",
-      "move"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 4,
-      "squares": 12
-    }
+    "actions": ["move", "move", "move", "move"],
+    "expect": { "pool": 4, "cost": 4, "squares": 12 }
   },
   {
     "name": "speed 5 encumbered: a move costs 2 AP and still covers 2 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 5,
-    "actions": [
-      "move"
-    ],
+    "actions": ["move"],
     "modifiers": [
       {
         "target": "move",
@@ -258,24 +122,13 @@
         "origin": "core:origin/equipment"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 2,
-      "squares": 2
-    }
+    "expect": { "pool": 4, "cost": 2, "squares": 2 }
   },
   {
     "name": "speed 6 encumbered: two moves cost 4 AP and cover 6 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 6,
-    "actions": [
-      "move",
-      "move"
-    ],
+    "actions": ["move", "move"],
     "modifiers": [
       {
         "target": "move",
@@ -285,23 +138,13 @@
         "origin": "core:origin/equipment"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 4,
-      "squares": 6
-    }
+    "expect": { "pool": 4, "cost": 4, "squares": 6 }
   },
   {
     "name": "speed 7 encumbered: a move costs 2 AP and covers 3 squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 7,
-    "actions": [
-      "move"
-    ],
+    "actions": ["move"],
     "modifiers": [
       {
         "target": "move",
@@ -311,100 +154,43 @@
         "origin": "core:origin/equipment"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 2,
-      "squares": 3
-    }
+    "expect": { "pool": 4, "cost": 2, "squares": 3 }
   },
   {
     "name": "speed 6: an attack covers no squares",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "speed": 6,
-    "actions": [
-      "attack",
-      "move"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 4,
-      "squares": 3
-    }
+    "actions": ["attack", "move"],
+    "expect": { "pool": 4, "cost": 4, "squares": 3 }
   },
   {
     "name": "draw: one weapon into an empty hand costs 1 AP",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "draw"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 1
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["draw"],
+    "expect": { "pool": 4, "cost": 1 }
   },
   {
     "name": "sheathe: putting one away costs 1 AP",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "sheathe"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 1
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["sheathe"],
+    "expect": { "pool": 4, "cost": 1 }
   },
   {
     "name": "drop: letting one fall is free",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "drop"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 0
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["drop"],
+    "expect": { "pool": 4, "cost": 0 }
   },
   {
     "name": "swap: changing to the secondary loadout costs 1 AP",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "swap"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 1
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["swap"],
+    "expect": { "pool": 4, "cost": 1 }
   },
   {
     "name": "swap with Drilled Hands is free",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "swap"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["swap"],
     "modifiers": [
       {
         "target": "swap",
@@ -414,22 +200,12 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 0
-    }
+    "expect": { "pool": 4, "cost": 0 }
   },
   {
     "name": "swap and attack: 1 + 3 AP, 3 with Drilled Hands",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "swap",
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["swap", "attack"],
     "modifiers": [
       {
         "target": "swap",
@@ -439,22 +215,12 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 3
-    }
+    "expect": { "pool": 4, "cost": 3 }
   },
   {
     "name": "drop, then draw: 0 + 1 AP; Drilled Hands does not change a draw",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "drop",
-      "draw"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["drop", "draw"],
     "modifiers": [
       {
         "target": "swap",
@@ -464,38 +230,18 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 1
-    }
+    "expect": { "pool": 4, "cost": 1 }
   },
   {
     "name": "held: pool 3, a quiet turn holds 3 for +15 guard, and 2 carry into a pool of 5",
-    "actor": {
-      "attributes": {
-        "agi": 3
-      }
-    },
+    "actor": { "attributes": { "agi": 3 } },
     "actions": [],
-    "expect": {
-      "pool": 3,
-      "available": 3,
-      "held": 3,
-      "guard": 15,
-      "carry": 2,
-      "next_pool": 5
-    }
+    "expect": { "pool": 3, "available": 3, "held": 3, "guard": 15, "carry": 2, "next_pool": 5 }
   },
   {
     "name": "held: pool 4, a move holds 3 for +15 guard, and 2 carry into a pool of 6",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "move"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["move"],
     "expect": {
       "pool": 4,
       "available": 4,
@@ -508,14 +254,8 @@
   },
   {
     "name": "held: pool 5, an attack holds 2 for +10 guard, and both carry",
-    "actor": {
-      "attributes": {
-        "agi": 9
-      }
-    },
-    "actions": [
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 9 } },
+    "actions": ["attack"],
     "expect": {
       "pool": 5,
       "available": 5,
@@ -528,31 +268,14 @@
   },
   {
     "name": "held: pool 5, a quiet turn holds 5 for +25 guard, but only 2 carry",
-    "actor": {
-      "attributes": {
-        "agi": 9
-      }
-    },
+    "actor": { "attributes": { "agi": 9 } },
     "actions": [],
-    "expect": {
-      "pool": 5,
-      "available": 5,
-      "held": 5,
-      "guard": 25,
-      "carry": 2,
-      "next_pool": 7
-    }
+    "expect": { "pool": 5, "available": 5, "held": 5, "guard": 25, "carry": 2, "next_pool": 7 }
   },
   {
     "name": "carried: pool 3 with 2 carried pays a two-weapon attack of 5 and holds nothing",
-    "actor": {
-      "attributes": {
-        "agi": 3
-      }
-    },
-    "actions": [
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 3 } },
+    "actions": ["attack"],
     "carried": 2,
     "modifiers": [
       {
@@ -575,14 +298,8 @@
   },
   {
     "name": "carried: pool 4 with 2 carried, an attack holds 3, and 2 carry again",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack"],
     "carried": 2,
     "expect": {
       "pool": 4,
@@ -596,74 +313,35 @@
   },
   {
     "name": "held spent: an opportunity attack of 3 from 4 held leaves +5 guard and 1 to carry",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "actions": [],
     "held_spent": 3,
-    "expect": {
-      "pool": 4,
-      "held": 4,
-      "guard": 5,
-      "carry": 1,
-      "next_pool": 5
-    }
+    "expect": { "pool": 4, "held": 4, "guard": 5, "carry": 1, "next_pool": 5 }
   },
   {
     "name": "held spent: spending more than is held is an error",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack"],
     "held_spent": 2,
-    "expect": {
-      "error": "held_spent 2 is more than the 1 AP held"
-    }
+    "expect": { "error": "held_spent 2 is more than the 1 AP held" }
   },
   {
     "name": "carried: more than pool.carry cannot be carried in",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "actions": [],
     "carried": 3,
-    "expect": {
-      "error": "carried 3 is more than pool.carry 2"
-    }
+    "expect": { "error": "carried 3 is more than pool.carry 2" }
   },
   {
     "name": "reload: loading one round costs 2 AP",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "reload"
-    ],
-    "expect": {
-      "pool": 4,
-      "cost": 2
-    }
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["reload"],
+    "expect": { "pool": 4, "cost": 2 }
   },
   {
     "name": "fast reload: a reload costs 1 AP less",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "reload"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["reload"],
     "modifiers": [
       {
         "target": "reload",
@@ -673,18 +351,11 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 4,
-      "cost": 1
-    }
+    "expect": { "pool": 4, "cost": 1 }
   },
   {
     "name": "pool: the actions command reads ap modifiers, Battle Tempo and hasted make a pool of 4 into 7",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "modifiers": [
       {
         "target": "ap",
@@ -708,18 +379,11 @@
         "source": "condition:hasted"
       }
     ],
-    "expect": {
-      "pool": 7,
-      "available": 7
-    }
+    "expect": { "pool": 7, "available": 7 }
   },
   {
     "name": "pool: Heavy Handed at AGI 0 leaves the floor of 1",
-    "actor": {
-      "attributes": {
-        "agi": 0
-      }
-    },
+    "actor": { "attributes": { "agi": 0 } },
     "modifiers": [
       {
         "target": "ap",
@@ -729,18 +393,11 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "pool": 1,
-      "available": 1
-    }
+    "expect": { "pool": 1, "available": 1 }
   },
   {
     "name": "combat start: pool 3 starts a fight on 2 AP",
-    "actor": {
-      "attributes": {
-        "agi": 3
-      }
-    },
+    "actor": { "attributes": { "agi": 3 } },
     "start": "combat",
     "expect": {
       "pool": 3,
@@ -754,14 +411,8 @@
   },
   {
     "name": "combat start: pool 4 starts a fight on 3 AP, one attack and nothing held",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack"],
     "start": "combat",
     "expect": {
       "pool": 4,
@@ -775,59 +426,28 @@
   },
   {
     "name": "combat start: pool 5 starts a fight on 4 AP",
-    "actor": {
-      "attributes": {
-        "agi": 9
-      }
-    },
+    "actor": { "attributes": { "agi": 9 } },
     "start": "combat",
-    "expect": {
-      "pool": 5,
-      "available": 4
-    }
+    "expect": { "pool": 5, "available": 4 }
   },
   {
     "name": "combat start: pool 2 is already the minimum, so the fight starts on 2",
-    "actor": {
-      "attributes": {
-        "agi": 0
-      }
-    },
+    "actor": { "attributes": { "agi": 0 } },
     "start": "combat",
-    "expect": {
-      "pool": 2,
-      "available": 2
-    }
+    "expect": { "pool": 2, "available": 2 }
   },
   {
     "name": "combat start: an ambusher's surprise round has the full pool of 4",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
-    "actions": [
-      "attack"
-    ],
+    "actor": { "attributes": { "agi": 6 } },
+    "actions": ["attack"],
     "start": "surprise",
-    "expect": {
-      "pool": 4,
-      "available": 4,
-      "cost": 3,
-      "held": 1
-    }
+    "expect": { "pool": 4, "available": 4, "cost": 3, "held": 1 }
   },
   {
     "name": "combat start: a fight starts with nothing carried",
-    "actor": {
-      "attributes": {
-        "agi": 6
-      }
-    },
+    "actor": { "attributes": { "agi": 6 } },
     "start": "combat",
     "carried": 2,
-    "expect": {
-      "error": "a fight starts with no carried AP"
-    }
+    "expect": { "error": "a fight starts with no carried AP" }
   }
 ]

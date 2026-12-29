@@ -2,9 +2,7 @@
   {
     "name": "bandit purse, roll 10: 3 sp, worth 30 cp; budget at level 1 is 500 cp",
     "table": "bandit_purse",
-    "rolls": [
-      10
-    ],
+    "rolls": [10],
     "expect": {
       "table": "bandit_purse",
       "items": [],
@@ -16,37 +14,21 @@
   {
     "name": "range edge: roll 40 is still the 3 sp entry",
     "table": "bandit_purse",
-    "rolls": [
-      40
-    ],
-    "expect": {
-      "coins_cp": 30
-    }
+    "rolls": [40],
+    "expect": { "coins_cp": 30 }
   },
   {
     "name": "range edge: roll 41 is the 1 gp entry",
     "table": "bandit_purse",
-    "rolls": [
-      41
-    ],
-    "expect": {
-      "coins_cp": 100,
-      "value_cp": 100
-    }
+    "rolls": [41],
+    "expect": { "coins_cp": 100, "value_cp": 100 }
   },
   {
     "name": "bandit purse, roll 90: a dagger at list price 2 gp",
     "table": "bandit_purse",
-    "rolls": [
-      90
-    ],
+    "rolls": [90],
     "expect": {
-      "items": [
-        {
-          "item": "core:weapon/dagger",
-          "quantity": 1
-        }
-      ],
+      "items": [{ "item": "core:weapon/dagger", "quantity": 1 }],
       "coins_cp": 0,
       "value_cp": 200
     }
@@ -54,16 +36,9 @@
   {
     "name": "a lucky roll may pass the budget: roll 100 is a 25 gp potion against 5 gp",
     "table": "bandit_purse",
-    "rolls": [
-      100
-    ],
+    "rolls": [100],
     "expect": {
-      "items": [
-        {
-          "item": "core:consumable/potion_minor_healing",
-          "quantity": 1
-        }
-      ],
+      "items": [{ "item": "core:consumable/potion_minor_healing", "quantity": 1 }],
       "value_cp": 2500,
       "budget_cp": 500
     }
@@ -71,32 +46,16 @@
   {
     "name": "grave goods, roll 60: nothing",
     "table": "grave_goods",
-    "rolls": [
-      60
-    ],
-    "expect": {
-      "table": "grave_goods",
-      "items": [],
-      "coins_cp": 0,
-      "value_cp": 0
-    }
+    "rolls": [60],
+    "expect": { "table": "grave_goods", "items": [], "coins_cp": 0, "value_cp": 0 }
   },
   {
     "name": "by monster: a zombie drops grave goods; roll 95 is a cap worth 1 gp",
     "monster": "core:monster/zombie",
-    "rolls": [
-      95
-    ],
+    "rolls": [95],
     "expect": {
-      "tables": [
-        "grave_goods"
-      ],
-      "items": [
-        {
-          "item": "core:armor/cap_hood",
-          "quantity": 1
-        }
-      ],
+      "tables": ["grave_goods"],
+      "items": [{ "item": "core:armor/cap_hood", "quantity": 1 }],
       "value_cp": 100,
       "budget_cp": 500
     }
@@ -104,46 +63,23 @@
   {
     "name": "beast den at level 3: budget 4500 cp; roll 1 is nothing",
     "table": "beast_den",
-    "rolls": [
-      1
-    ],
-    "expect": {
-      "table": "beast_den",
-      "value_cp": 0,
-      "budget_cp": 4500
-    }
+    "rolls": [1],
+    "expect": { "table": "beast_den", "value_cp": 0, "budget_cp": 4500 }
   },
   {
     "name": "two rolls on one coins entry add: 20 gp twice",
     "table": "hoard_minor",
-    "rolls": [
-      10,
-      10
-    ],
-    "expect": {
-      "items": [],
-      "coins_cp": 4000,
-      "value_cp": 4000,
-      "budget_cp": 12500
-    }
+    "rolls": [10, 10],
+    "expect": { "items": [], "coins_cp": 4000, "value_cp": 4000, "budget_cp": 12500 }
   },
   {
     "name": "two rolls, two items: chainmail 50 gp and a fire resistance potion 60 gp",
     "table": "hoard_minor",
-    "rolls": [
-      80,
-      95
-    ],
+    "rolls": [80, 95],
     "expect": {
       "items": [
-        {
-          "item": "core:armor/chainmail",
-          "quantity": 1
-        },
-        {
-          "item": "core:consumable/potion_fire_resistance",
-          "quantity": 1
-        }
+        { "item": "core:armor/chainmail", "quantity": 1 },
+        { "item": "core:consumable/potion_fire_resistance", "quantity": 1 }
       ],
       "coins_cp": 0,
       "value_cp": 11000
@@ -152,38 +88,19 @@
   {
     "name": "the same item twice merges its quantity",
     "table": "hoard_minor",
-    "rolls": [
-      60,
-      70
-    ],
+    "rolls": [60, 70],
     "expect": {
-      "items": [
-        {
-          "item": "core:consumable/potion_minor_healing",
-          "quantity": 2
-        }
-      ],
+      "items": [{ "item": "core:consumable/potion_minor_healing", "quantity": 2 }],
       "value_cp": 5000
     }
   },
   {
     "name": "by monster: an ember drake rolls its hoard once and a minor hoard once; 95 and 50 are an elven wood longbow and 20 gp, against 180 gp at level 6",
     "monster": "core:monster/ember_drake",
-    "rolls": [
-      95,
-      50
-    ],
+    "rolls": [95, 50],
     "expect": {
-      "tables": [
-        "hoard_major",
-        "hoard_minor"
-      ],
-      "items": [
-        {
-          "item": "core:weapon/elven_wood_longbow",
-          "quantity": 1
-        }
-      ],
+      "tables": ["hoard_major", "hoard_minor"],
+      "items": [{ "item": "core:weapon/elven_wood_longbow", "quantity": 1 }],
       "coins_cp": 2000,
       "value_cp": 22000,
       "budget_cp": 18000
@@ -192,43 +109,24 @@
   {
     "name": "a table takes exactly its number of rolls",
     "table": "hoard_minor",
-    "rolls": [
-      10
-    ],
-    "expect": {
-      "error": "hoard_minor takes 2 rolls, got 1"
-    }
+    "rolls": [10],
+    "expect": { "error": "hoard_minor takes 2 rolls, got 1" }
   },
   {
     "name": "a roll outside 1 to 100 is an error",
     "table": "bandit_purse",
-    "rolls": [
-      0
-    ],
-    "expect": {
-      "error": "roll 0 is not 1 to 100"
-    }
+    "rolls": [0],
+    "expect": { "error": "roll 0 is not 1 to 100" }
   },
   {
     "name": "skeleton: grave goods, then a 20% spear; 95 is a cap and 10 is the spear",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      95,
-      10
-    ],
+    "rolls": [95, 10],
     "expect": {
-      "tables": [
-        "grave_goods"
-      ],
+      "tables": ["grave_goods"],
       "items": [
-        {
-          "item": "core:armor/cap_hood",
-          "quantity": 1
-        },
-        {
-          "item": "core:weapon/spear",
-          "quantity": 1
-        }
+        { "item": "core:armor/cap_hood", "quantity": 1 },
+        { "item": "core:weapon/spear", "quantity": 1 }
       ],
       "value_cp": 600,
       "budget_cp": 500
@@ -237,53 +135,22 @@
   {
     "name": "chance edge: 20 against chance 20 yields the spear",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      60,
-      20
-    ],
-    "expect": {
-      "items": [
-        {
-          "item": "core:weapon/spear",
-          "quantity": 1
-        }
-      ],
-      "value_cp": 500
-    }
+    "rolls": [60, 20],
+    "expect": { "items": [{ "item": "core:weapon/spear", "quantity": 1 }], "value_cp": 500 }
   },
   {
     "name": "chance edge: 21 against chance 20 yields nothing",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      95,
-      21
-    ],
-    "expect": {
-      "items": [
-        {
-          "item": "core:armor/cap_hood",
-          "quantity": 1
-        }
-      ],
-      "value_cp": 100
-    }
+    "rolls": [95, 21],
+    "expect": { "items": [{ "item": "core:armor/cap_hood", "quantity": 1 }], "value_cp": 100 }
   },
   {
     "name": "shift: a dire wolf rolls the beast den +15, so 85 is 100, a shortbow",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      85
-    ],
+    "rolls": [85],
     "expect": {
-      "tables": [
-        "beast_den"
-      ],
-      "items": [
-        {
-          "item": "core:weapon/shortbow",
-          "quantity": 1
-        }
-      ],
+      "tables": ["beast_den"],
+      "items": [{ "item": "core:weapon/shortbow", "quantity": 1 }],
       "value_cp": 2500,
       "budget_cp": 4500
     }
@@ -291,65 +158,34 @@
   {
     "name": "no shift: a grove stalker's 85 on the same table is 5 gp",
     "monster": "core:monster/grove_stalker",
-    "rolls": [
-      85
-    ],
-    "expect": {
-      "items": [],
-      "coins_cp": 500,
-      "value_cp": 500
-    }
+    "rolls": [85],
+    "expect": { "items": [], "coins_cp": 500, "value_cp": 500 }
   },
   {
     "name": "shift caps at 100: a dire wolf's 99 is still the shortbow",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      99
-    ],
-    "expect": {
-      "items": [
-        {
-          "item": "core:weapon/shortbow",
-          "quantity": 1
-        }
-      ]
-    }
+    "rolls": [99],
+    "expect": { "items": [{ "item": "core:weapon/shortbow", "quantity": 1 }] }
   },
   {
     "name": "shift edge: a dire wolf's 55 is 70, nothing",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      55
-    ],
-    "expect": {
-      "items": [],
-      "value_cp": 0
-    }
+    "rolls": [55],
+    "expect": { "items": [], "value_cp": 0 }
   },
   {
     "name": "shift edge: a dire wolf's 56 is 71, 5 gp",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      56
-    ],
-    "expect": {
-      "coins_cp": 500
-    }
+    "rolls": [56],
+    "expect": { "coins_cp": 500 }
   },
   {
     "name": "material: a stone golem's hoard chainmail is steel, worth twice the iron one",
     "monster": "core:monster/stone_golem",
-    "rolls": [
-      80,
-      10
-    ],
+    "rolls": [80, 10],
     "expect": {
       "items": [
-        {
-          "item": "core:armor/chainmail",
-          "quantity": 1,
-          "material": "core:material/steel"
-        }
+        { "item": "core:armor/chainmail", "quantity": 1, "material": "core:material/steel" }
       ],
       "coins_cp": 2000,
       "value_cp": 12000,
@@ -359,20 +195,11 @@
   {
     "name": "material leaves potions alone",
     "monster": "core:monster/stone_golem",
-    "rolls": [
-      60,
-      95
-    ],
+    "rolls": [60, 95],
     "expect": {
       "items": [
-        {
-          "item": "core:consumable/potion_fire_resistance",
-          "quantity": 1
-        },
-        {
-          "item": "core:consumable/potion_minor_healing",
-          "quantity": 1
-        }
+        { "item": "core:consumable/potion_fire_resistance", "quantity": 1 },
+        { "item": "core:consumable/potion_minor_healing", "quantity": 1 }
       ],
       "value_cp": 8500
     }
@@ -380,21 +207,10 @@
   {
     "name": "extra item row: a fire elemental's 30 against chance 30 adds a fire resistance potion",
     "monster": "core:monster/fire_elemental",
-    "rolls": [
-      10,
-      10,
-      30
-    ],
+    "rolls": [10, 10, 30],
     "expect": {
-      "tables": [
-        "hoard_minor"
-      ],
-      "items": [
-        {
-          "item": "core:consumable/potion_fire_resistance",
-          "quantity": 1
-        }
-      ],
+      "tables": ["hoard_minor"],
+      "items": [{ "item": "core:consumable/potion_fire_resistance", "quantity": 1 }],
       "coins_cp": 4000,
       "value_cp": 10000,
       "budget_cp": 12500
@@ -403,33 +219,16 @@
   {
     "name": "extra item row: 31 against chance 30 adds nothing",
     "monster": "core:monster/fire_elemental",
-    "rolls": [
-      10,
-      10,
-      31
-    ],
-    "expect": {
-      "items": [],
-      "value_cp": 4000
-    }
+    "rolls": [10, 10, 31],
+    "expect": { "items": [], "value_cp": 4000 }
   },
   {
     "name": "rolls override: an ice elemental rolls the minor hoard once, then a 40% frost coating",
     "monster": "core:monster/ice_elemental",
-    "rolls": [
-      10,
-      40
-    ],
+    "rolls": [10, 40],
     "expect": {
-      "tables": [
-        "hoard_minor"
-      ],
-      "items": [
-        {
-          "item": "core:consumable/coating_frost",
-          "quantity": 1
-        }
-      ],
+      "tables": ["hoard_minor"],
+      "items": [{ "item": "core:consumable/coating_frost", "quantity": 1 }],
       "coins_cp": 2000,
       "value_cp": 5500,
       "budget_cp": 8000
@@ -438,92 +237,45 @@
   {
     "name": "too few rolls is an error",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      95
-    ],
-    "expect": {
-      "error": "core:monster/skeleton: ran out of rolls after 1"
-    }
+    "rolls": [95],
+    "expect": { "error": "core:monster/skeleton: ran out of rolls after 1" }
   },
   {
     "name": "too many rolls is an error",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      95,
-      50,
-      3
-    ],
-    "expect": {
-      "error": "core:monster/skeleton: 3 rolls given, 2 used"
-    }
+    "rolls": [95, 50, 3],
+    "expect": { "error": "core:monster/skeleton: 3 rolls given, 2 used" }
   },
   {
     "name": "looter: LCK 10 is +10, so a dire wolf's 75 is 75 + 15 + 10 = 100, a shortbow",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      75
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 10
-      }
-    },
+    "rolls": [75],
+    "actor": { "attributes": { "lck": 10 } },
     "expect": {
       "looter_shift": 10,
-      "items": [
-        {
-          "item": "core:weapon/shortbow",
-          "quantity": 1
-        }
-      ],
+      "items": [{ "item": "core:weapon/shortbow", "quantity": 1 }],
       "value_cp": 2500
     }
   },
   {
     "name": "looter: LCK 5 is neutral, so the same 75 is 90, 5 gp",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      75
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 5
-      }
-    },
-    "expect": {
-      "looter_shift": 0,
-      "items": [],
-      "coins_cp": 500
-    }
+    "rolls": [75],
+    "actor": { "attributes": { "lck": 5 } },
+    "expect": { "looter_shift": 0, "items": [], "coins_cp": 500 }
   },
   {
     "name": "looter: LCK 1 is -8, so a dire wolf's 63 is 70, nothing (78 without the looter)",
     "monster": "core:monster/dire_wolf",
-    "rolls": [
-      63
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 1
-      }
-    },
-    "expect": {
-      "looter_shift": -8,
-      "items": [],
-      "value_cp": 0
-    }
+    "rolls": [63],
+    "actor": { "attributes": { "lck": 1 } },
+    "expect": { "looter_shift": -8, "items": [], "value_cp": 0 }
   },
   {
     "name": "looter: the Scavenger perk adds 10, so a grove stalker's 61 is 71, 5 gp",
     "monster": "core:monster/grove_stalker",
-    "rolls": [
-      61
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 5
-      }
-    },
+    "rolls": [61],
+    "actor": { "attributes": { "lck": 5 } },
     "modifiers": [
       {
         "target": "loot_roll",
@@ -533,22 +285,13 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "looter_shift": 10,
-      "coins_cp": 500
-    }
+    "expect": { "looter_shift": 10, "coins_cp": 500 }
   },
   {
     "name": "looter: two alchemy fortunes keep the larger (+10, not +15), plus the perk: +20, so 76 is 96, a shortbow",
     "monster": "core:monster/grove_stalker",
-    "rolls": [
-      76
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 5
-      }
-    },
+    "rolls": [76],
+    "actor": { "attributes": { "lck": 5 } },
     "modifiers": [
       {
         "target": "loot_roll",
@@ -572,76 +315,35 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "looter_shift": 20,
-      "items": [
-        {
-          "item": "core:weapon/shortbow",
-          "quantity": 1
-        }
-      ]
-    }
+    "expect": { "looter_shift": 20, "items": [{ "item": "core:weapon/shortbow", "quantity": 1 }] }
   },
   {
     "name": "looter: a table roll never drops below 1: a cursed 10 - 30 is 1, 3 sp",
     "table": "bandit_purse",
-    "rolls": [
-      10
-    ],
+    "rolls": [10],
     "modifiers": [
-      {
-        "target": "loot_roll",
-        "operation": "add",
-        "value": -30,
-        "source": "effect:curse"
-      }
+      { "target": "loot_roll", "operation": "add", "value": -30, "source": "effect:curse" }
     ],
-    "expect": {
-      "looter_shift": -30,
-      "coins_cp": 30
-    }
+    "expect": { "looter_shift": -30, "coins_cp": 30 }
   },
   {
     "name": "looter: a treasure cache takes the shift too: LCK 10 makes the purse's 85 a 95, a healing potion",
     "table": "bandit_purse",
-    "rolls": [
-      85
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 10
-      }
-    },
+    "rolls": [85],
+    "actor": { "attributes": { "lck": 10 } },
     "expect": {
       "looter_shift": 10,
-      "items": [
-        {
-          "item": "core:consumable/potion_minor_healing",
-          "quantity": 1
-        }
-      ]
+      "items": [{ "item": "core:consumable/potion_minor_healing", "quantity": 1 }]
     }
   },
   {
     "name": "looter: the shift raises a chance: LCK 10 makes the spear 20 + 10 = 30, and 30 yields it",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      60,
-      30
-    ],
-    "actor": {
-      "attributes": {
-        "lck": 10
-      }
-    },
+    "rolls": [60, 30],
+    "actor": { "attributes": { "lck": 10 } },
     "expect": {
       "looter_shift": 10,
-      "items": [
-        {
-          "item": "core:weapon/spear",
-          "quantity": 1
-        }
-      ],
+      "items": [{ "item": "core:weapon/spear", "quantity": 1 }],
       "coins_cp": 20,
       "value_cp": 520
     }
@@ -649,10 +351,7 @@
   {
     "name": "looter: a chance stops at 99: +90 makes the spear 99, and 99 yields it",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      5,
-      99
-    ],
+    "rolls": [5, 99],
     "modifiers": [
       {
         "target": "loot_roll",
@@ -663,24 +362,15 @@
     ],
     "expect": {
       "items": [
-        {
-          "item": "core:armor/cap_hood",
-          "quantity": 1
-        },
-        {
-          "item": "core:weapon/spear",
-          "quantity": 1
-        }
+        { "item": "core:armor/cap_hood", "quantity": 1 },
+        { "item": "core:weapon/spear", "quantity": 1 }
       ]
     }
   },
   {
     "name": "looter: a chance stops at 99: 100 still fails",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      5,
-      100
-    ],
+    "rolls": [5, 100],
     "modifiers": [
       {
         "target": "loot_roll",
@@ -689,66 +379,34 @@
         "source": "effect:blessing_of_plenty"
       }
     ],
-    "expect": {
-      "items": [
-        {
-          "item": "core:armor/cap_hood",
-          "quantity": 1
-        }
-      ]
-    }
+    "expect": { "items": [{ "item": "core:armor/cap_hood", "quantity": 1 }] }
   },
   {
     "name": "looter: a chance stops at 1: a -50 curse leaves the spear at 1, and 1 yields it",
     "monster": "core:monster/skeleton",
-    "rolls": [
-      95,
-      1
-    ],
+    "rolls": [95, 1],
     "modifiers": [
-      {
-        "target": "loot_roll",
-        "operation": "add",
-        "value": -50,
-        "source": "effect:curse"
-      }
+      { "target": "loot_roll", "operation": "add", "value": -50, "source": "effect:curse" }
     ],
     "expect": {
       "looter_shift": -50,
-      "items": [
-        {
-          "item": "core:weapon/spear",
-          "quantity": 1
-        }
-      ],
+      "items": [{ "item": "core:weapon/spear", "quantity": 1 }],
       "value_cp": 500
     }
   },
   {
     "name": "no looter: the looter shift is 0",
     "table": "bandit_purse",
-    "rolls": [
-      10
-    ],
-    "expect": {
-      "looter_shift": 0,
-      "coins_cp": 30
-    }
+    "rolls": [10],
+    "expect": { "looter_shift": 0, "coins_cp": 30 }
   },
   {
     "name": "material lands only where the item is found in it: the steel hoard yields a steel breastplate and an elven wood longbow, each valued by its own material",
     "monster": "core:monster/iron_colossus",
-    "rolls": [
-      80,
-      95
-    ],
+    "rolls": [80, 95],
     "expect": {
       "items": [
-        {
-          "item": "core:armor/breastplate",
-          "quantity": 1,
-          "material": "core:material/steel"
-        },
+        { "item": "core:armor/breastplate", "quantity": 1, "material": "core:material/steel" },
         {
           "item": "core:weapon/elven_wood_longbow",
           "quantity": 1,
@@ -763,16 +421,10 @@
   {
     "name": "size: a giant's hoard longbow is oversized, 1d10 and -10 to attack, at 150 percent; the breastplate ignores the size",
     "monster": "core:monster/giant",
-    "rolls": [
-      95,
-      80
-    ],
+    "rolls": [95, 80],
     "expect": {
       "items": [
-        {
-          "item": "core:armor/breastplate",
-          "quantity": 1
-        },
+        { "item": "core:armor/breastplate", "quantity": 1 },
         {
           "item": "core:weapon/elven_wood_longbow",
           "quantity": 1,
@@ -789,23 +441,11 @@
   {
     "name": "size and material together: a frost giant's oversized longbow falls back to elven wood, 400 x 150 / 100 = 600 percent",
     "monster": "core:monster/frost_giant",
-    "rolls": [
-      95,
-      80,
-      10,
-      10
-    ],
+    "rolls": [95, 80, 10, 10],
     "expect": {
-      "tables": [
-        "hoard_major",
-        "hoard_minor"
-      ],
+      "tables": ["hoard_major", "hoard_minor"],
       "items": [
-        {
-          "item": "core:armor/breastplate",
-          "quantity": 1,
-          "material": "core:material/steel"
-        },
+        { "item": "core:armor/breastplate", "quantity": 1, "material": "core:material/steel" },
         {
           "item": "core:weapon/elven_wood_longbow",
           "quantity": 1,
@@ -823,9 +463,7 @@
   {
     "name": "size: a goblin's dagger is undersized, 1d3 and +10 to attack, at 75 percent",
     "monster": "core:monster/goblin_skirmisher",
-    "rolls": [
-      80
-    ],
+    "rolls": [80],
     "expect": {
       "items": [
         {
@@ -844,58 +482,25 @@
   {
     "name": "rolls by level: a level-25 thunderbird rolls the major hoard three times with no rolls on its row",
     "monster": "core:monster/thunderbird",
-    "rolls": [
-      1,
-      1,
-      1
-    ],
-    "expect": {
-      "tables": [
-        "hoard_major"
-      ]
-    }
+    "rolls": [1, 1, 1],
+    "expect": { "tables": ["hoard_major"] }
   },
   {
     "name": "rolls by level: a level-30 dragon rolls the major and minor hoards four times each",
     "monster": "core:monster/ancient_dragon",
-    "rolls": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-    ],
-    "expect": {
-      "tables": [
-        "hoard_major",
-        "hoard_minor"
-      ]
-    }
+    "rolls": [1, 1, 1, 1, 1, 1, 1, 1],
+    "expect": { "tables": ["hoard_major", "hoard_minor"] }
   },
   {
     "name": "rolls by level: too few rolls for the level is an error",
     "monster": "core:monster/thunderbird",
-    "rolls": [
-      1,
-      1
-    ],
-    "expect": {
-      "error": "core:monster/thunderbird: ran out of rolls after 0"
-    }
+    "rolls": [1, 1],
+    "expect": { "error": "core:monster/thunderbird: ran out of rolls after 0" }
   },
   {
     "name": "a variant with no loot of its own drops what its base monster drops",
     "monster": "core:monster/frost_ooze",
-    "rolls": [
-      1
-    ],
-    "expect": {
-      "tables": [
-        "grave_goods"
-      ]
-    }
+    "rolls": [1],
+    "expect": { "tables": ["grave_goods"] }
   }
 ]

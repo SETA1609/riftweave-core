@@ -5,168 +5,102 @@
       "key": "red_mushroom",
       "label": "Red Mushroom",
       "description": "A common cap that aids vigor.",
-      "effects": [
-        "core:effect/restore_resource",
-        "core:effect/fortify_attribute"
-      ],
+      "effects": ["core:effect/restore_resource", "core:effect/fortify_attribute"],
       "rarity": "common",
-      "tags": [
-        "fungus"
-      ]
+      "tags": ["fungus"]
     },
     {
       "key": "frost_lily",
       "label": "Frost Lily",
       "description": "A pale flower that blooms in the cold.",
-      "effects": [
-        "core:effect/damage_frost",
-        "core:effect/resist"
-      ],
+      "effects": ["core:effect/damage_frost", "core:effect/resist"],
       "rarity": "uncommon",
-      "tags": [
-        "flower"
-      ]
+      "tags": ["flower"]
     },
     {
       "key": "nightshade",
       "label": "Nightshade",
       "description": "A toxic herb favored by poisoners.",
-      "effects": [
-        "core:effect/damage_health",
-        "core:effect/damage_stamina"
-      ],
+      "effects": ["core:effect/damage_health", "core:effect/damage_stamina"],
       "rarity": "uncommon",
-      "tags": [
-        "herb",
-        "toxic"
-      ]
+      "tags": ["herb", "toxic"]
     },
     {
       "key": "glowcap",
       "label": "Glowcap",
       "description": "A luminescent cave fungus.",
-      "effects": [
-        "core:effect/restore_resource",
-        "core:effect/cure"
-      ],
+      "effects": ["core:effect/restore_resource", "core:effect/cure"],
       "rarity": "uncommon",
-      "tags": [
-        "fungus"
-      ]
+      "tags": ["fungus"]
     },
     {
       "key": "ironvine",
       "label": "Ironvine",
       "description": "A tough creeper that clings to stone.",
-      "effects": [
-        "core:effect/feather",
-        "core:effect/fortify_attribute"
-      ],
+      "effects": ["core:effect/feather", "core:effect/fortify_attribute"],
       "rarity": "common",
-      "tags": [
-        "plant"
-      ]
+      "tags": ["plant"]
     },
     {
       "key": "emberbloom",
       "label": "Emberbloom",
       "description": "A flower warm to the touch.",
-      "effects": [
-        "core:effect/damage_fire",
-        "core:effect/fortify_attribute"
-      ],
+      "effects": ["core:effect/damage_fire", "core:effect/fortify_attribute"],
       "rarity": "rare",
-      "tags": [
-        "flower"
-      ]
+      "tags": ["flower"]
     },
     {
       "key": "sweetgrass",
       "label": "Sweetgrass",
       "description": "A fragrant grass with restorative properties.",
-      "effects": [
-        "core:effect/restore_resource",
-        "core:effect/resist"
-      ],
+      "effects": ["core:effect/restore_resource", "core:effect/resist"],
       "rarity": "common",
-      "tags": [
-        "plant"
-      ]
+      "tags": ["plant"]
     },
     {
       "key": "greater_blazing_spirit_core",
       "label": "Blazing Spirit Core",
       "description": "A fist-sized crystal burning with inner flame. Holds concentrated fire-aspected essence, ideal for breakthroughs seeking power and transformation.",
-      "effects": [
-        "core:effect/essence_fire"
-      ],
+      "effects": ["core:effect/essence_fire"],
       "phase": "fire",
       "quality_grade": "greater",
-      "tags": [
-        "essence",
-        "core",
-        "spirit"
-      ]
+      "tags": ["essence", "core", "spirit"]
     },
     {
       "key": "major_verdant_spirit_core",
       "label": "Verdant Spirit Core",
       "description": "A living green crystal thrumming with growth energy. Carries wood-aspected essence suited to vital and regenerative advancements.",
-      "effects": [
-        "core:effect/essence_wood"
-      ],
+      "effects": ["core:effect/essence_wood"],
       "phase": "wood",
       "quality_grade": "major",
-      "tags": [
-        "essence",
-        "core",
-        "spirit"
-      ]
+      "tags": ["essence", "core", "spirit"]
     },
     {
       "key": "common_earthen_spirit_core",
       "label": "Earthen Spirit Core",
       "description": "A dense, heavy stone-like crystal embodying stability. Provides earth-aspected essence for breakthroughs emphasizing endurance and foundation.",
-      "effects": [
-        "core:effect/essence_earth"
-      ],
+      "effects": ["core:effect/essence_earth"],
       "phase": "earth",
       "quality_grade": "common",
-      "tags": [
-        "essence",
-        "core",
-        "spirit"
-      ]
+      "tags": ["essence", "core", "spirit"]
     },
     {
       "key": "lesser_tempered_spirit_core",
       "label": "Tempered Spirit Core",
       "description": "A sharp, metallic crystal that rings when struck. Embodies metal-aspected essence for precise, conductive, or cutting advancements.",
-      "effects": [
-        "core:effect/essence_metal"
-      ],
+      "effects": ["core:effect/essence_metal"],
       "phase": "metal",
       "quality_grade": "lesser",
-      "tags": [
-        "essence",
-        "core",
-        "spirit"
-      ]
+      "tags": ["essence", "core", "spirit"]
     },
     {
       "key": "grand_flowing_spirit_core",
       "label": "Flowing Spirit Core",
       "description": "A cool, translucent crystal that seems to shift like liquid. Holds water-aspected essence excellent for adaptive, perceptive, or restorative breakthroughs.",
-      "effects": [
-        "core:effect/essence_water"
-      ],
+      "effects": ["core:effect/essence_water"],
       "phase": "water",
       "quality_grade": "grand",
-      "tags": [
-        "essence",
-        "core",
-        "spirit"
-      ]
+      "tags": ["essence", "core", "spirit"]
     }
   ]
 }

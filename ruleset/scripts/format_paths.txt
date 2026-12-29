@@ -1,2 +1,7 @@
 # Paths the format check covers (CONTRIBUTING.md#json-format), relative to the repo root.
-# One file or directory per line. M5-52 adds each collection as it is formatted.
+# One file or directory per line; a line that starts with ! leaves a path out.
+ruleset
+# Fixtures that hold a program's own output, byte for byte.
+!ruleset/tests/fixtures/author
+!ruleset/tests/fixtures/files
+!ruleset/tests/fixtures/settings

@@ -11,15 +11,8 @@
       "phase": "fire",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell",
-        "coating",
-        "ingredient"
-      ],
-      "tags": [
-        "elemental",
-        "fire"
-      ]
+      "channels": ["spell", "coating", "ingredient"],
+      "tags": ["elemental", "fire"]
     },
     {
       "key": "damage_frost",
@@ -31,16 +24,8 @@
       "phase": "water",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell",
-        "coating",
-        "ingredient",
-        "enchantment"
-      ],
-      "tags": [
-        "elemental",
-        "frost"
-      ]
+      "channels": ["spell", "coating", "ingredient", "enchantment"],
+      "tags": ["elemental", "frost"]
     },
     {
       "key": "damage_shock",
@@ -52,15 +37,8 @@
       "phase": "wood",
       "magnitude_unit": "points",
       "base_cost": 7,
-      "channels": [
-        "spell",
-        "coating",
-        "ingredient"
-      ],
-      "tags": [
-        "elemental",
-        "shock"
-      ]
+      "channels": ["spell", "coating", "ingredient"],
+      "tags": ["elemental", "shock"]
     },
     {
       "key": "damage_force",
@@ -72,12 +50,8 @@
       "phase": "metal",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "force"
-      ]
+      "channels": ["spell"],
+      "tags": ["force"]
     },
     {
       "key": "damage_health",
@@ -89,15 +63,8 @@
       "phase": "wood",
       "magnitude_unit": "points",
       "base_cost": 8,
-      "channels": [
-        "spell",
-        "poison",
-        "coating",
-        "ingredient"
-      ],
-      "tags": [
-        "harmful"
-      ]
+      "channels": ["spell", "poison", "coating", "ingredient"],
+      "tags": ["harmful"]
     },
     {
       "key": "damage_radiant",
@@ -108,12 +75,8 @@
       "color": "white",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "holy"
-      ]
+      "channels": ["spell"],
+      "tags": ["holy"]
     },
     {
       "key": "damage_necrotic",
@@ -124,12 +87,8 @@
       "color": "black",
       "magnitude_unit": "points",
       "base_cost": 6,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "necromancy"
-      ]
+      "channels": ["spell"],
+      "tags": ["necromancy"]
     },
     {
       "key": "damage_psychic",
@@ -140,13 +99,8 @@
       "color": "yellow",
       "magnitude_unit": "points",
       "base_cost": 6,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "illusion",
-        "mind"
-      ]
+      "channels": ["spell"],
+      "tags": ["illusion", "mind"]
     },
     {
       "key": "damage_thunder",
@@ -157,13 +111,8 @@
       "color": "indigo",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "force",
-        "sound"
-      ]
+      "channels": ["spell"],
+      "tags": ["force", "sound"]
     },
     {
       "key": "damage_acid",
@@ -175,13 +124,8 @@
       "phase": "earth",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "alteration",
-        "acid"
-      ]
+      "channels": ["spell"],
+      "tags": ["alteration", "acid"]
     },
     {
       "key": "damage_poison",
@@ -193,13 +137,8 @@
       "phase": "wood",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "elemental",
-        "poison"
-      ]
+      "channels": ["spell"],
+      "tags": ["elemental", "poison"]
     },
     {
       "key": "damage_stamina",
@@ -211,11 +150,7 @@
       "phase": "earth",
       "magnitude_unit": "points",
       "base_cost": 2,
-      "channels": [
-        "spell",
-        "poison",
-        "ingredient"
-      ]
+      "channels": ["spell", "poison", "ingredient"]
     },
     {
       "key": "restore_resource",
@@ -225,20 +160,9 @@
       "polarity": "beneficial",
       "magnitude_unit": "points",
       "base_cost": 5,
-      "uncraftable_parameters": [
-        "mana"
-      ],
-      "channels": [
-        "spell",
-        "potion",
-        "ingredient",
-        "food"
-      ],
-      "tags": [
-        "healing",
-        "restoration",
-        "resource"
-      ]
+      "uncraftable_parameters": ["mana"],
+      "channels": ["spell", "potion", "ingredient", "food"],
+      "tags": ["healing", "restoration", "resource"]
     },
     {
       "key": "invisibility",
@@ -250,14 +174,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 8,
       "default_duration": 30,
-      "channels": [
-        "spell",
-        "potion"
-      ],
-      "tags": [
-        "illusion",
-        "stealth"
-      ]
+      "channels": ["spell", "potion"],
+      "tags": ["illusion", "stealth"]
     },
     {
       "key": "light",
@@ -269,12 +187,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 0.2,
       "default_duration": 120,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "illusion"
-      ]
+      "channels": ["spell"],
+      "tags": ["illusion"]
     },
     {
       "key": "feather",
@@ -286,14 +200,8 @@
       "magnitude_unit": "points",
       "base_cost": 0.02,
       "default_duration": 120,
-      "channels": [
-        "spell",
-        "potion",
-        "ingredient"
-      ],
-      "tags": [
-        "alteration"
-      ]
+      "channels": ["spell", "potion", "ingredient"],
+      "tags": ["alteration"]
     },
     {
       "key": "paralyze",
@@ -306,14 +214,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 40,
       "default_duration": 4,
-      "channels": [
-        "spell",
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "control"
-      ]
+      "channels": ["spell", "poison", "coating"],
+      "tags": ["control"]
     },
     {
       "key": "telekinesis",
@@ -325,12 +227,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 1,
       "default_duration": 20,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "mysticism"
-      ]
+      "channels": ["spell"],
+      "tags": ["mysticism"]
     },
     {
       "key": "summon",
@@ -343,14 +241,8 @@
       "base_cost": 2,
       "default_duration": 120,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "necromancy",
-        "summon",
-        "conjure"
-      ]
+      "channels": ["spell"],
+      "tags": ["necromancy", "summon", "conjure"]
     },
     {
       "key": "bound_weapon",
@@ -364,13 +256,8 @@
       "base_cost": 2,
       "default_duration": 60,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "conjure",
-        "bound"
-      ]
+      "channels": ["spell"],
+      "tags": ["conjure", "bound"]
     },
     {
       "key": "teleport",
@@ -382,13 +269,8 @@
       "color": "white",
       "base_cost": 100,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "divine",
-        "teleport"
-      ]
+      "channels": ["spell"],
+      "tags": ["divine", "teleport"]
     },
     {
       "key": "mark",
@@ -399,13 +281,8 @@
       "color": "violet",
       "base_cost": 50,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "mysticism",
-        "teleport"
-      ]
+      "channels": ["spell"],
+      "tags": ["mysticism", "teleport"]
     },
     {
       "key": "recall",
@@ -416,13 +293,8 @@
       "color": "violet",
       "base_cost": 100,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "mysticism",
-        "teleport"
-      ]
+      "channels": ["spell"],
+      "tags": ["mysticism", "teleport"]
     },
     {
       "key": "storage",
@@ -433,13 +305,8 @@
       "color": "orange",
       "base_cost": 40,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "conjure",
-        "storage"
-      ]
+      "channels": ["spell"],
+      "tags": ["conjure", "storage"]
     },
     {
       "key": "essence_fire",
@@ -448,15 +315,8 @@
       "category": "utility",
       "polarity": "neutral",
       "phase": "fire",
-      "channels": [
-        "ingredient",
-        "essence"
-      ],
-      "tags": [
-        "essence",
-        "advancement",
-        "core"
-      ]
+      "channels": ["ingredient", "essence"],
+      "tags": ["essence", "advancement", "core"]
     },
     {
       "key": "essence_wood",
@@ -465,15 +325,8 @@
       "category": "utility",
       "polarity": "neutral",
       "phase": "wood",
-      "channels": [
-        "ingredient",
-        "essence"
-      ],
-      "tags": [
-        "essence",
-        "advancement",
-        "core"
-      ]
+      "channels": ["ingredient", "essence"],
+      "tags": ["essence", "advancement", "core"]
     },
     {
       "key": "essence_earth",
@@ -482,15 +335,8 @@
       "category": "utility",
       "polarity": "neutral",
       "phase": "earth",
-      "channels": [
-        "ingredient",
-        "essence"
-      ],
-      "tags": [
-        "essence",
-        "advancement",
-        "core"
-      ]
+      "channels": ["ingredient", "essence"],
+      "tags": ["essence", "advancement", "core"]
     },
     {
       "key": "essence_metal",
@@ -499,15 +345,8 @@
       "category": "utility",
       "polarity": "neutral",
       "phase": "metal",
-      "channels": [
-        "ingredient",
-        "essence"
-      ],
-      "tags": [
-        "essence",
-        "advancement",
-        "core"
-      ]
+      "channels": ["ingredient", "essence"],
+      "tags": ["essence", "advancement", "core"]
     },
     {
       "key": "essence_water",
@@ -516,15 +355,8 @@
       "category": "utility",
       "polarity": "neutral",
       "phase": "water",
-      "channels": [
-        "ingredient",
-        "essence"
-      ],
-      "tags": [
-        "essence",
-        "advancement",
-        "core"
-      ]
+      "channels": ["ingredient", "essence"],
+      "tags": ["essence", "advancement", "core"]
     },
     {
       "key": "resist",
@@ -535,16 +367,8 @@
       "magnitude_unit": "percent",
       "base_cost": 0.1,
       "default_duration": 60,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "ingredient",
-        "enchantment"
-      ],
-      "tags": [
-        "resist"
-      ]
+      "channels": ["innate", "spell", "potion", "ingredient", "enchantment"],
+      "tags": ["resist"]
     },
     {
       "key": "cure",
@@ -553,14 +377,8 @@
       "category": "cure",
       "polarity": "beneficial",
       "base_cost": 20,
-      "channels": [
-        "spell",
-        "potion",
-        "ingredient"
-      ],
-      "tags": [
-        "cure"
-      ]
+      "channels": ["spell", "potion", "ingredient"],
+      "tags": ["cure"]
     },
     {
       "key": "spell_absorption",
@@ -570,14 +388,8 @@
       "polarity": "beneficial",
       "magnitude_unit": "percent",
       "base_cost": 0.2,
-      "channels": [
-        "innate",
-        "spell"
-      ],
-      "tags": [
-        "magic",
-        "absorption"
-      ]
+      "channels": ["innate", "spell"],
+      "tags": ["magic", "absorption"]
     },
     {
       "key": "phobia",
@@ -585,13 +397,8 @@
       "description": "Psychological aversion to a specific category of creatures (e.g. 'undead', 'beast', 'construct'). Imposes combat, skill, or morale penalties when interacting with or fighting creatures of that type. The 'parameter' field on the applying trait specifies the category.",
       "category": "control",
       "polarity": "harmful",
-      "channels": [
-        "innate"
-      ],
-      "tags": [
-        "phobia",
-        "fear"
-      ]
+      "channels": ["innate"],
+      "tags": ["phobia", "fear"]
     },
     {
       "key": "movement_speed",
@@ -602,15 +409,8 @@
       "polarity": "beneficial",
       "magnitude_unit": "percent",
       "base_cost": 0.1,
-      "channels": [
-        "innate",
-        "spell",
-        "potion"
-      ],
-      "tags": [
-        "movement",
-        "speed"
-      ]
+      "channels": ["innate", "spell", "potion"],
+      "tags": ["movement", "speed"]
     },
     {
       "key": "fortify_skill",
@@ -622,16 +422,8 @@
       "magnitude_unit": "points",
       "base_cost": 0.2,
       "default_duration_type": "unlimited",
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "enchantment"
-      ],
-      "tags": [
-        "skill",
-        "fortify"
-      ]
+      "channels": ["innate", "spell", "potion", "enchantment"],
+      "tags": ["skill", "fortify"]
     },
     {
       "key": "fortify_attribute",
@@ -642,17 +434,8 @@
       "magnitude_unit": "points",
       "base_cost": 2,
       "default_duration_type": "unlimited",
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "enchantment",
-        "ingredient"
-      ],
-      "tags": [
-        "attribute",
-        "fortify"
-      ]
+      "channels": ["innate", "spell", "potion", "enchantment", "ingredient"],
+      "tags": ["attribute", "fortify"]
     },
     {
       "key": "fortify_resource",
@@ -664,16 +447,8 @@
       "magnitude_unit": "points",
       "base_cost": 0.2,
       "default_duration_type": "unlimited",
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "enchantment"
-      ],
-      "tags": [
-        "resource",
-        "fortify"
-      ]
+      "channels": ["innate", "spell", "potion", "enchantment"],
+      "tags": ["resource", "fortify"]
     },
     {
       "key": "drain_skill",
@@ -684,17 +459,8 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "base_cost": 0.2,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "skill",
-        "drain"
-      ]
+      "channels": ["innate", "spell", "potion", "poison", "coating"],
+      "tags": ["skill", "drain"]
     },
     {
       "key": "drain_attribute",
@@ -704,16 +470,8 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "base_cost": 1,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "poison"
-      ],
-      "tags": [
-        "attribute",
-        "drain"
-      ]
+      "channels": ["innate", "spell", "potion", "poison"],
+      "tags": ["attribute", "drain"]
     },
     {
       "key": "damage_attribute",
@@ -724,16 +482,8 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "base_cost": 10,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "poison"
-      ],
-      "tags": [
-        "attribute",
-        "damage"
-      ]
+      "channels": ["innate", "spell", "potion", "poison"],
+      "tags": ["attribute", "damage"]
     },
     {
       "key": "damage_skill",
@@ -744,17 +494,8 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "base_cost": 1,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "skill",
-        "damage"
-      ]
+      "channels": ["innate", "spell", "potion", "poison", "coating"],
+      "tags": ["skill", "damage"]
     },
     {
       "key": "drain_resource",
@@ -764,16 +505,8 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "base_cost": 3,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "poison"
-      ],
-      "tags": [
-        "resource",
-        "drain"
-      ]
+      "channels": ["innate", "spell", "potion", "poison"],
+      "tags": ["resource", "drain"]
     },
     {
       "key": "damage_resource",
@@ -784,16 +517,8 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "base_cost": 8,
-      "channels": [
-        "innate",
-        "spell",
-        "potion",
-        "poison"
-      ],
-      "tags": [
-        "resource",
-        "damage"
-      ]
+      "channels": ["innate", "spell", "potion", "poison"],
+      "tags": ["resource", "damage"]
     },
     {
       "key": "blight",
@@ -805,15 +530,8 @@
       "magnitude_unit": "points",
       "base_cost": 1,
       "default_duration": 86400,
-      "channels": [
-        "innate",
-        "poison",
-        "spell"
-      ],
-      "tags": [
-        "disease",
-        "blight"
-      ]
+      "channels": ["innate", "poison", "spell"],
+      "tags": ["disease", "blight"]
     },
     {
       "key": "fever",
@@ -824,14 +542,8 @@
       "phase": "wood",
       "magnitude_unit": "points",
       "default_duration": 43200,
-      "channels": [
-        "innate",
-        "poison"
-      ],
-      "tags": [
-        "disease",
-        "fever"
-      ]
+      "channels": ["innate", "poison"],
+      "tags": ["disease", "fever"]
     },
     {
       "key": "plague",
@@ -842,15 +554,8 @@
       "phase": "wood",
       "magnitude_unit": "points",
       "default_duration": 172800,
-      "channels": [
-        "innate",
-        "poison"
-      ],
-      "tags": [
-        "disease",
-        "plague",
-        "contagious"
-      ]
+      "channels": ["innate", "poison"],
+      "tags": ["disease", "plague", "contagious"]
     },
     {
       "key": "poison_paralytic",
@@ -859,17 +564,9 @@
       "category": "control",
       "polarity": "harmful",
       "magnitude_unit": "seconds",
-      "channels": [
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "poison",
-        "paralysis"
-      ],
-      "sub_effects": [
-        "core:effect/paralyze"
-      ]
+      "channels": ["poison", "coating"],
+      "tags": ["poison", "paralysis"],
+      "sub_effects": ["core:effect/paralyze"]
     },
     {
       "key": "poison_weakness",
@@ -879,17 +576,9 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "default_duration": 60,
-      "channels": [
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "poison",
-        "weakness"
-      ],
-      "sub_effects": [
-        "core:effect/damage_stamina"
-      ]
+      "channels": ["poison", "coating"],
+      "tags": ["poison", "weakness"],
+      "sub_effects": ["core:effect/damage_stamina"]
     },
     {
       "key": "poison_health_drain",
@@ -900,16 +589,9 @@
       "polarity": "harmful",
       "magnitude_unit": "points",
       "default_duration": 30,
-      "channels": [
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "poison"
-      ],
-      "sub_effects": [
-        "core:effect/damage_health"
-      ]
+      "channels": ["poison", "coating"],
+      "tags": ["poison"],
+      "sub_effects": ["core:effect/damage_health"]
     },
     {
       "key": "poison",
@@ -918,13 +600,8 @@
       "category": "control",
       "polarity": "harmful",
       "magnitude_unit": "level",
-      "channels": [
-        "poison",
-        "coating"
-      ],
-      "tags": [
-        "poison"
-      ],
+      "channels": ["poison", "coating"],
+      "tags": ["poison"],
       "sub_effects": []
     },
     {
@@ -937,16 +614,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 10,
       "default_duration": 30,
-      "channels": [
-        "spell",
-        "potion",
-        "coating",
-        "trap"
-      ],
-      "tags": [
-        "control",
-        "debuff"
-      ]
+      "channels": ["spell", "potion", "coating", "trap"],
+      "tags": ["control", "debuff"]
     },
     {
       "key": "smoke_screen",
@@ -956,14 +625,8 @@
       "polarity": "neutral",
       "magnitude_unit": "seconds",
       "default_duration": 15,
-      "channels": [
-        "grenade"
-      ],
-      "tags": [
-        "control",
-        "vision",
-        "area"
-      ]
+      "channels": ["grenade"],
+      "tags": ["control", "vision", "area"]
     },
     {
       "key": "charm",
@@ -975,14 +638,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 3,
       "default_duration": 60,
-      "channels": [
-        "spell",
-        "potion"
-      ],
-      "tags": [
-        "control",
-        "mind"
-      ]
+      "channels": ["spell", "potion"],
+      "tags": ["control", "mind"]
     },
     {
       "key": "deafen",
@@ -994,14 +651,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 5,
       "default_duration": 30,
-      "channels": [
-        "spell",
-        "trap"
-      ],
-      "tags": [
-        "control",
-        "debuff"
-      ]
+      "channels": ["spell", "trap"],
+      "tags": ["control", "debuff"]
     },
     {
       "key": "grapple",
@@ -1012,14 +663,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 20,
       "default_duration": 10,
-      "channels": [
-        "spell",
-        "innate"
-      ],
-      "tags": [
-        "control",
-        "movement"
-      ]
+      "channels": ["spell", "innate"],
+      "tags": ["control", "movement"]
     },
     {
       "key": "incapacitate",
@@ -1031,15 +676,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 30,
       "default_duration": 10,
-      "channels": [
-        "spell",
-        "trap",
-        "coating"
-      ],
-      "tags": [
-        "control",
-        "stun"
-      ]
+      "channels": ["spell", "trap", "coating"],
+      "tags": ["control", "stun"]
     },
     {
       "key": "petrify",
@@ -1052,14 +690,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 50,
       "default_duration": 120,
-      "channels": [
-        "spell",
-        "trap"
-      ],
-      "tags": [
-        "control",
-        "transformation"
-      ]
+      "channels": ["spell", "trap"],
+      "tags": ["control", "transformation"]
     },
     {
       "key": "knockdown",
@@ -1070,16 +702,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 20,
       "default_duration": 5,
-      "channels": [
-        "spell",
-        "innate",
-        "coating",
-        "maneuver"
-      ],
-      "tags": [
-        "control",
-        "movement"
-      ]
+      "channels": ["spell", "innate", "coating", "maneuver"],
+      "tags": ["control", "movement"]
     },
     {
       "key": "restrain",
@@ -1092,15 +716,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 15,
       "default_duration": 20,
-      "channels": [
-        "spell",
-        "trap",
-        "coating"
-      ],
-      "tags": [
-        "control",
-        "movement"
-      ]
+      "channels": ["spell", "trap", "coating"],
+      "tags": ["control", "movement"]
     },
     {
       "key": "stun",
@@ -1112,15 +729,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 30,
       "default_duration": 4,
-      "channels": [
-        "spell",
-        "coating",
-        "innate"
-      ],
-      "tags": [
-        "control",
-        "stun"
-      ]
+      "channels": ["spell", "coating", "innate"],
+      "tags": ["control", "stun"]
     },
     {
       "key": "unconsciousness",
@@ -1132,15 +742,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 40,
       "default_duration": 60,
-      "channels": [
-        "spell",
-        "coating",
-        "innate"
-      ],
-      "tags": [
-        "control",
-        "sleep"
-      ]
+      "channels": ["spell", "coating", "innate"],
+      "tags": ["control", "sleep"]
     },
     {
       "key": "burn",
@@ -1153,19 +756,8 @@
       "magnitude_unit": "points",
       "base_cost": 5,
       "default_duration": 10,
-      "channels": [
-        "spell",
-        "coating",
-        "ingredient",
-        "trap",
-        "enchantment",
-        "grenade"
-      ],
-      "tags": [
-        "elemental",
-        "fire",
-        "damage_over_time"
-      ]
+      "channels": ["spell", "coating", "ingredient", "trap", "enchantment", "grenade"],
+      "tags": ["elemental", "fire", "damage_over_time"]
     },
     {
       "key": "bleed",
@@ -1177,16 +769,8 @@
       "magnitude_unit": "points",
       "base_cost": 5,
       "default_duration": 15,
-      "channels": [
-        "spell",
-        "coating",
-        "poison",
-        "trap"
-      ],
-      "tags": [
-        "physical",
-        "damage_over_time"
-      ]
+      "channels": ["spell", "coating", "poison", "trap"],
+      "tags": ["physical", "damage_over_time"]
     },
     {
       "key": "slow",
@@ -1199,17 +783,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 10,
       "default_duration": 15,
-      "channels": [
-        "spell",
-        "coating",
-        "trap",
-        "ingredient",
-        "grenade"
-      ],
-      "tags": [
-        "control",
-        "movement"
-      ]
+      "channels": ["spell", "coating", "trap", "ingredient", "grenade"],
+      "tags": ["control", "movement"]
     },
     {
       "key": "silence",
@@ -1221,15 +796,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 40,
       "default_duration": 10,
-      "channels": [
-        "spell",
-        "trap",
-        "coating"
-      ],
-      "tags": [
-        "control",
-        "magic"
-      ]
+      "channels": ["spell", "trap", "coating"],
+      "tags": ["control", "magic"]
     },
     {
       "key": "dispel",
@@ -1240,12 +808,8 @@
       "color": "violet",
       "magnitude_unit": "level",
       "base_cost": 20,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "magic"
-      ]
+      "channels": ["spell"],
+      "tags": ["magic"]
     },
     {
       "key": "curse",
@@ -1257,14 +821,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 3,
       "default_duration": 60,
-      "channels": [
-        "spell",
-        "trap"
-      ],
-      "tags": [
-        "necromancy",
-        "curse"
-      ]
+      "channels": ["spell", "trap"],
+      "tags": ["necromancy", "curse"]
     },
     {
       "key": "expose",
@@ -1276,15 +834,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 5,
       "default_duration": 10,
-      "channels": [
-        "spell",
-        "coating",
-        "trap"
-      ],
-      "tags": [
-        "control",
-        "debuff"
-      ]
+      "channels": ["spell", "coating", "trap"],
+      "tags": ["control", "debuff"]
     },
     {
       "key": "taunt",
@@ -1296,14 +847,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 5,
       "default_duration": 8,
-      "channels": [
-        "spell",
-        "innate"
-      ],
-      "tags": [
-        "control",
-        "mind"
-      ]
+      "channels": ["spell", "innate"],
+      "tags": ["control", "mind"]
     },
     {
       "key": "stagger",
@@ -1315,17 +860,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 10,
       "default_duration": 4,
-      "channels": [
-        "spell",
-        "coating",
-        "innate",
-        "maneuver",
-        "grenade"
-      ],
-      "tags": [
-        "control",
-        "movement"
-      ]
+      "channels": ["spell", "coating", "innate", "maneuver", "grenade"],
+      "tags": ["control", "movement"]
     },
     {
       "key": "pinned",
@@ -1336,13 +872,8 @@
       "magnitude_unit": "points",
       "base_cost": 10,
       "default_duration": 6,
-      "channels": [
-        "maneuver"
-      ],
-      "tags": [
-        "control",
-        "movement"
-      ]
+      "channels": ["maneuver"],
+      "tags": ["control", "movement"]
     },
     {
       "key": "armor_pierce",
@@ -1353,17 +884,8 @@
       "magnitude_unit": "percent",
       "base_cost": 0.5,
       "default_duration": 1,
-      "channels": [
-        "enchantment",
-        "coating",
-        "innate",
-        "spell"
-      ],
-      "tags": [
-        "combat",
-        "armor",
-        "debuff"
-      ]
+      "channels": ["enchantment", "coating", "innate", "spell"],
+      "tags": ["combat", "armor", "debuff"]
     },
     {
       "key": "sunder_armor",
@@ -1374,18 +896,8 @@
       "magnitude_unit": "points",
       "base_cost": 2,
       "default_duration": 10,
-      "channels": [
-        "enchantment",
-        "coating",
-        "innate",
-        "spell",
-        "grenade"
-      ],
-      "tags": [
-        "combat",
-        "armor",
-        "debuff"
-      ]
+      "channels": ["enchantment", "coating", "innate", "spell", "grenade"],
+      "tags": ["combat", "armor", "debuff"]
     },
     {
       "key": "rend",
@@ -1397,17 +909,8 @@
       "magnitude_unit": "points",
       "base_cost": 5,
       "default_duration": 12,
-      "channels": [
-        "enchantment",
-        "coating",
-        "innate",
-        "spell"
-      ],
-      "tags": [
-        "combat",
-        "damage_over_time",
-        "physical"
-      ]
+      "channels": ["enchantment", "coating", "innate", "spell"],
+      "tags": ["combat", "damage_over_time", "physical"]
     },
     {
       "key": "cripple",
@@ -1419,18 +922,8 @@
       "magnitude_unit": "points",
       "base_cost": 2,
       "default_duration": 8,
-      "channels": [
-        "enchantment",
-        "coating",
-        "innate",
-        "spell",
-        "trap"
-      ],
-      "tags": [
-        "combat",
-        "movement",
-        "debuff"
-      ]
+      "channels": ["enchantment", "coating", "innate", "spell", "trap"],
+      "tags": ["combat", "movement", "debuff"]
     },
     {
       "key": "weapon_damage_buff",
@@ -1442,16 +935,8 @@
       "magnitude_unit": "points",
       "base_cost": 1,
       "default_duration": 60,
-      "channels": [
-        "enchantment",
-        "coating",
-        "spell"
-      ],
-      "tags": [
-        "combat",
-        "fortify",
-        "weapon"
-      ]
+      "channels": ["enchantment", "coating", "spell"],
+      "tags": ["combat", "fortify", "weapon"]
     },
     {
       "key": "haste_attack",
@@ -1462,16 +947,8 @@
       "magnitude_unit": "percent",
       "base_cost": 0.5,
       "default_duration": 15,
-      "channels": [
-        "enchantment",
-        "spell",
-        "potion"
-      ],
-      "tags": [
-        "combat",
-        "speed",
-        "fortify"
-      ]
+      "channels": ["enchantment", "spell", "potion"],
+      "tags": ["combat", "speed", "fortify"]
     },
     {
       "key": "haste",
@@ -1482,15 +959,8 @@
       "magnitude_unit": "seconds",
       "base_cost": 10,
       "default_duration": 15,
-      "channels": [
-        "spell",
-        "potion"
-      ],
-      "tags": [
-        "combat",
-        "speed",
-        "fortify"
-      ]
+      "channels": ["spell", "potion"],
+      "tags": ["combat", "speed", "fortify"]
     },
     {
       "key": "fortify_critical",
@@ -1502,17 +972,8 @@
       "magnitude_unit": "points",
       "base_cost": 1,
       "default_duration": 60,
-      "channels": [
-        "enchantment",
-        "spell",
-        "potion",
-        "innate"
-      ],
-      "tags": [
-        "combat",
-        "critical",
-        "fortify"
-      ]
+      "channels": ["enchantment", "spell", "potion", "innate"],
+      "tags": ["combat", "critical", "fortify"]
     },
     {
       "key": "fortify_defense",
@@ -1523,17 +984,8 @@
       "magnitude_unit": "points",
       "base_cost": 2,
       "default_duration": 30,
-      "channels": [
-        "enchantment",
-        "spell",
-        "potion",
-        "innate"
-      ],
-      "tags": [
-        "combat",
-        "defense",
-        "fortify"
-      ]
+      "channels": ["enchantment", "spell", "potion", "innate"],
+      "tags": ["combat", "defense", "fortify"]
     },
     {
       "key": "life_steal",
@@ -1545,16 +997,8 @@
       "magnitude_unit": "percent",
       "base_cost": 0.5,
       "default_duration": 1,
-      "channels": [
-        "enchantment",
-        "innate",
-        "spell"
-      ],
-      "tags": [
-        "combat",
-        "healing",
-        "vampiric"
-      ]
+      "channels": ["enchantment", "innate", "spell"],
+      "tags": ["combat", "healing", "vampiric"]
     },
     {
       "key": "mana_leech",
@@ -1566,15 +1010,8 @@
       "magnitude_unit": "percent",
       "base_cost": 0.5,
       "default_duration": 1,
-      "channels": [
-        "enchantment",
-        "spell"
-      ],
-      "tags": [
-        "combat",
-        "mana",
-        "leech"
-      ]
+      "channels": ["enchantment", "spell"],
+      "tags": ["combat", "mana", "leech"]
     },
     {
       "key": "expose_weakness",
@@ -1586,17 +1023,8 @@
       "magnitude_unit": "percent",
       "base_cost": 0.5,
       "default_duration": 8,
-      "channels": [
-        "enchantment",
-        "coating",
-        "spell",
-        "innate"
-      ],
-      "tags": [
-        "combat",
-        "debuff",
-        "vulnerability"
-      ]
+      "channels": ["enchantment", "coating", "spell", "innate"],
+      "tags": ["combat", "debuff", "vulnerability"]
     },
     {
       "key": "spillover",
@@ -1607,15 +1035,8 @@
       "polarity": "harmful",
       "magnitude_unit": "percent",
       "default_duration": 1,
-      "channels": [
-        "enchantment",
-        "innate"
-      ],
-      "tags": [
-        "combat",
-        "melee",
-        "aoe"
-      ]
+      "channels": ["enchantment", "innate"],
+      "tags": ["combat", "melee", "aoe"]
     },
     {
       "key": "interrupt",
@@ -1627,17 +1048,8 @@
       "magnitude_unit": "points",
       "base_cost": 10,
       "default_duration": 1,
-      "channels": [
-        "enchantment",
-        "coating",
-        "innate",
-        "spell"
-      ],
-      "tags": [
-        "combat",
-        "control",
-        "interrupt"
-      ]
+      "channels": ["enchantment", "coating", "innate", "spell"],
+      "tags": ["combat", "control", "interrupt"]
     },
     {
       "key": "disarm_hazard",
@@ -1648,13 +1060,8 @@
       "color": "indigo",
       "magnitude_unit": "level",
       "base_cost": 20,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "trap",
-        "force"
-      ]
+      "channels": ["spell"],
+      "tags": ["trap", "force"]
     },
     {
       "key": "unlock",
@@ -1665,13 +1072,8 @@
       "color": "indigo",
       "magnitude_unit": "level",
       "base_cost": 20,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "lock",
-        "force"
-      ]
+      "channels": ["spell"],
+      "tags": ["lock", "force"]
     },
     {
       "key": "bane",
@@ -1682,13 +1084,8 @@
       "magnitude_unit": "points",
       "base_cost": 1,
       "default_duration": 1,
-      "channels": [
-        "enchantment"
-      ],
-      "tags": [
-        "combat",
-        "weapon"
-      ]
+      "channels": ["enchantment"],
+      "tags": ["combat", "weapon"]
     },
     {
       "key": "banish_summoned",
@@ -1698,14 +1095,8 @@
       "polarity": "harmful",
       "base_cost": 20,
       "default_duration": 1,
-      "channels": [
-        "enchantment"
-      ],
-      "tags": [
-        "combat",
-        "weapon",
-        "summon"
-      ]
+      "channels": ["enchantment"],
+      "tags": ["combat", "weapon", "summon"]
     },
     {
       "key": "lingering_damage",
@@ -1716,14 +1107,8 @@
       "magnitude_unit": "points",
       "base_cost": 5,
       "default_duration": 10,
-      "channels": [
-        "enchantment"
-      ],
-      "tags": [
-        "combat",
-        "weapon",
-        "damage_over_time"
-      ]
+      "channels": ["enchantment"],
+      "tags": ["combat", "weapon", "damage_over_time"]
     },
     {
       "key": "command_summons",
@@ -1735,13 +1120,8 @@
       "base_cost": 0.5,
       "default_duration": 60,
       "craftable": false,
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "summon",
-        "command"
-      ]
+      "channels": ["spell"],
+      "tags": ["summon", "command"]
     }
   ]
 }

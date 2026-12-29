@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "skills": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/skill" }
-    }
+    "skills": { "type": "array", "items": { "$ref": "#/definitions/skill" } }
   },
   "required": ["skills"],
   "additionalProperties": false,
@@ -16,8 +13,15 @@
     "skill": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "associated_ability": {

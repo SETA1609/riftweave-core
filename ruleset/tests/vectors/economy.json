@@ -2,247 +2,131 @@
   {
     "name": "convert: 3 silver is 30 copper",
     "operation": "convert",
-    "cost": {
-      "quantity": 3,
-      "unit": "silver"
-    },
-    "expect": {
-      "cp": 30
-    }
+    "cost": { "quantity": 3, "unit": "silver" },
+    "expect": { "cp": 30 }
   },
   {
     "name": "convert: 2 gold is 200 copper",
     "operation": "convert",
-    "cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "expect": {
-      "cp": 200
-    }
+    "cost": { "quantity": 2, "unit": "gold" },
+    "expect": { "cp": 200 }
   },
   {
     "name": "convert: 1 platinum is 1000 copper",
     "operation": "convert",
-    "cost": {
-      "quantity": 1,
-      "unit": "platinum"
-    },
-    "expect": {
-      "cp": 1000
-    }
+    "cost": { "quantity": 1, "unit": "platinum" },
+    "expect": { "cp": 1000 }
   },
   {
     "name": "buy a 2 gp dagger at the general store, no barter",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "expect": {
-      "base_cp": 200,
-      "shift": 0,
-      "percent": 125,
-      "price_cp": 250
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "expect": { "base_cp": 200, "shift": 0, "percent": 125, "price_cp": 250 }
   },
   {
     "name": "buy at the smithy: a different spread",
     "operation": "trade",
     "side": "buy",
     "merchant": "smithy",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "expect": {
-      "percent": 120,
-      "price_cp": 240
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "expect": { "percent": 120, "price_cp": 240 }
   },
   {
     "name": "buy a steel dagger: material value_factor 2.0 doubles the price",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
+    "item_cost": { "quantity": 2, "unit": "gold" },
     "value_percent": 200,
-    "expect": {
-      "price_cp": 500
-    }
+    "expect": { "price_cp": 500 }
   },
   {
     "name": "buy a steel longsword, 15 gp base",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 15,
-      "unit": "gold"
-    },
+    "item_cost": { "quantity": 15, "unit": "gold" },
     "value_percent": 200,
-    "expect": {
-      "base_cp": 1500,
-      "price_cp": 3750
-    }
+    "expect": { "base_cp": 1500, "price_cp": 3750 }
   },
   {
     "name": "buy with a successful barter: margin 35 shifts 7 points",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "barter": {
-      "skill_value": 60,
-      "roll": 25
-    },
-    "expect": {
-      "shift": 7,
-      "percent": 118,
-      "price_cp": 236
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "barter": { "skill_value": 60, "roll": 25 },
+    "expect": { "shift": 7, "percent": 118, "price_cp": 236 }
   },
   {
     "name": "buy with barter: the shift stops at max_shift 20",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "barter": {
-      "skill_value": 130,
-      "roll": 1
-    },
-    "expect": {
-      "shift": 20,
-      "percent": 105,
-      "price_cp": 210
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "barter": { "skill_value": 130, "roll": 1 },
+    "expect": { "shift": 20, "percent": 105, "price_cp": 210 }
   },
   {
     "name": "buy with a failed barter: no shift",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "barter": {
-      "skill_value": 60,
-      "roll": 80
-    },
-    "expect": {
-      "shift": 0,
-      "percent": 125,
-      "price_cp": 250
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "barter": { "skill_value": 60, "roll": 80 },
+    "expect": { "shift": 0, "percent": 125, "price_cp": 250 }
   },
   {
     "name": "buy with a fumbled barter: the player pays 10 points more",
     "operation": "trade",
     "side": "buy",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "barter": {
-      "skill_value": 60,
-      "roll": 100
-    },
-    "expect": {
-      "shift": -10,
-      "percent": 135,
-      "price_cp": 270
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "barter": { "skill_value": 60, "roll": 100 },
+    "expect": { "shift": -10, "percent": 135, "price_cp": 270 }
   },
   {
     "name": "sell the dagger: the merchant pays 40 percent",
     "operation": "trade",
     "side": "sell",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "expect": {
-      "percent": 40,
-      "price_cp": 80
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "expect": { "percent": 40, "price_cp": 80 }
   },
   {
     "name": "sell at the smithy: 50 percent",
     "operation": "trade",
     "side": "sell",
     "merchant": "smithy",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "expect": {
-      "price_cp": 100
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "expect": { "price_cp": 100 }
   },
   {
     "name": "sell with a successful barter: 40 plus 7",
     "operation": "trade",
     "side": "sell",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "barter": {
-      "skill_value": 60,
-      "roll": 25
-    },
-    "expect": {
-      "shift": 7,
-      "percent": 47,
-      "price_cp": 94
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "barter": { "skill_value": 60, "roll": 25 },
+    "expect": { "shift": 7, "percent": 47, "price_cp": 94 }
   },
   {
     "name": "sell with a fumbled barter: 40 minus 10",
     "operation": "trade",
     "side": "sell",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 2,
-      "unit": "gold"
-    },
-    "barter": {
-      "skill_value": 60,
-      "roll": 100
-    },
-    "expect": {
-      "shift": -10,
-      "percent": 30,
-      "price_cp": 60
-    }
+    "item_cost": { "quantity": 2, "unit": "gold" },
+    "barter": { "skill_value": 60, "roll": 100 },
+    "expect": { "shift": -10, "percent": 30, "price_cp": 60 }
   },
   {
     "name": "a price rounds down: 1 cp sold at 40 percent is 0",
     "operation": "trade",
     "side": "sell",
     "merchant": "general_store",
-    "item_cost": {
-      "quantity": 1,
-      "unit": "copper"
-    },
-    "expect": {
-      "price_cp": 0
-    }
+    "item_cost": { "quantity": 1, "unit": "copper" },
+    "expect": { "price_cp": 0 }
   }
 ]

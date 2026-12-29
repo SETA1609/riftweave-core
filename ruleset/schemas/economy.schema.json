@@ -7,11 +7,7 @@
     "$schema": { "type": "string" },
     "currency": { "$ref": "#/definitions/currency" },
     "barter": { "$ref": "#/definitions/barter" },
-    "merchants": {
-      "type": "array",
-      "minItems": 1,
-      "items": { "$ref": "#/definitions/merchant" }
-    }
+    "merchants": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/merchant" } }
   },
   "required": ["currency", "barter", "merchants"],
   "additionalProperties": false,
@@ -41,10 +37,26 @@
     "barter": {
       "type": "object",
       "properties": {
-        "skill": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Skill key the check rolls." },
-        "margin_divisor": { "type": "integer", "minimum": 1, "description": "Shift is floor(margin / this)." },
-        "max_shift": { "type": "integer", "minimum": 0, "description": "Cap on the shift, in percentage points." },
-        "fumble_penalty": { "type": "integer", "minimum": 0, "description": "Percentage points against the player on a fumble." }
+        "skill": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Skill key the check rolls."
+        },
+        "margin_divisor": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Shift is floor(margin / this)."
+        },
+        "max_shift": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cap on the shift, in percentage points."
+        },
+        "fumble_penalty": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Percentage points against the player on a fumble."
+        }
       },
       "required": ["skill", "margin_divisor", "max_shift", "fumble_penalty"],
       "additionalProperties": false
@@ -54,14 +66,27 @@
       "properties": {
         "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
         "label": { "type": "string" },
-        "buy_percent": { "type": "integer", "minimum": 100, "description": "What the player pays, as a percent of the item's price." },
-        "sell_percent": { "type": "integer", "minimum": 0, "maximum": 100, "description": "What the merchant pays the player, as a percent of the item's price." },
+        "buy_percent": {
+          "type": "integer",
+          "minimum": 100,
+          "description": "What the player pays, as a percent of the item's price."
+        },
+        "sell_percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "What the merchant pays the player, as a percent of the item's price."
+        },
         "stock": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
-              "item": { "type": "string", "pattern": "^[a-z0-9_]+:[a-z_]+/[a-z0-9_]+$", "description": "Namespaced ref, for example core:weapon/dagger." },
+              "item": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+:[a-z_]+/[a-z0-9_]+$",
+                "description": "Namespaced ref, for example core:weapon/dagger."
+              },
               "quantity": { "type": "integer", "minimum": 1 }
             },
             "required": ["item", "quantity"],

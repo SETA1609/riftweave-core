@@ -7,14 +7,8 @@
       "description": "Back from the grave by a will that would not rest: tougher and stronger, colder to others, and hard to poison or sicken. An example of the template model; the lich and the vampire come in their own issue.",
       "slot": "nature",
       "family": "undeath",
-      "attributes": {
-        "end": 2,
-        "str": 1,
-        "cha": -2
-      },
-      "skills": {
-        "core:skill/intimidation": 10
-      },
+      "attributes": { "end": 2, "str": 1, "cha": -2 },
+      "skills": { "core:skill/intimidation": 10 },
       "modifiers": [
         {
           "target": "hp",
@@ -38,12 +32,7 @@
           "origin": "core:origin/innate"
         }
       ],
-      "perks": [
-        {
-          "perk": "core:feature/hardened_hide",
-          "rank": 1
-        }
-      ],
+      "perks": [{ "perk": "core:feature/hardened_hide", "rank": 1 }],
       "creature_type": "core:creature_type/undead"
     },
     {
@@ -52,10 +41,7 @@
       "description": "A hunger that outlived death: quicker and hardier, with a nose for the dead. A second example in the undeath slot, so the one-per-slot rule has two rows to refuse.",
       "slot": "nature",
       "family": "undeath",
-      "attributes": {
-        "agi": 1,
-        "end": 1
-      },
+      "attributes": { "agi": 1, "end": 1 },
       "skills": {},
       "modifiers": [
         {
@@ -75,14 +61,8 @@
       "description": "A caster who traded life for power: its soul is bound to a phylactery, and its mind and mana swell. It is nearly immune to cold and necrotic harm and vulnerable to radiance, and charisma withers with the warmth it gave up.",
       "slot": "nature",
       "family": "undeath",
-      "attributes": {
-        "int": 3,
-        "wil": 2,
-        "cha": -2
-      },
-      "skills": {
-        "core:skill/black_magic": 10
-      },
+      "attributes": { "int": 3, "wil": 2, "cha": -2 },
+      "skills": { "core:skill/black_magic": 10 },
       "modifiers": [
         {
           "target": "mp",
@@ -113,12 +93,7 @@
           "origin": "core:origin/innate"
         }
       ],
-      "perks": [
-        {
-          "perk": "core:feature/phylactery",
-          "rank": 1
-        }
-      ],
+      "perks": [{ "perk": "core:feature/phylactery", "rank": 1 }],
       "creature_type": "core:creature_type/undead"
     },
     {
@@ -127,11 +102,7 @@
       "description": "A predator that feeds on the living: strong, quick, and charming, with a bite that drains blood and wounds to heal it. It regenerates only while fed, and it is hindered in bright sunlight and weak to radiance.",
       "slot": "nature",
       "family": "undeath",
-      "attributes": {
-        "str": 2,
-        "agi": 2,
-        "cha": 2
-      },
+      "attributes": { "str": 2, "agi": 2, "cha": 2 },
       "skills": {},
       "modifiers": [
         {
@@ -164,18 +135,9 @@
         }
       ],
       "perks": [
-        {
-          "perk": "core:feature/vampiric_bite",
-          "rank": 1
-        },
-        {
-          "perk": "core:feature/fed_regeneration",
-          "rank": 1
-        },
-        {
-          "perk": "core:feature/night_sight",
-          "rank": 1
-        }
+        { "perk": "core:feature/vampiric_bite", "rank": 1 },
+        { "perk": "core:feature/fed_regeneration", "rank": 1 },
+        { "perk": "core:feature/night_sight", "rank": 1 }
       ],
       "creature_type": "core:creature_type/undead"
     }

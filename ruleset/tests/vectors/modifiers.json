@@ -3,410 +3,177 @@
     "name": "different sources add",
     "value": 59,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 8,
-        "source": "perk:tough"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 2,
-        "source": "item:ring"
-      }
+      { "target": "hp", "operation": "add", "value": 8, "source": "perk:tough" },
+      { "target": "hp", "operation": "add", "value": 2, "source": "item:ring" }
     ],
-    "expect": {
-      "value": 69
-    }
+    "expect": { "value": 69 }
   },
   {
     "name": "same source does not stack",
     "value": 59,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 8,
-        "source": "perk:tough"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 8,
-        "source": "perk:tough"
-      }
+      { "target": "hp", "operation": "add", "value": 8, "source": "perk:tough" },
+      { "target": "hp", "operation": "add", "value": 8, "source": "perk:tough" }
     ],
-    "expect": {
-      "value": 67
-    }
+    "expect": { "value": 67 }
   },
   {
     "name": "same source, the larger wins (smaller first)",
     "value": 59,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 4,
-        "source": "perk:tough"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 8,
-        "source": "perk:tough"
-      }
+      { "target": "hp", "operation": "add", "value": 4, "source": "perk:tough" },
+      { "target": "hp", "operation": "add", "value": 8, "source": "perk:tough" }
     ],
-    "expect": {
-      "value": 67
-    }
+    "expect": { "value": 67 }
   },
   {
     "name": "mul after add, whatever the list order",
     "value": 10,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "multiply",
-        "value": 2,
-        "source": "effect:fortify"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 5,
-        "source": "perk:tough"
-      }
+      { "target": "hp", "operation": "multiply", "value": 2, "source": "effect:fortify" },
+      { "target": "hp", "operation": "add", "value": 5, "source": "perk:tough" }
     ],
-    "expect": {
-      "value": 30
-    }
+    "expect": { "value": 30 }
   },
   {
     "name": "set: paralyzed sets AP to 0 whatever the add",
     "target": "ap",
     "value": 5,
     "modifiers": [
-      {
-        "target": "ap",
-        "operation": "add",
-        "value": 2,
-        "source": "perk:quick"
-      },
-      {
-        "target": "ap",
-        "operation": "set",
-        "value": 0,
-        "source": "condition:paralyzed"
-      }
+      { "target": "ap", "operation": "add", "value": 2, "source": "perk:quick" },
+      { "target": "ap", "operation": "set", "value": 0, "source": "condition:paralyzed" }
     ],
-    "expect": {
-      "value": 0
-    }
+    "expect": { "value": 0 }
   },
   {
     "name": "set is last whatever the list order",
     "target": "ap",
     "value": 5,
     "modifiers": [
-      {
-        "target": "ap",
-        "operation": "set",
-        "value": 0,
-        "source": "condition:paralyzed"
-      },
-      {
-        "target": "ap",
-        "operation": "add",
-        "value": 2,
-        "source": "perk:quick"
-      },
-      {
-        "target": "ap",
-        "operation": "multiply",
-        "value": 2,
-        "source": "effect:haste"
-      }
+      { "target": "ap", "operation": "set", "value": 0, "source": "condition:paralyzed" },
+      { "target": "ap", "operation": "add", "value": 2, "source": "perk:quick" },
+      { "target": "ap", "operation": "multiply", "value": 2, "source": "effect:haste" }
     ],
-    "expect": {
-      "value": 0
-    }
+    "expect": { "value": 0 }
   },
   {
     "name": "two set on one target: the latest in list order wins",
     "target": "ap",
     "value": 5,
     "modifiers": [
-      {
-        "target": "ap",
-        "operation": "set",
-        "value": 3,
-        "source": "effect:a"
-      },
-      {
-        "target": "ap",
-        "operation": "set",
-        "value": 1,
-        "source": "effect:b"
-      }
+      { "target": "ap", "operation": "set", "value": 3, "source": "effect:a" },
+      { "target": "ap", "operation": "set", "value": 1, "source": "effect:b" }
     ],
-    "expect": {
-      "value": 1
-    }
+    "expect": { "value": 1 }
   },
   {
     "name": "two mul from different sources multiply",
     "target": "hp",
     "value": 10,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "multiply",
-        "value": 2,
-        "source": "effect:a"
-      },
-      {
-        "target": "hp",
-        "operation": "multiply",
-        "value": 3,
-        "source": "effect:b"
-      }
+      { "target": "hp", "operation": "multiply", "value": 2, "source": "effect:a" },
+      { "target": "hp", "operation": "multiply", "value": 3, "source": "effect:b" }
     ],
-    "expect": {
-      "value": 60
-    }
+    "expect": { "value": 60 }
   },
   {
     "name": "mul is floored: 5 * 1.5 is 7",
     "target": "hp",
     "value": 5,
-    "modifiers": [
-      {
-        "target": "hp",
-        "operation": "multiply",
-        "value": 1.5,
-        "source": "effect:a"
-      }
-    ],
-    "expect": {
-      "value": 7
-    }
+    "modifiers": [{ "target": "hp", "operation": "multiply", "value": 1.5, "source": "effect:a" }],
+    "expect": { "value": 7 }
   },
   {
     "name": "mixed: (10 + 4 + 2) * 2",
     "target": "hp",
     "value": 10,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "multiply",
-        "value": 2,
-        "source": "effect:c"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 4,
-        "source": "perk:a"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 2,
-        "source": "item:b"
-      }
+      { "target": "hp", "operation": "multiply", "value": 2, "source": "effect:c" },
+      { "target": "hp", "operation": "add", "value": 4, "source": "perk:a" },
+      { "target": "hp", "operation": "add", "value": 2, "source": "item:b" }
     ],
-    "expect": {
-      "value": 32
-    }
+    "expect": { "value": 32 }
   },
   {
     "name": "same source on two targets keeps both: only hp counts for hp",
     "target": "hp",
     "value": 10,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 3,
-        "source": "perk:x"
-      },
-      {
-        "target": "mp",
-        "operation": "add",
-        "value": 5,
-        "source": "perk:x"
-      }
+      { "target": "hp", "operation": "add", "value": 3, "source": "perk:x" },
+      { "target": "mp", "operation": "add", "value": 5, "source": "perk:x" }
     ],
-    "expect": {
-      "value": 13
-    }
+    "expect": { "value": 13 }
   },
   {
     "name": "same source with two ops on one target keeps both",
     "target": "hp",
     "value": 10,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 5,
-        "source": "perk:x"
-      },
-      {
-        "target": "hp",
-        "operation": "multiply",
-        "value": 2,
-        "source": "perk:x"
-      }
+      { "target": "hp", "operation": "add", "value": 5, "source": "perk:x" },
+      { "target": "hp", "operation": "multiply", "value": 2, "source": "perk:x" }
     ],
-    "expect": {
-      "value": 30
-    }
+    "expect": { "value": 30 }
   },
   {
     "name": "grant adds a flag and no number",
     "target": "hp",
     "value": 10,
     "modifiers": [
-      {
-        "target": "prone",
-        "operation": "grant",
-        "value": 1,
-        "source": "condition:prone"
-      }
+      { "target": "prone", "operation": "grant", "value": 1, "source": "condition:prone" }
     ],
-    "expect": {
-      "value": 10,
-      "flags": [
-        "prone"
-      ]
-    }
+    "expect": { "value": 10, "flags": ["prone"] }
   },
   {
     "name": "grant: a flag stays while one of two sources still grants it",
     "target": "hp",
     "value": 10,
-    "removed_sources": [
-      "effect:knockdown"
-    ],
+    "removed_sources": ["effect:knockdown"],
     "modifiers": [
-      {
-        "target": "prone",
-        "operation": "grant",
-        "value": 1,
-        "source": "effect:knockdown"
-      },
-      {
-        "target": "prone",
-        "operation": "grant",
-        "value": 1,
-        "source": "perk:clumsy"
-      }
+      { "target": "prone", "operation": "grant", "value": 1, "source": "effect:knockdown" },
+      { "target": "prone", "operation": "grant", "value": 1, "source": "perk:clumsy" }
     ],
-    "expect": {
-      "flags": [
-        "prone"
-      ]
-    }
+    "expect": { "flags": ["prone"] }
   },
   {
     "name": "grant: removing the only source removes the flag",
     "target": "hp",
     "value": 10,
-    "removed_sources": [
-      "condition:prone"
-    ],
+    "removed_sources": ["condition:prone"],
     "modifiers": [
-      {
-        "target": "prone",
-        "operation": "grant",
-        "value": 1,
-        "source": "condition:prone"
-      }
+      { "target": "prone", "operation": "grant", "value": 1, "source": "condition:prone" }
     ],
-    "expect": {
-      "flags": []
-    }
+    "expect": { "flags": [] }
   },
   {
     "name": "resist: different sources add against a fire packet; frost resist does not count",
     "target": "hp",
     "value": 10,
-    "packet": {
-      "amount": 10,
-      "tag": "fire"
-    },
+    "packet": { "amount": 10, "tag": "fire" },
     "modifiers": [
-      {
-        "target": "fire",
-        "operation": "resist",
-        "value": 4,
-        "source": "item:ring"
-      },
-      {
-        "target": "fire",
-        "operation": "resist",
-        "value": 3,
-        "source": "perk:salamander"
-      },
-      {
-        "target": "frost",
-        "operation": "resist",
-        "value": 5,
-        "source": "item:cloak"
-      }
+      { "target": "fire", "operation": "resist", "value": 4, "source": "item:ring" },
+      { "target": "fire", "operation": "resist", "value": 3, "source": "perk:salamander" },
+      { "target": "frost", "operation": "resist", "value": 5, "source": "item:cloak" }
     ],
-    "expect": {
-      "packet": 3
-    }
+    "expect": { "packet": 3 }
   },
   {
     "name": "resist: same source, the larger wins",
     "target": "hp",
     "value": 10,
-    "packet": {
-      "amount": 10,
-      "tag": "fire"
-    },
+    "packet": { "amount": 10, "tag": "fire" },
     "modifiers": [
-      {
-        "target": "fire",
-        "operation": "resist",
-        "value": 4,
-        "source": "item:ring"
-      },
-      {
-        "target": "fire",
-        "operation": "resist",
-        "value": 6,
-        "source": "item:ring"
-      }
+      { "target": "fire", "operation": "resist", "value": 4, "source": "item:ring" },
+      { "target": "fire", "operation": "resist", "value": 6, "source": "item:ring" }
     ],
-    "expect": {
-      "packet": 4
-    }
+    "expect": { "packet": 4 }
   },
   {
     "name": "resist never takes a packet below zero",
     "target": "hp",
     "value": 10,
-    "packet": {
-      "amount": 3,
-      "tag": "fire"
-    },
-    "modifiers": [
-      {
-        "target": "fire",
-        "operation": "resist",
-        "value": 5,
-        "source": "item:ring"
-      }
-    ],
-    "expect": {
-      "packet": 0
-    }
+    "packet": { "amount": 3, "tag": "fire" },
+    "modifiers": [{ "target": "fire", "operation": "resist", "value": 5, "source": "item:ring" }],
+    "expect": { "packet": 0 }
   },
   {
     "name": "expiry: a 2-turn add still counts after 1 turn",
@@ -423,9 +190,7 @@
         "turns": 2
       }
     ],
-    "expect": {
-      "value": 15
-    }
+    "expect": { "value": 15 }
   },
   {
     "name": "expiry: a 2-turn add is gone after 2 turns",
@@ -442,9 +207,7 @@
         "turns": 2
       }
     ],
-    "expect": {
-      "value": 10
-    }
+    "expect": { "value": 10 }
   },
   {
     "name": "expiry: a permanent add never ends",
@@ -460,17 +223,13 @@
         "duration": "permanent"
       }
     ],
-    "expect": {
-      "value": 15
-    }
+    "expect": { "value": 15 }
   },
   {
     "name": "expiry: a removed source takes its add with it",
     "target": "hp",
     "value": 10,
-    "removed_sources": [
-      "perk:tough"
-    ],
+    "removed_sources": ["perk:tough"],
     "modifiers": [
       {
         "target": "hp",
@@ -487,9 +246,7 @@
         "duration": "while_equipped"
       }
     ],
-    "expect": {
-      "value": 12
-    }
+    "expect": { "value": 12 }
   },
   {
     "name": "expiry: an expired set no longer overrides",
@@ -505,37 +262,18 @@
         "duration": "turns",
         "turns": 1
       },
-      {
-        "target": "ap",
-        "operation": "add",
-        "value": 2,
-        "source": "perk:quick"
-      }
+      { "target": "ap", "operation": "add", "value": 2, "source": "perk:quick" }
     ],
-    "expect": {
-      "value": 7
-    }
+    "expect": { "value": 7 }
   },
   {
     "name": "same source: the larger wins even when it comes first",
     "value": 59,
     "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 8,
-        "source": "perk:tough"
-      },
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 4,
-        "source": "perk:tough"
-      }
+      { "target": "hp", "operation": "add", "value": 8, "source": "perk:tough" },
+      { "target": "hp", "operation": "add", "value": 4, "source": "perk:tough" }
     ],
-    "expect": {
-      "value": 67
-    }
+    "expect": { "value": 67 }
   },
   {
     "name": "origin: a potion and a spell of the same effect stack (alchemy + arcane)",
@@ -557,9 +295,7 @@
         "origin": "core:origin/arcane"
       }
     ],
-    "expect": {
-      "value": 60
-    }
+    "expect": { "value": 60 }
   },
   {
     "name": "origin: two potions on one stat, the bigger wins (fortify +10, giant +5)",
@@ -581,9 +317,7 @@
         "origin": "core:origin/alchemy"
       }
     ],
-    "expect": {
-      "value": 50
-    }
+    "expect": { "value": 50 }
   },
   {
     "name": "origin: the bigger wins whatever the list order",
@@ -605,9 +339,7 @@
         "origin": "core:origin/alchemy"
       }
     ],
-    "expect": {
-      "value": 50
-    }
+    "expect": { "value": 50 }
   },
   {
     "name": "origin: two penalties of one origin, the worst counts",
@@ -629,9 +361,7 @@
         "origin": "core:origin/alchemy"
       }
     ],
-    "expect": {
-      "value": 35
-    }
+    "expect": { "value": 35 }
   },
   {
     "name": "origin: a bonus and a penalty of one origin both count",
@@ -660,9 +390,7 @@
         "origin": "core:origin/alchemy"
       }
     ],
-    "expect": {
-      "value": 47
-    }
+    "expect": { "value": 47 }
   },
   {
     "name": "origin: two mul of one highest origin, the bigger counts",
@@ -684,9 +412,7 @@
         "origin": "core:origin/arcane"
       }
     ],
-    "expect": {
-      "value": 20
-    }
+    "expect": { "value": 20 }
   },
   {
     "name": "origin: an add origin stacks every source (two perks)",
@@ -708,40 +434,23 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "value": 69
-    }
+    "expect": { "value": 69 }
   },
   {
     "name": "origin: no origin stacks by source alone",
     "target": "str",
     "value": 40,
     "modifiers": [
-      {
-        "target": "str",
-        "operation": "add",
-        "value": 10,
-        "source": "effect:fortify_strength"
-      },
-      {
-        "target": "str",
-        "operation": "add",
-        "value": 5,
-        "source": "effect:giant_strength"
-      }
+      { "target": "str", "operation": "add", "value": 10, "source": "effect:fortify_strength" },
+      { "target": "str", "operation": "add", "value": 5, "source": "effect:giant_strength" }
     ],
-    "expect": {
-      "value": 55
-    }
+    "expect": { "value": 55 }
   },
   {
     "name": "origin: two enchanted rings resist fire, the larger counts",
     "target": "hp",
     "value": 10,
-    "packet": {
-      "amount": 10,
-      "tag": "fire"
-    },
+    "packet": { "amount": 10, "tag": "fire" },
     "modifiers": [
       {
         "target": "fire",
@@ -758,9 +467,7 @@
         "origin": "core:origin/enchantment"
       }
     ],
-    "expect": {
-      "packet": 4
-    }
+    "expect": { "packet": 4 }
   },
   {
     "name": "hybrid: Bonded Vanguard adds 1 STR while a summon is out",
@@ -785,9 +492,7 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "value": 7
-    }
+    "expect": { "value": 7 }
   },
   {
     "name": "hybrid: with no summon out the while_summoning bonus is dropped",
@@ -804,9 +509,7 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "value": 6
-    }
+    "expect": { "value": 6 }
   },
   {
     "name": "hybrid: summoning absent reads as no summon out",
@@ -822,9 +525,7 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "value": 6
-    }
+    "expect": { "value": 6 }
   },
   {
     "name": "hybrid: the ranged path, Bonded Marksman and Marksman Ascendant, add 2 PER",
@@ -849,9 +550,7 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "value": 9
-    }
+    "expect": { "value": 9 }
   },
   {
     "name": "origin: an origin groups by target, so two stats keep their own bonus",
@@ -873,9 +572,7 @@
         "origin": "core:origin/alchemy"
       }
     ],
-    "expect": {
-      "value": 50
-    }
+    "expect": { "value": 50 }
   },
   {
     "name": "while_summoning: not live in the shared step unless a command resolves it",
@@ -890,8 +587,6 @@
         "duration": "while_summoning"
       }
     ],
-    "expect": {
-      "value": 59
-    }
+    "expect": { "value": 59 }
   }
 ]

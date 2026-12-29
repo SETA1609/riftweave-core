@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "natural_weapons": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/naturalWeapon" }
-    },
+    "natural_weapons": { "type": "array", "items": { "$ref": "#/definitions/naturalWeapon" } },
     "skill": {
       "$ref": "schema.json#/definitions/skillRef",
       "description": "The skill every natural weapon rolls to hit with: core:skill/unarmed, so the unarmed perks apply (docs/modules/monsters.md#natural-weapons)."
@@ -36,7 +33,10 @@
         "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
         "label": { "type": "string", "minLength": 1 },
         "description": { "type": "string" },
-        "dice": { "$ref": "schema.json#/definitions/diceExpression", "description": "A medium creature's dice." },
+        "dice": {
+          "$ref": "schema.json#/definitions/diceExpression",
+          "description": "A medium creature's dice."
+        },
         "damage_type": { "$ref": "schema.json#/definitions/damageType" }
       },
       "required": ["key", "label", "description", "dice", "damage_type"],

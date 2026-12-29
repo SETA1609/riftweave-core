@@ -5,36 +5,16 @@
         "id": "sheets",
         "mode": "parallel",
         "steps": [
-          {
-            "id": "wolf",
-            "call": "monster_sheet",
-            "input": {
-              "monster": {
-                "key": "wolf"
-              }
-            }
-          },
+          { "id": "wolf", "call": "monster_sheet", "input": { "monster": { "key": "wolf" } } },
           {
             "id": "skeleton",
             "call": "monster_sheet",
-            "input": {
-              "monster": {
-                "key": "skeleton"
-              }
-            }
+            "input": { "monster": { "key": "skeleton" } }
           }
         ]
       }
     ],
-    "return": [
-      "wolf",
-      "skeleton"
-    ]
+    "return": ["wolf", "skeleton"]
   },
-  "waves": [
-    [
-      "wolf",
-      "skeleton"
-    ]
-  ]
+  "waves": [["wolf", "skeleton"]]
 }

@@ -13,8 +13,16 @@
           "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
           "label": { "type": "string" },
           "description": { "type": "string" },
-          "slot": { "type": "string", "enum": ["element", "power", "nature"], "description": "The slot a template fills, as a monster template's (docs/core/templates.md#the-names); a character's are nature templates held at run time." },
-          "family": { "type": "string", "enum": ["undeath", "lycanthropy"], "description": "One held template per family." },
+          "slot": {
+            "type": "string",
+            "enum": ["element", "power", "nature"],
+            "description": "The slot a template fills, as a monster template's (docs/core/templates.md#the-names); a character's are nature templates held at run time."
+          },
+          "family": {
+            "type": "string",
+            "enum": ["undeath", "lycanthropy"],
+            "description": "One held template per family."
+          },
           "prerequisite": {
             "type": "object",
             "properties": {
@@ -23,15 +31,52 @@
             },
             "additionalProperties": false
           },
-          "attributes": { "type": "object", "propertyNames": { "$ref": "schema.json#/definitions/ability" }, "additionalProperties": { "type": "integer" }, "description": "Added to each attribute; a missing one counts 0, and the sum may pass 10." },
-          "skills": { "type": "object", "propertyNames": { "$ref": "schema.json#/definitions/skillRef" }, "additionalProperties": { "type": "integer" }, "description": "Added to each skill where a sheet reads it." },
-          "modifiers": { "type": "array", "items": { "$ref": "schema.json#/definitions/modifier" }, "description": "On the derived keys (hp, mp, sp, ap), resistances, and drawbacks; each with the innate origin (validate.py)." },
-          "perks": { "type": "array", "items": { "$ref": "schema.json#/definitions/heldPerk" }, "description": "Granted while the template is held, not counted against perks_per_level." },
-          "tags": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" }, "minItems": 1, "uniqueItems": true, "description": "Tags beyond the creature type's own, which the type already gives (second normal form)." },
-          "creature_type": { "$ref": "schema.json#/definitions/creatureTypeRef", "description": "What the character also counts as (a bane, turn undead, a condition immunity)." },
+          "attributes": {
+            "type": "object",
+            "propertyNames": { "$ref": "schema.json#/definitions/ability" },
+            "additionalProperties": { "type": "integer" },
+            "description": "Added to each attribute; a missing one counts 0, and the sum may pass 10."
+          },
+          "skills": {
+            "type": "object",
+            "propertyNames": { "$ref": "schema.json#/definitions/skillRef" },
+            "additionalProperties": { "type": "integer" },
+            "description": "Added to each skill where a sheet reads it."
+          },
+          "modifiers": {
+            "type": "array",
+            "items": { "$ref": "schema.json#/definitions/modifier" },
+            "description": "On the derived keys (hp, mp, sp, ap), resistances, and drawbacks; each with the innate origin (validate.py)."
+          },
+          "perks": {
+            "type": "array",
+            "items": { "$ref": "schema.json#/definitions/heldPerk" },
+            "description": "Granted while the template is held, not counted against perks_per_level."
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Tags beyond the creature type's own, which the type already gives (second normal form)."
+          },
+          "creature_type": {
+            "$ref": "schema.json#/definitions/creatureTypeRef",
+            "description": "What the character also counts as (a bane, turn undead, a condition immunity)."
+          },
           "source": { "$ref": "schema.json#/definitions/sourceRef" }
         },
-        "required": ["key", "label", "description", "slot", "family", "attributes", "skills", "modifiers", "perks"],
+        "required": [
+          "key",
+          "label",
+          "description",
+          "slot",
+          "family",
+          "attributes",
+          "skills",
+          "modifiers",
+          "perks"
+        ],
         "additionalProperties": false
       }
     }

@@ -1,11 +1,1 @@
-{
-  "plan": {
-    "steps": [
-      {
-        "id": "a"
-      }
-    ]
-  },
-  "error": "step \"a\": has no call or mode",
-  "shape": true
-}
+{ "plan": { "steps": [{ "id": "a" }] }, "error": "step \"a\": has no call or mode", "shape": true }

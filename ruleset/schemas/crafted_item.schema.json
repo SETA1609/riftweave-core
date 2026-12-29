@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "crafted_items": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/crafted_item" }
-    }
+    "crafted_items": { "type": "array", "items": { "$ref": "#/definitions/crafted_item" } }
   },
   "required": ["crafted_items"],
   "additionalProperties": false,
@@ -16,20 +13,44 @@
     "crafted_item": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case identifier." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case identifier."
+        },
         "label": { "type": "string", "description": "Human-readable display name." },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
-        "base_key": { "$ref": "schema.json#/definitions/itemRef", "description": "Key of the base equipment template (from equipment/weapons.json or armor.json)." },
-        "material_key": { "$ref": "schema.json#/definitions/materialRef", "description": "Key of the material (from materials/core.json)." },
-        "attack_bonus": { "type": "number", "description": "Derived from material.weapon.attack. Added to the base weapon's damage or attack." },
-        "defense_bonus": { "type": "number", "description": "Derived from material.armor.defense. Added to armor DR." },
-        "effect_magnitude_multiplier": { "type": "number", "minimum": 0, "default": 1.0, "description": "Multiplier to enchantment/coating magnitudes. Base 1.0; material.ingredient.effect_magnitude adds to this." },
+        "base_key": {
+          "$ref": "schema.json#/definitions/itemRef",
+          "description": "Key of the base equipment template (from equipment/weapons.json or armor.json)."
+        },
+        "material_key": {
+          "$ref": "schema.json#/definitions/materialRef",
+          "description": "Key of the material (from materials/core.json)."
+        },
+        "attack_bonus": {
+          "type": "number",
+          "description": "Derived from material.weapon.attack. Added to the base weapon's damage or attack."
+        },
+        "defense_bonus": {
+          "type": "number",
+          "description": "Derived from material.armor.defense. Added to armor DR."
+        },
+        "effect_magnitude_multiplier": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1.0,
+          "description": "Multiplier to enchantment/coating magnitudes. Base 1.0; material.ingredient.effect_magnitude adds to this."
+        },
         "engraving_jewel": {
           "type": "object",
           "description": "Optional jewel engraved into the item. Overwrites the item's effective phase with the jewel's phase. In v1, this is the entire engraving mechanic — no additional effects.",
           "properties": {
-            "gem_key": { "$ref": "schema.json#/definitions/gemRef", "description": "Key of the gem in data/gems/core.json. The gem's phase becomes the item's effective phase." }
+            "gem_key": {
+              "$ref": "schema.json#/definitions/gemRef",
+              "description": "Key of the gem in data/gems/core.json. The gem's phase becomes the item's effective phase."
+            }
           },
           "required": ["gem_key"],
           "additionalProperties": false
@@ -50,8 +71,17 @@
                 "description": "Effect reference: namespaced format core:effect/<key>."
               },
               "magnitude": { "type": "number", "description": "Effect strength." },
-              "duration": { "type": "integer", "minimum": 1, "default": 1, "description": "Seconds the effect runs per hit; 1, the default, is instant (schema.json appliedEffect)." },
-              "uses_left": { "type": "integer", "minimum": 1, "description": "Number of hits or applications remaining before the coating is consumed." }
+              "duration": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 1,
+                "description": "Seconds the effect runs per hit; 1, the default, is instant (schema.json appliedEffect)."
+              },
+              "uses_left": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Number of hits or applications remaining before the coating is consumed."
+              }
             },
             "required": ["effect", "uses_left"],
             "additionalProperties": false

@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "summon_bonuses": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/summon_bonus" }
-    }
+    "summon_bonuses": { "type": "array", "items": { "$ref": "#/definitions/summon_bonus" } }
   },
   "required": ["summon_bonuses"],
   "additionalProperties": false,
@@ -19,7 +16,10 @@
         "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
         "label": { "type": "string", "minLength": 1 },
         "description": { "type": "string", "minLength": 1 },
-        "attribute": { "$ref": "schema.json#/definitions/ability", "description": "The caster's attribute whose modifier adds." },
+        "attribute": {
+          "$ref": "schema.json#/definitions/ability",
+          "description": "The caster's attribute whose modifier adds."
+        },
         "attributes": {
           "type": "array",
           "items": { "$ref": "schema.json#/definitions/ability" },
@@ -27,7 +27,12 @@
           "uniqueItems": true,
           "description": "The summoned creature's attributes that gain the modifier."
         },
-        "rank_share": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "minItems": 1, "description": "The share of the modifier each rank of the perk adds, rank 1 first; the add is rounded down (M3-19)." },
+        "rank_share": {
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "minItems": 1,
+          "description": "The share of the modifier each rank of the perk adds, rank 1 first; the add is rounded down (M3-19)."
+        },
         "source": { "$ref": "schema.json#/definitions/sourceRef" }
       },
       "required": ["key", "label", "description", "attribute", "attributes"],

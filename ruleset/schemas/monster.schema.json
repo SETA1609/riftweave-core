@@ -8,10 +8,7 @@
     "monsters": {
       "type": "array",
       "items": {
-        "oneOf": [
-          { "$ref": "#/definitions/monster" },
-          { "$ref": "#/definitions/monsterWithBase" }
-        ]
+        "oneOf": [{ "$ref": "#/definitions/monster" }, { "$ref": "#/definitions/monsterWithBase" }]
       }
     }
   },
@@ -23,22 +20,45 @@
       "description": "A natural or carried weapon attack: the weapon's dice plus the attribute modifier of ability (docs/modules/monsters.md#attacks-resistances-and-role).",
       "properties": {
         "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
-        "label": { "type": "string", "minLength": 1, "description": "The attack's name, only where it differs from its weapon's label, which it defaults to (docs/core/integrity.md#8-a-reference-is-the-key-alone)." },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The attack's name, only where it differs from its weapon's label, which it defaults to (docs/core/integrity.md#8-a-reference-is-the-key-alone)."
+        },
         "weapon": {
           "description": "What the attack rolls: a natural weapon (core:natural_weapon/<key>), sized by the creature, or a carried weapon (core:weapon/<key>).",
-          "oneOf": [ { "$ref": "schema.json#/definitions/naturalWeaponRef" }, { "$ref": "schema.json#/definitions/itemRef" } ]
+          "oneOf": [
+            { "$ref": "schema.json#/definitions/naturalWeaponRef" },
+            { "$ref": "schema.json#/definitions/itemRef" }
+          ]
         },
-        "ability": { "$ref": "schema.json#/definitions/ability", "description": "The attribute whose modifier adds to the damage; default str." },
+        "ability": {
+          "$ref": "schema.json#/definitions/ability",
+          "description": "The attribute whose modifier adds to the damage; default str."
+        },
         "damage": {
           "type": "object",
           "properties": {
-            "type": { "$ref": "schema.json#/definitions/damageType", "description": "The damage type, when it is not the weapon's. An element template does not change a type the attack names." },
-            "bonus": { "type": "integer", "description": "Added to the roll: what damage_per_level gives a creature above its row's level." }
+            "type": {
+              "$ref": "schema.json#/definitions/damageType",
+              "description": "The damage type, when it is not the weapon's. An element template does not change a type the attack names."
+            },
+            "bonus": {
+              "type": "integer",
+              "description": "Added to the roll: what damage_per_level gives a creature above its row's level."
+            }
           },
           "additionalProperties": false
         },
-        "delivery": { "type": "string", "enum": ["single", "area", "instant"], "description": "Which reactions the attack allows (docs/core/combat.md); default single." },
-        "phase": { "$ref": "schema.json#/definitions/phase", "description": "The phase the attack carries into the five-phase cycles, only where it differs from a carried weapon's phase, which it defaults to." }
+        "delivery": {
+          "type": "string",
+          "enum": ["single", "area", "instant"],
+          "description": "Which reactions the attack allows (docs/core/combat.md); default single."
+        },
+        "phase": {
+          "$ref": "schema.json#/definitions/phase",
+          "description": "The phase the attack carries into the five-phase cycles, only where it differs from a carried weapon's phase, which it defaults to."
+        }
       },
       "required": ["key", "weapon"],
       "additionalProperties": false
@@ -47,17 +67,17 @@
       "description": "Shared data shape used by both flat monster entries and overrides. All fields are optional here; requiredness is enforced at the entry level. Overrides may use the $extend merge convention on array fields (effects, tags) to append to the base instead of replacing.",
       "type": "object",
       "properties": {
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "phase": {
           "$ref": "schema.json#/definitions/phase",
           "description": "The monster's element, an optional tag the Wuxing module reads. A monster has at most one. Determines elemental affinity: incoming phased effects resolve against it through the generating/overcoming/weakening/insulting cycles in data/wuxing."
         },
-        "size": {
-          "type": "string",
-          "enum": ["tiny", "small", "medium", "large", "huge"]
-        },
+        "size": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
         "level": { "type": "integer", "minimum": 1, "description": "Encounter/threat level." },
         "attributes": {
           "type": "object",
@@ -65,19 +85,56 @@
           "propertyNames": { "$ref": "schema.json#/definitions/ability" },
           "additionalProperties": { "type": "integer", "minimum": 1 }
         },
-        "skills": { "type": "object", "description": "Only the skills this monster fights or casts with; any other reads as a starting value (docs/core/actor-sheet.md).", "propertyNames": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" }, "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 } },
+        "skills": {
+          "type": "object",
+          "description": "Only the skills this monster fights or casts with; any other reads as a starting value (docs/core/actor-sheet.md).",
+          "propertyNames": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+          "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 }
+        },
         "effects": {
           "type": "array",
           "description": "The effects the monster applies: its innate powers, drawn from the shared effect registry (data/effects). Named effects, as on a spell (M5-56; was abilities). A monster typically wields effects of its own phase, but need not.",
           "items": { "$ref": "schema.json#/definitions/appliedEffect" }
         },
-        "spells": { "type": "array", "items": { "$ref": "schema.json#/definitions/spellRef" }, "uniqueItems": true, "description": "Spells it casts as a player does, from the mana of the mp row (docs/modules/monsters.md#templates)." },
-        "perks": { "type": "array", "items": { "$ref": "schema.json#/definitions/heldPerk" }, "description": "Perks it holds, from the features table, each at a rank (docs/modules/monsters.md#templates, M3-15)." },
-        "maneuvers": { "type": "array", "items": { "$ref": "schema.json#/definitions/maneuverRef" }, "uniqueItems": true, "description": "Combat maneuvers it can use with its attacks, as a player does (docs/modules/monsters.md#maneuvers, M3-24)." },
-        "loot": { "type": "array", "minItems": 1, "description": "The rows this monster rolls when defeated (docs/core/loot.md#drops). Replaces what it inherits.", "items": { "$ref": "loot.schema.json#/definitions/lootRow" } },
-        "role": { "type": "string", "enum": ["standard", "boss", "minion"], "description": "Which hits-to-kill band of balance/core.json the HP is checked against, and the HP multiplier (progression/core.json monster_hp_multiplier); default standard. HP is computed, never stored (DE_S02_03)." },
-        "attacks": { "type": "array", "items": { "$ref": "#/definitions/attack" }, "description": "What the monster hits with, as combat attacks (docs/modules/monsters.md#attacks-resistances-and-role)." },
-        "resist": { "type": "object", "description": "Flat resistance by damage type (a key in combat/damage_types.json), the combat pipeline's defender.resist.", "propertyNames": { "$ref": "schema.json#/definitions/damageType" }, "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "spells": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/spellRef" },
+          "uniqueItems": true,
+          "description": "Spells it casts as a player does, from the mana of the mp row (docs/modules/monsters.md#templates)."
+        },
+        "perks": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/heldPerk" },
+          "description": "Perks it holds, from the features table, each at a rank (docs/modules/monsters.md#templates, M3-15)."
+        },
+        "maneuvers": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/maneuverRef" },
+          "uniqueItems": true,
+          "description": "Combat maneuvers it can use with its attacks, as a player does (docs/modules/monsters.md#maneuvers, M3-24)."
+        },
+        "loot": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The rows this monster rolls when defeated (docs/core/loot.md#drops). Replaces what it inherits.",
+          "items": { "$ref": "loot.schema.json#/definitions/lootRow" }
+        },
+        "role": {
+          "type": "string",
+          "enum": ["standard", "boss", "minion"],
+          "description": "Which hits-to-kill band of balance/core.json the HP is checked against, and the HP multiplier (progression/core.json monster_hp_multiplier); default standard. HP is computed, never stored (DE_S02_03)."
+        },
+        "attacks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/attack" },
+          "description": "What the monster hits with, as combat attacks (docs/modules/monsters.md#attacks-resistances-and-role)."
+        },
+        "resist": {
+          "type": "object",
+          "description": "Flat resistance by damage type (a key in combat/damage_types.json), the combat pipeline's defender.resist.",
+          "propertyNames": { "$ref": "schema.json#/definitions/damageType" },
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
         "tags": { "type": "array", "items": { "type": "string" } },
         "core_drop": { "$ref": "#/definitions/coreDropShape" }
       }
@@ -93,7 +150,10 @@
           "additionalProperties": {
             "type": "object",
             "properties": {
-              "per_level": { "type": "number", "description": "Increase per level beyond the template's base level." }
+              "per_level": {
+                "type": "number",
+                "description": "Increase per level beyond the template's base level."
+              }
             },
             "required": ["per_level"],
             "additionalProperties": false
@@ -113,7 +173,8 @@
       "properties": {
         "base_chance": {
           "type": "number",
-          "minimum": 0, "maximum": 1,
+          "minimum": 0,
+          "maximum": 1,
           "description": "Base drop chance (0.0–1.0)."
         },
         "min_grade": { "$ref": "schema.json#/definitions/qualityGrade" },
@@ -125,11 +186,21 @@
       "description": "A fully self-contained monster entry with all required fields inline.",
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
-        "phase": { "$ref": "schema.json#/definitions/phase", "description": "The monster's element." },
+        "phase": {
+          "$ref": "schema.json#/definitions/phase",
+          "description": "The monster's element."
+        },
         "size": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
         "level": { "type": "integer", "minimum": 1, "description": "Encounter/threat level." },
         "attributes": {
@@ -138,19 +209,56 @@
           "propertyNames": { "$ref": "schema.json#/definitions/ability" },
           "additionalProperties": { "type": "integer", "minimum": 1 }
         },
-        "skills": { "type": "object", "description": "Only the skills this monster fights or casts with; any other reads as a starting value (docs/core/actor-sheet.md).", "propertyNames": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" }, "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 } },
+        "skills": {
+          "type": "object",
+          "description": "Only the skills this monster fights or casts with; any other reads as a starting value (docs/core/actor-sheet.md).",
+          "propertyNames": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+          "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 }
+        },
         "effects": {
           "type": "array",
           "description": "The monster's attacks and innate powers.",
           "items": { "$ref": "schema.json#/definitions/appliedEffect" }
         },
-        "spells": { "type": "array", "items": { "$ref": "schema.json#/definitions/spellRef" }, "uniqueItems": true, "description": "Spells it casts as a player does, from the mana of the mp row (docs/modules/monsters.md#templates)." },
-        "perks": { "type": "array", "items": { "$ref": "schema.json#/definitions/heldPerk" }, "description": "Perks it holds, from the features table, each at a rank (docs/modules/monsters.md#templates, M3-15)." },
-        "maneuvers": { "type": "array", "items": { "$ref": "schema.json#/definitions/maneuverRef" }, "uniqueItems": true, "description": "Combat maneuvers it can use with its attacks, as a player does (docs/modules/monsters.md#maneuvers, M3-24)." },
-        "loot": { "type": "array", "minItems": 1, "description": "The rows this monster rolls when defeated (docs/core/loot.md#drops). Replaces what it inherits.", "items": { "$ref": "loot.schema.json#/definitions/lootRow" } },
-        "role": { "type": "string", "enum": ["standard", "boss", "minion"], "description": "Which hits-to-kill band of balance/core.json the HP is checked against, and the HP multiplier (progression/core.json monster_hp_multiplier); default standard. HP is computed, never stored (DE_S02_03)." },
-        "attacks": { "type": "array", "items": { "$ref": "#/definitions/attack" }, "description": "What the monster hits with, as combat attacks (docs/modules/monsters.md#attacks-resistances-and-role)." },
-        "resist": { "type": "object", "description": "Flat resistance by damage type (a key in combat/damage_types.json), the combat pipeline's defender.resist.", "propertyNames": { "$ref": "schema.json#/definitions/damageType" }, "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "spells": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/spellRef" },
+          "uniqueItems": true,
+          "description": "Spells it casts as a player does, from the mana of the mp row (docs/modules/monsters.md#templates)."
+        },
+        "perks": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/heldPerk" },
+          "description": "Perks it holds, from the features table, each at a rank (docs/modules/monsters.md#templates, M3-15)."
+        },
+        "maneuvers": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/maneuverRef" },
+          "uniqueItems": true,
+          "description": "Combat maneuvers it can use with its attacks, as a player does (docs/modules/monsters.md#maneuvers, M3-24)."
+        },
+        "loot": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The rows this monster rolls when defeated (docs/core/loot.md#drops). Replaces what it inherits.",
+          "items": { "$ref": "loot.schema.json#/definitions/lootRow" }
+        },
+        "role": {
+          "type": "string",
+          "enum": ["standard", "boss", "minion"],
+          "description": "Which hits-to-kill band of balance/core.json the HP is checked against, and the HP multiplier (progression/core.json monster_hp_multiplier); default standard. HP is computed, never stored (DE_S02_03)."
+        },
+        "attacks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/attack" },
+          "description": "What the monster hits with, as combat attacks (docs/modules/monsters.md#attacks-resistances-and-role)."
+        },
+        "resist": {
+          "type": "object",
+          "description": "Flat resistance by damage type (a key in combat/damage_types.json), the combat pipeline's defender.resist.",
+          "propertyNames": { "$ref": "schema.json#/definitions/damageType" },
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
         "tags": { "type": "array", "items": { "type": "string" } },
         "core_drop": { "$ref": "#/definitions/coreDropShape" }
       },
@@ -161,11 +269,18 @@
       "description": "A monster entry that references a base template and provides only overrides. The base is resolved at load time from bases/<base>.json and merged with overrides (override wins). This keeps core.json lean and enables easy variant creation.",
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key."
+        },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "base": {
           "description": "The base: a creature type, or another monster in the same file (docs/core/composition.md).",
-          "oneOf": [ { "$ref": "schema.json#/definitions/creatureTypeRef" }, { "$ref": "schema.json#/definitions/monsterRef" } ]
+          "oneOf": [
+            { "$ref": "schema.json#/definitions/creatureTypeRef" },
+            { "$ref": "schema.json#/definitions/monsterRef" }
+          ]
         },
         "templates": {
           "type": "array",

@@ -5,15 +5,7 @@
   "description": "Factions and reputation. One reputation integer per faction on the actor; standings and ranks are functions of it and emit contract modifiers. See docs/modules/factions.md.",
   "author": "Riftweave Core Team",
   "requires": [],
-  "extends": {
-    "collections": [
-      "factions",
-      "modifier_targets"
-    ]
-  },
-  "data": [
-    "data/factions.json",
-    "data/modifier_targets.json"
-  ],
+  "extends": { "collections": ["factions", "modifier_targets"] },
+  "data": ["data/factions.json", "data/modifier_targets.json"],
   "schemas": []
 }

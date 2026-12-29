@@ -8,7 +8,16 @@
         "actor": {
           "name": "Mara",
           "level": 1,
-          "attributes": { "str": 6, "per": 5, "end": 5, "int": 5, "wil": 5, "agi": 5, "cha": 5, "lck": 5 },
+          "attributes": {
+            "str": 6,
+            "per": 5,
+            "end": 5,
+            "int": 5,
+            "wil": 5,
+            "agi": 5,
+            "cha": 5,
+            "lck": 5
+          },
           "skills": { "blades": 40 }
         },
         "weapon": "core:weapon/longsword",
@@ -26,10 +35,39 @@
           "ap": 3,
           "hp": 59,
           "menu": {
-            "actor": { "attributes": { "str": 6, "per": 5, "end": 5, "int": 5, "wil": 5, "agi": 5, "cha": 5, "lck": 5 } },
-            "loadout": { "main": "one_handed", "off": "empty", "main_skill": "core:skill/blades", "weapon_properties": ["versatile"] }
+            "actor": {
+              "attributes": {
+                "str": 6,
+                "per": 5,
+                "end": 5,
+                "int": 5,
+                "wil": 5,
+                "agi": 5,
+                "cha": 5,
+                "lck": 5
+              }
+            },
+            "loadout": {
+              "main": "one_handed",
+              "off": "empty",
+              "main_skill": "core:skill/blades",
+              "weapon_properties": ["versatile"]
+            }
           },
-          "attacker": { "skill": 40, "attributes": { "str": 6, "per": 5, "end": 5, "int": 5, "wil": 5, "agi": 5, "cha": 5, "lck": 5 }, "weapon_properties": ["versatile"] },
+          "attacker": {
+            "skill": 40,
+            "attributes": {
+              "str": 6,
+              "per": 5,
+              "end": 5,
+              "int": 5,
+              "wil": 5,
+              "agi": 5,
+              "cha": 5,
+              "lck": 5
+            },
+            "weapon_properties": ["versatile"]
+          },
           "damage": { "type": "slashing", "ability": "str" },
           "dice": "1d8",
           "defender": { "evasion_skill": 15, "armor_dr": 0 }
@@ -52,9 +90,18 @@
           "hp": 23,
           "menu": {
             "actor": { "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 } },
-            "loadout": { "main": "light", "off": "empty", "main_skill": "core:skill/blades", "weapon_properties": ["light", "finesse"] }
+            "loadout": {
+              "main": "light",
+              "off": "empty",
+              "main_skill": "core:skill/blades",
+              "weapon_properties": ["light", "finesse"]
+            }
           },
-          "attacker": { "skill": 30, "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 }, "weapon_properties": ["light", "finesse"] },
+          "attacker": {
+            "skill": 30,
+            "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 },
+            "weapon_properties": ["light", "finesse"]
+          },
           "damage": { "type": "slashing", "ability": "agi" },
           "dice": "1d6",
           "defender": { "evasion_skill": 30, "armor_dr": 0 }
@@ -70,9 +117,18 @@
           "hp": 23,
           "menu": {
             "actor": { "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 } },
-            "loadout": { "main": "light", "off": "empty", "main_skill": "core:skill/blades", "weapon_properties": ["light", "finesse"] }
+            "loadout": {
+              "main": "light",
+              "off": "empty",
+              "main_skill": "core:skill/blades",
+              "weapon_properties": ["light", "finesse"]
+            }
           },
-          "attacker": { "skill": 30, "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 }, "weapon_properties": ["light", "finesse"] },
+          "attacker": {
+            "skill": 30,
+            "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 },
+            "weapon_properties": ["light", "finesse"]
+          },
           "damage": { "type": "slashing", "ability": "agi" },
           "dice": "1d6",
           "defender": { "evasion_skill": 30, "armor_dr": 0 }

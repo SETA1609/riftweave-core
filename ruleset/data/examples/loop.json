@@ -10,11 +10,6 @@
       "value": 5,
       "source": "perk:example"
     },
-    "unloaded": [
-      "magic",
-      "alchemy",
-      "wuxing",
-      "armor-layering"
-    ]
+    "unloaded": ["magic", "alchemy", "wuxing", "armor-layering"]
   }
 }

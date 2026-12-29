@@ -7,79 +7,29 @@
     "xp_to_reach": {
       "operation": "multiply",
       "arguments": [
-        {
-          "literal": 450
-        },
-        {
-          "variable": "level"
-        },
-        {
-          "operation": "subtract",
-          "arguments": [
-            {
-              "variable": "level"
-            },
-            {
-              "literal": 1
-            }
-          ]
-        }
+        { "literal": 450 },
+        { "variable": "level" },
+        { "operation": "subtract", "arguments": [{ "variable": "level" }, { "literal": 1 }] }
       ]
     },
     "skill_points": {
       "operation": "add",
       "arguments": [
-        {
-          "literal": 5
-        },
-        {
-          "operation": "multiply",
-          "arguments": [
-            {
-              "attribute": "int"
-            },
-            {
-              "literal": 2
-            }
-          ]
-        },
-        {
-          "variable": "luck_roll"
-        }
+        { "literal": 5 },
+        { "operation": "multiply", "arguments": [{ "attribute": "int" }, { "literal": 2 }] },
+        { "variable": "luck_roll" }
       ]
     },
     "pool_roll_max": {
       "operation": "divide",
-      "arguments": [
-        {
-          "attribute": "lck"
-        },
-        {
-          "literal": 2
-        }
-      ]
+      "arguments": [{ "attribute": "lck" }, { "literal": 2 }]
     },
-    "luck_roll": {
-      "min": 0,
-      "max_attribute": "lck"
-    },
+    "luck_roll": { "min": 0, "max_attribute": "lck" },
     "skill_start": {
       "operation": "add",
       "arguments": [
-        {
-          "literal": 5
-        },
-        {
-          "operation": "multiply",
-          "arguments": [
-            {
-              "variable": "attribute"
-            },
-            {
-              "literal": 2
-            }
-          ]
-        }
+        { "literal": 5 },
+        { "operation": "multiply", "arguments": [{ "variable": "attribute" }, { "literal": 2 }] }
       ]
     },
     "creation": {
@@ -89,10 +39,7 @@
       "attribute_max": 10,
       "creation_perks_max": 2,
       "starting_perks": 0,
-      "sexes": [
-        {"key": "male", "label": "Male"},
-        {"key": "female", "label": "Female"}
-      ],
+      "sexes": [{ "key": "male", "label": "Male" }, { "key": "female", "label": "Female" }],
       "sexless_creature_types": [
         "core:creature_type/construct",
         "core:creature_type/undead",
@@ -103,17 +50,9 @@
     },
     "perks_per_level": 1,
     "tag_skills": 3,
-    "skill_cost": {
-      "normal": 2,
-      "tag": 1
-    },
-    "skill_group_cost": {
-      "members_per_step": 2
-    },
-    "monster_skill_growth": {
-      "per_level": 17,
-      "categories": ["combat", "magic"]
-    },
+    "skill_cost": { "normal": 2, "tag": 1 },
+    "skill_group_cost": { "members_per_step": 2 },
+    "monster_skill_growth": { "per_level": 17, "categories": ["combat", "magic"] },
     "monster_hp_multiplier": { "standard": 0.4, "boss": 0.8, "minion": 0.2 }
   }
 }
