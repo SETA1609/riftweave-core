@@ -25,12 +25,12 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S41_05_combat-stealth-perks` | GD | Combat and stealth perks: about 60 more | GD_S34_21_combat-stealth-perks | PO_S28_21_licensing-audit-tag-v1, GD_S27_11_perk-throughput-veto, DE_S11_09_base-perk-schema |
-| `GD_S41_06_magic-social-perks` | GD | Magic, social, and general perks: about 70 more | GD_S34_22_magic-social-perks | PO_S28_21_licensing-audit-tag-v1, GD_S27_11_perk-throughput-veto, DE_S11_09_base-perk-schema |
+| `GD_S41_05_combat-stealth-perks` | GD | Combat and stealth perks: about 60 more | GD_S34_21_combat-stealth-perks | PO_S28_21_licensing-audit-tag-v1, GD_S27_11_perk-throughput-veto, DE_S14_12_base-perk-schema |
+| `GD_S41_06_magic-social-perks` | GD | Magic, social, and general perks: about 70 more | GD_S34_22_magic-social-perks | PO_S28_21_licensing-audit-tag-v1, GD_S27_11_perk-throughput-veto, DE_S14_12_base-perk-schema |
 | `GD_S41_07_effect-pool-150` | GD | Effect pool to about 150 | GD_S34_23_effect-pool-150 | PO_S28_21_licensing-audit-tag-v1, M3-06 |
 | `GD_S41_08_spells-red-to-blue` | GD | Spells for red, orange, yellow, green, and blue: about 60 more | GD_S34_24_spells-red-to-blue | GD_S41_07_effect-pool-150 |
 | `GD_S41_09_spells-indigo-to-black` | GD | Spells for indigo, violet, white, and black: about 65 more | GD_S34_25_spells-indigo-to-black | GD_S41_07_effect-pool-150 |
-| `GD_S41_10_d100-bonus-multiples-of-5` | GD | Bonuses on a d100 target are multiples of 5 | GD_S34_26_d100-bonus-multiples-of-5 | PO_S28_21_licensing-audit-tag-v1, DE_S11_09_base-perk-schema |
+| `GD_S41_10_d100-bonus-multiples-of-5` | GD | Bonuses on a d100 target are multiples of 5 | GD_S34_26_d100-bonus-multiples-of-5 | PO_S28_21_licensing-audit-tag-v1, DE_S14_12_base-perk-schema |
 
 **GitHub:** story [#270](https://github.com/SETA1609/riftweave-core/issues/270); tasks [`GD_S41_05_combat-stealth-perks` #335](https://github.com/SETA1609/riftweave-core/issues/335), [`GD_S41_06_magic-social-perks` #336](https://github.com/SETA1609/riftweave-core/issues/336), [`GD_S41_07_effect-pool-150` #337](https://github.com/SETA1609/riftweave-core/issues/337), [`GD_S41_08_spells-red-to-blue` #338](https://github.com/SETA1609/riftweave-core/issues/338), [`GD_S41_09_spells-indigo-to-black` #339](https://github.com/SETA1609/riftweave-core/issues/339), [`GD_S41_10_d100-bonus-multiples-of-5` #340](https://github.com/SETA1609/riftweave-core/issues/340).
 

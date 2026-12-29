@@ -6,7 +6,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 ## S43 Generated SRD
 
-**Goal:** A System Reference Document as a PDF, like the D&D 5.1 SRD, built by code from `ruleset/data/` and the rules docs on every release and never kept by hand. Its numbers come from the same core the app runs, its prose from the rules docs without the builder's notes, and a check proves every entry is in it once.
+**Goal:** A System Reference Document as a PDF, like the D&D 5.1 SRD, built by code from `ruleset/data/` and the rules docs on every release and never kept by hand. It comes as the rulebook of the full game and a short starter booklet of the beginner game. Its numbers come from the same core the app runs, its prose from the rules docs without the builder's notes, and a check proves every entry is in it once.
 
 **Type:** core
 
@@ -35,6 +35,8 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S43_09_srd-pdf-in-app` | OPS | Download the SRD PDF from the app | OPS_S36_14_srd-pdf-in-app | OPS_S43_05_srd-release, FE_S43_08_rules-reader-page |
 | `DE_S43_10_data-model-diagram-areas` | DE | The data model diagram, one area at a time | DE_S36_15_data-model-diagram-areas | — |
 | `OPS_S43_11_diagrams-as-svg` | OPS | The Mermaid diagrams as SVG for print and the PDF | OPS_S36_16_diagrams-as-svg | M5-63, M5-64 |
+| `GD_S43_12_starter-booklet-content` | GD | Write the starter booklet's characters and one-night adventure | — | GD_S43_01_srd-book-outline |
+| `DE_S43_13_starter-booklet` | DE | Generate the starter booklet from the data with no modules | — | GD_S43_12_starter-booklet-content, DE_S43_03_srd-generator |
 
 **Done when:** every issue above is done; a release tag's GitHub release carries `Riftweave_SRD_<version>.pdf`, built in CI from that commit; no PDF is tracked in the repo; the coverage check passes; the app reads the same SRD offline as a wiki at `/rules`, and downloads the release's PDF.
 

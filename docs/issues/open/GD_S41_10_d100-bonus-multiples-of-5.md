@@ -1,6 +1,6 @@
 #### GD_S41_10_d100-bonus-multiples-of-5 Bonuses on a d100 target are multiples of 5
 - Priority: low
-- Needs: PO_S28_21_licensing-audit-tag-v1, DE_S11_09_base-perk-schema
+- Needs: PO_S28_21_licensing-audit-tag-v1, DE_S14_12_base-perk-schema
 - Modified: 2026-12-29
 - Was: GD_S34_26_d100-bonus-multiples-of-5, GD_S33_10_d100-bonus-multiples-of-5, GD_S13_06_d100-bonus-multiples-of-5, M6-11
 - Do: On a d100 nobody notices +3 against +5, and multiples of 5 keep the arithmetic at a table trivial. Make it a rule: a modifier on a d100 target (a skill, an attack, a check) is a multiple of 5. Round the rows that break it, and add a validator check against the registered target kinds (M5-32). Damage, DR, AP, and counts are not d100 targets and are exempt.

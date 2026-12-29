@@ -1,6 +1,6 @@
 #### GD_S41_06_magic-social-perks Magic, social, and general perks: about 70 more
 - Priority: medium
-- Needs: PO_S28_21_licensing-audit-tag-v1, GD_S27_11_perk-throughput-veto, DE_S11_09_base-perk-schema
+- Needs: PO_S28_21_licensing-audit-tag-v1, GD_S27_11_perk-throughput-veto, DE_S14_12_base-perk-schema
 - Modified: 2026-12-29
 - Was: GD_S34_22_magic-social-perks, GD_S33_06_magic-social-perks, GD_S13_02_magic-social-perks, M6-03
 - Do: The second half of the perk expansion (M6-02 is the first): about 70 perks in `magic`, `social`, `general`, `survival`, `knowledge`, and `utility` (53 today), so each magic color, each social and knowledge skill, and the summoner and support builds have a perk line from level 2 to 30. Same rules as M6-02: start from M5-47's gaps and M5-19's verdicts, modifiers on registered targets, bonuses in multiples of 5.

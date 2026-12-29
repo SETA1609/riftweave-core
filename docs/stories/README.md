@@ -26,24 +26,24 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S06-localization.md](S06-localization.md) | S06 Localization |
 | [S07-visual-design-system.md](S07-visual-design-system.md) | S07 Visual design system |
 | [S08-rule-parity-audit.md](S08-rule-parity-audit.md) | S08 Check every existing rule has a backend, a page, and an agent path |
-| [S09-buy-carry-equip.md](S09-buy-carry-equip.md) | S09 Buy, carry, and equip items |
-| [S10-files-between-apps.md](S10-files-between-apps.md) | S10 Files and characters between apps |
-| [S11-perk-model-and-builds.md](S11-perk-model-and-builds.md) | S11 Perk model and builds |
-| [S12-play-sessions.md](S12-play-sessions.md) | S12 Fight a round with a saved character |
-| [S13-ranged-combat.md](S13-ranged-combat.md) | S13 Ranged combat |
-| [S14-bound-weapons-summoners.md](S14-bound-weapons-summoners.md) | S14 Bound weapons and summoners |
-| [S15-frontend-parity.md](S15-frontend-parity.md) | S15 Frontend parity |
-| [S16-custom-monsters-and-templates.md](S16-custom-monsters-and-templates.md) | S16 Custom monsters and character templates |
-| [S17-custom-content-printing.md](S17-custom-content-printing.md) | S17 Custom content and printing |
-| [S18-homebrew-and-overrides.md](S18-homebrew-and-overrides.md) | S18 Homebrew and overrides |
-| [S19-campaigns-as-modules.md](S19-campaigns-as-modules.md) | S19 Campaigns and homebrew as modules, and the GM's prep |
-| [S20-modules-off-by-default.md](S20-modules-off-by-default.md) | S20 Only the chosen modules change play |
-| [S21-melee-tactics-module.md](S21-melee-tactics-module.md) | S21 Melee tactics are a module |
-| [S22-tactical-ap-module.md](S22-tactical-ap-module.md) | S22 Tactical action points are a module |
-| [S23-spell-building-module.md](S23-spell-building-module.md) | S23 Spell building is a module |
-| [S24-materials-module.md](S24-materials-module.md) | S24 Materials, quality and gems are a module |
-| [S25-full-skills-module.md](S25-full-skills-module.md) | S25 The full skill list is a module |
-| [S26-wilderness-module.md](S26-wilderness-module.md) | S26 Hazards and detailed loot are a module |
+| [S09-modules-and-presets.md](S09-modules-and-presets.md) | S09 Full game or beginner game, by modules |
+| [S10-melee-tactics-module.md](S10-melee-tactics-module.md) | S10 Melee tactics are a module |
+| [S11-tactical-ap-module.md](S11-tactical-ap-module.md) | S11 Tactical action points are a module |
+| [S12-buy-carry-equip.md](S12-buy-carry-equip.md) | S12 Buy, carry, and equip items |
+| [S13-files-between-apps.md](S13-files-between-apps.md) | S13 Files and characters between apps |
+| [S14-perk-model-and-builds.md](S14-perk-model-and-builds.md) | S14 Perk model and builds |
+| [S15-play-sessions.md](S15-play-sessions.md) | S15 Fight a round with a saved character |
+| [S16-ranged-combat.md](S16-ranged-combat.md) | S16 Ranged combat |
+| [S17-bound-weapons-summoners.md](S17-bound-weapons-summoners.md) | S17 Bound weapons and summoners |
+| [S18-frontend-parity.md](S18-frontend-parity.md) | S18 Frontend parity |
+| [S19-custom-monsters-and-templates.md](S19-custom-monsters-and-templates.md) | S19 Custom monsters and character templates |
+| [S20-custom-content-printing.md](S20-custom-content-printing.md) | S20 Custom content and printing |
+| [S21-homebrew-and-overrides.md](S21-homebrew-and-overrides.md) | S21 Homebrew and overrides |
+| [S22-campaigns-as-modules.md](S22-campaigns-as-modules.md) | S22 Campaigns and homebrew as modules, and the GM's prep |
+| [S23-materials-module.md](S23-materials-module.md) | S23 Materials, quality and gems are a module |
+| [S24-spell-building-module.md](S24-spell-building-module.md) | S24 Spell building is a module |
+| [S25-wilderness-module.md](S25-wilderness-module.md) | S25 Hazards and detailed loot are a module |
+| [S26-full-skills-module.md](S26-full-skills-module.md) | S26 The full skill list is a module |
 | [S27-play-level-1-to-30.md](S27-play-level-1-to-30.md) | S27 A character plays well from level 1 to 30 |
 | [S28-release-gates.md](S28-release-gates.md) | S28 Release 1.0 gates |
 | [S29-basic-crafting.md](S29-basic-crafting.md) | S29 Forge one item from a recipe |
@@ -123,7 +123,7 @@ BE_S07_03_character-list-cli
 | Part | Rule | Example |
 | --- | --- | --- |
 | `ROLE` | One of `PO`, `GD`, `DE`, `BE`, `FE`, `QA`, `OPS` ([ROLES.md](../issues/ROLES.md)) | `BE` |
-| `STORY` | `S` plus two digits: the story file the issue belongs to | `S10` |
+| `STORY` | `S` plus two digits: the story file the issue belongs to | `S13` |
 | `ISSUE` | Two digits, restarting at `01` in each story, whatever the role. Next id = highest number in that story (in [open/, closed/](../issues/README.md), or the story's Closed issues checklist), plus one. Numbers are never reused; a dropped issue moves to `docs/issues/closed` with a one-line `Dropped:` reason and is ticked in its story | `03` |
 | `short-description` | Lowercase kebab-case, at most five words, fixed when the issue is filed | `character-list-cli` |
 
@@ -437,6 +437,41 @@ the branch, the changelog fragment (`changes/<id>.md`), and the decision file
 | `FE_S38_08_map-page` | `FE_S39_09_map-page` | renumbered, 2026-12-28 |
 | `BE_S39_05_accounts-and-sync` | `BE_S40_05_accounts-and-sync` | renumbered, 2026-12-28 |
 | `FE_S39_06_sign-in-sync-and-share` | `FE_S40_06_sign-in-sync-and-share` | renumbered, 2026-12-28 |
+| `FE_S09_09_inventory-and-coins` | `FE_S12_10_inventory-and-coins` | renumbered, 2026-12-29 |
+| `GD_S09_10_buy-carry-equip-rules` | `GD_S12_11_buy-carry-equip-rules` | renumbered, 2026-12-29 |
+| `BE_S09_11_inventory-command` | `BE_S12_12_inventory-command` | renumbered, 2026-12-29 |
+| `QA_S09_13_verify-buy-carry-equip` | `QA_S12_13_verify-buy-carry-equip` | renumbered, 2026-12-29 |
+| `FE_S10_07_character-from-build-page` | `FE_S13_12_character-from-build-page` | renumbered, 2026-12-29 |
+| `FE_S10_08_player-session-page` | `FE_S13_13_player-session-page` | renumbered, 2026-12-29 |
+| `DE_S11_09_base-perk-schema` | `DE_S14_12_base-perk-schema` | renumbered, 2026-12-29 |
+| `DE_S11_10_perks-compose-from-base` | `DE_S14_13_perks-compose-from-base` | renumbered, 2026-12-29 |
+| `GD_S11_11_perk-skill-bonuses` | `GD_S14_14_perk-skill-bonuses` | renumbered, 2026-12-29 |
+| `FE_S12_07_arena-page` | `FE_S15_14_arena-page` | renumbered, 2026-12-29 |
+| `QA_S12_08_arena-prose-playtests` | `QA_S15_15_arena-prose-playtests` | renumbered, 2026-12-29 |
+| `BE_S12_09_arena-party-fighters-from-actors` | `BE_S15_16_arena-party-fighters-from-actors` | renumbered, 2026-12-29 |
+| `GD_S13_07_ammo-scavenging-perks` | `GD_S16_12_ammo-scavenging-perks` | renumbered, 2026-12-29 |
+| `GD_S13_08_bound-ranged-weapons-ammo` | `GD_S16_13_bound-ranged-weapons-ammo` | renumbered, 2026-12-29 |
+| `GD_S13_09_ranged-builds-new-ladders` | `GD_S16_14_ranged-builds-new-ladders` | renumbered, 2026-12-29 |
+| `GD_S13_10_ranger-switch-mixed-ladders` | `GD_S16_15_ranger-switch-mixed-ladders` | renumbered, 2026-12-29 |
+| `QA_S13_11_verify-ranged-combat` | `QA_S16_16_verify-ranged-combat` | renumbered, 2026-12-29 |
+| `BE_S14_07_casting-makes-summon-records` | `BE_S17_19_casting-makes-summon-records` | renumbered, 2026-12-29 |
+| `BE_S14_08_commanding-and-bonds-on-records` | `BE_S17_20_commanding-and-bonds-on-records` | renumbered, 2026-12-29 |
+| `BE_S14_09_arena-summon-fighters` | `BE_S17_21_arena-summon-fighters` | renumbered, 2026-12-29 |
+| `FE_S14_10_arena-summon-board` | `FE_S17_22_arena-summon-board` | renumbered, 2026-12-29 |
+| `QA_S14_11_arena-summoner-playtests` | `QA_S17_23_arena-summoner-playtests` | renumbered, 2026-12-29 |
+| `FE_S15_13_conditions-panel-sets-the-status` | `FE_S18_08_conditions-panel-sets-the-status` | renumbered, 2026-12-29 |
+| `FE_S16_08_custom-monster-page` | `FE_S19_13_custom-monster-page` | renumbered, 2026-12-29 |
+| `FE_S16_09_custom-monster-editor-page` | `FE_S19_14_custom-monster-editor-page` | renumbered, 2026-12-29 |
+| `GD_S16_10_werebeast-templates` | `GD_S19_15_werebeast-templates` | renumbered, 2026-12-29 |
+| `FE_S16_11_bestiary-design` | `FE_S19_16_bestiary-design` | renumbered, 2026-12-29 |
+| `FE_S17_17_spell-cards-page` | `FE_S20_24_spell-cards-page` | renumbered, 2026-12-29 |
+| `FE_S17_18_print-layouts-design` | `FE_S20_25_print-layouts-design` | renumbered, 2026-12-29 |
+| `BE_S18_04_homebrew-author-and-module-files` | `BE_S21_14_homebrew-author-and-module-files` | renumbered, 2026-12-29 |
+| `FE_S18_05_homebrew-editors-and-collection` | `FE_S21_15_homebrew-editors-and-collection` | renumbered, 2026-12-29 |
+| `BE_S18_06_templates-and-overrides-authored` | `BE_S21_16_templates-and-overrides-authored` | renumbered, 2026-12-29 |
+| `FE_S18_07_templates-and-overrides-editors` | `FE_S21_17_templates-and-overrides-editors` | renumbered, 2026-12-29 |
+| `BE_S19_11_campaign-command` | `BE_S22_19_campaign-command` | renumbered, 2026-12-29 |
+| `FE_S19_12_campaign-page` | `FE_S22_20_campaign-page` | renumbered, 2026-12-29 |
 | `GD_S20_18_perk-throughput-veto` | `GD_S27_11_perk-throughput-veto` | renumbered, 2026-12-29 |
 | `GD_S20_19_skill-damage-pacing` | `GD_S27_12_skill-damage-pacing` | renumbered, 2026-12-29 |
 | `GD_S20_20_level-one-damage-and-cost` | `GD_S27_13_level-one-damage-and-cost` | renumbered, 2026-12-29 |

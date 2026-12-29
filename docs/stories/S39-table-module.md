@@ -8,7 +8,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** An optional module makes the rules quicker at a physical table.
 
-**Type:** module, overrides S00, S12 and S00
+**Type:** module, overrides S00, S15 and S00
 
 **Check it:**
 
@@ -19,14 +19,14 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Checked:** not yet
 
-**Delivery:** After QA_S08_35, check each override of S00 defense, S12 leveling or S00 turns through the command, sheet or tracker and both servers with the module on and off. Include the GD_S16_04 initiative variant. [Verification steps](../../ROADMAP.md#feature-delivery).
+**Delivery:** After QA_S08_35, check each override of S00 defense, S15 leveling or S00 turns through the command, sheet or tracker and both servers with the module on and off. Include the GD_S16_04 initiative variant. [Verification steps](../../ROADMAP.md#feature-delivery).
 **Issues:**
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S39_10_optional-defence-roll` | GD | Table module: an optional defence roll | GD_S32_12_optional-defence-roll | PO_S28_21_licensing-audit-tag-v1, QA_S12_08_arena-prose-playtests |
+| `GD_S39_10_optional-defence-roll` | GD | Table module: an optional defence roll | GD_S32_12_optional-defence-roll | PO_S28_21_licensing-audit-tag-v1, QA_S15_15_arena-prose-playtests |
 | `GD_S39_11_result-bands-crit-doubles` | GD | Table module: result bands and crit on doubles | GD_S32_13_result-bands-crit-doubles | GD_S39_10_optional-defence-roll |
-| `GD_S39_12_milestone-levelling-turns` | GD | Table module: milestone levelling and standard turns | GD_S32_14_milestone-levelling-turns | GD_S39_10_optional-defence-roll, FE_S10_08_player-session-page |
+| `GD_S39_12_milestone-levelling-turns` | GD | Table module: milestone levelling and standard turns | GD_S32_14_milestone-levelling-turns | GD_S39_10_optional-defence-roll, FE_S13_13_player-session-page |
 | `GD_S39_13_side-initiative-table-module` | GD | Side initiative for the table: fast foes, players, slow foes | GD_S32_15_side-initiative-table-module | GD_S19_09_initiative-ties, GD_S39_10_optional-defence-roll |
 | `BE_S39_14_go-plays-table-module` | BE | The core commands play the table module (backend) | BE_S32_16_go-plays-table-module | GD_S39_10_optional-defence-roll, GD_S39_11_result-bands-crit-doubles, GD_S39_12_milestone-levelling-turns, GD_S39_13_side-initiative-table-module |
 | `FE_S39_15_show-table-module` | FE | The app shows the table module (frontend) | FE_S32_17_show-table-module | BE_S39_14_go-plays-table-module |

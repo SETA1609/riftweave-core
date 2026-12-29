@@ -6,7 +6,7 @@ Modified: 2026-12-29
 
 **Goal:** Recruit one follower, give an order, end combat and see the same follower in a second encounter.
 
-**Type:** module, overrides S14
+**Type:** module, overrides S17
 
 **Check it:**
 
@@ -17,7 +17,7 @@ Modified: 2026-12-29
 
 **Checked:** not yet
 
-**Overrides:** The S14 roster lifetime policy. Ordinary summons still expire. List replaced keys in the manifest’s [`overrides`](../core/overrides.md). Reject undeclared duplicates. The first rule issue settles the exact keys [A].
+**Overrides:** The S17 roster lifetime policy. Ordinary summons still expire. List replaced keys in the manifest’s [`overrides`](../core/overrides.md). Reject undeclared duplicates. The first rule issue settles the exact keys [A].
 
 | Stage | Issue | Result |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Modified: 2026-12-29
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S35_24_companions-module` | GD | Companions and followers module | GD_S28_17_companions-module | M1-03, PO_S28_21_licensing-audit-tag-v1, QA_S14_11_arena-summoner-playtests |
+| `GD_S35_24_companions-module` | GD | Companions and followers module | GD_S28_17_companions-module | M1-03, PO_S28_21_licensing-audit-tag-v1, QA_S17_23_arena-summoner-playtests |
 | `BE_S35_25_persistent-companion` | BE | Resolve persistent companion through command_summons and arena | BE_S28_18_persistent-companion | GD_S35_24_companions-module |
 | `FE_S35_26_persistent-companion` | FE | Show persistent companion on the party page | FE_S28_19_persistent-companion | BE_S35_25_persistent-companion |
 | `QA_S35_27_persistent-companion` | QA | Verify persistent companion across the page and servers | QA_S28_20_persistent-companion | FE_S35_26_persistent-companion |

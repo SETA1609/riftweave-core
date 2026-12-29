@@ -1,7 +1,7 @@
 #### GD_S33_15_damage-type-triangle Damage-type triangle: the physical types beat and lose to each other
 - Priority: low
 - Was: GD_S26_02_damage-type-triangle, GD_S38_01_damage-type-triangle, GD_S15_09_damage-type-triangle
-- Needs: GD_S17_15_ammunition-holds-damage-type, QA_S12_08_arena-prose-playtests, PO_S28_21_licensing-audit-tag-v1
+- Needs: GD_S17_15_ammunition-holds-damage-type, QA_S15_15_arena-prose-playtests, PO_S28_21_licensing-audit-tag-v1
 - Modified: 2026-12-29
 - Delivery: Core rule. Name the core combat row that applies the multiplier, and check one type matchup through combat and the attack result. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner decision, 2026-12-09: the weapon triangle (Fire Emblem's sword, axe, lance) is built on **damage type**, not on the weapon family or the skill. [Fire Emblem Wiki: the weapon triangle](https://fireemblemwiki.org/wiki/Weapon_Triangle).

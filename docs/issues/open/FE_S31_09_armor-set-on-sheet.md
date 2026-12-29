@@ -1,6 +1,6 @@
 #### FE_S31_09_armor-set-on-sheet Equip a complete set from the inventory
 - Priority: medium
-- Needs: BE_S31_08_equip-armor-set, FE_S09_09_inventory-and-coins
+- Needs: BE_S31_08_equip-armor-set, FE_S12_10_inventory-and-coins
 - Modified: 2026-12-29
 - Was: FE_S24_20_armor-set-on-sheet, FE_S41_03_armor-set-on-sheet
 - Delivery: Hand the page scenario and starting save to `QA_S31_10_verify-armor-set`.

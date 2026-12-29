@@ -1,6 +1,6 @@
 #### QA_S31_10_verify-armor-set Verify one armor set across the sheet and servers
 - Priority: medium
-- Needs: FE_S31_09_armor-set-on-sheet, FE_S12_07_arena-page, FE_S01_24_register-page-tools
+- Needs: FE_S31_09_armor-set-on-sheet, FE_S15_14_arena-page, FE_S01_24_register-page-tools
 - Modified: 2026-12-29
 - Was: QA_S24_21_verify-armor-set, QA_S41_04_verify-armor-set
 - Delivery: Record the final HTTP and MCP comparison in the story’s playtest report.

@@ -21,7 +21,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `PO_S28_21_licensing-audit-tag-v1` | PO | Licensing and attribution audit, tag v1.0.0 | PO_S21_13_licensing-audit-tag-v1 | M2-01, M2-02, M2-03, M2-04, M2-05, M3-02, M3-03, M3-04, M4-03, M4-04, M4-05, M5-01, M5-05, M5-06, M5-07, M5-08, GD_S27_11_perk-throughput-veto, M5-20, QA_S27_14_level-one-agent-human-pass, QA_S20_28_verify-modules-off-by-default, QA_S21_17_verify-melee-tactics-module, QA_S22_22_verify-tactical-ap-module, QA_S23_21_verify-spell-building-module, QA_S24_25_verify-materials-module, QA_S25_28_verify-full-skills-module, QA_S26_09_verify-wilderness-module |
+| `PO_S28_21_licensing-audit-tag-v1` | PO | Licensing and attribution audit, tag v1.0.0 | PO_S21_13_licensing-audit-tag-v1 | M2-01, M2-02, M2-03, M2-04, M2-05, M3-02, M3-03, M3-04, M4-03, M4-04, M4-05, M5-01, M5-05, M5-06, M5-07, M5-08, GD_S27_11_perk-throughput-veto, M5-20, QA_S27_14_level-one-agent-human-pass, QA_S09_18_verify-module-choice, QA_S10_12_verify-melee-tactics-module, QA_S11_15_verify-tactical-ap-module, QA_S24_25_verify-spell-building-module, QA_S23_21_verify-materials-module, QA_S26_09_verify-full-skills-module, QA_S25_28_verify-wilderness-module |
 | `QA_S01_02_alpha-playtest-human-cli` | QA | Alpha playtest through the human CLI | M5-18 | M2-01, M2-06, M3-02, M3-06, M4-03, M5-04, APP-04, APP-05, APP-08 |
 | `QA_S01_05_level-one-opening-fight` | QA | A level 1 recommended character fights a level 1 mob: a caster, a melee build, and a ranged build | — | — |
 | `PO_S01_06_file-level-one-fight-issue` | PO | File the level 1 opening fight issue | — | — |

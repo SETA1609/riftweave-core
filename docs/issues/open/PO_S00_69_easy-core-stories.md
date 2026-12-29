@@ -2,8 +2,8 @@
 - Priority: high
 - Needs: —
 - Modified: 2026-12-29
-- Delivery: The stories S20 to S26, ready to be worked in order.
-- Do: Plan the core as the easy game and each richer rule as a module that can be left out: one story for the loader and default, one per split. Put them before 1.0 and renumber the later stories.
+- Delivery: The stories of the module choice and the splits, ready to be worked in order.
+- Do: Plan a full game by default and a beginner game with no modules: one story for the loader and presets, one per split. Order them for development before 1.0 and renumber the other stories. Add the starter booklet to the SRD book story.
 - Files: ~180 (docs/stories/, docs/issues/open/, ROADMAP.md)
 - See: docs/stories/README.md, docs/core/overrides.md
-- Done when: the seven stories and their issues are filed, the 1.0 tag needs their checks, no `Needs` points to a later story and the tests pass.
+- Done when: the seven stories and their issues and the starter booklet issues are filed, the 1.0 tag needs their checks, no `Needs` points to a later story and the tests pass.

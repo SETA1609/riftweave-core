@@ -8,7 +8,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Goal:** Take one optional breakthrough on the level-up page. Prove eligibility, payment and replay before expanding the rewards.
 
-**Type:** module, overrides S12
+**Type:** module, overrides S15
 
 **Check it:**
 
@@ -19,7 +19,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Checked:** not yet
 
-**Overrides:** After the S12 level-up check and 1.0, replace the progression threshold policy by key in the module manifest. GD_S15_04 settles the key. Test with the module absent, enabled and disabled again.
+**Overrides:** After the S15 level-up check and 1.0, replace the progression threshold policy by key in the module manifest. GD_S15_04 settles the key. Test with the module absent, enabled and disabled again.
 
 **Delivery:** GD_S15_04 defines the threshold → BE_S15_10 resolves it in `progression` → FE_S15_11 presents it → QA_S15_12 compares the saved result over HTTP and MCP.
 
@@ -27,7 +27,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S38_15_breakthrough-advancement-module` | GD | Breakthrough advancement module | GD_S31_03_breakthrough-advancement-module | M1-03, PO_S28_21_licensing-audit-tag-v1, FE_S10_08_player-session-page |
+| `GD_S38_15_breakthrough-advancement-module` | GD | Breakthrough advancement module | GD_S31_03_breakthrough-advancement-module | M1-03, PO_S28_21_licensing-audit-tag-v1, FE_S13_13_player-session-page |
 | `BE_S38_16_breakthrough` | BE | Resolve breakthrough through progression | BE_S31_04_breakthrough | GD_S38_15_breakthrough-advancement-module |
 | `FE_S38_17_breakthrough` | FE | Show breakthrough on the level-up page | FE_S31_05_breakthrough | BE_S38_16_breakthrough |
 | `QA_S38_18_breakthrough` | QA | Verify breakthrough across the page and servers | QA_S31_06_breakthrough | FE_S38_17_breakthrough |

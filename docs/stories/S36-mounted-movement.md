@@ -32,7 +32,7 @@ Modified: 2026-12-29
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S36_17_mounts-vehicles-ships-module` | GD | Mounts, vehicles, and ship combat module | GD_S29_12_mounts-vehicles-ships-module | M1-02, PO_S28_21_licensing-audit-tag-v1, QA_S12_08_arena-prose-playtests |
+| `GD_S36_17_mounts-vehicles-ships-module` | GD | Mounts, vehicles, and ship combat module | GD_S29_12_mounts-vehicles-ships-module | M1-02, PO_S28_21_licensing-audit-tag-v1, QA_S15_15_arena-prose-playtests |
 | `BE_S36_18_mounted-movement` | BE | Resolve mounted movement through actions and arena | BE_S29_13_mounted-movement | GD_S36_17_mounts-vehicles-ships-module |
 | `FE_S36_19_mounted-movement` | FE | Show mounted movement on the arena board | FE_S29_14_mounted-movement | BE_S36_18_mounted-movement |
 | `QA_S36_20_mounted-movement` | QA | Verify mounted movement across the page and servers | QA_S29_15_mounted-movement | FE_S36_19_mounted-movement |

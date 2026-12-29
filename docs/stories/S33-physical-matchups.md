@@ -30,7 +30,7 @@ Modified: 2026-12-29
 
 | Issue | Role | Title | Was | Needs |
 | --- | --- | --- | --- | --- |
-| `GD_S33_15_damage-type-triangle` | GD | Damage-type triangle: the physical types beat and lose to each other | GD_S26_02_damage-type-triangle | GD_S17_15_ammunition-holds-damage-type, QA_S12_08_arena-prose-playtests, PO_S28_21_licensing-audit-tag-v1 |
+| `GD_S33_15_damage-type-triangle` | GD | Damage-type triangle: the physical types beat and lose to each other | GD_S26_02_damage-type-triangle | GD_S17_15_ammunition-holds-damage-type, QA_S15_15_arena-prose-playtests, PO_S28_21_licensing-audit-tag-v1 |
 | `BE_S33_16_physical-matchups` | BE | Resolve physical matchups through combat and attack_sequence | BE_S26_03_physical-matchups | GD_S33_15_damage-type-triangle |
 | `FE_S33_17_physical-matchups` | FE | Show physical matchups on the attack form | FE_S26_04_physical-matchups | BE_S33_16_physical-matchups |
 | `QA_S33_18_physical-matchups` | QA | Verify physical matchups across the page and servers | QA_S26_05_physical-matchups | FE_S33_17_physical-matchups |

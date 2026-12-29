@@ -3,7 +3,7 @@
 - Needs: —
 - Modified: 2026-12-29
 - Was: GD_S36_06_srd-book-outline, GD_S35_05_srd-book-outline, GD_S21_02_srd-book-outline
-- Do: Owner request, 2026-11-21: a System Reference Document as a PDF, like the D&D 5.1 SRD, generated from the ruleset by code and never kept by hand. This issue decides what the book holds and in what order.
+- Do: Owner request, 2026-11-21: a System Reference Document as a PDF, like the D&D 5.1 SRD, generated from the ruleset by code and never kept by hand. This issue decides what the book holds and in what order. The rulebook is the full game: each chapter gives the basic rule first, then each module's part under the module's name.
   - **The outline** (`srd/outline.json`, with a schema): the chapters in order. Each entry is either a **prose** source (a file or a section of one, by its heading anchor) or a **generated** section named by kind and filter, such as `{"generate": "spells"}` or `{"generate": "monsters", "tier": 1}`.
   - **Proposed chapters** [A]: legal and attribution; using this document; character creation; races and backgrounds; attributes, skills, and checks; progression; perks; equipment, armor, and weapons; combat; conditions; magic and spells; rest and hazards; economy and loot; monsters; then the generated lists (spells, perks, monsters, items).
   - **Player prose:** `docs/modules/` and `docs/core/` are written for builders. They carry `[V]/[A]/[U]` tags, issue ids, and links to code. The rule: the generator strips the tags, the ids, and links outside the book. A section that still reads badly as rules text gets a player version in `docs/srd/<chapter>.md`, which the outline names instead [A]. This issue lists which sections need one, and writes them.

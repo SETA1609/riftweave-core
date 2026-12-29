@@ -30,7 +30,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S00_57_plan-survival-matchup-stories` | PO | Give survival and damage matchups their own stories | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_58_plan-breakthrough-story` | PO | Plan the breakthrough path in S38 | — | PO_S00_51_incremental-feature-delivery |
 | `OPS_S00_03_doc-last-changed-stamp` | OPS | Every doc shows when it last changed | M5-53 | — |
-| `OPS_S00_04_refresh-stale-story-docs` | OPS | Refresh the story and issue docs after S00 and S14 landed | — | — |
+| `OPS_S00_04_refresh-stale-story-docs` | OPS | Refresh the story and issue docs after S00 and S17 landed | — | — |
 | `OPS_S00_06_faster-python-checks` | OPS | Faster Python checks: reuse validators, cache loot values, run test files side by side | — | — |
 | `OPS_S00_07_dispatch-and-string-constants` | OPS | Dispatch by switch or table, and named constants for meaningful strings | — | — |
 | `FE_S00_09_frontend-unit-test-gaps` | FE | Unit specs for the frontend code that has none | — | — |
@@ -84,8 +84,8 @@ open story first. Online play comes after 1.0 and stays last.
 - [x] Issues moved to the feature they serve (`PO_S00_61`)
 - [x] Roadmap and focus line in check order (`PO_S00_63`, `PO_S00_64`; replaced by the next item)
 - [x] Stories numbered in order of work: tooling, parity, 1.0, new rules, content, SRD book, redesign and front-end fixes, online (`PO_S00_65`)
-- [x] Threat rating added as `S33`; content, SRD book, redesign, and online moved up one (`PO_S00_68_add-threat-rating-story`)
-- [x] The core is the easy game and richer rules are modules: `S20` to `S26` added before 1.0, and the old `S20` to `S40` are now `S27` to `S47` (`PO_S00_69_easy-core-stories`)
+- [x] Threat rating added as `S40`; content, SRD book, redesign, and online moved up one (`PO_S00_68_add-threat-rating-story`)
+- [x] A full and a beginner game by modules: loader in `S09`, splits in `S10`, `S11` and `S23` to `S26`; `S09` to `S19` are now `S12` to `S22`, `S20` to `S40` are now `S27` to `S47` (`PO_S00_69_easy-core-stories`)
 - [x] Finished stories recorded here and their files removed (`PO_S00_65`)
 
 ### Finished stories
@@ -135,8 +135,8 @@ Their issues are merged. None has had its check run by a person.
 Closed issues keep their ids, so `FE_S25_07` or a `(S25)` in a code comment means the old
 number. Open issues were renamed and name their old id in `Was`.
 
-On 2026-12-29 `S20` to `S40` moved up seven, to `S27` to `S47`; the table below is the
-renumbering before that.
+On 2026-12-29 `S09` to `S19` became `S12` to `S22`, and `S20` to `S40` became `S27` to
+`S47`; the table below is the renumbering before that.
 
 | Story | Was |
 | --- | --- |

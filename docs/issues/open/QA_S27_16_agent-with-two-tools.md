@@ -1,6 +1,6 @@
 #### QA_S27_16_agent-with-two-tools An agent plays with only `search` and `execute`
 - Priority: medium
-- Needs: BE_S32_10_mcp-two-tools, QA_S12_08_arena-prose-playtests, QA_S27_14_level-one-agent-human-pass, FE_S01_24_register-page-tools
+- Needs: BE_S32_10_mcp-two-tools, QA_S15_15_arena-prose-playtests, QA_S27_14_level-one-agent-human-pass, FE_S01_24_register-page-tools
 - Modified: 2026-12-29
 - Was: QA_S20_23_agent-with-two-tools, QA_S32_11_agent-with-two-tools
 - Delivery: Run the same discovered command over HTTP and browser tools. Match the saved session and refusal with stdio MCP. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
