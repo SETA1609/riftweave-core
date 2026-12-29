@@ -263,7 +263,9 @@ restyle:
 `./scripts/format-json.sh` formats the paths in `ruleset/scripts/format_paths.txt`, or the
 paths it is given; `--check` only lists the files it would change and fails if there are any.
 CI runs the check on the listed paths, so a listed file cannot drift. Formatting a formatted
-file changes nothing. The list grows as M5-52 formats each collection.
+file changes nothing. The list holds all of `ruleset/`. A line that starts with `!` leaves a
+path out: the fixtures that hold a program's own output, byte for byte (`author/`, `files/`,
+`settings/` under `ruleset/tests/fixtures/`), whose tests own their layout.
 
 ## Releasing
 
