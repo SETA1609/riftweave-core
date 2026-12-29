@@ -1,6 +1,7 @@
 # FE_S08_08_encounter-tracker-page An offline encounter tracker: initiative and whose turn it is (frontend)
 
 Date: 2026-11-27
+Modified: 2026-12-07
 
 - **Decision:** the tracker lives at `/play/encounter_tracker` under GM tools. In the web app the entry is no longer pending; it stays pending in the terminal app (`issue_apps: ["cli"]`, as Spell creation does), which S23 retires. It holds no rule: the order and the turns are the `encounter` command's [V 2026-11-27, e2e against the Go command].
 - **Combatants:** saved characters (initiative and pools from `derived`, current resources from the stored actor), monsters by key (`catalog get`, then `monster_sheet`), and anyone at the table by the numbers on their sheet, since a table may play characters the app does not hold [A].

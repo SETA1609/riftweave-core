@@ -1,6 +1,7 @@
 # BE_S08_25_player-perk-list The perks a character holds, their ranks, and what each modifies (backend)
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** an operation of `progression` (`held`), not a new command: it reads the same features and the same emission as `take_perk` and `options`. [A]
 - **Decision:** it takes the stored actor's `perks` map, key to rank, so perks, creation perks, and race traits list the same way, each with its `type`. The stored actor holds no race, so a race trait is listed when it is in that map. [A]

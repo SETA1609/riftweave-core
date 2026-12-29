@@ -1,5 +1,7 @@
 # S23 Improve a recipe at a workshop
 
+Modified: 2026-12-28
+
 ## S23 Improve a recipe at a workshop
 
 **Goal:** Make a better item at a station. After the first graded item works, brewing and enchanting each get a separate release check.

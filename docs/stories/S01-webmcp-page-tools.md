@@ -1,5 +1,7 @@
 # S01 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page
 
+Modified: 2026-12-28
+
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
 ## S01 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page

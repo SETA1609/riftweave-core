@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "races": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/race" }
-    }
+    "races": { "type": "array", "items": { "$ref": "#/definitions/race" } }
   },
   "required": ["races"],
   "additionalProperties": false,
@@ -39,8 +36,15 @@
     "race": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "lineage": { "$ref": "#/definitions/lineage" },
@@ -60,17 +64,17 @@
           "minimum": 1,
           "description": "Walking speed: one move action covers floor(speed / speed_divisor) squares, speed_divisor from the move row of actions/core.json (docs/core/actions.md#how-far-a-move-goes, docs/core/contract.md#distance)"
         },
-        "size": {
-          "type": "string",
-          "enum": ["tiny", "small", "medium", "large"]
-        },
+        "size": { "type": "string", "enum": ["tiny", "small", "medium", "large"] },
         "traits": {
           "type": "array",
           "description": "Racial traits granted by this race entry. Each item references a feature of type `racial_trait` in the perk table (data/features) by namespaced ref, and nothing else: the trait's label lives in the feature row (docs/core/integrity.md#8-a-reference-is-the-key-alone). For parent races these are the base traits; for subraces they stack on the parent's; kin list all of their own.",
           "items": {
             "type": "object",
             "properties": {
-              "id": { "$ref": "schema.json#/definitions/featureRef", "description": "Reference to a racial_trait feature. Use namespaced format core:feature/<key> (or a module: ref)." }
+              "id": {
+                "$ref": "schema.json#/definitions/featureRef",
+                "description": "Reference to a racial_trait feature. Use namespaced format core:feature/<key> (or a module: ref)."
+              }
             },
             "required": ["id"],
             "additionalProperties": false
@@ -83,7 +87,12 @@
         {
           "description": "Self-contained races (standalone/parent/kin) must declare speed and size; subraces may inherit them from the parent, templates omit them.",
           "if": {
-            "properties": { "lineage": { "properties": { "role": { "enum": ["standalone", "parent", "kin"] } }, "required": ["role"] } },
+            "properties": {
+              "lineage": {
+                "properties": { "role": { "enum": ["standalone", "parent", "kin"] } },
+                "required": ["role"]
+              }
+            },
             "required": ["lineage"]
           },
           "then": { "required": ["speed", "size"] }

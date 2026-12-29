@@ -1,6 +1,7 @@
 # FE_S27_03_append-only-save-log One record per step in the save log
 
 Date: 2026-12-13
+Modified: 2026-12-16
 
 - **Decision:** database `riftweave` goes to version 2: `saves` holds the header (session without log, `steps`, `changed_at`, index on `changed_at`), `steps` one record per step keyed `[save id, index]`. `put` is one transaction; a log that grew by n writes only the n new steps (plus the last stored one), a same-length or shorter log compares every step. [V 2026-12-13: `saves-log.spec.ts` 20 cases, hidden 5, full suite 485, `e2e/save-log.spec.ts` and `e2e/app.spec.ts` on `chromium` and `chromium-wasm`]
 - **Upgrade 1 to 2** runs in the open's `versionchange` transaction: case 0 creates `saves`, case 1 creates `steps` and the indexes and moves each log. [V]

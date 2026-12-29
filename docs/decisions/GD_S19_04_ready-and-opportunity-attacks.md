@@ -1,6 +1,7 @@
 # GD_S19_04_ready-and-opportunity-attacks Opportunity attacks as reactions in the pipeline
 
 Date: 2026-11-23
+Modified: 2026-11-23
 
 - **Decision:** an opportunity attack is one melee attack of the loadout, made when a foe leaves the actor's reach without disengaging, run by `attack_sequence` as the action `opportunity`. It is a reaction: no AP, no stamina, no guard. The rule is [combat.md#opportunity-attacks](../core/combat.md#opportunity-attacks).
 - **Owner decisions kept** (2026-11-19): opportunity attacks are a base rule that perks extend; counters stay perks (Riposte).

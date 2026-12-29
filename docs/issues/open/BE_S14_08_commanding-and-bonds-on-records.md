@@ -1,8 +1,8 @@
 #### BE_S14_08_commanding-and-bonds-on-records `command_summons` and the bonded rules read the owner's records (backend)
 - Priority: medium
 - Needs: BE_S14_07_casting-makes-summon-records
+- Modified: 2026-12-28
 - Was: BE_S06_09_commanding-and-bonds-on-records
-- Modified: 2026-12-16
 - Delivery: Pass the commanded record to FE_S06_11 and QA_S06_12. Compare the next legal order and the bond after dismissal. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-16 (PO_S06_05): a summon is its own entity, tied to its owner, and not only a ref in the caster's input. `command_summons` takes the commander's live records (order targets are ids), gives each ordered record its AP modifier on that record, and a held command gives every live summon of the owner its attack bonus; `while_summoning` is true while the owner has a live record of kind `summon`; `bonded_element_damage` reads the element templates of those records, so `caster.summon_templates` stops being an input. Python and Go together, vectors moved.
 - Keys: `command_summons` on records; `while_summoning` from records

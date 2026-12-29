@@ -1,8 +1,8 @@
 #### GD_S36_06_srd-book-outline The SRD book's outline, and which prose a player reads
 - Priority: medium
 - Needs: —
+- Modified: 2026-12-28
 - Was: GD_S35_05_srd-book-outline, GD_S21_02_srd-book-outline
-- Modified: 2026-11-21
 - Do: Owner request, 2026-11-21: a System Reference Document as a PDF, like the D&D 5.1 SRD, generated from the ruleset by code and never kept by hand. This issue decides what the book holds and in what order.
   - **The outline** (`srd/outline.json`, with a schema): the chapters in order. Each entry is either a **prose** source (a file or a section of one, by its heading anchor) or a **generated** section named by kind and filter, such as `{"generate": "spells"}` or `{"generate": "monsters", "tier": 1}`.
   - **Proposed chapters** [A]: legal and attribution; using this document; character creation; races and backgrounds; attributes, skills, and checks; progression; perks; equipment, armor, and weapons; combat; conditions; magic and spells; rest and hazards; economy and loot; monsters; then the generated lists (spells, perks, monsters, items).

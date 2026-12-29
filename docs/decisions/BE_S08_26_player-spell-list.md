@@ -1,6 +1,7 @@
 # BE_S08_26 A character's spells with their cost, and the spells it researched (backend)
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** the read is a `spellcraft` operation, `list`. It takes `caster.spells`, `caster.known`, `caster.skills`, and `modifiers`, and returns `spells` and `known`. Each entry in `spells` is `{spell, color, level, ap, mana, cast_threshold}`, in the caster's order. `ap` and `mana` are what `casting` spends for the same caster and modifiers, and they share code with it: the Go `spellcraft.CastAP` and `spellcraft.PaidCost`, and in Python `cast_ap` and `paid_cost`. `cast_threshold` is the spell's cost, as `craft` gives it. [V 2026-12-10, six `spellcraft` vectors whose numbers were taken from `casting` runs, Python and Go]
 - **Decision:** in a session, the `spellcraft` step fills `caster` from the stored actor for `learn`, `research`, and `list`. For research and list that means the skills, the attributes, and the actor's modifiers; for list, also its spells. A research whose `outcome` is `learned` writes its `known` to `known_effects`. A failed research and a list write nothing. The research then replays and exports with the session, because a session exports its stored actor. [V 2026-12-10, `TestAResearchIsWrittenAndTheSpellListPricesACast`]

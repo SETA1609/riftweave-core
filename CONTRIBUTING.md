@@ -1,6 +1,6 @@
 # Contributing to Riftweave
 
-Modified: 2026-11-29
+Modified: 2026-12-29
 
 Thanks for your interest in Riftweave! This repository is a **data-oriented,
 engine-agnostic cRPG ruleset**. The product *is* the data: a set of JSON files
@@ -195,6 +195,12 @@ both, the branch's lines first. Pull requests do not touch the generated `docs/i
 `close-merged-issue.yml` regenerates it after each merge. Any other
 conflict leaves the branch for a person. Because of it, an open branch can move under you: run `git pull --rebase` before committing on it.
 
+### Document dates
+
+Every doc shows when it last changed. Run `./scripts/stamp-modified.sh` before staging changed documents. It compares with `origin/main` by default; on an issue branch use `./scripts/stamp-modified.sh --base origin/<story-branch>`. Check with `python ruleset/scripts/check_modified.py --base origin/<story-branch>`, which CI runs on every pull request that touches Markdown. A changed document's date is no earlier than the merge base's commit date and no later than today. A rename without content changes keeps its date.
+
+Put `Modified: YYYY-MM-DD` in the paragraph after the title, or first in a document without a title. Decision records put it directly under `Date:`. Issues use a bullet after `Needs`. Changelog fragments, the generated issue order and the frozen decision log are exempt.
+
 ### Verification tags
 
 Design docs mix checked facts with intentions. Tag claims that a reader might rely on:
@@ -263,7 +269,9 @@ restyle:
 `./scripts/format-json.sh` formats the paths in `ruleset/scripts/format_paths.txt`, or the
 paths it is given; `--check` only lists the files it would change and fails if there are any.
 CI runs the check on the listed paths, so a listed file cannot drift. Formatting a formatted
-file changes nothing. The list grows as M5-52 formats each collection.
+file changes nothing. The list holds all of `ruleset/`. A line that starts with `!` leaves a
+path out: the fixtures that hold a program's own output, byte for byte (`author/`, `files/`,
+`settings/` under `ruleset/tests/fixtures/`), whose tests own their layout.
 
 ## Releasing
 

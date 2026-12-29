@@ -23,10 +23,7 @@
               "cha": 4,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/beast_phobia"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
             "background": "core:background/former_soldier",
             "race": "core:race/mountain_dwarf",
             "suggested_tag_skills": [
@@ -35,74 +32,23 @@
               "core:skill/heavy_armor"
             ],
             "skill_priorities": [
-              {
-                "skill": "core:skill/shields",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 80
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 90
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/unarmed",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 100
-              }
+              { "skill": "core:skill/shields", "to": 30 },
+              { "skill": "core:skill/blades", "to": 40 },
+              { "skill": "core:skill/shields", "to": 50 },
+              { "skill": "core:skill/blades", "to": 50 },
+              { "skill": "core:skill/heavy_armor", "to": 60 },
+              { "skill": "core:skill/shields", "to": 70 },
+              { "skill": "core:skill/blades", "to": 80 },
+              { "skill": "core:skill/intimidation", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 30 },
+              { "skill": "core:skill/blades", "to": 100 },
+              { "skill": "core:skill/shields", "to": 90 },
+              { "skill": "core:skill/heavy_armor", "to": 70 },
+              { "skill": "core:skill/evasion", "to": 50 },
+              { "skill": "core:skill/intimidation", "to": 60 },
+              { "skill": "core:skill/unarmed", "to": 30 },
+              { "skill": "core:skill/shields", "to": 100 },
+              { "skill": "core:skill/heavy_armor", "to": 100 }
             ],
             "perks_by_level": {
               "2": "core:feature/hardened_hide",
@@ -157,10 +103,7 @@
               "cha": 4,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/beast_phobia"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
             "background": "core:background/former_soldier",
             "race": "core:race/wolfman",
             "suggested_tag_skills": [
@@ -169,62 +112,20 @@
               "core:skill/intimidation"
             ],
             "skill_priorities": [
-              {
-                "skill": "core:skill/blades",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/blunt",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/blunt",
-                "to": 80
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/unarmed",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blunt",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/survival",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/persuasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/insight",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 100
-              }
+              { "skill": "core:skill/blades", "to": 40 },
+              { "skill": "core:skill/blunt", "to": 50 },
+              { "skill": "core:skill/heavy_armor", "to": 60 },
+              { "skill": "core:skill/intimidation", "to": 40 },
+              { "skill": "core:skill/blunt", "to": 80 },
+              { "skill": "core:skill/intimidation", "to": 60 },
+              { "skill": "core:skill/unarmed", "to": 30 },
+              { "skill": "core:skill/blunt", "to": 100 },
+              { "skill": "core:skill/survival", "to": 40 },
+              { "skill": "core:skill/shields", "to": 30 },
+              { "skill": "core:skill/persuasion", "to": 30 },
+              { "skill": "core:skill/insight", "to": 40 },
+              { "skill": "core:skill/heavy_armor", "to": 100 },
+              { "skill": "core:skill/intimidation", "to": 100 }
             ],
             "perks_by_level": {
               "2": "core:feature/hardened_hide",
@@ -279,10 +180,7 @@
               "cha": 4,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/small_frame"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
             "background": "core:background/noble_scion",
             "suggested_tag_skills": [
               "core:skill/blades",
@@ -290,66 +188,21 @@
               "core:skill/light_armor"
             ],
             "skill_priorities": [
-              {
-                "skill": "core:skill/evasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/light_armor",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/piercing",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/stealth",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/stealth",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/unarmed",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/lockpick",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/sleight_of_hand",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/light_armor",
-                "to": 100
-              }
+              { "skill": "core:skill/evasion", "to": 30 },
+              { "skill": "core:skill/blades", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 50 },
+              { "skill": "core:skill/light_armor", "to": 50 },
+              { "skill": "core:skill/blades", "to": 60 },
+              { "skill": "core:skill/evasion", "to": 60 },
+              { "skill": "core:skill/piercing", "to": 50 },
+              { "skill": "core:skill/stealth", "to": 50 },
+              { "skill": "core:skill/stealth", "to": 70 },
+              { "skill": "core:skill/unarmed", "to": 30 },
+              { "skill": "core:skill/lockpick", "to": 40 },
+              { "skill": "core:skill/sleight_of_hand", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 100 },
+              { "skill": "core:skill/blades", "to": 100 },
+              { "skill": "core:skill/light_armor", "to": 100 }
             ],
             "perks_by_level": {
               "2": "core:feature/sidestep",
@@ -415,10 +268,7 @@
               "cha": 7,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/iron_allergy"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/iron_allergy"],
             "background": "core:background/hedge_witch",
             "suggested_tag_skills": [
               "core:skill/orange_magic",
@@ -426,82 +276,25 @@
               "core:skill/evasion"
             ],
             "skill_priorities": [
-              {
-                "skill": "core:skill/orange_magic",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/black_magic",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/orange_magic",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/black_magic",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/orange_magic",
-                "to": 80
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/orange_magic",
-                "to": 90
-              },
-              {
-                "skill": "core:skill/black_magic",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/orange_magic",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 80
-              },
-              {
-                "skill": "core:skill/black_magic",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/medicine",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/insight",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/investigation",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/repair",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/survival",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/animal_handling",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/lore",
-                "to": 40
-              }
+              { "skill": "core:skill/orange_magic", "to": 50 },
+              { "skill": "core:skill/black_magic", "to": 30 },
+              { "skill": "core:skill/evasion", "to": 30 },
+              { "skill": "core:skill/orange_magic", "to": 60 },
+              { "skill": "core:skill/black_magic", "to": 50 },
+              { "skill": "core:skill/orange_magic", "to": 80 },
+              { "skill": "core:skill/evasion", "to": 50 },
+              { "skill": "core:skill/orange_magic", "to": 90 },
+              { "skill": "core:skill/black_magic", "to": 70 },
+              { "skill": "core:skill/orange_magic", "to": 100 },
+              { "skill": "core:skill/evasion", "to": 80 },
+              { "skill": "core:skill/black_magic", "to": 100 },
+              { "skill": "core:skill/medicine", "to": 40 },
+              { "skill": "core:skill/insight", "to": 40 },
+              { "skill": "core:skill/investigation", "to": 40 },
+              { "skill": "core:skill/repair", "to": 40 },
+              { "skill": "core:skill/survival", "to": 40 },
+              { "skill": "core:skill/animal_handling", "to": 40 },
+              { "skill": "core:skill/lore", "to": 40 }
             ],
             "spells": [
               "core:spell/summon_familiar",
@@ -573,84 +366,30 @@
           "cha": 4,
           "lck": 4
         },
-        "creation_perks": [
-          "core:feature/gifted",
-          "core:feature/beast_phobia"
-        ],
+        "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
         "suggested_tag_skills": [
           "core:skill/blades",
           "core:skill/shields",
           "core:skill/heavy_armor"
         ],
         "skill_priorities": [
-          {
-            "skill": "core:skill/shields",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/heavy_armor",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 70
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 80
-          },
-          {
-            "skill": "core:skill/intimidation",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 90
-          },
-          {
-            "skill": "core:skill/heavy_armor",
-            "to": 70
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/intimidation",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/unarmed",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/heavy_armor",
-            "to": 100
-          }
+          { "skill": "core:skill/shields", "to": 30 },
+          { "skill": "core:skill/blades", "to": 40 },
+          { "skill": "core:skill/shields", "to": 50 },
+          { "skill": "core:skill/blades", "to": 50 },
+          { "skill": "core:skill/heavy_armor", "to": 60 },
+          { "skill": "core:skill/shields", "to": 70 },
+          { "skill": "core:skill/blades", "to": 80 },
+          { "skill": "core:skill/intimidation", "to": 40 },
+          { "skill": "core:skill/evasion", "to": 30 },
+          { "skill": "core:skill/blades", "to": 100 },
+          { "skill": "core:skill/shields", "to": 90 },
+          { "skill": "core:skill/heavy_armor", "to": 70 },
+          { "skill": "core:skill/evasion", "to": 50 },
+          { "skill": "core:skill/intimidation", "to": 60 },
+          { "skill": "core:skill/unarmed", "to": 30 },
+          { "skill": "core:skill/shields", "to": 100 },
+          { "skill": "core:skill/heavy_armor", "to": 100 }
         ],
         "perks_by_level": {
           "2": "core:feature/bulwark",
@@ -704,10 +443,7 @@
               "cha": 4,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/beast_phobia"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
             "background": "core:background/former_soldier",
             "race": "core:race/mountain_dwarf",
             "suggested_tag_skills": [
@@ -716,74 +452,23 @@
               "core:skill/heavy_armor"
             ],
             "skill_priorities": [
-              {
-                "skill": "core:skill/shields",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 80
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 90
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/unarmed",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 100
-              }
+              { "skill": "core:skill/shields", "to": 30 },
+              { "skill": "core:skill/blades", "to": 40 },
+              { "skill": "core:skill/shields", "to": 50 },
+              { "skill": "core:skill/blades", "to": 50 },
+              { "skill": "core:skill/heavy_armor", "to": 60 },
+              { "skill": "core:skill/shields", "to": 70 },
+              { "skill": "core:skill/blades", "to": 80 },
+              { "skill": "core:skill/intimidation", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 30 },
+              { "skill": "core:skill/blades", "to": 100 },
+              { "skill": "core:skill/shields", "to": 90 },
+              { "skill": "core:skill/heavy_armor", "to": 70 },
+              { "skill": "core:skill/evasion", "to": 50 },
+              { "skill": "core:skill/intimidation", "to": 60 },
+              { "skill": "core:skill/unarmed", "to": 30 },
+              { "skill": "core:skill/shields", "to": 100 },
+              { "skill": "core:skill/heavy_armor", "to": 100 }
             ],
             "perks_by_level": {
               "2": "core:feature/hardened_hide",
@@ -838,84 +523,30 @@
               "cha": 4,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/beast_phobia"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
             "suggested_tag_skills": [
               "core:skill/blades",
               "core:skill/shields",
               "core:skill/heavy_armor"
             ],
             "skill_priorities": [
-              {
-                "skill": "core:skill/shields",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 80
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 90
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/intimidation",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/unarmed",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/shields",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/heavy_armor",
-                "to": 100
-              }
+              { "skill": "core:skill/shields", "to": 30 },
+              { "skill": "core:skill/blades", "to": 40 },
+              { "skill": "core:skill/shields", "to": 50 },
+              { "skill": "core:skill/blades", "to": 50 },
+              { "skill": "core:skill/heavy_armor", "to": 60 },
+              { "skill": "core:skill/shields", "to": 70 },
+              { "skill": "core:skill/blades", "to": 80 },
+              { "skill": "core:skill/intimidation", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 30 },
+              { "skill": "core:skill/blades", "to": 100 },
+              { "skill": "core:skill/shields", "to": 90 },
+              { "skill": "core:skill/heavy_armor", "to": 70 },
+              { "skill": "core:skill/evasion", "to": 50 },
+              { "skill": "core:skill/intimidation", "to": 60 },
+              { "skill": "core:skill/unarmed", "to": 30 },
+              { "skill": "core:skill/shields", "to": 100 },
+              { "skill": "core:skill/heavy_armor", "to": 100 }
             ],
             "perks_by_level": {
               "2": "core:feature/bulwark",
@@ -982,75 +613,24 @@
           "cha": 4,
           "lck": 4
         },
-        "creation_perks": [
-          "core:feature/gifted",
-          "core:feature/small_frame"
-        ],
-        "suggested_tag_skills": [
-          "core:skill/blades",
-          "core:skill/evasion"
-        ],
+        "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
+        "suggested_tag_skills": ["core:skill/blades", "core:skill/evasion"],
         "skill_priorities": [
-          {
-            "skill": "core:skill/evasion",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/light_armor",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/piercing",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/stealth",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/stealth",
-            "to": 70
-          },
-          {
-            "skill": "core:skill/unarmed",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/lockpick",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/sleight_of_hand",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/light_armor",
-            "to": 100
-          }
+          { "skill": "core:skill/evasion", "to": 30 },
+          { "skill": "core:skill/blades", "to": 40 },
+          { "skill": "core:skill/evasion", "to": 50 },
+          { "skill": "core:skill/light_armor", "to": 50 },
+          { "skill": "core:skill/blades", "to": 60 },
+          { "skill": "core:skill/evasion", "to": 60 },
+          { "skill": "core:skill/piercing", "to": 50 },
+          { "skill": "core:skill/stealth", "to": 50 },
+          { "skill": "core:skill/stealth", "to": 70 },
+          { "skill": "core:skill/unarmed", "to": 30 },
+          { "skill": "core:skill/lockpick", "to": 40 },
+          { "skill": "core:skill/sleight_of_hand", "to": 40 },
+          { "skill": "core:skill/evasion", "to": 100 },
+          { "skill": "core:skill/blades", "to": 100 },
+          { "skill": "core:skill/light_armor", "to": 100 }
         ],
         "perks_by_level": {
           "2": "core:feature/sidestep",
@@ -1104,75 +684,24 @@
               "cha": 4,
               "lck": 4
             },
-            "creation_perks": [
-              "core:feature/gifted",
-              "core:feature/small_frame"
-            ],
-            "suggested_tag_skills": [
-              "core:skill/blades",
-              "core:skill/evasion"
-            ],
+            "creation_perks": ["core:feature/gifted", "core:feature/small_frame"],
+            "suggested_tag_skills": ["core:skill/blades", "core:skill/evasion"],
             "skill_priorities": [
-              {
-                "skill": "core:skill/evasion",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/light_armor",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 60
-              },
-              {
-                "skill": "core:skill/piercing",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/stealth",
-                "to": 50
-              },
-              {
-                "skill": "core:skill/stealth",
-                "to": 70
-              },
-              {
-                "skill": "core:skill/unarmed",
-                "to": 30
-              },
-              {
-                "skill": "core:skill/lockpick",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/sleight_of_hand",
-                "to": 40
-              },
-              {
-                "skill": "core:skill/evasion",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/blades",
-                "to": 100
-              },
-              {
-                "skill": "core:skill/light_armor",
-                "to": 100
-              }
+              { "skill": "core:skill/evasion", "to": 30 },
+              { "skill": "core:skill/blades", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 50 },
+              { "skill": "core:skill/light_armor", "to": 50 },
+              { "skill": "core:skill/blades", "to": 60 },
+              { "skill": "core:skill/evasion", "to": 60 },
+              { "skill": "core:skill/piercing", "to": 50 },
+              { "skill": "core:skill/stealth", "to": 50 },
+              { "skill": "core:skill/stealth", "to": 70 },
+              { "skill": "core:skill/unarmed", "to": 30 },
+              { "skill": "core:skill/lockpick", "to": 40 },
+              { "skill": "core:skill/sleight_of_hand", "to": 40 },
+              { "skill": "core:skill/evasion", "to": 100 },
+              { "skill": "core:skill/blades", "to": 100 },
+              { "skill": "core:skill/light_armor", "to": 100 }
             ],
             "perks_by_level": {
               "2": "core:feature/sidestep",
@@ -1208,14 +737,8 @@
           },
           "from": "custom",
           "problems": [
-            {
-              "level": 1,
-              "message": "14 points spent, more than the 10 to distribute"
-            },
-            {
-              "level": 1,
-              "message": "3 tag skills are needed, 2 chosen"
-            }
+            { "level": 1, "message": "14 points spent, more than the 10 to distribute" },
+            { "level": 1, "message": "3 tag skills are needed, 2 chosen" }
           ]
         }
       ]
@@ -1232,9 +755,7 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/former_soldier",
-      "tag_skills": [
-        "core:skill/athletics"
-      ]
+      "tag_skills": ["core:skill/athletics"]
     },
     "expect": {
       "name": "Brunna",
@@ -1300,32 +821,13 @@
           "unarmored": 17,
           "evasion": 17
         },
-        "tags": [
-          "blades",
-          "shields",
-          "heavy_armor",
-          "athletics"
-        ],
-        "growth": {
-          "hp": 0,
-          "mp": 0,
-          "sp": 0
-        },
-        "resources": {
-          "ap": 4,
-          "hp": 83,
-          "mp": 42,
-          "sp": 52
-        },
+        "tags": ["blades", "shields", "heavy_armor", "athletics"],
+        "growth": { "hp": 0, "mp": 0, "sp": 0 },
+        "resources": { "ap": 4, "hp": 83, "mp": 42, "sp": 52 },
         "conditions": [],
         "modifiers": [],
         "flags": [],
-        "perks": {
-          "human_versatility": 1,
-          "human_ambition": 1,
-          "gifted": 1,
-          "beast_phobia": 1
-        },
+        "perks": { "human_versatility": 1, "human_ambition": 1, "gifted": 1, "beast_phobia": 1 },
         "spells": [],
         "known_effects": [],
         "inventory": [],
@@ -1412,22 +914,9 @@
           "unarmored": 23,
           "evasion": 50
         },
-        "tags": [
-          "blades",
-          "evasion",
-          "light_armor"
-        ],
-        "growth": {
-          "hp": 0,
-          "mp": 0,
-          "sp": 0
-        },
-        "resources": {
-          "ap": 5,
-          "hp": 107,
-          "mp": 50,
-          "sp": 65
-        },
+        "tags": ["blades", "evasion", "light_armor"],
+        "growth": { "hp": 0, "mp": 0, "sp": 0 },
+        "resources": { "ap": 5, "hp": 107, "mp": 50, "sp": 65 },
         "conditions": [],
         "modifiers": [],
         "flags": [],
@@ -1464,25 +953,13 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/arcane_apprentice",
-      "tag_skills": [
-        "core:skill/lore"
-      ]
+      "tag_skills": ["core:skill/lore"]
     },
     "rolls": [
-      {
-        "luck_roll": 3
-      },
-      {
-        "luck_roll": 1,
-        "hp_roll": 2,
-        "mp_roll": 1,
-        "sp_roll": 0
-      },
+      { "luck_roll": 3 },
+      { "luck_roll": 1, "hp_roll": 2, "mp_roll": 1, "sp_roll": 0 },
       {},
-      {
-        "luck_roll": 5,
-        "hp_roll": 1
-      }
+      { "luck_roll": 5, "hp_roll": 1 }
     ],
     "expect": {
       "name": "Brunna",
@@ -1548,23 +1025,9 @@
           "unarmored": 15,
           "evasion": 100
         },
-        "tags": [
-          "red_magic",
-          "indigo_magic",
-          "evasion",
-          "lore"
-        ],
-        "growth": {
-          "hp": 3,
-          "mp": 1,
-          "sp": 0
-        },
-        "resources": {
-          "ap": 3,
-          "hp": 129,
-          "mp": 131,
-          "sp": 65
-        },
+        "tags": ["red_magic", "indigo_magic", "evasion", "lore"],
+        "growth": { "hp": 3, "mp": 1, "sp": 0 },
+        "resources": { "ap": 3, "hp": 129, "mp": 131, "sp": 65 },
         "conditions": [],
         "modifiers": [],
         "flags": [],
@@ -1666,22 +1129,9 @@
           "unarmored": 13,
           "evasion": 13
         },
-        "tags": [
-          "blunt",
-          "heavy_armor",
-          "intimidation"
-        ],
-        "growth": {
-          "hp": 0,
-          "mp": 0,
-          "sp": 0
-        },
-        "resources": {
-          "ap": 3,
-          "hp": 145,
-          "mp": 50,
-          "sp": 70
-        },
+        "tags": ["blunt", "heavy_armor", "intimidation"],
+        "growth": { "hp": 0, "mp": 0, "sp": 0 },
+        "resources": { "ap": 3, "hp": 145, "mp": 50, "sp": 70 },
         "conditions": [],
         "modifiers": [],
         "flags": [],
@@ -1730,84 +1180,30 @@
           "cha": 4,
           "lck": 4
         },
-        "creation_perks": [
-          "core:feature/gifted",
-          "core:feature/beast_phobia"
-        ],
+        "creation_perks": ["core:feature/gifted", "core:feature/beast_phobia"],
         "suggested_tag_skills": [
           "core:skill/blades",
           "core:skill/shields",
           "core:skill/heavy_armor"
         ],
         "skill_priorities": [
-          {
-            "skill": "core:skill/shields",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/heavy_armor",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 70
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 80
-          },
-          {
-            "skill": "core:skill/intimidation",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/blades",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 90
-          },
-          {
-            "skill": "core:skill/heavy_armor",
-            "to": 70
-          },
-          {
-            "skill": "core:skill/evasion",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/intimidation",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/unarmed",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/shields",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/heavy_armor",
-            "to": 100
-          }
+          { "skill": "core:skill/shields", "to": 30 },
+          { "skill": "core:skill/blades", "to": 40 },
+          { "skill": "core:skill/shields", "to": 50 },
+          { "skill": "core:skill/blades", "to": 50 },
+          { "skill": "core:skill/heavy_armor", "to": 60 },
+          { "skill": "core:skill/shields", "to": 70 },
+          { "skill": "core:skill/blades", "to": 80 },
+          { "skill": "core:skill/intimidation", "to": 40 },
+          { "skill": "core:skill/evasion", "to": 30 },
+          { "skill": "core:skill/blades", "to": 100 },
+          { "skill": "core:skill/shields", "to": 90 },
+          { "skill": "core:skill/heavy_armor", "to": 70 },
+          { "skill": "core:skill/evasion", "to": 50 },
+          { "skill": "core:skill/intimidation", "to": 60 },
+          { "skill": "core:skill/unarmed", "to": 30 },
+          { "skill": "core:skill/shields", "to": 100 },
+          { "skill": "core:skill/heavy_armor", "to": 100 }
         ],
         "perks_by_level": {
           "2": "core:feature/bulwark",
@@ -1848,9 +1244,7 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "tag_skills": [
-        "core:skill/athletics"
-      ]
+      "tag_skills": ["core:skill/athletics"]
     },
     "expect": {
       "error": "the build has problems: level 2: perk \"core:feature/bulwark\" is not met: level 12 (has 2), shields 70 (has 30), perk shield_training rank 2 (has 0)"
@@ -1867,9 +1261,7 @@
       "race": "core:race/hill_dwarf",
       "background": "core:background/scout"
     },
-    "expect": {
-      "error": "build \"nope\" is not defined"
-    }
+    "expect": { "error": "build \"nope\" is not defined" }
   },
   {
     "name": "apply: a level over max_level",
@@ -1883,9 +1275,7 @@
       "race": "core:race/hill_dwarf",
       "background": "core:background/scout"
     },
-    "expect": {
-      "error": "level 31 is not from 1 to 30"
-    }
+    "expect": { "error": "level 31 is not from 1 to 30" }
   },
   {
     "name": "apply: a luck roll over LCK is refused",
@@ -1899,14 +1289,8 @@
       "race": "core:race/hill_dwarf",
       "background": "core:background/scout"
     },
-    "rolls": [
-      {
-        "luck_roll": 99
-      }
-    ],
-    "expect": {
-      "error": "luck_roll out of range"
-    }
+    "rolls": [{ "luck_roll": 99 }],
+    "expect": { "error": "luck_roll out of range" }
   },
   {
     "name": "apply: build and custom together are refused",
@@ -1930,96 +1314,33 @@
           "cha": 8,
           "lck": 4
         },
-        "creation_perks": [
-          "core:feature/gifted",
-          "core:feature/undead_phobia"
-        ],
+        "creation_perks": ["core:feature/gifted", "core:feature/undead_phobia"],
         "suggested_tag_skills": [
           "core:skill/green_magic",
           "core:skill/white_magic",
           "core:skill/persuasion"
         ],
         "skill_priorities": [
-          {
-            "skill": "core:skill/green_magic",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/white_magic",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/persuasion",
-            "to": 30
-          },
-          {
-            "skill": "core:skill/white_magic",
-            "to": 50
-          },
-          {
-            "skill": "core:skill/medicine",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/insight",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/green_magic",
-            "to": 80
-          },
-          {
-            "skill": "core:skill/persuasion",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/white_magic",
-            "to": 80
-          },
-          {
-            "skill": "core:skill/green_magic",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/persuasion",
-            "to": 80
-          },
-          {
-            "skill": "core:skill/white_magic",
-            "to": 100
-          },
-          {
-            "skill": "core:skill/medicine",
-            "to": 60
-          },
-          {
-            "skill": "core:skill/medicine",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/insight",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/investigation",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/repair",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/survival",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/animal_handling",
-            "to": 40
-          },
-          {
-            "skill": "core:skill/lore",
-            "to": 40
-          }
+          { "skill": "core:skill/green_magic", "to": 50 },
+          { "skill": "core:skill/white_magic", "to": 30 },
+          { "skill": "core:skill/persuasion", "to": 30 },
+          { "skill": "core:skill/white_magic", "to": 50 },
+          { "skill": "core:skill/medicine", "to": 40 },
+          { "skill": "core:skill/insight", "to": 40 },
+          { "skill": "core:skill/green_magic", "to": 80 },
+          { "skill": "core:skill/persuasion", "to": 60 },
+          { "skill": "core:skill/white_magic", "to": 80 },
+          { "skill": "core:skill/green_magic", "to": 100 },
+          { "skill": "core:skill/persuasion", "to": 80 },
+          { "skill": "core:skill/white_magic", "to": 100 },
+          { "skill": "core:skill/medicine", "to": 60 },
+          { "skill": "core:skill/medicine", "to": 40 },
+          { "skill": "core:skill/insight", "to": 40 },
+          { "skill": "core:skill/investigation", "to": 40 },
+          { "skill": "core:skill/repair", "to": 40 },
+          { "skill": "core:skill/survival", "to": 40 },
+          { "skill": "core:skill/animal_handling", "to": 40 },
+          { "skill": "core:skill/lore", "to": 40 }
         ],
         "spells": [
           "core:spell/mend_wounds",
@@ -2072,9 +1393,7 @@
       "race": "core:race/hill_dwarf",
       "background": "core:background/scout"
     },
-    "expect": {
-      "error": "build apply takes build or one custom build"
-    }
+    "expect": { "error": "build apply takes build or one custom build" }
   },
   {
     "name": "apply: a human with only the build's three tag skills fails creation",
@@ -2088,8 +1407,6 @@
       "race": "core:race/human",
       "background": "core:background/scout"
     },
-    "expect": {
-      "error": "the draft is not complete: 4 tag skills are needed, 3 chosen"
-    }
+    "expect": { "error": "the draft is not complete: 4 tag skills are needed, 3 chosen" }
   }
 ]

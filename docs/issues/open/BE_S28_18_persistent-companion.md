@@ -1,6 +1,7 @@
 #### BE_S28_18_persistent-companion Resolve persistent companion through command_summons and arena
 - Priority: medium
 - Needs: GD_S28_17_companions-module
+- Modified: 2026-12-28
 - Was: BE_S35_02_persistent-companion
 - Do: Store one persistent follower under its owner and restore the same identity when a new fight starts. Reject another player’s orders. Read the active policy from the module registry. Keep the core response unchanged when disabled.
 - Keys: command_summons and arena

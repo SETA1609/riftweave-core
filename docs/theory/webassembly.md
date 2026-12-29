@@ -1,6 +1,6 @@
 # WebAssembly
 
-Modified: 2026-11-15
+Modified: 2026-11-16
 
 Background for [the core in the browser](../backend/frontend.md#the-core-in-the-browser)
 (APP-14): what WebAssembly is, how a Go program runs as one, and how this repo uses it so the

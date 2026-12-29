@@ -10,7 +10,6 @@ export type Phase = (typeof PHASES)[number];
 @Component({ selector: 'rw-phase-badge', imports: [TranslatePipe], templateUrl: './phase-badge.html', styleUrl: './phase-badge.css' })
 export class PhaseBadge {
   constructor() {
-    // The wuxing module's own words: loaded when a badge first shows, which only happens under *rwIfModule.
     inject(I18n).register('wuxing', words);
   }
 

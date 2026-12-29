@@ -1,5 +1,7 @@
 # Kernel contract
 
+Modified: 2026-11-21
+
 Author: SETA1609
 
 This is the only sentence a system is allowed to say to another system. Later modules (magic, alchemy, Wuxing, armor layering, breakthroughs) must speak it. They must not invent a second one.

@@ -1,6 +1,7 @@
 # PO_S26_01_api-guide Write the resource API guide
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision** (owner, 2026-11-24): a written guide to the API before more endpoints are built, as `docs/backend/api-guide.yml`: endpoints by resource, no code. It has 55 endpoints in 12 resources: 6 served today, 3 served but proposed to change (the session endpoints), and 46 new. [V 2026-11-24, parsed with PyYAML]
 - **Resources over commands:** today every rule is `POST /v1/commands/{command}`, and the client holds the session. The guide puts the things a person works with (characters, creation drafts, the profile, saved games, the encounter, the bestiary) at their own paths and keeps the generic endpoint for calculators and agents. [A]

@@ -1,6 +1,7 @@
 # DE_S02_02_second-normal-form Second normal form: a reference is the key alone
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision:** gate 8 in `docs/core/integrity.md`. `validate.py` (`check_reference_copies`) fails an object that holds a `core:` reference and also a field with the same name and value as a field of the row it names. Only the referenced row's `key` is exempt (it is the identity), so `label`, `description`, `phase`, and any other field count. The named row is read after composition: an equipment item with its base merged, a creature type as its base file. Data files, base files, and module data are walked; golden vectors are inputs and are not. [V 2026-11-20, `test_integrity.py`]
 - **What it found today:** the 59 perk prerequisite labels the issue counted were already gone (M5-70 made a skill requirement `{ any_of, min }`, [V 2026-11-20]). The gate found 46 copied fields instead: 18 race trait labels, 19 monster attack labels and 2 attack phases that repeated their weapon row (natural weapons and carried weapons), and 7 phases in the 6 crafted items (an item's `phase` equal to its material's or base's, and each `engraving_jewel.phase` equal to its gem's). All are removed, and so are the two engraved items' own `phase` values, which the gate does not see because they repeat the gem's phase one level up. [V 2026-11-20]

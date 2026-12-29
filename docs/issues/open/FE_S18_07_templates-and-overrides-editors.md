@@ -2,7 +2,7 @@
 - Priority: medium
 - Was: FE_S40_04_templates-and-overrides-editors, FE_S29_10_templates-and-overrides-editors
 - Needs: BE_S18_06_templates-and-overrides-authored, FE_S18_05_homebrew-editors-and-collection, FE_S16_09_custom-monster-editor-page
-- Modified: 2026-12-16
+- Modified: 2026-12-28
 - Delivery: Compare the effective row before and after a declared override and reject an undeclared duplicate. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-10: the browser half of BE_S40_03, beside the homebrew editors of FE_S40_02.
   - **A template editor:** the slot (a character template is a `nature` one, in a family) and what the template adds to attributes, skills, pools, and perks, built from the character creation and monster creator parts (FE_S20_04), running `author check` on every change.

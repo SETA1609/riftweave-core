@@ -1,5 +1,7 @@
 # The roster (`roster.ts`)
 
+Modified: 2026-12-16
+
 `roster.ts` holds the pure functions behind the character roster on the `/characters` page (FE_S25_06). It reads saved characters from the `Characters` service and never changes them.
 
 ## Filter

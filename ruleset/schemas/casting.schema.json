@@ -109,12 +109,20 @@
           "description": "What a conjured weapon starts as (docs/modules/magic.md#bound-weapons): its material, for its stats only (a bound weapon has no phase), and the damage type it deals in place of its weapon's.",
           "properties": {
             "material": { "$ref": "schema.json#/definitions/materialRef" },
-            "damage_type": { "type": "string", "pattern": "^[a-z_]+$", "description": "A combat/damage_types.json key." }
+            "damage_type": {
+              "type": "string",
+              "pattern": "^[a-z_]+$",
+              "description": "A combat/damage_types.json key."
+            }
           },
           "required": ["material", "damage_type"],
           "additionalProperties": false
         },
-        "summon_limit": { "type": "integer", "minimum": 1, "description": "Active summons a caster holds before perks raise it; past it, a new summon dismisses the oldest (docs/core/casting.md#summons)." },
+        "summon_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Active summons a caster holds before perks raise it; past it, a new summon dismisses the oldest (docs/core/casting.md#summons)."
+        },
         "research": {
           "type": "object",
           "description": "The Research downtime action: what one attempt to learn an effect takes, spent whatever the roll (docs/modules/magic.md#spell-knowledge).",
@@ -134,7 +142,15 @@
           "additionalProperties": false
         }
       },
-      "required": ["prevented_by", "armor_penalty", "shield_penalty", "skill_discount", "spell_cost", "bound_weapon", "cast_ap"],
+      "required": [
+        "prevented_by",
+        "armor_penalty",
+        "shield_penalty",
+        "skill_discount",
+        "spell_cost",
+        "bound_weapon",
+        "cast_ap"
+      ],
       "additionalProperties": false
     }
   },

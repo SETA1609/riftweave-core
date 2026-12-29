@@ -2,19 +2,15 @@
   "$schema": "../../schemas/loot.schema.json",
   "budget_cp": {
     "operation": "multiply",
+    "arguments": [{ "literal": 500 }, { "variable": "level" }, { "variable": "level" }]
+  },
+  "rolls_by_level": {
+    "operation": "add",
     "arguments": [
-      {
-        "literal": 500
-      },
-      {
-        "variable": "level"
-      },
-      {
-        "variable": "level"
-      }
+      { "literal": 1 },
+      { "operation": "divide", "arguments": [{ "variable": "level" }, { "literal": 10 }] }
     ]
   },
-  "rolls_by_level": { "operation": "add", "arguments": [{ "literal": 1 }, { "operation": "divide", "arguments": [{ "variable": "level" }, { "literal": 10 }] }] },
   "tables": [
     {
       "key": "bandit_purse",
@@ -22,31 +18,9 @@
       "level": 1,
       "rolls": 1,
       "entries": [
-        {
-          "min": 1,
-          "max": 40,
-          "kind": "coins",
-          "coins": {
-            "quantity": 3,
-            "unit": "silver"
-          }
-        },
-        {
-          "min": 41,
-          "max": 70,
-          "kind": "coins",
-          "coins": {
-            "quantity": 1,
-            "unit": "gold"
-          }
-        },
-        {
-          "min": 71,
-          "max": 90,
-          "kind": "item",
-          "item": "core:weapon/dagger",
-          "quantity": 1
-        },
+        { "min": 1, "max": 40, "kind": "coins", "coins": { "quantity": 3, "unit": "silver" } },
+        { "min": 41, "max": 70, "kind": "coins", "coins": { "quantity": 1, "unit": "gold" } },
+        { "min": 71, "max": 90, "kind": "item", "item": "core:weapon/dagger", "quantity": 1 },
         {
           "min": 91,
           "max": 100,
@@ -62,27 +36,9 @@
       "level": 1,
       "rolls": 1,
       "entries": [
-        {
-          "min": 1,
-          "max": 60,
-          "kind": "nothing"
-        },
-        {
-          "min": 61,
-          "max": 90,
-          "kind": "coins",
-          "coins": {
-            "quantity": 2,
-            "unit": "silver"
-          }
-        },
-        {
-          "min": 91,
-          "max": 100,
-          "kind": "item",
-          "item": "core:armor/cap_hood",
-          "quantity": 1
-        }
+        { "min": 1, "max": 60, "kind": "nothing" },
+        { "min": 61, "max": 90, "kind": "coins", "coins": { "quantity": 2, "unit": "silver" } },
+        { "min": 91, "max": 100, "kind": "item", "item": "core:armor/cap_hood", "quantity": 1 }
       ]
     },
     {
@@ -91,27 +47,9 @@
       "level": 3,
       "rolls": 1,
       "entries": [
-        {
-          "min": 1,
-          "max": 70,
-          "kind": "nothing"
-        },
-        {
-          "min": 71,
-          "max": 95,
-          "kind": "coins",
-          "coins": {
-            "quantity": 5,
-            "unit": "gold"
-          }
-        },
-        {
-          "min": 96,
-          "max": 100,
-          "kind": "item",
-          "item": "core:weapon/shortbow",
-          "quantity": 1
-        }
+        { "min": 1, "max": 70, "kind": "nothing" },
+        { "min": 71, "max": 95, "kind": "coins", "coins": { "quantity": 5, "unit": "gold" } },
+        { "min": 96, "max": 100, "kind": "item", "item": "core:weapon/shortbow", "quantity": 1 }
       ]
     },
     {
@@ -120,15 +58,7 @@
       "level": 5,
       "rolls": 2,
       "entries": [
-        {
-          "min": 1,
-          "max": 50,
-          "kind": "coins",
-          "coins": {
-            "quantity": 20,
-            "unit": "gold"
-          }
-        },
+        { "min": 1, "max": 50, "kind": "coins", "coins": { "quantity": 20, "unit": "gold" } },
         {
           "min": 51,
           "max": 75,
@@ -136,13 +66,7 @@
           "item": "core:consumable/potion_minor_healing",
           "quantity": 1
         },
-        {
-          "min": 76,
-          "max": 90,
-          "kind": "item",
-          "item": "core:armor/chainmail",
-          "quantity": 1
-        },
+        { "min": 76, "max": 90, "kind": "item", "item": "core:armor/chainmail", "quantity": 1 },
         {
           "min": 91,
           "max": 100,
@@ -158,15 +82,7 @@
       "level": 7,
       "rolls": 2,
       "entries": [
-        {
-          "min": 1,
-          "max": 40,
-          "kind": "coins",
-          "coins": {
-            "quantity": 50,
-            "unit": "gold"
-          }
-        },
+        { "min": 1, "max": 40, "kind": "coins", "coins": { "quantity": 50, "unit": "gold" } },
         {
           "min": 41,
           "max": 70,
@@ -174,13 +90,7 @@
           "item": "core:accessory/silver_ring",
           "quantity": 1
         },
-        {
-          "min": 71,
-          "max": 90,
-          "kind": "item",
-          "item": "core:armor/breastplate",
-          "quantity": 1
-        },
+        { "min": 71, "max": 90, "kind": "item", "item": "core:armor/breastplate", "quantity": 1 },
         {
           "min": 91,
           "max": 100,

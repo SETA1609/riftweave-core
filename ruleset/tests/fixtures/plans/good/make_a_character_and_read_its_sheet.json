@@ -4,34 +4,11 @@
       {
         "id": "made",
         "call": "creation",
-        "input": {
-          "operation": "finish",
-          "draft": {
-            "name": "Mara"
-          }
-        }
+        "input": { "operation": "finish", "draft": { "name": "Mara" } }
       },
-      {
-        "id": "sheet",
-        "call": "derived",
-        "input": {
-          "actor": {
-            "$ref": "made.result.actor"
-          }
-        }
-      }
+      { "id": "sheet", "call": "derived", "input": { "actor": { "$ref": "made.result.actor" } } }
     ],
-    "return": [
-      "made",
-      "sheet"
-    ]
+    "return": ["made", "sheet"]
   },
-  "waves": [
-    [
-      "made"
-    ],
-    [
-      "sheet"
-    ]
-  ]
+  "waves": [["made"], ["sheet"]]
 }

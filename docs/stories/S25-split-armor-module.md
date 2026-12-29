@@ -1,5 +1,7 @@
 # S25 Choose armor by slot and layer
 
+Modified: 2026-12-28
+
 ## S25 Choose armor by slot and layer
 
 **Goal:** Mix body pieces and compatible layers when the module is active. The same equipment command and sheet still work for a core character.

@@ -1,6 +1,7 @@
 # OPS_S00_20_story-branch-flow One branch per story, issues without a status line, and flushed closed issues
 
 Date: 2026-12-22
+Modified: 2026-12-23
 
 - **Decision (owner, 2026-12-22):** `development` goes once it is merged into `main`. Each story gets a branch; issue pull requests squash into the story branch, and story branches squash into `main`. An issue has no status: its directory is its status. Once 10 issues are closed they are flushed, and each story file keeps a checkbox list of its closed issues.
 - **Branch names:** a story branch is its story file's name without `.md` (`S01-release-gates`), so the workflows match it with `S[0-9][0-9]-*` and the changelog check exempts it with `story-branch-pattern`. [A] the owner did not name a form; this one needs no new list.

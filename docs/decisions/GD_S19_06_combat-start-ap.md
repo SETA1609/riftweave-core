@@ -1,6 +1,7 @@
 # GD_S19_06_combat-start-ap A fight starts on a partial pool
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** a fight's first turn has `pool - 1` AP, at least 2 and at most the pool, with nothing carried; an ambusher's surprise round has the full pool, also with nothing carried ([actions.md#pool](../core/actions.md#pool)). [A]
   - **Data:** `pool.combat_start` in `actions/core.json`: `less` 1, `minimum` 2.

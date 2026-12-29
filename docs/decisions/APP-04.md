@@ -1,6 +1,7 @@
 # APP-04 Session state and the play chain
 
 Date: 2026-11-11
+Modified: 2026-11-11
 
 - **Decision:** one `session` command holds a session as `docs/core/state.md` defines it. Spec: `docs/backend/sessions.md`. **[V 2026-11-11, `go test ./core`: the 12-step playthrough matches its vectors and replays]**
 - **Decision:** a step's named fields win, and the session fills the rest from the actor. The log keeps the input as given, so a replay fills it the same way. **[A]**

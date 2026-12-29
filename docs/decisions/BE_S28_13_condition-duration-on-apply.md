@@ -1,6 +1,7 @@
 # BE_S28_13_condition-duration-on-apply A condition holds its duration from the moment it is applied
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** the `conditions` apply event takes `duration` and `count`; `conditions` and `rest` carry and answer a `held` object (`{ key: { duration, count } }`); `rest` clears by `held` and reads its `conditions` list only as an override. The Python reference and the Go core agree. [V 2026-12-09, `run_tests.py` 42 files, `go test ./...`, complexity and literal gates, `validate.py`]
   - **A separate `held` object, not a change to `conditions`:** `conditions` stays `{ key: stacks }`, so every existing caller and vector is unchanged; a new field is additive. [A]

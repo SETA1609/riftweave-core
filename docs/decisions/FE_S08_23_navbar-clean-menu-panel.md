@@ -1,6 +1,7 @@
 # FE_S08_23_navbar-clean-menu-panel A clean navbar: every entry in one menu panel
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **Views** are character creation, spell creation, and the bestiary, flagged `nav` in `menu.json` [A].
 - **A flagged entry without an icon** in `VIEW_ICONS` shows with a dot and no second line, so a new flag needs no code; an icon and a line are a small code and locale change [A].

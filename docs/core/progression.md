@@ -1,6 +1,6 @@
 # Progression
 
-Modified: 2026-12-10
+Modified: 2026-12-23
 
 The numbers that turn experience into levels, skill points, and perks. They live in `ruleset/data/progression/core.json`; this file reads the tree. [`docs/modules/progression.md`](../modules/progression.md) keeps the commentary (why XP is event-driven, what breakthroughs add) and cites the data for every number. [A]
 

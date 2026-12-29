@@ -1,6 +1,7 @@
 # FE_S22_01_design-guide-and-issues A design guide from the mockups, and its issues
 
 Date: 2026-11-23
+Modified: 2026-11-23
 
 - **Decision:** a new story, S22 Visual design system (owner request, 2026-11-23). The owner's Google Stitch mockups (six screens, Tailwind HTML and screenshots) are kept in `docs/design/mockups/`, and `docs/design/README.md` turns them into a design guide: tokens, type, shapes, components, layouts, and print.
   - **A guide, not a spec** (owner, 2026-11-23): the mockups' invented rules and names (a crit on doubles, a "DC 14" test, fate tokens, "v2.4", school titles) are not copied. A screen shows what the core returns; a panel with no rule behind it is left out.

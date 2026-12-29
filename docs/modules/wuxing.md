@@ -1,5 +1,7 @@
 # Wuxing
 
+Modified: 2026-11-14
+
 Author: SETA1609
 
 Optional tag reader, and a module: `ruleset/modules/wuxing/` holds the matrix. Core rows keep `phase` as an optional tag, and no core rule reads it. With the module off, nothing changes. [V 2026-11-11, core vectors pass in Python and Go with and without it]

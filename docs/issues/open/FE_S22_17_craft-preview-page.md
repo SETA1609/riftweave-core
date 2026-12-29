@@ -1,8 +1,8 @@
 #### FE_S22_17_craft-preview-page Preview and craft a basic recipe (frontend)
 - Priority: low
 - Needs: BE_S22_16_craft-preview-command, FE_S08_04_item-lookup-page
+- Modified: 2026-12-28
 - Was: FE_S33_03_craft-preview-page, FE_S08_29_craft-preview-page, split from FE_S08_04_item-lookup-page (APP-32)
-- Modified: 2026-12-24
 - Do: Choose a recipe in the item view. Show inputs, output and odds from `craft_preview`, then submit one `craft` session step and display the roll and returned inventory. Keep the first view independent of module fields.
 - Delivery: Pass the recipe fixture from BE_S33_02 to QA_S33_04.
 - Keys: the frontend view and its route; no new contract keys

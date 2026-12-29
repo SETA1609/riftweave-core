@@ -14,30 +14,13 @@
         "ap": 4,
         "hp": 14,
         "menu": {
-          "actor": {
-            "attributes": {
-              "agi": 5
-            }
-          },
-          "loadout": {
-            "main": "light",
-            "off": "empty"
-          }
+          "actor": { "attributes": { "agi": 5 } },
+          "loadout": { "main": "light", "off": "empty" }
         },
-        "attacker": {
-          "skill": 60,
-          "attributes": {
-            "lck": 0
-          }
-        },
-        "damage": {
-          "type": "slashing"
-        },
+        "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+        "damage": { "type": "slashing" },
         "dice": "1d6",
-        "defender": {
-          "evasion_skill": 20,
-          "armor_dr": 1
-        }
+        "defender": { "evasion_skill": 20, "armor_dr": 1 }
       },
       {
         "id": "bandit",
@@ -49,30 +32,13 @@
         "ap": 4,
         "hp": 14,
         "menu": {
-          "actor": {
-            "attributes": {
-              "agi": 5
-            }
-          },
-          "loadout": {
-            "main": "light",
-            "off": "empty"
-          }
+          "actor": { "attributes": { "agi": 5 } },
+          "loadout": { "main": "light", "off": "empty" }
         },
-        "attacker": {
-          "skill": 60,
-          "attributes": {
-            "lck": 0
-          }
-        },
-        "damage": {
-          "type": "slashing"
-        },
+        "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+        "damage": { "type": "slashing" },
         "dice": "1d6",
-        "defender": {
-          "evasion_skill": 20,
-          "armor_dr": 1
-        }
+        "defender": { "evasion_skill": 20, "armor_dr": 1 }
       }
     ],
     "expect": {
@@ -81,15 +47,9 @@
         "draws": 36,
         "encounter": {
           "round": 5,
-          "order": [
-            "fencer",
-            "bandit"
-          ],
+          "order": ["fencer", "bandit"],
           "turn": 0,
-          "acted": [
-            "fencer",
-            "bandit"
-          ],
+          "acted": ["fencer", "bandit"],
           "surprise": []
         },
         "ledger": [
@@ -97,16 +57,7 @@
             "round": 1,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -114,16 +65,7 @@
             "round": 1,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -131,16 +73,7 @@
             "round": 2,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -148,16 +81,7 @@
             "round": 2,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -165,16 +89,7 @@
             "round": 3,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -182,16 +97,7 @@
             "round": 3,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -199,16 +105,7 @@
             "round": 4,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -216,16 +113,7 @@
             "round": 4,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           }
@@ -239,30 +127,13 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           },
           {
             "id": "bandit",
@@ -272,46 +143,20 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           }
         ],
         "turn": {
           "id": "fencer",
           "ap_start": 4,
           "ap": 0,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ]
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }]
         },
         "winner": "party"
       }
@@ -332,30 +177,13 @@
         "ap": 4,
         "hp": 14,
         "menu": {
-          "actor": {
-            "attributes": {
-              "agi": 5
-            }
-          },
-          "loadout": {
-            "main": "light",
-            "off": "empty"
-          }
+          "actor": { "attributes": { "agi": 5 } },
+          "loadout": { "main": "light", "off": "empty" }
         },
-        "attacker": {
-          "skill": 60,
-          "attributes": {
-            "lck": 0
-          }
-        },
-        "damage": {
-          "type": "slashing"
-        },
+        "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+        "damage": { "type": "slashing" },
         "dice": "1d6",
-        "defender": {
-          "evasion_skill": 20,
-          "armor_dr": 1
-        }
+        "defender": { "evasion_skill": 20, "armor_dr": 1 }
       },
       {
         "id": "bandit",
@@ -367,30 +195,13 @@
         "ap": 4,
         "hp": 14,
         "menu": {
-          "actor": {
-            "attributes": {
-              "agi": 5
-            }
-          },
-          "loadout": {
-            "main": "light",
-            "off": "empty"
-          }
+          "actor": { "attributes": { "agi": 5 } },
+          "loadout": { "main": "light", "off": "empty" }
         },
-        "attacker": {
-          "skill": 60,
-          "attributes": {
-            "lck": 0
-          }
-        },
-        "damage": {
-          "type": "slashing"
-        },
+        "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+        "damage": { "type": "slashing" },
         "dice": "1d6",
-        "defender": {
-          "evasion_skill": 20,
-          "armor_dr": 1
-        }
+        "defender": { "evasion_skill": 20, "armor_dr": 1 }
       }
     ],
     "expect": {
@@ -399,15 +210,9 @@
         "draws": 12,
         "encounter": {
           "round": 2,
-          "order": [
-            "fencer",
-            "bandit"
-          ],
+          "order": ["fencer", "bandit"],
           "turn": 0,
-          "acted": [
-            "fencer",
-            "bandit"
-          ],
+          "acted": ["fencer", "bandit"],
           "surprise": []
         },
         "ledger": [
@@ -415,16 +220,7 @@
             "round": 1,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -432,16 +228,7 @@
             "round": 1,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           }
@@ -455,30 +242,13 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           },
           {
             "id": "bandit",
@@ -488,46 +258,20 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           }
         ],
         "turn": {
           "id": "fencer",
           "ap_start": 4,
           "ap": 0,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ]
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }]
         },
         "winner": "party"
       }
@@ -548,30 +292,13 @@
         "ap": 4,
         "hp": 14,
         "menu": {
-          "actor": {
-            "attributes": {
-              "agi": 5
-            }
-          },
-          "loadout": {
-            "main": "light",
-            "off": "empty"
-          }
+          "actor": { "attributes": { "agi": 5 } },
+          "loadout": { "main": "light", "off": "empty" }
         },
-        "attacker": {
-          "skill": 60,
-          "attributes": {
-            "lck": 0
-          }
-        },
-        "damage": {
-          "type": "slashing"
-        },
+        "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+        "damage": { "type": "slashing" },
         "dice": "1d6",
-        "defender": {
-          "evasion_skill": 20,
-          "armor_dr": 1
-        }
+        "defender": { "evasion_skill": 20, "armor_dr": 1 }
       },
       {
         "id": "bandit",
@@ -583,30 +310,13 @@
         "ap": 4,
         "hp": 14,
         "menu": {
-          "actor": {
-            "attributes": {
-              "agi": 5
-            }
-          },
-          "loadout": {
-            "main": "light",
-            "off": "empty"
-          }
+          "actor": { "attributes": { "agi": 5 } },
+          "loadout": { "main": "light", "off": "empty" }
         },
-        "attacker": {
-          "skill": 60,
-          "attributes": {
-            "lck": 0
-          }
-        },
-        "damage": {
-          "type": "slashing"
-        },
+        "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+        "damage": { "type": "slashing" },
         "dice": "1d6",
-        "defender": {
-          "evasion_skill": 20,
-          "armor_dr": 1
-        }
+        "defender": { "evasion_skill": 20, "armor_dr": 1 }
       }
     ],
     "expect": {
@@ -615,10 +325,7 @@
         "draws": 0,
         "encounter": {
           "round": 1,
-          "order": [
-            "fencer",
-            "bandit"
-          ],
+          "order": ["fencer", "bandit"],
           "turn": 0,
           "acted": [],
           "surprise": []
@@ -633,30 +340,13 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           },
           {
             "id": "bandit",
@@ -666,43 +356,18 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           }
         ],
-        "turn": {
-          "id": "fencer",
-          "ap_start": 4,
-          "ap": 4,
-          "actions": []
-        }
+        "turn": { "id": "fencer", "ap_start": 4, "ap": 4, "actions": [] }
       },
-      "current": {
-        "id": "fencer",
-        "ap": 4
-      }
+      "current": { "id": "fencer", "ap": 4 }
     }
   },
   {
@@ -713,10 +378,7 @@
       "draws": 0,
       "encounter": {
         "round": 1,
-        "order": [
-          "fencer",
-          "bandit"
-        ],
+        "order": ["fencer", "bandit"],
         "turn": 0,
         "acted": [],
         "surprise": []
@@ -731,30 +393,13 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         },
         {
           "id": "bandit",
@@ -764,38 +409,16 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         }
       ],
-      "turn": {
-        "id": "fencer",
-        "ap_start": 4,
-        "ap": 4,
-        "actions": []
-      }
+      "turn": { "id": "fencer", "ap_start": 4, "ap": 4, "actions": [] }
     },
     "entry": "attack",
     "expect": {
@@ -804,10 +427,7 @@
         "draws": 2,
         "encounter": {
           "round": 1,
-          "order": [
-            "fencer",
-            "bandit"
-          ],
+          "order": ["fencer", "bandit"],
           "turn": 0,
           "acted": [],
           "surprise": []
@@ -822,30 +442,13 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           },
           {
             "id": "bandit",
@@ -855,42 +458,20 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           }
         ],
         "turn": {
           "id": "fencer",
           "ap_start": 4,
           "ap": 2,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ]
+          "actions": [{ "entry": "attack", "ap": 2 }]
         }
       },
       "action": {
@@ -914,10 +495,7 @@
           }
         ]
       },
-      "current": {
-        "id": "fencer",
-        "ap": 2
-      }
+      "current": { "id": "fencer", "ap": 2 }
     }
   },
   {
@@ -928,10 +506,7 @@
       "draws": 0,
       "encounter": {
         "round": 1,
-        "order": [
-          "fencer",
-          "bandit"
-        ],
+        "order": ["fencer", "bandit"],
         "turn": 0,
         "acted": [],
         "surprise": []
@@ -946,30 +521,13 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         },
         {
           "id": "bandit",
@@ -979,43 +537,19 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         }
       ],
-      "turn": {
-        "id": "fencer",
-        "ap_start": 4,
-        "ap": 4,
-        "actions": []
-      }
+      "turn": { "id": "fencer", "ap_start": 4, "ap": 4, "actions": [] }
     },
     "entry": "jab",
-    "expect": {
-      "error": "\"jab\" is not available to fencer: loadout"
-    }
+    "expect": { "error": "\"jab\" is not available to fencer: loadout" }
   },
   {
     "name": "turn_end, with 2 AP and an attack left, needs pass",
@@ -1025,10 +559,7 @@
       "draws": 2,
       "encounter": {
         "round": 1,
-        "order": [
-          "fencer",
-          "bandit"
-        ],
+        "order": ["fencer", "bandit"],
         "turn": 0,
         "acted": [],
         "surprise": []
@@ -1043,30 +574,13 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         },
         {
           "id": "bandit",
@@ -1076,42 +590,20 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         }
       ],
       "turn": {
         "id": "fencer",
         "ap_start": 4,
         "ap": 2,
-        "actions": [
-          {
-            "entry": "attack",
-            "ap": 2
-          }
-        ]
+        "actions": [{ "entry": "attack", "ap": 2 }]
       }
     },
     "expect": {
@@ -1126,10 +618,7 @@
       "draws": 2,
       "encounter": {
         "round": 1,
-        "order": [
-          "fencer",
-          "bandit"
-        ],
+        "order": ["fencer", "bandit"],
         "turn": 0,
         "acted": [],
         "surprise": []
@@ -1144,30 +633,13 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         },
         {
           "id": "bandit",
@@ -1177,42 +649,20 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         }
       ],
       "turn": {
         "id": "fencer",
         "ap_start": 4,
         "ap": 2,
-        "actions": [
-          {
-            "entry": "attack",
-            "ap": 2
-          }
-        ]
+        "actions": [{ "entry": "attack", "ap": 2 }]
       }
     },
     "pass": true,
@@ -1222,15 +672,9 @@
         "draws": 6,
         "encounter": {
           "round": 2,
-          "order": [
-            "fencer",
-            "bandit"
-          ],
+          "order": ["fencer", "bandit"],
           "turn": 0,
-          "acted": [
-            "fencer",
-            "bandit"
-          ],
+          "acted": ["fencer", "bandit"],
           "surprise": []
         },
         "ledger": [
@@ -1238,12 +682,7 @@
             "round": 1,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }],
             "ap_end": 2,
             "verdict": "passed"
           },
@@ -1251,16 +690,7 @@
             "round": 1,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           }
@@ -1274,30 +704,13 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           },
           {
             "id": "bandit",
@@ -1307,43 +720,18 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           }
         ],
-        "turn": {
-          "id": "fencer",
-          "ap_start": 4,
-          "ap": 4,
-          "actions": []
-        }
+        "turn": { "id": "fencer", "ap_start": 4, "ap": 4, "actions": [] }
       },
-      "current": {
-        "id": "fencer",
-        "ap": 4
-      }
+      "current": { "id": "fencer", "ap": 4 }
     }
   },
   {
@@ -1354,10 +742,7 @@
       "draws": 4,
       "encounter": {
         "round": 1,
-        "order": [
-          "fencer",
-          "bandit"
-        ],
+        "order": ["fencer", "bandit"],
         "turn": 0,
         "acted": [],
         "surprise": []
@@ -1372,30 +757,13 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         },
         {
           "id": "bandit",
@@ -1405,46 +773,20 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         }
       ],
       "turn": {
         "id": "fencer",
         "ap_start": 4,
         "ap": 0,
-        "actions": [
-          {
-            "entry": "attack",
-            "ap": 2
-          },
-          {
-            "entry": "attack",
-            "ap": 2
-          }
-        ]
+        "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }]
       }
     },
     "expect": {
@@ -1453,15 +795,9 @@
         "draws": 8,
         "encounter": {
           "round": 2,
-          "order": [
-            "fencer",
-            "bandit"
-          ],
+          "order": ["fencer", "bandit"],
           "turn": 0,
-          "acted": [
-            "fencer",
-            "bandit"
-          ],
+          "acted": ["fencer", "bandit"],
           "surprise": []
         },
         "ledger": [
@@ -1469,16 +805,7 @@
             "round": 1,
             "id": "fencer",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           },
@@ -1486,16 +813,7 @@
             "round": 1,
             "id": "bandit",
             "ap_start": 4,
-            "actions": [
-              {
-                "entry": "attack",
-                "ap": 2
-              },
-              {
-                "entry": "attack",
-                "ap": 2
-              }
-            ],
+            "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
             "ap_end": 0,
             "verdict": "spent"
           }
@@ -1509,30 +827,13 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           },
           {
             "id": "bandit",
@@ -1542,43 +843,18 @@
             "hp_max": 14,
             "ap": 4,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "agi": 5
-                }
-              },
-              "loadout": {
-                "main": "light",
-                "off": "empty"
-              }
+              "actor": { "attributes": { "agi": 5 } },
+              "loadout": { "main": "light", "off": "empty" }
             },
-            "attacker": {
-              "skill": 60,
-              "attributes": {
-                "lck": 0
-              }
-            },
-            "damage": {
-              "type": "slashing"
-            },
+            "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+            "damage": { "type": "slashing" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 20,
-              "armor_dr": 1
-            }
+            "defender": { "evasion_skill": 20, "armor_dr": 1 }
           }
         ],
-        "turn": {
-          "id": "fencer",
-          "ap_start": 4,
-          "ap": 4,
-          "actions": []
-        }
+        "turn": { "id": "fencer", "ap_start": 4, "ap": 4, "actions": [] }
       },
-      "current": {
-        "id": "fencer",
-        "ap": 4
-      }
+      "current": { "id": "fencer", "ap": 4 }
     }
   },
   {
@@ -1589,15 +865,9 @@
       "draws": 36,
       "encounter": {
         "round": 5,
-        "order": [
-          "fencer",
-          "bandit"
-        ],
+        "order": ["fencer", "bandit"],
         "turn": 0,
-        "acted": [
-          "fencer",
-          "bandit"
-        ],
+        "acted": ["fencer", "bandit"],
         "surprise": []
       },
       "ledger": [
@@ -1605,16 +875,7 @@
           "round": 1,
           "id": "fencer",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1622,16 +883,7 @@
           "round": 1,
           "id": "bandit",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1639,16 +891,7 @@
           "round": 2,
           "id": "fencer",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1656,16 +899,7 @@
           "round": 2,
           "id": "bandit",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1673,16 +907,7 @@
           "round": 3,
           "id": "fencer",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1690,16 +915,7 @@
           "round": 3,
           "id": "bandit",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1707,16 +923,7 @@
           "round": 4,
           "id": "fencer",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         },
@@ -1724,16 +931,7 @@
           "round": 4,
           "id": "bandit",
           "ap_start": 4,
-          "actions": [
-            {
-              "entry": "attack",
-              "ap": 2
-            },
-            {
-              "entry": "attack",
-              "ap": 2
-            }
-          ],
+          "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }],
           "ap_end": 0,
           "verdict": "spent"
         }
@@ -1747,30 +945,13 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         },
         {
           "id": "bandit",
@@ -1780,53 +961,25 @@
           "hp_max": 14,
           "ap": 4,
           "menu": {
-            "actor": {
-              "attributes": {
-                "agi": 5
-              }
-            },
-            "loadout": {
-              "main": "light",
-              "off": "empty"
-            }
+            "actor": { "attributes": { "agi": 5 } },
+            "loadout": { "main": "light", "off": "empty" }
           },
-          "attacker": {
-            "skill": 60,
-            "attributes": {
-              "lck": 0
-            }
-          },
-          "damage": {
-            "type": "slashing"
-          },
+          "attacker": { "skill": 60, "attributes": { "lck": 0 } },
+          "damage": { "type": "slashing" },
           "dice": "1d6",
-          "defender": {
-            "evasion_skill": 20,
-            "armor_dr": 1
-          }
+          "defender": { "evasion_skill": 20, "armor_dr": 1 }
         }
       ],
       "turn": {
         "id": "fencer",
         "ap_start": 4,
         "ap": 0,
-        "actions": [
-          {
-            "entry": "attack",
-            "ap": 2
-          },
-          {
-            "entry": "attack",
-            "ap": 2
-          }
-        ]
+        "actions": [{ "entry": "attack", "ap": 2 }, { "entry": "attack", "ap": 2 }]
       },
       "winner": "party"
     },
     "entry": "attack",
-    "expect": {
-      "error": "the fight is over"
-    }
+    "expect": { "error": "the fight is over" }
   },
   {
     "name": "start with foes: a manual fighter and two bandits built from the monster, bandit-1 before bandit-2 (BE_S08_36)",
@@ -1859,9 +1012,7 @@
             "main": "one_handed",
             "off": "empty",
             "main_skill": "core:skill/blades",
-            "weapon_properties": [
-              "versatile"
-            ]
+            "weapon_properties": ["versatile"]
           }
         },
         "attacker": {
@@ -1876,39 +1027,21 @@
             "cha": 5,
             "lck": 5
           },
-          "weapon_properties": [
-            "versatile"
-          ]
+          "weapon_properties": ["versatile"]
         },
-        "damage": {
-          "type": "slashing",
-          "ability": "str"
-        },
+        "damage": { "type": "slashing", "ability": "str" },
         "dice": "1d8",
-        "defender": {
-          "evasion_skill": 15,
-          "armor_dr": 0
-        }
+        "defender": { "evasion_skill": 15, "armor_dr": 0 }
       }
     ],
-    "foes": [
-      {
-        "monster": "core:monster/bandit",
-        "count": 2,
-        "control": "auto"
-      }
-    ],
+    "foes": [{ "monster": "core:monster/bandit", "count": 2, "control": "auto" }],
     "expect": {
       "arena": {
         "seed": 7,
         "draws": 0,
         "encounter": {
           "round": 1,
-          "order": [
-            "Mara",
-            "bandit-1",
-            "bandit-2"
-          ],
+          "order": ["Mara", "bandit-1", "bandit-2"],
           "turn": 0,
           "acted": [],
           "surprise": []
@@ -1939,9 +1072,7 @@
                 "main": "one_handed",
                 "off": "empty",
                 "main_skill": "core:skill/blades",
-                "weapon_properties": [
-                  "versatile"
-                ]
+                "weapon_properties": ["versatile"]
               }
             },
             "attacker": {
@@ -1956,19 +1087,11 @@
                 "cha": 5,
                 "lck": 5
               },
-              "weapon_properties": [
-                "versatile"
-              ]
+              "weapon_properties": ["versatile"]
             },
-            "damage": {
-              "type": "slashing",
-              "ability": "str"
-            },
+            "damage": { "type": "slashing", "ability": "str" },
             "dice": "1d8",
-            "defender": {
-              "evasion_skill": 15,
-              "armor_dr": 0
-            }
+            "defender": { "evasion_skill": 15, "armor_dr": 0 }
           },
           {
             "id": "bandit-1",
@@ -1978,48 +1101,22 @@
             "hp_max": 23,
             "ap": 3,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "str": 4,
-                  "end": 5,
-                  "agi": 4,
-                  "per": 4,
-                  "wil": 4
-                }
-              },
+              "actor": { "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 } },
               "loadout": {
                 "main": "light",
                 "off": "empty",
                 "main_skill": "core:skill/blades",
-                "weapon_properties": [
-                  "light",
-                  "finesse"
-                ]
+                "weapon_properties": ["light", "finesse"]
               }
             },
             "attacker": {
               "skill": 30,
-              "attributes": {
-                "str": 4,
-                "end": 5,
-                "agi": 4,
-                "per": 4,
-                "wil": 4
-              },
-              "weapon_properties": [
-                "light",
-                "finesse"
-              ]
+              "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 },
+              "weapon_properties": ["light", "finesse"]
             },
-            "damage": {
-              "type": "slashing",
-              "ability": "agi"
-            },
+            "damage": { "type": "slashing", "ability": "agi" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 30,
-              "armor_dr": 0
-            }
+            "defender": { "evasion_skill": 30, "armor_dr": 0 }
           },
           {
             "id": "bandit-2",
@@ -2029,61 +1126,27 @@
             "hp_max": 23,
             "ap": 3,
             "menu": {
-              "actor": {
-                "attributes": {
-                  "str": 4,
-                  "end": 5,
-                  "agi": 4,
-                  "per": 4,
-                  "wil": 4
-                }
-              },
+              "actor": { "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 } },
               "loadout": {
                 "main": "light",
                 "off": "empty",
                 "main_skill": "core:skill/blades",
-                "weapon_properties": [
-                  "light",
-                  "finesse"
-                ]
+                "weapon_properties": ["light", "finesse"]
               }
             },
             "attacker": {
               "skill": 30,
-              "attributes": {
-                "str": 4,
-                "end": 5,
-                "agi": 4,
-                "per": 4,
-                "wil": 4
-              },
-              "weapon_properties": [
-                "light",
-                "finesse"
-              ]
+              "attributes": { "str": 4, "end": 5, "agi": 4, "per": 4, "wil": 4 },
+              "weapon_properties": ["light", "finesse"]
             },
-            "damage": {
-              "type": "slashing",
-              "ability": "agi"
-            },
+            "damage": { "type": "slashing", "ability": "agi" },
             "dice": "1d6",
-            "defender": {
-              "evasion_skill": 30,
-              "armor_dr": 0
-            }
+            "defender": { "evasion_skill": 30, "armor_dr": 0 }
           }
         ],
-        "turn": {
-          "id": "Mara",
-          "ap_start": 3,
-          "ap": 3,
-          "actions": []
-        }
+        "turn": { "id": "Mara", "ap_start": 3, "ap": 3, "actions": [] }
       },
-      "current": {
-        "id": "Mara",
-        "ap": 3
-      }
+      "current": { "id": "Mara", "ap": 3 }
     }
   },
   {
@@ -2117,9 +1180,7 @@
             "main": "one_handed",
             "off": "empty",
             "main_skill": "core:skill/blades",
-            "weapon_properties": [
-              "versatile"
-            ]
+            "weapon_properties": ["versatile"]
           }
         },
         "attacker": {
@@ -2134,28 +1195,14 @@
             "cha": 5,
             "lck": 5
           },
-          "weapon_properties": [
-            "versatile"
-          ]
+          "weapon_properties": ["versatile"]
         },
-        "damage": {
-          "type": "slashing",
-          "ability": "str"
-        },
+        "damage": { "type": "slashing", "ability": "str" },
         "dice": "1d8",
-        "defender": {
-          "evasion_skill": 15,
-          "armor_dr": 0
-        }
+        "defender": { "evasion_skill": 15, "armor_dr": 0 }
       }
     ],
-    "foes": [
-      {
-        "monster": "core:monster/nope"
-      }
-    ],
-    "expect": {
-      "error": "unknown monster \"core:monster/nope\""
-    }
+    "foes": [{ "monster": "core:monster/nope" }],
+    "expect": { "error": "unknown monster \"core:monster/nope\"" }
   }
 ]

@@ -1,6 +1,7 @@
 # BE_S24_10_module-registry One module registry that discovers, orders, and loads every module
 
 Date: 2026-12-15
+Modified: 2026-12-16
 
 - **Decision:** `internal/module` holds `Parse`, `Discover`, `Modules`, `Enabled`, and `FileSystems`; `core.Open`, `openRuleset` (WebAssembly), the CLI's `moduleIDs` and `moduleVersions`, the catalog's `layerModule`, and `data.loadModule` use it, so `manifest.json` is named in the registry and the module build tool only. `data.Load` fills `Ruleset.ModuleRows` from `extends.collections`, and Wuxing is a handler in `moduleLoaders`, not an `if` on the id. [V 2026-12-15: `go vet`, `go test ./...` (module tests, module rows, the two scans, CLI and WebAssembly suites), the literals and complexity checks, `test_contract.py`]
 - **Order:** modules come in rounds: each round is every module whose requirements are done, by id (a requirement of `a` on `c` with `b`, `z` free gives `b z c a`). A plain "smallest ready id first" would give another order for some graphs; the tests fix this one. [V]

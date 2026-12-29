@@ -1,6 +1,6 @@
 # IndexedDB, and data-oriented design in the browser
 
-Modified: 2026-11-29
+Modified: 2026-12-07
 
 Background for how the web app keeps data on the device: saved characters, saved games, and,
 with story S25, the profile and creation drafts. It covers what IndexedDB is, what it promises,

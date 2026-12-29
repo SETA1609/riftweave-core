@@ -1,6 +1,7 @@
 # PO_S08_09_file-compendium-creation-form-issues File the compendium, back button, and creation form issues
 
 Date: 2026-11-19
+Modified: 2026-11-19
 
 - **Decision:** file a compendium (`BE_S08_10` the `catalog` command and the CLI screen, `FE_S08_11` the tables page), a Back button on every screen (`FE_S08_12`), and character creation as a CV-like form (`GD_S07_07` the creation numbers as data, `BE_S07_08` the `creation` command, `FE_S07_09` the form). Owner request, 2026-11-19.
 - **In S07 and S08, not a new story:** S08 already holds the item lookup and the bestiary, which the compendium generalises, and S07 the character pages, which the form feeds. The item lookup and the bestiary now need `catalog`; the build issues need the creation command and the form, so a build fills the same draft a player fills by hand.

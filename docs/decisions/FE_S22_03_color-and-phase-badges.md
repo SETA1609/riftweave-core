@@ -1,6 +1,7 @@
 # FE_S22_03_color-and-phase-badges Badges for the nine colors and the five phases
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** `rw-color-badge`, `rw-phase-badge`, `rw-phase-matrix`, and `*rwIfModule` in `frontend/src/app/ui/`; `color` is a shared locale area (en, de, es). The phase components and their words moved (owner, 2026-12-09) into `frontend/src/app/modules/wuxing/`, with the `wuxing` locale area beside them, registered by the badge when it first shows; no shared area carries them, so nothing of the module's words loads while `wuxing` is off. [V 2026-12-09, Vitest 391 passed incl. 9 new specs]
 - **Differences from the issue:**

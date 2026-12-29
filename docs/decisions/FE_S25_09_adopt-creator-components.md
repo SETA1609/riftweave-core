@@ -1,6 +1,7 @@
 # FE_S25_09_adopt-creator-components Use the creator's shared components in the bestiary, the sheet, and the roster (frontend)
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** a new `rw-record` (`frontend/src/app/ui/record.ts`) shows a record's numbers in `rw-stat-grid` and its other values in `rw-key-value-list`, each only when it has entries, split by the pipes `numbers` and `notNumbers`. It replaces `rw-key-value-list` in the character sheet, the bestiary (sheet and row), the attack and resolution pages, the attack panels (AP budget, ammunition), the play sheet's answer, the combat-support blocks, the GM-world blocks, and the spell check. [V 2026-12-09, `ng test` 363 passed, `ng build`]
 - **Differences from the issue:**

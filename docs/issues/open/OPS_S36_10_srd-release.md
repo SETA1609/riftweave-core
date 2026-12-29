@@ -1,8 +1,8 @@
 #### OPS_S36_10_srd-release Build the SRD PDF in CI and attach it to each release
 - Priority: medium
 - Needs: OPS_S36_09_srd-typesetting
+- Modified: 2026-12-28
 - Was: OPS_S35_09_srd-release, OPS_S21_06_srd-release
-- Modified: 2026-11-21
 - Do: Owner request, 2026-11-21: the PDF is built by CI and never committed.
   - **On a release tag:** `release.yml` builds `Riftweave_SRD_<version>.pdf` and attaches it to the GitHub release; `pages.yml` publishes the latest one beside the app [A].
   - **On a pull request** that changes `ruleset/data/`, `docs/modules/`, `docs/core/`, `docs/srd/`, or `srd/`: the PDF is built and kept as a workflow artifact, so a reviewer can open it [A].

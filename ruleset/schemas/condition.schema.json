@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "conditions": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/condition" }
-    }
+    "conditions": { "type": "array", "items": { "$ref": "#/definitions/condition" } }
   },
   "required": ["conditions"],
   "additionalProperties": false,
@@ -16,9 +13,19 @@
     "condition": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Stable symbolic identifier (snake_case)." },
-        "label": { "type": "string", "description": "Human-readable name with spaces and capitalization." },
-        "description": { "type": "string", "description": "What the condition is and what it does at a glance." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Stable symbolic identifier (snake_case)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable name with spaces and capitalization."
+        },
+        "description": {
+          "type": "string",
+          "description": "What the condition is and what it does at a glance."
+        },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "modifiers": {
           "type": "array",
@@ -27,7 +34,10 @@
             "type": "object",
             "properties": {
               "target": { "type": "string" },
-              "operation": { "type": "string", "enum": ["add", "multiply", "set", "grant", "resist"] },
+              "operation": {
+                "type": "string",
+                "enum": ["add", "multiply", "set", "grant", "resist"]
+              },
               "value": { "type": "number" },
               "duration": { "type": "string" },
               "source": { "type": "string" }
@@ -36,7 +46,6 @@
             "additionalProperties": false
           }
         },
-        
         "applied_by": {
           "type": "array",
           "description": "Effect refs that can apply this condition. Use namespaced format core:effect/<key>. Empty only for a condition a rule applies, such as overdosed (docs/core/modifier.md#toxicity).",

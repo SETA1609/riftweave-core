@@ -1,6 +1,6 @@
 # items.ts
 
-Modified: 2026-12-10
+Modified: 2026-12-29
 
 `/play/items` (FE_S08_04): look up every item in one table, over the `catalog` command ([app-layout.md](../../../../docs/backend/app-layout.md#compendium)).
 
@@ -12,3 +12,9 @@ Modified: 2026-12-10
 - **The entry:** the label, ref, source, description, and every other resolved field, as words and links (`pieces` from the compendium), so a crafted item's material opens its compendium row.
 - A listed row passes through `inTurns` ([turns.md](../turns.md)), so a consumable's duration reads in turns.
 - Its words are the `items` area (`items/locales/`). It works offline over the WebAssembly core, as every page does.
+
+## Notes moved from the code
+
+### `itemRow.description`
+
+The table's search reads a row's description beside its columns.

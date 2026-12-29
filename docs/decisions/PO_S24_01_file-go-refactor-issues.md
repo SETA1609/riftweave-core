@@ -1,6 +1,7 @@
 # PO_S24_01_file-go-refactor-issues File the Go refactor issues
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision** (owner, 2026-11-24): refactor the Go backend for speed, size, and readability with state machines, dispatch tables, and hash sets, as story S24.
 - **What the screening found** [V 2026-11-24, a `go/ast` scan of the 387 non-test functions outside the terminal app]:

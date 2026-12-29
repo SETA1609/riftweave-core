@@ -1,6 +1,7 @@
 # BE_S23_03_tui-flow-audit Move every rule step that lives only in the terminal app into the core
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision:** the terminal app (`backend/cmd/riftweave/play/`, 2,672 lines) holds one rule step, a new stored actor built by hand, and it moves to the core as `stored_actor`'s `new`. Everything else it does is input, formatting, or a call to a core command, and goes with the app in `BE_S23_05`.
 - **The audit**, screen by screen [V 2026-11-24, read in this change]:

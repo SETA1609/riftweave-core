@@ -1,5 +1,7 @@
 # entity-card.ts
 
+Modified: 2026-12-13
+
 `rw-entity-card` (FE_S08_20) is one entity in a list that opens in place: today a saved character
 on the character list. The bestiary's stat block is a modal from the newer mockups (FE_S22_08,
 `docs/design/mockups/monster-overview-*.html`); it can show this card's body, but not in place.

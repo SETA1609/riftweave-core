@@ -1,6 +1,7 @@
 # FE_S09_04_print-character-page Print the current character from both apps (frontend)
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** the browser half of BE_S09_03: **Print** and **Print fresh** on the sheet (the character in play) and on each row of the character list (the character as saved) run `print` with `kind: sheet`, the stored actor, and `state`, and open the page in a new tab with the browser's print dialog ([print.md](../backend/print.md#printing-a-character)). No contract or core change.
 - **A new tab, not an iframe:** the page is the command's self-contained HTML, opened as a blob URL, so the reader sees the sheet, the browser saves it as PDF, and it works offline with the core in the page. [V 2026-11-23, `e2e/print.spec.ts` over HTTP and WebAssembly]

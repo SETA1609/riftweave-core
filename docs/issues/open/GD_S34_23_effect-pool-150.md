@@ -1,6 +1,7 @@
 #### GD_S34_23_effect-pool-150 Effect pool to about 150
 - Priority: medium
 - Needs: PO_S21_13_licensing-audit-tag-v1, M3-06
+- Modified: 2026-12-28
 - Was: GD_S33_07_effect-pool-150, GD_S13_03_effect-pool-150, M6-04
 - Do: Players build spells from the shared effect pool, so the pool sets how many spells exist, not the written spell list. Grow `effects/core.json` from 84 to about 150, covering every color's schools and the five phases, with each effect's `channels` and `craftable` set (M3-06). Add the effects M6-05 and M6-06 need before their spells.
 - Keys: new `core:effect/<key>` rows

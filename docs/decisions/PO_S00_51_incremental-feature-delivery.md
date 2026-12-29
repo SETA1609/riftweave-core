@@ -1,6 +1,7 @@
 # PO_S00_51_incremental-feature-delivery Plan playable core features and their optional overrides
 
 Date: 2026-12-24
+Modified: 2026-12-24
 
 - **Decision:** Track one playable action through [four stages](../../ROADMAP.md#feature-delivery). Keep one role per issue. Existing groups retain their IDs and can cite a shared page, command or verification issue. Record the observed result before starting an override.
 - **Issue status:** Keep the directory and story checklist as the only sources. The checklist preserves closure after the file is flushed. Delivery requirements and test results describe what to verify and what happened. They never add a manual status step.

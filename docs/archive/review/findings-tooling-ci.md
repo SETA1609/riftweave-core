@@ -1,5 +1,7 @@
 # Findings — Tooling & CI
 
+Modified: 2026-11-09
+
 Scope: `ruleset/scripts/` (validate.py, module_loader.py, combat_reference.py,
 crafting_reference.py, test_module_system.py), `test.sh`, `Dockerfile`,
 `.github/workflows/validate-ruleset.yml`.

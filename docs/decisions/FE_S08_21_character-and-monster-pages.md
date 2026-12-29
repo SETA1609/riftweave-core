@@ -1,6 +1,7 @@
 # FE_S08_21_character-and-monster-pages A page for one character and one monster (frontend)
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** two pages, `/characters/:id` ([character-page.md](../../frontend/src/app/character-page.md)) and `/play/bestiary/:monster` ([monster-page.md](../../frontend/src/app/bestiary/monster-page.md)), each reached by "Open the page" and by its URL, each with "Not found" and a way back. [V 2026-12-11, `ng test`: 462 passed; Playwright, all projects: 183 passed, with the two specs in `characters.spec.ts` and `bestiary.spec.ts` in the API and the WebAssembly app]
   - **A monster's URL** is `core.skeleton` for `core:monster/skeleton` and the encoded ref for anything else, since `:` and `/` in a path segment are awkward. [A]

@@ -1,6 +1,6 @@
 # play-sheet.ts
 
-Modified: 2026-12-04
+Modified: 2026-12-13
 
 `rw-play-sheet` (FE_S28_02), the route `play/character`: the character of the game in play, and what a player does with it between fights. Laid out after the character sheet mockups ([design guide](../../../../docs/design/README.md)): the pools on top, then status and equipment beside the actions; one column on a phone. It holds no rule.
 

@@ -1,8 +1,8 @@
 #### BE_S40_05_accounts-and-sync Accounts, sync between devices, and share links (backend)
 - Priority: medium
 - Needs: BE_S38_09_room-log-supabase
+- Modified: 2026-12-28
 - Was: BE_S39_05_accounts-and-sync, BE_S31_01_accounts-and-sync
-- Modified: 2026-12-16
 - Delivery: Pass the same saved actor to FE_S31_02 on a second device. Verify access separately from gameplay replay. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond keeps a player's characters and campaigns in an account on every device; here they live in one browser or in files. The API guide (docs/backend/api-guide.yml) left sign-in open.
   - **Sign-in** through the same provider rooms use (BE_S10_01) [A, decided in the issue's spec step], optional: the app stays fully usable offline and without an account.

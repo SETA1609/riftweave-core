@@ -1,7 +1,7 @@
 # APP-14 The core runs in the browser as WebAssembly
 
 Date: 2026-11-15
-Modified: 2026-11-15
+Modified: 2026-11-16
 
 - **Decision:** `backend/cmd/riftweave-wasm` builds with the standard Go toolchain
   (`GOOS=js GOARCH=wasm`) and sets one JavaScript function, `riftweave.run(command, input)`,

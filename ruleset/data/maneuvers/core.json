@@ -101,7 +101,24 @@
       "still": true,
       "effects": []
     },
-    {"key": "arrow_storm", "label": "Arrow Storm", "description": "You loose the longbow's whole quiver on a patch of ground at long range: all the AP you have left, at least the attack and two more, and five arrows on a zone of radius 2, a strike each at a harder roll on every creature in it.", "modifies": "attack", "ap": 2, "attack": -20, "ranges": ["ranged"], "command": "attack_sequence", "strikes": 5, "rounds": 5, "loadouts": ["bow"], "weapon_properties": ["heavy"], "spends_all": true, "area": {"radius": 2}, "range_band": "long", "effects": []},
+    {
+      "key": "arrow_storm",
+      "label": "Arrow Storm",
+      "description": "You loose the longbow's whole quiver on a patch of ground at long range: all the AP you have left, at least the attack and two more, and five arrows on a zone of radius 2, a strike each at a harder roll on every creature in it.",
+      "modifies": "attack",
+      "ap": 2,
+      "attack": -20,
+      "ranges": ["ranged"],
+      "command": "attack_sequence",
+      "strikes": 5,
+      "rounds": 5,
+      "loadouts": ["bow"],
+      "weapon_properties": ["heavy"],
+      "spends_all": true,
+      "area": { "radius": 2 },
+      "range_band": "long",
+      "effects": []
+    },
     {
       "key": "pinning_shot",
       "label": "Pinning Shot",
@@ -110,7 +127,7 @@
       "ap": 0,
       "attack": -10,
       "ranges": ["ranged"],
-      "effects": [{"effect": "core:effect/pinned", "magnitude": 2, "duration": 6}]
+      "effects": [{ "effect": "core:effect/pinned", "magnitude": 2, "duration": 6 }]
     },
     {
       "key": "pinning_fire",
@@ -124,7 +141,7 @@
       "spends_all": true,
       "rounds": 3,
       "without_weapon_properties": ["loading"],
-      "zone": {"radius": 2, "attack": -20},
+      "zone": { "radius": 2, "attack": -20 },
       "effects": []
     },
     {

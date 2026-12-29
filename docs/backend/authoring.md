@@ -1,6 +1,6 @@
 # Authoring
 
-Modified: 2026-11-21
+Modified: 2026-11-23
 
 The `author` command (APP-10) builds content rows for authors: it checks a draft the way
 `validate.py` would, works out what the formulas say about it, and writes a data file the ruleset

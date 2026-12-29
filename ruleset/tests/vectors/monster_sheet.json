@@ -14,15 +14,7 @@
       },
       "level": 3
     },
-    "expect": {
-      "hp": 23,
-      "mp": 46,
-      "ap": 4,
-      "carry": 65,
-      "initiative": 4,
-      "skills": {},
-      "sp": 36
-    }
+    "expect": { "hp": 23, "mp": 46, "ap": 4, "carry": 65, "initiative": 4, "skills": {}, "sp": 36 }
   },
   {
     "name": "a player with the same attributes and level: every stat but hp is the monster's, and hp is the formula before the role multiplier",
@@ -40,14 +32,7 @@
       },
       "level": 3
     },
-    "expect": {
-      "hp": 59,
-      "mp": 46,
-      "ap": 4,
-      "carry": 65,
-      "initiative": 4,
-      "sp": 36
-    }
+    "expect": { "hp": 59, "mp": 46, "ap": 4, "carry": 65, "initiative": 4, "sp": 36 }
   },
   {
     "name": "computed: a boss's hp is the player formula times 0.8",
@@ -65,9 +50,7 @@
       "level": 3,
       "role": "boss"
     },
-    "expect": {
-      "hp": 47
-    }
+    "expect": { "hp": 47 }
   },
   {
     "name": "computed: a minion's hp is the player formula times 0.2, rounded down",
@@ -85,21 +68,12 @@
       "level": 3,
       "role": "minion"
     },
-    "expect": {
-      "hp": 11
-    }
+    "expect": { "hp": 11 }
   },
   {
     "name": "no level reads as level 1",
-    "monster": {
-      "attributes": {
-        "end": 4
-      }
-    },
-    "expect": {
-      "hp": 20,
-      "mp": 2
-    }
+    "monster": { "attributes": { "end": 4 } },
+    "expect": { "hp": 20, "mp": 2 }
   },
   {
     "name": "a written skill is read as written",
@@ -115,18 +89,10 @@
         "lck": 3
       },
       "level": 3,
-      "skills": {
-        "blades": 60
-      }
+      "skills": { "blades": 60 }
     },
-    "read_skills": [
-      "blades"
-    ],
-    "expect": {
-      "skills": {
-        "blades": 60
-      }
-    }
+    "read_skills": ["blades"],
+    "expect": { "skills": { "blades": 60 } }
   },
   {
     "name": "an unwritten skill is a starting value",
@@ -142,34 +108,16 @@
         "lck": 3
       },
       "level": 3,
-      "skills": {
-        "blades": 60
-      }
+      "skills": { "blades": 60 }
     },
-    "read_skills": [
-      "stealth"
-    ],
-    "expect": {
-      "skills": {
-        "stealth": 17
-      }
-    }
+    "read_skills": ["stealth"],
+    "expect": { "skills": { "stealth": 17 } }
   },
   {
     "name": "a missing attribute reads 0 for a starting value",
-    "monster": {
-      "attributes": {
-        "end": 4
-      }
-    },
-    "read_skills": [
-      "stealth"
-    ],
-    "expect": {
-      "skills": {
-        "stealth": 5
-      }
-    }
+    "monster": { "attributes": { "end": 4 } },
+    "read_skills": ["stealth"],
+    "expect": { "skills": { "stealth": 5 } }
   },
   {
     "name": "growth: at level 1 a fighting skill is its start plus one level's 17, as a player's tag skill has one pool in it",
@@ -186,16 +134,8 @@
       },
       "level": 1
     },
-    "read_skills": [
-      "evasion",
-      "blades"
-    ],
-    "expect": {
-      "skills": {
-        "evasion": 32,
-        "blades": 34
-      }
-    }
+    "read_skills": ["evasion", "blades"],
+    "expect": { "skills": { "evasion": 32, "blades": 34 } }
   },
   {
     "name": "growth: at level 4 combat and magic skills have gained 17 a level, stealth stays at its start",
@@ -212,20 +152,8 @@
       },
       "level": 4
     },
-    "read_skills": [
-      "evasion",
-      "blades",
-      "red_magic",
-      "stealth"
-    ],
-    "expect": {
-      "skills": {
-        "evasion": 83,
-        "blades": 85,
-        "red_magic": 83,
-        "stealth": 15
-      }
-    }
+    "read_skills": ["evasion", "blades", "red_magic", "stealth"],
+    "expect": { "skills": { "evasion": 83, "blades": 85, "red_magic": 83, "stealth": 15 } }
   },
   {
     "name": "growth: a grown skill stops at the skill cap of 100",
@@ -242,16 +170,8 @@
       },
       "level": 8
     },
-    "read_skills": [
-      "evasion",
-      "blades"
-    ],
-    "expect": {
-      "skills": {
-        "evasion": 100,
-        "blades": 100
-      }
-    }
+    "read_skills": ["evasion", "blades"],
+    "expect": { "skills": { "evasion": 100, "blades": 100 } }
   },
   {
     "name": "growth: a written skill does not grow",
@@ -267,20 +187,10 @@
         "lck": 3
       },
       "level": 10,
-      "skills": {
-        "blades": 40
-      }
+      "skills": { "blades": 40 }
     },
-    "read_skills": [
-      "blades",
-      "evasion"
-    ],
-    "expect": {
-      "skills": {
-        "blades": 40,
-        "evasion": 100
-      }
-    }
+    "read_skills": ["blades", "evasion"],
+    "expect": { "skills": { "blades": 40, "evasion": 100 } }
   },
   {
     "name": "perks: Hardened Hide at rank 2 adds 30 after the role multiplier",
@@ -296,16 +206,9 @@
         "lck": 3
       },
       "level": 3,
-      "perks": [
-        {
-          "perk": "core:feature/hardened_hide",
-          "rank": 2
-        }
-      ]
+      "perks": [{ "perk": "core:feature/hardened_hide", "rank": 2 }]
     },
-    "expect": {
-      "hp": 53
-    }
+    "expect": { "hp": 53 }
   },
   {
     "name": "perks: Armored Evasion adds 5 to a grown evasion, and a perk with no rank is rank 1",
@@ -322,25 +225,12 @@
       },
       "level": 3,
       "perks": [
-        {
-          "perk": "core:feature/armored_evasion"
-        },
-        {
-          "perk": "core:feature/ever_watchful"
-        }
+        { "perk": "core:feature/armored_evasion" },
+        { "perk": "core:feature/ever_watchful" }
       ]
     },
-    "read_skills": [
-      "evasion",
-      "stealth"
-    ],
-    "expect": {
-      "skills": {
-        "evasion": 71,
-        "stealth": 15
-      },
-      "initiative": 14
-    }
+    "read_skills": ["evasion", "stealth"],
+    "expect": { "skills": { "evasion": 71, "stealth": 15 }, "initiative": 14 }
   },
   {
     "name": "error: an unknown skill",
@@ -356,12 +246,8 @@
         "lck": 3
       }
     },
-    "read_skills": [
-      "nope"
-    ],
-    "expect": {
-      "error": "skill \"nope\" is not defined"
-    }
+    "read_skills": ["nope"],
+    "expect": { "error": "skill \"nope\" is not defined" }
   },
   {
     "name": "maneuvers: a wolf's Low Sweep unlocks Trip, and Hooking Blows puts it on its plain attacks",
@@ -377,24 +263,9 @@
         "lck": 3
       },
       "level": 3,
-      "perks": [
-        {
-          "perk": "core:feature/low_sweep"
-        },
-        {
-          "perk": "core:feature/hooking_blows"
-        }
-      ]
+      "perks": [{ "perk": "core:feature/low_sweep" }, { "perk": "core:feature/hooking_blows" }]
     },
-    "expect": {
-      "hp": 26,
-      "maneuvers": [
-        "core:maneuver/trip"
-      ],
-      "riders": [
-        "core:maneuver/trip"
-      ]
-    }
+    "expect": { "hp": 26, "maneuvers": ["core:maneuver/trip"], "riders": ["core:maneuver/trip"] }
   },
   {
     "name": "maneuvers: the ones a row lists and the ones its perks unlock, sorted",
@@ -410,21 +281,10 @@
         "lck": 3
       },
       "level": 3,
-      "perks": [
-        {
-          "perk": "core:feature/bind_and_wrench"
-        }
-      ],
-      "maneuvers": [
-        "core:maneuver/heavy_swing"
-      ]
+      "perks": [{ "perk": "core:feature/bind_and_wrench" }],
+      "maneuvers": ["core:maneuver/heavy_swing"]
     },
-    "expect": {
-      "maneuvers": [
-        "core:maneuver/disarm",
-        "core:maneuver/heavy_swing"
-      ]
-    }
+    "expect": { "maneuvers": ["core:maneuver/disarm", "core:maneuver/heavy_swing"] }
   },
   {
     "name": "maneuvers: a melee and a ranged rider, sorted",
@@ -441,29 +301,15 @@
       },
       "level": 3,
       "perks": [
-        {
-          "perk": "core:feature/low_sweep"
-        },
-        {
-          "perk": "core:feature/hooking_blows"
-        },
-        {
-          "perk": "core:feature/low_aim"
-        },
-        {
-          "perk": "core:feature/hamstring_shots"
-        }
+        { "perk": "core:feature/low_sweep" },
+        { "perk": "core:feature/hooking_blows" },
+        { "perk": "core:feature/low_aim" },
+        { "perk": "core:feature/hamstring_shots" }
       ]
     },
     "expect": {
-      "maneuvers": [
-        "core:maneuver/trip",
-        "core:maneuver/tripping_shot"
-      ],
-      "riders": [
-        "core:maneuver/trip",
-        "core:maneuver/tripping_shot"
-      ]
+      "maneuvers": ["core:maneuver/trip", "core:maneuver/tripping_shot"],
+      "riders": ["core:maneuver/trip", "core:maneuver/tripping_shot"]
     }
   },
   {
@@ -481,23 +327,13 @@
       },
       "level": 3,
       "perks": [
-        {
-          "perk": "core:feature/low_sweep"
-        },
-        {
-          "perk": "core:feature/hooking_blows"
-        },
-        {
-          "perk": "core:feature/bind_and_wrench"
-        },
-        {
-          "perk": "core:feature/wrenching_blows"
-        }
+        { "perk": "core:feature/low_sweep" },
+        { "perk": "core:feature/hooking_blows" },
+        { "perk": "core:feature/bind_and_wrench" },
+        { "perk": "core:feature/wrenching_blows" }
       ]
     },
-    "expect": {
-      "error": "perks low_sweep and bind_and_wrench exclude each other"
-    }
+    "expect": { "error": "perks low_sweep and bind_and_wrench exclude each other" }
   },
   {
     "name": "maneuvers: two summon natures on one monster are an error",
@@ -514,17 +350,11 @@
       },
       "level": 3,
       "perks": [
-        {
-          "perk": "core:feature/summon_demonic"
-        },
-        {
-          "perk": "core:feature/summon_otherworldly"
-        }
+        { "perk": "core:feature/summon_demonic" },
+        { "perk": "core:feature/summon_otherworldly" }
       ]
     },
-    "expect": {
-      "error": "perks summon_demonic and summon_otherworldly exclude each other"
-    }
+    "expect": { "error": "perks summon_demonic and summon_otherworldly exclude each other" }
   },
   {
     "name": "custom: attribute 15 at level 5 computes as written, past a player's creation cap",
@@ -541,9 +371,7 @@
       },
       "level": 5
     },
-    "read_skills": [
-      "blades"
-    ],
+    "read_skills": ["blades"],
     "expect": {
       "hp": 62,
       "mp": 130,
@@ -552,9 +380,7 @@
       "carry": 175,
       "initiative": 15,
       "toxicity_limit": 95,
-      "skills": {
-        "blades": 100
-      },
+      "skills": { "blades": 100 },
       "maneuvers": []
     }
   },
@@ -572,14 +398,7 @@
         "lck": 3
       },
       "level": 1,
-      "perks": [
-        {
-          "perk": "core:feature/hardened_hide"
-        },
-        {
-          "perk": "core:feature/carry_through"
-        }
-      ]
+      "perks": [{ "perk": "core:feature/hardened_hide" }, { "perk": "core:feature/carry_through" }]
     },
     "expect": {
       "hp": 32,
@@ -607,12 +426,7 @@
         "lck": 5
       },
       "level": 1,
-      "perks": [
-        {
-          "perk": "core:feature/hardened_hide",
-          "rank": 5
-        }
-      ]
+      "perks": [{ "perk": "core:feature/hardened_hide", "rank": 5 }]
     },
     "expect": {
       "hp": 98,
@@ -640,13 +454,9 @@
         "lck": 3
       },
       "level": 1,
-      "skills": {
-        "blades": 90
-      }
+      "skills": { "blades": 90 }
     },
-    "read_skills": [
-      "blades"
-    ],
+    "read_skills": ["blades"],
     "expect": {
       "hp": 17,
       "mp": 26,
@@ -655,9 +465,7 @@
       "carry": 55,
       "initiative": 3,
       "toxicity_limit": 35,
-      "skills": {
-        "blades": 90
-      },
+      "skills": { "blades": 90 },
       "maneuvers": []
     }
   },
@@ -677,9 +485,7 @@
       "level": 30,
       "role": "boss"
     },
-    "read_skills": [
-      "evasion"
-    ],
+    "read_skills": ["evasion"],
     "expect": {
       "hp": 159,
       "mp": 124,
@@ -688,9 +494,7 @@
       "carry": 105,
       "initiative": 8,
       "toxicity_limit": 60,
-      "skills": {
-        "evasion": 100
-      },
+      "skills": { "evasion": 100 },
       "maneuvers": []
     }
   },
@@ -709,9 +513,7 @@
       },
       "level": 31
     },
-    "expect": {
-      "error": "level 31 is over the maximum level 30"
-    }
+    "expect": { "error": "level 31 is over the maximum level 30" }
   },
   {
     "name": "error: a written skill over skill_cap",
@@ -727,16 +529,10 @@
         "lck": 5
       },
       "level": 1,
-      "skills": {
-        "blades": 120
-      }
+      "skills": { "blades": 120 }
     },
-    "read_skills": [
-      "blades"
-    ],
-    "expect": {
-      "error": "skill \"blades\" 120 is over the skill cap 100"
-    }
+    "read_skills": ["blades"],
+    "expect": { "error": "skill \"blades\" 120 is over the skill cap 100" }
   },
   {
     "name": "error: an unknown perk",
@@ -752,14 +548,8 @@
         "lck": 5
       },
       "level": 1,
-      "perks": [
-        {
-          "perk": "core:feature/no_such_perk"
-        }
-      ]
+      "perks": [{ "perk": "core:feature/no_such_perk" }]
     },
-    "expect": {
-      "error": "perk \"no_such_perk\" is not defined"
-    }
+    "expect": { "error": "perk \"no_such_perk\" is not defined" }
   }
 ]

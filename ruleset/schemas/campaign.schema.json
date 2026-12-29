@@ -11,9 +11,20 @@
   "additionalProperties": false,
   "definitions": {
     "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
-    "asset": { "type": "string", "pattern": "^assets/[A-Za-z0-9_./-]+$", "description": "A file of the module, relative to its directory." },
-    "lootTable": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "The key of a table in loot/core.json." },
-    "hazardRef": { "type": "string", "pattern": "^(core:hazard/[a-z0-9_]+|module:[a-z0-9_]+/hazard/[a-z0-9_]+)$" },
+    "asset": {
+      "type": "string",
+      "pattern": "^assets/[A-Za-z0-9_./-]+$",
+      "description": "A file of the module, relative to its directory."
+    },
+    "lootTable": {
+      "type": "string",
+      "pattern": "^[a-z_][a-z0-9_]*$",
+      "description": "The key of a table in loot/core.json."
+    },
+    "hazardRef": {
+      "type": "string",
+      "pattern": "^(core:hazard/[a-z0-9_]+|module:[a-z0-9_]+/hazard/[a-z0-9_]+)$"
+    },
     "cue": {
       "type": "object",
       "description": "Something the GM may give the players: a hook, a secret, a clue, or what they may learn. With a check, a roll reveals it.",
@@ -24,7 +35,10 @@
           "type": "object",
           "properties": {
             "skill": { "$ref": "schema.json#/definitions/skillRef" },
-            "modifier": { "type": "integer", "description": "Added to the skill before the d100 roll-under; negative is harder." }
+            "modifier": {
+              "type": "integer",
+              "description": "Added to the skill before the d100 roll-under; negative is harder."
+            }
           },
           "required": ["skill"],
           "additionalProperties": false
@@ -37,7 +51,10 @@
       "type": "object",
       "properties": {
         "name": { "type": "string", "minLength": 1 },
-        "ref": { "$ref": "schema.json#/definitions/monsterRef", "description": "The monster row the NPC is built on, when it fights." },
+        "ref": {
+          "$ref": "schema.json#/definitions/monsterRef",
+          "description": "The monster row the NPC is built on, when it fights."
+        },
         "note": { "type": "string" }
       },
       "required": ["name"],
@@ -77,7 +94,10 @@
       "type": "object",
       "description": "A chapter that can follow this one, when its condition holds.",
       "properties": {
-        "to": { "$ref": "#/definitions/key", "description": "The key of a chapter of the same campaign." },
+        "to": {
+          "$ref": "#/definitions/key",
+          "description": "The key of a chapter of the same campaign."
+        },
         "label": { "type": "string" },
         "if": { "$ref": "#/definitions/condition" }
       },

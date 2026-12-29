@@ -1,5 +1,7 @@
 # M5 Release 1.0
 
+Modified: 2026-12-23
+
 Roadmap: [M5](../../ROADMAP.md#where-we-are). Format and rules: [README.md](README.md).
 
 ## M5 Release 1.0

@@ -1,6 +1,7 @@
 # BE_S32_09_plan-executor `execute` runs a plan: waves in parallel, results in plan order (backend)
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** `plan.Run` (`backend/internal/plan/run.go`) validates a plan, runs it wave by wave with a `Caller` it is given, and answers an `Outcome` that marshals in plan order; the core's `execute` command (`backend/contract/execute.json`, `backend/core/execute.go`) runs it over the core's own commands. [V 2026-12-16, `go test ./... -race`, hidden tests]
   - **The Caller is injected.** The package knows no command and no session; the core passes a caller for its commands and an adapter passes its own, so the MCP table can add its stateful functions without the package changing.

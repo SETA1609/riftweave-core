@@ -1,6 +1,7 @@
 # GD_S06_01_bound-weapon-materials Bound weapons have a material, perks, and enchants
 
 Date: 2026-11-19
+Modified: 2026-11-19
 
 - **Decision:** the cast of a bound weapon spell returns the conjured weapon (`bound_weapon` in the `casting` result): its base, iron by default (`casting/core.json` `bound_weapon`), no phase, and the new `magic` damage type, which has `armor_dr_applies` and is reduced by `resist` `magic`. A coating or an elemental enchantment (a `damage_<type>` effect with the matching channel) sets the damage type and the phase. Perks name a material in `unlocks` and add on-hit effects in `bound_weapon_effects`; the combat pipeline reads the on-hit effects as `attacker.weapon_effects`. [A, spec step]
 - **How a perk names a material:** in `unlocks`, which already takes a `core:material` ref for "a bound weapon's material" [V 2026-11-19, `feature.schema.json`], not a modifier, since a modifier holds a number (the issue's open question). `validate.py` already resolves every `unlocks` ref. The on-hit effects are a new field, `bound_weapon_effects`. [A]

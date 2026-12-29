@@ -1,6 +1,7 @@
 #### FE_S28_19_persistent-companion Show persistent companion on the party page
 - Priority: medium
 - Needs: BE_S28_18_persistent-companion
+- Modified: 2026-12-28
 - Was: FE_S35_03_persistent-companion
 - Do: Recruit or dismiss the follower and show who may issue an order. Open the next encounter from the saved party. Hide module choices when disabled.
 - Keys: command_summons and arena results

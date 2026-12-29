@@ -1,8 +1,8 @@
 #### FE_S17_18_print-layouts-design Ink-light A4 print for the sheet and the stat block
 - Priority: low
 - Needs: FE_S09_04_print-character-page, FE_S16_08_custom-monster-page, FE_S22_02_design-tokens-and-fonts
+- Modified: 2026-12-28
 - Was: FE_S22_09_print-layouts-design
-- Modified: 2026-11-23
 - Do: A print stylesheet (`@media print`, `@page { size: A4 }`) for the printed character and the printed monster, as in the two print mockups:
   - Black on white, no fill but light grey, readable without color; the guide's fonts.
   - **Sheet:** a header row (name, ancestry, level), HP, MP, and SP as rows of boxes to tick, attributes with their targets, defenses, the phase row, skills in two tables (attribute and target, tagged skills starred), spells, equipment, and perks; a footer with the character, page, and a blank for the session date.

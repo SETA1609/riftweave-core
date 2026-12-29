@@ -1,5 +1,7 @@
 # Saved games
 
+Modified: 2026-12-23
+
 The saves in this browser, a backup file for each, and opening a file, by picking it or dropping it here. Opening replays the file first ([docs/backend/frontend.md#saves](../../../docs/backend/frontend.md#saves)).
 
 ## Delete asks first (FE_S08_44)

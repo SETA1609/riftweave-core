@@ -1,6 +1,7 @@
 # DE_S02_01_one-property-casing One property casing
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision:** `snake_case`, the casing of entry keys and of the newer schemas. `CONTRIBUTING.md#naming` now says every property is `snake_case`. `validate.py` (`check_property_casing`) and `test_integrity.py` (`TestOnePropertyCasing`) fail a camelCase property declared or required in a schema, and any camelCase key in a data file: core, bases, and every file under `ruleset/modules/`, manifests included. JSON Schema keywords (`additionalProperties`, `oneOf`) and `$ref` definition names are not properties. [V 2026-11-20]
 - **Count:** the issue's 72 counts camelCase names across schemas with repeats. There were 37 distinct camelCase property names in `ruleset/schemas/` and the same set in the data; the backend contracts and the golden vectors had none. [V 2026-11-20, a scan of every `properties` and `required` and every data key]

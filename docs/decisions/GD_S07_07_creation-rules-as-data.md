@@ -1,6 +1,7 @@
 # GD_S07_07_creation-rules-as-data The character creation numbers as data
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision:** the point-buy and the creation-perk cap move from prose into a `creation` block of `ruleset/data/progression/core.json`: `attribute_start` 4, `attribute_points` 10, `attribute_max` 10, `creation_perks_max` 2, unchanged from docs/modules/character-creation.md (owner kept 4 + 10 on 2026-11-19, [PO_S08_09](PO_S08_09_file-compendium-creation-form-issues.md)). The rule is in docs/core/progression.md#character-creation; character-creation.md quotes the numbers and links to the data. [V 2026-11-20, `progression` vectors, op `point_buy`]
 - **Tag skills, the pool, and the base ratings stay where they are:** `tag_skills` (3), `skill_points`, and `skill_start` were already in `progression`, so the `creation` block does not copy them; the docs name them. Moving `tag_skills` into `creation` would rename a key, which is breaking and its own issue (CONTRIBUTING.md#naming). The issue's key list put `tag_skills` in the block as an [A]; this replaces that.

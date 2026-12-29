@@ -1,5 +1,7 @@
 # Riftweave Issues & Missing Components
 
+Modified: 2026-11-09
+
 > Open work is now tracked in story files in [docs/stories/](docs/stories/README.md); this file is the older narrative backlog, kept for context.
 
 This file tracks gaps, stubs, planned features, and incomplete areas in the Riftweave ruleset.

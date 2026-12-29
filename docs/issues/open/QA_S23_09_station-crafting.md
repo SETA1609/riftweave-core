@@ -1,6 +1,7 @@
 #### QA_S23_09_station-crafting Verify station crafting across the page and servers
 - Priority: medium
 - Needs: FE_S23_08_station-crafting
+- Modified: 2026-12-28
 - Was: QA_S34_04_station-crafting
 - Do: Repeat the core fixture with the module absent, enabled and disabled again. Forge the same sword at a valid station and without one. Compare to S22. Reuse the same input and rolls from the page over HTTP and WASM, then call the command over HTTP and stdio MCP via `search` and `execute`. Check WebMCP where supported.
 - Files: docs/playtests/, frontend/e2e/, backend/mcp/, backend/cmd/riftweave-server/

@@ -1,6 +1,6 @@
 # Settings
 
-Modified: 2026-11-23
+Modified: 2026-11-27
 
 The Angular app and the human CLI hold the same settings and trade them as one file (APP-25):
 settings exported from the frontend import into `riftweave settings import`, and the other way

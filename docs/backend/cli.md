@@ -1,6 +1,6 @@
 # Agent CLI
 
-Modified: 2026-11-29
+Modified: 2026-12-23
 
 `riftweave` is one static Go binary for agents and scripts (APP-03). It only parses, calls `core.Run`, and formats ([README.md](README.md)): no rule lives here. No prompts, no colour, and one small start, so an agent can call it thousands of times in a loop. The human CLI (APP-05) is a separate mode and the agent path imports none of it.
 

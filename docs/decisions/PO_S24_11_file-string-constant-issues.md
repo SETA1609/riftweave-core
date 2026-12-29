@@ -1,6 +1,7 @@
 # PO_S24_11_file-string-constant-issues File the string constant gate and its conversion issues
 
 Date: 2026-11-30
+Modified: 2026-12-07
 
 - **Decision** (owner, 2026-11-30): string literals used as meanings in Go become named types and constants, as AGENTS.md already says, behind a gate that stops new ones (QA_S24_12). Four conversion issues each empty one part of the gate's allow list:
   - `BE_S24_13`: attack and combat.

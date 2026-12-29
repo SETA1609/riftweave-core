@@ -1,6 +1,7 @@
 # BE_S20_08 Take on and remove a template on a saved character
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** a contract command `character_template` (`take`, `remove`) with its Python reference (`run_character_template`) and Go core (`backend/internal/charactertemplate`), and 10 vectors in `character_template.json`. The agent CLI, HTTP, WebAssembly, and its generated MCP tool run it. [V 2026-12-11, `go test ./...`, `run_tests.py`]
 - **Decision:** in a session it is a step: the session fills `templates` from the stored actor and writes the result back, so a take replays and the character file keeps it (sync, export, import, as the rest of the actor). [V 2026-12-11, MCP test: take `revenant` as the GM, the sheet changes, remove it, the sheet is the one before, the session replays]

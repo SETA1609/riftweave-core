@@ -1,6 +1,6 @@
 # compendium.ts
 
-Modified: 2026-11-29
+Modified: 2026-12-29
 
 `/play/compendium` (FE_S08_11): every table a player or a GM studies before building, over the `catalog` command ([app-layout.md](../../../../docs/backend/app-layout.md#compendium)).
 
@@ -13,3 +13,11 @@ Modified: 2026-11-29
 - It works offline over the WebAssembly core, as every page does.
 
 A listed row passes through `inTurns` ([turns.md](../turns.md)): an effect's `duration` in seconds reads as `turns` (FE_S25_11).
+
+## Notes moved from the code
+
+### `Compendium.view`
+
+At `this.viewed.set((viewed?.entries ?? []) as Viewed[]);`:
+
+With the setting on, the view leaves out what the table was not shown.

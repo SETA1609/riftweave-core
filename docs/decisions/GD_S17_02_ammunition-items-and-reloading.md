@@ -1,6 +1,7 @@
 # GD_S17_02_ammunition-items-and-reloading Ammunition items, the reload action, and recovering spent ammunition
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** ammunition is spent, reloaded, and recovered by rule ([combat.md#ammunition](../core/combat.md#ammunition)).
   - **Kinds:** `ammoKind` in `schema.json`: `arrow`, `bolt`, `bullet`, `scatter`, `stone`. Each base with the `ammunition` property names its kind in `weapon.ammo` (bows `arrow`, crossbows `bolt`, pistol and arquebus `bullet`, blunderbuss `scatter`, sling `stone`). [A]

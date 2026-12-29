@@ -1,6 +1,7 @@
 # BE_S24_14_pool-and-progression-vocabularies Named types for pools, rest, consumables, and progression
 
 Date: 2026-12-14
+Modified: 2026-12-16
 
 - **Decision:** `data.Pool` (hp, mp, stamina, ap, xp, toxicity) and named constants for the rest, consume, formula, start, duration, and tag words, in `internal/data/vocabulary_pools.go` and `vocabulary.go`. `consume.Tick.Pool` is typed. The allow list has no line for `casting`, `consume`, `derived`, `formula`, `modifier`, or `rest`; `progression.Run` left it in BE_S24_06. [V 2026-12-14: `go test ./...`, `go vet`, the literals check]
 - **Import cycle:** `data` imports `formula` and `modifier`, so those two define their own words (`formula.OperationAdd` and the rest, `modifier.DurationWhileSummoning`, `DurationTurns`) and `data` refers to them: one source for each word. [V]

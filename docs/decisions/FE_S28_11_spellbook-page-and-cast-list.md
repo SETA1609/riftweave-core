@@ -1,6 +1,7 @@
 # FE_S28_11_spellbook-page-and-cast-list A spell list with a cast button on the play sheet, and a spellbook page for the rest
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision (the issue's [U]):** the spell-crafting page `play/spell_creation` stays its own page, for authoring a spell as a file; it is not folded into the spellbook page. It runs the `author` command (load a row, check it as you type, download a core export for `ruleset/data/spells/`), while the spellbook page's craft card runs the session step `spellcraft craft` against the effects the character knows and saves nothing. Two commands with two purposes, one for a person writing data, one for a player in a game. They now share `rw-effect-editor` (effect, magnitude, duration in turns, target, radius) and `rw-cost-card` (mana, cast and craft thresholds), so no field of either form is lost and neither carries its own copy. [A]
 - **Decision:** the play sheet's Spellbook card (`rw-spellbook`, same selector) becomes a list: one `rw-spell-row` per known spell (label, `rw-color-badge`, mana from the core), each with a Cast button, and one d100 field, one armor select, and one shield select for the whole list, not per spell. It links to `play/spellbook`. Learn, research, and craft leave the sheet. The card loses `data-tall`. [A]

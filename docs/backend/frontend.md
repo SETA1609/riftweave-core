@@ -1,6 +1,6 @@
 # Frontend
 
-Modified: 2026-11-29
+Modified: 2026-12-29
 
 `frontend/` is an Angular app over the core (APP-07): through the HTTP API ([api.md](api.md)), or
 through the Go core compiled to WebAssembly in the page, so it can be served as a static site with
@@ -273,12 +273,13 @@ Every change to `frontend/` follows these (owner, 2026-11-14):
   drawn as inline SVG; flags from `flag-icons`, copied into the
   build only for the languages offered (`flags/<code>.svg`). Both work offline. A control that shows
   only an icon has an `aria-label`.
-- **Explanations beside the code, not in it** (owner, 2026-11-22). A `.ts` file starts with one
-  pointer line (`// See i18n.md.`) and carries no other comments; what it does, why, and the
-  links to upstream docs go in a sibling Markdown file of the same name (`i18n.ts` and `i18n.md`),
-  with a `Modified:` line. Names and types should say the rest. A spec (`*.spec.ts`) is the
-  exception: its comments stay in it, beside the checks they explain, and it has no sibling. First done for the i18n files (FE_S11_01); the rest of `frontend/` moves in
-  FE_S00_08_sibling-docs-for-code.
+- **Behavior is explained beside the code, not inside functions** (owner, 2026-12-29). A function
+  body carries no comment: what it does there, why, and the links to upstream docs go in a sibling
+  Markdown file of the same name (`i18n.ts` and `i18n.md`), with a `Modified:` line, and the `.ts`
+  file starts with a pointer line (`// See i18n.md.`). Docstrings (`/** */`) and comments outside
+  functions stay in the code, and so does a comment a tool reads (`@vite-ignore`). A spec
+  (`*.spec.ts`) keeps its comments and has no sibling; generated files are left alone.
+  `npm run check:docs` checks all of `src/`, and CI runs it (FE_S00_08).
 
 ### Modules load on demand
 

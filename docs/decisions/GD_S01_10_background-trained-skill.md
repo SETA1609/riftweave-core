@@ -1,6 +1,7 @@
 # GD_S01_10 Every background trains one fighting skill, and so does every monster
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** each background lists two or three `trained_skills` (combat or magic skills); the player picks one, and it starts `trained_skill_bonus` (20, `progression/core.json`) above its start, on top of `skill_bonuses`. A monster row may name a `trained_skill`, its main attack skill (`monster_reference.main_attack_skill`: the first attack's skill, else the first spell's color, else none), with the same bonus before the cap and the perks; a written skill takes none. [V 2026-12-10, `test_trained_skill.py`]
 - **Decision:** the eight backgrounds cover every weapon skill (the `melee` and `ranged` skill groups) and every color without a new background: scout (bows, throwing, piercing), former soldier (blades, blunt, crossbows), hedge witch (green, orange, black), street urchin (unarmed, piercing, throwing), noble scion (blades, guns, yellow), arcane apprentice (red, blue, indigo), wilderness hunter (bows, guns, crossbows), itinerant priest (white, violet, blunt). `validate.py` fails a gap. [V 2026-12-10]

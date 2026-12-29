@@ -1,6 +1,6 @@
 # Observability
 
-Modified: 2026-11-23
+Modified: 2026-12-13
 
 Every component reports in one format, OpenTelemetry's, so a trace from the frontend through
 the server reads as one trace, and a diagnostics file reads the same whichever app wrote it

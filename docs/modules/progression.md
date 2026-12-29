@@ -1,6 +1,6 @@
 # Core System: Attributes, Skills, Perks, Magic
 
-Modified: 2026-11-18
+Modified: 2026-11-20
 
 Riftweave is a **classless, d100 roll-under cRPG ruleset**. A character is the sum
 of eight attributes, a spread of point-buy skills (some tagged), and a stack of

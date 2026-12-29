@@ -1,5 +1,7 @@
 # M3 Combat and magic playable
 
+Modified: 2026-12-23
+
 Roadmap: [M3](../../ROADMAP.md#where-we-are). Format and rules: [README.md](README.md).
 
 ## M3 Combat and magic playable

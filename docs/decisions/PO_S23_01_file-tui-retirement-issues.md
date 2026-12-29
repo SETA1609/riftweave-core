@@ -1,6 +1,7 @@
 # PO_S23_01_file-tui-retirement-issues File the issues that retire the terminal app
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision** (owner, 2026-11-23): the interactive terminal app (the Charm TUI, APP-05) is an extra and is retired.
   - **People** use the web app. It runs the same core through `riftweave-wasm`, so offline play stays.

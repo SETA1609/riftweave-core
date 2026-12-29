@@ -1,6 +1,7 @@
 # APP-21 Scripts run the frontend locally or in a container
 
 Date: 2026-11-14
+Modified: 2026-11-14
 
 - **Decision:** two scripts beside the toolchain shims in `scripts/`, not `devops-tools container` commands: the toolchain image carries only Python, and the app needs Go and Node. `app.sh` runs on the host with hot reload; `app-container.sh` needs only a container engine. [A]
 - **Decision:** `app.sh` builds the server into `cache/app/`, writes the proxy config there for the chosen API port, and installs the frontend's packages (npm 11.21.1, `npm ci`) only when `node_modules` is missing or older than the lockfile. With a Node below 24.15 it runs Node 24.22.1 through `npx` for that run, rather than asking the user to change their Node. Its trap stops the server when the app stops. [V 2026-11-14, run on Node 24.7: the fallback, the build, the install, the page, the API through the proxy, and both processes gone after the stop]

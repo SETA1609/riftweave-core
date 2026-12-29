@@ -1,6 +1,6 @@
 # Printouts
 
-Modified: 2026-12-04
+Modified: 2026-12-23
 
 The `print` command renders a printable page from the data (APP-11), so a printed number is the
 number the rules compute and a rule change is a rebuild, not an errata pass. It is an adapter like

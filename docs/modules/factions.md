@@ -1,5 +1,7 @@
 # Factions and reputation module
 
+Modified: 2026-11-02
+
 **Status:** Shipping as an optional module (POST-05). Module id `factions`, directory
 `ruleset/modules/factions/`.
 

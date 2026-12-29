@@ -1,8 +1,8 @@
 #### FE_S05_06_frontend-observability The frontend is observable, and exports its diagnostics
 - Priority: low
 - Needs: APP-43, FE_S18_02_frontend-build-environments
+- Modified: 2026-12-28
 - Was: FE_S12_04_frontend-observability, APP-46
-- Modified: 2026-11-18
 - Do: Owner request, 2026-11-18: the Angular app records what APP-43 defines, offline first.
   - **What:** an Angular `ErrorHandler` that records each uncaught error as a log record; a span for each API call (the command, the transport, WASM or HTTP, the duration, the outcome) and for the WASM core's start-up; route changes as spans [A].
   - **How:** a `Telemetry` service (signals first, per the conventions) that keeps the records in a capped buffer in IndexedDB when the setting is `local`, and posts OTLP/JSON to the endpoint when it is `export`. Decide in the spec step between `@opentelemetry/sdk-trace-web` and a small OTLP/JSON writer of our own, by bundle size against the Pages build [A].

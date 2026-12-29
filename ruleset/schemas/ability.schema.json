@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "abilities": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/ability" }
-    }
+    "abilities": { "type": "array", "items": { "$ref": "#/definitions/ability" } }
   },
   "required": ["abilities"],
   "additionalProperties": false,

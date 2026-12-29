@@ -1,6 +1,7 @@
 # BE_S25_03_creation-flow-steps The creation command leads a draft step by step (backend)
 
 Date: 2026-12-02
+Modified: 2026-12-07
 
 - **Decision (the spec step):** the order of creation is a rule in the `creation` command, not in a page: `rules` returns `flow` (each step's `step`, `group`, and the draft `fields` it sets), and `check` returns `steps` (each step's `status`, `todo`, `problems`, or `done`, and its `messages`) and `next`, the first step not done, or `null`. Written in docs/backend/creation.md#the-flow.
 - **The order** [A]: `name`, `sex` (group `who`); `race`, `background` (`origin`); `creation_perks`, `attributes`, `tag_skills` (`abilities`); `perks` (`perks`); `review` (`review`). Traits sit in `abilities`, beside the point-buy they move, so every group is a run of consecutive steps. The steps a check lists its problems in follow the flow, so `background` now comes before `attributes` in `problems`, and the existing `check` vectors change their order with it.

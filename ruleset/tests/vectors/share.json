@@ -4,9 +4,7 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 4
@@ -33,10 +31,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3
-      }
+      "bonus": { "int": 3, "wil": 3 }
     }
   },
   {
@@ -44,9 +39,7 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 1,
         "distance": 4
@@ -73,10 +66,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "int": 1,
-        "wil": 1
-      }
+      "bonus": { "int": 1, "wil": 1 }
     }
   },
   {
@@ -84,9 +74,7 @@
     "sharers": [
       {
         "name": "orm",
-        "attributes": {
-          "cha": 9
-        },
+        "attributes": { "cha": 9 },
         "perk": "skalds_war_chant",
         "rank": 1,
         "distance": 2
@@ -122,11 +110,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "str": 2,
-        "end": 2,
-        "agi": 2
-      }
+      "bonus": { "str": 2, "end": 2, "agi": 2 }
     }
   },
   {
@@ -134,18 +118,14 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 4
       },
       {
         "name": "ilse",
-        "attributes": {
-          "cha": 10
-        },
+        "attributes": { "cha": 10 },
         "perk": "bardic_inspiration",
         "rank": 1,
         "distance": 1
@@ -190,10 +170,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3
-      }
+      "bonus": { "int": 3, "wil": 3 }
     }
   },
   {
@@ -201,18 +178,14 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 4
       },
       {
         "name": "orm",
-        "attributes": {
-          "cha": 9
-        },
+        "attributes": { "cha": 9 },
         "perk": "skalds_war_chant",
         "rank": 2,
         "distance": 3
@@ -266,13 +239,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3,
-        "str": 4,
-        "end": 4,
-        "agi": 4
-      }
+      "bonus": { "int": 3, "wil": 3, "str": 4, "end": 4, "agi": 4 }
     }
   },
   {
@@ -280,27 +247,20 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 7
       }
     ],
-    "expect": {
-      "modifiers": [],
-      "bonus": {}
-    }
+    "expect": { "modifiers": [], "bonus": {} }
   },
   {
     "name": "an ally at exactly the range is reached",
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 6
@@ -327,10 +287,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3
-      }
+      "bonus": { "int": 3, "wil": 3 }
     }
   },
   {
@@ -338,9 +295,7 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 4
@@ -368,10 +323,7 @@
           "turns": 3
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3
-      }
+      "bonus": { "int": 3, "wil": 3 }
     }
   },
   {
@@ -379,89 +331,61 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 4
       }
     ],
     "elapsed_turns": 3,
-    "expect": {
-      "modifiers": [],
-      "bonus": {}
-    }
+    "expect": { "modifiers": [], "bonus": {} }
   },
   {
     "name": "CHA 5 lends nothing, and a CHA below 5 never a penalty",
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 5
-        },
+        "attributes": { "cha": 5 },
         "perk": "bardic_inspiration",
         "rank": 2,
         "distance": 1
       },
       {
         "name": "ilse",
-        "attributes": {
-          "cha": 3
-        },
+        "attributes": { "cha": 3 },
         "perk": "skalds_war_chant",
         "rank": 2,
         "distance": 1
       }
     ],
-    "expect": {
-      "modifiers": [],
-      "bonus": {}
-    }
+    "expect": { "modifiers": [], "bonus": {} }
   },
   {
     "name": "a perk with no share object is refused",
     "sharers": [
-      {
-        "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
-        "perk": "leader",
-        "rank": 1,
-        "distance": 1
-      }
+      { "name": "mara", "attributes": { "cha": 8 }, "perk": "leader", "rank": 1, "distance": 1 }
     ],
-    "expect": {
-      "error": "share needs a perk with a share object"
-    }
+    "expect": { "error": "share needs a perk with a share object" }
   },
   {
     "name": "a rank the perk does not have is refused",
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 3,
         "distance": 1
       }
     ],
-    "expect": {
-      "error": "share rank \"3\" is not defined"
-    }
+    "expect": { "error": "share rank \"3\" is not defined" }
   },
   {
     "name": "tier 2: Bardic Anthem lends all of CHA 8 (+3) at its one rank, 10 units away, for 5 turns",
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_anthem",
         "rank": 1,
         "distance": 10
@@ -488,10 +412,7 @@
           "turns": 5
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3
-      }
+      "bonus": { "int": 3, "wil": 3 }
     }
   },
   {
@@ -499,46 +420,34 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_anthem",
         "rank": 1,
         "distance": 13
       }
     ],
-    "expect": {
-      "modifiers": [],
-      "bonus": {}
-    }
+    "expect": { "modifiers": [], "bonus": {} }
   },
   {
     "name": "tier 2 lasts 5 turns: there after 4, gone after 5",
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_anthem",
         "rank": 1,
         "distance": 4
       }
     ],
     "elapsed_turns": 5,
-    "expect": {
-      "modifiers": [],
-      "bonus": {}
-    }
+    "expect": { "modifiers": [], "bonus": {} }
   },
   {
     "name": "tier 2: Skald's Saga lends all of CHA 9 (+4) on STR, END, and AGI",
     "sharers": [
       {
         "name": "orm",
-        "attributes": {
-          "cha": 9
-        },
+        "attributes": { "cha": 9 },
         "perk": "skalds_saga",
         "rank": 1,
         "distance": 12
@@ -574,11 +483,7 @@
           "turns": 5
         }
       ],
-      "bonus": {
-        "str": 4,
-        "end": 4,
-        "agi": 4
-      }
+      "bonus": { "str": 4, "end": 4, "agi": 4 }
     }
   },
   {
@@ -586,18 +491,14 @@
     "sharers": [
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_inspiration",
         "rank": 1,
         "distance": 4
       },
       {
         "name": "mara",
-        "attributes": {
-          "cha": 8
-        },
+        "attributes": { "cha": 8 },
         "perk": "bardic_anthem",
         "rank": 1,
         "distance": 4
@@ -642,10 +543,7 @@
           "turns": 5
         }
       ],
-      "bonus": {
-        "int": 3,
-        "wil": 3
-      }
+      "bonus": { "int": 3, "wil": 3 }
     }
   }
 ]

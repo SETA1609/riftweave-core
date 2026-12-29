@@ -1,6 +1,7 @@
 # PO_S28_01_file-frontend-parity-issues File the frontend parity issues
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **Decision:** a new story, S28, with six frontend issues for the commands the web app does not call: `rest`, `consume`, `conditions`, `casting`, `spellcraft`, `attack_sequence`, `ammunition`, `actions`, `stance`, `overwatch`, `command_summons`, `share`, `wuxing`, `hazard`, `loot`, `economy`, and the condition card of `print` (owner, 2026-12-04).
 - **The audit:** the app's code outside its specs calls `author`, `bestiary`, `catalog`, `combat`, `derived`, `encounter`, `monster_sheet`, `print`, `resolution`, `stored_actor`, and `session`; the playthrough screen only replays a fixed vector file [V 2026-12-04, a search of frontend/src/app]. `rest`, `consume`, `conditions`, `casting`, and `spellcraft` run as session steps [V 2026-12-04, backend/core/session.go].

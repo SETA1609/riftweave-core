@@ -1,6 +1,6 @@
 # MCP server
 
-Modified: 2026-12-16
+Modified: 2026-12-28
 
 `riftweave mcp` is a third front end in the same binary (APP-09): a [Model Context
 Protocol](https://modelcontextprotocol.io) server on stdio, for an agent in an MCP client. Like

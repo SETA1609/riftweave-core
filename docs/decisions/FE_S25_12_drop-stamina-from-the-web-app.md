@@ -1,6 +1,7 @@
 # FE_S25_12_drop-stamina-from-the-web-app The web app has no stamina pool, as a table plays turns (frontend)
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** no page of the web app shows or sends `sp` or `stamina`; the core, `derived`, and a stored actor keep it. [V 2026-12-09, `ng test`: 361 passed]
   - **The encounter tracker:** a combatant is `hp`, `mp`, and `ap` (the `sp` field, column, and locale key are gone; `ap` is added from `resources` or `derived`, and a monster's `monster_sheet`). The start input never carried pools, so what the page sends is unchanged.

@@ -1,3 +1,5 @@
+Modified: 2026-12-13
+
 | build | mob | fights | won | lost | fled | rounds | hit rate | foe hit rate | HP left on a win |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | fencer | bandit | 100 | 35% | 0% | 65% | 10.8 | 21% | 4% | 72.7 |

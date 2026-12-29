@@ -1,6 +1,7 @@
 # BE_S09_03_print-character-cli Print the current character from both apps (backend)
 
 Date: 2026-11-21
+Modified: 2026-11-23
 
 - **Decision:** `print` takes `state: current | fresh` for a sheet, `current` by default, so a page that printed before still prints; the rules are in [print.md](../backend/print.md#printing-a-character).
 - **What fresh drops:** the conditions and the held modifiers, and it fills HP, mana, and stamina to their maximums. Perks, skills, spells, and gear stay, since they are the character, not the session. [A]

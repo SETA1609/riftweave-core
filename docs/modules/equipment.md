@@ -1,5 +1,7 @@
 # Equipment
 
+Modified: 2026-12-23
+
 What a character can buy, wear, carry, and use up. The rows are in
 `ruleset/data/equipment/` (`equipment.schema.json`): weapons, armor, and accessories as a
 base in `bases/` plus overrides, consumables and gear as full rows. A base with

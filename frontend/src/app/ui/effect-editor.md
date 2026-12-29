@@ -1,6 +1,6 @@
 # effect-editor.ts
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 `rw-effect-editor` (FE_S28_11): one applied effect of a spell, as `spells/core.json` writes it: the effect ref, magnitude, duration, target, and radius, and a Remove button. Shared by the spell-crafting page (`play/spell_creation`) and the spellbook page's craft card, so the two screens edit an effect with the same fields.
 

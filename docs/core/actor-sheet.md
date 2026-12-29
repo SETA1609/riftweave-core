@@ -1,6 +1,6 @@
 # Actor sheet
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 Players and monsters are one shape. Both are actors: attributes, a level, and skills, with
 derived stats computed by the same function ([derived.md](derived.md)). A monster row is the

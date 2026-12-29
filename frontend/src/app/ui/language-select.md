@@ -1,6 +1,6 @@
 # language-select.ts
 
-Modified: 2026-12-04
+Modified: 2026-12-07
 
 `rw-language-select` (FE_S11_01): the offered languages, each with its flag and its own name (`LANGUAGES` in `context.ts`), bound to `AppContext.locale`.
 

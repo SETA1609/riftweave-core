@@ -1,6 +1,7 @@
 # BE_S07_05_character-from-build-cli A new character from a suggested build, in both apps (backend)
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** one command, `build`, with `list` and `apply` (`backend/contract/build.json`, the rules in `docs/backend/builds.md`); its MCP tool is generated from the contract. `apply` is a creation `finish` of a draft made from the build, then a replay of each level through `progression` `level_up` and `take_perk`. [V 2026-12-10, a Python prototype of the reference agrees with `build_reference.play` on every core build's skills and perks at levels 1, 5, 10, and 30 with no race and no background]
   - **The player's choices are a creation `draft`**, not top-level `name`, `race`, `background`: the vector runners strip a vector's `name` field, so a top-level `name` could never be pinned by a vector, and the draft is the shape creation already takes. The build's attributes and creation perks replace the draft's `points` and `creation_perks`; the draft's `tag_skills` are added after the build's. [A]

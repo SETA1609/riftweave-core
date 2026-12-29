@@ -1,6 +1,7 @@
 # QA_S01_02 Alpha playtest through the human CLI
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** the alpha pass is agent-played through the agent CLI. The owner settled on 2026-12-10 that the terminal app is retired (PO_S23_02), an agent tests the agent CLI, a person tests the web app, and an agent will later test the web app through WebMCP (story S32). So the human pass M5-18 left open is not run; this rerun of `ruleset/scripts/playtest_driver.py` closes the issue. [V 2026-12-10, owner]
 - **Decision:** eight builds, not five: melee, ranged, five casters that together cover the nine colors, and a spellblade. All eight saved sessions (`docs/playtests/sessions/`) reach level 30 and replay to the same actor. [V 2026-12-10, the driver's `session replay` check]

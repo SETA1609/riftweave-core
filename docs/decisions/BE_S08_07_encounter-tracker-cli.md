@@ -1,6 +1,7 @@
 # BE_S08_07_encounter-tracker-cli An offline encounter tracker: initiative and whose turn it is (backend)
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision:** a kernel command `encounter` (operations `start` and `turn_end`) holds the initiative order, whose turn it is, the round, who has acted, and the ambushers ([sessions.md#encounters](../backend/sessions.md#encounters)). As a session step it is campaign state, a `sessionStateAdapters` entry beside `bestiary`: `turn_end` is filled from `session.encounter`, the result is written back, and a replay rebuilds it. Its MCP tool and its HTTP route come from the contract like every command's. [V 2026-11-24, `encounter.json` vectors in Python and through the Go package; `TestAnEncounterRunsAsStepsAndReplays` runs in CI]
   - **The issue's `encounter_start` and `turn_end` steps** are the command's two operations, so a session log reads `{ command: encounter, input: { operation: start } }`. [A]

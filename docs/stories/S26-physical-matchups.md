@@ -1,5 +1,7 @@
 # S26 Choose an attack by damage type
 
+Modified: 2026-12-28
+
 ## S26 Choose an attack by damage type
 
 **Goal:** Compare two attacks against the same defender and explain the difference once.

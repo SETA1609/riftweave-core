@@ -1,6 +1,7 @@
 # GD_S17_07_bow-perk-ladders Bow perk ladders: the longbow and the shortbow
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** two bow ladders, each from level 4 to 24, split by the one weapon property that sets the longbow apart, `heavy` ([weapons.md](../modules/weapons.md#bow-lines-gd_s17_07)).
   - **The held-weapon prerequisite:** `prerequisite.weapon` `{ skill, allow_properties, deny_properties }` on a feature. `take_perk` reads `actor.weapon` `{ skill, properties }` and reports a miss as `{ needs: "weapon", skill, ... }`; an actor with no weapon fails it. `validate.py` fails a perk whose skill no weapon base uses, or whose property mix no weapon base meets (`check_weapon_prerequisites`). The property field is `allow_properties`, because a field named `properties` trips the casing check. [V 2026-12-09, `test_weapon_prerequisites.py`, the progression vectors]

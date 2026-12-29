@@ -1,6 +1,7 @@
 # GD_S05_03_defense-perk-ladders Defense perk ladders: shields, shield bash, evasion, no armor, and armor on casting
 
 Date: 2026-11-19
+Modified: 2026-11-20
 
 - **Decision:** a tiered perk is one row with `ranks` and a new `rank_levels` (the level each tier opens at). `take_perk` (Python and Go) reads `rank_levels[rank held]` as the next tier's level gate in place of `prerequisite.level`, so the build legality test and the playtest driver enforce it with no change of their own. `validate.py` checks that a row's gates number its ranks, that the first gate is its prerequisite level (or 1), and that each step is 3 to 6 levels; it also replays each build's `perks_by_level` and fails a tier taken before its gate. [A]
 - **Non-linear tiers:** Shield Training's +2 / +3 / +4 is not value × tier, so a row may hold `rank_values` (target to one value per tier), read by `emit_perk` and Go's `Feature.EmitAt`. Every other ladder is linear and uses the modifier's value times the tier. [A]

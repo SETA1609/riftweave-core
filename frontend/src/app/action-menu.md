@@ -1,6 +1,6 @@
 # action-menu.ts
 
-Modified: 2026-12-11
+Modified: 2026-12-13
 
 `rw-action-menu` (FE_S08_16), the browser half of the `action_menu` command ([actions.md#the-action-menu](../../../docs/core/actions.md#the-action-menu)). It holds no rule: every entry, cost, and reason on it is the command's answer, in the API and the WebAssembly app alike.
 

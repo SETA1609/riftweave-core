@@ -1,5 +1,7 @@
 # AGENTS.md — Riftweave Ruleset
 
+Modified: 2026-12-29
+
 This file provides guidance to AI coding agents (Grok, Claude Code, Cursor, etc.) when working in this repository.
 
 ## Project Nature
@@ -46,6 +48,8 @@ python ruleset/scripts/run_tests.py   # the same, one process per test file in p
 - `./scripts/clean.sh` is end-of-work only. Run it when the user asks. It deletes the `clean-directories` (Python caches) and the `riftweave-uv-cache` volume. It does not touch `cache/logs/`.
 
 ## Workflow and pull requests
+
+Stamp changed Markdown with `./scripts/stamp-modified.sh` before staging. See [document dates](CONTRIBUTING.md#document-dates).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md#workflow) before starting an issue. In short:
 
@@ -205,7 +209,7 @@ Why, with the compilers' own sources: [docs/theory/dispatch.md](docs/theory/disp
 
 ## Frontend
 
-Changes to `frontend/` follow the conventions in [docs/backend/frontend.md](docs/backend/frontend.md#conventions): Angular 22, signals before RxJS, standalone components split into `.ts`, `.html`, and `.css`, the design guide's look in our own CSS, small reusable components, Vitest for unit tests, and Playwright for end-to-end tests. Explanations go in a sibling `.md` beside each `.ts` file (`i18n.ts` and `i18n.md`), not in code comments; the file keeps one pointer line. Specs keep their comments and have no sibling.
+Changes to `frontend/` follow the conventions in [docs/backend/frontend.md](docs/backend/frontend.md#conventions): Angular 22, signals before RxJS, standalone components split into `.ts`, `.html`, and `.css`, the design guide's look in our own CSS, small reusable components, Vitest for unit tests, and Playwright for end-to-end tests. Explanations of behavior go in a sibling `.md` beside the `.ts` file (`i18n.ts` and `i18n.md`), not in comments inside functions; the file keeps one pointer line. Docstrings and comments outside functions stay. Specs keep their comments and have no sibling.
 
 ## Licensing
 

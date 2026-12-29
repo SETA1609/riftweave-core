@@ -1,6 +1,7 @@
 # APP-25 One settings file that both apps read, export, and import
 
 Date: 2026-11-17
+Modified: 2026-11-18
 
 - **Decision:** the file is `backend/contract/settings.schema.json` (named `.schema.json`, not `settings.json`, so it is not read as a command file; `test_contract.py` lists it beside `command.schema.json` and `common.json`). The keys are the issue's: `riftweave`, `version` (1), `locale`, `theme`, `modules`, `network`, `bestiary`.
 - **One layout, so "exports back unchanged" is byte for byte** [A]: keys sorted, two-space indent, final newline, as Go's encoder writes a map; the frontend sorts keys the same way. The Go rules live in `backend/internal/settings` (used by `riftweave settings`), the frontend's in `settings-file.ts`; the messages match.

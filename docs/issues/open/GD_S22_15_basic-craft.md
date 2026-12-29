@@ -2,7 +2,7 @@
 - Priority: medium
 - Was: GD_S33_01_basic-craft, GD_S08_45_basic-craft
 - Needs: M1-07
-- Modified: 2026-12-24
+- Modified: 2026-12-28
 - Delivery: Pass the same legal and refused inputs to `BE_S22_16_craft-preview-command`.
 - Do: Define a keyed recipe rule using an existing recipe such as `forge_steel_longsword`. Preview the required inputs, output and chance. Resolve one seeded check against the recipe skill, specify the cost of failure, and apply inventory changes once. Leave stations, time and quality to S23. Keep level-up independent.
 - Keys: `core:recipe/forge_steel_longsword`, a replaceable resolution row [A]

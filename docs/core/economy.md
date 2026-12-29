@@ -1,6 +1,6 @@
 # Economy
 
-Modified: 2026-11-15
+Modified: 2026-11-20
 
 Buy, sell, and barter as data. Equipment already carries a `cost` (`quantity` and `unit`) and materials a `value_factor`; this file adds the denominations, the price formula, the merchant rows, and the barter check. The rows are in `ruleset/data/economy/core.json`, the formula in `ruleset/data/formulas/price.json`, the vectors in `ruleset/tests/vectors/economy.json`. Nothing here needs another module loaded: an item with no material is priced at its base cost. [`docs/modules/factions.md`](../modules/factions.md) leaves a standing-based price modifier for later; it would add to the barter shift below, not replace it.
 

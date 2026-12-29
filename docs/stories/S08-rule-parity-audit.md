@@ -1,5 +1,7 @@
 # S08 Check every existing rule has a backend, a page, and an agent path
 
+Modified: 2026-12-28
+
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
 ## S08 Check every existing rule has a backend, a page, and an agent path

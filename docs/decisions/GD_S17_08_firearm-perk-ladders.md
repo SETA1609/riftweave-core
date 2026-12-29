@@ -1,6 +1,7 @@
 # GD_S17_08_firearm-perk-ladders Firearm perk ladders: pistols, long guns, and the blunderbuss
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** three gun lines named by weapon properties, reusing `prerequisite.weapon` of GD_S17_07, and the scatter rule ([combat.md#scatter-weapons](../core/combat.md#scatter-weapons), [weapons.md](../modules/weapons.md#gun-lines-gd_s17_08)). [V 2026-12-09, `run_tests.py` 40 files, `go test ./...`, `validate.py`]
   - **Which gun:** a pistol is a gun with `light`; a long gun a two-handed gun without `scatter`; the blunderbuss carries the new `scatter` property. **The arquebus is the rifle:** no `rifle` base is added, so Bound Rifle (GD_S17_11) copies the arquebus. [A]

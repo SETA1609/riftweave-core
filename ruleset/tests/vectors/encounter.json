@@ -3,70 +3,22 @@
     "name": "start: four characters and two monsters; cael before bram on LCK, wolf before dove on the second roll-off roll; the first turn is on start combat",
     "operation": "start",
     "combatants": [
-      {
-        "id": "aria",
-        "initiative": 12,
-        "agi": 6,
-        "lck": 5
-      },
-      {
-        "id": "bram",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 4
-      },
-      {
-        "id": "cael",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 6
-      },
-      {
-        "id": "dove",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          70
-        ]
-      },
-      {
-        "id": "ogre",
-        "initiative": 14,
-        "agi": 3,
-        "lck": 2
-      },
-      {
-        "id": "wolf",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          12
-        ]
-      }
+      { "id": "aria", "initiative": 12, "agi": 6, "lck": 5 },
+      { "id": "bram", "initiative": 10, "agi": 7, "lck": 4 },
+      { "id": "cael", "initiative": 10, "agi": 7, "lck": 6 },
+      { "id": "dove", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 70] },
+      { "id": "ogre", "initiative": 14, "agi": 3, "lck": 2 },
+      { "id": "wolf", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 12] }
     ],
     "expect": {
       "encounter": {
         "round": 1,
-        "order": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "turn": 0,
         "acted": [],
         "surprise": []
       },
-      "current": {
-        "id": "ogre",
-        "start": "combat"
-      },
+      "current": { "id": "ogre", "start": "combat" },
       "next": "aria"
     }
   },
@@ -75,14 +27,7 @@
     "operation": "turn_end",
     "encounter": {
       "round": 1,
-      "order": [
-        "ogre",
-        "aria",
-        "cael",
-        "bram",
-        "wolf",
-        "dove"
-      ],
+      "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
       "turn": 0,
       "acted": [],
       "surprise": []
@@ -90,24 +35,12 @@
     "expect": {
       "encounter": {
         "round": 1,
-        "order": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "turn": 1,
-        "acted": [
-          "ogre"
-        ],
+        "acted": ["ogre"],
         "surprise": []
       },
-      "current": {
-        "id": "aria",
-        "start": "combat"
-      },
+      "current": { "id": "aria", "start": "combat" },
       "next": "cael"
     }
   },
@@ -116,49 +49,20 @@
     "operation": "turn_end",
     "encounter": {
       "round": 1,
-      "order": [
-        "ogre",
-        "aria",
-        "cael",
-        "bram",
-        "wolf",
-        "dove"
-      ],
+      "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
       "turn": 5,
-      "acted": [
-        "ogre",
-        "aria",
-        "cael",
-        "bram",
-        "wolf"
-      ],
+      "acted": ["ogre", "aria", "cael", "bram", "wolf"],
       "surprise": []
     },
     "expect": {
       "encounter": {
         "round": 2,
-        "order": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "turn": 0,
-        "acted": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "acted": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "surprise": []
       },
-      "current": {
-        "id": "ogre"
-      },
+      "current": { "id": "ogre" },
       "next": "aria"
     }
   },
@@ -166,75 +70,22 @@
     "name": "start with ambushers: round 0 is the surprise round, the ogre first on start surprise, the wolf next",
     "operation": "start",
     "combatants": [
-      {
-        "id": "aria",
-        "initiative": 12,
-        "agi": 6,
-        "lck": 5
-      },
-      {
-        "id": "bram",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 4
-      },
-      {
-        "id": "cael",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 6
-      },
-      {
-        "id": "dove",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          70
-        ]
-      },
-      {
-        "id": "ogre",
-        "initiative": 14,
-        "agi": 3,
-        "lck": 2,
-        "surprise": true
-      },
-      {
-        "id": "wolf",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          12
-        ],
-        "surprise": true
-      }
+      { "id": "aria", "initiative": 12, "agi": 6, "lck": 5 },
+      { "id": "bram", "initiative": 10, "agi": 7, "lck": 4 },
+      { "id": "cael", "initiative": 10, "agi": 7, "lck": 6 },
+      { "id": "dove", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 70] },
+      { "id": "ogre", "initiative": 14, "agi": 3, "lck": 2, "surprise": true },
+      { "id": "wolf", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 12], "surprise": true }
     ],
     "expect": {
       "encounter": {
         "round": 0,
-        "order": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "turn": 0,
         "acted": [],
-        "surprise": [
-          "ogre",
-          "wolf"
-        ]
+        "surprise": ["ogre", "wolf"]
       },
-      "current": {
-        "id": "ogre",
-        "start": "surprise"
-      },
+      "current": { "id": "ogre", "start": "surprise" },
       "next": "wolf"
     }
   },
@@ -243,45 +94,20 @@
     "operation": "turn_end",
     "encounter": {
       "round": 0,
-      "order": [
-        "ogre",
-        "aria",
-        "cael",
-        "bram",
-        "wolf",
-        "dove"
-      ],
+      "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
       "turn": 0,
       "acted": [],
-      "surprise": [
-        "ogre",
-        "wolf"
-      ]
+      "surprise": ["ogre", "wolf"]
     },
     "expect": {
       "encounter": {
         "round": 0,
-        "order": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "turn": 4,
-        "acted": [
-          "ogre"
-        ],
-        "surprise": [
-          "ogre",
-          "wolf"
-        ]
+        "acted": ["ogre"],
+        "surprise": ["ogre", "wolf"]
       },
-      "current": {
-        "id": "wolf",
-        "start": "surprise"
-      },
+      "current": { "id": "wolf", "start": "surprise" },
       "next": "ogre"
     }
   },
@@ -290,47 +116,20 @@
     "operation": "turn_end",
     "encounter": {
       "round": 0,
-      "order": [
-        "ogre",
-        "aria",
-        "cael",
-        "bram",
-        "wolf",
-        "dove"
-      ],
+      "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
       "turn": 4,
-      "acted": [
-        "ogre"
-      ],
-      "surprise": [
-        "ogre",
-        "wolf"
-      ]
+      "acted": ["ogre"],
+      "surprise": ["ogre", "wolf"]
     },
     "expect": {
       "encounter": {
         "round": 1,
-        "order": [
-          "ogre",
-          "aria",
-          "cael",
-          "bram",
-          "wolf",
-          "dove"
-        ],
+        "order": ["ogre", "aria", "cael", "bram", "wolf", "dove"],
         "turn": 0,
-        "acted": [
-          "ogre",
-          "wolf"
-        ],
-        "surprise": [
-          "ogre",
-          "wolf"
-        ]
+        "acted": ["ogre", "wolf"],
+        "surprise": ["ogre", "wolf"]
       },
-      "current": {
-        "id": "ogre"
-      },
+      "current": { "id": "ogre" },
       "next": "aria"
     }
   },
@@ -338,164 +137,45 @@
     "name": "a tie the roll-off has not broken is refused",
     "operation": "start",
     "combatants": [
-      {
-        "id": "aria",
-        "initiative": 12,
-        "agi": 6,
-        "lck": 5
-      },
-      {
-        "id": "bram",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 4
-      },
-      {
-        "id": "cael",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 6
-      },
-      {
-        "id": "dove",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5
-      },
-      {
-        "id": "ogre",
-        "initiative": 14,
-        "agi": 3,
-        "lck": 2
-      },
-      {
-        "id": "wolf",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5
-      }
+      { "id": "aria", "initiative": 12, "agi": 6, "lck": 5 },
+      { "id": "bram", "initiative": 10, "agi": 7, "lck": 4 },
+      { "id": "cael", "initiative": 10, "agi": 7, "lck": 6 },
+      { "id": "dove", "initiative": 9, "agi": 5, "lck": 5 },
+      { "id": "ogre", "initiative": 14, "agi": 3, "lck": 2 },
+      { "id": "wolf", "initiative": 9, "agi": 5, "lck": 5 }
     ],
-    "expect": {
-      "error": "dove and wolf tie: roll off again"
-    }
+    "expect": { "error": "dove and wolf tie: roll off again" }
   },
   {
     "name": "a tie on every roll is refused too",
     "operation": "start",
     "combatants": [
-      {
-        "id": "aria",
-        "initiative": 12,
-        "agi": 6,
-        "lck": 5
-      },
-      {
-        "id": "bram",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 4
-      },
-      {
-        "id": "cael",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 6
-      },
-      {
-        "id": "dove",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          12
-        ]
-      },
-      {
-        "id": "ogre",
-        "initiative": 14,
-        "agi": 3,
-        "lck": 2
-      },
-      {
-        "id": "wolf",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          12
-        ]
-      }
+      { "id": "aria", "initiative": 12, "agi": 6, "lck": 5 },
+      { "id": "bram", "initiative": 10, "agi": 7, "lck": 4 },
+      { "id": "cael", "initiative": 10, "agi": 7, "lck": 6 },
+      { "id": "dove", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 12] },
+      { "id": "ogre", "initiative": 14, "agi": 3, "lck": 2 },
+      { "id": "wolf", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 12] }
     ],
-    "expect": {
-      "error": "dove and wolf tie: roll off again"
-    }
+    "expect": { "error": "dove and wolf tie: roll off again" }
   },
   {
     "name": "an id twice is refused",
     "operation": "start",
     "combatants": [
-      {
-        "id": "aria",
-        "initiative": 12,
-        "agi": 6,
-        "lck": 5
-      },
-      {
-        "id": "bram",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 4
-      },
-      {
-        "id": "cael",
-        "initiative": 10,
-        "agi": 7,
-        "lck": 6
-      },
-      {
-        "id": "dove",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          70
-        ]
-      },
-      {
-        "id": "ogre",
-        "initiative": 14,
-        "agi": 3,
-        "lck": 2
-      },
-      {
-        "id": "wolf",
-        "initiative": 9,
-        "agi": 5,
-        "lck": 5,
-        "rolls": [
-          40,
-          12
-        ]
-      },
-      {
-        "id": "aria",
-        "initiative": 1,
-        "agi": 1,
-        "lck": 1
-      }
+      { "id": "aria", "initiative": 12, "agi": 6, "lck": 5 },
+      { "id": "bram", "initiative": 10, "agi": 7, "lck": 4 },
+      { "id": "cael", "initiative": 10, "agi": 7, "lck": 6 },
+      { "id": "dove", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 70] },
+      { "id": "ogre", "initiative": 14, "agi": 3, "lck": 2 },
+      { "id": "wolf", "initiative": 9, "agi": 5, "lck": 5, "rolls": [40, 12] },
+      { "id": "aria", "initiative": 1, "agi": 1, "lck": 1 }
     ],
-    "expect": {
-      "error": "aria is in the fight twice"
-    }
+    "expect": { "error": "aria is in the fight twice" }
   },
   {
     "name": "turn_end needs the encounter",
     "operation": "turn_end",
-    "expect": {
-      "error": "turn_end needs the encounter"
-    }
+    "expect": { "error": "turn_end needs the encounter" }
   }
 ]

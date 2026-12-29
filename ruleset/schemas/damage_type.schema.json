@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "damage_types": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/damage_type" }
-    }
+    "damage_types": { "type": "array", "items": { "$ref": "#/definitions/damage_type" } }
   },
   "required": ["damage_types"],
   "additionalProperties": false,
@@ -16,7 +13,11 @@
     "damage_type": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key."
+        },
         "label": { "type": "string", "description": "Human-readable display name." },
         "description": { "type": "string" },
         "category": {

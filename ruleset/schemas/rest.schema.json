@@ -5,11 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "rest": {
-      "type": "array",
-      "minItems": 1,
-      "items": { "$ref": "#/definitions/occasion" }
-    },
+    "rest": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/occasion" } },
     "toxicity_decay": {
       "type": "object",
       "description": "How fast stored toxicity falls between rests (docs/core/modifier.md#toxicity).",
@@ -26,7 +22,11 @@
       "properties": {
         "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
         "label": { "type": "string" },
-        "minutes": { "type": "integer", "minimum": 0, "description": "In-world time the occasion takes. 0 for an event such as the end of combat." },
+        "minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "In-world time the occasion takes. 0 for an event such as the end of combat."
+        },
         "recovery": {
           "type": "array",
           "minItems": 5,

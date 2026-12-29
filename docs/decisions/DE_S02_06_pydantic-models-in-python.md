@@ -1,6 +1,7 @@
 # DE_S02_06_pydantic-models-in-python Typed models in the Python scripts with pydantic
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision (owner, 2026-12-10):** the models are generated from the JSON Schemas, never written by hand, so they cannot drift from them. `contract_models.py` bundles a command's contract schemas and every definition they reach into one draft-07 schema and runs `datamodel-code-generator` 0.111.0 on it; the output is committed under `ruleset/scripts/models/`, and `test_contract_models.py` fails until it matches, as `test_contract_diagram.py` does for the diagram. [V 2026-12-10]
 - **Decision:** `derived` first: a small input and result, and the command whose Python and Go readings drifted in BE_S07_05. The Python reference checks a vector's input in `run_vector` only; the runners' internal calls to one another stay unchecked. [V 2026-12-10, every vector passes unchanged]

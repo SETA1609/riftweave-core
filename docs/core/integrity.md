@@ -1,6 +1,6 @@
 # Integrity gates
 
-Modified: 2026-11-20
+Modified: 2026-12-28
 
 What `python ruleset/scripts/validate.py` refuses to pass. JSON Schema alone cannot check that a reference points at something, so the validator and its tests add nine gates on top of it. They close the open items of the data review (`docs/archive/review/findings-data-schemas.md` M3 and M6) and are tested in `ruleset/scripts/test_integrity.py`.
 

@@ -1,6 +1,7 @@
 # FE_S20_09_templates-on-the-sheet-page A character's templates on the sheet
 
 Date: 2026-12-13
+Modified: 2026-12-28
 
 - **Decision:** the panel is `rw-templates-panel` on the play sheet (`play/character`), beside the conditions panel, and runs `character_template` as a session step the sheet saves. [V 2026-12-13: `templates-panel.spec.ts` 16 tests, hidden 9, `play-sheet.spec.ts`, `e2e/templates.spec.ts` and `e2e/play-sheet.spec.ts` on `chromium` and `chromium-wasm`]
 - **Not on `sheet.ts`.** The issue names `rw-sheet`, which is the Quick sheet that `FE_S25_13_drop-the-quick-sheet` removes. The play sheet is the page that holds a character in play, and its saved session is what the command fills from. [A]

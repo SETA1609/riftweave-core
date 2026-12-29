@@ -1,6 +1,7 @@
 # BE_S08_33_arena-mcp-tools Fight in the arena from MCP: held arena tools and the AP audit
 
 Date: 2026-12-12
+Modified: 2026-12-13
 
 - **Decision:** six held tools wrap the `arena` command over the held session (`backend/mcp/arena.go`); each builds a session step and keeps the session, so save and replay need nothing new. `arena_audit` reads the ledger. [V 2026-12-12, `go test ./mcp` (11 arena tests), `go vet`, `go test ./...`, the literals check]
 - **Differences from the issue:**

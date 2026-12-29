@@ -63,6 +63,10 @@ jobs:
         working-directory: frontend
         run: npx --yes npm@11.21.1 ci --no-audit --no-fund
 
+      - name: Check function comments live in sibling documents (FE_S00_08)
+        working-directory: frontend
+        run: npm run check:docs
+
       # The API types follow the contract (FE_S00_05): regenerate them from the server started
       # above and fail on any difference, so a contract change cannot leave openapi.d.ts behind.
       # The regenerated file is kept as an artifact, so it can be committed without a local server.

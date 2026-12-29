@@ -1,6 +1,6 @@
 # Armor System
 
-Modified: 2026-11-19
+Modified: 2026-12-23
 
 Core armor is a slot, a base DR, a weight, a skill, and an evasion penalty. Layering is content, not a requirement. The pipeline is one line: DV roll, then DR, then a resist tag. A skin layer is not required to wear chain.
 

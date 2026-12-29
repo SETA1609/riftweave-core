@@ -1,6 +1,6 @@
 # Attributes
 
-Modified: 2026-11-15
+Modified: 2026-11-20
 
 **Status:** Core (implemented as data + schema)
 

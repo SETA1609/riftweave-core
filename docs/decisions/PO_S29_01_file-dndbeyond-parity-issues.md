@@ -1,6 +1,7 @@
 # PO_S29_01_file-dndbeyond-parity-issues File the D&D Beyond gaps and the campaign manager as stories
 
 Date: 2026-12-06
+Modified: 2026-12-07
 
 - **Decision** (owner, 2026-12-05/06): file what the app misses for parity with D&D Beyond, and a campaign manager in which campaigns work like modules, as stories S29 to S31 and one issue in S25.
 - **The comparison** [V 2026-12-05, the open issues and the web app's routes, against dndbeyond.com: its campaigns page, the Maps VTT pages, and the 2026 development roadmap]. Already filed, so not filed again:

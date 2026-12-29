@@ -1,6 +1,7 @@
 # APP-01 Command contract: commands and their schemas as data
 
 Date: 2026-11-04
+Modified: 2026-11-04
 
 - **Decision:** `backend/contract/<command>.json` holds one file per kernel or module function
   (`name`, `summary`, `doc`, `input_schema`, `result_schema`), checked by

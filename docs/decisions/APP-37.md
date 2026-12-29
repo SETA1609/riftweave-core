@@ -1,6 +1,7 @@
 # APP-37 File the build import and printing issues
 
 Date: 2026-11-17
+Modified: 2026-11-17
 
 - **Decision:** four issues, owner request 2026-11-17: APP-38 (a character from a suggested build), APP-39 (print the current character), APP-40 (spell cards, and custom spells as cards), APP-41 (custom NPCs and monsters, printed). APP-40 and APP-41 are later work, priority low.
 - **A build applies through `progression`** [A]: the app replays the build's level-ups with the rules instead of copying a stored character, so a module that changes a perk or a formula still gives a legal character, or stops at the level that breaks. M6-12's pre-built characters use the same path.

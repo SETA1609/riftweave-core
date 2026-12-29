@@ -1,6 +1,7 @@
 #### GD_S34_25_spells-indigo-to-black Spells for indigo, violet, white, and black: about 65 more
 - Priority: medium
 - Needs: GD_S34_23_effect-pool-150
+- Modified: 2026-12-28
 - Was: GD_S33_09_spells-indigo-to-black, GD_S13_05_spells-indigo-to-black, M6-06
 - Do: The second half of M6-05: bring indigo, violet, white, and black from 7 to 9 spells each to about 22, spread across levels 1 to 30.
 - Keys: new `core:spell/<key>` rows

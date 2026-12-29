@@ -1,6 +1,7 @@
 # FE_S11_08_split-locale-files One locale folder per area, so a new page adds its own words without touching shared files
 
 Date: 2026-11-29
+Modified: 2026-12-07
 
 - **Decision (the spec step):** each top-level key of the old `en.json`, `de.json`, and `es.json` became a folder with one file per language, holding that area's keys without the area's name. The keys a template uses did not change, so no template changed [V 2026-11-29, the Vitest suite (250) and Playwright (84) pass over HTTP and WebAssembly].
 - **Where an area lives:** the ten shared areas the issue names in `frontend/src/locales/<area>/`; `bestiary` and `encounter`, whose pages have folders, in `<page>/locales/`; the eight screens that are one file each (`sheet`, `spells`, `resolution`, `attack`, `playthrough`, `import`, `characters`, `saves`) in `frontend/src/locales/<area>/`, as the issue says [V 2026-11-29, each page area is read by its page's own `.ts` and `.html` only, checked by `i18n.spec.ts`].

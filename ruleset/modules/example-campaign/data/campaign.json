@@ -29,21 +29,11 @@
                 {
                   "kind": "knowledge",
                   "text": "The sluice gate at the shaft was opened from the inside, not broken.",
-                  "check": {
-                    "skill": "core:skill/investigation",
-                    "modifier": 0
-                  }
+                  "check": { "skill": "core:skill/investigation", "modifier": 0 }
                 }
               ],
-              "exits": [
-                {
-                  "to": "flooded_shaft",
-                  "label": "Descend the chapel shaft"
-                }
-              ],
-              "milestone": {
-                "level": 1
-              }
+              "exits": [{ "to": "flooded_shaft", "label": "Descend the chapel shaft" }],
+              "milestone": { "level": 1 }
             },
             {
               "key": "flooded_shaft",
@@ -62,28 +52,16 @@
                 {
                   "key": "shaft_ambush",
                   "label": "Shaft Ambush",
-                  "foes": [
-                    {
-                      "monster": "core:monster/bandit",
-                      "count": 2
-                    }
-                  ]
+                  "foes": [{ "monster": "core:monster/bandit", "count": 2 }]
                 }
               ],
-              "loot": [
-                "bandit_purse"
-              ],
-              "hazards": [
-                "core:hazard/pit_trap"
-              ],
+              "loot": ["bandit_purse"],
+              "hazards": ["core:hazard/pit_trap"],
               "cues": [
                 {
                   "kind": "clue",
                   "text": "A rope on the collar of the shaft has been cut and tied again, recently, by someone who knew mines.",
-                  "check": {
-                    "skill": "core:skill/survival",
-                    "modifier": 0
-                  }
+                  "check": { "skill": "core:skill/survival", "modifier": 0 }
                 },
                 {
                   "kind": "secret",
@@ -94,14 +72,9 @@
                 {
                   "to": "sunken_chapel",
                   "label": "Follow the chapel bell",
-                  "if": {
-                    "flag": "lamp_lit"
-                  }
+                  "if": { "flag": "lamp_lit" }
                 },
-                {
-                  "to": "dry_tunnel",
-                  "label": "Take the low, dry tunnel"
-                }
+                { "to": "dry_tunnel", "label": "Take the low, dry tunnel" }
               ]
             }
           ]
@@ -125,20 +98,11 @@
                 {
                   "kind": "knowledge",
                   "text": "The bell-room was sealed deliberately. The stones of the arch are fitted from outside, not left by a collapse.",
-                  "check": {
-                    "skill": "core:skill/lore",
-                    "modifier": -10
-                  }
+                  "check": { "skill": "core:skill/lore", "modifier": -10 }
                 }
               ],
-              "exits": [
-                {
-                  "to": "the_keeper_below"
-                }
-              ],
-              "milestone": {
-                "level": 2
-              }
+              "exits": [{ "to": "the_keeper_below" }],
+              "milestone": { "level": 2 }
             },
             {
               "key": "dry_tunnel",
@@ -149,29 +113,17 @@
                 {
                   "key": "lantern_watch",
                   "label": "Lantern Watch",
-                  "foes": [
-                    {
-                      "monster": "core:monster/goblin_skirmisher",
-                      "count": 3
-                    }
-                  ]
+                  "foes": [{ "monster": "core:monster/goblin_skirmisher", "count": 3 }]
                 }
               ],
               "cues": [
                 {
                   "kind": "hook",
                   "text": "The goblins are trading the village lamps for passage deeper into the mine. They have been promised a safe way out.",
-                  "check": {
-                    "skill": "core:skill/persuasion",
-                    "modifier": 0
-                  }
+                  "check": { "skill": "core:skill/persuasion", "modifier": 0 }
                 }
               ],
-              "exits": [
-                {
-                  "to": "the_keeper_below"
-                }
-              ]
+              "exits": [{ "to": "the_keeper_below" }]
             },
             {
               "key": "the_keeper_below",
@@ -182,17 +134,10 @@
                 {
                   "key": "drowned_keeper",
                   "label": "The Drowned Keeper",
-                  "foes": [
-                    {
-                      "monster": "core:monster/bandit_captain",
-                      "count": 1
-                    }
-                  ]
+                  "foes": [{ "monster": "core:monster/bandit_captain", "count": 1 }]
                 }
               ],
-              "milestone": {
-                "level": 3
-              }
+              "milestone": { "level": 3 }
             }
           ]
         }

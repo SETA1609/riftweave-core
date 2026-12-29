@@ -1,8 +1,8 @@
 #### FE_S09_09_inventory-and-coins Inventory, equipment, and coins on the sheet (frontend)
 - Priority: high
 - Needs: BE_S09_11_inventory-command, FE_S25_07_current-character-profile-page
+- Modified: 2026-12-28
 - Was: FE_S25_08_inventory-and-coins
-- Modified: 2026-12-06
 - Delivery: Keep the general inventory usable independently. FE_S41_03 adds the single armor choice, FE_S42_03 the optional slots. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond's sheet manages a character's equipment and money. The stored actor already holds `inventory`, `equipped`, and `coins`, but no page lets a player change them.
   - **On the sheet of the current character:**

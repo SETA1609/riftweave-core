@@ -1,8 +1,8 @@
 #### FE_S19_12_campaign-page The GM's campaign page: the chapter, its cues, and the way on (frontend)
 - Priority: high
 - Needs: BE_S19_11_campaign-command
+- Modified: 2026-12-28
 - Was: FE_S29_04_campaign-page
-- Modified: 2026-12-06
 - Delivery: Open a chapter, advance once and compare the saved campaign position with the campaign command. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-05: a GM sees which chapter the table is at, the cues and help for that session, and moves chapters.
   - **The outline:** acts and chapters, with the current one marked and the visited ones ticked.

@@ -1,6 +1,7 @@
 # APP-43 Telemetry in the OpenTelemetry format, and a telemetry setting both apps share
 
 Date: 2026-11-18
+Modified: 2026-11-19
 
 - **Decision:** every component reports in OpenTelemetry's data model as OTLP/JSON, exported by OTLP/HTTP; `docs/backend/observability.md` names the resource, the span per command, one duration histogram, and the log records each component emits. The settings file gains `telemetry` (`mode` off, local, or export; `endpoint`), checked alike by `backend/internal/settings` and `frontend/src/app/settings-file.ts`, with `off` in both apps' defaults. [V 2026-11-18, Go settings tests and the shared fixture]
 - **Sources:** the OTLP JSON encoding, the exporter's default endpoint and environment variables, and the stable `service.*` and `error.type` attributes were read from shallow clones of the three OpenTelemetry repositories at the commits named in observability.md. `devops-tools fetch-docs github` was refused (HTTP 403 from the GitHub API in the sandbox), so the sources are not in `cache/docs/`. [V 2026-11-18, read; the cache is the gap]

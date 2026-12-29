@@ -1,6 +1,7 @@
 # FE_S28_04_spellbook-cast-and-learn Cast, learn, craft, and research spells
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **A panel of the play sheet** (`rw-spellbook`) that emits `casting` and `spellcraft` session steps.
 - **Skill values come from the core** (`progression read_skill`), because the session fills only the written skills and a new character has none, so `casting` refused it [V 2026-12-04, probed against riftweave-server].

@@ -1,5 +1,7 @@
 # Alchemy
 
+Modified: 2026-10-18
+
 Author: SETA1609
 
 A crafting profile. Inputs, a skill roll, an output item that emits effects from the shared pool. No private effect language.

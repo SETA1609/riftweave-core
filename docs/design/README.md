@@ -1,6 +1,6 @@
 # Design guide
 
-Modified: 2026-12-11
+Modified: 2026-12-28
 
 How the Angular app looks: the colors, type, shapes, components, and layouts every screen
 uses (story [S22](../stories/S07-visual-design-system.md)). The guide is adapted from a set of

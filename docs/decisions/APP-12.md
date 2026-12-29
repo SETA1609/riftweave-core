@@ -1,6 +1,7 @@
 # APP-12 Sessions record skill purchases, perks, and learned spells
 
 Date: 2026-11-14
+Modified: 2026-11-14
 
 - **Decision:** taking a perk is a rule, so it is a kernel operation, `progression take_perk`, with vectors in Python and Go, and the session only fills and writes it. Before, the prerequisite check lived only in the playtest driver, and dev mode skips it on purpose. The result lists each failing requirement as data (`unmet`: rank, level, attribute, skill, perk) rather than an error, so a client can show why a perk is not available, and a refused step is logged with `taken: false` and changes nothing. [V 2026-11-14, `progression` vectors]
 - **Decision:** only `type: perk` rows are taken on a level-up; a creation trait, a racial trait, or a universal feature is an error. A skill requirement reads each skill as `read_skill` does on a full sheet (written, else its start), and one skill of a list is enough, as `feature.schema.json` says. [V 2026-11-14]

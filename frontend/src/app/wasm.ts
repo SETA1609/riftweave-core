@@ -1,3 +1,4 @@
+// See wasm.md.
 // The Go core compiled to WebAssembly (docs/backend/frontend.md#the-core-in-the-browser,
 // docs/theory/webassembly.md). It runs `core.Run` in the page, so the app needs no server; it is
 // a transport, and holds no rule.
@@ -65,7 +66,7 @@ export async function startCore(source: CoreSource): Promise<Core> {
   const opened = new Promise<void>((resolve, reject) => {
     host.riftweaveReady = (error) => (error === null ? resolve() : reject(new Error(error)));
   });
-  void go.run(instance); // resolves only when the Go program exits, which it does not
+  void go.run(instance);
   await opened;
   const core = host.riftweave;
   if (!core) {

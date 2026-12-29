@@ -1,5 +1,7 @@
 # Modules
 
+Modified: 2026-12-23
+
 Riftweave is designed to be extended through optional **modules**. Modules allow you to add new mechanics, content, and data without bloating or modifying the core ruleset.
 
 The sentence a module is allowed to say is the kernel contract: [../core/contract.md](../core/contract.md). A module may read an actor snapshot and emit modifiers, packets, or items. It may not call another system's procedure, require another module for a core action to resolve, or invent a second stacking rule.

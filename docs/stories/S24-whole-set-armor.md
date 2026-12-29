@@ -1,5 +1,7 @@
 # S24 Wear one complete armor set
 
+Modified: 2026-12-28
+
 ## S24 Wear one complete armor set
 
 **Goal:** Equip one item for the entire body, replace it or remove it. A shield stays in the offhand. A player can fight and replay a session with no module installed.

@@ -1,5 +1,7 @@
 # S15 Frontend parity
 
+Modified: 2026-12-28
+
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
 ## S15 Frontend parity

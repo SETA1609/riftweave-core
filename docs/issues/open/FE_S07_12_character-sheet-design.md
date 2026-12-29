@@ -1,8 +1,8 @@
 #### FE_S07_12_character-sheet-design The character sheet in the design guide's layout
 - Priority: medium
 - Needs: FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S07_11_app-shell-navigation
+- Modified: 2026-12-28
 - Was: FE_S22_06_character-sheet-design
-- Modified: 2026-11-23
 - Do: Lay out the sheet screen (`sheet.ts`) as in the two sheet mockups, built from the shared components:
   - **Header:** the name, level, ancestry and background, and the export and print buttons; HP, MP, and SP as `rw-resource-meter` with steppers; AP, initiative, load, and move from the core's derived values.
   - **From 1024px, three panes:** attributes (each with its roll target), the phase matrix, defenses, and active conditions; then `rw-roll-target` for the selected skill and the skill list (search, filter by group, tagged skills marked, a roll button per skill); then spells (with `rw-color-badge` and a cast button), equipment and load, and perks.

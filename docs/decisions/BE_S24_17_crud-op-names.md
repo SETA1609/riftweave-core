@@ -1,6 +1,7 @@
 # BE_S24_17_crud-op-names CRUD names for the contract's read operations, starting with `held`
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision (owner, 2026-12-10):** a read is named by CRUD (`list` for many rows, `get` for one; `create`, `update`, `delete` for writes), with the noun added when the operation shares its command with others (`list_perks`, `get_skill`); a rule keeps its verb (`level_up`, `take_perk`, `spend`, `cast`, `rest`, `craft`, `learn`, `trade`, `start`, `step`, `replay`, `check`). What a character has is "a character's perks", never `held`; `owned` is for items only. "Held" in its plain sense stays: a concentration spell held, an item or a weapon held, AP held (`actions` `held`, `held_spent`), the conditions' `held` durations (`conditions`, `rest`), and `held_template`.
 - **Decision:** the `held` names of BE_S08_25 (#597) and BE_S07_05 (#596) are renamed here, in a new branch from `development`, because both were merged before this issue started. Their decision and changelog files stay as written; this file replaces their names:

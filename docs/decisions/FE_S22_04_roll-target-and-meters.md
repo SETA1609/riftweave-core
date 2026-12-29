@@ -1,6 +1,7 @@
 # FE_S22_04_roll-target-and-meters The roll target, the resource meter, and the stepper
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** three components in `frontend/src/app/ui/`, each with a sibling `.md`, and the skill resolution screen rolls through `rw-roll-target`. [V 2026-12-11, `ng test`: 467 passed; Playwright, all projects, with `e2e/menus.spec.ts` in the API and the WebAssembly app]
   - **The roll target computes nothing.** The target is read from `resolution` with a probe roll (50) whenever the request changes, so the number on screen is the core's before any roll; the base and the modifiers listed are read from the request. A roll's margin and tag are the core's `margin`, `tags`, and `success`: `CRIT` and `FUMBLE` outrank `PASS` and `FAIL`. [V 2026-12-11, `roll-target.spec.ts` compares the page with the command for the same roll]

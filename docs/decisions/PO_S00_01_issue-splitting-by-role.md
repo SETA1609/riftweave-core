@@ -1,6 +1,7 @@
 # PO_S00_01_issue-splitting-by-role Better documentation on how issues should be split, with a table reference
 
 Date: 2026-11-18
+Modified: 2026-11-19
 
 - **Decision:** an issue belongs to one role and one story, and its id says both: `<ROLE>_<STORY>_<ISSUE>_<short-description>`, for example `BE_S07_03_character-list-cli`. The roles are in [ROLES.md](../issues/ROLES.md), the format and the old-to-new table in [docs/stories/README.md](../stories/README.md#ids). The issue number restarts in each story (owner, 2026-11-18: a global number would reach 999 soon). FE and BE each own the UX of their own surface, the frontend and the CLIs and TUI; there is no UX role (owner, 2026-11-18). This replaces the `B`/`F`/`T`/`D` prefixes proposed in M5-77, which is dropped.
 - **Why:** a milestone id said nothing about the topic or who picks the work up, and M5 had become a catch-all. A role in the id lets a frontend dev, a game designer, or an agent filter its own work, and a story groups the issues one goal needs.

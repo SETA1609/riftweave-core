@@ -1,6 +1,6 @@
 # profile-switcher.ts
 
-Modified: 2026-12-27
+Modified: 2026-12-28
 
 `rw-profile-switcher` (FE_S25_07): the header's current-character switcher — every saved character with its level, the current one (the profile) selected, and picking another makes it the profile.
 

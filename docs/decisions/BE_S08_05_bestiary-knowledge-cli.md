@@ -1,6 +1,7 @@
 # BE_S08_05_bestiary-knowledge-cli A bestiary, and the GM decides what the players know (backend)
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** a `bestiary` command holds the knowledge rule, `reveal` and `view` ([bestiary.md](../backend/bestiary.md)); listing and filtering the monsters stay the `catalog`'s (BE_S08_10), so the bestiary adds no second monster list.
 - **Marks:** a mark is a monster at `unknown`, `seen`, or `known`, for the table or one player; a player knows the higher of the table's and their own. A reveal replaces the holder's mark in place, so Python and Go replay the same list. [V 2026-11-23, `bestiary` vectors in Python and Go]

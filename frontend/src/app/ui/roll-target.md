@@ -1,6 +1,6 @@
 # roll-target.ts
 
-Modified: 2026-12-11
+Modified: 2026-12-13
 
 `rw-roll-target` (FE_S22_04): the d100 check block of the character sheet mockup. It computes nothing; every number is the `resolution` command's ([resolution.md](../../../../docs/core/resolution.md)).
 

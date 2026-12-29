@@ -1,6 +1,7 @@
 # APP-06 HTTP API server
 
 Date: 2026-11-12
+Modified: 2026-11-12
 
 - **Decision:** `backend/cmd/riftweave-server` serves every command as `POST /v1/commands/{command}`, lists them at `GET /v1/commands`, and serves `GET /openapi.json`. Spec: `docs/backend/api.md`. **[V 2026-11-12, `go test ./cmd/riftweave-server`: every vector over HTTP]**
 - **Decision:** the session endpoints (`POST /v1/sessions`, `/v1/sessions/step`, `/v1/sessions/replay`) are the `session` command with `operation` filled in from the path. The client holds the session JSON; the server keeps no state. **[V 2026-11-12]**

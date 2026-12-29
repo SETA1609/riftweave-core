@@ -1,6 +1,6 @@
 # spells.ts
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 `rw-spells` (FE_S09_02), the spell editor at `/play/spell_creation`: the browser half of BE_S09_01, over the `author` command ([authoring.md](../../../docs/backend/authoring.md)). It adds no rule; every number and problem is the command's.
 

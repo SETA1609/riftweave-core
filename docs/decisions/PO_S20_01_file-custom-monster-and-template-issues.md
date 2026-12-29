@@ -1,6 +1,7 @@
 # PO_S20_01_file-custom-monster-and-template-issues File the custom monster and character template issues
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision:** a new story, S20 Custom monsters and character templates (owner request, 2026-11-20), in two parts.
   - **Custom monsters:** a GD rule for what a GM's own monster skips and keeps (`GD_S20_02`), then the editor in the CLI and TUI (`BE_S20_03`) and in the app (`FE_S20_04`).

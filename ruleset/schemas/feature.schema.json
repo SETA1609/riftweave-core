@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "features": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/feature" }
-    }
+    "features": { "type": "array", "items": { "$ref": "#/definitions/feature" } }
   },
   "required": ["features"],
   "additionalProperties": false,
@@ -16,8 +13,15 @@
     "feature": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "type": {
@@ -27,7 +31,16 @@
         },
         "category": {
           "type": "string",
-          "enum": ["combat", "magic", "stealth", "social", "knowledge", "survival", "utility", "general"],
+          "enum": [
+            "combat",
+            "magic",
+            "stealth",
+            "social",
+            "knowledge",
+            "survival",
+            "utility",
+            "general"
+          ],
           "description": "Perk-tree grouping, mirroring skill categories"
         },
         "prerequisite": {
@@ -69,12 +82,37 @@
               "properties": {
                 "family": { "$ref": "schema.json#/definitions/weaponFamilyRef" },
                 "skill": { "$ref": "schema.json#/definitions/skillRef" },
-                "allow_properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "minItems": 1, "uniqueItems": true },
-                "deny_properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "minItems": 1, "uniqueItems": true }
+                "allow_properties": {
+                  "type": "array",
+                  "items": { "$ref": "schema.json#/definitions/weaponProperty" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "deny_properties": {
+                  "type": "array",
+                  "items": { "$ref": "schema.json#/definitions/weaponProperty" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
               },
               "oneOf": [
-                { "required": ["family"], "not": { "anyOf": [ { "required": ["skill"] }, { "required": ["allow_properties"] }, { "required": ["deny_properties"] } ] } },
-                { "required": ["skill"], "anyOf": [ { "required": ["allow_properties"] }, { "required": ["deny_properties"] } ] }
+                {
+                  "required": ["family"],
+                  "not": {
+                    "anyOf": [
+                      { "required": ["skill"] },
+                      { "required": ["allow_properties"] },
+                      { "required": ["deny_properties"] }
+                    ]
+                  }
+                },
+                {
+                  "required": ["skill"],
+                  "anyOf": [
+                    { "required": ["allow_properties"] },
+                    { "required": ["deny_properties"] }
+                  ]
+                }
               ],
               "additionalProperties": false
             },
@@ -104,19 +142,62 @@
           "description": "The one statement of what this feature does: the contract modifiers it emits (docs/core/modifier.md, M5-35). A perk or creation trait uses source feature:<key> and origin core:origin/trained; racial traits use origin core:origin/innate (docs/modules/race.md#5a-what-a-race-emits).",
           "items": { "$ref": "schema.json#/definitions/modifier" }
         },
-        "unlocks": { "type": "array", "items": { "oneOf": [ { "$ref": "schema.json#/definitions/monsterTemplateRef" }, { "$ref": "schema.json#/definitions/materialRef" }, { "$ref": "schema.json#/definitions/maneuverRef" }, { "$ref": "schema.json#/definitions/stanceRef" } ] }, "uniqueItems": true, "minItems": 1, "description": "What the perk unlocks beyond a number a modifier holds: a summon power or nature (core:monster_template/<key>), or a bound weapon's material (docs/modules/monsters.md#summoned-creatures), or a combat maneuver: a character may attempt a maneuver only while holding a perk that unlocks it, and every maneuver must be unlocked by some perk (docs/core/actions.md#maneuvers), or a fighting stance (core:stance/<key>), which every stance needs as well (docs/core/combat.md#fighting-stances). Each ref must resolve." },
-        "template_only": { "type": "boolean", "const": true, "description": "Only a character template grants this perk (its `perks` list names core:feature/<key>); take_perk refuses it at a level up with the unmet entry needs template (GD_S20_16). A perk only: validate.py fails it on any other type, and fails it when no template grants it." },
-        "unlocks_at_rank": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 2 }, "minProperties": 1, "description": "The rank at which a listed unlock opens, keyed by the ref in `unlocks` (Heads Down unlocks Pinning Fire at its second tier); an unlock not named opens at rank 1 (GD_S17_06)." },
-        "excludes": { "type": "array", "items": { "$ref": "schema.json#/definitions/featureRef" }, "minItems": 1, "uniqueItems": true, "description": "Perks this one blocks (GD_S05_04): an actor holding this perk cannot take them, and one holding them cannot take this. Rows list each other, so a line blocks a line (the trip line blocks the disarm line). Checked by take_perk and validate.py." },
-        "rider": { "$ref": "schema.json#/definitions/maneuverRef", "description": "A rider perk (GD_S05_04): after each plain attack that hits, the maneuver's attempt follows: the defender saves or takes its effects and events (docs/core/actions.md#rider-perks). It needs a perk that unlocks the maneuver; the rider lines exclude each other (`excludes`)." },
-        "summon_bonus": { "$ref": "schema.json#/definitions/summonBonusRef", "description": "A summon bonus this perk grants: the caster's attribute modifier adds to that group of a summoned creature's attributes (docs/modules/magic.md#summon-groups). The ref must resolve." },
-        "bound_weapon_effects": { "type": "array", "items": { "$ref": "schema.json#/definitions/appliedEffect" }, "minItems": 1, "description": "On-hit effects this perk adds to the holder's bound weapons (docs/modules/magic.md#bound-weapons); each must declare the enchantment channel. Every held perk's effects add." },
+        "unlocks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "schema.json#/definitions/monsterTemplateRef" },
+              { "$ref": "schema.json#/definitions/materialRef" },
+              { "$ref": "schema.json#/definitions/maneuverRef" },
+              { "$ref": "schema.json#/definitions/stanceRef" }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "description": "What the perk unlocks beyond a number a modifier holds: a summon power or nature (core:monster_template/<key>), or a bound weapon's material (docs/modules/monsters.md#summoned-creatures), or a combat maneuver: a character may attempt a maneuver only while holding a perk that unlocks it, and every maneuver must be unlocked by some perk (docs/core/actions.md#maneuvers), or a fighting stance (core:stance/<key>), which every stance needs as well (docs/core/combat.md#fighting-stances). Each ref must resolve."
+        },
+        "template_only": {
+          "type": "boolean",
+          "const": true,
+          "description": "Only a character template grants this perk (its `perks` list names core:feature/<key>); take_perk refuses it at a level up with the unmet entry needs template (GD_S20_16). A perk only: validate.py fails it on any other type, and fails it when no template grants it."
+        },
+        "unlocks_at_rank": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 2 },
+          "minProperties": 1,
+          "description": "The rank at which a listed unlock opens, keyed by the ref in `unlocks` (Heads Down unlocks Pinning Fire at its second tier); an unlock not named opens at rank 1 (GD_S17_06)."
+        },
+        "excludes": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/featureRef" },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Perks this one blocks (GD_S05_04): an actor holding this perk cannot take them, and one holding them cannot take this. Rows list each other, so a line blocks a line (the trip line blocks the disarm line). Checked by take_perk and validate.py."
+        },
+        "rider": {
+          "$ref": "schema.json#/definitions/maneuverRef",
+          "description": "A rider perk (GD_S05_04): after each plain attack that hits, the maneuver's attempt follows: the defender saves or takes its effects and events (docs/core/actions.md#rider-perks). It needs a perk that unlocks the maneuver; the rider lines exclude each other (`excludes`)."
+        },
+        "summon_bonus": {
+          "$ref": "schema.json#/definitions/summonBonusRef",
+          "description": "A summon bonus this perk grants: the caster's attribute modifier adds to that group of a summoned creature's attributes (docs/modules/magic.md#summon-groups). The ref must resolve."
+        },
+        "bound_weapon_effects": {
+          "type": "array",
+          "items": { "$ref": "schema.json#/definitions/appliedEffect" },
+          "minItems": 1,
+          "description": "On-hit effects this perk adds to the holder's bound weapons (docs/modules/magic.md#bound-weapons); each must declare the enchantment channel. Every held perk's effects add."
+        },
         "command": {
           "type": "object",
           "description": "The orders this perk gives a summoner's summons (docs/core/commanding.md): the AP an ordered summon adds to its next turn, how many summons one order reaches, and for how many turns.",
           "properties": {
             "ap": { "type": "integer", "minimum": 1 },
-            "reach": { "type": "string", "enum": ["one", "all"], "description": "One summon per order, or every active summon." },
+            "reach": {
+              "type": "string",
+              "enum": ["one", "all"],
+              "description": "One summon per order, or every active summon."
+            },
             "turns": { "type": "integer", "minimum": 1 }
           },
           "required": ["ap", "reach", "turns"],
@@ -126,10 +207,26 @@
           "type": "object",
           "description": "What this perk lends to allies within range: the holder's attribute modifier on a group of attributes, as a morale modifier for some turns (docs/core/share.md, M3-14). Started by the inspire action.",
           "properties": {
-            "bonus": { "$ref": "schema.json#/definitions/summonBonusRef", "description": "The group lent to, and the attribute read, with a share per rank: a row of summons/bonuses.json. The ref must resolve." },
-            "range": { "type": "number", "exclusiveMinimum": 0, "description": "Units: an ally farther away gets nothing." },
-            "turns": { "type": "integer", "minimum": 1, "description": "How many turns the lent bonus lasts." },
-            "rank_share": { "type": "array", "minItems": 1, "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "description": "The share of the modifier per rank for this perk, in place of the group's (a tier-2 perk lends all of it at rank 1)." }
+            "bonus": {
+              "$ref": "schema.json#/definitions/summonBonusRef",
+              "description": "The group lent to, and the attribute read, with a share per rank: a row of summons/bonuses.json. The ref must resolve."
+            },
+            "range": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Units: an ally farther away gets nothing."
+            },
+            "turns": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "How many turns the lent bonus lasts."
+            },
+            "rank_share": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "description": "The share of the modifier per rank for this perk, in place of the group's (a tier-2 perk lends all of it at rank 1)."
+            }
           },
           "required": ["bonus", "range", "turns"],
           "additionalProperties": false

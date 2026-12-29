@@ -1,6 +1,7 @@
 # PO_S08_31_file-arena-issues File the arena issues
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** file an arena in four issues: `BE_S08_32` (the `arena` command over the encounter tracker and the action menu), `BE_S08_33` (the held arena MCP tools and `arena_audit`), `FE_S08_34` (the arena page), and `QA_S08_35` (playtests in prose that an agent runs). Owner request, 2026-12-11.
 - **No arena issue existed** [V 2026-12-11, searched `docs/issues/open` and `done` for arena, playtest, and encounter]. The nearest are the encounter tracker (`BE_S08_07`, done), the action menu (`BE_S08_15`, `FE_S08_16`), the level 1 driver (`QA_S01_07`), and the agent and human pass (`QA_S01_14`), which fights through `session_start` and `session_step`, with no AP check.

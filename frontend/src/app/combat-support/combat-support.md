@@ -1,6 +1,6 @@
 # combat-support
 
-Modified: 2026-12-04
+Modified: 2026-12-29
 
 `rw-combat-support` (FE_S28_06), the route `play/combat_support` under GM tools: the commands a table needs around an attack. Laid out as the older bestiary mockup's two panes (since replaced, PO_S22_14): the blocks listed on the left, the picked one on the right; one column on a phone. Nothing is saved to a game, and no rule is here.
 
@@ -17,3 +17,11 @@ Modified: 2026-12-04
 - **The choices** are data: the hands and phases are the enums of `schema.json`, the stances the rows of `stances/core.json`. The two overwatch maneuvers are constants.
 
 References: [combat.md](../../../../docs/core/combat.md), [actions.md](../../../../docs/core/actions.md), [commanding.md](../../../../docs/core/commanding.md), [share.md](../../../../docs/core/share.md), [wuxing.md](../../../../docs/modules/wuxing.md).
+
+## Notes moved from the code
+
+### `CombatSupport.constructor`
+
+At `effect(() => {`:
+
+The tab's label is a wuxing word: fetched only once the module is on.

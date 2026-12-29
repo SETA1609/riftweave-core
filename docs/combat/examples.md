@@ -1,5 +1,7 @@
 # Combat examples
 
+Modified: 2026-11-20
+
 The worked examples live in [`docs/modules/combat.md`](../modules/combat.md#9-worked-examples). Every step in them is a vector in `ruleset/tests/vectors/combat.json`, so CI checks the numbers on every pull request.
 
 | Example | Vectors | Shows |

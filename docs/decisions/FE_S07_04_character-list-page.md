@@ -1,6 +1,7 @@
 # FE_S07_04_character-list-page A character list, and characters travel between players and the GM as files (frontend)
 
 Date: 2026-11-21
+Modified: 2026-11-21
 
 - **Decision:** the Characters page (`/characters`) and the `Characters` service keep the browser's character list and import by the CLI's sync rule, with its outcomes and notes word for word; a refused import shows its note, and a diverged one shows both sides and keeps the one picked. No contract or core change: the data is checked by `stored_actor`, as the Import page does. [V 2026-11-21, `characters.spec.ts`, `e2e/characters.spec.ts` on the API and WebAssembly builds]
 - **Storage:** a database of its own, `riftweave-characters`, rather than a second store in `riftweave`, so the saves' database needs no version upgrade and an old browser's saves are untouched. [A]

@@ -1,6 +1,7 @@
 # FE_S25_06_character-roster-page The character roster
 
 Date: 2026-12-13
+Modified: 2026-12-28
 
 - **Decision:** the roster is the existing character list page (`/characters`) with filters, a sort, race and background on each card, a profile mark and select button, and a delete that asks first. [V 2026-12-13: `roster.spec.ts` 19 tests, `character-list.spec.ts` 18, hidden 13, `e2e/characters.spec.ts` on `chromium` and `chromium-wasm`]
 - **No new `roster-card` component.** The issue named `ui/roster-card.*`; the existing `rw-entity-card` (FE_S08_20) already shows a character with its meta slot, so race, background, the mark, and the buttons go in that slot. A second card would copy it. [A]

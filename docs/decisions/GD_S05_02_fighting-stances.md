@@ -1,6 +1,7 @@
 # GD_S05_02_fighting-stances Fighting stances: toggles a perk unlocks
 
 Date: 2026-11-19
+Modified: 2026-11-20
 
 - **Decision:** a `stances` collection (`ruleset/data/stances/core.json`, `stance.schema.json`), not stance-typed features. A perk with the stance's key names `core:stance/<key>` in its `unlocks` (the maneuver pattern), and `validate.py` fails a stance no perk unlocks, or a stance modifier whose origin is not `core:origin/martial`, whose source is not `stance:<key>`, or whose duration is not `while_applied`. A row holds the loadout it needs and its modifiers; the AP rules (0 at the start of the own turn, 1 mid-turn) and the parry divisor (4) are the file's `rules`. [A]
 - **A new `stance` command and kernel function** (Python and Go) runs the toggle: take, change, end, and a loadout change that ends a stance it no longer fits. An event names exactly one of them; more than one is an error, so a loadout change is never dropped (review, 2026-11-19). It returns the active stance's modifiers, which the caller passes to `combat` (defender) and `attack_sequence` (attacker), as perks already are. `combat` and `attack_sequence` do not take a stance key, so a stance needs no second code path. [A]

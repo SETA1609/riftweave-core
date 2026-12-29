@@ -1,3 +1,4 @@
+// See attack.md.
 // The attack resolver: every combat input is a field, every roll an input, and the result is shown
 // in pipeline order (docs/core/combat.md).
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
@@ -89,12 +90,10 @@ export class Attack {
     try {
       const skill = await this.skillOf(actor);
       const value = await this.api.readSkill(actor, skill);
-      // A number the player typed is theirs.
       if (!this.typed.skill) this.attackerSkill.set(value);
       const luck = (actor.attributes as unknown as Record<string, unknown> | undefined)?.lck;
       if (typeof luck === 'number' && !this.typed.luck) this.luck.set(luck);
     } catch {
-      // Leave the form's defaults when the core cannot answer.
     }
   }
 

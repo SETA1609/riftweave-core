@@ -6,33 +6,15 @@
   "size": "tiny",
   "level": 1,
   "loot": [{ "table": "grave_goods" }],
-  "attributes": {
-    "str": 1,
-    "end": 2,
-    "agi": 6,
-    "per": 6,
-    "wil": 3
-  },
-  "tags": [
-    "familiar"
-  ],
+  "attributes": { "str": 1, "end": 2, "agi": 6, "per": 6, "wil": 3 },
+  "tags": ["familiar"],
   "growth": {
     "attributes": {
-      "str": {
-        "per_level": 0.1
-      },
-      "end": {
-        "per_level": 0.2
-      },
-      "agi": {
-        "per_level": 0.4
-      },
-      "per": {
-        "per_level": 0.4
-      },
-      "wil": {
-        "per_level": 0.2
-      }
+      "str": { "per_level": 0.1 },
+      "end": { "per_level": 0.2 },
+      "agi": { "per_level": 0.4 },
+      "per": { "per_level": 0.4 },
+      "wil": { "per_level": 0.2 }
     },
     "damage_per_level": 0.25
   }

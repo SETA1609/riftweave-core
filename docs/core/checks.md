@@ -1,5 +1,7 @@
 # Checks
 
+Modified: 2026-11-20
+
 A check is one call of the [resolution function](resolution.md) against one skill. Rows live in `ruleset/data/checks/core.json`, schema `check.schema.json`. A row names a common use of a skill, so a game, a GM, a hazard, or a recipe can point at one shared key and not restate which skill rolls.
 
 Fallout lists what each skill is for next to the skill. Riftweave keeps that list as rows, so a tool can read it. **[U]**

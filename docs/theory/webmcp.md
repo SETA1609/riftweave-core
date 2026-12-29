@@ -1,6 +1,6 @@
 # WebMCP: a web page as a tool server for agents
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 This page is background for story S32, in which the web app offers its commands to an agent in the browser. It covers what WebMCP is, how a page registers tools, what the browser does and does not check, the risks the spec names, and what that means for this repo. The repo's choices are in [FE_S32_02](../decisions/FE_S32_02_webmcp-spec-spike.md), and the stdio MCP server is described in [mcp.md](../backend/mcp.md).
 

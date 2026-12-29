@@ -1,8 +1,8 @@
 #### BE_S38_13_battle-grid-steps Online table: a shared battle grid, and the initiative list in sync (backend)
 - Priority: low
 - Needs: BE_S38_11_gm-approval-supabase, BE_S08_07_encounter-tracker-cli, GD_S19_02_movement-distance-per-ap
+- Modified: 2026-12-28
 - Was: BE_S37_09_battle-grid-steps, BE_S10_05_battle-grid-steps, APP-35, split by role on 2026-11-18: this is the backend half (the contract, the Go core, the vectors, and the MCP tool; nothing for the retired terminal app, PO_S23_02); the browser half is `FE_S38_14_battle-grid-page`
-- Modified: 2026-11-23
 - Delivery: Use one movement step in FE_S10_06, then compare token positions and AP against session replay. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-16: online is an addition, not a requirement. Rules always resolve on each device's own core (APP-14), offline or not; a room (APP-17, APP-18) adds what a table needs to share when its players are apart. **Battle grid:** a square grid (one cell is one square; a `move` covers floor(speed / 2) squares, which the `actions` command returns as `squares`, [actions.md](../../core/actions.md#how-far-a-move-goes) [V 2026-11-21]) with a token per character and monster; the GM sets its size and may hide monsters players have not seen (APP-29's marks); a player drags only their own token, and a move is a step the GM approves when the room says so (APP-18). Token positions are session steps, so they replay [A]; pointing at a cell stays an ephemeral broadcast (APP-18). **Initiative and turn:** APP-34's encounter list, current turn, and round are shown to every member from the room's log, and the player whose turn it is is highlighted on every screen. FE_S10_06 provides the interactive grid. Agents move tokens through session steps.
 - Keys: grid size and token positions as session steps; the room's encounter view

@@ -1,6 +1,7 @@
 # BE_S20_12_custom-monster-template-choice A custom monster picks its templates and its base (backend)
 
 Date: 2026-12-12
+Modified: 2026-12-13
 
 - **Decision:** `monster new` and `monster_new` take templates (`slot=key`, one per slot) and overrides, `--from` and `from` take a saved custom monster (`custom:monster/<key>`), and `monster options` and `monster_options` list the choices. [V 2026-12-12, `go test ./...` with `monsters_test.go`, `monsters_test.go` of the CLI, and `mcp_test.go`; `go vet`; literals check]
   - **Composition is the core's.** `monster.Compose` takes the GM's other monsters by key, resolves `custom:monster/<key>` as it resolves `core:monster/<key>` (a derived monster states its level, templates and slots carry through), and seeds its chain with the row's own key, so any cycle is refused with its chain. The library only gathers the saved rows. [A]

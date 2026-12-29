@@ -1,8 +1,8 @@
 #### GD_S24_18_whole-set-armor Define one equipped item as the whole armor set
 - Priority: medium
 - Needs: GD_S01_19_worn-armor-against-the-damage-bands
+- Modified: 2026-12-28
 - Was: GD_S41_01_whole-set-armor
-- Modified: 2026-12-24
 - Delivery: Pass the same legal and refused inputs to `BE_S24_19_equip-armor-set`.
 - Do: Reconcile the current piece sum in combat and sessions with the new core rule. Define a keyed equipment policy for zero or one body set. Keep material, weight, armor class, evasion and DR consistent with the worn-set bands. Count a separate shield once. Preserve item references and specify how existing multi-piece saves are recognized without losing inventory or changing old replays. Reserve slot and layer combinations for S25.
 - Keys: Equipment policy key [A], `core:armor/steel_chainmail`, `armor_dr`, `shield_dr`

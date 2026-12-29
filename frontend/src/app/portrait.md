@@ -1,5 +1,7 @@
 # portrait.ts
 
+Modified: 2026-12-13
+
 A character's portrait made in the browser (FE_S08_20, [files.md](../../../docs/backend/files.md#the-portrait)).
 
 - `portraitFrom` takes any image the browser decodes, crops its centre square, and scales it to

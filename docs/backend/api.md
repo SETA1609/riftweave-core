@@ -1,6 +1,6 @@
 # HTTP API
 
-Modified: 2026-11-23
+Modified: 2026-12-23
 
 `riftweave-server` serves the core over HTTP (APP-06). It is an adapter: it parses the request,
 calls `core.Run` with the command name and the body, and writes the result. It holds no rule and

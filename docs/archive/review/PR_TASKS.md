@@ -1,5 +1,7 @@
 # PR Tasks — Project Review (2026-07-02)
 
+Modified: 2026-11-09
+
 ## PR-1: Equipment reference migration (H1)
 
 **Status:** In progress on `review/project-review`

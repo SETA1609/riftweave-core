@@ -1,6 +1,7 @@
 # GD_S17_05_ranged-full-attack The full attack and the extra-strike perks with ranged weapons
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** the attack by loadout covers ranged weapons ([combat.md#ranged-loadouts](../core/combat.md#ranged-loadouts)).
   - **Vocabulary:** `mainHand` gains `bow`, `hand_gun` (a hand crossbow or a pistol), `long_gun` (a two-handed crossbow, the arquebus, the blunderbuss), and `light_thrown`; `offHand` gains `hand_gun` and `light_thrown`. They are `ranged_hands` in `attack_sequences/core.json`, so which kinds strike at range is data. [A]

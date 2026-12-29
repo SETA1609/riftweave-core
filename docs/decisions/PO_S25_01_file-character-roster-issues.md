@@ -1,6 +1,7 @@
 # PO_S25_01_file-character-roster-issues File the character roster, profile, and creation flow issues
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision** (owner, 2026-11-24): story S25 for the character roster, the profile, and a step-by-step creation flow.
   - **GD:** `GD_S25_02` adds sex and a starting perk to the creation rules.

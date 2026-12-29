@@ -1,6 +1,7 @@
 # GD_S19_09_initiative-ties One rule for initiative ties
 
 Date: 2026-11-21
+Modified: 2026-11-21
 
 - **Decision:** an initiative tie breaks by the higher AGI, then the higher LCK, then a d100 roll-off, lowest first. The rule is written once, in [derived.md](../core/derived.md#initiative-ties); [combat.md §7](../modules/combat.md#7-initiative) and `BE_S08_07_encounter-tracker-cli` link to it, and `test_initiative_ties.py` fails a rule doc that states its own. [V 2026-11-21]
 - **Why:** combat.md said AGI then a d100 roll-off, and the encounter tracker's issue said AGI, then LCK, then the GM's order.

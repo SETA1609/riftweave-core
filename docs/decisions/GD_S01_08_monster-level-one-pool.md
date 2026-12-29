@@ -1,6 +1,7 @@
 # GD_S01_08_monster-level-one-pool A monster's fighting skills count its first level
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision (owner, 2026-12-10, a bug):** a monster's unwritten fighting skill (category `combat` or `magic`) is `min(skill_cap, start + per_level × level)`, not `× (level − 1)`. A level counts one pool, the first included, as a level 1 player has already spent the creation pool. `per_level` stays 17. [V 2026-12-10, `monster_sheet` vectors in Python and Go]
 - **Effect at level 1:** the QA_S01_05 bandit goes from attack 11 and evasion 13 (crits only, 3 to 6 percent) to 28 and 30, against player tag skills of 27 to 38. A monster now reaches the cap of 100 one level earlier (level 5 for a start of 15).

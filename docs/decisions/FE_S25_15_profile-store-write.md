@@ -1,6 +1,7 @@
 # FE_S25_15_profile-store-write Select and clear the current character in the web app
 
 Date: 2026-12-12
+Modified: 2026-12-13
 
 - **Decision:** `CharacterStore` gains `select(profile)` and `unselect()`; `Characters` gains `select(id)`, `unselect()`, and a `current` signal that `load()` fills. IndexedDB writes the one key `current` in the `profile` store; the in-memory store keeps it too and clears it when its character is removed. [V 2026-12-12, `characters.spec.ts` 30 of 30 over both stores, the full unit suite 461 passed, `tsc`]
 - **`select` loads first,** so a page that has not loaded the list still finds the character; an unsaved id throws before anything is written.

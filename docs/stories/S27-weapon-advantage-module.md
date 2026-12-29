@@ -1,5 +1,7 @@
 # S27 Weapon advantage module
 
+Modified: 2026-12-28
+
 ## S27 Weapon advantage module
 
 **Goal:** An optional module, the first a module author reads: blunt, blades, and piercing beat and lose to each other by skill, as situation rows.
