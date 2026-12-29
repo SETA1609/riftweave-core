@@ -5,8 +5,16 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "situations": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/situation" } },
-    "called_shots": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/calledShot" } }
+    "situations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/situation" }
+    },
+    "called_shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/calledShot" }
+    }
   },
   "required": ["situations", "called_shots"],
   "additionalProperties": false,
@@ -42,7 +50,11 @@
           "items": { "type": "string", "enum": ["melee", "ranged"] },
           "description": "Ranges that cannot attack in this situation; the pipeline returns an error."
         },
-        "adds": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "A modifier target (modifier_targets/core.json): while the row applies, the attacker's live modifiers on it add to the attack, at any range; outside the row they add nothing (docs/core/combat.md#situations-and-called-shots)." },
+        "adds": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "A modifier target (modifier_targets/core.json): while the row applies, the attacker's live modifiers on it add to the attack, at any range; outside the row they add nothing (docs/core/combat.md#situations-and-called-shots)."
+        },
         "deliveries": {
           "type": "array",
           "uniqueItems": true,
@@ -51,7 +63,12 @@
         }
       },
       "required": ["key", "label", "description"],
-      "anyOf": [{ "required": ["melee"] }, { "required": ["ranged"] }, { "required": ["forbids"] }, { "required": ["adds"] }],
+      "anyOf": [
+        { "required": ["melee"] },
+        { "required": ["ranged"] },
+        { "required": ["forbids"] },
+        { "required": ["adds"] }
+      ],
       "additionalProperties": false
     },
     "rider": {
@@ -60,7 +77,10 @@
       "properties": {
         "condition": { "$ref": "schema.json#/definitions/conditionRef" },
         "event": { "type": "string", "enum": ["disarm"] },
-        "check": { "$ref": "schema.json#/definitions/ability", "description": "The defender avoids the rider on a successful check of this attribute." },
+        "check": {
+          "$ref": "schema.json#/definitions/ability",
+          "description": "The defender avoids the rider on a successful check of this attribute."
+        },
         "turns": { "type": "integer", "minimum": 1 }
       },
       "oneOf": [{ "required": ["condition"] }, { "required": ["event"] }],
@@ -71,8 +91,16 @@
       "properties": {
         "key": { "$ref": "#/definitions/key" },
         "label": { "type": "string", "minLength": 1 },
-        "attack": { "type": "integer", "maximum": 0, "description": "An add on the attack target." },
-        "damage_multiplier": { "type": "number", "exclusiveMinimum": 0, "description": "Multiplies the damage dice before the crit; rounded down." },
+        "attack": {
+          "type": "integer",
+          "maximum": 0,
+          "description": "An add on the attack target."
+        },
+        "damage_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Multiplies the damage dice before the crit; rounded down."
+        },
         "riders": { "type": "array", "items": { "$ref": "#/definitions/rider" } }
       },
       "required": ["key", "label", "attack", "damage_multiplier"],

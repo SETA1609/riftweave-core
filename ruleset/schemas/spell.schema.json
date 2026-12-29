@@ -7,7 +7,9 @@
     "$schema": { "type": "string" },
     "spells": {
       "type": "array",
-      "items": { "oneOf": [ { "$ref": "#/definitions/spell" }, { "$ref": "#/definitions/spellWithBase" } ] }
+      "items": {
+        "oneOf": [{ "$ref": "#/definitions/spell" }, { "$ref": "#/definitions/spellWithBase" }]
+      }
     }
   },
   "required": ["spells"],
@@ -16,32 +18,81 @@
     "spell": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "color": { "$ref": "schema.json#/definitions/color" },
-        "level": { "type": "integer", "minimum": 1, "maximum": 30, "description": "The spell's place on the level scale; a dispel of magnitude N ends standing spells of level N or below (docs/core/casting.md)." },
-        "delivery": { "type": "string", "enum": ["single", "area", "instant"], "description": "How an offensive spell reaches its target, which decides the defense (docs/core/casting.md#delivery-and-saves)." },
-        "save": { "description": "What an instant spell's target rolls: an attribute or a skill.", "oneOf": [ { "type": "object", "properties": { "attribute": { "$ref": "schema.json#/definitions/ability" } }, "required": ["attribute"], "additionalProperties": false }, { "type": "object", "properties": { "skill": { "$ref": "schema.json#/definitions/skillRef" } }, "required": ["skill"], "additionalProperties": false } ] },
-        "concentration": { "type": "boolean", "description": "True if the caster holds the spell; a caster holds one, and a new one ends the old (docs/core/casting.md)." },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "The spell's place on the level scale; a dispel of magnitude N ends standing spells of level N or below (docs/core/casting.md)."
+        },
+        "delivery": {
+          "type": "string",
+          "enum": ["single", "area", "instant"],
+          "description": "How an offensive spell reaches its target, which decides the defense (docs/core/casting.md#delivery-and-saves)."
+        },
+        "save": {
+          "description": "What an instant spell's target rolls: an attribute or a skill.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": { "attribute": { "$ref": "schema.json#/definitions/ability" } },
+              "required": ["attribute"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": { "skill": { "$ref": "schema.json#/definitions/skillRef" } },
+              "required": ["skill"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "concentration": {
+          "type": "boolean",
+          "description": "True if the caster holds the spell; a caster holds one, and a new one ends the old (docs/core/casting.md)."
+        },
         "effects": {
           "type": "array",
           "description": "The applied effects. At least one, unless the spell has a summon block.",
           "items": { "$ref": "schema.json#/definitions/appliedEffect" }
         },
-        "summon": { "$ref": "#/definitions/summon", "description": "What a summon spell calls, in place of a core:effect/summon entry (docs/core/casting.md#summons)." },
+        "summon": {
+          "$ref": "#/definitions/summon",
+          "description": "What a summon spell calls, in place of a core:effect/summon entry (docs/core/casting.md#summons)."
+        },
         "cost": {
           "type": "object",
           "description": "Casting cost: any reagents. The mana is never stored: every reader computes it from the effects by the spellcraft cost formula (docs/modules/magic.md#cost-formula, DE_S02_05), so a row or override that writes mana fails. Magic is paid in mana at a table and in real time alike; no spell costs stamina (docs/core/actions.md#one-rule-set-two-clocks).",
           "properties": {
-            "reagents": { "type": "array", "items": { "$ref": "schema.json#/definitions/ingredientRef" }, "description": "Ingredient refs (namespaced core:ingredient/<key>) used as reagents for this spell" }
+            "reagents": {
+              "type": "array",
+              "items": { "$ref": "schema.json#/definitions/ingredientRef" },
+              "description": "Ingredient refs (namespaced core:ingredient/<key>) used as reagents for this spell"
+            }
           },
           "additionalProperties": false
         },
         "cooldown": { "type": "number", "minimum": 0, "description": "Cooldown in seconds" },
-        "template": { "type": "boolean", "default": false, "description": "True for a plain learnable spell, one per target shape, whose mana cost and cast threshold are exactly the cost formula's (docs/modules/magic.md#template-spells)." },
-        "custom": { "type": "boolean", "description": "True for player-made (spellmaking) spells; false or omitted for authored content" }
+        "template": {
+          "type": "boolean",
+          "default": false,
+          "description": "True for a plain learnable spell, one per target shape, whose mana cost and cast threshold are exactly the cost formula's (docs/modules/magic.md#template-spells)."
+        },
+        "custom": {
+          "type": "boolean",
+          "description": "True for player-made (spellmaking) spells; false or omitted for authored content"
+        }
       },
       "required": ["key", "label", "description", "color", "level", "effects"],
       "additionalProperties": false,
@@ -53,11 +104,21 @@
       "description": "A summon block. The base part, group and duration, is all a single summon needs; the minion part, minion and count, is only for minion spells (docs/core/casting.md#minions).",
       "properties": {
         "group": { "$ref": "schema.json#/definitions/summonRef" },
-        "duration": { "type": "number", "exclusiveMinimum": 0, "description": "Seconds the creatures stay." },
-        "minion": { "type": "boolean", "description": "True for a minion spell: the creatures are minions, outside the summon limit and its bonuses." },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds the creatures stay."
+        },
+        "minion": {
+          "type": "boolean",
+          "description": "True for a minion spell: the creatures are minions, outside the summon limit and its bonuses."
+        },
         "count": {
           "description": "How many minions: a number, or dice rolled when the spell is cast (the caller passes count_roll).",
-          "oneOf": [ { "type": "integer", "minimum": 1 }, { "$ref": "schema.json#/definitions/diceExpression" } ]
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            { "$ref": "schema.json#/definitions/diceExpression" }
+          ]
         }
       },
       "required": ["group", "duration"],
@@ -72,7 +133,10 @@
         "label": { "$ref": "#/definitions/spell/properties/label" },
         "description": { "$ref": "#/definitions/spell/properties/description" },
         "source": { "$ref": "#/definitions/spell/properties/source" },
-        "base": { "$ref": "schema.json#/definitions/spellRef", "description": "The spell this one builds on; it may not itself name a base." },
+        "base": {
+          "$ref": "schema.json#/definitions/spellRef",
+          "description": "The spell this one builds on; it may not itself name a base."
+        },
         "overrides": {
           "type": "object",
           "description": "The fields that differ from the base spell; an object field merges per field.",

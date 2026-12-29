@@ -4,9 +4,7 @@
   "description": "The formula trees of the combat pipeline (docs/core/combat.md).",
   "type": "object",
   "properties": {
-    "$schema": {
-      "type": "string"
-    },
+    "$schema": { "type": "string" },
     "pipeline": {
       "type": "object",
       "description": "The attack pipeline of docs/core/combat.md: formula trees and the damage-type tags the steps read.",
@@ -100,7 +98,5 @@
     }
   },
   "additionalProperties": false,
-  "required": [
-    "pipeline"
-  ]
+  "required": ["pipeline"]
 }

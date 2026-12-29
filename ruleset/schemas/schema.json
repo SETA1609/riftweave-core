@@ -7,16 +7,7 @@
   "definitions": {
     "ability": {
       "type": "string",
-      "enum": [
-        "str",
-        "per",
-        "end",
-        "int",
-        "wil",
-        "agi",
-        "cha",
-        "lck"
-      ],
+      "enum": ["str", "per", "end", "int", "wil", "agi", "cha", "lck"],
       "description": "Core attributes (1-10 scale): Strength, Perception, Endurance, Intelligence, Willpower, Agility, Charisma, Luck"
     },
     "diceExpression": {
@@ -32,22 +23,22 @@
     },
     "color": {
       "type": "string",
-      "enum": [
-        "red",
-        "orange",
-        "yellow",
-        "green",
-        "blue",
-        "indigo",
-        "violet",
-        "white",
-        "black"
-      ],
+      "enum": ["red", "orange", "yellow", "green", "blue", "indigo", "violet", "white", "black"],
       "description": "Color magic school. The governing skill is <color>_magic."
     },
     "weaponProperty": {
       "type": "string",
-      "enum": ["ammunition", "finesse", "heavy", "light", "loading", "scatter", "thrown", "two_handed", "versatile"],
+      "enum": [
+        "ammunition",
+        "finesse",
+        "heavy",
+        "light",
+        "loading",
+        "scatter",
+        "thrown",
+        "two_handed",
+        "versatile"
+      ],
       "description": "A property of a weapon (the weapon `properties` in equipment): the one list that the weapon rows, a perk's held-weapon prerequisite, and a maneuver's weapon filter all draw from. scatter is a cone (docs/core/combat.md#scatter-weapons)."
     },
     "ammoKind": {
@@ -57,13 +48,7 @@
     },
     "phase": {
       "type": "string",
-      "enum": [
-        "wood",
-        "fire",
-        "earth",
-        "metal",
-        "water"
-      ],
+      "enum": ["wood", "fire", "earth", "metal", "water"],
       "description": "Wuxing (five-phase) five-phase tag. Governs how an effect INTERACTS with other effects via the generating/overcoming/insulting/weakening cycles (see data/wuxing). Orthogonal to color: color picks the governing <color>_magic skill, phase picks the elemental relationship. Omit for non-elemental effects, which do not participate in the cycles."
     },
     "damageType": {
@@ -88,16 +73,7 @@
     },
     "qualityGrade": {
       "type": "string",
-      "enum": [
-        "petty",
-        "minor",
-        "lesser",
-        "common",
-        "major",
-        "greater",
-        "grand",
-        "legendary"
-      ],
+      "enum": ["petty", "minor", "lesser", "common", "major", "greater", "grand", "legendary"],
       "description": "Crafting quality ladder, listed lowest to highest (common is the baseline). Shared vocabulary reused across crafting conventions (gems, and future components)."
     },
     "appliedEffect": {
@@ -120,13 +96,7 @@
         },
         "target": {
           "type": "string",
-          "enum": [
-            "self",
-            "touch",
-            "ranged",
-            "area",
-            "world"
-          ],
+          "enum": ["self", "touch", "ranged", "area", "world"],
           "description": "Delivery shape (used by spells); omit for consumables/ingredients, which apply to the user"
         },
         "radius": {
@@ -144,33 +114,20 @@
         },
         "duration_type": {
           "type": "string",
-          "enum": [
-            "temporal",
-            "unlimited"
-          ],
+          "enum": ["temporal", "unlimited"],
           "description": "For fortify effects (especially on skills/attributes): 'unlimited' effects are normally stackable (magnitudes add). 'temporal' effects of the same type (same effect id + parameter) override each other, taking the highest magnitude as the effective value (and usually the longest duration)."
         }
       },
-      "required": [
-        "effect"
-      ],
+      "required": ["effect"],
       "additionalProperties": false
     },
     "sourceRef": {
       "type": "object",
       "properties": {
-        "source": {
-          "type": "string",
-          "description": "Source book or document"
-        },
-        "page": {
-          "type": "integer",
-          "minimum": 1
-        }
+        "source": { "type": "string", "description": "Source book or document" },
+        "page": { "type": "integer", "minimum": 1 }
       },
-      "required": [
-        "source"
-      ],
+      "required": ["source"],
       "additionalProperties": false
     },
     "creatureCategory": {
@@ -188,18 +145,10 @@
         },
         "operation": {
           "type": "string",
-          "enum": [
-            "add",
-            "multiply",
-            "set",
-            "grant",
-            "resist"
-          ],
+          "enum": ["add", "multiply", "set", "grant", "resist"],
           "description": "What the modifier does to its target (docs/core/modifier.md)."
         },
-        "value": {
-          "type": "number"
-        },
+        "value": { "type": "number" },
         "duration": {
           "type": "string",
           "enum": [
@@ -217,28 +166,18 @@
           "minimum": 1,
           "description": "How many turns a `turns` modifier lasts."
         },
-        "source": {
-          "type": "string"
-        },
+        "source": { "type": "string" },
         "origin": {
           "$ref": "schema.json#/definitions/originRef",
           "description": "The kind of source: core:origin/<key> (ruleset/data/origins). Its policy decides whether modifiers of this origin on one target and op stack (add) or only the strongest bonus and penalty count (highest). Omitted: stacks by source alone. docs/core/modifier.md#origin."
         },
         "stack": {
           "type": "string",
-          "enum": [
-            "none",
-            "add"
-          ],
+          "enum": ["none", "add"],
           "description": "none: same source does not stack. add: different sources add."
         }
       },
-      "required": [
-        "target",
-        "operation",
-        "value",
-        "source"
-      ],
+      "required": ["target", "operation", "value", "source"],
       "additionalProperties": false
     },
     "namespacedRef": {
@@ -313,12 +252,30 @@
     },
     "mainHand": {
       "type": "string",
-      "enum": ["empty", "light", "one_handed", "two_handed", "bow", "hand_gun", "long_gun", "light_thrown"],
+      "enum": [
+        "empty",
+        "light",
+        "one_handed",
+        "two_handed",
+        "bow",
+        "hand_gun",
+        "long_gun",
+        "light_thrown"
+      ],
       "description": "What the main hand holds (docs/core/combat.md#attacks-by-loadout): nothing, a weapon with the `light` property, another one-handed weapon, or a weapon held in both hands (a `two_handed` weapon, or a `versatile` one in both hands); or a ranged weapon: a `bow`, a `hand_gun` (a hand crossbow or a pistol), a `long_gun` (a two-handed crossbow or a long gun), or a `light_thrown` weapon (docs/core/combat.md#ranged-loadouts). One vocabulary for attack sequences and stances."
     },
     "offHand": {
       "type": "string",
-      "enum": ["empty", "shield", "buckler", "light_weapon", "weapon", "two_handed", "hand_gun", "light_thrown"],
+      "enum": [
+        "empty",
+        "shield",
+        "buckler",
+        "light_weapon",
+        "weapon",
+        "two_handed",
+        "hand_gun",
+        "light_thrown"
+      ],
       "description": "What the off hand holds (docs/core/combat.md#attacks-by-loadout): nothing, a shield, a buckler, a light weapon, another one-handed weapon, or the main hand's two-handed grip; or a `hand_gun` or a `light_thrown` weapon. One vocabulary for attack sequences and stances."
     },
     "loadout": {
@@ -326,8 +283,14 @@
       "properties": {
         "main": { "$ref": "#/definitions/mainHand" },
         "off": { "$ref": "#/definitions/offHand" },
-        "main_skill": { "$ref": "#/definitions/skillRef", "description": "The main-hand weapon's skill, which a stance may need." },
-        "off_skill": { "$ref": "#/definitions/skillRef", "description": "The off-hand weapon's skill, which a stance may need." }
+        "main_skill": {
+          "$ref": "#/definitions/skillRef",
+          "description": "The main-hand weapon's skill, which a stance may need."
+        },
+        "off_skill": {
+          "$ref": "#/definitions/skillRef",
+          "description": "The off-hand weapon's skill, which a stance may need."
+        }
       },
       "required": ["main", "off"],
       "additionalProperties": false,
@@ -408,65 +371,33 @@
       "oneOf": [
         {
           "type": "object",
-          "properties": {
-            "literal": {
-              "type": "integer"
-            }
-          },
-          "required": [
-            "literal"
-          ],
+          "properties": { "literal": { "type": "integer" } },
+          "required": ["literal"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": { "attribute": { "$ref": "#/definitions/ability" } },
+          "required": ["attribute"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": { "variable": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" } },
+          "required": ["variable"],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "attribute": {
-              "$ref": "#/definitions/ability"
-            }
-          },
-          "required": [
-            "attribute"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "variable": {
-              "type": "string",
-              "pattern": "^[a-z_][a-z0-9_]*$"
-            }
-          },
-          "required": [
-            "variable"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "operation": {
-              "type": "string",
-              "enum": [
-                "add",
-                "subtract",
-                "multiply",
-                "divide"
-              ]
-            },
+            "operation": { "type": "string", "enum": ["add", "subtract", "multiply", "divide"] },
             "arguments": {
               "type": "array",
               "minItems": 2,
-              "items": {
-                "$ref": "#/definitions/formulaNode"
-              }
+              "items": { "$ref": "#/definitions/formulaNode" }
             }
           },
-          "required": [
-            "operation",
-            "arguments"
-          ],
+          "required": ["operation", "arguments"],
           "additionalProperties": false
         }
       ]

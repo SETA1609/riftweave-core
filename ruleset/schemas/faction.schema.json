@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "factions": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/faction" }
-    }
+    "factions": { "type": "array", "items": { "$ref": "#/definitions/faction" } }
   },
   "required": ["factions"],
   "additionalProperties": false,
@@ -39,7 +36,10 @@
       "properties": {
         "key": { "$ref": "#/definitions/key" },
         "label": { "type": "string" },
-        "min_reputation": { "type": "integer", "description": "Inclusive lower bound. The first row equals the faction's reputation_min." },
+        "min_reputation": {
+          "type": "integer",
+          "description": "Inclusive lower bound. The first row equals the faction's reputation_min."
+        },
         "modifiers": { "type": "array", "items": { "$ref": "#/definitions/standingModifier" } }
       },
       "required": ["key", "label", "min_reputation", "modifiers"],
@@ -51,8 +51,15 @@
       "properties": {
         "key": { "$ref": "#/definitions/key" },
         "label": { "type": "string" },
-        "min_reputation": { "type": "integer", "description": "Reputation needed to be promoted to, and to keep the benefits of, this rank." },
-        "modifiers": { "type": "array", "items": { "$ref": "#/definitions/rankModifier" }, "description": "The whole bundle for this rank. Ranks do not accumulate." }
+        "min_reputation": {
+          "type": "integer",
+          "description": "Reputation needed to be promoted to, and to keep the benefits of, this rank."
+        },
+        "modifiers": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/rankModifier" },
+          "description": "The whole bundle for this rank. Ranks do not accumulate."
+        }
       },
       "required": ["key", "label", "min_reputation", "modifiers"],
       "additionalProperties": false
@@ -87,11 +94,22 @@
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "reputation_min": { "type": "integer", "default": -100 },
         "reputation_max": { "type": "integer", "default": 100 },
-        "reputation_start": { "type": "integer", "default": 0, "description": "Reputation of an actor with no entry for this faction." },
-        "standings": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/standing" } },
+        "reputation_start": {
+          "type": "integer",
+          "default": 0,
+          "description": "Reputation of an actor with no entry for this faction."
+        },
+        "standings": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/standing" }
+        },
         "ranks": { "type": "array", "items": { "$ref": "#/definitions/rank" } },
         "relations": { "type": "array", "items": { "$ref": "#/definitions/relation" } },
-        "reputation_events": { "type": "array", "items": { "$ref": "#/definitions/reputationEvent" } }
+        "reputation_events": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/reputationEvent" }
+        }
       },
       "required": ["key", "label", "description", "standings"],
       "additionalProperties": false

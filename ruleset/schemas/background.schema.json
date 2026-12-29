@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "backgrounds": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/background" }
-    }
+    "backgrounds": { "type": "array", "items": { "$ref": "#/definitions/background" } }
   },
   "required": ["backgrounds"],
   "additionalProperties": false,
@@ -16,8 +13,15 @@
     "background": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "category": {
@@ -56,11 +60,7 @@
                 "$ref": "schema.json#/definitions/itemRef",
                 "description": "Equipment reference: namespaced format core:<category>/<key> (e.g. core:weapon/shortsword)"
               },
-              "quantity": {
-                "type": "integer",
-                "minimum": 1,
-                "default": 1
-              }
+              "quantity": { "type": "integer", "minimum": 1, "default": 1 }
             },
             "required": ["item"],
             "additionalProperties": false

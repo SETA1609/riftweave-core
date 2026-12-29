@@ -16,16 +16,55 @@
     ],
     "expect": { "hp": 67 }
   },
-  {"name": "stamina: END 5 at level 1, no growth", "function": "derived", "actor": {"attributes": {"end": 5, "int": 4, "agi": 6, "str": 7, "per": 5}, "level": 1}, "modifiers": [], "expect": {"hp": 59, "mp": 34, "sp": 37, "ap": 4, "carry": 95, "initiative": 5}},
-  {"name": "growth 0 gives today's values at level 30", "function": "derived", "actor": {"attributes": {"end": 5, "int": 10}, "level": 30, "growth": {"hp": 0, "mp": 0, "sp": 0}}, "modifiers": [], "expect": {"hp": 175, "mp": 140, "sp": 95, "ap": 2, "carry": 25, "initiative": 0}},
-  {"name": "growth: the best rolls at LCK 10 add 29 x 5 by level 30", "function": "derived", "actor": {"attributes": {"end": 5, "int": 10}, "level": 30, "growth": {"hp": 145, "mp": 145, "sp": 145}}, "modifiers": [], "expect": {"hp": 320, "mp": 285, "sp": 240, "ap": 2, "carry": 25, "initiative": 0}},
-  {"name": "growth: a pool's growth reaches only that pool", "function": "derived", "actor": {"attributes": {"end": 5, "int": 4}, "level": 2, "growth": {"mp": 3}}, "modifiers": [], "expect": {"hp": 63, "mp": 39, "sp": 39, "ap": 2, "carry": 25, "initiative": 0}},
+  {
+    "name": "stamina: END 5 at level 1, no growth",
+    "function": "derived",
+    "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
+    "modifiers": [],
+    "expect": { "hp": 59, "mp": 34, "sp": 37, "ap": 4, "carry": 95, "initiative": 5 }
+  },
+  {
+    "name": "growth 0 gives today's values at level 30",
+    "function": "derived",
+    "actor": {
+      "attributes": { "end": 5, "int": 10 },
+      "level": 30,
+      "growth": { "hp": 0, "mp": 0, "sp": 0 }
+    },
+    "modifiers": [],
+    "expect": { "hp": 175, "mp": 140, "sp": 95, "ap": 2, "carry": 25, "initiative": 0 }
+  },
+  {
+    "name": "growth: the best rolls at LCK 10 add 29 x 5 by level 30",
+    "function": "derived",
+    "actor": {
+      "attributes": { "end": 5, "int": 10 },
+      "level": 30,
+      "growth": { "hp": 145, "mp": 145, "sp": 145 }
+    },
+    "modifiers": [],
+    "expect": { "hp": 320, "mp": 285, "sp": 240, "ap": 2, "carry": 25, "initiative": 0 }
+  },
+  {
+    "name": "growth: a pool's growth reaches only that pool",
+    "function": "derived",
+    "actor": { "attributes": { "end": 5, "int": 4 }, "level": 2, "growth": { "mp": 3 } },
+    "modifiers": [],
+    "expect": { "hp": 63, "mp": 39, "sp": 39, "ap": 2, "carry": 25, "initiative": 0 }
+  },
   {
     "name": "a while_summoning modifier does not count where no summon is known: hp stays 59",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
     "modifiers": [
-      { "target": "hp", "operation": "add", "value": 5, "source": "feature:kindred_focus", "origin": "core:origin/trained", "duration": "while_summoning" }
+      {
+        "target": "hp",
+        "operation": "add",
+        "value": 5,
+        "source": "feature:kindred_focus",
+        "origin": "core:origin/trained",
+        "duration": "while_summoning"
+      }
     ],
     "expect": { "hp": 59 }
   },
@@ -168,14 +207,30 @@
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
     "templates": [{ "template": "core:template/revenant", "how": "granted" }],
-    "expect": { "hp": 100, "mp": 34, "sp": 57, "ap": 4, "carry": 105, "initiative": 5, "toxicity_limit": 55 }
+    "expect": {
+      "hp": 100,
+      "mp": 34,
+      "sp": 57,
+      "ap": 4,
+      "carry": 105,
+      "initiative": 5,
+      "toxicity_limit": 55
+    }
   },
   {
     "name": "template: the same character with the revenant removed is the sheet it was",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
     "templates": [],
-    "expect": { "hp": 59, "mp": 34, "sp": 37, "ap": 4, "carry": 95, "initiative": 5, "toxicity_limit": 45 }
+    "expect": {
+      "hp": 59,
+      "mp": 34,
+      "sp": 37,
+      "ap": 4,
+      "carry": 95,
+      "initiative": 5,
+      "toxicity_limit": 45
+    }
   },
   {
     "name": "template: one taken outside the rules applies the same; how only records it",
@@ -188,7 +243,10 @@
     "name": "template: two templates in the undeath family are refused",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:template/revenant", "how": "granted" }, { "template": "core:template/ghoul", "how": "outside_rules" }],
+    "templates": [
+      { "template": "core:template/revenant", "how": "granted" },
+      { "template": "core:template/ghoul", "how": "outside_rules" }
+    ],
     "expect": { "error": "revenant and ghoul share the undeath family" }
   },
   {
@@ -196,27 +254,49 @@
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
     "templates": [{ "template": "core:template/lich", "how": "granted" }],
-    "expect": { "hp": 59, "mp": 78, "sp": 37, "ap": 4, "carry": 95, "initiative": 5, "toxicity_limit": 45 }
+    "expect": {
+      "hp": 59,
+      "mp": 78,
+      "sp": 37,
+      "ap": 4,
+      "carry": 95,
+      "initiative": 5,
+      "toxicity_limit": 45
+    }
   },
   {
     "name": "template: the same character as a vampire: STR +2 (carry 115), AGI +2, 20 HP and 15 SP more",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
     "templates": [{ "template": "core:template/vampire", "how": "granted" }],
-    "expect": { "hp": 79, "mp": 34, "sp": 52, "ap": 4, "carry": 115, "initiative": 5, "toxicity_limit": 45 }
+    "expect": {
+      "hp": 79,
+      "mp": 34,
+      "sp": 52,
+      "ap": 4,
+      "carry": 115,
+      "initiative": 5,
+      "toxicity_limit": 45
+    }
   },
   {
     "name": "template: a revenant and a lich share the undeath family: one is held",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:template/revenant", "how": "granted" }, { "template": "core:template/lich", "how": "outside_rules" }],
+    "templates": [
+      { "template": "core:template/revenant", "how": "granted" },
+      { "template": "core:template/lich", "how": "outside_rules" }
+    ],
     "expect": { "error": "revenant and lich share the undeath family" }
   },
   {
     "name": "template: a vampire and a lich share the undeath family too",
     "function": "derived",
     "actor": { "attributes": { "end": 5, "int": 4, "agi": 6, "str": 7, "per": 5 }, "level": 1 },
-    "templates": [{ "template": "core:template/vampire", "how": "granted" }, { "template": "core:template/lich", "how": "granted" }],
+    "templates": [
+      { "template": "core:template/vampire", "how": "granted" },
+      { "template": "core:template/lich", "how": "granted" }
+    ],
     "expect": { "error": "vampire and lich share the undeath family" }
   },
   {

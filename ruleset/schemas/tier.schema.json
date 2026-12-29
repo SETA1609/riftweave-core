@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "tiers": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/tier" }
-    }
+    "tiers": { "type": "array", "items": { "$ref": "#/definitions/tier" } }
   },
   "required": ["tiers"],
   "additionalProperties": false,

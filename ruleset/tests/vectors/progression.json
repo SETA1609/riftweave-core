@@ -3,124 +3,73 @@
     "name": "xp to reach level 1",
     "operation": "xp",
     "level": 1,
-    "expect": {
-      "xp_total": 0,
-      "xp_step": null
-    }
+    "expect": { "xp_total": 0, "xp_step": null }
   },
   {
     "name": "xp to reach level 2",
     "operation": "xp",
     "level": 2,
-    "expect": {
-      "xp_total": 900,
-      "xp_step": 900
-    }
+    "expect": { "xp_total": 900, "xp_step": 900 }
   },
   {
     "name": "xp to reach level 10",
     "operation": "xp",
     "level": 10,
-    "expect": {
-      "xp_total": 40500,
-      "xp_step": 8100
-    }
+    "expect": { "xp_total": 40500, "xp_step": 8100 }
   },
   {
     "name": "xp to reach level 30",
     "operation": "xp",
     "level": 30,
-    "expect": {
-      "xp_total": 391500,
-      "xp_step": 26100
-    }
+    "expect": { "xp_total": 391500, "xp_step": 26100 }
   },
   {
     "name": "level from xp: just below level 2",
     "operation": "level",
     "xp": 899,
-    "expect": {
-      "level": 1
-    }
+    "expect": { "level": 1 }
   },
   {
     "name": "level from xp: exactly level 2",
     "operation": "level",
     "xp": 900,
-    "expect": {
-      "level": 2
-    }
+    "expect": { "level": 2 }
   },
   {
     "name": "level from xp: capped at 30",
     "operation": "level",
     "xp": 10000000,
-    "expect": {
-      "level": 30
-    }
+    "expect": { "level": 30 }
   },
   {
     "name": "level-up pool: int 5, luck roll 0",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 4
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 4 } },
     "luck_roll": 0,
     "hp_roll": 0,
     "mp_roll": 0,
     "sp_roll": 0,
-    "expect": {
-      "skill_points": 15,
-      "perks": 1,
-      "gain": {
-        "hp": 4,
-        "mp": 2,
-        "sp": 2
-      }
-    }
+    "expect": { "skill_points": 15, "perks": 1, "gain": { "hp": 4, "mp": 2, "sp": 2 } }
   },
   {
     "name": "level-up pool: luck roll at the LCK ceiling",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 4
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 4 } },
     "luck_roll": 4,
     "hp_roll": 0,
     "mp_roll": 0,
     "sp_roll": 0,
-    "expect": {
-      "skill_points": 19,
-      "perks": 1,
-      "gain": {
-        "hp": 4,
-        "mp": 2,
-        "sp": 2
-      }
-    }
+    "expect": { "skill_points": 19, "perks": 1, "gain": { "hp": 4, "mp": 2, "sp": 2 } }
   },
   {
     "name": "level-up pool: luck roll above LCK is rejected",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 4
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 4 } },
     "luck_roll": 5,
     "hp_roll": 0,
     "mp_roll": 0,
     "sp_roll": 0,
-    "expect": {
-      "error": "luck_roll out of range"
-    }
+    "expect": { "error": "luck_roll out of range" }
   },
   {
     "name": "spend on a normal skill: 2 points per rating",
@@ -128,11 +77,7 @@
     "skill": 40,
     "tagged": false,
     "points": 10,
-    "expect": {
-      "ranks": 5,
-      "spent": 10,
-      "left": 0
-    }
+    "expect": { "ranks": 5, "spent": 10, "left": 0 }
   },
   {
     "name": "spend on a normal skill: odd point stays",
@@ -140,11 +85,7 @@
     "skill": 40,
     "tagged": false,
     "points": 9,
-    "expect": {
-      "ranks": 4,
-      "spent": 8,
-      "left": 1
-    }
+    "expect": { "ranks": 4, "spent": 8, "left": 1 }
   },
   {
     "name": "spend on a tag skill: 1 point per rating",
@@ -152,11 +93,7 @@
     "skill": 40,
     "tagged": true,
     "points": 10,
-    "expect": {
-      "ranks": 10,
-      "spent": 10,
-      "left": 0
-    }
+    "expect": { "ranks": 10, "spent": 10, "left": 0 }
   },
   {
     "name": "tag skill stops at the cap of 100",
@@ -164,11 +101,7 @@
     "skill": 97,
     "tagged": true,
     "points": 10,
-    "expect": {
-      "ranks": 3,
-      "spent": 3,
-      "left": 7
-    }
+    "expect": { "ranks": 3, "spent": 3, "left": 7 }
   },
   {
     "name": "normal skill stops at the cap of 100",
@@ -176,11 +109,7 @@
     "skill": 99,
     "tagged": false,
     "points": 10,
-    "expect": {
-      "ranks": 1,
-      "spent": 2,
-      "left": 8
-    }
+    "expect": { "ranks": 1, "spent": 2, "left": 8 }
   },
   {
     "name": "skill already at the cap buys nothing",
@@ -188,171 +117,87 @@
     "skill": 100,
     "tagged": true,
     "points": 5,
-    "expect": {
-      "ranks": 0,
-      "spent": 0,
-      "left": 5
-    }
+    "expect": { "ranks": 0, "spent": 0, "left": 5 }
   },
   {
     "name": "pool growth: LCK 10, the best rolls of 5 each",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 10
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 10 } },
     "luck_roll": 10,
     "hp_roll": 5,
     "mp_roll": 5,
     "sp_roll": 5,
-    "expect": {
-      "skill_points": 25,
-      "perks": 1,
-      "gain": {
-        "hp": 9,
-        "mp": 7,
-        "sp": 7
-      }
-    }
+    "expect": { "skill_points": 25, "perks": 1, "gain": { "hp": 9, "mp": 7, "sp": 7 } }
   },
   {
     "name": "pool growth: one roll for each pool, each its own",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 10
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 10 } },
     "luck_roll": 0,
     "hp_roll": 1,
     "mp_roll": 2,
     "sp_roll": 3,
-    "expect": {
-      "skill_points": 15,
-      "perks": 1,
-      "gain": {
-        "hp": 5,
-        "mp": 4,
-        "sp": 5
-      }
-    }
+    "expect": { "skill_points": 15, "perks": 1, "gain": { "hp": 5, "mp": 4, "sp": 5 } }
   },
   {
     "name": "pool growth: LCK 5 floors to a highest roll of 2",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 5
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 5 } },
     "luck_roll": 0,
     "hp_roll": 2,
     "mp_roll": 2,
     "sp_roll": 2,
-    "expect": {
-      "skill_points": 15,
-      "perks": 1,
-      "gain": {
-        "hp": 6,
-        "mp": 4,
-        "sp": 4
-      }
-    }
+    "expect": { "skill_points": 15, "perks": 1, "gain": { "hp": 6, "mp": 4, "sp": 4 } }
   },
   {
     "name": "pool growth: LCK 5 refuses an mp_roll of 3",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 5
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 5 } },
     "luck_roll": 0,
     "hp_roll": 2,
     "mp_roll": 3,
     "sp_roll": 2,
-    "expect": {
-      "error": "mp_roll out of range"
-    }
+    "expect": { "error": "mp_roll out of range" }
   },
   {
     "name": "pool growth: LCK 10 refuses an hp_roll of 6",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 10
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 10 } },
     "luck_roll": 0,
     "hp_roll": 6,
     "mp_roll": 0,
     "sp_roll": 0,
-    "expect": {
-      "error": "hp_roll out of range"
-    }
+    "expect": { "error": "hp_roll out of range" }
   },
   {
     "name": "pool growth: LCK 1 caps every roll at 0",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 1
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 1 } },
     "luck_roll": 1,
     "hp_roll": 0,
     "mp_roll": 0,
     "sp_roll": 0,
-    "expect": {
-      "skill_points": 16,
-      "perks": 1,
-      "gain": {
-        "hp": 4,
-        "mp": 2,
-        "sp": 2
-      }
-    }
+    "expect": { "skill_points": 16, "perks": 1, "gain": { "hp": 4, "mp": 2, "sp": 2 } }
   },
   {
     "name": "pool growth: LCK 1 refuses an sp_roll of 1",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 1
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 1 } },
     "luck_roll": 0,
     "hp_roll": 0,
     "mp_roll": 0,
     "sp_roll": 1,
-    "expect": {
-      "error": "sp_roll out of range"
-    }
+    "expect": { "error": "sp_roll out of range" }
   },
   {
     "name": "pool growth: a negative roll is refused",
     "operation": "level_up",
-    "actor": {
-      "attributes": {
-        "int": 5,
-        "lck": 10
-      }
-    },
+    "actor": { "attributes": { "int": 5, "lck": 10 } },
     "luck_roll": 0,
     "hp_roll": -1,
     "mp_roll": 0,
     "sp_roll": 0,
-    "expect": {
-      "error": "hp_roll out of range"
-    }
+    "expect": { "error": "hp_roll out of range" }
   },
   {
     "name": "read skill: a full sheet reads a written skill",
@@ -368,15 +213,10 @@
         "cha": 5,
         "lck": 5
       },
-      "skills": {
-        "blades": 40
-      }
+      "skills": { "blades": 40 }
     },
     "read": "blades",
-    "expect": {
-      "value": 40,
-      "read_from": "sheet"
-    }
+    "expect": { "value": 40, "read_from": "sheet" }
   },
   {
     "name": "read skill: a full sheet reads an unwritten skill as its start, 5 + INT 6 x 2",
@@ -392,15 +232,10 @@
         "cha": 5,
         "lck": 5
       },
-      "skills": {
-        "blades": 40
-      }
+      "skills": { "blades": 40 }
     },
     "read": "lore",
-    "expect": {
-      "value": 17,
-      "read_from": "start"
-    }
+    "expect": { "value": 17, "read_from": "start" }
   },
   {
     "name": "read skill: a grouped sheet reads blades as STR 6 start plus 10 Melee ranks",
@@ -417,14 +252,9 @@
         "lck": 5
       }
     },
-    "groups": {
-      "melee": 10
-    },
+    "groups": { "melee": 10 },
     "read": "blades",
-    "expect": {
-      "value": 27,
-      "read_from": "group"
-    }
+    "expect": { "value": 27, "read_from": "group" }
   },
   {
     "name": "read skill: piercing shares the Melee ranks on its own AGI 4 start",
@@ -441,14 +271,9 @@
         "lck": 5
       }
     },
-    "groups": {
-      "melee": 10
-    },
+    "groups": { "melee": 10 },
     "read": "piercing",
-    "expect": {
-      "value": 23,
-      "read_from": "group"
-    }
+    "expect": { "value": 23, "read_from": "group" }
   },
   {
     "name": "read skill: a tracked group with no ranks written reads 0 ranks",
@@ -465,14 +290,9 @@
         "lck": 5
       }
     },
-    "groups": {
-      "melee": 10
-    },
+    "groups": { "melee": 10 },
     "read": "bows",
-    "expect": {
-      "value": 15,
-      "read_from": "group"
-    }
+    "expect": { "value": 15, "read_from": "group" }
   },
   {
     "name": "read skill: an untracked armor skill reads its start on a grouped sheet",
@@ -489,14 +309,9 @@
         "lck": 5
       }
     },
-    "groups": {
-      "melee": 10
-    },
+    "groups": { "melee": 10 },
     "read": "light_armor",
-    "expect": {
-      "value": 13,
-      "read_from": "start"
-    }
+    "expect": { "value": 13, "read_from": "start" }
   },
   {
     "name": "read skill: a grouped sheet ignores written skills",
@@ -512,18 +327,11 @@
         "cha": 5,
         "lck": 5
       },
-      "skills": {
-        "blades": 40
-      }
+      "skills": { "blades": 40 }
     },
-    "groups": {
-      "melee": 10
-    },
+    "groups": { "melee": 10 },
     "read": "blades",
-    "expect": {
-      "value": 27,
-      "read_from": "group"
-    }
+    "expect": { "value": 27, "read_from": "group" }
   },
   {
     "name": "read skill: an unknown skill is refused",
@@ -541,9 +349,7 @@
       }
     },
     "read": "nope",
-    "expect": {
-      "error": "skill \"nope\" is not defined"
-    }
+    "expect": { "error": "skill \"nope\" is not defined" }
   },
   {
     "name": "group spend: a Melee rank (4 skills) costs 2 x 2, so 10 points buy 2",
@@ -552,11 +358,7 @@
     "skill": 30,
     "tagged": false,
     "points": 10,
-    "expect": {
-      "ranks": 2,
-      "spent": 8,
-      "left": 2
-    }
+    "expect": { "ranks": 2, "spent": 8, "left": 2 }
   },
   {
     "name": "group spend: a tagged Craft rank (7 skills) costs 1 x 4, so 9 points buy 2",
@@ -565,11 +367,7 @@
     "skill": 30,
     "tagged": true,
     "points": 9,
-    "expect": {
-      "ranks": 2,
-      "spent": 8,
-      "left": 1
-    }
+    "expect": { "ranks": 2, "spent": 8, "left": 1 }
   },
   {
     "name": "group spend: a one-skill group costs what one skill does",
@@ -578,11 +376,7 @@
     "skill": 30,
     "tagged": false,
     "points": 5,
-    "expect": {
-      "ranks": 2,
-      "spent": 4,
-      "left": 1
-    }
+    "expect": { "ranks": 2, "spent": 4, "left": 1 }
   },
   {
     "name": "group spend: a two-skill group costs what one skill does",
@@ -591,11 +385,7 @@
     "skill": 30,
     "tagged": false,
     "points": 4,
-    "expect": {
-      "ranks": 2,
-      "spent": 4,
-      "left": 0
-    }
+    "expect": { "ranks": 2, "spent": 4, "left": 0 }
   },
   {
     "name": "group spend: the highest member at 99 leaves room for one rank",
@@ -604,11 +394,7 @@
     "skill": 99,
     "tagged": false,
     "points": 12,
-    "expect": {
-      "ranks": 1,
-      "spent": 4,
-      "left": 8
-    }
+    "expect": { "ranks": 1, "spent": 4, "left": 8 }
   },
   {
     "name": "group spend: an untracked group is refused",
@@ -617,9 +403,7 @@
     "skill": 20,
     "tagged": false,
     "points": 10,
-    "expect": {
-      "error": "skill group \"armor\" is not tracked"
-    }
+    "expect": { "error": "skill group \"armor\" is not tracked" }
   },
   {
     "name": "group spend: an unknown group is refused",
@@ -628,9 +412,7 @@
     "skill": 20,
     "tagged": false,
     "points": 10,
-    "expect": {
-      "error": "skill group \"nope\" is not defined"
-    }
+    "expect": { "error": "skill group \"nope\" is not defined" }
   },
   {
     "name": "take perk: every requirement met takes rank 1",
@@ -647,20 +429,11 @@
         "lck": 5
       },
       "level": 12,
-      "skills": {
-        "unarmed": 65
-      }
+      "skills": { "unarmed": 65 }
     },
-    "perks": {
-      "brawler": 1
-    },
+    "perks": { "brawler": 1 },
     "perk": "iron_fist",
-    "expect": {
-      "taken": true,
-      "perk": "iron_fist",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "iron_fist", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: a held ranked perk goes to its next rank",
@@ -679,16 +452,9 @@
       "level": 3,
       "skills": {}
     },
-    "perks": {
-      "hardened_hide": 1
-    },
+    "perks": { "hardened_hide": 1 },
     "perk": "hardened_hide",
-    "expect": {
-      "taken": true,
-      "perk": "hardened_hide",
-      "rank": 2,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "hardened_hide", "rank": 2, "unmet": [] }
   },
   {
     "name": "take perk: a perk at its last rank is refused",
@@ -707,21 +473,13 @@
       "level": 3,
       "skills": {}
     },
-    "perks": {
-      "hardened_hide": 3
-    },
+    "perks": { "hardened_hide": 3 },
     "perk": "hardened_hide",
     "expect": {
       "taken": false,
       "perk": "hardened_hide",
       "rank": 3,
-      "unmet": [
-        {
-          "needs": "rank",
-          "max": 3,
-          "has": 3
-        }
-      ]
+      "unmet": [{ "needs": "rank", "max": 3, "has": 3 }]
     }
   },
   {
@@ -748,23 +506,9 @@
       "perk": "iron_fist",
       "rank": 0,
       "unmet": [
-        {
-          "needs": "level",
-          "min": 12,
-          "has": 10
-        },
-        {
-          "needs": "skill",
-          "keys": [
-            "unarmed"
-          ],
-          "min": 60,
-          "has": 15
-        },
-        {
-          "needs": "perk",
-          "key": "brawler"
-        }
+        { "needs": "level", "min": 12, "has": 10 },
+        { "needs": "skill", "keys": ["unarmed"], "min": 60, "has": 15 },
+        { "needs": "perk", "key": "brawler" }
       ]
     }
   },
@@ -792,22 +536,8 @@
       "perk": "full_weight",
       "rank": 0,
       "unmet": [
-        {
-          "needs": "attribute",
-          "key": "str",
-          "min": 6,
-          "has": 5
-        },
-        {
-          "needs": "skill",
-          "keys": [
-            "blades",
-            "blunt",
-            "piercing"
-          ],
-          "min": 40,
-          "has": 15
-        }
+        { "needs": "attribute", "key": "str", "min": 6, "has": 5 },
+        { "needs": "skill", "keys": ["blades", "blunt", "piercing"], "min": 40, "has": 15 }
       ]
     }
   },
@@ -826,18 +556,11 @@
         "lck": 5
       },
       "level": 5,
-      "skills": {
-        "crossbows": 45
-      }
+      "skills": { "crossbows": 45 }
     },
     "perks": {},
     "perk": "gap_finder",
-    "expect": {
-      "taken": true,
-      "perk": "gap_finder",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "gap_finder", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk error: a creation trait is not taken on a level-up",
@@ -858,9 +581,7 @@
     },
     "perks": {},
     "perk": "gifted",
-    "expect": {
-      "error": "feature \"gifted\" is not a perk"
-    }
+    "expect": { "error": "feature \"gifted\" is not a perk" }
   },
   {
     "name": "take perk error: an unknown perk",
@@ -881,9 +602,7 @@
     },
     "perks": {},
     "perk": "nope",
-    "expect": {
-      "error": "perk \"nope\" is not defined"
-    }
+    "expect": { "error": "perk \"nope\" is not defined" }
   },
   {
     "name": "take perk: Bardic Anthem needs Bardic Inspiration at rank 2, not rank 1",
@@ -900,27 +619,15 @@
         "lck": 5
       },
       "level": 28,
-      "skills": {
-        "persuasion": 60
-      }
+      "skills": { "persuasion": 60 }
     },
-    "perks": {
-      "leader": 1,
-      "bardic_inspiration": 1
-    },
+    "perks": { "leader": 1, "bardic_inspiration": 1 },
     "perk": "bardic_anthem",
     "expect": {
       "taken": false,
       "perk": "bardic_anthem",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "perk",
-          "key": "bardic_inspiration",
-          "min": 2,
-          "has": 1
-        }
-      ]
+      "unmet": [{ "needs": "perk", "key": "bardic_inspiration", "min": 2, "has": 1 }]
     }
   },
   {
@@ -938,21 +645,11 @@
         "lck": 5
       },
       "level": 28,
-      "skills": {
-        "persuasion": 60
-      }
+      "skills": { "persuasion": 60 }
     },
-    "perks": {
-      "leader": 1,
-      "bardic_inspiration": 2
-    },
+    "perks": { "leader": 1, "bardic_inspiration": 2 },
     "perk": "bardic_anthem",
-    "expect": {
-      "taken": true,
-      "perk": "bardic_anthem",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "bardic_anthem", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Bardic Inspiration needs Persuasion 30 as well as a magic skill",
@@ -969,29 +666,15 @@
         "lck": 5
       },
       "level": 18,
-      "skills": {
-        "red_magic": 50,
-        "persuasion": 20
-      }
+      "skills": { "red_magic": 50, "persuasion": 20 }
     },
-    "perks": {
-      "leader": 1
-    },
+    "perks": { "leader": 1 },
     "perk": "bardic_inspiration",
     "expect": {
       "taken": false,
       "perk": "bardic_inspiration",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "skill",
-          "keys": [
-            "persuasion"
-          ],
-          "min": 30,
-          "has": 20
-        }
-      ]
+      "unmet": [{ "needs": "skill", "keys": ["persuasion"], "min": 30, "has": 20 }]
     }
   },
   {
@@ -1008,26 +691,16 @@
         "cha": 4,
         "lck": 4
       },
-      "skills": {
-        "shields": 45
-      },
+      "skills": { "shields": 45 },
       "level": 5
     },
-    "perks": {
-      "shield_training": 1
-    },
+    "perks": { "shield_training": 1 },
     "perk": "shield_training",
     "expect": {
       "taken": false,
       "perk": "shield_training",
       "rank": 1,
-      "unmet": [
-        {
-          "needs": "level",
-          "min": 6,
-          "has": 5
-        }
-      ]
+      "unmet": [{ "needs": "level", "min": 6, "has": 5 }]
     }
   },
   {
@@ -1044,21 +717,12 @@
         "cha": 4,
         "lck": 4
       },
-      "skills": {
-        "shields": 45
-      },
+      "skills": { "shields": 45 },
       "level": 6
     },
-    "perks": {
-      "shield_training": 1
-    },
+    "perks": { "shield_training": 1 },
     "perk": "shield_training",
-    "expect": {
-      "taken": true,
-      "perk": "shield_training",
-      "rank": 2,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "shield_training", "rank": 2, "unmet": [] }
   },
   {
     "name": "take perk: the first tier of a tiered perk gated at 6 needs level 6 (Spell Ward)",
@@ -1074,26 +738,16 @@
         "cha": 4,
         "lck": 4
       },
-      "skills": {
-        "shields": 55
-      },
+      "skills": { "shields": 55 },
       "level": 5
     },
-    "perks": {
-      "shield_training": 1
-    },
+    "perks": { "shield_training": 1 },
     "perk": "spell_ward",
     "expect": {
       "taken": false,
       "perk": "spell_ward",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "level",
-          "min": 6,
-          "has": 5
-        }
-      ]
+      "unmet": [{ "needs": "level", "min": 6, "has": 5 }]
     }
   },
   {
@@ -1111,25 +765,15 @@
         "lck": 4
       },
       "level": 8,
-      "skills": {
-        "blades": 40,
-        "bows": 40
-      }
+      "skills": { "blades": 40, "bows": 40 }
     },
-    "perks": {
-      "low_sweep": 1
-    },
+    "perks": { "low_sweep": 1 },
     "perk": "bind_and_wrench",
     "expect": {
       "taken": false,
       "perk": "bind_and_wrench",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "not_excluded",
-          "key": "low_sweep"
-        }
-      ]
+      "unmet": [{ "needs": "not_excluded", "key": "low_sweep" }]
     }
   },
   {
@@ -1147,29 +791,17 @@
         "lck": 4
       },
       "level": 8,
-      "skills": {
-        "blades": 40,
-        "bows": 40
-      }
+      "skills": { "blades": 40, "bows": 40 }
     },
-    "perks": {
-      "bind_and_wrench": 1,
-      "wrenching_blows": 1
-    },
+    "perks": { "bind_and_wrench": 1, "wrenching_blows": 1 },
     "perk": "low_sweep",
     "expect": {
       "taken": false,
       "perk": "low_sweep",
       "rank": 0,
       "unmet": [
-        {
-          "needs": "not_excluded",
-          "key": "bind_and_wrench"
-        },
-        {
-          "needs": "not_excluded",
-          "key": "wrenching_blows"
-        }
+        { "needs": "not_excluded", "key": "bind_and_wrench" },
+        { "needs": "not_excluded", "key": "wrenching_blows" }
       ]
     }
   },
@@ -1188,22 +820,11 @@
         "lck": 4
       },
       "level": 8,
-      "skills": {
-        "blades": 40,
-        "bows": 40
-      }
+      "skills": { "blades": 40, "bows": 40 }
     },
-    "perks": {
-      "low_sweep": 1,
-      "hooking_blows": 1
-    },
+    "perks": { "low_sweep": 1, "hooking_blows": 1 },
     "perk": "knuckle_shot",
-    "expect": {
-      "taken": true,
-      "perk": "knuckle_shot",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "knuckle_shot", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: a rider perk needs its maneuver's unlock perk",
@@ -1220,10 +841,7 @@
         "lck": 4
       },
       "level": 8,
-      "skills": {
-        "blades": 40,
-        "bows": 40
-      }
+      "skills": { "blades": 40, "bows": 40 }
     },
     "perks": {},
     "perk": "hooking_blows",
@@ -1231,12 +849,7 @@
       "taken": false,
       "perk": "hooking_blows",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "perk",
-          "key": "low_sweep"
-        }
-      ]
+      "unmet": [{ "needs": "perk", "key": "low_sweep" }]
     }
   },
   {
@@ -1254,21 +867,11 @@
         "lck": 4
       },
       "level": 8,
-      "skills": {
-        "blades": 40,
-        "bows": 40
-      }
+      "skills": { "blades": 40, "bows": 40 }
     },
-    "perks": {
-      "low_sweep": 1
-    },
+    "perks": { "low_sweep": 1 },
     "perk": "hooking_blows",
-    "expect": {
-      "taken": true,
-      "perk": "hooking_blows",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "hooking_blows", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: a summon nature blocks the other two (Summon Angelic with Summon Demonic held)",
@@ -1285,24 +888,15 @@
         "lck": 4
       },
       "level": 12,
-      "skills": {
-        "orange_magic": 60
-      }
+      "skills": { "orange_magic": 60 }
     },
-    "perks": {
-      "summon_demonic": 1
-    },
+    "perks": { "summon_demonic": 1 },
     "perk": "summon_angelic",
     "expect": {
       "taken": false,
       "perk": "summon_angelic",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "not_excluded",
-          "key": "summon_demonic"
-        }
-      ]
+      "unmet": [{ "needs": "not_excluded", "key": "summon_demonic" }]
     }
   },
   {
@@ -1320,10 +914,7 @@
         "lck": 6
       }
     },
-    "expect": {
-      "spent": 10,
-      "left": 0
-    }
+    "expect": { "spent": 10, "left": 0 }
   },
   {
     "name": "point-buy: a draft with points left",
@@ -1340,10 +931,7 @@
         "lck": 4
       }
     },
-    "expect": {
-      "spent": 6,
-      "left": 4
-    }
+    "expect": { "spent": 6, "left": 4 }
   },
   {
     "name": "point-buy: 11 points spent is rejected",
@@ -1360,9 +948,7 @@
         "lck": 7
       }
     },
-    "expect": {
-      "error": "11 points spent, more than the 10 to distribute"
-    }
+    "expect": { "error": "11 points spent, more than the 10 to distribute" }
   },
   {
     "name": "point-buy: an attribute of 11 before race is rejected",
@@ -1379,9 +965,7 @@
         "lck": 4
       }
     },
-    "expect": {
-      "error": "attribute str is 11, over the point-buy max of 10"
-    }
+    "expect": { "error": "attribute str is 11, over the point-buy max of 10" }
   },
   {
     "name": "point-buy: an attribute lowered to 1 frees 3 points to spend elsewhere",
@@ -1398,10 +982,7 @@
         "lck": 4
       }
     },
-    "expect": {
-      "spent": 10,
-      "left": 0
-    }
+    "expect": { "spent": 10, "left": 0 }
   },
   {
     "name": "point-buy: lowered points still count: 14 bought less 3 freed is 11, over the 10",
@@ -1418,9 +999,7 @@
         "lck": 4
       }
     },
-    "expect": {
-      "error": "11 points spent, more than the 10 to distribute"
-    }
+    "expect": { "error": "11 points spent, more than the 10 to distribute" }
   },
   {
     "name": "point-buy: an attribute under the minimum of 1 is rejected",
@@ -1437,27 +1016,15 @@
         "lck": 4
       }
     },
-    "expect": {
-      "error": "attribute cha is 0, under the point-buy min of 1"
-    }
+    "expect": { "error": "attribute cha is 0, under the point-buy min of 1" }
   },
   {
     "name": "point-buy: a missing attribute is rejected",
     "operation": "point_buy",
     "actor": {
-      "attributes": {
-        "str": 4,
-        "per": 4,
-        "end": 4,
-        "int": 4,
-        "wil": 4,
-        "agi": 4,
-        "cha": 4
-      }
+      "attributes": { "str": 4, "per": 4, "end": 4, "int": 4, "wil": 4, "agi": 4, "cha": 4 }
     },
-    "expect": {
-      "error": "attribute lck is missing"
-    }
+    "expect": { "error": "attribute lck is missing" }
   },
   {
     "name": "take perk: Battle Tempo is refused below level 12",
@@ -1482,13 +1049,7 @@
       "taken": false,
       "perk": "battle_tempo",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "level",
-          "min": 12,
-          "has": 10
-        }
-      ]
+      "unmet": [{ "needs": "level", "min": 12, "has": 10 }]
     }
   },
   {
@@ -1510,12 +1071,7 @@
     },
     "perks": {},
     "perk": "battle_tempo",
-    "expect": {
-      "taken": true,
-      "perk": "battle_tempo",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "battle_tempo", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Battle Tempo is taken once",
@@ -1534,21 +1090,13 @@
       "level": 14,
       "skills": {}
     },
-    "perks": {
-      "battle_tempo": 1
-    },
+    "perks": { "battle_tempo": 1 },
     "perk": "battle_tempo",
     "expect": {
       "taken": false,
       "perk": "battle_tempo",
       "rank": 1,
-      "unmet": [
-        {
-          "needs": "rank",
-          "max": 1,
-          "has": 1
-        }
-      ]
+      "unmet": [{ "needs": "rank", "max": 1, "has": 1 }]
     }
   },
   {
@@ -1566,26 +1114,12 @@
         "lck": 5
       },
       "level": 4,
-      "skills": {
-        "bows": 30
-      },
-      "weapon": {
-        "skill": "core:skill/bows",
-        "properties": [
-          "ammunition",
-          "heavy",
-          "two_handed"
-        ]
-      }
+      "skills": { "bows": 30 },
+      "weapon": { "skill": "core:skill/bows", "properties": ["ammunition", "heavy", "two_handed"] }
     },
     "perks": {},
     "perk": "full_draw",
-    "expect": {
-      "taken": true,
-      "perk": "full_draw",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "full_draw", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Full Draw is refused with a shortbow (no heavy)",
@@ -1602,16 +1136,8 @@
         "lck": 5
       },
       "level": 4,
-      "skills": {
-        "bows": 30
-      },
-      "weapon": {
-        "skill": "core:skill/bows",
-        "properties": [
-          "ammunition",
-          "two_handed"
-        ]
-      }
+      "skills": { "bows": 30 },
+      "weapon": { "skill": "core:skill/bows", "properties": ["ammunition", "two_handed"] }
     },
     "perks": {},
     "perk": "full_draw",
@@ -1619,15 +1145,7 @@
       "taken": false,
       "perk": "full_draw",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "skill": "bows",
-          "allow_properties": [
-            "heavy"
-          ]
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "skill": "bows", "allow_properties": ["heavy"] }]
     }
   },
   {
@@ -1645,26 +1163,12 @@
         "lck": 5
       },
       "level": 8,
-      "skills": {
-        "bows": 50
-      },
-      "weapon": {
-        "skill": "core:skill/bows",
-        "properties": [
-          "ammunition",
-          "heavy",
-          "two_handed"
-        ]
-      }
+      "skills": { "bows": 50 },
+      "weapon": { "skill": "core:skill/bows", "properties": ["ammunition", "heavy", "two_handed"] }
     },
     "perks": {},
     "perk": "bodkin_point",
-    "expect": {
-      "taken": true,
-      "perk": "bodkin_point",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "bodkin_point", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Bodkin Point is refused with a shortbow",
@@ -1681,16 +1185,8 @@
         "lck": 5
       },
       "level": 8,
-      "skills": {
-        "bows": 50
-      },
-      "weapon": {
-        "skill": "core:skill/bows",
-        "properties": [
-          "ammunition",
-          "two_handed"
-        ]
-      }
+      "skills": { "bows": 50 },
+      "weapon": { "skill": "core:skill/bows", "properties": ["ammunition", "two_handed"] }
     },
     "perks": {},
     "perk": "bodkin_point",
@@ -1698,15 +1194,7 @@
       "taken": false,
       "perk": "bodkin_point",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "skill": "bows",
-          "allow_properties": [
-            "heavy"
-          ]
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "skill": "bows", "allow_properties": ["heavy"] }]
     }
   },
   {
@@ -1724,25 +1212,12 @@
         "lck": 5
       },
       "level": 8,
-      "skills": {
-        "bows": 50
-      },
-      "weapon": {
-        "skill": "core:skill/bows",
-        "properties": [
-          "ammunition",
-          "two_handed"
-        ]
-      }
+      "skills": { "bows": 50 },
+      "weapon": { "skill": "core:skill/bows", "properties": ["ammunition", "two_handed"] }
     },
     "perks": {},
     "perk": "quick_nock",
-    "expect": {
-      "taken": true,
-      "perk": "quick_nock",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "quick_nock", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Quick Nock is refused with a longbow",
@@ -1759,17 +1234,8 @@
         "lck": 5
       },
       "level": 8,
-      "skills": {
-        "bows": 50
-      },
-      "weapon": {
-        "skill": "core:skill/bows",
-        "properties": [
-          "ammunition",
-          "heavy",
-          "two_handed"
-        ]
-      }
+      "skills": { "bows": 50 },
+      "weapon": { "skill": "core:skill/bows", "properties": ["ammunition", "heavy", "two_handed"] }
     },
     "perks": {},
     "perk": "quick_nock",
@@ -1777,15 +1243,7 @@
       "taken": false,
       "perk": "quick_nock",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "skill": "bows",
-          "deny_properties": [
-            "heavy"
-          ]
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "skill": "bows", "deny_properties": ["heavy"] }]
     }
   },
   {
@@ -1803,9 +1261,7 @@
         "lck": 5
       },
       "level": 4,
-      "skills": {
-        "bows": 30
-      }
+      "skills": { "bows": 30 }
     },
     "perks": {},
     "perk": "full_draw",
@@ -1813,15 +1269,7 @@
       "taken": false,
       "perk": "full_draw",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "skill": "bows",
-          "allow_properties": [
-            "heavy"
-          ]
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "skill": "bows", "allow_properties": ["heavy"] }]
     }
   },
   {
@@ -1839,26 +1287,12 @@
         "lck": 5
       },
       "level": 4,
-      "skills": {
-        "guns": 30
-      },
-      "weapon": {
-        "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "light"
-        ]
-      }
+      "skills": { "guns": 30 },
+      "weapon": { "skill": "core:skill/guns", "properties": ["ammunition", "loading", "light"] }
     },
     "perks": {},
     "perk": "brace_of_pistols",
-    "expect": {
-      "taken": true,
-      "perk": "brace_of_pistols",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "brace_of_pistols", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Brace of Pistols is refused with an arquebus",
@@ -1875,16 +1309,10 @@
         "lck": 5
       },
       "level": 4,
-      "skills": {
-        "guns": 30
-      },
+      "skills": { "guns": 30 },
       "weapon": {
         "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "two_handed"
-        ]
+        "properties": ["ammunition", "loading", "two_handed"]
       }
     },
     "perks": {},
@@ -1893,12 +1321,7 @@
       "taken": false,
       "perk": "brace_of_pistols",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "family": "pistol"
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "family": "pistol" }]
     }
   },
   {
@@ -1916,26 +1339,15 @@
         "lck": 5
       },
       "level": 6,
-      "skills": {
-        "guns": 40
-      },
+      "skills": { "guns": 40 },
       "weapon": {
         "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "two_handed"
-        ]
+        "properties": ["ammunition", "loading", "two_handed"]
       }
     },
     "perks": {},
     "perk": "shoulder_brace",
-    "expect": {
-      "taken": true,
-      "perk": "shoulder_brace",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "shoulder_brace", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Shoulder Brace is refused with a pistol",
@@ -1952,17 +1364,8 @@
         "lck": 5
       },
       "level": 6,
-      "skills": {
-        "guns": 40
-      },
-      "weapon": {
-        "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "light"
-        ]
-      }
+      "skills": { "guns": 40 },
+      "weapon": { "skill": "core:skill/guns", "properties": ["ammunition", "loading", "light"] }
     },
     "perks": {},
     "perk": "shoulder_brace",
@@ -1970,12 +1373,7 @@
       "taken": false,
       "perk": "shoulder_brace",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "family": "long_gun"
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "family": "long_gun" }]
     }
   },
   {
@@ -1993,17 +1391,10 @@
         "lck": 5
       },
       "level": 6,
-      "skills": {
-        "guns": 40
-      },
+      "skills": { "guns": 40 },
       "weapon": {
         "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "scatter",
-          "two_handed"
-        ]
+        "properties": ["ammunition", "loading", "scatter", "two_handed"]
       }
     },
     "perks": {},
@@ -2012,12 +1403,7 @@
       "taken": false,
       "perk": "shoulder_brace",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "family": "long_gun"
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "family": "long_gun" }]
     }
   },
   {
@@ -2035,27 +1421,15 @@
         "lck": 5
       },
       "level": 6,
-      "skills": {
-        "guns": 40
-      },
+      "skills": { "guns": 40 },
       "weapon": {
         "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "scatter",
-          "two_handed"
-        ]
+        "properties": ["ammunition", "loading", "scatter", "two_handed"]
       }
     },
     "perks": {},
     "perk": "tight_choke",
-    "expect": {
-      "taken": true,
-      "perk": "tight_choke",
-      "rank": 1,
-      "unmet": []
-    }
+    "expect": { "taken": true, "perk": "tight_choke", "rank": 1, "unmet": [] }
   },
   {
     "name": "take perk: Tight Choke is refused with an arquebus",
@@ -2072,16 +1446,10 @@
         "lck": 5
       },
       "level": 6,
-      "skills": {
-        "guns": 40
-      },
+      "skills": { "guns": 40 },
       "weapon": {
         "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "two_handed"
-        ]
+        "properties": ["ammunition", "loading", "two_handed"]
       }
     },
     "perks": {},
@@ -2090,12 +1458,7 @@
       "taken": false,
       "perk": "tight_choke",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "family": "blunderbuss"
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "family": "blunderbuss" }]
     }
   },
   {
@@ -2113,16 +1476,10 @@
         "lck": 5
       },
       "level": 12,
-      "skills": {
-        "guns": 60
-      },
+      "skills": { "guns": 60 },
       "weapon": {
         "skill": "core:skill/guns",
-        "properties": [
-          "ammunition",
-          "loading",
-          "two_handed"
-        ]
+        "properties": ["ammunition", "loading", "two_handed"]
       }
     },
     "perks": {},
@@ -2131,12 +1488,7 @@
       "taken": false,
       "perk": "hip_shot",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "weapon",
-          "family": "pistol"
-        }
-      ]
+      "unmet": [{ "needs": "weapon", "family": "pistol" }]
     }
   },
   {
@@ -2154,49 +1506,22 @@
         "lck": 5
       },
       "level": 12,
-      "skills": {
-        "unarmed": 65
-      }
+      "skills": { "unarmed": 65 }
     },
-    "perks": {
-      "brawler": 1,
-      "hardened_hide": 3
-    },
+    "perks": { "brawler": 1, "hardened_hide": 3 },
     "points": 4,
-    "tags": [
-      "unarmed",
-      "blades",
-      "athletics"
-    ],
-    "keys": [
-      "iron_fist",
-      "hardened_hide"
-    ],
+    "tags": ["unarmed", "blades", "athletics"],
+    "keys": ["iron_fist", "hardened_hide"],
     "expect": {
       "skill_points": 4,
-      "tag_skills": [
-        "unarmed",
-        "blades",
-        "athletics"
-      ],
+      "tag_skills": ["unarmed", "blades", "athletics"],
       "options": [
-        {
-          "perk": "iron_fist",
-          "taken": true,
-          "rank": 1,
-          "unmet": []
-        },
+        { "perk": "iron_fist", "taken": true, "rank": 1, "unmet": [] },
         {
           "perk": "hardened_hide",
           "taken": false,
           "rank": 3,
-          "unmet": [
-            {
-              "needs": "rank",
-              "max": 3,
-              "has": 3
-            }
-          ]
+          "unmet": [{ "needs": "rank", "max": 3, "has": 3 }]
         }
       ]
     }
@@ -2216,16 +1541,10 @@
         "lck": 5
       },
       "level": 3,
-      "skills": {
-        "unarmed": 65
-      }
+      "skills": { "unarmed": 65 }
     },
-    "perks": {
-      "brawler": 1
-    },
-    "keys": [
-      "iron_fist"
-    ],
+    "perks": { "brawler": 1 },
+    "keys": ["iron_fist"],
     "expect": {
       "skill_points": 0,
       "tag_skills": [],
@@ -2234,13 +1553,7 @@
           "perk": "iron_fist",
           "taken": false,
           "rank": 0,
-          "unmet": [
-            {
-              "needs": "level",
-              "min": 12,
-              "has": 3
-            }
-          ]
+          "unmet": [{ "needs": "level", "min": 12, "has": 3 }]
         }
       ]
     }
@@ -2261,12 +1574,8 @@
       },
       "level": 3
     },
-    "keys": [
-      "nope"
-    ],
-    "expect": {
-      "error": "perk \"nope\" is not defined"
-    }
+    "keys": ["nope"],
+    "expect": { "error": "perk \"nope\" is not defined" }
   },
   {
     "name": "take perk: a perk only a template grants is refused with needs template (phylactery)",
@@ -2291,11 +1600,7 @@
       "taken": false,
       "perk": "phylactery",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "template"
-        }
-      ]
+      "unmet": [{ "needs": "template" }]
     }
   },
   {
@@ -2321,11 +1626,7 @@
       "taken": false,
       "perk": "night_sight",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "template"
-        }
-      ]
+      "unmet": [{ "needs": "template" }]
     }
   },
   {
@@ -2351,11 +1652,7 @@
       "taken": false,
       "perk": "fed_regeneration",
       "rank": 0,
-      "unmet": [
-        {
-          "needs": "template"
-        }
-      ]
+      "unmet": [{ "needs": "template" }]
     }
   }
 ]

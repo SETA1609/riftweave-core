@@ -27,10 +27,7 @@
       "key": "undead",
       "label": "Undead",
       "description": "A corpse raised to fight for its caster.",
-      "variants": [
-        "core:monster/skeleton",
-        "core:monster/zombie"
-      ]
+      "variants": ["core:monster/skeleton", "core:monster/zombie"]
     }
   ]
 }

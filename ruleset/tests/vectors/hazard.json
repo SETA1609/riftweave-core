@@ -3,188 +3,82 @@
     "name": "detect: a dart trap, Search on investigation 40, roll 35",
     "hazard": "dart_trap",
     "operation": "detect",
-    "actor": {
-      "skills": {
-        "investigation": 40
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "investigation": 40 }, "attributes": { "lck": 0 } },
     "roll": 35,
-    "expect": {
-      "success": true,
-      "target": 40,
-      "margin": 5,
-      "tags": []
-    }
+    "expect": { "success": true, "target": 40, "margin": 5, "tags": [] }
   },
   {
     "name": "detect: a poison needle is -10, so 35 fails against 30",
     "hazard": "poison_needle",
     "operation": "detect",
-    "actor": {
-      "skills": {
-        "investigation": 40
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "investigation": 40 }, "attributes": { "lck": 0 } },
     "roll": 35,
-    "expect": {
-      "success": false,
-      "target": 30,
-      "margin": null
-    }
+    "expect": { "success": false, "target": 30, "margin": null }
   },
   {
     "name": "detect: a lantern's +10 is a modifier on the target",
     "hazard": "poison_needle",
     "operation": "detect",
-    "actor": {
-      "skills": {
-        "investigation": 40
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "investigation": 40 }, "attributes": { "lck": 0 } },
     "roll": 25,
     "modifiers": [
-      {
-        "target": "investigation",
-        "operation": "add",
-        "value": 10,
-        "source": "item:lantern"
-      }
+      { "target": "investigation", "operation": "add", "value": 10, "source": "item:lantern" }
     ],
-    "expect": {
-      "success": true,
-      "target": 40,
-      "margin": 15
-    }
+    "expect": { "success": true, "target": 40, "margin": 15 }
   },
   {
     "name": "disarm: a dart trap is +10, lockpick 30 against 38 succeeds",
     "hazard": "dart_trap",
     "operation": "disarm",
-    "actor": {
-      "skills": {
-        "lockpick": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "lockpick": 30 }, "attributes": { "lck": 0 } },
     "roll": 38,
-    "expect": {
-      "success": true,
-      "target": 40,
-      "margin": 2,
-      "triggered": false
-    }
+    "expect": { "success": true, "target": 40, "margin": 2, "triggered": false }
   },
   {
     "name": "disarm: a failure leaves the trap armed",
     "hazard": "dart_trap",
     "operation": "disarm",
-    "actor": {
-      "skills": {
-        "lockpick": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "lockpick": 30 }, "attributes": { "lck": 0 } },
     "roll": 60,
-    "expect": {
-      "success": false,
-      "triggered": false
-    }
+    "expect": { "success": false, "triggered": false }
   },
   {
     "name": "disarm: a fumble triggers the trap",
     "hazard": "dart_trap",
     "operation": "disarm",
-    "actor": {
-      "skills": {
-        "lockpick": 90
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "lockpick": 90 }, "attributes": { "lck": 0 } },
     "roll": 100,
-    "expect": {
-      "success": false,
-      "tags": [
-        "fumble"
-      ],
-      "triggered": true
-    }
+    "expect": { "success": false, "tags": ["fumble"], "triggered": true }
   },
   {
     "name": "disarm: thin ice is an environment hazard and cannot be disarmed",
     "hazard": "thin_ice",
     "operation": "disarm",
-    "actor": {
-      "skills": {
-        "lockpick": 50
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "lockpick": 50 }, "attributes": { "lck": 0 } },
     "roll": 10,
-    "expect": {
-      "error": "thin_ice cannot be disarmed"
-    }
+    "expect": { "error": "thin_ice cannot be disarmed" }
   },
   {
     "name": "trigger: a failed dodge takes the dart and its poison",
     "hazard": "dart_trap",
     "operation": "trigger",
-    "actor": {
-      "skills": {
-        "evasion": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "evasion": 30 }, "attributes": { "lck": 0 } },
     "roll": 50,
     "damage_roll": 3,
     "expect": {
       "avoided": false,
-      "packet": {
-        "amount": 3,
-        "type": "piercing"
-      },
-      "effects": [
-        "core:effect/poison"
-      ]
+      "packet": { "amount": 3, "type": "piercing" },
+      "effects": ["core:effect/poison"]
     }
   },
   {
     "name": "trigger: a dodge avoids a dart trap whole",
     "hazard": "dart_trap",
     "operation": "trigger",
-    "actor": {
-      "skills": {
-        "evasion": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "evasion": 30 }, "attributes": { "lck": 0 } },
     "roll": 20,
     "damage_roll": 3,
-    "expect": {
-      "avoided": true,
-      "packet": null,
-      "effects": []
-    }
+    "expect": { "avoided": true, "packet": null, "effects": [] }
   },
   {
     "name": "trigger: no avoid roll, the victim had no chance",
@@ -193,83 +87,39 @@
     "damage_roll": 3,
     "expect": {
       "avoided": false,
-      "packet": {
-        "amount": 3,
-        "type": "piercing"
-      },
-      "effects": [
-        "core:effect/poison"
-      ]
+      "packet": { "amount": 3, "type": "piercing" },
+      "effects": ["core:effect/poison"]
     }
   },
   {
     "name": "trigger: a dodge halves a fire rune, rounded down, and avoids the burn",
     "hazard": "fire_rune",
     "operation": "trigger",
-    "actor": {
-      "skills": {
-        "evasion": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "evasion": 30 }, "attributes": { "lck": 0 } },
     "roll": 20,
     "damage_roll": 15,
-    "expect": {
-      "avoided": true,
-      "packet": {
-        "amount": 7,
-        "type": "fire"
-      },
-      "effects": []
-    }
+    "expect": { "avoided": true, "packet": { "amount": 7, "type": "fire" }, "effects": [] }
   },
   {
     "name": "trigger: a failed dodge takes the whole fire rune and the burn",
     "hazard": "fire_rune",
     "operation": "trigger",
-    "actor": {
-      "skills": {
-        "evasion": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "evasion": 30 }, "attributes": { "lck": 0 } },
     "roll": 50,
     "damage_roll": 15,
     "expect": {
       "avoided": false,
-      "packet": {
-        "amount": 15,
-        "type": "fire"
-      },
-      "effects": [
-        "core:effect/burn"
-      ]
+      "packet": { "amount": 15, "type": "fire" },
+      "effects": ["core:effect/burn"]
     }
   },
   {
     "name": "trigger: a net has no damage, only the restrain",
     "hazard": "net_trap",
     "operation": "trigger",
-    "actor": {
-      "skills": {
-        "evasion": 30
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "evasion": 30 }, "attributes": { "lck": 0 } },
     "roll": 80,
-    "expect": {
-      "avoided": false,
-      "packet": null,
-      "effects": [
-        "core:effect/restrain"
-      ]
-    }
+    "expect": { "avoided": false, "packet": null, "effects": ["core:effect/restrain"] }
   },
   {
     "name": "trigger: thin ice has no avoid; it always lands",
@@ -278,172 +128,96 @@
     "damage_roll": 4,
     "expect": {
       "avoided": false,
-      "packet": {
-        "amount": 4,
-        "type": "frost"
-      },
-      "effects": [
-        "core:effect/slow"
-      ]
+      "packet": { "amount": 4, "type": "frost" },
+      "effects": ["core:effect/slow"]
     }
   },
   {
     "name": "detect: a fire rune is arcane and red, so red magic 50 finds it against -20",
     "hazard": "fire_rune",
     "operation": "detect",
-    "actor": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 } },
     "roll": 25,
-    "expect": {
-      "success": true,
-      "target": 30,
-      "margin": 5,
-      "tags": []
-    }
+    "expect": { "success": true, "target": 30, "margin": 5, "tags": [] }
   },
   {
     "name": "detect: investigation does not find an arcane rune; red magic 0 against -20 fails",
     "hazard": "fire_rune",
     "operation": "detect",
-    "actor": {
-      "skills": {
-        "red_magic": 0,
-        "investigation": 90
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "red_magic": 0, "investigation": 90 }, "attributes": { "lck": 0 } },
     "roll": 25,
-    "expect": {
-      "success": false,
-      "target": -20,
-      "margin": null
-    }
+    "expect": { "success": false, "target": -20, "margin": null }
   },
   {
     "name": "disarm: a fire rune is unwoven with red magic, not lockpick",
     "hazard": "fire_rune",
     "operation": "disarm",
-    "actor": {
-      "skills": {
-        "red_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "red_magic": 60 }, "attributes": { "lck": 0 } },
     "roll": 30,
-    "expect": {
-      "success": true,
-      "target": 40,
-      "margin": 10,
-      "triggered": false
-    }
+    "expect": { "success": true, "target": 40, "margin": 10, "triggered": false }
   },
   {
     "name": "disarm: a lightning ward is violet; violet magic 50 against -20 misses 35",
     "hazard": "lightning_ward",
     "operation": "disarm",
-    "actor": {
-      "skills": {
-        "violet_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      }
-    },
+    "actor": { "skills": { "violet_magic": 50 }, "attributes": { "lck": 0 } },
     "roll": 35,
-    "expect": {
-      "success": false,
-      "target": 30,
-      "triggered": false
-    }
+    "expect": { "success": false, "target": 30, "triggered": false }
   },
   {
     "name": "spell: disarm trap (4) makes a level-4 swinging blade safe",
     "hazard": "swinging_blade",
     "operation": "spell",
     "spell": "disarm_trap",
-    "expect": {
-      "disarmed": true,
-      "effect": "core:effect/disarm_hazard"
-    }
+    "expect": { "disarmed": true, "effect": "core:effect/disarm_hazard" }
   },
   {
     "name": "spell: disarm trap does not touch an arcane rune",
     "hazard": "fire_rune",
     "operation": "spell",
     "spell": "disarm_trap",
-    "expect": {
-      "disarmed": false,
-      "effect": null
-    }
+    "expect": { "disarmed": false, "effect": null }
   },
   {
     "name": "spell: greater disarm (20) reaches what disarm trap (4) cannot",
     "hazard": "falling_rocks",
     "operation": "spell",
     "spell": "greater_disarm",
-    "expect": {
-      "disarmed": true,
-      "effect": "core:effect/disarm_hazard"
-    }
+    "expect": { "disarmed": true, "effect": "core:effect/disarm_hazard" }
   },
   {
     "name": "spell: dispel magic (4) is too weak for a level-5 fire rune",
     "hazard": "fire_rune",
     "operation": "spell",
     "spell": "dispel_magic",
-    "expect": {
-      "disarmed": false,
-      "effect": null
-    }
+    "expect": { "disarmed": false, "effect": null }
   },
   {
     "name": "spell: dispel ward (12) ends a level-5 fire rune",
     "hazard": "fire_rune",
     "operation": "spell",
     "spell": "dispel_ward",
-    "expect": {
-      "disarmed": true,
-      "effect": "core:effect/dispel"
-    }
+    "expect": { "disarmed": true, "effect": "core:effect/dispel" }
   },
   {
     "name": "spell: dispel does nothing to a mechanical pit",
     "hazard": "pit_trap",
     "operation": "spell",
     "spell": "dispel_ward",
-    "expect": {
-      "disarmed": false,
-      "effect": null
-    }
+    "expect": { "disarmed": false, "effect": null }
   },
   {
     "name": "spell: nothing undoes a natural hazard",
     "hazard": "thin_ice",
     "operation": "spell",
     "spell": "dispel_ward",
-    "expect": {
-      "disarmed": false,
-      "effect": null
-    }
+    "expect": { "disarmed": false, "effect": null }
   },
   {
     "name": "spell: a fire bolt does not disarm a pit",
     "hazard": "pit_trap",
     "operation": "spell",
     "spell": "fire_bolt",
-    "expect": {
-      "disarmed": false,
-      "effect": null
-    }
+    "expect": { "disarmed": false, "effect": null }
   }
 ]

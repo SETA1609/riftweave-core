@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "skill_groups": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/skill_group" }
-    }
+    "skill_groups": { "type": "array", "items": { "$ref": "#/definitions/skill_group" } }
   },
   "required": ["skill_groups"],
   "additionalProperties": false,

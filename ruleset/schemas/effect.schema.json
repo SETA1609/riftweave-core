@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "effects": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/effect" }
-    }
+    "effects": { "type": "array", "items": { "$ref": "#/definitions/effect" } }
   },
   "required": ["effects"],
   "additionalProperties": false,
@@ -16,13 +13,32 @@
     "effect": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id, e.g. 'fortify_skill', 'restore_resource') for human readability when editing JSON." },
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization (e.g. 'Fortify Skill')." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key (the old string id, e.g. 'fortify_skill', 'restore_resource') for human readability when editing JSON."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization (e.g. 'Fortify Skill')."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "category": {
           "type": "string",
-          "enum": ["damage", "drain", "restore", "fortify", "resist", "cure", "conjure", "control", "movement", "detection", "utility"],
+          "enum": [
+            "damage",
+            "drain",
+            "restore",
+            "fortify",
+            "resist",
+            "cure",
+            "conjure",
+            "control",
+            "movement",
+            "detection",
+            "utility"
+          ],
           "description": "Functional class of the effect"
         },
         "polarity": {
@@ -43,18 +59,46 @@
           "enum": ["points", "percent", "dice", "count", "seconds", "level"],
           "description": "How an appliedEffect.magnitude is interpreted for this effect"
         },
-        "base_cost": { "type": "number", "exclusiveMinimum": 0, "description": "Mana worth of one point of the effect for one second, the weight in the spell cost formula (docs/modules/magic.md#cost-formula). Required on every effect a spell may draw." },
-        "default_duration": { "type": "integer", "minimum": 1, "default": 1, "description": "Default duration in seconds when not overridden by the appliedEffect; 1 is instant (schema.json appliedEffect)." },
+        "base_cost": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Mana worth of one point of the effect for one second, the weight in the spell cost formula (docs/modules/magic.md#cost-formula). Required on every effect a spell may draw."
+        },
+        "default_duration": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "Default duration in seconds when not overridden by the appliedEffect; 1 is instant (schema.json appliedEffect)."
+        },
         "default_duration_type": {
           "type": "string",
           "enum": ["temporal", "unlimited"],
           "description": "Default for fortify effects: 'unlimited' (stackable) or 'temporal' (override with highest magnitude)."
         },
-        "stackable": { "type": "boolean", "description": "Whether multiple instances stack or refresh" },
+        "stackable": {
+          "type": "boolean",
+          "description": "Whether multiple instances stack or refresh"
+        },
         "channels": {
           "type": "array",
           "description": "Delivery vectors permitted to draw this effect from the pool. 'innate' is used for permanent character traits, racial features, and creation boons/drawbacks; 'maneuver' for a combat maneuver's effects (maneuvers/core.json); 'grenade' for a thrown grenade's riders (docs/core/combat.md#grenades).",
-          "items": { "type": "string", "enum": ["spell", "potion", "poison", "coating", "ingredient", "enchantment", "food", "essence", "innate", "trap", "maneuver", "grenade"] },
+          "items": {
+            "type": "string",
+            "enum": [
+              "spell",
+              "potion",
+              "poison",
+              "coating",
+              "ingredient",
+              "enchantment",
+              "food",
+              "essence",
+              "innate",
+              "trap",
+              "maneuver",
+              "grenade"
+            ]
+          },
           "minItems": 1,
           "uniqueItems": true
         },

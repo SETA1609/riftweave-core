@@ -5,14 +5,18 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "seconds_per_turn": { "type": "integer", "minimum": 1, "description": "How many seconds one turn covers (docs/core/modifier.md#effects-over-time)." },
-    "stamina_per_ap": { "type": "integer", "minimum": 1, "description": "Stamina one AP is worth: a real-time action costs its AP times this, and stamina restored at a table gives AP at this rate (docs/core/actions.md#one-rule-set-two-clocks)." },
+    "seconds_per_turn": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many seconds one turn covers (docs/core/modifier.md#effects-over-time)."
+    },
+    "stamina_per_ap": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Stamina one AP is worth: a real-time action costs its AP times this, and stamina restored at a table gives AP at this rate (docs/core/actions.md#one-rule-set-two-clocks)."
+    },
     "pool": { "$ref": "#/definitions/pool" },
-    "actions": {
-      "type": "array",
-      "minItems": 1,
-      "items": { "$ref": "#/definitions/action" }
-    }
+    "actions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/action" } }
   },
   "required": ["pool", "actions"],
   "additionalProperties": false,
@@ -24,11 +28,31 @@
         "per_point": { "type": "integer" },
         "per_point_divisor": { "type": "integer", "minimum": 1 },
         "attribute": { "type": "string", "description": "The attribute the pool reads." },
-        "cap": { "type": "integer", "minimum": 1, "description": "The most AP a turn can start with, carried AP included." },
-        "floor": { "type": "integer", "minimum": 0, "description": "The least the pool can be after its modifiers on ap (docs/core/actions.md#pool)." },
-        "carry": { "type": "integer", "minimum": 0, "description": "The most held AP that carries into the next turn's pool; the rest is gone (docs/core/actions.md#held-ap)." },
-        "guard_per_ap": { "type": "integer", "minimum": 0, "description": "The evasion each held AP gives until the actor's next turn (docs/core/actions.md#held-ap)." },
-        "reactions_per_round": { "type": "integer", "minimum": 1, "description": "The reactions an actor has between two of its turns at a table, each one an opportunity attack at no AP; a reactions_from_agi grant raises it to the AGI modifier (docs/core/combat.md#opportunity-attacks)." },
+        "cap": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The most AP a turn can start with, carried AP included."
+        },
+        "floor": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The least the pool can be after its modifiers on ap (docs/core/actions.md#pool)."
+        },
+        "carry": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The most held AP that carries into the next turn's pool; the rest is gone (docs/core/actions.md#held-ap)."
+        },
+        "guard_per_ap": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The evasion each held AP gives until the actor's next turn (docs/core/actions.md#held-ap)."
+        },
+        "reactions_per_round": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The reactions an actor has between two of its turns at a table, each one an opportunity attack at no AP; a reactions_from_agi grant raises it to the AGI modifier (docs/core/combat.md#opportunity-attacks)."
+        },
         "rest": { "type": "string" },
         "combat_start": {
           "type": "object",
@@ -41,7 +65,19 @@
           "additionalProperties": false
         }
       },
-      "required": ["base", "per_point", "per_point_divisor", "attribute", "cap", "floor", "carry", "guard_per_ap", "reactions_per_round", "rest", "combat_start"],
+      "required": [
+        "base",
+        "per_point",
+        "per_point_divisor",
+        "attribute",
+        "cap",
+        "floor",
+        "carry",
+        "guard_per_ap",
+        "reactions_per_round",
+        "rest",
+        "combat_start"
+      ],
       "additionalProperties": false
     },
     "action": {
@@ -52,11 +88,27 @@
         "reserved": { "type": "boolean" },
         "refund_if_unused": { "type": "boolean" },
         "adds_to": { "type": "string" },
-        "by_loadout": { "type": "boolean", "description": "The cost is the loadout's, from attack_sequences/core.json (docs/core/combat.md#attacks-by-loadout); `cost` is the cost with one one-handed weapon, for a caller that knows no loadout." },
-        "speed_divisor": { "type": "integer", "minimum": 1, "description": "One of this action covers floor(speed / speed_divisor) squares, from the race's speed (docs/core/actions.md#how-far-a-move-goes). Modifiers on the action change its AP, not its squares." },
-        "changes_loadout": { "type": "boolean", "description": "The action changes what the hands hold: draw, sheathe, drop, or swap to the secondary loadout (docs/core/actions.md#changing-the-loadout). A stance loadout event names one in `by` to pay for it." },
-        "by_spell_level": { "type": "boolean", "description": "The cost is the spell's, by its level from casting/core.json cast_ap (docs/core/actions.md#cast-ap-by-level); `cost` is the cost for a caller that knows no spell." },
-        "spends_all": { "type": "boolean", "description": "The action spends every AP left, at least `cost` (with a loadout, the loadout's attack AP plus full_attack.min_extra_ap)." }
+        "by_loadout": {
+          "type": "boolean",
+          "description": "The cost is the loadout's, from attack_sequences/core.json (docs/core/combat.md#attacks-by-loadout); `cost` is the cost with one one-handed weapon, for a caller that knows no loadout."
+        },
+        "speed_divisor": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "One of this action covers floor(speed / speed_divisor) squares, from the race's speed (docs/core/actions.md#how-far-a-move-goes). Modifiers on the action change its AP, not its squares."
+        },
+        "changes_loadout": {
+          "type": "boolean",
+          "description": "The action changes what the hands hold: draw, sheathe, drop, or swap to the secondary loadout (docs/core/actions.md#changing-the-loadout). A stance loadout event names one in `by` to pay for it."
+        },
+        "by_spell_level": {
+          "type": "boolean",
+          "description": "The cost is the spell's, by its level from casting/core.json cast_ap (docs/core/actions.md#cast-ap-by-level); `cost` is the cost for a caller that knows no spell."
+        },
+        "spends_all": {
+          "type": "boolean",
+          "description": "The action spends every AP left, at least `cost` (with a loadout, the loadout's attack AP plus full_attack.min_extra_ap)."
+        }
       },
       "required": ["key", "cost"],
       "additionalProperties": false

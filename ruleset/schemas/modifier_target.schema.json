@@ -5,10 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "modifier_targets": {
-      "type": "array",
-      "items": { "$ref": "#/definitions/modifierTarget" }
-    }
+    "modifier_targets": { "type": "array", "items": { "$ref": "#/definitions/modifierTarget" } }
   },
   "required": ["modifier_targets"],
   "additionalProperties": false,
@@ -16,14 +13,22 @@
     "modifierTarget": {
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "The string a modifier's target holds." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "The string a modifier's target holds."
+        },
         "label": { "type": "string", "minLength": 1 },
         "kind": {
           "type": "string",
           "enum": ["number", "flag"],
           "description": "number: add, mul, and set change it. flag: grant sets it, and its value is ignored."
         },
-        "description": { "type": "string", "minLength": 1, "description": "What a modifier on this target changes, and in what unit." },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What a modifier on this target changes, and in what unit."
+        },
         "pending": {
           "type": "boolean",
           "enum": [true],

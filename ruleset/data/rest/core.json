@@ -6,38 +6,13 @@
       "label": "Short rest",
       "minutes": 60,
       "recovery": [
-        {
-          "resource": "hp",
-          "mode": "fraction",
-          "numerator": 1,
-          "denominator": 4
-        },
-        {
-          "resource": "mp",
-          "mode": "fraction",
-          "numerator": 1,
-          "denominator": 4
-        },
-        {
-          "resource": "stamina",
-          "mode": "full"
-        },
-        {
-          "resource": "ap",
-          "mode": "full"
-        },
-        {
-          "resource": "toxicity",
-          "mode": "empty"
-        },
-        {
-          "resource": "conditions",
-          "mode": "none"
-        },
-        {
-          "resource": "food",
-          "mode": "clear"
-        }
+        { "resource": "hp", "mode": "fraction", "numerator": 1, "denominator": 4 },
+        { "resource": "mp", "mode": "fraction", "numerator": 1, "denominator": 4 },
+        { "resource": "stamina", "mode": "full" },
+        { "resource": "ap", "mode": "full" },
+        { "resource": "toxicity", "mode": "empty" },
+        { "resource": "conditions", "mode": "none" },
+        { "resource": "food", "mode": "clear" }
       ]
     },
     {
@@ -45,38 +20,13 @@
       "label": "Long rest",
       "minutes": 480,
       "recovery": [
-        {
-          "resource": "hp",
-          "mode": "full"
-        },
-        {
-          "resource": "mp",
-          "mode": "full"
-        },
-        {
-          "resource": "stamina",
-          "mode": "full"
-        },
-        {
-          "resource": "ap",
-          "mode": "full"
-        },
-        {
-          "resource": "toxicity",
-          "mode": "empty"
-        },
-        {
-          "resource": "conditions",
-          "mode": "clear",
-          "durations": [
-            "turns",
-            "uses"
-          ]
-        },
-        {
-          "resource": "food",
-          "mode": "clear"
-        }
+        { "resource": "hp", "mode": "full" },
+        { "resource": "mp", "mode": "full" },
+        { "resource": "stamina", "mode": "full" },
+        { "resource": "ap", "mode": "full" },
+        { "resource": "toxicity", "mode": "empty" },
+        { "resource": "conditions", "mode": "clear", "durations": ["turns", "uses"] },
+        { "resource": "food", "mode": "clear" }
       ]
     },
     {
@@ -84,38 +34,15 @@
       "label": "End of combat",
       "minutes": 0,
       "recovery": [
-        {
-          "resource": "hp",
-          "mode": "none"
-        },
-        {
-          "resource": "mp",
-          "mode": "none"
-        },
-        {
-          "resource": "stamina",
-          "mode": "full"
-        },
-        {
-          "resource": "ap",
-          "mode": "full"
-        },
-        {
-          "resource": "toxicity",
-          "mode": "none"
-        },
-        {
-          "resource": "conditions",
-          "mode": "none"
-        },
-        {
-          "resource": "food",
-          "mode": "none"
-        }
+        { "resource": "hp", "mode": "none" },
+        { "resource": "mp", "mode": "none" },
+        { "resource": "stamina", "mode": "full" },
+        { "resource": "ap", "mode": "full" },
+        { "resource": "toxicity", "mode": "none" },
+        { "resource": "conditions", "mode": "none" },
+        { "resource": "food", "mode": "none" }
       ]
     }
   ],
-  "toxicity_decay": {
-    "per_second": 1
-  }
+  "toxicity_decay": { "per_second": 1 }
 }

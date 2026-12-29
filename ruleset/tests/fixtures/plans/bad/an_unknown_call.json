@@ -1,12 +1,4 @@
 {
-  "plan": {
-    "steps": [
-      {
-        "id": "x",
-        "call": "nope",
-        "input": {}
-      }
-    ]
-  },
+  "plan": { "steps": [{ "id": "x", "call": "nope", "input": {} }] },
   "error": "step \"x\" calls \"nope\", which is not a function"
 }

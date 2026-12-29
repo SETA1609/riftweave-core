@@ -234,32 +234,19 @@
     "name": "no actor phase is no interaction",
     "actor_phase": null,
     "recipient_phase": "fire",
-    "expect": {
-      "cycle": "unrelated",
-      "interaction": "none",
-      "multiplier": 1.0,
-      "affects": "none"
-    }
+    "expect": { "cycle": "unrelated", "interaction": "none", "multiplier": 1.0, "affects": "none" }
   },
   {
     "name": "no recipient phase is no interaction",
     "actor_phase": "fire",
     "recipient_phase": null,
-    "expect": {
-      "cycle": "unrelated",
-      "interaction": "none",
-      "multiplier": 1.0,
-      "affects": "none"
-    }
+    "expect": { "cycle": "unrelated", "interaction": "none", "multiplier": 1.0, "affects": "none" }
   },
   {
     "name": "direction: fire on wood drains x0.75, not 1/1.5",
     "actor_phase": "fire",
     "recipient_phase": "wood",
-    "expect": {
-      "interaction": "drain",
-      "multiplier": 0.75
-    }
+    "expect": { "interaction": "drain", "multiplier": 0.75 }
   },
   {
     "name": "insulting gate passes: actor 10 over recipient 5, backlash x1.25 on the recipient",

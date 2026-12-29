@@ -2,204 +2,64 @@
   {
     "name": "short rest: a quarter of hp and mp, full stamina and ap, conditions stay",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
-    "conditions": [
-      {
-        "key": "poisoned",
-        "duration": "turns"
-      }
-    ],
-    "expect": {
-      "hp": 36,
-      "mp": 20,
-      "stamina": 57,
-      "ap": 4,
-      "conditions": [
-        "poisoned"
-      ]
-    }
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
+    "conditions": [{ "key": "poisoned", "duration": "turns" }],
+    "expect": { "hp": 36, "mp": 20, "stamina": 57, "ap": 4, "conditions": ["poisoned"] }
   },
   {
     "name": "short rest stops at the maximum",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 60,
-      "mp": 42,
-      "stamina": 57,
-      "ap": 4
-    },
-    "max": {
-      "stamina": 57
-    },
-    "expect": {
-      "hp": 67,
-      "mp": 42,
-      "stamina": 57,
-      "ap": 4,
-      "conditions": []
-    }
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 60, "mp": 42, "stamina": 57, "ap": 4 },
+    "max": { "stamina": 57 },
+    "expect": { "hp": 67, "mp": 42, "stamina": 57, "ap": 4, "conditions": [] }
   },
   {
     "name": "short rest: a derived modifier raises the maximum and so the recovery",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "modifiers": [
-      {
-        "target": "hp",
-        "operation": "add",
-        "value": 10,
-        "source": "perk:test"
-      }
-    ],
-    "current": {
-      "hp": 50,
-      "mp": 42,
-      "stamina": 57,
-      "ap": 4
-    },
-    "max": {
-      "stamina": 57
-    },
-    "expect": {
-      "hp": 69
-    }
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "modifiers": [{ "target": "hp", "operation": "add", "value": 10, "source": "perk:test" }],
+    "current": { "hp": 50, "mp": 42, "stamina": 57, "ap": 4 },
+    "max": { "stamina": 57 },
+    "expect": { "hp": 69 }
   },
   {
     "name": "long rest: everything full, timed conditions clear, permanent and worn stay",
     "occasion": "long_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 1,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 1
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 1, "mp": 0, "stamina": 0, "ap": 1 },
+    "max": { "stamina": 57 },
     "conditions": [
-      {
-        "key": "poisoned",
-        "duration": "turns"
-      },
-      {
-        "key": "cursed",
-        "duration": "permanent"
-      },
-      {
-        "key": "blessed",
-        "duration": "uses"
-      },
-      {
-        "key": "ring_of_warding",
-        "duration": "while_equipped"
-      }
+      { "key": "poisoned", "duration": "turns" },
+      { "key": "cursed", "duration": "permanent" },
+      { "key": "blessed", "duration": "uses" },
+      { "key": "ring_of_warding", "duration": "while_equipped" }
     ],
     "expect": {
       "hp": 67,
       "mp": 42,
       "stamina": 57,
       "ap": 4,
-      "conditions": [
-        "cursed",
-        "ring_of_warding"
-      ]
+      "conditions": ["cursed", "ring_of_warding"]
     }
   },
   {
     "name": "end of combat: stamina and ap refill, hp, mp and conditions do not change",
     "occasion": "end_of_combat",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
-    "conditions": [
-      {
-        "key": "poisoned",
-        "duration": "turns"
-      }
-    ],
-    "expect": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 57,
-      "ap": 4,
-      "conditions": [
-        "poisoned"
-      ]
-    }
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
+    "conditions": [{ "key": "poisoned", "duration": "turns" }],
+    "expect": { "hp": 20, "mp": 10, "stamina": 57, "ap": 4, "conditions": ["poisoned"] }
   },
   {
     "name": "food at rest: a short rest ends a running food effect",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
     "running": {
       "ticks": [
@@ -213,33 +73,14 @@
       ],
       "modifiers": []
     },
-    "expect": {
-      "running": {
-        "ticks": [],
-        "modifiers": []
-      }
-    }
+    "expect": { "running": { "ticks": [], "modifiers": [] } }
   },
   {
     "name": "food at rest: a long rest ends a running food effect",
     "occasion": "long_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
     "running": {
       "ticks": [
@@ -253,33 +94,14 @@
       ],
       "modifiers": []
     },
-    "expect": {
-      "running": {
-        "ticks": [],
-        "modifiers": []
-      }
-    }
+    "expect": { "running": { "ticks": [], "modifiers": [] } }
   },
   {
     "name": "food at rest: a potion's effect is not food and stays through a rest",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
     "running": {
       "ticks": [
@@ -321,28 +143,11 @@
   {
     "name": "food at rest: a meal eaten at rest runs from the end of the rest",
     "occasion": "long_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
-    "running": {
-      "ticks": [],
-      "modifiers": []
-    },
+    "running": { "ticks": [], "modifiers": [] },
     "meal": "ration_hearty_stew",
     "expect": {
       "running": {
@@ -363,23 +168,9 @@
   {
     "name": "food at rest: the same dish again keeps the buff, fresh, once",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
     "running": {
       "ticks": [
@@ -412,23 +203,9 @@
   {
     "name": "food at rest: end of combat keeps a food effect eaten before the fight",
     "occasion": "end_of_combat",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
     "running": {
       "ticks": [
@@ -478,169 +255,54 @@
   {
     "name": "food at rest: a potion is not a meal and is refused",
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 20,
-      "mp": 10,
-      "stamina": 3,
-      "ap": 0
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 20, "mp": 10, "stamina": 3, "ap": 0 },
+    "max": { "stamina": 57 },
     "conditions": [],
-    "running": {
-      "ticks": [],
-      "modifiers": []
-    },
+    "running": { "ticks": [], "modifiers": [] },
     "meal": "potion_stamina",
-    "expect": {
-      "running": {
-        "ticks": [],
-        "modifiers": []
-      },
-      "refused": [
-        "potion_stamina"
-      ]
-    }
+    "expect": { "running": { "ticks": [], "modifiers": [] }, "refused": ["potion_stamina"] }
   },
   {
     "occasion": "long_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 1,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 1
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 1, "mp": 0, "stamina": 0, "ap": 1 },
+    "max": { "stamina": 57 },
     "name": "long rest with held durations and no conditions input: turns and uses clear, the rest stay",
     "held": {
-      "blinded": {
-        "duration": "turns",
-        "count": 3
-      },
-      "poisoned": {
-        "duration": "uses",
-        "count": 1
-      },
-      "cursed": {
-        "duration": "permanent"
-      },
-      "shielded": {
-        "duration": "while_equipped"
-      }
+      "blinded": { "duration": "turns", "count": 3 },
+      "poisoned": { "duration": "uses", "count": 1 },
+      "cursed": { "duration": "permanent" },
+      "shielded": { "duration": "while_equipped" }
     },
     "expect": {
-      "conditions": [
-        "cursed",
-        "shielded"
-      ],
+      "conditions": ["cursed", "shielded"],
       "held": {
-        "cursed": {
-          "duration": "permanent"
-        },
-        "shielded": {
-          "duration": "while_equipped"
-        }
+        "cursed": { "duration": "permanent" },
+        "shielded": { "duration": "while_equipped" }
       }
     }
   },
   {
     "occasion": "short_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 1,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 1
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 1, "mp": 0, "stamina": 0, "ap": 1 },
+    "max": { "stamina": 57 },
     "name": "short rest clears nothing, whatever the held durations",
-    "held": {
-      "blinded": {
-        "duration": "turns",
-        "count": 3
-      }
-    },
+    "held": { "blinded": { "duration": "turns", "count": 3 } },
     "expect": {
-      "conditions": [
-        "blinded"
-      ],
-      "held": {
-        "blinded": {
-          "duration": "turns",
-          "count": 3
-        }
-      }
+      "conditions": ["blinded"],
+      "held": { "blinded": { "duration": "turns", "count": 3 } }
     }
   },
   {
     "occasion": "long_rest",
-    "actor": {
-      "attributes": {
-        "end": 6,
-        "int": 5,
-        "agi": 6
-      },
-      "level": 1
-    },
-    "current": {
-      "hp": 1,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 1
-    },
-    "max": {
-      "stamina": 57
-    },
+    "actor": { "attributes": { "end": 6, "int": 5, "agi": 6 }, "level": 1 },
+    "current": { "hp": 1, "mp": 0, "stamina": 0, "ap": 1 },
+    "max": { "stamina": 57 },
     "name": "the caller's conditions list overrides a held duration",
-    "held": {
-      "blinded": {
-        "duration": "turns",
-        "count": 3
-      }
-    },
-    "conditions": [
-      {
-        "key": "blinded",
-        "duration": "permanent"
-      }
-    ],
-    "expect": {
-      "conditions": [
-        "blinded"
-      ],
-      "held": {
-        "blinded": {
-          "duration": "permanent"
-        }
-      }
-    }
+    "held": { "blinded": { "duration": "turns", "count": 3 } },
+    "conditions": [{ "key": "blinded", "duration": "permanent" }],
+    "expect": { "conditions": ["blinded"], "held": { "blinded": { "duration": "permanent" } } }
   }
 ]

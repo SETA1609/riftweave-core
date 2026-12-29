@@ -2,33 +2,14 @@
   {
     "name": "cast: fire bolt (6) on red magic 50, roll 30, pays 5 after the skill discount",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "mana": 15,
       "consumed": [],
-      "check": {
-        "target": 50,
-        "success": true,
-        "margin": 20,
-        "tags": []
-      },
-      "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 8,
-          "target": "ranged"
-        }
-      ],
+      "check": { "target": 50, "success": true, "margin": 20, "tags": [] },
+      "effects": [{ "effect": "core:effect/damage_fire", "magnitude": 8, "target": "ranged" }],
       "concentration": null,
       "ended": null,
       "dispelled": []
@@ -37,25 +18,12 @@
   {
     "name": "failed: roll 70 against 50 still spends the mana",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 70,
     "expect": {
       "outcome": "failed",
       "mana": 15,
-      "check": {
-        "target": 50,
-        "success": false,
-        "margin": null,
-        "tags": []
-      },
+      "check": { "target": 50, "success": false, "margin": null, "tags": [] },
       "effects": [],
       "concentration": null,
       "ended": null,
@@ -65,121 +33,65 @@
   {
     "name": "no mana: fire burst pays 23 at red magic 50, the caster has 20, nothing is spent",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 30,
-    "expect": {
-      "outcome": "no_mana",
-      "mana": 20,
-      "consumed": [],
-      "check": null,
-      "effects": []
-    }
+    "expect": { "outcome": "no_mana", "mana": 20, "consumed": [], "check": null, "effects": [] }
   },
   {
     "name": "prevented: a silenced caster cannot cast, nothing is spent",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "flags": [
-        "silenced"
-      ]
+      "flags": ["silenced"]
     },
     "roll": 30,
-    "expect": {
-      "outcome": "prevented",
-      "mana": 20,
-      "check": null,
-      "effects": []
-    }
+    "expect": { "outcome": "prevented", "mana": 20, "check": null, "effects": [] }
   },
   {
     "name": "no reagents: raise thrall needs nightshade",
     "spell": "raise_thrall",
     "caster": {
-      "skills": {
-        "black_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "black_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 40,
       "reagents": []
     },
     "roll": 20,
-    "expect": {
-      "outcome": "no_reagents",
-      "mana": 40,
-      "consumed": [],
-      "check": null
-    }
+    "expect": { "outcome": "no_reagents", "mana": 40, "consumed": [], "check": null }
   },
   {
     "name": "reagents: one nightshade of two is consumed on a cast",
     "spell": "raise_thrall",
     "caster": {
-      "skills": {
-        "black_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "black_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 40,
-      "reagents": [
-        "core:ingredient/nightshade",
-        "core:ingredient/nightshade"
-      ]
+      "reagents": ["core:ingredient/nightshade", "core:ingredient/nightshade"]
     },
     "roll": 20,
     "expect": {
       "outcome": "cast",
       "mana": 14,
-      "consumed": [
-        "core:ingredient/nightshade"
-      ],
-      "check": {
-        "target": 60,
-        "success": true,
-        "margin": 40,
-        "tags": []
-      }
+      "consumed": ["core:ingredient/nightshade"],
+      "check": { "target": 60, "success": true, "margin": 40, "tags": [] }
     }
   },
   {
     "name": "reagents: a failed cast consumes them too",
     "spell": "raise_thrall",
     "caster": {
-      "skills": {
-        "black_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "black_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 40,
-      "reagents": [
-        "core:ingredient/nightshade"
-      ]
+      "reagents": ["core:ingredient/nightshade"]
     },
     "roll": 90,
     "expect": {
       "outcome": "failed",
       "mana": 14,
-      "consumed": [
-        "core:ingredient/nightshade"
-      ],
+      "consumed": ["core:ingredient/nightshade"],
       "effects": []
     }
   },
@@ -187,12 +99,8 @@
     "name": "armor: heavy armor is -30, so 30 fails against 20",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "heavy"
     },
@@ -200,36 +108,22 @@
     "expect": {
       "outcome": "failed",
       "mana": 15,
-      "check": {
-        "target": 20,
-        "success": false,
-        "margin": null,
-        "tags": []
-      }
+      "check": { "target": 20, "success": false, "margin": null, "tags": [] }
     }
   },
   {
     "name": "armor: light armor is -5, so the target is 45",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "light"
     },
     "roll": 30,
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 45,
-        "success": true,
-        "margin": 15,
-        "tags": []
-      },
+      "check": { "target": 45, "success": true, "margin": 15, "tags": [] },
       "mana": 15
     }
   },
@@ -237,346 +131,156 @@
     "name": "armor: medium -15 and a +5 on red magic; a +20 on blue magic does not count",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "medium"
     },
     "roll": 35,
     "modifiers": [
-      {
-        "target": "red_magic",
-        "operation": "add",
-        "value": 5,
-        "source": "feature:spell_focus"
-      },
-      {
-        "target": "blue_magic",
-        "operation": "add",
-        "value": 20,
-        "source": "feature:blue_focus"
-      }
+      { "target": "red_magic", "operation": "add", "value": 5, "source": "feature:spell_focus" },
+      { "target": "blue_magic", "operation": "add", "value": 20, "source": "feature:blue_focus" }
     ],
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 40,
-        "success": true,
-        "margin": 5,
-        "tags": []
-      },
+      "check": { "target": 40, "success": true, "margin": 5, "tags": [] },
       "mana": 15
     }
   },
   {
     "name": "fumble: a 100 fails against 120 and is tagged, and costs only the mana",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 100,
     "modifiers": [
-      {
-        "target": "red_magic",
-        "operation": "add",
-        "value": 70,
-        "source": "feature:spell_focus"
-      }
+      { "target": "red_magic", "operation": "add", "value": 70, "source": "feature:spell_focus" }
     ],
     "expect": {
       "outcome": "failed",
       "mana": 15,
-      "check": {
-        "target": 120,
-        "success": false,
-        "margin": null,
-        "tags": [
-          "fumble"
-        ]
-      }
+      "check": { "target": 120, "success": false, "margin": null, "tags": ["fumble"] }
     }
   },
   {
     "name": "crit: Luck 6 widens the window to 8, roll 4",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 6
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 6 }, "mana": 20 },
     "roll": 4,
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 50,
-        "success": true,
-        "margin": 46,
-        "tags": [
-          "crit"
-        ]
-      },
+      "check": { "target": 50, "success": true, "margin": 46, "tags": ["crit"] },
       "mana": 15
     }
   },
   {
     "name": "concentration: blessing is held",
     "spell": "blessing",
-    "caster": {
-      "skills": {
-        "white_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 30
-    },
+    "caster": { "skills": { "white_magic": 60 }, "attributes": { "lck": 0 }, "mana": 30 },
     "roll": 10,
-    "expect": {
-      "outcome": "cast",
-      "mana": 21,
-      "concentration": "blessing",
-      "ended": null
-    }
+    "expect": { "outcome": "cast", "mana": 21, "concentration": "blessing", "ended": null }
   },
   {
     "name": "concentration: ward ends the held blessing",
     "spell": "ward",
     "caster": {
-      "skills": {
-        "blue_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "blue_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 30,
       "concentration": "blessing"
     },
     "roll": 20,
-    "expect": {
-      "outcome": "cast",
-      "mana": 26,
-      "concentration": "ward",
-      "ended": "blessing"
-    }
+    "expect": { "outcome": "cast", "mana": 26, "concentration": "ward", "ended": "blessing" }
   },
   {
     "name": "concentration: a failed ward keeps the blessing",
     "spell": "ward",
     "caster": {
-      "skills": {
-        "blue_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "blue_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 30,
       "concentration": "blessing"
     },
     "roll": 80,
-    "expect": {
-      "outcome": "failed",
-      "mana": 26,
-      "concentration": "blessing",
-      "ended": null
-    }
+    "expect": { "outcome": "failed", "mana": 26, "concentration": "blessing", "ended": null }
   },
   {
     "name": "concentration: a fire bolt does not touch the held blessing",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "concentration": "blessing"
     },
     "roll": 30,
-    "expect": {
-      "outcome": "cast",
-      "concentration": "blessing",
-      "ended": null,
-      "mana": 15
-    }
+    "expect": { "outcome": "cast", "concentration": "blessing", "ended": null, "mana": 15 }
   },
   {
     "name": "concentration: recasting the held blessing ends nothing",
     "spell": "blessing",
     "caster": {
-      "skills": {
-        "white_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "white_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 30,
       "concentration": "blessing"
     },
     "roll": 10,
-    "expect": {
-      "outcome": "cast",
-      "concentration": "blessing",
-      "ended": null,
-      "mana": 21
-    }
+    "expect": { "outcome": "cast", "concentration": "blessing", "ended": null, "mana": 21 }
   },
   {
     "name": "dispel: magnitude 4 ends blessing (3) and ward (2), not fire burst (6)",
     "spell": "dispel_magic",
-    "caster": {
-      "skills": {
-        "violet_magic": 55
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "violet_magic": 55 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 25,
-    "standing": [
-      "blessing",
-      "fire_burst",
-      "ward"
-    ],
+    "standing": ["blessing", "fire_burst", "ward"],
     "expect": {
       "outcome": "cast",
       "mana": 11,
-      "effects": [
-        {
-          "effect": "core:effect/dispel",
-          "magnitude": 4,
-          "target": "ranged"
-        }
-      ],
-      "dispelled": [
-        "blessing",
-        "ward"
-      ]
+      "effects": [{ "effect": "core:effect/dispel", "magnitude": 4, "target": "ranged" }],
+      "dispelled": ["blessing", "ward"]
     }
   },
   {
     "name": "dispel: a failed dispel ends nothing",
     "spell": "dispel_magic",
-    "caster": {
-      "skills": {
-        "violet_magic": 55
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "violet_magic": 55 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 70,
-    "standing": [
-      "blessing",
-      "ward"
-    ],
-    "expect": {
-      "outcome": "failed",
-      "mana": 11,
-      "dispelled": []
-    }
+    "standing": ["blessing", "ward"],
+    "expect": { "outcome": "failed", "mana": 11, "dispelled": [] }
   },
   {
     "name": "error: an unknown spell",
     "spell": "nope",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 30,
-    "expect": {
-      "error": "spell \"nope\" is not defined"
-    }
+    "expect": { "error": "spell \"nope\" is not defined" }
   },
   {
     "name": "error: the caster has no skill for the spell's color",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "blue_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "blue_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 30,
-    "expect": {
-      "error": "casting fire_bolt needs red_magic"
-    }
+    "expect": { "error": "casting fire_bolt needs red_magic" }
   },
   {
     "name": "error: an unknown standing spell",
     "spell": "dispel_magic",
-    "caster": {
-      "skills": {
-        "violet_magic": 55
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "violet_magic": 55 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 25,
-    "standing": [
-      "nope"
-    ],
-    "expect": {
-      "error": "spell \"nope\" is not defined"
-    }
+    "standing": ["nope"],
+    "expect": { "error": "spell \"nope\" is not defined" }
   },
   {
     "name": "cast: unlock (2) on indigo magic 40 emits unlock of level 2 for the consumer to compare with the lock",
     "spell": "unlock",
-    "caster": {
-      "skills": {
-        "indigo_magic": 40
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "indigo_magic": 40 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 20,
     "expect": {
       "outcome": "cast",
       "mana": 16,
       "consumed": [],
-      "check": {
-        "target": 40,
-        "success": true,
-        "margin": 20,
-        "tags": []
-      },
-      "effects": [
-        {
-          "effect": "core:effect/unlock",
-          "magnitude": 2,
-          "target": "touch"
-        }
-      ],
+      "check": { "target": 40, "success": true, "margin": 20, "tags": [] },
+      "effects": [{ "effect": "core:effect/unlock", "magnitude": 2, "target": "touch" }],
       "concentration": null,
       "ended": null,
       "dispelled": []
@@ -585,33 +289,15 @@
   {
     "name": "paid cost: fire burst (30) at red magic 40 pays 24",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 40
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 40 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "mana": 76,
       "consumed": [],
-      "check": {
-        "target": 40,
-        "success": true,
-        "margin": 10,
-        "tags": []
-      },
+      "check": { "target": 40, "success": true, "margin": 10, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -621,33 +307,15 @@
   {
     "name": "paid cost: fire burst (30) at red magic 80 pays 18",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 80
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 80 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "mana": 82,
       "consumed": [],
-      "check": {
-        "target": 80,
-        "success": true,
-        "margin": 50,
-        "tags": []
-      },
+      "check": { "target": 80, "success": true, "margin": 50, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -657,41 +325,18 @@
   {
     "name": "paid cost: a perk's add on spell_cost takes 18 to 15",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 80
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 80 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "modifiers": [
-      {
-        "target": "spell_cost",
-        "operation": "add",
-        "value": -3,
-        "source": "feature:thrifty"
-      }
+      { "target": "spell_cost", "operation": "add", "value": -3, "source": "feature:thrifty" }
     ],
     "expect": {
       "outcome": "cast",
       "mana": 85,
       "consumed": [],
-      "check": {
-        "target": 80,
-        "success": true,
-        "margin": 50,
-        "tags": []
-      },
+      "check": { "target": 80, "success": true, "margin": 50, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -701,41 +346,18 @@
   {
     "name": "paid cost: a robe's mul on spell_cost takes 18 to 14, floored",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 80
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 80 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "modifiers": [
-      {
-        "target": "spell_cost",
-        "operation": "multiply",
-        "value": 0.8,
-        "source": "item:robe"
-      }
+      { "target": "spell_cost", "operation": "multiply", "value": 0.8, "source": "item:robe" }
     ],
     "expect": {
       "outcome": "cast",
       "mana": 86,
       "consumed": [],
-      "check": {
-        "target": 80,
-        "success": true,
-        "margin": 50,
-        "tags": []
-      },
+      "check": { "target": 80, "success": true, "margin": 50, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -745,33 +367,15 @@
   {
     "name": "paid cost: the discount caps at 0.45, so red magic 90 pays 17",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 90 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "mana": 83,
       "consumed": [],
-      "check": {
-        "target": 90,
-        "success": true,
-        "margin": 60,
-        "tags": []
-      },
+      "check": { "target": 90, "success": true, "margin": 60, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -781,33 +385,15 @@
   {
     "name": "paid cost: red magic 95 is past the cap and still pays 17",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 95
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 95 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "mana": 83,
       "consumed": [],
-      "check": {
-        "target": 95,
-        "success": true,
-        "margin": 65,
-        "tags": []
-      },
+      "check": { "target": 95, "success": true, "margin": 65, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -817,41 +403,17 @@
   {
     "name": "paid cost: never below 1, however large the perk",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 30,
     "modifiers": [
-      {
-        "target": "spell_cost",
-        "operation": "add",
-        "value": -100,
-        "source": "feature:thrifty"
-      }
+      { "target": "spell_cost", "operation": "add", "value": -100, "source": "feature:thrifty" }
     ],
     "expect": {
       "outcome": "cast",
       "mana": 19,
       "consumed": [],
-      "check": {
-        "target": 50,
-        "success": true,
-        "margin": 20,
-        "tags": []
-      },
-      "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 8,
-          "target": "ranged"
-        }
-      ],
+      "check": { "target": 50, "success": true, "margin": 20, "tags": [] },
+      "effects": [{ "effect": "core:effect/damage_fire", "magnitude": 8, "target": "ranged" }],
       "concentration": null,
       "ended": null,
       "dispelled": []
@@ -860,33 +422,15 @@
   {
     "name": "paid cost: the cast takes no level, so a level 1 and a level 30 caster with red magic 40 both pay 24",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 40
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "red_magic": 40 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "mana": 176,
       "consumed": [],
-      "check": {
-        "target": 40,
-        "success": true,
-        "margin": 10,
-        "tags": []
-      },
+      "check": { "target": 40, "success": true, "margin": 10, "tags": [] },
       "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 28,
-          "target": "area",
-          "radius": 4
-        }
+        { "effect": "core:effect/damage_fire", "magnitude": 28, "target": "area", "radius": 4 }
       ],
       "concentration": null,
       "ended": null,
@@ -896,214 +440,72 @@
   {
     "name": "save: a failed save takes the spell in full",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 90
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 90 },
     "expect": {
       "outcome": "cast",
-      "effects": [
-        {
-          "effect": "core:effect/damage_psychic",
-          "magnitude": 12,
-          "target": "ranged"
-        }
-      ],
-      "save": {
-        "target": 60,
-        "success": false,
-        "margin": null,
-        "tags": [],
-        "result": "failed"
-      }
+      "effects": [{ "effect": "core:effect/damage_psychic", "magnitude": 12, "target": "ranged" }],
+      "save": { "target": 60, "success": false, "margin": null, "tags": [], "result": "failed" }
     }
   },
   {
     "name": "save: a partial save halves the magnitude",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 50
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 50 },
     "expect": {
-      "effects": [
-        {
-          "effect": "core:effect/damage_psychic",
-          "magnitude": 6,
-          "target": "ranged"
-        }
-      ],
-      "save": {
-        "target": 60,
-        "success": true,
-        "margin": 10,
-        "tags": [],
-        "result": "partial"
-      }
+      "effects": [{ "effect": "core:effect/damage_psychic", "magnitude": 6, "target": "ranged" }],
+      "save": { "target": 60, "success": true, "margin": 10, "tags": [], "result": "partial" }
     }
   },
   {
     "name": "save: margin just under the full margin is partial",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 31
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 31 },
     "expect": {
-      "effects": [
-        {
-          "effect": "core:effect/damage_psychic",
-          "magnitude": 6,
-          "target": "ranged"
-        }
-      ],
-      "save": {
-        "target": 60,
-        "success": true,
-        "margin": 29,
-        "tags": [],
-        "result": "partial"
-      }
+      "effects": [{ "effect": "core:effect/damage_psychic", "magnitude": 6, "target": "ranged" }],
+      "save": { "target": 60, "success": true, "margin": 29, "tags": [], "result": "partial" }
     }
   },
   {
     "name": "save: a full save at the full margin stops the effects",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 30
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 30 },
     "expect": {
       "effects": [],
-      "save": {
-        "target": 60,
-        "success": true,
-        "margin": 30,
-        "tags": [],
-        "result": "full"
-      }
+      "save": { "target": 60, "success": true, "margin": 30, "tags": [], "result": "full" }
     }
   },
   {
     "name": "save: a crit is a full save at any margin",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 1,
-        "lck": 0
-      },
-      "roll": 3
-    },
+    "target": { "attributes": { "wil": 1, "lck": 0 }, "roll": 3 },
     "expect": {
       "effects": [],
-      "save": {
-        "target": 10,
-        "success": true,
-        "margin": 7,
-        "tags": [
-          "crit"
-        ],
-        "result": "full"
-      }
+      "save": { "target": 10, "success": true, "margin": 7, "tags": ["crit"], "result": "full" }
     }
   },
   {
     "name": "save: a fumble is a failed save",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 10,
-        "lck": 0
-      },
-      "roll": 100
-    },
+    "target": { "attributes": { "wil": 10, "lck": 0 }, "roll": 100 },
     "expect": {
-      "effects": [
-        {
-          "effect": "core:effect/damage_psychic",
-          "magnitude": 12,
-          "target": "ranged"
-        }
-      ],
+      "effects": [{ "effect": "core:effect/damage_psychic", "magnitude": 12, "target": "ranged" }],
       "save": {
         "target": 100,
         "success": false,
         "margin": null,
-        "tags": [
-          "fumble"
-        ],
+        "tags": ["fumble"],
         "result": "failed"
       }
     }
@@ -1111,221 +513,79 @@
   {
     "name": "save: a partial save halves the duration and keeps a magnitude of at least 1",
     "spell": "curse",
-    "caster": {
-      "skills": {
-        "black_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "black_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 50
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 50 },
     "expect": {
       "effects": [
-        {
-          "effect": "core:effect/curse",
-          "magnitude": 1,
-          "duration": 30,
-          "target": "ranged"
-        }
+        { "effect": "core:effect/curse", "magnitude": 1, "duration": 30, "target": "ranged" }
       ],
-      "save": {
-        "target": 60,
-        "success": true,
-        "margin": 10,
-        "tags": [],
-        "result": "partial"
-      }
+      "save": { "target": 60, "success": true, "margin": 10, "tags": [], "result": "partial" }
     }
   },
   {
     "name": "save: a skill save reads the skill",
     "spell": "charm_person",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "skills": {
-        "insight": 45
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "roll": 40
-    },
+    "target": { "skills": { "insight": 45 }, "attributes": { "lck": 0 }, "roll": 40 },
     "expect": {
       "effects": [
-        {
-          "effect": "core:effect/charm",
-          "magnitude": 1,
-          "duration": 30,
-          "target": "ranged"
-        }
+        { "effect": "core:effect/charm", "magnitude": 1, "duration": 30, "target": "ranged" }
       ],
-      "save": {
-        "target": 45,
-        "success": true,
-        "margin": 5,
-        "tags": [],
-        "result": "partial"
-      }
+      "save": { "target": 45, "success": true, "margin": 5, "tags": [], "result": "partial" }
     }
   },
   {
     "name": "save: a missing skill reads 0, so the save fails",
     "spell": "charm_person",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "lck": 0
-      },
-      "roll": 40
-    },
+    "target": { "attributes": { "lck": 0 }, "roll": 40 },
     "expect": {
-      "save": {
-        "target": 0,
-        "success": false,
-        "margin": null,
-        "tags": [],
-        "result": "failed"
-      }
+      "save": { "target": 0, "success": false, "margin": null, "tags": [], "result": "failed" }
     }
   },
   {
     "name": "save: no target returns the effects and no save",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
-      "effects": [
-        {
-          "effect": "core:effect/damage_psychic",
-          "magnitude": 12,
-          "target": "ranged"
-        }
-      ],
+      "effects": [{ "effect": "core:effect/damage_psychic", "magnitude": 12, "target": "ranged" }],
       "save": null
     }
   },
   {
     "name": "save: a dodged spell has no save, and ignores a target",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 20
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 20 },
     "expect": {
-      "effects": [
-        {
-          "effect": "core:effect/damage_fire",
-          "magnitude": 8,
-          "target": "ranged"
-        }
-      ],
+      "effects": [{ "effect": "core:effect/damage_fire", "magnitude": 8, "target": "ranged" }],
       "save": null
     }
   },
   {
     "name": "save: a failed cast rolls no save",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 90,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 20
-    },
-    "expect": {
-      "outcome": "failed",
-      "effects": [],
-      "save": null
-    }
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 20 },
+    "expect": { "outcome": "failed", "effects": [], "save": null }
   },
   {
     "name": "cast: greater unlock, a spell built on unlock, casts as its flat row (level 15, 30 mana, magnitude 15)",
     "spell": "greater_unlock",
-    "caster": {
-      "skills": {
-        "indigo_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 40
-    },
+    "caster": { "skills": { "indigo_magic": 60 }, "attributes": { "lck": 0 }, "mana": 40 },
     "roll": 20,
     "expect": {
       "outcome": "cast",
       "mana": 19,
       "consumed": [],
-      "check": {
-        "target": 60,
-        "success": true,
-        "margin": 40,
-        "tags": []
-      },
-      "effects": [
-        {
-          "effect": "core:effect/unlock",
-          "magnitude": 15,
-          "target": "touch"
-        }
-      ],
+      "check": { "target": 60, "success": true, "margin": 40, "tags": [] },
+      "effects": [{ "effect": "core:effect/unlock", "magnitude": 15, "target": "touch" }],
       "concentration": null,
       "ended": null,
       "dispelled": []
@@ -1335,16 +595,10 @@
     "name": "summons: with no perk a new summon dismisses the oldest",
     "spell": "summon_familiar",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 80,
-      "summons": [
-        "core:summon/undead"
-      ]
+      "summons": ["core:summon/undead"]
     },
     "modifiers": [],
     "roll": 30,
@@ -1353,28 +607,18 @@
       "mana": 67,
       "effects": [],
       "concentration": null,
-      "summons": [
-        "core:summon/familiar"
-      ],
-      "dismissed": [
-        "core:summon/undead"
-      ]
+      "summons": ["core:summon/familiar"],
+      "dismissed": ["core:summon/undead"]
     }
   },
   {
     "name": "summons: Retinue (summon_limit +1) holds two",
     "spell": "summon_familiar",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 80,
-      "summons": [
-        "core:summon/undead"
-      ]
+      "summons": ["core:summon/undead"]
     },
     "modifiers": [
       {
@@ -1391,10 +635,7 @@
       "mana": 67,
       "effects": [],
       "concentration": null,
-      "summons": [
-        "core:summon/undead",
-        "core:summon/familiar"
-      ],
+      "summons": ["core:summon/undead", "core:summon/familiar"],
       "dismissed": []
     }
   },
@@ -1402,17 +643,10 @@
     "name": "summons: Retinue and Host hold three",
     "spell": "summon_familiar",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 80,
-      "summons": [
-        "core:summon/undead",
-        "core:summon/elemental"
-      ]
+      "summons": ["core:summon/undead", "core:summon/elemental"]
     },
     "modifiers": [
       {
@@ -1436,11 +670,7 @@
       "mana": 67,
       "effects": [],
       "concentration": null,
-      "summons": [
-        "core:summon/undead",
-        "core:summon/elemental",
-        "core:summon/familiar"
-      ],
+      "summons": ["core:summon/undead", "core:summon/elemental", "core:summon/familiar"],
       "dismissed": []
     }
   },
@@ -1448,17 +678,10 @@
     "name": "summons: at the limit of two the oldest goes",
     "spell": "summon_familiar",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 80,
-      "summons": [
-        "core:summon/undead",
-        "core:summon/elemental"
-      ]
+      "summons": ["core:summon/undead", "core:summon/elemental"]
     },
     "modifiers": [
       {
@@ -1475,29 +698,18 @@
       "mana": 67,
       "effects": [],
       "concentration": null,
-      "summons": [
-        "core:summon/elemental",
-        "core:summon/familiar"
-      ],
-      "dismissed": [
-        "core:summon/undead"
-      ]
+      "summons": ["core:summon/elemental", "core:summon/familiar"],
+      "dismissed": ["core:summon/undead"]
     }
   },
   {
     "name": "summons: a failed cast summons and dismisses nothing",
     "spell": "summon_familiar",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 80,
-      "summons": [
-        "core:summon/undead"
-      ]
+      "summons": ["core:summon/undead"]
     },
     "modifiers": [],
     "roll": 99,
@@ -1506,24 +718,14 @@
       "mana": 67,
       "effects": [],
       "concentration": null,
-      "summons": [
-        "core:summon/undead"
-      ],
+      "summons": ["core:summon/undead"],
       "dismissed": []
     }
   },
   {
     "name": "minions: Conjured Legion rolls 1d3+1; count_roll 4 calls four elemental minions, priced for 3 (108 mana, 60 paid at skill 90)",
     "spell": "conjured_legion",
-    "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "orange_magic": 90 }, "attributes": { "lck": 0 }, "mana": 200 },
     "modifiers": [],
     "roll": 30,
     "count_roll": 4,
@@ -1545,42 +747,27 @@
     "name": "minions: they do not count toward the summon limit; at the limit of one the summon stays",
     "spell": "conjured_legion",
     "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 90 },
+      "attributes": { "lck": 0 },
       "mana": 200,
-      "summons": [
-        "core:summon/undead"
-      ]
+      "summons": ["core:summon/undead"]
     },
     "modifiers": [],
     "roll": 30,
     "count_roll": 2,
     "expect": {
       "outcome": "cast",
-      "summons": [
-        "core:summon/undead"
-      ],
+      "summons": ["core:summon/undead"],
       "dismissed": [],
-      "minions": [
-        "core:summon/elemental",
-        "core:summon/elemental"
-      ]
+      "minions": ["core:summon/elemental", "core:summon/elemental"]
     }
   },
   {
     "name": "minions: a new call adds to the caster's minions, oldest first, with no limit",
     "spell": "conjured_legion",
     "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 90 },
+      "attributes": { "lck": 0 },
       "mana": 200,
       "minions": [
         "core:summon/undead",
@@ -1613,16 +800,10 @@
     "name": "minions: Raise Horde builds on Raise Thrall: its group, duration, and nightshade reagent, with count 1d3+1",
     "spell": "raise_horde",
     "caster": {
-      "skills": {
-        "black_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "black_magic": 90 },
+      "attributes": { "lck": 0 },
       "mana": 200,
-      "reagents": [
-        "core:ingredient/nightshade"
-      ]
+      "reagents": ["core:ingredient/nightshade"]
     },
     "modifiers": [],
     "roll": 30,
@@ -1630,113 +811,57 @@
     "expect": {
       "outcome": "cast",
       "mana": 140,
-      "consumed": [
-        "core:ingredient/nightshade"
-      ],
+      "consumed": ["core:ingredient/nightshade"],
       "concentration": "raise_horde",
       "summons": [],
-      "minions": [
-        "core:summon/undead",
-        "core:summon/undead"
-      ]
+      "minions": ["core:summon/undead", "core:summon/undead"]
     }
   },
   {
     "name": "minions: a failed cast calls none",
     "spell": "conjured_legion",
-    "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "orange_magic": 90 }, "attributes": { "lck": 0 }, "mana": 200 },
     "modifiers": [],
     "roll": 99,
     "count_roll": 3,
-    "expect": {
-      "outcome": "failed",
-      "minions": []
-    }
+    "expect": { "outcome": "failed", "minions": [] }
   },
   {
     "name": "minions: a dice count needs count_roll",
     "spell": "conjured_legion",
-    "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "orange_magic": 90 }, "attributes": { "lck": 0 }, "mana": 200 },
     "modifiers": [],
     "roll": 30,
-    "expect": {
-      "error": "a minion count of 1d3+1 needs count_roll"
-    }
+    "expect": { "error": "a minion count of 1d3+1 needs count_roll" }
   },
   {
     "name": "minions: a count_roll its dice cannot make is an error",
     "spell": "conjured_legion",
-    "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "orange_magic": 90 }, "attributes": { "lck": 0 }, "mana": 200 },
     "modifiers": [],
     "roll": 30,
     "count_roll": 5,
-    "expect": {
-      "error": "count_roll 5 is not a roll of 1d3+1"
-    }
+    "expect": { "error": "count_roll 5 is not a roll of 1d3+1" }
   },
   {
     "name": "summons: a single summon keeps its group and calls one, with no minions",
     "spell": "summon_elemental",
-    "caster": {
-      "skills": {
-        "orange_magic": 90
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "orange_magic": 90 }, "attributes": { "lck": 0 }, "mana": 200 },
     "modifiers": [],
     "roll": 30,
     "expect": {
       "outcome": "cast",
       "effects": [],
-      "summons": [
-        "core:summon/elemental"
-      ],
+      "summons": ["core:summon/elemental"],
       "minions": []
     }
   },
   {
     "name": "damage: a fire bolt that lands takes 8 HP from a target with 30",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "hp": 30
-    },
+    "target": { "hp": 30 },
     "expect": {
       "outcome": "cast",
       "damage": [
@@ -1755,23 +880,9 @@
   {
     "name": "damage: armor DR does not reduce fire, which bypasses physical armor, but a fire resist does",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "hp": 30,
-      "armor_dr": 5,
-      "resist": {
-        "fire": 3
-      }
-    },
+    "target": { "hp": 30, "armor_dr": 5, "resist": { "fire": 3 } },
     "expect": {
       "damage": [
         {
@@ -1789,20 +900,9 @@
   {
     "name": "damage: the cast's margin 20 lands in the target's evasion band of 25, a single spell is dodged",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "hp": 30,
-      "evasion_skill": 100
-    },
+    "target": { "hp": 30, "evasion_skill": 100 },
     "expect": {
       "damage": [
         {
@@ -1820,20 +920,9 @@
   {
     "name": "damage: an area spell in the evasion band is halved",
     "spell": "fire_burst",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "hp": 30,
-      "evasion_skill": 100
-    },
+    "target": { "hp": 30, "evasion_skill": 100 },
     "expect": {
       "damage": [
         {
@@ -1851,24 +940,9 @@
   {
     "name": "damage: a partial save halves an instant spell before it reaches the target's HP",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "attributes": {
-        "wil": 6,
-        "lck": 0
-      },
-      "roll": 50,
-      "hp": 30
-    },
+    "target": { "attributes": { "wil": 6, "lck": 0 }, "roll": 50, "hp": 30 },
     "expect": {
       "damage": [
         {
@@ -1886,19 +960,9 @@
   {
     "name": "damage: a crit cast doubles its damage, the combat crit",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 3,
-    "target": {
-      "hp": 30
-    },
+    "target": { "hp": 30 },
     "expect": {
       "damage": [
         {
@@ -1916,57 +980,23 @@
   {
     "name": "damage: a failed cast deals nothing",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 90,
-    "target": {
-      "hp": 30
-    },
-    "expect": {
-      "outcome": "failed",
-      "damage": [],
-      "hp": 30
-    }
+    "target": { "hp": 30 },
+    "expect": { "outcome": "failed", "damage": [], "hp": 30 }
   },
   {
     "name": "damage: an instant spell's save needs the target's roll",
     "spell": "mind_spike",
-    "caster": {
-      "skills": {
-        "yellow_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "yellow_magic": 50 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
-    "target": {
-      "hp": 30
-    },
-    "expect": {
-      "error": "an instant spell's save needs the target's roll"
-    }
+    "target": { "hp": 30 },
+    "expect": { "error": "an instant spell's save needs the target's roll" }
   },
   {
     "name": "bound weapon: Bound Blade conjures an iron longsword with no phase that deals magic",
     "spell": "bound_blade",
-    "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "orange_magic": 60 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
@@ -1985,15 +1015,7 @@
   {
     "name": "bound weapon: Bound Bow follows the same rules: an iron longbow, magic, no phase",
     "spell": "bound_bow",
-    "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "orange_magic": 60 }, "attributes": { "lck": 0 }, "mana": 100 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
@@ -2013,16 +1035,10 @@
     "name": "bound weapon: Tempered Conjuring makes it steel, attack 5",
     "spell": "bound_blade",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 100,
-      "perks": [
-        "core:feature/tempered_conjuring"
-      ]
+      "perks": ["core:feature/tempered_conjuring"]
     },
     "roll": 30,
     "expect": {
@@ -2042,17 +1058,10 @@
     "name": "bound weapon: the highest perk that unlocks a material wins: obsidian, attack 6, still no phase",
     "spell": "bound_blade",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 100,
-      "perks": [
-        "core:feature/tempered_conjuring",
-        "core:feature/glassfire_conjuring"
-      ]
+      "perks": ["core:feature/tempered_conjuring", "core:feature/glassfire_conjuring"]
     },
     "roll": 30,
     "expect": {
@@ -2072,17 +1081,10 @@
     "name": "bound weapon: the perks' order does not matter: Glassfire listed first still gives obsidian",
     "spell": "bound_blade",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 100,
-      "perks": [
-        "core:feature/glassfire_conjuring",
-        "core:feature/tempered_conjuring"
-      ]
+      "perks": ["core:feature/glassfire_conjuring", "core:feature/tempered_conjuring"]
     },
     "roll": 30,
     "expect": {
@@ -2101,15 +1103,7 @@
   {
     "name": "bound weapon: a fire coating sets the damage type and the phase",
     "spell": "bound_blade",
-    "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "orange_magic": 60 }, "attributes": { "lck": 0 }, "mana": 100 },
     "coating": "core:effect/damage_fire",
     "roll": 30,
     "expect": {
@@ -2128,15 +1122,7 @@
   {
     "name": "bound weapon: a frost enchantment wins over a fire coating: frost, water",
     "spell": "bound_blade",
-    "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "orange_magic": 60 }, "attributes": { "lck": 0 }, "mana": 100 },
     "coating": "core:effect/damage_fire",
     "enchantment": "core:effect/damage_frost",
     "roll": 30,
@@ -2157,12 +1143,8 @@
     "name": "bound weapon: the perk ladder adds its effects in perk order; lingering damage takes magic",
     "spell": "bound_blade",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 100,
       "perks": [
         "core:feature/tempered_conjuring",
@@ -2183,24 +1165,15 @@
         "damage_type": "magic",
         "phase": null,
         "effects": [
-          {
-            "effect": "core:effect/armor_pierce",
-            "magnitude": 25
-          },
+          { "effect": "core:effect/armor_pierce", "magnitude": 25 },
           {
             "effect": "core:effect/lingering_damage",
             "parameter": "magic",
             "magnitude": 2,
             "duration": 10
           },
-          {
-            "effect": "core:effect/bane",
-            "parameter": "undead",
-            "magnitude": 4
-          },
-          {
-            "effect": "core:effect/banish_summoned"
-          }
+          { "effect": "core:effect/bane", "parameter": "undead", "magnitude": 4 },
+          { "effect": "core:effect/banish_summoned" }
         ]
       }
     }
@@ -2209,12 +1182,8 @@
     "name": "bound weapon: lingering damage follows a fire coating",
     "spell": "bound_blade",
     "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "orange_magic": 60 },
+      "attributes": { "lck": 0 },
       "mana": 100,
       "perks": [
         "core:feature/tempered_conjuring",
@@ -2236,24 +1205,15 @@
         "damage_type": "fire",
         "phase": "fire",
         "effects": [
-          {
-            "effect": "core:effect/armor_pierce",
-            "magnitude": 25
-          },
+          { "effect": "core:effect/armor_pierce", "magnitude": 25 },
           {
             "effect": "core:effect/lingering_damage",
             "parameter": "fire",
             "magnitude": 2,
             "duration": 10
           },
-          {
-            "effect": "core:effect/bane",
-            "parameter": "undead",
-            "magnitude": 4
-          },
-          {
-            "effect": "core:effect/banish_summoned"
-          }
+          { "effect": "core:effect/bane", "parameter": "undead", "magnitude": 4 },
+          { "effect": "core:effect/banish_summoned" }
         ]
       }
     }
@@ -2261,53 +1221,27 @@
   {
     "name": "bound weapon: a coating without the coating channel is an error",
     "spell": "bound_blade",
-    "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "orange_magic": 60 }, "attributes": { "lck": 0 }, "mana": 100 },
     "coating": "core:effect/damage_force",
     "roll": 30,
-    "expect": {
-      "error": "core:effect/damage_force is not a coating"
-    }
+    "expect": { "error": "core:effect/damage_force is not a coating" }
   },
   {
     "name": "bound weapon: an enchantment that is not a damage effect is an error",
     "spell": "bound_blade",
-    "caster": {
-      "skills": {
-        "orange_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 100
-    },
+    "caster": { "skills": { "orange_magic": 60 }, "attributes": { "lck": 0 }, "mana": 100 },
     "enchantment": "core:effect/burn",
     "roll": 30,
-    "expect": {
-      "error": "core:effect/burn is not an elemental damage effect"
-    }
+    "expect": { "error": "core:effect/burn is not an elemental damage effect" }
   },
   {
     "name": "bonded: Kindred Focus adds 10 to red magic while a summon is out",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "summons": [
-        "core:summon/elemental"
-      ]
+      "summons": ["core:summon/elemental"]
     },
     "modifiers": [
       {
@@ -2322,26 +1256,13 @@
     "roll": 55,
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 60,
-        "success": true,
-        "margin": 5,
-        "tags": []
-      }
+      "check": { "target": 60, "success": true, "margin": 5, "tags": [] }
     }
   },
   {
     "name": "bonded: with no summon out the while_summoning bonus is dropped",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "modifiers": [
       {
         "target": "red_magic",
@@ -2355,29 +1276,17 @@
     "roll": 55,
     "expect": {
       "outcome": "failed",
-      "check": {
-        "target": 50,
-        "success": false,
-        "margin": null,
-        "tags": []
-      }
+      "check": { "target": 50, "success": false, "margin": null, "tags": [] }
     }
   },
   {
     "name": "bonded: two summons out give the bonus once, even with Kindred Focus listed twice",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "summons": [
-        "core:summon/elemental",
-        "core:summon/familiar"
-      ]
+      "summons": ["core:summon/elemental", "core:summon/familiar"]
     },
     "modifiers": [
       {
@@ -2398,29 +1307,16 @@
       }
     ],
     "roll": 55,
-    "expect": {
-      "check": {
-        "target": 60,
-        "success": true,
-        "margin": 5,
-        "tags": []
-      }
-    }
+    "expect": { "check": { "target": 60, "success": true, "margin": 5, "tags": [] } }
   },
   {
     "name": "bonded: a minion is not a summon for the bond",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "minions": [
-        "core:summon/undead"
-      ]
+      "minions": ["core:summon/undead"]
     },
     "modifiers": [
       {
@@ -2433,29 +1329,16 @@
       }
     ],
     "roll": 55,
-    "expect": {
-      "check": {
-        "target": 50,
-        "success": false,
-        "margin": null,
-        "tags": []
-      }
-    }
+    "expect": { "check": { "target": 50, "success": false, "margin": null, "tags": [] } }
   },
   {
     "name": "bonded: Shared Wellspring takes 20% off the paid cost while a summon is out: 5 becomes 4",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "summons": [
-        "core:summon/elemental"
-      ]
+      "summons": ["core:summon/elemental"]
     },
     "modifiers": [
       {
@@ -2468,23 +1351,12 @@
       }
     ],
     "roll": 30,
-    "expect": {
-      "outcome": "cast",
-      "mana": 16
-    }
+    "expect": { "outcome": "cast", "mana": 16 }
   },
   {
     "name": "bonded: Shared Wellspring does nothing with no summon out",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "modifiers": [
       {
         "target": "spell_cost",
@@ -2496,28 +1368,17 @@
       }
     ],
     "roll": 30,
-    "expect": {
-      "outcome": "cast",
-      "mana": 15
-    }
+    "expect": { "outcome": "cast", "mana": 15 }
   },
   {
     "name": "bonded: Elemental Kinship adds 4 to a fire packet while a fire elemental is out",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "summons": [
-        "core:summon/elemental"
-      ],
-      "summon_templates": [
-        "core:template/fire"
-      ]
+      "summons": ["core:summon/elemental"],
+      "summon_templates": ["core:template/fire"]
     },
     "modifiers": [
       {
@@ -2530,9 +1391,7 @@
       }
     ],
     "roll": 30,
-    "target": {
-      "hp": 30
-    },
+    "target": { "hp": 30 },
     "expect": {
       "damage": [
         {
@@ -2551,19 +1410,11 @@
     "name": "bonded: Elemental Kinship does nothing when the summon's element does not match",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
-      "summons": [
-        "core:summon/elemental"
-      ],
-      "summon_templates": [
-        "core:template/frost"
-      ]
+      "summons": ["core:summon/elemental"],
+      "summon_templates": ["core:template/frost"]
     },
     "modifiers": [
       {
@@ -2576,9 +1427,7 @@
       }
     ],
     "roll": 30,
-    "target": {
-      "hp": 30
-    },
+    "target": { "hp": 30 },
     "expect": {
       "damage": [
         {
@@ -2596,36 +1445,19 @@
   {
     "name": "armor: no armor and no shield, no penalty: 50",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 20
-    },
+    "caster": { "skills": { "red_magic": 50 }, "attributes": { "lck": 0 }, "mana": 20 },
     "roll": 30,
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 50,
-        "success": true,
-        "margin": 20,
-        "tags": []
-      }
+      "check": { "target": 50, "success": true, "margin": 20, "tags": [] }
     }
   },
   {
     "name": "mailed casting: tier 1 (x0.75) turns light -5 into -4 (floored): 46",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "light"
     },
@@ -2641,24 +1473,15 @@
     ],
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 46,
-        "success": true,
-        "margin": 16,
-        "tags": []
-      }
+      "check": { "target": 46, "success": true, "margin": 16, "tags": [] }
     }
   },
   {
     "name": "mailed casting: tier 1 turns medium -15 into -12: 38",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "medium"
     },
@@ -2674,24 +1497,15 @@
     ],
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 38,
-        "success": true,
-        "margin": 8,
-        "tags": []
-      }
+      "check": { "target": 38, "success": true, "margin": 8, "tags": [] }
     }
   },
   {
     "name": "mailed casting: tier 1 turns heavy -30 into -23: 27",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "heavy"
     },
@@ -2707,24 +1521,15 @@
     ],
     "expect": {
       "outcome": "failed",
-      "check": {
-        "target": 27,
-        "success": false,
-        "margin": null,
-        "tags": []
-      }
+      "check": { "target": 27, "success": false, "margin": null, "tags": [] }
     }
   },
   {
     "name": "mailed casting: tier 2 (x0.5) turns heavy -30 into -15: 35",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "heavy"
     },
@@ -2740,24 +1545,15 @@
     ],
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 35,
-        "success": true,
-        "margin": 5,
-        "tags": []
-      }
+      "check": { "target": 35, "success": true, "margin": 5, "tags": [] }
     }
   },
   {
     "name": "mailed casting: tier 3 (x0.25) turns heavy -30 into -8: 42",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "heavy"
     },
@@ -2773,72 +1569,45 @@
     ],
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 42,
-        "success": true,
-        "margin": 12,
-        "tags": []
-      }
+      "check": { "target": 42, "success": true, "margin": 12, "tags": [] }
     }
   },
   {
     "name": "shield: a buckler costs nothing on casting: 50",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "shield": "buckler"
     },
     "roll": 30,
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 50,
-        "success": true,
-        "margin": 20,
-        "tags": []
-      }
+      "check": { "target": 50, "success": true, "margin": 20, "tags": [] }
     }
   },
   {
     "name": "shield: a standard shield is -5: 45",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "shield": "standard"
     },
     "roll": 30,
     "expect": {
       "outcome": "cast",
-      "check": {
-        "target": 45,
-        "success": true,
-        "margin": 15,
-        "tags": []
-      }
+      "check": { "target": 45, "success": true, "margin": 15, "tags": [] }
     }
   },
   {
     "name": "shield: heavy armor -30 and a tower shield -15, so 30 fails against 5",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "heavy",
       "shield": "tower"
@@ -2846,24 +1615,15 @@
     "roll": 30,
     "expect": {
       "outcome": "failed",
-      "check": {
-        "target": 5,
-        "success": false,
-        "margin": null,
-        "tags": []
-      }
+      "check": { "target": 5, "success": false, "margin": null, "tags": [] }
     }
   },
   {
     "name": "mailed casting: tier 2 halves both, heavy -15 and tower -8 (floored): 27",
     "spell": "fire_bolt",
     "caster": {
-      "skills": {
-        "red_magic": 50
-      },
-      "attributes": {
-        "lck": 0
-      },
+      "skills": { "red_magic": 50 },
+      "attributes": { "lck": 0 },
       "mana": 20,
       "armor": "heavy",
       "shield": "tower"
@@ -2880,80 +1640,34 @@
     ],
     "expect": {
       "outcome": "failed",
-      "check": {
-        "target": 27,
-        "success": false,
-        "margin": null,
-        "tags": []
-      }
+      "check": { "target": 27, "success": false, "margin": null, "tags": [] }
     }
   },
   {
     "name": "cast AP: fire bolt (level 1) costs 2 AP",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "red_magic": 60 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
-    "expect": {
-      "ap": 2,
-      "stamina": 10
-    }
+    "expect": { "ap": 2, "stamina": 10 }
   },
   {
     "name": "cast AP: cleanse (level 10) costs 3 AP",
     "spell": "cleanse",
-    "caster": {
-      "skills": {
-        "white_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "white_magic": 60 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
-    "expect": {
-      "ap": 3,
-      "stamina": 15
-    }
+    "expect": { "ap": 3, "stamina": 15 }
   },
   {
     "name": "cast AP: meteor (level 24) costs 4 AP",
     "spell": "meteor",
-    "caster": {
-      "skills": {
-        "red_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "red_magic": 60 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
-    "expect": {
-      "ap": 4,
-      "stamina": 20
-    }
+    "expect": { "ap": 4, "stamina": 20 }
   },
   {
     "name": "cast AP: Quick Caster makes meteor 3 AP",
     "spell": "meteor",
-    "caster": {
-      "skills": {
-        "red_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "red_magic": 60 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
     "modifiers": [
       {
@@ -2964,23 +1678,12 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "ap": 3,
-      "stamina": 15
-    }
+    "expect": { "ap": 3, "stamina": 15 }
   },
   {
     "name": "cast AP: Quick Caster makes cleanse 2 AP",
     "spell": "cleanse",
-    "caster": {
-      "skills": {
-        "white_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "white_magic": 60 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
     "modifiers": [
       {
@@ -2991,23 +1694,12 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "ap": 2,
-      "stamina": 10
-    }
+    "expect": { "ap": 2, "stamina": 10 }
   },
   {
     "name": "cast AP: a level 1 spell never falls below 1 AP, even with two cuts",
     "spell": "fire_bolt",
-    "caster": {
-      "skills": {
-        "red_magic": 60
-      },
-      "attributes": {
-        "lck": 0
-      },
-      "mana": 200
-    },
+    "caster": { "skills": { "red_magic": 60 }, "attributes": { "lck": 0 }, "mana": 200 },
     "roll": 30,
     "modifiers": [
       {
@@ -3025,9 +1717,6 @@
         "origin": "core:origin/trained"
       }
     ],
-    "expect": {
-      "ap": 1,
-      "stamina": 5
-    }
+    "expect": { "ap": 1, "stamina": 5 }
   }
 ]

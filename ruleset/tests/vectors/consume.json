@@ -1,71 +1,22 @@
 [
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "potion_minor_healing"
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "potion_minor_healing" }],
     "name": "instant restore: a potion applies its magnitude at once",
-    "expect": {
-      "hp": 30,
-      "ticks": [],
-      "refused": []
-    }
+    "expect": { "hp": 30, "ticks": [], "refused": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "advance": 60
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "ration_hearty_stew" }, { "advance": 60 }],
     "name": "over time: a restore adds its magnitude each second, for 60 in total",
-    "expect": {
-      "stamina": 60,
-      "ticks": []
-    }
+    "expect": { "stamina": 60, "ticks": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "advance": 10
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "ration_hearty_stew" }, { "advance": 10 }],
     "name": "over time: a running tick keeps its remaining seconds",
     "expect": {
       "stamina": 10,
@@ -81,24 +32,9 @@
     }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "turns": 2
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "ration_hearty_stew" }, { "turns": 2 }],
     "name": "turns: one turn is five seconds",
     "expect": {
       "stamina": 10,
@@ -114,108 +50,35 @@
     }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "travel_rations"
-      },
-      {
-        "turns": 5
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "travel_rations" }, { "turns": 5 }],
     "name": "turns: the total matches real time when a turn outlasts the effect",
-    "expect": {
-      "stamina": 20,
-      "ticks": []
-    }
+    "expect": { "stamina": 20, "ticks": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 5
-    },
-    "events": [
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "advance": 60
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 5 },
+    "events": [{ "item": "ration_hearty_stew" }, { "advance": 60 }],
     "name": "a pool stops at its maximum",
-    "expect": {
-      "stamina": 5
-    }
+    "expect": { "stamina": 5 }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "events": [
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "advance": 10
-      },
-      {
-        "item": "bread_and_cheese"
-      },
-      {
-        "advance": 10
-      }
+      { "item": "ration_hearty_stew" },
+      { "advance": 10 },
+      { "item": "bread_and_cheese" },
+      { "advance": 10 }
     ],
     "name": "food: a second dish replaces the first, even an effect only the first had",
-    "expect": {
-      "stamina": 10,
-      "hp": 20,
-      "ticks": []
-    }
+    "expect": { "stamina": 10, "hp": 20, "ticks": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "advance": 10
-      },
-      {
-        "item": "bread_and_cheese"
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "ration_hearty_stew" }, { "advance": 10 }, { "item": "bread_and_cheese" }],
     "name": "food: the replaced dish stops ticking at once",
     "expect": {
       "stamina": 10,
@@ -232,29 +95,13 @@
     }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "events": [
-      {
-        "item": "potion_strength"
-      },
-      {
-        "item": "ration_hearty_stew"
-      },
-      {
-        "advance": 5
-      },
-      {
-        "item": "bread_and_cheese"
-      }
+      { "item": "potion_strength" },
+      { "item": "ration_hearty_stew" },
+      { "advance": 5 },
+      { "item": "bread_and_cheese" }
     ],
     "name": "a potion and a dish stack, and a new dish leaves the potion",
     "expect": {
@@ -281,79 +128,23 @@
     }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "ration_hearty_stew",
-        "in_combat": true
-      },
-      {
-        "advance": 10
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "ration_hearty_stew", "in_combat": true }, { "advance": 10 }],
     "name": "food: eating is refused in combat",
-    "expect": {
-      "stamina": 0,
-      "ticks": [],
-      "refused": [
-        "ration_hearty_stew"
-      ]
-    }
+    "expect": { "stamina": 0, "ticks": [], "refused": ["ration_hearty_stew"] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "potion_stamina",
-        "in_combat": true
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "potion_stamina", "in_combat": true }],
     "name": "a potion can be drunk in combat",
-    "expect": {
-      "stamina": 30,
-      "refused": []
-    }
+    "expect": { "stamina": 30, "refused": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "potion_strength"
-      },
-      {
-        "advance": 10
-      },
-      {
-        "item": "potion_strength"
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "potion_strength" }, { "advance": 10 }, { "item": "potion_strength" }],
     "name": "the same item again restarts its own effect",
     "expect": {
       "modifiers": [
@@ -369,122 +160,37 @@
     }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "potion_strength"
-      },
-      {
-        "advance": 60
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "potion_strength" }, { "advance": 60 }],
     "name": "a held effect ends with its duration",
-    "expect": {
-      "modifiers": []
-    }
+    "expect": { "modifiers": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "coating_frost"
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "coating_frost" }],
     "name": "an item for a weapon cannot be drunk",
-    "expect": {
-      "refused": [
-        "coating_frost"
-      ],
-      "hp": 10
-    }
+    "expect": { "refused": ["coating_frost"], "hp": 10 }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "fresh_apple"
-      },
-      {
-        "advance": 12
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "fresh_apple" }, { "advance": 12 }],
     "name": "parity: a 12-second effect gives its total in seconds",
-    "expect": {
-      "hp": 22,
-      "ticks": []
-    }
+    "expect": { "hp": 22, "ticks": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "fresh_apple"
-      },
-      {
-        "turns": 3
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "fresh_apple" }, { "turns": 3 }],
     "name": "parity: the same 12 seconds over ceil(12 / 5) = 3 turns gives the same total",
-    "expect": {
-      "hp": 22,
-      "ticks": []
-    }
+    "expect": { "hp": 22, "ticks": [] }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
-    "events": [
-      {
-        "item": "fresh_apple"
-      },
-      {
-        "turns": 2
-      }
-    ],
+    "current": { "hp": 10, "mp": 0, "stamina": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
+    "events": [{ "item": "fresh_apple" }, { "turns": 2 }],
     "name": "parity: after 2 turns the 12-second effect still runs its last 2 seconds",
     "expect": {
       "hp": 20,
@@ -500,141 +206,43 @@
     }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 1
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0, "ap": 1 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "at_table": true,
-    "events": [
-      {
-        "item": "potion_stamina",
-        "in_combat": true
-      }
-    ],
+    "events": [{ "item": "potion_stamina", "in_combat": true }],
     "name": "at a table: a Stamina Potion's 30 stamina is 6 AP that does not arrive this turn",
-    "expect": {
-      "ap": 1,
-      "pending_ap": 6,
-      "stamina": 0
-    }
+    "expect": { "ap": 1, "pending_ap": 6, "stamina": 0 }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 1
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0, "ap": 1 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "at_table": true,
-    "events": [
-      {
-        "item": "potion_stamina",
-        "in_combat": true
-      },
-      {
-        "turns": 1
-      }
-    ],
+    "events": [{ "item": "potion_stamina", "in_combat": true }, { "turns": 1 }],
     "name": "at a table: the potion's AP arrives at the start of the next turn",
-    "expect": {
-      "ap": 7,
-      "pending_ap": 0
-    }
+    "expect": { "ap": 7, "pending_ap": 0 }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 8
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0, "ap": 8 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "at_table": true,
-    "events": [
-      {
-        "item": "potion_stamina",
-        "in_combat": true
-      },
-      {
-        "turns": 1
-      }
-    ],
+    "events": [{ "item": "potion_stamina", "in_combat": true }, { "turns": 1 }],
     "name": "at a table: restored AP stops at the pool cap of 10",
-    "expect": {
-      "ap": 10,
-      "pending_ap": 0
-    }
+    "expect": { "ap": 10, "pending_ap": 0 }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0, "ap": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "at_table": true,
-    "events": [
-      {
-        "item": "travel_rations"
-      },
-      {
-        "turns": 5
-      }
-    ],
+    "events": [{ "item": "travel_rations" }, { "turns": 5 }],
     "name": "at a table: food's 20 stamina over 20 seconds is 4 AP, each a turn after its stamina",
-    "expect": {
-      "ap": 4,
-      "pending_ap": 0,
-      "stamina": 0
-    }
+    "expect": { "ap": 4, "pending_ap": 0, "stamina": 0 }
   },
   {
-    "current": {
-      "hp": 10,
-      "mp": 0,
-      "stamina": 0,
-      "ap": 0
-    },
-    "max": {
-      "hp": 100,
-      "mp": 50,
-      "stamina": 100
-    },
+    "current": { "hp": 10, "mp": 0, "stamina": 0, "ap": 0 },
+    "max": { "hp": 100, "mp": 50, "stamina": 100 },
     "at_table": true,
-    "events": [
-      {
-        "item": "travel_rations"
-      },
-      {
-        "advance": 7
-      }
-    ],
+    "events": [{ "item": "travel_rations" }, { "advance": 7 }],
     "name": "at a table: 7 stamina is 1 AP waiting and 2 stamina toward the next",
-    "expect": {
-      "ap": 0,
-      "pending_ap": 1,
-      "stamina": 0
-    }
+    "expect": { "ap": 0, "pending_ap": 1, "stamina": 0 }
   }
 ]

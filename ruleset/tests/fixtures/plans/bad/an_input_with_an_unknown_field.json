@@ -1,15 +1,4 @@
 {
-  "plan": {
-    "steps": [
-      {
-        "id": "d",
-        "call": "derived",
-        "input": {
-          "actor": {},
-          "nope": 1
-        }
-      }
-    ]
-  },
+  "plan": { "steps": [{ "id": "d", "call": "derived", "input": { "actor": {}, "nope": 1 } }] },
   "error": "step \"d\": input: unknown field \"nope\""
 }

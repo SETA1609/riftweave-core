@@ -4,14 +4,8 @@
       {
         "id": "x",
         "call": "monster_sheet",
-        "input": {
-          "monster": {
-            "key": "wolf"
-          }
-        },
-        "needs": [
-          "y"
-        ]
+        "input": { "monster": { "key": "wolf" } },
+        "needs": ["y"]
       }
     ]
   },

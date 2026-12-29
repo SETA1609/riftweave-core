@@ -10,21 +10,10 @@
       "difficulty": 14,
       "time": 4,
       "inputs": [
-        {
-          "type": "base_item",
-          "key": "core:weapon/longsword",
-          "quantity": 1
-        },
-        {
-          "type": "material",
-          "key": "core:material/steel",
-          "quantity": 2
-        }
+        { "type": "base_item", "key": "core:weapon/longsword", "quantity": 1 },
+        { "type": "material", "key": "core:material/steel", "quantity": 2 }
       ],
-      "output": {
-        "crafted_item_key": "core:crafted_item/steel_longsword",
-        "quantity": 1
-      }
+      "output": { "crafted_item_key": "core:crafted_item/steel_longsword", "quantity": 1 }
     },
     {
       "key": "forge_iron_plate_cuirass",
@@ -35,21 +24,10 @@
       "difficulty": 16,
       "time": 6,
       "inputs": [
-        {
-          "type": "base_item",
-          "key": "core:armor/plate_cuirass",
-          "quantity": 1
-        },
-        {
-          "type": "material",
-          "key": "core:material/iron",
-          "quantity": 3
-        }
+        { "type": "base_item", "key": "core:armor/plate_cuirass", "quantity": 1 },
+        { "type": "material", "key": "core:material/iron", "quantity": 3 }
       ],
-      "output": {
-        "crafted_item_key": "core:crafted_item/iron_plate_cuirass",
-        "quantity": 1
-      }
+      "output": { "crafted_item_key": "core:crafted_item/iron_plate_cuirass", "quantity": 1 }
     },
     {
       "key": "engrave_ruby_longsword",
@@ -60,16 +38,8 @@
       "difficulty": 12,
       "time": 1,
       "inputs": [
-        {
-          "type": "reagent",
-          "key": "core:crafted_item/steel_longsword",
-          "quantity": 1
-        },
-        {
-          "type": "gem",
-          "key": "core:gem/ruby",
-          "quantity": 1
-        }
+        { "type": "reagent", "key": "core:crafted_item/steel_longsword", "quantity": 1 },
+        { "type": "gem", "key": "core:gem/ruby", "quantity": 1 }
       ],
       "output": {
         "crafted_item_key": "core:crafted_item/ruby_engraved_steel_longsword",

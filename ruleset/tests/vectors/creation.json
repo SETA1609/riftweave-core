@@ -11,16 +11,7 @@
         "creation_perks_max": 2,
         "tag_skills": 3,
         "starting_perks": 0,
-        "sexes": [
-          {
-            "key": "male",
-            "label": "Male"
-          },
-          {
-            "key": "female",
-            "label": "Female"
-          }
-        ]
+        "sexes": [{ "key": "male", "label": "Male" }, { "key": "female", "label": "Female" }]
       }
     }
   },
@@ -32,30 +23,12 @@
       "complete": false,
       "points_left": 10,
       "problems": [
-        {
-          "step": "name",
-          "message": "a name is needed"
-        },
-        {
-          "step": "sex",
-          "message": "a sex is needed"
-        },
-        {
-          "step": "race",
-          "message": "a race is needed"
-        },
-        {
-          "step": "background",
-          "message": "a background is needed"
-        },
-        {
-          "step": "attributes",
-          "message": "10 points left"
-        },
-        {
-          "step": "tag_skills",
-          "message": "3 tag skills are needed, 0 chosen"
-        }
+        { "step": "name", "message": "a name is needed" },
+        { "step": "sex", "message": "a sex is needed" },
+        { "step": "race", "message": "a race is needed" },
+        { "step": "background", "message": "a background is needed" },
+        { "step": "attributes", "message": "10 points left" },
+        { "step": "tag_skills", "message": "3 tag skills are needed, 0 chosen" }
       ]
     }
   },
@@ -66,35 +39,15 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 1,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 1, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": false,
       "points_left": 2,
-      "problems": [
-        {
-          "step": "attributes",
-          "message": "2 points left"
-        }
-      ]
+      "problems": [{ "step": "attributes", "message": "2 points left" }]
     }
   },
   {
@@ -104,34 +57,16 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": 1,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": 1, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": false,
       "points_left": 0,
       "problems": [
-        {
-          "step": "attributes",
-          "message": "11 points spent, more than the 10 to distribute"
-        }
+        { "step": "attributes", "message": "11 points spent, more than the 10 to distribute" }
       ]
     }
   },
@@ -142,28 +77,14 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "int": 7,
-        "wil": 3
-      },
+      "points": { "int": 7, "wil": 3 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": false,
-      "problems": [
-        {
-          "step": "attributes",
-          "message": "int is 11, over the maximum of 10"
-        }
-      ]
+      "problems": [{ "step": "attributes", "message": "int is 11, over the maximum of 10" }]
     }
   },
   {
@@ -173,31 +94,12 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
-    "expect": {
-      "complete": true,
-      "points_left": 0,
-      "problems": []
-    }
+    "expect": { "complete": true, "points_left": 0, "problems": [] }
   },
   {
     "name": "check: an attribute under the minimum of 1",
@@ -206,34 +108,14 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -4,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -4, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": false,
-      "problems": [
-        {
-          "step": "attributes",
-          "message": "cha is 0, under the minimum of 1"
-        }
-      ]
+      "problems": [{ "step": "attributes", "message": "cha is 0, under the minimum of 1" }]
     }
   },
   {
@@ -243,25 +125,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/beastman",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": false,
@@ -280,24 +147,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/sidestep"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth"
-      ]
+      "creation_perks": ["core:feature/sidestep"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth"]
     },
     "expect": {
       "complete": false,
@@ -306,10 +159,7 @@
           "step": "creation_perks",
           "message": "feature \"core:feature/sidestep\" is not a creation perk"
         },
-        {
-          "step": "tag_skills",
-          "message": "3 tag skills are needed, 2 chosen"
-        }
+        { "step": "tag_skills", "message": "3 tag skills are needed, 2 chosen" }
       ]
     }
   },
@@ -320,39 +170,20 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/human",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
       "creation_perks": [
         "core:feature/small_frame",
         "core:feature/leather_allergy",
         "core:feature/beast_phobia"
       ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": false,
       "problems": [
-        {
-          "step": "creation_perks",
-          "message": "at most 2 creation perks, 3 chosen"
-        },
-        {
-          "step": "tag_skills",
-          "message": "4 tag skills are needed, 3 chosen"
-        }
+        { "step": "creation_perks", "message": "at most 2 creation perks, 3 chosen" },
+        { "step": "tag_skills", "message": "4 tag skills are needed, 3 chosen" }
       ]
     }
   },
@@ -363,25 +194,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "complete": true,
@@ -461,29 +277,12 @@
       "name": "",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 1,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 1, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
-    "expect": {
-      "error": "the draft is not complete: a name is needed; 2 points left"
-    }
+    "expect": { "error": "the draft is not complete: a name is needed; 2 points left" }
   },
   {
     "name": "finish: a complete draft becomes a stored actor",
@@ -492,25 +291,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": 0,
-        "lck": 2
-      },
+      "points": { "str": 2, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": 0, "lck": 2 },
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "tag_skills": [
-        "core:skill/survival",
-        "core:skill/stealth",
-        "core:skill/bows"
-      ]
+      "creation_perks": ["core:feature/small_frame"],
+      "tag_skills": ["core:skill/survival", "core:skill/stealth", "core:skill/bows"]
     },
     "expect": {
       "name": "Brunna",
@@ -576,22 +360,9 @@
           "unarmored": 19,
           "evasion": 19
         },
-        "tags": [
-          "survival",
-          "stealth",
-          "bows"
-        ],
-        "growth": {
-          "hp": 0,
-          "mp": 0,
-          "sp": 0
-        },
-        "resources": {
-          "hp": 83,
-          "mp": 34,
-          "sp": 52,
-          "ap": 4
-        },
+        "tags": ["survival", "stealth", "bows"],
+        "growth": { "hp": 0, "mp": 0, "sp": 0 },
+        "resources": { "hp": 83, "mp": 34, "sp": 52, "ap": 4 },
         "conditions": [],
         "modifiers": [],
         "flags": [],
@@ -614,67 +385,15 @@
     "operation": "rules",
     "expect": {
       "flow": [
-        {
-          "step": "name",
-          "group": "who",
-          "fields": [
-            "name"
-          ]
-        },
-        {
-          "step": "sex",
-          "group": "who",
-          "fields": [
-            "sex"
-          ]
-        },
-        {
-          "step": "race",
-          "group": "origin",
-          "fields": [
-            "race"
-          ]
-        },
-        {
-          "step": "background",
-          "group": "origin",
-          "fields": [
-            "background"
-          ]
-        },
-        {
-          "step": "creation_perks",
-          "group": "abilities",
-          "fields": [
-            "creation_perks"
-          ]
-        },
-        {
-          "step": "attributes",
-          "group": "abilities",
-          "fields": [
-            "points"
-          ]
-        },
-        {
-          "step": "tag_skills",
-          "group": "abilities",
-          "fields": [
-            "tag_skills"
-          ]
-        },
-        {
-          "step": "perks",
-          "group": "perks",
-          "fields": [
-            "perks"
-          ]
-        },
-        {
-          "step": "review",
-          "group": "review",
-          "fields": []
-        }
+        { "step": "name", "group": "who", "fields": ["name"] },
+        { "step": "sex", "group": "who", "fields": ["sex"] },
+        { "step": "race", "group": "origin", "fields": ["race"] },
+        { "step": "background", "group": "origin", "fields": ["background"] },
+        { "step": "creation_perks", "group": "abilities", "fields": ["creation_perks"] },
+        { "step": "attributes", "group": "abilities", "fields": ["points"] },
+        { "step": "tag_skills", "group": "abilities", "fields": ["tag_skills"] },
+        { "step": "perks", "group": "perks", "fields": ["perks"] },
+        { "step": "review", "group": "review", "fields": [] }
       ]
     }
   },
@@ -684,63 +403,19 @@
     "draft": {},
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "todo",
-          "messages": [
-            "a name is needed"
-          ]
-        },
-        {
-          "step": "sex",
-          "status": "todo",
-          "messages": [
-            "a sex is needed"
-          ]
-        },
-        {
-          "step": "race",
-          "status": "todo",
-          "messages": [
-            "a race is needed"
-          ]
-        },
-        {
-          "step": "background",
-          "status": "todo",
-          "messages": [
-            "a background is needed"
-          ]
-        },
-        {
-          "step": "creation_perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "todo",
-          "messages": [
-            "10 points left"
-          ]
-        },
+        { "step": "name", "status": "todo", "messages": ["a name is needed"] },
+        { "step": "sex", "status": "todo", "messages": ["a sex is needed"] },
+        { "step": "race", "status": "todo", "messages": ["a race is needed"] },
+        { "step": "background", "status": "todo", "messages": ["a background is needed"] },
+        { "step": "creation_perks", "status": "todo", "messages": [] },
+        { "step": "attributes", "status": "todo", "messages": ["10 points left"] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "3 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["3 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "done", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "name"
     }
@@ -748,66 +423,22 @@
   {
     "name": "flow 1: name is done and next is sex",
     "operation": "check",
-    "draft": {
-      "name": "Lira"
-    },
+    "draft": { "name": "Lira" },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "todo",
-          "messages": [
-            "a sex is needed"
-          ]
-        },
-        {
-          "step": "race",
-          "status": "todo",
-          "messages": [
-            "a race is needed"
-          ]
-        },
-        {
-          "step": "background",
-          "status": "todo",
-          "messages": [
-            "a background is needed"
-          ]
-        },
-        {
-          "step": "creation_perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "todo",
-          "messages": [
-            "10 points left"
-          ]
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "todo", "messages": ["a sex is needed"] },
+        { "step": "race", "status": "todo", "messages": ["a race is needed"] },
+        { "step": "background", "status": "todo", "messages": ["a background is needed"] },
+        { "step": "creation_perks", "status": "todo", "messages": [] },
+        { "step": "attributes", "status": "todo", "messages": ["10 points left"] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "3 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["3 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "done", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "sex"
     }
@@ -815,65 +446,22 @@
   {
     "name": "flow 2: sex is done and next is race",
     "operation": "check",
-    "draft": {
-      "name": "Lira",
-      "sex": "female"
-    },
+    "draft": { "name": "Lira", "sex": "female" },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "todo",
-          "messages": [
-            "a race is needed"
-          ]
-        },
-        {
-          "step": "background",
-          "status": "todo",
-          "messages": [
-            "a background is needed"
-          ]
-        },
-        {
-          "step": "creation_perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "todo",
-          "messages": [
-            "10 points left"
-          ]
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "todo", "messages": ["a race is needed"] },
+        { "step": "background", "status": "todo", "messages": ["a background is needed"] },
+        { "step": "creation_perks", "status": "todo", "messages": [] },
+        { "step": "attributes", "status": "todo", "messages": ["10 points left"] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "3 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["3 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "done", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "race"
     }
@@ -881,64 +469,22 @@
   {
     "name": "flow 3: race is done and next is background",
     "operation": "check",
-    "draft": {
-      "name": "Lira",
-      "sex": "female",
-      "race": "core:race/human"
-    },
+    "draft": { "name": "Lira", "sex": "female", "race": "core:race/human" },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "todo",
-          "messages": [
-            "a background is needed"
-          ]
-        },
-        {
-          "step": "creation_perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "todo",
-          "messages": [
-            "10 points left"
-          ]
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "todo", "messages": ["a background is needed"] },
+        { "step": "creation_perks", "status": "todo", "messages": [] },
+        { "step": "attributes", "status": "todo", "messages": ["10 points left"] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "4 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["4 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "todo", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "background"
     }
@@ -954,55 +500,19 @@
     },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "creation_perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "todo",
-          "messages": [
-            "10 points left"
-          ]
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "done", "messages": [] },
+        { "step": "creation_perks", "status": "todo", "messages": [] },
+        { "step": "attributes", "status": "todo", "messages": ["10 points left"] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "4 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["4 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "todo", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "creation_perks"
     }
@@ -1015,61 +525,23 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ]
+      "creation_perks": ["core:feature/fast_shot"]
     },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "creation_perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "todo",
-          "messages": [
-            "10 points left"
-          ]
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "done", "messages": [] },
+        { "step": "creation_perks", "status": "done", "messages": [] },
+        { "step": "attributes", "status": "todo", "messages": ["10 points left"] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "4 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["4 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "todo", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "attributes"
     }
@@ -1082,69 +554,24 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 2,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 3
-      }
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 2, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 3 }
     },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "creation_perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "done",
-          "messages": []
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "done", "messages": [] },
+        { "step": "creation_perks", "status": "done", "messages": [] },
+        { "step": "attributes", "status": "done", "messages": [] },
         {
           "step": "tag_skills",
           "status": "todo",
-          "messages": [
-            "4 tag skills are needed, 0 chosen"
-          ]
+          "messages": ["4 tag skills are needed, 0 chosen"]
         },
-        {
-          "step": "perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "perks", "status": "todo", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "tag_skills"
     }
@@ -1157,19 +584,8 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 2,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 3
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 2, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 3 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
@@ -1179,51 +595,15 @@
     },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "creation_perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "tag_skills",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "perks",
-          "status": "todo",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "done", "messages": [] },
+        { "step": "creation_perks", "status": "done", "messages": [] },
+        { "step": "attributes", "status": "done", "messages": [] },
+        { "step": "tag_skills", "status": "done", "messages": [] },
+        { "step": "perks", "status": "todo", "messages": [] },
+        { "step": "review", "status": "todo", "messages": [] }
       ],
       "next": "perks"
     }
@@ -1236,76 +616,27 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 2,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 3
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 2, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 3 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/ever_watchful"
-      ]
+      "perks": ["core:feature/ever_watchful"]
     },
     "expect": {
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "creation_perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "attributes",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "tag_skills",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "perks",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "review",
-          "status": "done",
-          "messages": []
-        }
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "done", "messages": [] },
+        { "step": "creation_perks", "status": "done", "messages": [] },
+        { "step": "attributes", "status": "done", "messages": [] },
+        { "step": "tag_skills", "status": "done", "messages": [] },
+        { "step": "perks", "status": "done", "messages": [] },
+        { "step": "review", "status": "done", "messages": [] }
       ],
       "next": null,
       "complete": true,
@@ -1320,28 +651,15 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 2,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 3
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 2, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 3 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/ever_watchful"
-      ]
+      "perks": ["core:feature/ever_watchful"]
     },
     "expect": {
       "name": "Lira",
@@ -1407,23 +725,9 @@
           "unarmored": 19,
           "evasion": 19
         },
-        "tags": [
-          "survival",
-          "stealth",
-          "bows",
-          "insight"
-        ],
-        "growth": {
-          "hp": 0,
-          "mp": 0,
-          "sp": 0
-        },
-        "resources": {
-          "hp": 67,
-          "mp": 34,
-          "sp": 42,
-          "ap": 4
-        },
+        "tags": ["survival", "stealth", "bows", "insight"],
+        "growth": { "hp": 0, "mp": 0, "sp": 0 },
+        "resources": { "hp": 67, "mp": 34, "sp": 42, "ap": 4 },
         "conditions": [],
         "modifiers": [],
         "flags": [],
@@ -1448,33 +752,17 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 3,
-        "per": 2,
-        "end": 3,
-        "int": 2,
-        "wil": 1,
-        "agi": -3,
-        "cha": 1,
-        "lck": 1
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 3, "per": 2, "end": 3, "int": 2, "wil": 1, "agi": -3, "cha": 1, "lck": 1 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/ever_watchful"
-      ]
+      "perks": ["core:feature/ever_watchful"]
     },
-    "expect": {
-      "complete": true,
-      "next": null
-    }
+    "expect": { "complete": true, "next": null }
   },
   {
     "name": "flow: changing the race to a hill dwarf marks the later steps it breaks",
@@ -1484,84 +772,41 @@
       "sex": "female",
       "race": "core:race/hill_dwarf",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 3,
-        "per": 2,
-        "end": 3,
-        "int": 2,
-        "wil": 1,
-        "agi": -3,
-        "cha": 1,
-        "lck": 1
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 3, "per": 2, "end": 3, "int": 2, "wil": 1, "agi": -3, "cha": 1, "lck": 1 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/ever_watchful"
-      ]
+      "perks": ["core:feature/ever_watchful"]
     },
     "expect": {
       "complete": false,
       "next": "attributes",
       "steps": [
-        {
-          "step": "name",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "sex",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "race",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "background",
-          "status": "done",
-          "messages": []
-        },
-        {
-          "step": "creation_perks",
-          "status": "done",
-          "messages": []
-        },
+        { "step": "name", "status": "done", "messages": [] },
+        { "step": "sex", "status": "done", "messages": [] },
+        { "step": "race", "status": "done", "messages": [] },
+        { "step": "background", "status": "done", "messages": [] },
+        { "step": "creation_perks", "status": "done", "messages": [] },
         {
           "step": "attributes",
           "status": "problems",
-          "messages": [
-            "agi is 0 after race and perks, under the minimum of 1"
-          ]
+          "messages": ["agi is 0 after race and perks, under the minimum of 1"]
         },
         {
           "step": "tag_skills",
           "status": "problems",
-          "messages": [
-            "3 tag skills are needed, 4 chosen"
-          ]
+          "messages": ["3 tag skills are needed, 4 chosen"]
         },
         {
           "step": "perks",
           "status": "problems",
-          "messages": [
-            "at most 0 starting perks, 1 chosen"
-          ]
+          "messages": ["at most 0 starting perks, 1 chosen"]
         },
-        {
-          "step": "review",
-          "status": "todo",
-          "messages": []
-        }
+        { "step": "review", "status": "todo", "messages": [] }
       ]
     }
   },
@@ -1573,38 +818,20 @@
       "sex": "none",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 2,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 3
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 2, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 3 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/ever_watchful"
-      ]
+      "perks": ["core:feature/ever_watchful"]
     },
     "expect": {
       "complete": false,
       "next": "sex",
-      "problems": [
-        {
-          "step": "sex",
-          "message": "sex \"none\" is not one of male, female"
-        }
-      ]
+      "problems": [{ "step": "sex", "message": "sex \"none\" is not one of male, female" }]
     }
   },
   {
@@ -1615,19 +842,8 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 1,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 4
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 1, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 4 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
@@ -1644,14 +860,8 @@
       "complete": false,
       "next": "perks",
       "problems": [
-        {
-          "step": "perks",
-          "message": "feature \"core:feature/no_such_perk\" is not defined"
-        },
-        {
-          "step": "perks",
-          "message": "feature \"core:feature/small_frame\" is not a perk"
-        },
+        { "step": "perks", "message": "feature \"core:feature/no_such_perk\" is not defined" },
+        { "step": "perks", "message": "feature \"core:feature/small_frame\" is not a perk" },
         {
           "step": "perks",
           "message": "perk \"core:feature/ever_watchful\" is not met: per 6 (has 5)"
@@ -1667,37 +877,20 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/fast_shot"
-      ],
-      "points": {
-        "str": 1,
-        "per": 2,
-        "end": 2,
-        "int": 0,
-        "wil": 0,
-        "agi": 3,
-        "cha": -1,
-        "lck": 3
-      },
+      "creation_perks": ["core:feature/fast_shot"],
+      "points": { "str": 1, "per": 2, "end": 2, "int": 0, "wil": 0, "agi": 3, "cha": -1, "lck": 3 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/ever_watchful",
-        "core:feature/ever_watchful"
-      ]
+      "perks": ["core:feature/ever_watchful", "core:feature/ever_watchful"]
     },
     "expect": {
       "complete": false,
       "problems": [
-        {
-          "step": "perks",
-          "message": "feature \"core:feature/ever_watchful\" is chosen twice"
-        }
+        { "step": "perks", "message": "feature \"core:feature/ever_watchful\" is chosen twice" }
       ]
     }
   },
@@ -1709,28 +902,15 @@
       "sex": "female",
       "race": "core:race/human",
       "background": "core:background/scout",
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
-      "points": {
-        "str": 3,
-        "per": 0,
-        "end": 5,
-        "int": 0,
-        "wil": 0,
-        "agi": 2,
-        "cha": 0,
-        "lck": 0
-      },
+      "creation_perks": ["core:feature/small_frame"],
+      "points": { "str": 3, "per": 0, "end": 5, "int": 0, "wil": 0, "agi": 2, "cha": 0, "lck": 0 },
       "tag_skills": [
         "core:skill/survival",
         "core:skill/stealth",
         "core:skill/bows",
         "core:skill/insight"
       ],
-      "perks": [
-        "core:feature/hardened_hide"
-      ]
+      "perks": ["core:feature/hardened_hide"]
     },
     "expect": {
       "complete": true,
@@ -1753,25 +933,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
+      "creation_perks": ["core:feature/small_frame"],
       "background": "core:background/pit_fighter",
-      "tag_skills": [
-        "core:skill/unarmed",
-        "core:skill/athletics",
-        "core:skill/intimidation"
-      ]
+      "tag_skills": ["core:skill/unarmed", "core:skill/athletics", "core:skill/intimidation"]
     },
     "expect": {
       "skills": {
@@ -1830,25 +995,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
+      "creation_perks": ["core:feature/small_frame"],
       "background": "core:background/town_watch",
-      "tag_skills": [
-        "core:skill/blunt",
-        "core:skill/shields",
-        "core:skill/investigation"
-      ]
+      "tag_skills": ["core:skill/blunt", "core:skill/shields", "core:skill/investigation"]
     },
     "expect": {
       "skills": {
@@ -1907,25 +1057,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
+      "creation_perks": ["core:feature/small_frame"],
       "background": "core:background/gunner",
-      "tag_skills": [
-        "core:skill/guns",
-        "core:skill/engineering",
-        "core:skill/repair"
-      ]
+      "tag_skills": ["core:skill/guns", "core:skill/engineering", "core:skill/repair"]
     },
     "expect": {
       "skills": {
@@ -1984,25 +1119,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
+      "creation_perks": ["core:feature/small_frame"],
       "background": "core:background/caravan_guard",
-      "tag_skills": [
-        "core:skill/crossbows",
-        "core:skill/animal_handling",
-        "core:skill/survival"
-      ]
+      "tag_skills": ["core:skill/crossbows", "core:skill/animal_handling", "core:skill/survival"]
     },
     "expect": {
       "skills": {
@@ -2061,19 +1181,8 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
+      "creation_perks": ["core:feature/small_frame"],
       "background": "core:background/knife_thrower",
       "tag_skills": [
         "core:skill/throwing_weapons",
@@ -2138,25 +1247,10 @@
       "name": "Brunna",
       "sex": "female",
       "race": "core:race/hill_dwarf",
-      "points": {
-        "str": 2,
-        "per": 1,
-        "end": 2,
-        "int": 3,
-        "wil": 0,
-        "agi": 3,
-        "cha": -3,
-        "lck": 2
-      },
-      "creation_perks": [
-        "core:feature/small_frame"
-      ],
+      "points": { "str": 2, "per": 1, "end": 2, "int": 3, "wil": 0, "agi": 3, "cha": -3, "lck": 2 },
+      "creation_perks": ["core:feature/small_frame"],
       "background": "core:background/duellist",
-      "tag_skills": [
-        "core:skill/piercing",
-        "core:skill/deception",
-        "core:skill/insight"
-      ]
+      "tag_skills": ["core:skill/piercing", "core:skill/deception", "core:skill/insight"]
     },
     "expect": {
       "skills": {

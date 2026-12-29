@@ -6,10 +6,7 @@
       "label": "Thieves' Tools",
       "description": "Picks, tension wrenches, and a small mirror for locks and traps.",
       "type": "tool",
-      "cost": {
-        "quantity": 25,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 25, "unit": "gold" },
       "weight": 1,
       "gear": {
         "modifiers": [
@@ -28,10 +25,7 @@
       "label": "Healer's Kit",
       "description": "Bandages, salves, and splints; each use is spent.",
       "type": "tool",
-      "cost": {
-        "quantity": 5,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 5, "unit": "gold" },
       "weight": 3,
       "gear": {
         "modifiers": [
@@ -51,10 +45,7 @@
       "label": "Climbing Kit",
       "description": "Pitons, a harness, and boot spikes.",
       "type": "tool",
-      "cost": {
-        "quantity": 25,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 25, "unit": "gold" },
       "weight": 12,
       "gear": {
         "modifiers": [
@@ -73,10 +64,7 @@
       "label": "Alchemy Kit",
       "description": "Alembic, mortar, and vials for brewing on the road.",
       "type": "tool",
-      "cost": {
-        "quantity": 50,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 50, "unit": "gold" },
       "weight": 8,
       "gear": {
         "modifiers": [
@@ -95,10 +83,7 @@
       "label": "Smith's Tools",
       "description": "Hammers, tongs, and a small anvil.",
       "type": "tool",
-      "cost": {
-        "quantity": 20,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 20, "unit": "gold" },
       "weight": 8,
       "gear": {
         "modifiers": [
@@ -117,10 +102,7 @@
       "label": "Tinker's Tools",
       "description": "Fine pliers, screws, and solder for fixing gear.",
       "type": "tool",
-      "cost": {
-        "quantity": 15,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 15, "unit": "gold" },
       "weight": 4,
       "gear": {
         "modifiers": [
@@ -139,10 +121,7 @@
       "label": "Navigator's Tools",
       "description": "Compass, charts, and a sighting staff.",
       "type": "tool",
-      "cost": {
-        "quantity": 25,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 25, "unit": "gold" },
       "weight": 2,
       "gear": {
         "modifiers": [
@@ -161,10 +140,7 @@
       "label": "Disguise Kit",
       "description": "Paints, wigs, and props to pass as someone else.",
       "type": "tool",
-      "cost": {
-        "quantity": 25,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 25, "unit": "gold" },
       "weight": 3,
       "gear": {
         "modifiers": [
@@ -183,10 +159,7 @@
       "label": "Hemp Rope (10 units)",
       "description": "Ten units of sturdy hemp rope.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 1,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 1, "unit": "gold" },
       "weight": 5,
       "gear": {}
     },
@@ -195,24 +168,16 @@
       "label": "Torch",
       "description": "A pitch-soaked torch that burns for an hour.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 1,
-        "unit": "copper"
-      },
+      "cost": { "quantity": 1, "unit": "copper" },
       "weight": 1,
-      "gear": {
-        "uses": 1
-      }
+      "gear": { "uses": 1 }
     },
     {
       "key": "lantern",
       "label": "Hooded Lantern",
       "description": "An oil lantern with a shutter to hide its light.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 5,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 5, "unit": "gold" },
       "weight": 2,
       "gear": {}
     },
@@ -221,10 +186,7 @@
       "label": "Bedroll",
       "description": "A rolled blanket and ground cloth.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 10,
-        "unit": "silver"
-      },
+      "cost": { "quantity": 10, "unit": "silver" },
       "weight": 3,
       "gear": {}
     },
@@ -233,10 +195,7 @@
       "label": "Two-Person Tent",
       "description": "A canvas tent that keeps off rain and wind.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 2,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 2, "unit": "gold" },
       "weight": 10,
       "gear": {}
     },
@@ -245,10 +204,7 @@
       "label": "Grappling Hook",
       "description": "A three-pronged iron hook for a rope's end.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 2,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 2, "unit": "gold" },
       "weight": 2,
       "gear": {}
     },
@@ -257,10 +213,7 @@
       "label": "Waterskin",
       "description": "A leather skin that holds a day's water.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 2,
-        "unit": "silver"
-      },
+      "cost": { "quantity": 2, "unit": "silver" },
       "weight": 2,
       "gear": {}
     },
@@ -269,10 +222,7 @@
       "label": "Crowbar",
       "description": "An iron bar for prying doors and crates.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 2,
-        "unit": "gold"
-      },
+      "cost": { "quantity": 2, "unit": "gold" },
       "weight": 2,
       "gear": {}
     },
@@ -281,24 +231,16 @@
       "label": "Chalk",
       "description": "A stick of chalk for marking walls and maps.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 1,
-        "unit": "copper"
-      },
+      "cost": { "quantity": 1, "unit": "copper" },
       "weight": 0,
-      "gear": {
-        "uses": 10
-      }
+      "gear": { "uses": 10 }
     },
     {
       "key": "tinderbox",
       "label": "Tinderbox",
       "description": "Flint, steel, and tinder to start a fire.",
       "type": "adventuring_gear",
-      "cost": {
-        "quantity": 5,
-        "unit": "silver"
-      },
+      "cost": { "quantity": 5, "unit": "silver" },
       "weight": 1,
       "gear": {}
     }

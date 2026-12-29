@@ -8,12 +8,8 @@
       "category": "damage",
       "polarity": "harmful",
       "magnitude_unit": "points",
-      "channels": [
-        "spell"
-      ],
-      "tags": [
-        "test"
-      ]
+      "channels": ["spell"],
+      "tags": ["test"]
     }
   ]
 }

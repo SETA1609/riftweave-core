@@ -22,12 +22,31 @@
       "description": "Shared equipment data fields for override objects. All fields optional; base template provides defaults.",
       "type": "object",
       "properties": {
-        "label": { "type": "string", "description": "Human-readable display name with spaces and capitalization." },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display name with spaces and capitalization."
+        },
         "description": { "type": "string" },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
         "type": {
           "type": "string",
-          "enum": ["weapon", "armor", "shield", "accessory", "potion", "poison", "coating", "oil", "food", "scroll", "wand", "tool", "adventuring_gear", "ammunition", "grenade"]
+          "enum": [
+            "weapon",
+            "armor",
+            "shield",
+            "accessory",
+            "potion",
+            "poison",
+            "coating",
+            "oil",
+            "food",
+            "scroll",
+            "wand",
+            "tool",
+            "adventuring_gear",
+            "ammunition",
+            "grenade"
+          ]
         },
         "cost": {
           "type": "object",
@@ -38,7 +57,11 @@
           "required": ["quantity", "unit"],
           "additionalProperties": false
         },
-        "weight": { "type": "number", "minimum": 0, "description": "In weight units (docs/core/contract.md#weight), read as 0.5 kg each." },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "In weight units (docs/core/contract.md#weight), read as 0.5 kg each."
+        },
         "enchantment_slots": {
           "type": "integer",
           "description": "Maximum number of enchantments this item can hold. Negative values mean the item cannot receive enchantments. Set on base templates; material overrides may modify (including negative)."
@@ -71,7 +94,8 @@
               "description": "The skill used to make attack rolls with this weapon. For melee this is normally derived from damage.type (slashing → blades, bludgeoning → blunt, piercing → piercing). Ranged weapons use one of the split archery skills (bows, crossbows, guns, or throwing_weapons)."
             },
             "attack_reach": {
-              "type": "integer", "minimum": 1,
+              "type": "integer",
+              "minimum": 1,
               "description": "How many units of length this weapon can attack in melee. Most weapons (short/normal) have 1; reach weapons have 2. This is determined by the length category but stored explicitly for clarity."
             },
             "damage": {
@@ -83,11 +107,29 @@
               "required": ["dice", "type"],
               "additionalProperties": false
             },
-            "properties": { "type": "array", "items": { "$ref": "schema.json#/definitions/weaponProperty" }, "description": "The weapon's properties, from the one weaponProperty list in schema.json." },
-            "ammo": { "$ref": "schema.json#/definitions/ammoKind", "description": "The kind of round the weapon fires; required with the ammunition property (validate.py, docs/core/combat.md#ammunition)." },
-            "ability": { "$ref": "schema.json#/definitions/ability", "description": "The attribute whose modifier adds to this weapon's damage. Every ranged weapon names one (docs/modules/attributes.md#the-attribute-modifier); a melee weapon reads str, or agi with the finesse property." },
-            "range_normal": { "type": "integer", "minimum": 1, "description": "Normal range in units (grid squares, docs/core/contract.md#distance)." },
-            "range_long": { "type": "integer", "minimum": 1, "description": "Long range in units (grid squares)." },
+            "properties": {
+              "type": "array",
+              "items": { "$ref": "schema.json#/definitions/weaponProperty" },
+              "description": "The weapon's properties, from the one weaponProperty list in schema.json."
+            },
+            "ammo": {
+              "$ref": "schema.json#/definitions/ammoKind",
+              "description": "The kind of round the weapon fires; required with the ammunition property (validate.py, docs/core/combat.md#ammunition)."
+            },
+            "ability": {
+              "$ref": "schema.json#/definitions/ability",
+              "description": "The attribute whose modifier adds to this weapon's damage. Every ranged weapon names one (docs/modules/attributes.md#the-attribute-modifier); a melee weapon reads str, or agi with the finesse property."
+            },
+            "range_normal": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Normal range in units (grid squares, docs/core/contract.md#distance)."
+            },
+            "range_long": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Long range in units (grid squares)."
+            },
             "on_hit_effects": {
               "type": "array",
               "description": "Effects from the shared registry that trigger when this weapon lands a hit. Each entry is an appliedEffect shape, exactly like spell effects. Examples: a flaming sword applies burn (id 57), a poisonous blade applies poison_health_drain (id 45). Duration and magnitude may be fixed or scale with weapon quality.",
@@ -101,18 +143,47 @@
           "type": "object",
           "description": "An armor piece (or shield) that covers a specific slot and layer. Each piece provides base damage reduction (dr_base) modified by the crafting material's modifiers.defense. Shields use slot 'offhand' and layer null (they do not layer on body and provide DR only during active block).",
           "properties": {
-            "slot": { "type": "string", "enum": ["head", "torso", "back", "hands", "feet", "offhand"], "description": "Body slot this piece occupies. 'offhand' is for shields." },
-            "layer": { "type": ["string", "null"], "enum": ["skin", "middle", "upper", "on_top", null], "description": "Layering position. null for shields (offhand, no body layering) and some back items. Required for torso/head/hands/feet armor." },
+            "slot": {
+              "type": "string",
+              "enum": ["head", "torso", "back", "hands", "feet", "offhand"],
+              "description": "Body slot this piece occupies. 'offhand' is for shields."
+            },
+            "layer": {
+              "type": ["string", "null"],
+              "enum": ["skin", "middle", "upper", "on_top", null],
+              "description": "Layering position. null for shields (offhand, no body layering) and some back items. Required for torso/head/hands/feet armor."
+            },
             "category": {
               "type": "string",
               "enum": ["light", "medium", "heavy"],
               "description": "Governing skill for this piece. Omit for back/on_top items (no skill requirement)."
             },
-            "dr_base": { "type": "integer", "minimum": 0, "description": "Base damage reduction before material modifier. Summed across all worn pieces per incoming physical hit." },
-            "evasion_penalty": { "type": "integer", "description": "Penalty to evasion skill while worn. light 0, medium −5, heavy −15.", "default": 0 },
-            "speed_penalty": { "type": "integer", "description": "Movement speed reduction in units. light 0, medium −1, heavy −2.", "default": 0 },
-            "strength_requirement": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Minimum STR attribute required to wear effectively (1–10 range)." },
-            "stealth_penalty": { "type": "boolean", "description": "Whether this piece imposes stealth penalties.", "default": false },
+            "dr_base": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Base damage reduction before material modifier. Summed across all worn pieces per incoming physical hit."
+            },
+            "evasion_penalty": {
+              "type": "integer",
+              "description": "Penalty to evasion skill while worn. light 0, medium −5, heavy −15.",
+              "default": 0
+            },
+            "speed_penalty": {
+              "type": "integer",
+              "description": "Movement speed reduction in units. light 0, medium −1, heavy −2.",
+              "default": 0
+            },
+            "strength_requirement": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Minimum STR attribute required to wear effectively (1–10 range)."
+            },
+            "stealth_penalty": {
+              "type": "boolean",
+              "description": "Whether this piece imposes stealth penalties.",
+              "default": false
+            },
             "requires_layer": {
               "type": "array",
               "items": { "type": "string", "enum": ["skin", "middle"] },
@@ -138,14 +209,25 @@
               "enum": ["drink", "eat", "apply_weapon", "throw", "read"],
               "description": "How the item is used: drink/eat (self), apply_weapon (poisons/coatings/oils), throw (bombs), read (a scroll casts its spell)"
             },
-            "spell": { "$ref": "schema.json#/definitions/spellRef", "description": "The stock spell a scroll casts once, for gold alone: no toxicity and no mana (docs/modules/equipment.md#scrolls)." },
+            "spell": {
+              "$ref": "schema.json#/definitions/spellRef",
+              "description": "The stock spell a scroll casts once, for gold alone: no toxicity and no mana (docs/modules/equipment.md#scrolls)."
+            },
             "effects": {
               "type": "array",
               "minItems": 1,
               "items": { "$ref": "schema.json#/definitions/appliedEffect" }
             },
-            "uses": { "type": "integer", "minimum": 1, "description": "Number of applications/charges; e.g. a weapon coating may last several hits" },
-            "toxicity": { "type": "integer", "minimum": 0, "description": "What drinking it adds to the drinker's toxicity; every drink row states it, 0 allowed (docs/core/modifier.md#toxicity)." },
+            "uses": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of applications/charges; e.g. a weapon coating may last several hits"
+            },
+            "toxicity": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "What drinking it adds to the drinker's toxicity; every drink row states it, 0 allowed (docs/core/modifier.md#toxicity)."
+            },
             "damage": {
               "type": "object",
               "description": "A grenade's fixed area damage: its own dice and type, with no attribute, skill, material, or weapon perk added (docs/core/combat.md#grenades). Left out, the grenade deals none (a smoke pot).",
@@ -156,21 +238,48 @@
               "required": ["dice", "type"],
               "additionalProperties": false
             },
-            "radius": { "type": "integer", "minimum": 1, "description": "A grenade's burst: every creature within this many squares of the point it lands on." },
-            "range_normal": { "type": "integer", "minimum": 1, "description": "A grenade's normal throwing range, in squares." },
-            "range_long": { "type": "integer", "minimum": 1, "description": "A grenade's long throwing range, in squares." }
+            "radius": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "A grenade's burst: every creature within this many squares of the point it lands on."
+            },
+            "range_normal": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "A grenade's normal throwing range, in squares."
+            },
+            "range_long": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "A grenade's long throwing range, in squares."
+            }
           },
           "required": ["delivery"],
           "allOf": [
             {
-              "if": { "properties": { "delivery": { "const": "drink" } }, "required": ["delivery"] },
+              "if": {
+                "properties": { "delivery": { "const": "drink" } },
+                "required": ["delivery"]
+              },
               "then": { "required": ["toxicity"] },
               "else": { "not": { "required": ["toxicity"] } }
             },
             {
-              "if": { "properties": { "delivery": { "const": "throw" } }, "required": ["delivery"] },
+              "if": {
+                "properties": { "delivery": { "const": "throw" } },
+                "required": ["delivery"]
+              },
               "then": { "required": ["radius", "range_normal", "range_long"] },
-              "else": { "not": { "anyOf": [{ "required": ["damage"] }, { "required": ["radius"] }, { "required": ["range_normal"] }, { "required": ["range_long"] }] } }
+              "else": {
+                "not": {
+                  "anyOf": [
+                    { "required": ["damage"] },
+                    { "required": ["radius"] },
+                    { "required": ["range_normal"] },
+                    { "required": ["range_long"] }
+                  ]
+                }
+              }
             },
             {
               "if": { "properties": { "delivery": { "const": "read" } }, "required": ["delivery"] },
@@ -202,8 +311,15 @@
           "type": "object",
           "description": "Adventuring gear or a tool. A tool emits contract modifiers while it is used, source item:<key>, origin core:origin/equipment (docs/modules/equipment.md).",
           "properties": {
-            "modifiers": { "type": "array", "items": { "$ref": "schema.json#/definitions/modifier" } },
-            "uses": { "type": "integer", "minimum": 1, "description": "Uses before the item is spent; omitted means it is not used up." }
+            "modifiers": {
+              "type": "array",
+              "items": { "$ref": "schema.json#/definitions/modifier" }
+            },
+            "uses": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Uses before the item is spent; omitted means it is not used up."
+            }
           },
           "additionalProperties": false
         },
@@ -212,10 +328,25 @@
           "description": "Rounds for a weapon with the ammunition property, sold in a bundle (docs/core/combat.md#ammunition). A row may change the strike's damage type and add effects on a hit; plain rounds change nothing.",
           "properties": {
             "kind": { "$ref": "schema.json#/definitions/ammoKind" },
-            "count": { "type": "integer", "minimum": 1, "description": "How many rounds a bundle holds." },
-            "damage_type": { "$ref": "schema.json#/definitions/damageType", "description": "The damage type a strike with these rounds deals instead of the weapon's." },
-            "effects": { "type": "array", "items": { "$ref": "schema.json#/definitions/appliedEffect" }, "description": "Effects on a hit." },
-            "burst_radius": { "type": "integer", "minimum": 1, "description": "An elemental round (GD_S17_04): hit or miss, it bursts at the target in this radius, every creature in it taking an area roll and the shot's damage roll as damage_type, and its effects on a hit, which need the grenade channel (docs/core/combat.md#elemental-rounds)." }
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "How many rounds a bundle holds."
+            },
+            "damage_type": {
+              "$ref": "schema.json#/definitions/damageType",
+              "description": "The damage type a strike with these rounds deals instead of the weapon's."
+            },
+            "effects": {
+              "type": "array",
+              "items": { "$ref": "schema.json#/definitions/appliedEffect" },
+              "description": "Effects on a hit."
+            },
+            "burst_radius": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "An elemental round (GD_S17_04): hit or miss, it bursts at the target in this radius, every creature in it taking an area roll and the shot's damage roll as damage_type, and its effects on a hit, which need the grenade channel (docs/core/combat.md#elemental-rounds)."
+            }
           },
           "required": ["kind", "count"],
           "dependencies": { "burst_radius": ["damage_type"] },
@@ -230,11 +361,34 @@
         {
           "type": "object",
           "properties": {
-            "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON." },
+            "key": {
+              "type": "string",
+              "pattern": "^[a-z_][a-z0-9_]*$",
+              "description": "Symbolic snake_case key (the old string id) for human readability when editing JSON."
+            },
             "label": { "type": "string" },
             "description": { "type": "string" },
             "source": { "$ref": "schema.json#/definitions/sourceRef" },
-            "type": { "type": "string", "enum": ["weapon", "armor", "shield", "accessory", "potion", "poison", "coating", "oil", "food", "scroll", "wand", "tool", "adventuring_gear", "ammunition", "grenade"] },
+            "type": {
+              "type": "string",
+              "enum": [
+                "weapon",
+                "armor",
+                "shield",
+                "accessory",
+                "potion",
+                "poison",
+                "coating",
+                "oil",
+                "food",
+                "scroll",
+                "wand",
+                "tool",
+                "adventuring_gear",
+                "ammunition",
+                "grenade"
+              ]
+            },
             "cost": {
               "type": "object",
               "properties": {
@@ -244,11 +398,19 @@
               "required": ["quantity", "unit"],
               "additionalProperties": false
             },
-            "weight": { "type": "number", "minimum": 0, "description": "In weight units (docs/core/contract.md#weight), read as 0.5 kg each." },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "description": "In weight units (docs/core/contract.md#weight), read as 0.5 kg each."
+            },
             "enchantment_slots": { "type": "integer" },
             "phase": { "$ref": "schema.json#/definitions/phase" },
             "effect_magnitude_multiplier": { "type": "number", "minimum": 0 },
-            "size": { "type": "string", "enum": ["undersized", "normal", "oversized"], "default": "normal" },
+            "size": {
+              "type": "string",
+              "enum": ["undersized", "normal", "oversized"],
+              "default": "normal"
+            },
             "weapon": { "type": "object" },
             "armor": { "type": "object" },
             "consumable": { "type": "object" },
@@ -273,9 +435,16 @@
       "description": "An equipment entry that references a base template and provides only overrides. The base is resolved at load time from bases/<file>/<base>.json and merged with overrides (override wins). This keeps equipment files lean and enables easy variant creation.",
       "type": "object",
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Symbolic snake_case key." },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Symbolic snake_case key."
+        },
         "source": { "$ref": "schema.json#/definitions/sourceRef" },
-        "base": { "$ref": "schema.json#/definitions/equipmentBaseRef", "description": "The base template, in equipment/bases/<category>/ (docs/core/keys.md)." },
+        "base": {
+          "$ref": "schema.json#/definitions/equipmentBaseRef",
+          "description": "The base template, in equipment/bases/<category>/ (docs/core/keys.md)."
+        },
         "overrides": { "$ref": "#/definitions/equipmentData" }
       },
       "required": ["key", "base", "overrides"],
