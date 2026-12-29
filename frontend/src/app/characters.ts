@@ -271,7 +271,6 @@ export function upgradeCharacters(database: IDBDatabase, oldVersion: number, tra
         for (const [name, path] of Object.entries(INDEX_PATH)) summaries.createIndex(name, path);
         database.createObjectStore(PROFILE);
         database.createObjectStore(DRAFTS, { keyPath: 'id' });
-        // Every saved character gets its summary in the upgrade's own transaction.
         const cursor = transaction.objectStore(CHARACTERS).openCursor();
         cursor.onsuccess = () => {
           if (cursor.result === null) return;
@@ -442,7 +441,6 @@ export const CHARACTER_STORE = new InjectionToken<CharacterStore>('riftweave cha
     return {
       ...indexed,
       ...memory,
-      // A list the database cannot answer is answered from what memory holds.
       summaries: async (query) => {
         try {
           return await indexed.summaries(query);
@@ -561,7 +559,6 @@ export class Characters {
       case SYNC.Unchanged:
         return { outcome: OUTCOME.Unchanged, character: saved.character, warnings };
       default:
-        // A divergence: the person keeps one side, or is asked. Never merged.
         switch (options.keep) {
           case SIDE.Incoming:
             return this.keepIncoming(incoming, OUTCOME.Replaced, warnings);
@@ -623,7 +620,7 @@ export class Characters {
   }
 
   private async put(saved: SavedCharacter): Promise<void> {
-    void this.storage.persist(); // once, from the first character saved (docs/theory/indexeddb.md, rule 10)
+    void this.storage.persist();
     await this.store.put(saved);
     await this.load();
   }

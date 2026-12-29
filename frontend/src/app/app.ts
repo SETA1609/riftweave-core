@@ -1,3 +1,4 @@
+// See app.md.
 // The shell: the routes of the app layout (docs/backend/app-layout.md) in the router outlet, shown
 // once the core can answer (at once over HTTP, after the WebAssembly core starts in a static build).
 import { Component, inject, signal } from '@angular/core';
@@ -29,7 +30,6 @@ export class App {
     const ready: Promise<void> = inject(API).ready ?? Promise.resolve();
     const saves = inject(Saves);
     ready.then(
-      // Resume the latest save; a browser without IndexedDB still plays, unsaved.
       () => saves.load().catch(() => undefined).finally(() => this.state.set('ready')),
       (error: unknown) => {
         this.failure.set(error instanceof Error ? error.message : String(error));

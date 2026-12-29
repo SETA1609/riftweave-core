@@ -1,3 +1,4 @@
+// See api.md.
 // The app's one door to the core (docs/backend/frontend.md#the-client): over HTTP when an API base
 // URL is built in, else through the core compiled to WebAssembly in the page. Both follow the
 // contract, so every type still comes from the server's OpenAPI document (src/api/openapi.d.ts,
@@ -55,7 +56,6 @@ export function httpTransport(baseUrl: string): Transport {
   return {
     ready: Promise.resolve(),
     async post(path, body) {
-      // openapi-fetch types each path; the generic wrapper only forwards the body and unwraps the result.
       const { data, error } = await (client.POST as (path: string, init: { body: unknown }) => Promise<{ data?: unknown; error?: unknown }>)(path, { body });
       if (error !== undefined) {
         throw new Error((error as { error?: string }).error ?? JSON.stringify(error));

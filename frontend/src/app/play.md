@@ -1,6 +1,6 @@
 # Play pages
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 The play pages start from the player's current character, the profile ([sessions.md](../../../docs/backend/sessions.md#playing-as-the-profile)). `play.ts` is the shared service that decides which game a play page opens; the pages themselves hold no rule.
 
@@ -39,3 +39,11 @@ The character page's **Play as** selects the character and navigates to `/play/c
 ## Words
 
 The `play` area registers `locales/play/{en,de,es}.json` with `I18n` in the picker and the play banner.
+
+## Notes moved from the code
+
+### `Play.openNow`
+
+At `if (this.state() !== PLAY.Ready || this.character()?.character.id !== profile) this.state.set(PLAY.Opening);`:
+
+Opening the same character again keeps the page on screen.

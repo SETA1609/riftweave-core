@@ -88,7 +88,6 @@ export class Play {
   private async openNow(): Promise<PlayState> {
     await this.characters.load().catch(() => undefined);
     const profile = this.characters.current()?.character_id;
-    // Opening the same character again keeps the page on screen.
     if (this.state() !== PLAY.Ready || this.character()?.character.id !== profile) this.state.set(PLAY.Opening);
     const chosen = this.saves.chosen();
     if (chosen !== null && chosen.profile === profile && !this.belongsTo(chosen.id, profile)) {

@@ -188,7 +188,6 @@ export class Compendium {
     const viewed = await this.call(() =>
       this.api.bestiary({ operation: BESTIARY.View, knowledge, monsters: rows.map((one) => one.ref), players_see_only_known: true, player: TABLE_VIEWER }),
     );
-    // With the setting on, the view leaves out what the table was not shown.
     this.viewed.set((viewed?.entries ?? []) as Viewed[]);
   }
 

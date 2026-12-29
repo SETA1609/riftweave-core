@@ -38,7 +38,6 @@ export class CombatSupport {
   constructor() {
     const i18n = inject(I18n);
     i18n.register('combat_support', { en, de, es });
-    // The tab's label is a wuxing word: fetched only once the module is on.
     effect(() => {
       if (this.context.modules().includes(WUXING_MODULE)) void loadWuxingWords(i18n);
     });

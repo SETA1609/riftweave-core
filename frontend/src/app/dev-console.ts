@@ -1,3 +1,4 @@
+// See dev-console.md.
 // The app's objects in the browser console, in a dev build only (APP-48, docs/backend/dev-mode.md#in-the-browser-console):
 // `rw.context`, `rw.api`, `rw.saves`, `rw.router`, and `rw.screen()`, so a developer can try a
 // state from the console as `--dev` lets one from the CLI. Nothing here is a rule: a change made
@@ -42,7 +43,6 @@ export function devConsole(injector: Injector, document: Document = globalThis.d
     saves: injector.get(Saves),
     router: injector.get(Router),
     screen() {
-      // Angular's dev-mode utilities (globalThis.ng) find the component on the routed element.
       const element = document?.querySelector('router-outlet')?.nextElementSibling;
       const ng = (globalThis as { ng?: { getComponent?: (element: Element) => unknown } }).ng;
       return element && ng?.getComponent ? ng.getComponent(element) : null;
