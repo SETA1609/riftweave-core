@@ -8,7 +8,6 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 
 | Wave | Story | Keyword | Blocked by | Open issues |
 |---|---|---|---|---|
-| 0 | S00 | ready | — | 1 |
 | 0 | S01 | first (1), ready | — | 2 |
 | 0 | S02 | first (2), ready, critical | — | 2 |
 | 0 | S03 | first (3), ready | — | 1 |

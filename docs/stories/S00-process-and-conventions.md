@@ -286,3 +286,4 @@ number. Open issues were renamed and name their old id in `Was`.
 - [x] `PO_S00_68_add-threat-rating-story` File the threat rating story (#730, 2026-12-28)
 - [x] `OPS_S00_02_format-data-files` Format the data files (#732, 2026-12-29)
 - [x] `OPS_S00_03_doc-last-changed-stamp` Every doc shows when it last changed (#733, 2026-12-29)
+- [x] `FE_S00_08_sibling-docs-for-code` Move the frontend's code comments into sibling Markdown files (#734, 2026-12-29)
