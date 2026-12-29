@@ -1,6 +1,7 @@
 # FE_S27_04_character-summary-store The roster's summary store and its indexes (frontend)
 
 Date: 2026-12-02
+Modified: 2026-12-07
 
 - **Decision:** `riftweave-characters` goes to version 2 with `character_summaries` (keyed by `id`, indexes `name_lower`, `race`, `level`, `changed_at`, and `race_level` on `[race, level]`), `profile` (one record under the key `current`, BE_S25_04's shape), and `drafts` (keyed by `id`). The rules are in frontend/src/app/characters.md.
 - **Reads:** a query picks one index by its filter (race and levels, race, levels, then a name prefix) or, with none, by its sort; `getAll` and `count` run over the same range. A filtered result is sorted in memory by the query's sort, ties by id as an index orders them; `limit` caps the records read in index order, so a limited, filtered page is the first records of the index, then sorted [A, the roster decides whether it needs a cursor].

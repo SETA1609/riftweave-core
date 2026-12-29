@@ -1,6 +1,7 @@
 # FE_S09_02_spell-editor-page A spell editor page over the author command (frontend)
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** `rw-spells` at `/play/spell_creation` is the browser's spell editor over the `author` command of BE_S09_01: `load`, `effects`, and `check`, with the core export downloaded as `spells.json` ([spells.md](../../frontend/src/app/spells.md)). It adds no contract or core change.
 - **The draft is the whole row:** the form edits key, label, description, color, level, delivery, and each effect; a loaded row's other fields (`template`, `cost`, `save`) stay in the draft, so a loaded spell checks and exports as written. [V 2026-11-23, `app.spec.ts`]

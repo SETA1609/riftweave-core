@@ -1,5 +1,7 @@
 # Materials
 
+Modified: 2026-11-20
+
 **Status:** Core (vocabulary + data) · crafting resolution lives in the crafting modules
 
 Materials are the substances a **weapon, armor, or accessory** is crafted from. Each

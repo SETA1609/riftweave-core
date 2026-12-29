@@ -1,6 +1,7 @@
 # QA_S02_15_driver-plays-the-rules Make the level 1 driver play the rules, and rerun it
 
 Date: 2026-12-16
+Modified: 2026-12-28
 
 - **Decision:** The core does not apply a monster's damage effects on its attack. [V 2026-12-16, `ruleset/scripts/monster_reference.py`, `backend/internal/combat/combat.go`, `backend/internal/attack/sequence.go`, `backend/internal/arena`] A monster's `effects` are spell-like abilities (`damaging_effects`, `use_ability`): they spend mana and the cast action's AP, and they are not added to the weapon attack. `attack_damage` is the dice roll, the attack's ability modifier (STR when the attack names none), and the growth bonus. The combat pipeline applies `attacker.weapon_effects` and a maneuver or rider's effects only when that input carries them. `encounter` and the arena build the strike from the weapon's dice and do not copy the monster's `effects` onto it (`docs/backend/sessions.md`). What the core lacks is a step that lands those effects, including the bandit's and the skeleton's `core:effect/damage_force` at magnitude 6, when the attack hits. That finding goes to GD_S01_13, which already waits on it. No new issue: this change does not add the step.
 - **Why:** The level 1 driver was hitting with dice only, so its numbers pointed at the wrong fix. The check had to say which of the two the core does before a rerun treats the touch damage as part of the hit.

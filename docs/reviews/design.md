@@ -1,5 +1,7 @@
 # Review: game design (docs/core, docs/modules, ruleset/data, ruleset/schemas)
 
+Modified: 2026-12-23
+
 - Reviewer: Fable, session 2026-12-16
 - Baseline: f3d7993e40a6881cecff6a03e73462ed884db4ae (origin/development)
 - Status: in progress

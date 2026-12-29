@@ -1,5 +1,7 @@
 # Resolution
 
+Modified: 2026-11-11
+
 Author: SETA1609
 
 One function. Crit and fumble are tags on the result, not a second roll and not a mode. Coefficients live in `ruleset/data/resolution/core.json`.

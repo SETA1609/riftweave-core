@@ -1,6 +1,7 @@
 # GD_S06_04_hybrid-summoner-perks Hybrid summoner perks: a spellblade or arcane archer fights beside their summons
 
 Date: 2026-11-19
+Modified: 2026-11-19
 
 - **Decision:** the hybrid summoner's perks are attribute bonuses with the `while_summoning` duration (live only while the holder has an active summon; GD_S06_02 uses it too), in two paths: melee (Bonded Vanguard, then Vanguard Ascendant: STR and END) and ranged (Bonded Marksman, then Marksman Ascendant: AGI and PER), plus Kindred Mind (INT and WIL) for both, and Pincer Strike (+10 to attack beside a summon). [A, the issue left the attributes to the spec]
 - **`modifiers` reads `summoning`:** an attribute bonus is read through the generic `modifiers` function, which knew nothing of summons, so it gains an optional `summoning` input; absent is false and drops every `while_summoning` modifier. [A]

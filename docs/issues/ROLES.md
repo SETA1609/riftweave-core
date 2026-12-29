@@ -1,5 +1,7 @@
 # Roles
 
+Modified: 2026-12-24
+
 Every issue belongs to one role: the person (or agent) who can finish it alone. The role is the
 first part of the issue id ([format](../stories/README.md#ids)). Work that needs two roles is two
 issues in the same story, the second one listing the first under `Needs:`.

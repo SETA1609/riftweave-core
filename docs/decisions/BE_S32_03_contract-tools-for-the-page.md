@@ -1,6 +1,7 @@
 # BE_S32_03_contract-tools-for-the-page The registry and its two tools, for the page as well as the MCP server
 
 Date: 2026-12-19
+Modified: 2026-12-23
 
 - **Decision:** `internal/registry.Listed(shared)` is the one builder of the two tool definitions (`name`, `description`, `inputSchema`, `annotations`). The stdio server's `tools/list` is that value, and the HTTP API serves it at `GET /v1/tools`. A test compares the two byte for byte (`cmd/riftweave-server/tools_test.go`) and the MCP test compares `tools/list` with `Listed`. [V 2026-12-19, `go test ./...` incl. the literals and complexity gates]
 - **How the page gets the list** (the issue left it open after FE_S32_02) [A]: an HTTP endpoint, `GET /v1/tools`. The WebAssembly build has no such call yet; FE_S32_05 decides whether it reads a generated file or a `riftweave.tools()` call.

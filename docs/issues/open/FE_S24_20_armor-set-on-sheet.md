@@ -1,8 +1,8 @@
 #### FE_S24_20_armor-set-on-sheet Equip a complete set from the inventory
 - Priority: medium
 - Needs: BE_S24_19_equip-armor-set, FE_S09_09_inventory-and-coins
+- Modified: 2026-12-28
 - Was: FE_S41_03_armor-set-on-sheet
-- Modified: 2026-12-24
 - Delivery: Hand the page scenario and starting save to `QA_S24_21_verify-armor-set`.
 - Do: Offer a single body selection on the current character’s inventory panel. Show the returned protection and penalties. Replace and remove through the same command, leave the shield alone and display errors without changing the selection.
 - Keys: Existing play sheet and inventory controls

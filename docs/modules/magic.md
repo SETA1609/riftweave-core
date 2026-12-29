@@ -1,6 +1,6 @@
 # Magic & Spell Crafting
 
-Modified: 2026-11-19
+Modified: 2026-12-23
 
 **Status:** Core (implemented as data + schema) · runtime resolution lives in the engine
 

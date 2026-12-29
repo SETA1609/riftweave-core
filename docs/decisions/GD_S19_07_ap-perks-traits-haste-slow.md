@@ -1,6 +1,7 @@
 # GD_S19_07_ap-perks-traits-haste-slow Perks, creation traits, and conditions that change the AP pool
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** modifiers on `ap` change the pool, and the pool after them is kept between `pool.floor` (1) and `pool.cap` (10), in the derived `ap` and in the `actions` command's `pool` ([actions.md#pool](../core/actions.md#pool)). [V 2026-11-23, derived and actions vectors in Python and Go]
   - **Battle Tempo** (perk, level 12, one rank): `add ap 1`, the Action Boy shape. `take_perk` refuses it below level 12 and a second time. [V 2026-11-23, progression vectors]

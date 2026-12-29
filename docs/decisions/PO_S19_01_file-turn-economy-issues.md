@@ -1,6 +1,7 @@
 # PO_S19_01_file-turn-economy-issues File the turn-based action economy issues
 
 Date: 2026-11-19
+Modified: 2026-12-28
 
 - **Decision:** a new story, S19 Turn-based action economy, with nine GD issues taken from the owner's comparison of our AP system with Fallout 1 and 2, Fallout Tactics, Divinity: Original Sin 1 and 2, and the Divinity board game (2026-11-19):
   - movement distance per AP (`GD_S19_02`), swap and draw costs (`GD_S19_03`), and a readied attack with opportunity attacks (`GD_S19_04`);

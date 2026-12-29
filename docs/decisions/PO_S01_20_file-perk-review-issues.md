@@ -1,6 +1,7 @@
 # PO_S01_20 File what the perk veto needs from the web app
 
 Date: 2026-12-16
+Modified: 2026-12-28
 
 - **Decision (owner, 2026-12-16):** the perk veto is judged in the web app, so the app must present and test the perks first. That is a separate issue, `FE_S02_16_perk-review-in-the-compendium`, and `GD_S20_18_perk-throughput-veto` needs it. The veto's implementation waits; its red tests and contract (`perk_verdicts.py`, `test_perk_verdicts.py`) are written and stay valid.
 - **Why:** the compendium's perk table shows label, type, category, prerequisites, and ranks, and the entry lists fields as words [V 2026-12-16, `compendium.md`, `catalog.go`]. A perk's level and what it changes are in no column, nothing shows who took a perk, and a rank cannot be tried, so "every perk that touches AP" cannot be listed by hand.

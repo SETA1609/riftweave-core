@@ -1,6 +1,6 @@
 # Sessions
 
-Modified: 2026-12-27
+Modified: 2026-12-28
 
 A session is one run of the game as [docs/core/state.md](../core/state.md) defines it: a starting actor and a log of commands, with the current snapshot beside them. The `session` command holds no rule. It fills a step's input from the actor, calls the same core command as any other caller, and writes the result back.
 

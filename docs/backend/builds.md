@@ -1,6 +1,6 @@
 # Characters from a build
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 A player who wants a ready start picks a [suggested build](../modules/builds/README.md) and a level,
 and the core makes the character (BE_S07_05). It is one command, `build`, which an agent calls

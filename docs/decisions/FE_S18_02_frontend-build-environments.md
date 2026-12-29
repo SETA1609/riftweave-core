@@ -1,6 +1,7 @@
 # FE_S18_02_frontend-build-environments One typed environment per frontend build
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** `Environment` in `frontend/src/environments/`, one file per build swapped in by `fileReplacements`, read through the `ENVIRONMENT` token; the configurations `local` (default), `local-api`, `container`, `pages`; a `LOGGER` that drops messages below the environment's level. Only `RIFTWEAVE_RULES_VERSION` stays a `define`. [V 2026-12-09, Vitest 386 passed, `ng build` of all four configurations succeeded]
 - **Differences from the issue:**

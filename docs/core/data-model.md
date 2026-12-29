@@ -1,6 +1,6 @@
 # Data model
 
-Modified: 2026-11-18
+Modified: 2026-12-28
 
 What shape Riftweave's information has. For what a data model is, the common types, and why
 this one was chosen, see [the theory page](../theory/data-models.md). This page links to the

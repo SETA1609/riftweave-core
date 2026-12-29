@@ -1,6 +1,7 @@
 # BE_S08_27_item-lookup-catalog Every item in the catalog, crafted ones too, and a price in copper
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** the `crafted_items` collection, composed from its base, material, and gem with a computed phase (gem, else material, else base), and a computed `price_copper` on every row with a `cost`; a crafted item's price is the base's times the material's `value_factor`, rounded down. Neither is stored. [V 2026-12-09, `go test ./...`, complexity and literal gates, `run_tests.py`]
 - **Differences from the issue:**

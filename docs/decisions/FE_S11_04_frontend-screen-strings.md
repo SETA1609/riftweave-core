@@ -1,6 +1,7 @@
 # FE_S11_04_frontend-screen-strings Localize the play and character screens
 
 Date: 2026-11-27
+Modified: 2026-12-07
 
 - **Decision:** the character sheet, skill resolution, attack, playthrough, import, the character list, and saved games show their words through keys in en, de, and es (`sheet.*`, `resolution.*`, `attack.*`, `playthrough.*`, `import.*`, `characters.*`, `saves.*`), and `PENDING` in `i18n.spec.ts` is empty, so every template is checked [V 2026-11-27, unit spec]. The English values are the old text word for word, so the Playwright specs, which find elements by English labels, did not change [V 2026-11-27, e2e over both transports].
 - **Messages a screen sets** are a `Said` (`{ key, values }`), translated where they show, so a notice already on screen follows a language switch [V 2026-11-27, unit spec]. The `t` pipe takes a `Said` as well as a key. The missing-modules alert of the import is a `computed` over the pending file for the same reason; in English it stays word for word the CLI's.

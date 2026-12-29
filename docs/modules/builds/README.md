@@ -1,6 +1,6 @@
 # Suggested builds
 
-Modified: 2026-11-18
+Modified: 2026-12-23
 
 Riftweave has no classes. A **suggested build** is a worked plan for reaching one style of play, from character creation to level 30, for a player who does not yet know the perk table. It is a suggestion and nothing more.
 

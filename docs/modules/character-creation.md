@@ -1,6 +1,6 @@
 # Character Creation
 
-Modified: 2026-11-29
+Modified: 2026-12-23
 
 **Status:** Core (reference procedure)
 

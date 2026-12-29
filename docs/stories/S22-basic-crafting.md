@@ -1,5 +1,7 @@
 # S22 Forge one item from a recipe
 
+Modified: 2026-12-28
+
 ## S22 Forge one item from a recipe
 
 **Goal:** Preview the cost of a steel longsword and decide whether to risk the ingredients on a single skill check.

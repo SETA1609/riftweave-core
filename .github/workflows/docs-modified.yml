@@ -1,0 +1,21 @@
+name: Docs modified dates
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+
+jobs:
+  docs-modified:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Check Modified stamps
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 ruleset/scripts/check_modified.py --base "$BASE_SHA"

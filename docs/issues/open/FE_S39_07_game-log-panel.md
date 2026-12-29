@@ -1,8 +1,8 @@
 #### FE_S39_07_game-log-panel The game log panel, shared with the table (frontend)
 - Priority: high
 - Needs: BE_S30_01_game-log, FE_S38_10_room-log-client
+- Modified: 2026-12-28
 - Was: FE_S38_06_game-log-panel, FE_S30_02_game-log-panel
-- Modified: 2026-12-06
 - Delivery: Compare a displayed roll to the session log and replay, including the order of steps. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: A panel beside every play page lists the game log newest first, with each roll's dice, target, and outcome; a roll made on the sheet, a stat block, or the encounter tracker appears in it at once; in a room every player's and the GM's entries appear for all, and the GM may roll hidden.
 - Keys: `rw-game-log`

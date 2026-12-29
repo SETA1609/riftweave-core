@@ -1,8 +1,8 @@
 #### GD_S11_11_perk-skill-bonuses Perk skill bonuses: two skills or +10, an extra tag skill, and a skill-point ladder
 - Priority: medium
 - Needs: M5-67, DE_S11_09_base-perk-schema
+- Modified: 2026-12-28
 - Was: GD_S04_03_perk-skill-bonuses, M5-78
-- Modified: 2026-12-16
 - Delivery: Take a perk through progression and the level-up page. Check the new tag price and that earlier spending stays unchanged. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: skills grow mainly by the points spent at every level-up and by `fortify_skill` from potions, food, and enchanted equipment, so a perk's skill bonus must be worth a perk.
   - **The rule.** A perk may add to skills only if it adds to **two or more skills**, or adds **at least +10** to one. A +10 matters most to a low-INT character, whose level-up pool (`5 + INT × 2`, progression/core.json) is small. Written in docs/modules/progression.md (what a perk emits); `test_perks.py` fails on a perk that adds less than +10 to a single skill. A negative skill modifier that is a drawback (`berserker`, −10 Evasion) is not a bonus and stays allowed [A]. A perk that only unlocks something needs no modifier (M3-24).

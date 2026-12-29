@@ -2,7 +2,7 @@
 - Priority: low
 - Was: GD_S16_04_side-initiative-table-module, GD_S19_10_side-initiative-table-module
 - Needs: GD_S19_09_initiative-ties, GD_S32_12_optional-defence-roll
-- Modified: 2026-11-19
+- Modified: 2026-12-28
 - Delivery: Extend the core individual initiative in S32. Compare the same tied roll in encounter and on the tracker, then restore the core order. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-19 (borrowed from the Divinity: Original Sin board game, where fast enemies act, then the players in any order, then slow enemies).
   - **Why:** an individual initiative order is slow to run at a physical table; a side order is quick and keeps the players talking.

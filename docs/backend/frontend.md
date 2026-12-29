@@ -1,6 +1,6 @@
 # Frontend
 
-Modified: 2026-11-29
+Modified: 2026-12-28
 
 `frontend/` is an Angular app over the core (APP-07): through the HTTP API ([api.md](api.md)), or
 through the Go core compiled to WebAssembly in the page, so it can be served as a static site with

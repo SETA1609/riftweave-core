@@ -1,6 +1,7 @@
 # APP-08 Dev mode: inflict state on a session for testing
 
 Date: 2026-11-11
+Modified: 2026-11-12
 
 - **Decision:** dev mode is one command, `dev`, on a session: `operation`, `session`, and the operation's fields; the result is the session with the actor changed, the operation in the log as a `dev` step, and `dev: true`. Spec: `docs/backend/dev-mode.md`. **[V 2026-11-11, `go test ./core`]**
 - **Decision:** the gate is a flag on the opened core (`Core.EnableDev`, set by `--dev`), never input. Without it `dev`, a session step of `dev`, and a replay that holds one are refused with `{"error": "dev mode is off; run with --dev"}`. **[V 2026-11-11, `go test ./core ./cmd/riftweave`]**

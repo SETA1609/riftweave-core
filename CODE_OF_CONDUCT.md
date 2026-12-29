@@ -1,5 +1,7 @@
 # Code of Conduct
 
+Modified: 2026-06-07
+
 ## Purpose
 
 The maintainers and contributors of Riftweave have elected to govern their

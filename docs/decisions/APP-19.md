@@ -1,6 +1,7 @@
 # APP-19 The frontend follows its conventions
 
 Date: 2026-11-14
+Modified: 2026-11-14
 
 - **Decision:** the conventions are written once, in `docs/backend/frontend.md#conventions`, and `AGENTS.md` points to them, so every contributor and agent sees the same rules: Angular 22, signals first and RxJS only where signals do not fit, standalone components, three files per component, Bootstrap's look in our own CSS, small reusable components, Vitest for unit tests, Playwright for end-to-end tests. [V 2026-11-14]
 - **Decision:** six reusable components in `src/app/ui/`: `rw-number-field`, `rw-text-field`, and `rw-select-field` (a label and a `form-control`, the value a `model` signal, so a screen binds `[(value)]="signal"`), `rw-card` (a title and projected content), `rw-alert` (shown only with a message), and `rw-key-value-list` (a two-column table). The screens are compositions of them: the sheet has nine fields, the attack form eleven. [V 2026-11-14, `app.spec.ts`]

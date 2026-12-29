@@ -1,6 +1,7 @@
 # FE_S28_06_stances-overwatch-party-support Stances, overwatch, summon orders, sharing, and the phase cycle
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **One screen, five blocks** (`play/combat_support`, web only under GM tools), stateless.
 - **The phase block** is listed only with the `wuxing` module enabled, read from `AppContext.modules()`; FE_S22_03's `*rwIfModule` does not exist yet [V 2026-12-04].

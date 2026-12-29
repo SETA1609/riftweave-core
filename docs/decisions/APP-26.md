@@ -1,6 +1,7 @@
 # APP-26 The human CLI opens on a main menu, and Start opens the tools
 
 Date: 2026-11-18
+Modified: 2026-11-18
 
 - **Decision:** the menu tree is `backend/contract/menu.json`, one entry per row (`key`, `parent`, `label`, and `issue` while that issue is open), embedded by the CLI and for APP-27 to import. The app adds Back to every menu but the main one. Docs: docs/backend/app-layout.md. [V 2026-11-18, `play_test.go`]
 - **Pending entries** (Characters APP-33, Spell creation APP-22, Bestiary APP-29, Encounter tracker APP-34) are dimmed with the issue id and say which issue brings them, as the issue proposed [A].

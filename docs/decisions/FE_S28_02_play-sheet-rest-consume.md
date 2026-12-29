@@ -1,6 +1,7 @@
 # FE_S28_02_play-sheet-rest-consume Rest and use items on the character in play
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **The screen** is `play/character` (`rw-play-sheet`), a web-only entry under Start in `menu.json`; FE_S08_02 adds level up and perks to it [A].
 - **Maxima** come from a `derived` session step whose session is dropped, so the actor's perks count and the log holds only what the player did [V 2026-12-04, unit spec].

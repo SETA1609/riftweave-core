@@ -1,6 +1,7 @@
 # APP-05 Human CLI
 
 Date: 2026-11-11
+Modified: 2026-11-11
 
 - **Decision:** `riftweave play` is in `backend/cmd/riftweave/play` and calls `core.Run`, so it holds no rule. `backend/core` and `backend/internal/` stay free of Charm, and a test fails if they import it. Spec: `docs/backend/cli.md#human-mode`. **[V 2026-11-11, `go test ./cmd/riftweave`]**
 - **Decision:** Bubble Tea 1.3.10, Bubbles 0.21.0, and Lip Gloss 1.1.0, so the module now has a `go.sum`. Only the human CLI uses them.

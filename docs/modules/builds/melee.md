@@ -1,6 +1,6 @@
 # Melee builds
 
-Modified: 2026-11-19
+Modified: 2026-11-20
 
 Three suggested builds for fighting at arm's length. They are suggestions: nothing here is gated, and any of them can pick up a bow or learn a spell ([README](README.md)). The rows are in [`ruleset/data/builds/core.json`](../../../ruleset/data/builds/core.json); each is checked from creation to level 30 at the lowest luck roll.
 

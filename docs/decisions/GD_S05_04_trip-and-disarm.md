@@ -1,6 +1,7 @@
 # GD_S05_04_trip-and-disarm Trip and disarm: maneuvers a perk unlocks, and rider perks that put one on every attack
 
 Date: 2026-11-19
+Modified: 2026-11-20
 
 - **Decision:** four maneuver rows, a melee line and a ranged line: `trip` and `disarm` (melee), `tripping_shot` and `disarming_shot` (ranged). Each is unlocked by its own perk (Low Sweep, Bind and Wrench, Low Aim, Knuckle Shot), and each has one rider perk that needs the unlock perk (Hooking Blows, Wrenching Blows, Hamstring Shots, Stripping Shots). The maneuver schema gains `save_bonus` and `events` (`disarm`, the same event the arms called shot names). Trip's effect is `knockdown` (5 s, one turn), which gains the `maneuver` channel. [A]
 - **Numbers:** Trip and Tripping Shot are the attack's AP, -10, x0.5 damage; Disarm and Disarming Shot are the attack's AP, -15 (as the arms called shot), x0.5. All four have `save_bonus` 20. Melee unlock perks: AGI 5 or STR 5 and a melee skill (Blades, Blunt, Piercing, or Unarmed) 30. Ranged unlock perks: PER 5 and a ranged skill (Bows, Crossbows, Guns, or Throwing Weapons) 30. Rider perks: level 8, the unlock perk, and AGI 6, STR 6, or PER 6. [A]

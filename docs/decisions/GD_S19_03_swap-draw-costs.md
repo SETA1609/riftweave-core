@@ -1,6 +1,7 @@
 # GD_S19_03_swap-draw-costs Drawing, sheathing, and swapping a loadout cost AP
 
 Date: 2026-11-21
+Modified: 2026-11-21
 
 - **Decision:** `actions/core.json` gets `draw` 1, `sheathe` 1, `drop` 0, and `swap` 1, each with `changes_loadout`. A `stance` loadout event names the action that paid in `by`, and the step costs that action's AP after the held perks' modifiers; without `by` the change is free. The rule lives in [actions.md](../core/actions.md#changing-the-loadout). [V 2026-11-21, `actions` and `stance` vectors in Python and Go]
 - **Why:** the loadout decides what an attack costs and strikes (GD_S05_01), and a change ends a stance that no longer fits (GD_S05_02), but no action priced it.

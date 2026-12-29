@@ -1,5 +1,7 @@
 # S37 Redesign and front-end fixes
 
+Modified: 2026-12-28
+
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
 ## S37 Redesign and front-end fixes

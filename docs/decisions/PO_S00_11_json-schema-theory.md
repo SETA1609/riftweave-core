@@ -1,6 +1,7 @@
 # PO_S00_11_json-schema-theory A theory page on JSON Schema: how it works, why, and for what
 
 Date: 2026-11-27
+Modified: 2026-11-27
 
 - **Decision** (owner, 2026-11-27): a theory page, `docs/theory/json-schema.md`, on how JSON Schema works, why the ruleset uses it, and for what, with its sources.
 - **Sources:** fetched with `devops-tools fetch-docs github` into `cache/docs/` and read there [V 2026-11-27]:

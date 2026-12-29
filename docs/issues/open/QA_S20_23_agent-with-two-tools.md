@@ -1,8 +1,8 @@
 #### QA_S20_23_agent-with-two-tools An agent plays with only `search` and `execute`
 - Priority: medium
 - Needs: BE_S32_10_mcp-two-tools, QA_S12_08_arena-prose-playtests, QA_S20_21_level-one-agent-human-pass, FE_S01_24_register-page-tools
+- Modified: 2026-12-28
 - Was: QA_S32_11_agent-with-two-tools
-- Modified: 2026-12-16
 - Delivery: Run the same discovered command over HTTP and browser tools. Match the saved session and refusal with stdio MCP. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-14: the two tools are only good if an agent finds its way with nothing else.
   - **The run:** an agent given no list of functions makes a character, reads its sheet, fights one `core:monster/bandit` in the arena for three rounds, and saves the session, using `search` to find each function and `execute` to call them, with at least one plan that runs two calls at once. The run log (`docs/playtests/mcp/runs/<date>.md`) records each `search` pattern, each plan, what failed, and how many tokens the tool descriptions and results used.

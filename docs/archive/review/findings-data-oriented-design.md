@@ -1,5 +1,7 @@
 # Findings — Data-oriented design and consistency
 
+Modified: 2026-11-09
+
 *Review date: 2026-11-01, at commit `ac55162` (branch `RW-40-story-files-like-new-world`).*
 
 Scope: whether `ruleset/data/`, `ruleset/schemas/`, `ruleset/scripts/`, and `docs/core/`

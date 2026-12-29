@@ -1,6 +1,7 @@
 # DE_S06_07_summon-record-schema The summon record in the contract and the session
 
 Date: 2026-12-19
+Modified: 2026-12-23
 
 - **Decision:** `summon_instance` (and `summon_kind`) are in `backend/contract/common.json`; `session.summons` holds the records, oldest first; `arena_combatant` and the arena state's fighters gain optional `owner` and `kind`. The Go side is `internal/summon` (`Instance`, `Check`) and `core.checkSummons`, run on every `session` call that carries a session; the Python side is `validate.summon_record_errors`. Fixture: `ruleset/tests/fixtures/summon_session.json`, run by `test_summon_session.py` and `core/session_summons_test.go`. [V 2026-12-19, `go test ./...`, `run_tests.py` 65/65, `validate.py` 65/65]
 - **Refusal words** (pinned by the fixture): `summon "<id>": group "<g>" is not defined`; `summon "<id>": monster "<m>" is not a variant of "<g>"`; `summon "<id>": owner "<o>" is not a fighter of this session`; `summon "<id>": has no owner`. Python lists one per bad record, Go returns the first. [V]

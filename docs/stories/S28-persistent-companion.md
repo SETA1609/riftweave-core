@@ -1,5 +1,7 @@
 # S28 Bring a companion to a second fight
 
+Modified: 2026-12-28
+
 ## S28 Bring a companion to a second fight
 
 **Goal:** Recruit one follower, give an order, end combat and see the same follower in a second encounter.

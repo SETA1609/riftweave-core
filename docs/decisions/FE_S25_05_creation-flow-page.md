@@ -1,6 +1,7 @@
 # FE_S25_05_creation-flow-page Character creation as a step-by-step flow
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **The old one-page sheet moves to `play/quick_sheet`** ("Quick sheet", web only), so its derived stats, quick session, export, and print stay; the tests that used it moved with it [A].
 - **Next** goes to `check`'s `next` when it lies further on, else to the following step: an optional step left empty stays `next` and would otherwise hold the flow [V 2026-12-04, `creation.spec.ts`].

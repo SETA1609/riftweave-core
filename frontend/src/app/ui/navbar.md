@@ -1,6 +1,6 @@
 # navbar.ts
 
-Modified: 2026-12-27
+Modified: 2026-12-28
 
 `rw-navbar` (FE_S08_17, redrawn by FE_S08_23): the app's header, pinned to the top of the window, laid out after the navbar mockups (docs/design/README.md#the-navbar). The shell shows it above every screen.
 

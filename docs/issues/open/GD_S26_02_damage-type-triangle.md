@@ -2,7 +2,7 @@
 - Priority: low
 - Was: GD_S38_01_damage-type-triangle, GD_S15_09_damage-type-triangle
 - Needs: GD_S17_15_ammunition-holds-damage-type, QA_S12_08_arena-prose-playtests, PO_S21_13_licensing-audit-tag-v1
-- Modified: 2026-12-09
+- Modified: 2026-12-28
 - Delivery: Core rule. Name the core combat row that applies the multiplier, and check one type matchup through combat and the attack result. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner decision, 2026-12-09: the weapon triangle (Fire Emblem's sword, axe, lance) is built on **damage type**, not on the weapon family or the skill. [Fire Emblem Wiki: the weapon triangle](https://fireemblemwiki.org/wiki/Weapon_Triangle).
   - **A cycle table over the three physical damage types** (`category: physical` in `combat/damage_types.json`: slashing, piercing, bludgeoning), keyed `(attacker type, defender type)` with a multiplier, in the shape of the `wuxing.json` cycles. Elemental and energy types are outside it and neutral; the five phases already govern them.

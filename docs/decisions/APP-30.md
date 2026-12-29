@@ -1,6 +1,7 @@
 # APP-30 A file made in one app opens in the other
 
 Date: 2026-11-18
+Modified: 2026-11-19
 
 - **Decision:** one envelope, `{riftweave, rules_version, modules, data}` (`backend/contract/file.json`), for `character`, `session`, and `spell`; `data` is what the contract already returns. Spec: `docs/backend/files.md`.
 - **Split by area (CONTRIBUTING rule 2):** this is the backend half (`APP-30-backend-…`): the contract, `riftweave export` and `import`, the TUI's Import, the fixtures, and the docs. The frontend half (Export on each screen, Import on the home page, the Vitest and Playwright specs) follows on the same fixtures and adds its bullet to the fragment. The issue stays in `review` until both merge.

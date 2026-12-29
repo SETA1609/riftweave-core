@@ -1,6 +1,7 @@
 # BE_S07_03_character-list-cli A character list, and characters travel between players and the GM as files (backend)
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision:** the sync fields live in the file envelope, not in the stored actor: a character file gains `character` (`id`, `name`, `revision`, `changed_by`, `changed_at`, `common.json#/definitions/character`) beside `data`. The stored actor is the core's state and holds no name or bookkeeping, and `data` stays exactly what the contract returns (APP-30). `name` and `changed_at` are added to the issue's three keys because the list shows the name and the last change. [V 2026-11-20, `test_contract.py`, `go test ./cmd/riftweave`]
 - **A file without sync fields still imports,** as a new character at revision 1, so APP-30's character files and the frontend's current export keep working until `FE_S07_04_character-list-page` writes the fields. [A]

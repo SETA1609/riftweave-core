@@ -1,6 +1,6 @@
 # monster-page.ts
 
-Modified: 2026-12-11
+Modified: 2026-12-13
 
 `rw-monster-page` (FE_S08_21), the page for one monster at `/play/bestiary/:monster`: `core.skeleton` is `core:monster/skeleton` (`refOf`), and a full ref, URL-encoded, is itself. It adds no rule: the row is `catalog get`'s, the numbers are `monster_sheet`'s, and what is shown is the bestiary's `view` ([bestiary.md](../../../../docs/backend/bestiary.md)).
 

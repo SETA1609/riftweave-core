@@ -1,6 +1,7 @@
 # BE_S30_01_game-log The game log: a readable line for every roll and step (backend)
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** the log replays the session to read each step's result, since the session keeps only the inputs; it stores nothing. [V 2026-12-10, `TestReadingTheLogChangesNothing`]
 - **Decision:** an entry carries a locale key (`log.<kind>.<outcome>`) and its values, not a sentence: the Go core has no locale catalogs yet (BE_S11_05), so a client words it. [A]

@@ -1,5 +1,7 @@
 # Campaigns module
 
+Modified: 2026-12-23
+
 **Status:** Format (GD_S29_02). A campaign is a module: it loads, layers, validates, and travels as a file the way [factions](factions.md) does. The command that runs it is BE_S29_03 and the page FE_S29_04; this document is the format they read.
 
 A campaign is a module with a `campaigns` collection, validated by `ruleset/schemas/campaign.schema.json`. It is referenced as `module:<module id>/campaign/<key>`. Its own monsters, items, and NPCs are rows of the same module, namespaced by it, and load only while the module is enabled. A campaign holds no rule: it points at rules and rows that exist.

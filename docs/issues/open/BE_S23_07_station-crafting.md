@@ -1,6 +1,7 @@
 #### BE_S23_07_station-crafting Resolve station crafting through craft_preview and craft
 - Priority: medium
 - Needs: GD_S23_06_crafting-module
+- Modified: 2026-12-28
 - Was: BE_S34_02_station-crafting
 - Do: Read the station, time and quality formula from the enabled recipe policy. Reject an absent station before spending ingredients. Read the active policy from the module registry. Keep the core response unchanged when disabled.
 - Keys: craft_preview and craft

@@ -1,6 +1,6 @@
 # Character creation
 
-Modified: 2026-12-09
+Modified: 2026-12-28
 
 Character creation is one command, `creation`, so a form in either app holds no rule
 (BE_S07_08). Its contract is [`backend/contract/creation.json`](../../backend/contract/creation.json);

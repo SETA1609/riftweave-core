@@ -1,6 +1,7 @@
 # PO_S17_01_file-ranged-combat-issues File the ranged combat issues
 
 Date: 2026-11-18
+Modified: 2026-11-19
 
 - **Decision:** a new story, S17 Ranged combat, holds the ranged work: ammunition and the reload action (`GD_S17_02`), grenades (`03`), elemental bolts and bullets (`04`), the ranged full attack (`05`), ranged maneuvers (`06`), the bow, firearm, and crossbow-and-thrown ladders (`07` to `09`), ammunition scavenging perks (`10`), bound ranged weapons and Bound Ammunition (`11`), the rework of the ranged builds (`12`), and the ranger's switch and mixed-hand ladders (`13`). The extra-strike ladder of `GD_S05_01` now names any weapon, melee or ranged. (Owner request, 2026-11-18.)
 - **Ammunition and grenades come first:** no ammunition item, no `reload` action, and no grenade exist today (`fast_reload` changes a `reload_cost` that no action has) [V 2026-11-18, `actions/core.json`, `equipment/`]. Elemental rounds are defined against grenades, and the bound ammunition, the scavenging perks, and the maneuvers spend rounds, so `02` and `03` have no `Needs` and the rest follow them.

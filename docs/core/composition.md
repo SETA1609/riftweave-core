@@ -1,6 +1,6 @@
 # Composition
 
-Modified: 2026-12-12
+Modified: 2026-12-13
 
 Many rows are built from parts instead of written out: a monster from a creature type and
 templates, a weapon from a base and a material's overrides. There is one way to do it. Any new

@@ -1,8 +1,8 @@
 #### QA_S02_15_driver-plays-the-rules Make the level 1 driver play the rules, and rerun it
 - Priority: high
 - Needs: —
+- Modified: 2026-12-28
 - Was: QA_S01_07_driver-plays-the-rules
-- Modified: 2026-12-10
 - Do: Owner request, 2026-12-10, from the QA_S01_05 review ([docs/playtests/level-one-review.md](../../playtests/level-one-review.md)): `ruleset/scripts/level_one.py` skips rules, so its numbers point at the wrong fixes. Make it play them, then rerun the opening fight.
   - **AP and loadout:** a turn spends the actor's full AP through `encounter` and `attack_sequence` steps, by the loadout table (`attack_sequences/core.json`): a light weapon attacks for 2 AP, so AGI 10 gives two strikes. Today it makes one strike a round [V 2026-12-10].
   - **Casts go through the pipeline:** a cast's damage runs combat steps 2 to 8 (`docs/core/combat.md`, M3-18): evasion band, crit, fumble, resist. Today it is subtracted from the mob's HP directly [V].

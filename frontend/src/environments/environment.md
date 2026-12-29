@@ -1,6 +1,6 @@
 # environment.ts
 
-Modified: 2026-12-09
+Modified: 2026-12-13
 
 One typed `Environment` per build (FE_S18_02), swapped in by `fileReplacements` in `angular.json`: `environment.ts` is `local` (`ng serve`, WebAssembly), `environment.local-api.ts` (`app.sh`, with the server), `environment.container.ts` (`app-container.sh`, no dev console), `environment.pages.ts` (GitHub Pages). The app reads it through the `ENVIRONMENT` token ([../app/environment.ts](../app/environment.ts)), never a global. `rulesVersion` is `'dev'` in every file; the release tag still arrives as the `RIFTWEAVE_RULES_VERSION` define, the one define left, since a static file cannot know the tag [A]. The table of values is in [docs/backend/frontend.md](../../../docs/backend/frontend.md#environments). The Pages file carries no local value (a spec fails on one). Offline first: `rooms` and `telemetry` only add online features.
 

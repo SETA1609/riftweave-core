@@ -1,6 +1,7 @@
 # BE_S02_09_go-loader-reads-collection-files The Go loader reads every file of a collection
 
 Date: 2026-12-13
+Modified: 2026-12-16
 
 - **Decision:** `loadTable` merges every `*.json` file of the directory that holds the collection's array when the array is named like the directory; `MergeCollection` is the Go port of `collection.py` and passes its 15 shared cases. The whole ruleset loads unchanged from `core.json`. [V 2026-12-13: `go test ./...`, `go vet`, the literals check]
 - **Other readers:** only the keyed tables go through `loadTable`. Steps that read a file of their own (`effects` refs, `conditions`, `spells`, `hazards`, the monster and item loaders) still name one file, so splitting those collections needs them moved to the same reader first. [U]

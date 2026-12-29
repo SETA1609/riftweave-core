@@ -1,6 +1,7 @@
 # GD_S08_14 What a character can do on their turn, and what it costs: the action menu rules
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** a kernel function `action_menu` lists every action the actor holds, by kind (`action`, `attack`, `maneuver`, `stance`, `spell`, `order`), each with `ap`, `stamina`, `mana` for a spell, `attack` for a maneuver, `available`, and a `why` when it is not; and `end_turn` (`held`, `guard`) for passing. The rule is `docs/core/actions.md#the-action-menu`; the reference is `run_action_menu` in `kernel_reference.py`; 11 vectors in `action_menu.json` and 29 unit tests (`test_action_menu.py`) cover every kind and every `why`, Sidestep's dodge at 2, two light weapons, a full attack short of AP, a maneuver its perk unlocks, and Quick Caster. [V 2026-12-10, Python]
 - **Decision:** `why` is the first that applies of `loadout`, `condition`, `no_summon`, `ap`, `mana`, `stamina`; `mana` and `stamina` are checked only when the caller gives them. A block needs a shield or buckler in the off hand, a maneuver its `ranges` and `weapon_properties`, a stance what `stance_misfit` asks. [A]

@@ -1,5 +1,7 @@
 # Findings — Data & Schemas
 
+Modified: 2026-11-09
+
 Scope: `ruleset/schemas/*.schema.json`, `ruleset/data/**/*.json`, `ruleset/modules/`.
 All cross-references below were verified with scripts against the actual data, not
 assumed. Baseline: schema validation passes 23/23; the built-in referential check in

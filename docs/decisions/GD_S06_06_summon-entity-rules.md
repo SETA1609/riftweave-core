@@ -1,6 +1,7 @@
 # GD_S06_06_summon-entity-rules A summon is a record with an owner, and a minion is the same record (rules)
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** `docs/core/casting.md#the-summon-record` says a summon and a minion are one record (`id`, `owner`, `kind`, `group`, `monster`, `level`, `hp`, `conditions`, `modifiers`, `initiative`, `turns_left`), what a cast makes, and five end reasons (`dead`, `expired`, `limit`, `banished`, `owner_down`). `commanding.md` and `magic.md` point to it. The schema and code are `DE_S06_07` and `BE_S06_08`. [A]
 - **Choices that were open, each stated:**

@@ -1,6 +1,7 @@
 # GD_S20_02_custom-monster-rules A custom monster computes like a character, without a player's limits
 
 Date: 2026-11-21
+Modified: 2026-11-23
 
 - **Decision:** a custom monster is a monster row a GM writes, and it computes through `monster_sheet` exactly as a core row does; the rule is [actor-sheet.md#a-custom-monster](../core/actor-sheet.md#a-custom-monster).
 - **What was already true:** `monster_sheet` never applied point-buy, an attribute maximum, perk prerequisites, a rank limit, or `perks_per_level`; the new vectors pin that down. [V 2026-11-21, `monster_sheet` vectors in Python and Go]

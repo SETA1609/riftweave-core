@@ -1,6 +1,7 @@
 # FE_S32_02 Read the WebMCP spec and settle the shape of the adapter
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 Sources, fetched with `devops-tools fetch-docs url` into `cache/docs/` on 2026-12-10 and read as text, not run:
 

@@ -1,6 +1,7 @@
 # GD_S17_03_thrown-grenades Grenades: thrown flasks with a fixed area damage
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** a grenade is a consumable thrown as an area attack ([combat.md#grenades](../core/combat.md#grenades)).
   - **Rows:** type `grenade` (a new item type), delivery `throw` (already in the schema for bombs), in `equipment/consumables.json`, so a ref is `core:consumable/<key>`. A thrown consumable must name its `radius`, `range_normal` 6, and `range_long` 18, and may name `damage` (`dice`, `type`); no other delivery may. Prices and weights are [A].

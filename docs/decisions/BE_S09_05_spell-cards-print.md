@@ -1,6 +1,7 @@
 # BE_S09_05_spell-cards-print Spell cards, nine to a page
 
 Date: 2026-12-04
+Modified: 2026-12-13
 
 - **A card is 63 × 88 mm, nine to a page, five effect lines;** a longer spell continues on a numbered second card with the same header [A].
 - **`print` kind `spell` now gives a card**, not the one-page layout of APP-11; `spell` takes a key or a row, and the new kind `spells` takes a list of both.

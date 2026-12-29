@@ -1,5 +1,7 @@
 # Hazards
 
+Modified: 2026-11-14
+
 A trap or an environmental hazard, as data. The rows are in `ruleset/data/hazards/core.json` (`hazard.schema.json`), the vectors in `ruleset/tests/vectors/hazard.json`. A hazard is a trigger plus a damage packet and effects, with up to three checks. Every check is one call of the [resolution function](resolution.md) through a [check row](checks.md); a hazard adds only a difficulty, an `add` on the target. Nothing here needs another module. [V 2026-11-06]
 
 ## Row

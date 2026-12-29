@@ -1,6 +1,7 @@
 # OPS_S00_07_dispatch-and-string-constants Dispatch by switch or table, and named constants for meaningful strings
 
 Date: 2026-11-21
+Modified: 2026-11-21
 
 - **Decision:** AGENTS.md has a code section: a choice on one value is a `switch` in Go and TypeScript and a dict in Python, a state machine is a small integer state read from a table, and a string with meaning to the code is a named constant (Go typed constants, Python module constants, TypeScript `as const` objects with derived types). Why lives in [docs/theory/dispatch.md](../theory/dispatch.md). [V 2026-11-21, quoted from pinned copies of the Go compiler, the Go 1.19 notes, the Python reference and FAQ, the TypeScript handbook, and V8]
 - **Why:** the owner asked for it after the S19 and S07 pull requests chose branches with long `if` chains and repeated the same strings.

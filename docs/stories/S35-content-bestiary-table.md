@@ -1,5 +1,7 @@
 # S35 Content parity: bestiary, items, and the table
 
+Modified: 2026-12-28
+
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
 ## S35 Content parity: bestiary, items, and the table

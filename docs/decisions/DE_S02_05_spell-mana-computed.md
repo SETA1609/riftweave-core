@@ -1,6 +1,7 @@
 # DE_S02_05_spell-mana-computed Third normal form: a spell's mana is computed, and every reader shows the number
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** no spell row or override stores `cost.mana`; every reader computes it with the spellcraft cost formula ([magic.md#cost-formula](../modules/magic.md#cost-formula)), as DE_S02_03 did for monster HP. `cost.reagents` stays: reagents are primary facts.
   - **The gate:** the schema's `cost` holds only `reagents` and refuses other fields, so a row or an override that writes `mana` fails `validate.py`. The spell author refuses it too (a `cost` problem at `/cost/mana`, with the formula's number), right number or not. [V 2026-11-23, `test_spells.py`, the author test]

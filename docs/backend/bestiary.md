@@ -1,6 +1,6 @@
 # Bestiary
 
-Modified: 2026-12-04
+Modified: 2026-12-13
 
 The bestiary lists the monsters of core and the enabled modules, and the GM decides what the
 players know of each (BE_S08_05, owner request 2026-11-16). The `bestiary` command holds the

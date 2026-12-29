@@ -1,6 +1,7 @@
 # DE_S02_03_monster-hp-computed Third normal form: monster hit points are computed
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision:** no monster stores HP. The `monster_sheet` command computes it: the player formula (`derived/core.json`, the `hp` row) before perks, times the role's `monster_hp_multiplier` in `progression/core.json` (standard 0.4, boss 0.8, minion 0.2), rounded down and at least 1, then the perks' hp modifiers. `validate.py` (`check_monster_hit_points`) fails `hitPoints`, `hitPointsPerLevel` or `hit_points_multiplier` anywhere in a monster row or its overrides, a creature-type base, a template, or a module's monsters. [V 2026-11-20, `monster_sheet` vectors, `test_bestiary.py`, `go test ./...`]
 - **Why a role term:** the plain player formula gives a standard monster about 2.4 times its authored HP, a boss 1.2 times and a minion 4.4 times (medians; the bestiary was written against the hits-to-kill bands of `balance/core.json`, the wolf example rows were not), so keeping the fights the same size by attributes alone would have meant cutting END on nearly every row. The issue allows a creature-type term [A]; the role already chooses the balance band, so the multiplier hangs on the role instead of on the 8 creature types. [A] The three values are fitted to the bestiary: with them, 40 of the 59 rows land within 20% of their authored HP with no change. [V 2026-11-20]

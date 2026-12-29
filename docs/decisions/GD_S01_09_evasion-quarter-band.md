@@ -1,6 +1,7 @@
 # GD_S01_09_evasion-quarter-band The evasion band is a quarter of the Evasion skill
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision (owner, 2026-12-10):** `evasion_rate` divides the Evasion skill by 4, rounded down (`combat/pipeline.json`), instead of 2. The dodge stance (`dodge_evasion_rate`, × 2), Unarmored Grace, Crossed Guard, and the guard stances keep their values. [V 2026-12-10, `combat` and `casting` vectors in Python and Go]
 - **Endgame,** a maxed attacker (skill 100) against a defender with Evasion 100 in the dodge stance; a hit is a margin at or past the band:

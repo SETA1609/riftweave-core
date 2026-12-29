@@ -1,6 +1,6 @@
 # translate-pipe.ts
 
-Modified: 2026-11-22
+Modified: 2026-11-23
 
 The `t` pipe (FE_S11_01): `{{ 'menu.back' | t }}`, or `'app.rules' | t: { version: v }` for a key with values. Generated with `ng generate pipe translate`, hence the file name.
 

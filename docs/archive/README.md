@@ -1,5 +1,7 @@
 # Archive
 
+Modified: 2026-11-09
+
 History, kept for reference. Nothing here decides anything or is kept up to date, and links
 inside these files may point at paths that have since moved. For current scope see
 [ROADMAP.md](../../ROADMAP.md), for the work see [docs/stories/](../stories/README.md), and

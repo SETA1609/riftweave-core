@@ -1,6 +1,6 @@
 # bestiary.ts
 
-Modified: 2026-11-27
+Modified: 2026-12-13
 
 `rw-bestiary` (FE_S08_06), the bestiary at `/play/bestiary`: the browser half of BE_S08_05, over the `catalog`, `bestiary`, and `monster_sheet` commands ([bestiary.md](../../../../docs/backend/bestiary.md)). It adds no rule; what each viewer sees is the `bestiary` command's `view`.
 

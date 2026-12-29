@@ -1,6 +1,7 @@
 # QA_S28_16_fix-stale-e2e-specs Fix the e2e specs the stat tiles, the creation rail, and the pool bar left stale
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** fix the specs, not the pages. A page that works and a spec that looks for the old markup is a stale spec. One helper reads a record's entry whether it is a stat tile or a table row, so a later change between the two does not break ten specs again. [V 2026-12-09, `chromium` 65 passed, 1 skipped]
 - **Differences:** none from the issue.

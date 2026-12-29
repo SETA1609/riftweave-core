@@ -1,6 +1,7 @@
 # BE_S08_01_player-session-cli A player's own session, split by area
 
 Date: 2026-12-04
+Modified: 2026-12-13
 
 - **This issue's done line is the split**, so the pull request is documents only and has no red test.
 - **Three areas filed** as `BE_S08_24` to `BE_S08_26`: level-up options, held perks, and the spell list. **Crafting is not filed here:** its backend is `BE_S08_03`'s split, and its view is `FE_S08_04`'s [A].

@@ -1,8 +1,8 @@
 #### GD_S36_07_srd-entry-layouts What a stat block, a spell, a perk, and an item show, once for the book and for print
 - Priority: medium
 - Needs: —
+- Modified: 2026-12-28
 - Was: GD_S35_06_srd-entry-layouts, GD_S21_03_srd-entry-layouts
-- Modified: 2026-11-21
 - Do: Owner request, 2026-11-21: the generated sections of the SRD are built from entries. Each kind of entry is written once, as a list of fields in order, so the book, the app's print pages (S17), and the app itself show the same block.
   - **The layouts** (a spec, `docs/srd/layouts.md`): for a monster stat block, a spell, a perk, a maneuver, a condition, a weapon, an armor piece, and an item row, the fields in order, each with where its value comes from (a data key, or a command's output such as `monster_sheet` or the spellcraft cost), and how it is worded (a defense as M3-30 words it, a cost with its unit).
   - **Numbers come from the core:** a stat block's HP, defenses, and attacks are `monster_sheet`'s output; a spell's mana cost and threshold are the casting reference's. No number is computed a second time for the book [A].

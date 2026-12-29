@@ -1,6 +1,6 @@
 # Contributing to Riftweave
 
-Modified: 2026-11-29
+Modified: 2026-12-29
 
 Thanks for your interest in Riftweave! This repository is a **data-oriented,
 engine-agnostic cRPG ruleset**. The product *is* the data: a set of JSON files
@@ -194,6 +194,12 @@ lines to a story file, `docs/decisions.md`, `docs/core/vectors.md`, or `CHANGELO
 both, the branch's lines first. Pull requests do not touch the generated `docs/issues/order.md`;
 `close-merged-issue.yml` regenerates it after each merge. Any other
 conflict leaves the branch for a person. Because of it, an open branch can move under you: run `git pull --rebase` before committing on it.
+
+### Document dates
+
+Every doc shows when it last changed. Run `./scripts/stamp-modified.sh` before staging changed documents. It compares with `origin/main` by default; on an issue branch use `./scripts/stamp-modified.sh --base origin/<story-branch>`. Check with `python ruleset/scripts/check_modified.py --base origin/<story-branch>`, which CI runs on every pull request that touches Markdown. A changed document's date is no earlier than the merge base's commit date and no later than today. A rename without content changes keeps its date.
+
+Put `Modified: YYYY-MM-DD` in the paragraph after the title, or first in a document without a title. Decision records put it directly under `Date:`. Issues use a bullet after `Needs`. Changelog fragments, the generated issue order and the frozen decision log are exempt.
 
 ### Verification tags
 

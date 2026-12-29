@@ -1,5 +1,7 @@
 # Gems & Engraving
 
+Modified: 2026-11-20
+
 **Status:** Core (vocabulary + data) · engraving resolution lives in the crafting modules
 
 Gems are the inputs to **engraving** — a process distinct from enchanting. This

@@ -1,6 +1,7 @@
 # FE_S08_16_action-menu-page What a character can do on their turn, and what it costs: the action menu in the app (frontend)
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** a panel `rw-action-menu` ([action-menu.md](../../frontend/src/app/action-menu.md)) over the `action_menu` command, shown in the encounter tracker under the turn of a saved character. It computes nothing: costs, availability, and reasons are the command's. [V 2026-12-11, `ng test`: 464 passed; Playwright, all projects: 181 passed, with `e2e/action-menu.spec.ts` in the API and the WebAssembly app]
   - **No stamina.** The issue asks for stamina beside the AP; the web app has none (FE_S25_12), so the panel sends none and shows the AP bar and the mana. [V 2026-12-11, `action-menu.spec.ts` checks the request and the text]

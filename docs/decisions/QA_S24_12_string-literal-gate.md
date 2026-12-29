@@ -1,6 +1,7 @@
 # QA_S24_12_string-literal-gate A gate on string literals used as meanings in Go
 
 Date: 2026-11-30
+Modified: 2026-12-07
 
 - **Decision:** `backend/tools/literals` reads every non-test Go file with `go/ast`, the same way the complexity gate does (QA_S24_02). A non-empty string literal counts as a use when it is:
   - compared with `==` or `!=`,

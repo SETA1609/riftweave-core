@@ -1,6 +1,7 @@
 #### FE_S26_04_physical-matchups Show physical matchups on the attack form
 - Priority: medium
 - Needs: BE_S26_03_physical-matchups
+- Modified: 2026-12-28
 - Was: FE_S38_04_physical-matchups
 - Do: Explain the comparison and multiplier beside ordinary armor resistance. Preview a different round before firing.
 - Keys: combat and attack_sequence results

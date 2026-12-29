@@ -1,5 +1,7 @@
 # Stories and issues
 
+Modified: 2026-12-29
+
 The [roadmap](../../ROADMAP.md) broken into **stories** (a goal that delivers something
 you can check) and **issues** (one role and one pull request each). The repo is the source of truth for
 both. Track issue status only in the [issue directories](../issues/README.md) and each story’s **Closed issues** checklist.
@@ -503,6 +505,7 @@ An issue is its own file, `docs/issues/open/<issue-id>.md`:
 #### <ROLE>_<STORY>_<ISSUE>_<short-description> <Title, imperative>
 - Priority: medium        (high | medium-high | medium | low)
 - Needs: <issue ids that must be merged first, or —>
+- Modified: <YYYY-MM-DD>   (CONTRIBUTING.md#document-dates)
 - Was: <old id, only for renamed or split issues>
 - Delivery: <the scenario, this issue’s stage and the next issue or final evidence>
 - Do: <what changes and why>

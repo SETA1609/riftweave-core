@@ -1,6 +1,7 @@
 # APP-02 Go core: the kernel in Go, every vector in CI
 
 Date: 2026-11-06
+Modified: 2026-11-06
 
 - **Decision:** the Go core is `backend/`, one module with no dependencies. `backend/core` is
   the only door for adapters; each kernel area is a package under `backend/internal/` with a

@@ -1,5 +1,7 @@
 # Armor layering
 
+Modified: 2026-10-12
+
 Author: SETA1609
 
 Optional module. Core does not require a skin layer to wear chain.

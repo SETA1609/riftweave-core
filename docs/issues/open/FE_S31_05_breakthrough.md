@@ -1,6 +1,7 @@
 #### FE_S31_05_breakthrough Show breakthrough on the level-up page
 - Priority: medium
 - Needs: BE_S31_04_breakthrough
+- Modified: 2026-12-28
 - Was: FE_S15_11_breakthrough
 - Do: Offer a breakthrough only when eligible. Show the level, threshold and resulting modifier. Hide module choices when disabled.
 - Keys: progression results

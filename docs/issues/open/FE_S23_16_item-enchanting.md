@@ -1,6 +1,7 @@
 #### FE_S23_16_item-enchanting Show item enchanting on the item page
 - Priority: medium
 - Needs: BE_S23_15_item-enchanting
+- Modified: 2026-12-28
 - Was: FE_S34_11_item-enchanting
 - Do: Preview slot cost and remaining charges. Explain why a forbidden spell cannot be selected. Hide module choices when disabled.
 - Keys: craft and catalog results

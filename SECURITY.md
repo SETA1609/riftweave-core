@@ -1,5 +1,7 @@
 # Security Policy
 
+Modified: 2026-11-02
+
 ## Scope
 
 `riftweave-core` is a **data-first** project: JSON game data validated against JSON

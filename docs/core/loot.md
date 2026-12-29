@@ -1,5 +1,7 @@
 # Loot
 
+Modified: 2026-11-20
+
 What a defeated monster or a treasure cache leaves behind, as data. The rows are in `ruleset/data/loot/core.json`, the vectors in `ruleset/tests/vectors/loot.json`. Values use the price formula of [economy.md](economy.md), so treasure and prices are one scale. Nothing here needs another module: breakthrough cores (`core_drop` on monster rows) belong to the breakthrough module and are not loot here. [A]
 
 ## Tables

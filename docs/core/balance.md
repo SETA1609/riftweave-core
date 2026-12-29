@@ -1,5 +1,7 @@
 # Balance bands
 
+Modified: 2026-12-23
+
 The guideline bands of [`modules/combat.md` §10](../modules/combat.md#10-balance-guidelines) as data, and a report that lists monsters and gear outside them. The bands and the checks are in `ruleset/data/balance/core.json` (`balance.schema.json`); the report is `ruleset/scripts/balance_report.py`. [V 2026-11-06]
 
 ## Bands

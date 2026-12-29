@@ -1,6 +1,7 @@
 # FE_S27_06_record-names-the-save-it-writes A step is recorded into the save it came from, never into whichever save is current (frontend)
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** `record(id, session)`, refused when `id` is not the current save (and when there is no current save). Callers read the id before the first await. A caller with no current save skips the record, as before. A refusal surfaces through the page's existing error handling. Playthrough: a `running` signal, a disabled button, and a stop on destroy. [A]
 - **Answer to the review's open question** (may a step land in another save, for example the encounter tracker's `picked`?): not today; every caller records into the save it started in. [A]

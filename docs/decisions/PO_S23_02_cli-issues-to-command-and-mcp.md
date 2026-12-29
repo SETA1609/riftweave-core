@@ -1,6 +1,7 @@
 # PO_S23_02_cli-issues-to-command-and-mcp Rewrite the open terminal-screen issues as a command and an MCP tool
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** the terminal app is frozen. No open issue outside S23 builds a terminal screen: each keeps its core command and gains its MCP tool, and its web page (the `FE_` half) is how people use it. The issue ids and titles stay, so no `Needs` edge breaks; a title is a frozen name.
   - **Rewritten:** `BE_S07_05`, `BE_S08_01`, `BE_S08_03`, `BE_S08_07`, `BE_S08_15`, `BE_S09_05`, `BE_S09_07`, `BE_S10_01`, `BE_S10_03`, `BE_S10_05`, `BE_S20_03`, `BE_S20_08` (each screen step, each `play/` file, and each TUI test becomes the MCP tool and an MCP test); `FE_S07_06` and `FE_S08_08` compare with the commands, not the human CLI; `M5-77`'s role row.

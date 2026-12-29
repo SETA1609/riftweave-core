@@ -1,8 +1,8 @@
 #### OPS_S00_03_doc-last-changed-stamp Every doc shows when it last changed
 - Priority: medium
 - Needs:
+- Modified: 2026-12-23
 - Was: M5-53
-- Modified: 2026-11-15
 - Do: Owner rule, 2026-11-15: every doc carries the date of its last change. A Markdown file with a `# ` title gets `Modified: YYYY-MM-DD` as the paragraph after the title; a decision record puts it on the line under `Date:`; an issue file gets a `- Modified: YYYY-MM-DD` bullet after `Needs`. Skipped: `changes/*.md` (fragments, removed at release), the generated `docs/issues/order.md`, and the frozen `docs/decisions.md`. Backfill every other tracked `.md` (about 410) with the date of the last commit that changed it (`git log -1 --format=%cs -- <file>`); each file gains one or two lines, so none counts toward the 20-file limit [A]. Add `ruleset/scripts/check_modified.py` (stdlib): every doc has the line in its place; a doc whose content a PR changes (against the merge base, renames without content changes excepted, so `close-merged-issue.yml` moving an issue to done/ passes) has a date no earlier than the merge base's commit date and not after today. `scripts/stamp-modified.sh` sets today's date on every doc changed against `origin/main`. A workflow runs the check on PRs that touch `*.md`. Write the rule into `AGENTS.md`, `CONTRIBUTING.md`, `docs/stories/README.md` (the issue format), and `docs/decisions/README.md`.
 - Keys: `Modified:` line; `ruleset/scripts/check_modified.py`; `scripts/stamp-modified.sh`
 - Files: ~8 counted (ruleset/scripts/check_modified.py, ruleset/scripts/test_check_modified.py, scripts/stamp-modified.sh, .github/workflows/docs-modified.yml, AGENTS.md, CONTRIBUTING.md, docs/stories/README.md, docs/decisions/README.md), plus the backfilled docs at one or two lines each

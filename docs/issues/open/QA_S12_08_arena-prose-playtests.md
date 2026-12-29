@@ -1,8 +1,8 @@
 #### QA_S12_08_arena-prose-playtests Arena playtests written in prose, run by an agent that checks every round's AP
 - Priority: medium
 - Needs: BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S12_09_arena-party-fighters-from-actors, QA_S02_15_driver-plays-the-rules, FE_S12_07_arena-page, FE_S01_24_register-page-tools
+- Modified: 2026-12-28
 - Was: QA_S08_35_arena-prose-playtests
-- Modified: 2026-12-16
 - Delivery: Repeat the opening round on the arena page and through HTTP and MCP. Compare AP, order, damage and the replayed state. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-11: combat playtests read better as prose in Markdown than as vectors, and an agent can run them. A vector checks one rule; a playtest checks that a fight plays as the rules say.
   - **The script format** (`docs/playtests/arena/README.md`): one Markdown file per playtest, in prose: who fights (character, build, loadout, level), against what (monsters, counts, `control`), the seed, what the agent tries each turn, what must hold every round, and the expected result or band. No code and no JSON in a script.

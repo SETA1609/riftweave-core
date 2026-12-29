@@ -1,5 +1,7 @@
 # character-block.ts
 
+Modified: 2026-12-23
+
 The sync fields of a character file, checked before anything is stored (FE_S07_10). `checkCharacter` and `checkModules` return null or one sentence. They do not throw. `Characters.import` throws that sentence, before `checkActor` and before any write. A file with no `character` block is not passed to `checkCharacter`; it still imports as a new character. `checkModules` always runs on `modules`.
 
 The words are the Go CLI's (`backend/cmd/riftweave/files`, `CheckCharacter` and `checkPortrait`). A file one app refuses, the other refuses in the same words. A value whose JSON type Go would reject while unmarshalling is `<field> <value> is not a <type>`: a string is quoted, a number is bare, and a missing module `version` is the word `undefined`.

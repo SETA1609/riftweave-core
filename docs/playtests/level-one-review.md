@@ -1,6 +1,6 @@
 # Level 1 opening fight: review and decisions
 
-Modified: 2026-12-10
+Modified: 2026-12-28
 
 What the QA_S01_05 results mean, what was decided, and which issue takes each change. The results are in [README.md](README.md#level-1-opening-fight-qa_s01_05-2026-12-09); the balance research written for them was checked against its sources and against the rules here. Tags follow AGENTS.md: **[V]** checked on 2026-12-10, **[A]** assumption, **[U]** unverified.
 

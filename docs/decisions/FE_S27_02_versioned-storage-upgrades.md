@@ -1,6 +1,7 @@
 # FE_S27_02_versioned-storage-upgrades Versioned IndexedDB upgrades, tabs, failures, and persistent storage (frontend)
 
 Date: 2026-11-29
+Modified: 2026-12-07
 
 - **Decision (the spec step):** one `openDatabase` in `storage.ts` for both databases; each database's file names its version and its upgrade. The names, stores, and key paths are unchanged, so today's records open as they are [V 2026-11-29, `storage.spec.ts`: a version-1 database with a record opens with it].
 - **The upgrade is a loop with a `switch` per version**, not a fall-through `switch`: the issue asks for cases "falling through to the newest", but `noFallthroughCasesInSwitch` (`tsconfig.json`) refuses a fall-through with code in it, so each step ends in `break` and the loop runs the next. Same order, one case per step.

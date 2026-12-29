@@ -1,8 +1,8 @@
 #### DE_S36_08_srd-generator Generate the SRD's source from the outline and the data
 - Priority: medium
 - Needs: GD_S36_06_srd-book-outline, GD_S36_07_srd-entry-layouts
+- Modified: 2026-12-28
 - Was: DE_S35_07_srd-generator, DE_S21_04_srd-generator
-- Modified: 2026-11-21
 - Do: Owner request, 2026-11-21: the code half of the generated SRD, like the diagrams generated from the data.
   - **`ruleset/scripts/srd_build.py`:** reads `srd/outline.json`, and writes one typesetting source (Typst markup [A], see `OPS_S36_09_srd-typesetting`) into `build/srd/`, never into the repo.
     - **Prose:** the named Markdown sections, with `[V]/[A]/[U]` tags, issue ids, and links outside the book stripped, and links inside the book turned into cross-references.

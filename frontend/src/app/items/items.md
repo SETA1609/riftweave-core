@@ -1,6 +1,6 @@
 # items.ts
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 `/play/items` (FE_S08_04): look up every item in one table, over the `catalog` command ([app-layout.md](../../../../docs/backend/app-layout.md#compendium)).
 

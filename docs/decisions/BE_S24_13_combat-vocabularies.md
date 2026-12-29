@@ -1,6 +1,7 @@
 # BE_S24_13_combat-vocabularies Named types for the attack and combat vocabularies
 
 Date: 2026-12-13
+Modified: 2026-12-16
 
 - **Decision:** `internal/data/vocabulary.go` holds the types `Action`, `Hand`, `Delivery`, `Stance`, `Outcome`, `Range` with the JSON words as constants, plus untyped constants for the property, kind, operation, module, and hazard words that live in string lists. Fields that held these words take the type (JSON unchanged). The allow list has no line for `attack.go`, `combat.go`, `grenade.go`, or `data.go`. [V 2026-12-13: `go test ./...`, `go vet`, the literals check, `vocabulary_test.go`]
 - **Renames:** `data.Action` and `data.Stance` were row structs; they are now `ActionRow` and `StanceRow` so the names go to the vocabularies (touches `actionmenu` and `stance`). [V]

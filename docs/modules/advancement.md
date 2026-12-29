@@ -1,5 +1,7 @@
 # Character Advancement & Breakthroughs
 
+Modified: 2026-12-23
+
 **Status:** In design (core level-up formulas exist in `progression.md`; item-boosted cultivation-style breakthroughs are new).
 
 This document describes how characters grow in power over time, with a deliberate Wuxia-inspired twist: while base progression uses earned experience, a cultivator can **delay and empower** a level-up ("breakthrough") by offering high-quality monster cores or alchemically refined elixirs. The five-phase (Wuxing) system and `qualityGrade` ladder become central to long-term power.

@@ -1,8 +1,8 @@
 #### BE_S14_07_casting-makes-summon-records A cast makes summon records, and the limit counts them (backend)
 - Priority: high
 - Needs: GD_S06_06_summon-entity-rules, DE_S06_07_summon-record-schema
+- Modified: 2026-12-28
 - Was: BE_S06_08_casting-makes-summon-records
-- Modified: 2026-12-16
 - Delivery: Carry the summon record from casting to the S12 arena and compare owner, duration and dismissal. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-16 (PO_S06_05): a summon is its own entity, tied to its owner, and not only a ref in the caster's input. `casting` returns `summoned` (the records it made, each with its first hp and initiative from `monster_sheet`) and `dismissed` (records the limit or the cast ended, with why) instead of leaving the caller to add a ref; its input `caster.summons` and `caster.minions` become the live records (ids, not group refs), so the limit counts them and `banish_summoned` removes one. The caller still holds the list, as a session step or an arena keeps it. A minion cast makes `count` records. The Python reference (`ruleset/scripts/casting_reference.py`) and the Go `casting` change together; the vectors move to records. Breaking for a client that passed ref lists, so it lands with the vectors and the contract in one PR.
 - Keys: `casting.summoned`, `casting.dismissed`, `caster.summons` as records

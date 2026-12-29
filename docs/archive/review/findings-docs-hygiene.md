@@ -1,5 +1,7 @@
 # Findings — Documentation & Project Hygiene
 
+Modified: 2026-11-09
+
 Scope: README.md, AGENTS.md, CLAUDE.md, docs/ (modules + combat), CONTRIBUTING.md,
 LICENSING.md / LICENSE / LICENSE-CONTENT / NOTICE, SECURITY.md, plan.md, issues.md.
 

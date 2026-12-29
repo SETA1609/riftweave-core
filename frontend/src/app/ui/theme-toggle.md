@@ -1,6 +1,6 @@
 # theme-toggle.ts
 
-Modified: 2026-12-04
+Modified: 2026-12-07
 
 `rw-theme-toggle`: one button in the header that cycles light, dark, and the system's mode, through `AppContext` ([frontend.md#the-app-context](../../../../docs/backend/frontend.md#the-app-context)).
 

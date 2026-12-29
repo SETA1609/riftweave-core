@@ -1,5 +1,7 @@
 # Play pages
 
+Modified: 2026-12-28
+
 The play pages start from the player's current character, the profile ([sessions.md](../../../docs/backend/sessions.md#playing-as-the-profile)). `play.ts` is the shared service that decides which game a play page opens; the pages themselves hold no rule.
 
 ## Opening a game

@@ -1,8 +1,8 @@
 #### FE_S36_13_rules-reader-page Read the SRD in the app like a wiki
 - Priority: medium
 - Needs: DE_S36_12_srd-web-export, FE_S08_12_back-on-every-screen
+- Modified: 2026-12-28
 - Was: FE_S35_12_rules-reader-page, FE_S21_09_rules-reader-page
-- Modified: 2026-11-27
 - Do: Owner request, 2026-11-27: a player or a GM reads the rules in the app, offline, on a phone, a tablet, or a desktop, and jumps from a rule to the entry it names.
   - **The page** (`/rules`, and `/rules/<chapter>` with `#<anchor>` for a section, so a link to one rule can be shared): the chapter's HTML from `srd/` (DE_S21_08) in the guide's typography (docs/design/README.md), a table of contents from `toc.json`, and previous and next chapter. On a phone the contents fold into a button; from 1024px they stand beside the text, by flex, as the navbar does (FE_S08_17).
   - **Search:** a field over `search.json` in the page, no server: the matching sections, each a link to its anchor.

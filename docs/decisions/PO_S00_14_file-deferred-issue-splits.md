@@ -1,6 +1,7 @@
 # PO_S00_14_file-deferred-issue-splits File the splits of the three issues the 2026-12-16 run deferred
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Found:** a run of six issues finished three and deferred three, because each was larger or earlier than its file said. [V 2026-12-16]
 - **`BE_S08_36` (arena fighters from an actor and a monster):** a stored actor holds no equipment (`stored_actor`, `common.json#/definitions/actor`), so a fighter's attack skill, damage, dice, and defence come from weapon rows (a base, overrides, a material), skill values, and armor, in Python and Go, and the issue left the shape to "the spec step". Split: `GD_S08_41` (the rules, as vectors), `BE_S08_36` narrowed to the monster half (the summons chain needs only monsters), and `BE_S08_42` for the party half; `FE_S08_34` and `QA_S08_35` also need `BE_S08_42`.

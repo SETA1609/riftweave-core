@@ -1,5 +1,7 @@
 # S30 Eat and drink before resting
 
+Modified: 2026-12-28
+
 ## S30 Eat and drink before resting
 
 **Goal:** Track hunger and thirst through a meal and one rest without changing the core food rows.

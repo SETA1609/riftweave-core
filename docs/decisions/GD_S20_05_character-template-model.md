@@ -1,6 +1,7 @@
 # GD_S20_05_character-template-model Character templates: a reusable change that adds attributes, skills, pools, and perks
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision:** a new collection, `character_templates` ([templates.md](../core/templates.md)), with its own schema; not the monster template table with an `applies_to`.
   - **Row:** `slot` (`undeath`, `lycanthropy`), optional `prerequisite`, `attributes` and `skills` added, `modifiers` (pools, resistances, drawbacks; every one `core:origin/innate`, checked by `validate.py`), granted `perks` at a rank, optional `tags`, and a `creature_type`. [V 2026-11-24, `test_character_templates.py`]

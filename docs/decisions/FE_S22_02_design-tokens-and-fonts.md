@@ -1,6 +1,7 @@
 # FE_S22_02_design-tokens-and-fonts The design guide's tokens and fonts in styles.css
 
 Date: 2026-11-27
+Modified: 2026-12-07
 
 - **Decision:** `src/styles.css` carries the guide's tokens, light and dark, under the same `data-theme` rules as before; the names the components use (`--body`, `--body-bg`, `--border`, `--surface`, `--primary`, `--space-1` … `--space-4`, `--success`, `--info`) stay and point at the guide's values, so no screen's own CSS changed [V 2026-11-27, unit and e2e suites unchanged but for the colors they read].
 - **Contrast:** every text token on every surface, and every text on its own fill, reaches 4.5:1; the strong keyline reaches 3:1 [V 2026-11-27, `tokens.spec.ts` reads the values from the file]. Two light values did not and were darkened by the least that passes, in the guide too: primary `#0f766e` → `#0f746c` (4.44 → 4.56 on `--surface-container-high`), tertiary `#b45309` → `#a94e08` (4.07 → 4.51). The guide has no success, info, or tertiary fill; those alert fills are ours [A], checked the same way.

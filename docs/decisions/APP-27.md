@@ -1,6 +1,7 @@
 # APP-27 The Angular app opens on a home page, and Start opens the tools
 
 Date: 2026-11-18
+Modified: 2026-11-18
 
 - **Decision:** the app uses the Angular router (`@angular/router` 22.2.4, added) with hash URLs (`#/play/attack`), so the static Pages build reloads any route and works offline with no server fallback [A]. The routes are in `app.routes.ts`; a route's data sets the component's inputs (`withComponentInputBinding`).
 - **One menu component:** `rw-menu-grid` reads `backend/contract/menu.json` (imported as JSON) and shows the menu a route names; the home page, the tools page, and GM tools are the same component. [V 2026-11-18, `app.spec.ts`, `e2e/menus.spec.ts`]

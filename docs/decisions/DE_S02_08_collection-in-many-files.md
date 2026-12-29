@@ -1,6 +1,7 @@
 # DE_S02_08_collection-in-many-files A collection can live in many files
 
 Date: 2026-12-13
+Modified: 2026-12-16
 
 - **Decision:** a collection is the array named like its directory, and its rows are those of every `*.json` file in the directory, in file-name order. No data moved. [V 2026-12-13: `test_collection.py`, 19 tests, and `validate.py` run on copies with `maneuvers`, `builds`, `weapon_families`, `attack_sequences` split in two]
 - **The array is named like the directory, not "any list".** The first version took every list of a file as a collection; splitting `attack_sequences/core.json` (which also holds `ranged_hands`, a list that is not rows) failed. Caught by a hidden test.

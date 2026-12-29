@@ -1,6 +1,7 @@
 # BE_S07_08_character-creation-command Character creation as one command that checks a draft step by step (backend)
 
 Date: 2026-11-21
+Modified: 2026-11-21
 
 - **Decision:** the `creation` command has three operations: `rules` (the numbers and the choices a form is drawn from), `check` (each step's problems in order, the points left, and the sheet), and `finish` (a complete draft becomes a stored actor, or a rule error with the check's messages). Python (`creation_reference.py`) and Go (`backend/internal/creation`) run the same vectors; the human CLI's creation screen runs `check` after every change. The command page is [creation.md](../backend/creation.md). [V 2026-11-21, `creation` vectors and `play_test.go`]
 - **Points:** the draft holds points spent per attribute. The issue said 0 to 6 each; since GD_S07_07 an attribute may be lowered to `attribute_min` (1), so a point entry runs from −3 to +6 and a negative one frees points.

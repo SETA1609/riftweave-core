@@ -1,8 +1,8 @@
 #### FE_S02_16_perk-review-in-the-compendium The compendium shows and tries a perk, so the veto can be judged in the app (frontend)
 - Priority: medium
 - Needs: BE_S01_21_perk-columns-in-the-catalog
+- Modified: 2026-12-28
 - Was: FE_S01_22_perk-review-in-the-compendium
-- Modified: 2026-12-16
 - Do: Owner request, 2026-12-16: the perk veto (`GD_S20_18_perk-throughput-veto`) depends on the web app being able to present and test the perks, and it cannot yet. The owner's check is by hand, in the compendium: a list of every perk is the debugging tool for the veto.
   - **What it does today** [V 2026-12-16, `compendium.md`, `catalog.go`]: the perks are one tab of `/play/compendium`, a `rw-data-table` of label, type, category, prerequisites, and ranks, with a row's entry in words and a prerequisite that links to its perk. It shows no level, no effect on the numbers, and no count of who took it, and it cannot try a perk.
   - **Present:** the perk tab shows the level and the `changes` column (BE_S01_21), and filters by type, category, level range, and one changed target (hp, ap, damage, a maneuver), so "every perk that touches AP" is one filter. A row that shares a target with another perk at the same level band is not marked: judging overlap is the owner's, the page only lists.

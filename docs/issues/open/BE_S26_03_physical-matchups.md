@@ -1,6 +1,7 @@
 #### BE_S26_03_physical-matchups Resolve physical matchups through combat and attack_sequence
 - Priority: medium
 - Needs: GD_S26_02_damage-type-triangle
+- Modified: 2026-12-28
 - Was: BE_S38_03_physical-matchups
 - Do: Read the selected cycle once per hit. For ranged attacks use the round. Exclude elemental damage.
 - Keys: combat and attack_sequence

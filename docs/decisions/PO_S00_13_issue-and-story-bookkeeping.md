@@ -1,6 +1,7 @@
 # PO_S00_13_issue-and-story-bookkeeping Close the issues the closer missed, and bring the story tables in line
 
 Date: 2026-12-16
+Modified: 2026-12-16
 
 - **Found:** `close-merged-issue.yml` finds an issue from the branch name. #628 (`PO_S20_15`) also carried `GD_S20_13`, `BE_S20_14`, and `BE_S20_12`, and #618 (`BE_S08_15`) carried `GD_S08_14`, so those four stayed in `open/` at `Status: review` though their decisions and fragments merged. [V 2026-12-16, `git log` of their decision files]
 - **Decision:** move the four to `done/` with `Merged: #628, 2026-12-12` and `Merged: #618, 2026-12-11`. A PR that finishes several issues should say so in its title or body; the closer still reads only the branch. [A]
