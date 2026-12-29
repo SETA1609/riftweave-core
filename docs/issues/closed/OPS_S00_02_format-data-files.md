@@ -1,4 +1,5 @@
 #### OPS_S00_02_format-data-files Format the data files
+- Merged: #732, 2026-12-29
 - Priority: medium
 - Needs: M5-51
 - Was: M5-52
