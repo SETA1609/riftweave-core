@@ -1,6 +1,6 @@
 # Level 1 opening fight: review and decisions
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 What the QA_S01_05 results mean, what was decided, and which issue takes each change. The results are in [README.md](README.md#level-1-opening-fight-qa_s01_05-2026-12-09); the balance research written for them was checked against its sources and against the rules here. Tags follow AGENTS.md: **[V]** checked on 2026-12-10, **[A]** assumption, **[U]** unverified.
 
@@ -18,7 +18,7 @@ In 1,600 fights no level 1 character lost; weapon builds hit 17 to 35 percent, m
 - **The evasion band is a quarter of Evasion** ([GD_S01_09](../issues/open/GD_S01_09_evasion-quarter-band.md)). The half band fails at both ends (see [the endgame](#evasion-at-the-endgame)).
 - **Level 1 readiness comes from the background** (replaced 2026-12-11 by flat bonuses on at least three skills, with no trained-skill choice: [GD_S01_15](../issues/open/GD_S01_15_flat-background-bonuses.md)) ([GD_S01_10](../issues/open/GD_S01_10_background-trained-skill.md)): each background trains one fighting skill at +20, and a monster's main attack skill gets the same. This replaces a flat raise of every combat skill.
 - **Fights are level-matched; role and count set the threat.** The pass test is one level 1 character against one boss-role mob, and against two standard mobs. The pass band: 65 to 85 percent won, 5 to 20 percent lost, 8 rounds or fewer, a round being the full AP spent ([QA_S01_07](../issues/open/QA_S02_15_driver-plays-the-rules.md)). Fighting higher-level monsters is not the baseline (see [why](#why-not-fight-up)).
-- **The fight is checked by the driver, by an agent through MCP, and by a person in the app**, once MCP, the tooling, and the web app cover it ([QA_S01_14](../issues/open/QA_S20_21_level-one-agent-human-pass.md)).
+- **The fight is checked by the driver, by an agent through MCP, and by a person in the app**, once MCP, the tooling, and the web app cover it ([QA_S01_14](../issues/open/QA_S27_14_level-one-agent-human-pass.md)).
 - **Open, the owner's call in GD_S01_13:** lower player HP per END, or raise monster damage.
 
 ## The issues
@@ -31,10 +31,10 @@ In 1,600 fights no level 1 character lost; weapon builds hit 17 to 35 percent, m
 | [GD_S01_10](../issues/open/GD_S01_10_background-trained-skill.md) | Backgrounds train one fighting skill (+20); monsters too | GD_S01_08 |
 | [BE_S01_11](../issues/open/BE_S01_11_trained-skill-creation-command.md) | The creation command takes the trained skill | GD_S01_10 |
 | [FE_S01_12](../issues/open/FE_S01_12_trained-skill-creation-step.md) | The creation flow picks it | BE_S01_11 |
-| [GD_S01_13](../issues/open/GD_S20_20_level-one-damage-and-cost.md) | Damage against HP, and the price of level 1 spells | QA_S01_07, GD_S01_08 to 10 |
-| [QA_S01_14](../issues/open/QA_S20_21_level-one-agent-human-pass.md) | Agent pass through MCP, human pass in the app | GD_S01_13, FE_S01_12, FE_S08_16, FE_S29_06 |
+| [GD_S01_13](../issues/open/GD_S27_13_level-one-damage-and-cost.md) | Damage against HP, and the price of level 1 spells | QA_S01_07, GD_S01_08 to 10 |
+| [QA_S01_14](../issues/open/QA_S27_14_level-one-agent-human-pass.md) | Agent pass through MCP, human pass in the app | GD_S01_13, FE_S01_12, FE_S08_16, FE_S29_06 |
 
-All of it bears on [GD_S01_04](../issues/open/GD_S20_19_skill-damage-pacing.md) (M5-50): main skills reach 100 by level 5 to 8, and a higher start brings that earlier unless growth slows.
+All of it bears on [GD_S01_04](../issues/open/GD_S27_12_skill-damage-pacing.md) (M5-50): main skills reach 100 by level 5 to 8, and a higher start brings that earlier unless growth slows.
 
 ## Evidence
 
