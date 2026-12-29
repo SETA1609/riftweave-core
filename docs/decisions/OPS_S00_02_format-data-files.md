@@ -1,6 +1,7 @@
 # OPS_S00_02_format-data-files Format the data files
 
 Date: 2026-12-29
+Modified: 2026-12-29
 
 - **Decision:** Format all of `ruleset/` in one pull request, over the 20-file limit, instead of one batch per collection (owner, 2026-12-29).
 - **Why:** the change is mechanical; batches would have meant about 13 pull requests that have to merge in order.
