@@ -1,3 +1,4 @@
+// See context.md.
 // The viewer's settings in one place (docs/backend/frontend.md#the-app-context): the mode and the
 // interface language (FE_S11_01). A screen reads them from this service; no component reads localStorage or
 // matchMedia itself. Each choice is saved in localStorage, a per-viewer convenience, and every read
@@ -43,7 +44,6 @@ function save(key: string, value: string): void {
   try {
     globalThis.localStorage?.setItem(key, value);
   } catch {
-    // Storage is blocked (a private window, a sandbox): the choice lasts until the page closes.
   }
 }
 
@@ -87,8 +87,6 @@ export class AppContext {
 
   constructor() {
     this.query?.addEventListener?.('change', (change) => this.systemDark.set(change.matches));
-    // `data-theme` on <html> picks the tokens in styles.css; `system` leaves it off, so the
-    // prefers-color-scheme block decides.
     effect(() => {
       const theme = this.theme();
       const root = this.document.documentElement;

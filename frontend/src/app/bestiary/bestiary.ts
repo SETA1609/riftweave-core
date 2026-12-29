@@ -105,7 +105,6 @@ export class Bestiary {
     const i18n = inject(I18n);
     i18n.register('bestiary', { en, de, es });
     i18n.register('entity', { en: entityEn, de: entityDe, es: entityEs });
-    // The phase filter and column are wuxing words: fetched only once the module is on.
     effect(() => {
       if (this.context.modules().includes(WUXING_MODULE)) void loadWuxingWords(i18n);
     });

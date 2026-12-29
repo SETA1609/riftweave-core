@@ -1,6 +1,6 @@
 # characters.ts
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 The character list in the browser (FE_S07_04, [files.md](../../../docs/backend/files.md#the-character-list)):
 every saved character with its sync fields, in IndexedDB. Importing follows the sync rule, and its
@@ -71,3 +71,25 @@ range. A full actor is read only by `get(id)`, when one is opened.
 **Race, background, and sex** are read from the stored actor when it has them, and left out of the
 summary when it does not, which leaves the record out of that index. The stored actor holds `sex`
 from BE_S25_03 on, but no race or background yet [A].
+
+## Notes moved from the code
+
+### `upgradeCharacters.cursor`
+
+Every saved character gets its summary in the upgrade's own transaction.
+
+### `CHARACTER_STORE.factory.summaries`
+
+A list the database cannot answer is answered from what memory holds.
+
+### `Characters.import`
+
+At `switch (options.keep) {`:
+
+A divergence: the person keeps one side, or is asked. Never merged.
+
+### `Characters.put`
+
+At `void this.storage.persist();`:
+
+once, from the first character saved ([docs/theory/indexeddb.md](../../../docs/theory/indexeddb.md), rule 10)
