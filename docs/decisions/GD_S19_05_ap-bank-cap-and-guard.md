@@ -1,6 +1,7 @@
 # GD_S19_05_ap-bank-cap-and-guard Carry a little AP, and turn the rest into guard
 
 Date: 2026-11-21
+Modified: 2026-11-21
 
 - **Decision:** AP left at the end of a turn is held: +5 `evasion` per AP (`pool.guard_per_ap`), spendable on an opportunity or readied attack, and at most 2 of it (`pool.carry`) join the next pool. `pool.cap` 10 still bounds a turn's AP. The rule lives in [actions.md](../core/actions.md#held-ap). [V 2026-11-21, `actions` vectors in Python and Go]
 - **Why:** carry up to the cap of 10 against a pool of 3 to 5 let two quiet turns bank two casts, a burst a real-time client does not have.

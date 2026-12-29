@@ -1,6 +1,7 @@
 # GD_S20_13_template-slot-naming One name for templates (ruleset)
 
 Date: 2026-12-12
+Modified: 2026-12-13
 
 - **Decision:** a template is named by its slot (`element`, `power`, `nature`, `minion`), a base is never a template, and an override is the row's own `overrides`. A monster's template and a character's are one category, `core:template/<key>`. [V 2026-12-12, `run_tests.py`: 50 of 50 test files; `validate.py`: 58 of 58]
   - **The slot is a field, not part of the ref.** `core:template/<slot>/<key>` was the first plan, and `core:template/<key>` replaced it: refs everywhere are `core:<category>/<key>`, and a third segment would need its own resolver. A key is unique across both tables, which `validate.py` now fails. [A]

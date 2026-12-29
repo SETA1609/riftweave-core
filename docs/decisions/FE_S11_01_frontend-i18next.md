@@ -1,6 +1,7 @@
 # FE_S11_01_frontend-i18next Localize the frontend with i18next
 
 Date: 2026-11-21
+Modified: 2026-11-23
 
 - **Decision:** the app's own text is localized with i18next, one instance in `I18n` (`frontend/src/app/i18n.ts`) that follows `AppContext.locale`; the rules live in [frontend.md](../backend/frontend.md#languages).
 - **Version:** i18next 26.7.2 (published 2026-11-05), the newest release at least two weeks old on 2026-11-21; the issue named 26.6.0 as the newest when it was filed. It has no dependencies. [V 2026-11-21, `npm view i18next time`]

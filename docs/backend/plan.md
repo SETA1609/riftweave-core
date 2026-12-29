@@ -1,6 +1,6 @@
 # The plan: what `execute` takes
 
-Modified: 2026-12-15
+Modified: 2026-12-23
 
 `execute` runs a **plan**: calls to functions that `search` found, some of them at once, in the order their data needs. This page is the format and its checks. The executor that runs a plan is `BE_S32_09`; the `execute` tool and the two-tool `tools/list` are `BE_S32_10`. The design is in [the MCP page](mcp.md), the decision in `docs/decisions/BE_S32_08_execute-plan-spec.md`. The validator is `backend/internal/plan`; the schema is `backend/contract/plan.schema.json`. [V 2026-12-15, `go test ./internal/plan`, `test_plans.py`]
 

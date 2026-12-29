@@ -1,6 +1,7 @@
 # GD_S17_06_ranged-maneuvers Ranged maneuvers: the split nock, the held breath, pinning fire, and the trigger watch
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision:** five ranged maneuvers and four unlock perks ([actions.md#ranged-maneuvers](../core/actions.md#ranged-maneuvers)), and the unlock rule enforced for the first time.
   - **The unlock check:** `combat`, `attack_sequence`, and the new `overwatch` refuse a maneuver no given perk unlocks (`<key> needs a perk that unlocks it`). The check runs only when the input names the attacker's `perks` or a monster's `maneuvers`; an input that names neither is not checked, so callers that do not send perks keep working. [A] One combat vector that held a rider perk and made Heavy Swing now also holds Wind-Up. [V 2026-11-24]

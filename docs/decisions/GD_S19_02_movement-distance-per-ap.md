@@ -1,6 +1,7 @@
 # GD_S19_02_movement-distance-per-ap How far one move goes: squares per AP from the race's speed
 
 Date: 2026-11-21
+Modified: 2026-12-28
 
 - **Decision:** one `move` covers `floor(speed / speed_divisor)` squares, with `speed_divisor` 2 on the `move` row of `ruleset/data/actions/core.json`. A race's `speed` stops being a distance per round. The `actions` command takes `speed` and returns `squares`; modifiers on `move` (encumbrance, armor, terrain) change its AP, not its squares. The rule lives in [actions.md](../core/actions.md#how-far-a-move-goes). [V 2026-11-21, `actions` vectors in Python and Go]
 - **Why:** `move` cost 1 AP and covered no set distance, while `speed` was per round, so the battle grid (`BE_S37_09_battle-grid-steps`) had no unit to draw. Divinity: Original Sin 1 and 2 buy a distance per AP that grows with speed.

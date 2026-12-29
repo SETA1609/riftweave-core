@@ -2,7 +2,7 @@
 - Priority: medium
 - Was: BE_S40_01_homebrew-author-and-module-files, BE_S29_07_homebrew-author-and-module-files
 - Needs: —
-- Modified: 2026-12-10
+- Modified: 2026-12-28
 - Delivery: Give FE_S40_02 the author command fixture and exported module for the round trip. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond lets a player create homebrew of every kind, keep a collection, and share it with a campaign. Here `author` checks spells only, and custom monsters are S16's.
   - **`author` kinds:** `item`, `perk`, `race`, and `background`, beside `spell`, each checked as validate.py checks a core row (schema, refs, the 2NF gate, a perk's prerequisites), with the message naming the field.

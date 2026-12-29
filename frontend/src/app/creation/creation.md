@@ -1,6 +1,6 @@
 # creation
 
-Modified: 2026-12-27
+Modified: 2026-12-28
 
 `rw-creation` (FE_S25_05), the route `play/character_creation`: a character made step by step over the `creation` command ([creation.md](../../../../docs/backend/creation.md)). The page holds no rule: the flow, each step's status and problems, the points left, and the sheet are the core's.
 

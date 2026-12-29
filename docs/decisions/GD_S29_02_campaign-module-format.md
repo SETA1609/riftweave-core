@@ -1,6 +1,7 @@
 # GD_S29_02_campaign-module-format A campaign as a module: chapters, cues, and exits
 
 Date: 2026-12-19
+Modified: 2026-12-23
 
 - **Decision:** a campaign is a module with a `campaigns` collection (`ruleset/schemas/campaign.schema.json`, spec `docs/modules/campaigns.md`), referenced as `module:<id>/campaign/<key>`. `validate.campaign_problems` and `check_campaigns` (run from `main`) check duplicate chapter keys, exits, reachability from the first chapter of the first act, and loot tables; the reference walk of `docs/core/integrity.md` checks every `core:` ref, including a module's. The example is `ruleset/modules/example-campaign/` (campaign `drowned_lamps`: five chapters, two acts, one branch on the flag `lamp_lit`). [V 2026-12-19, `run_tests.py` 65/65, `validate.py` 66/66, `go test ./...`]
 - **Shapes chosen** [A]: a cue is `hook`, `secret`, `clue`, or `knowledge`, with an optional `{skill, modifier}` check rolled d100 roll-under; an encounter is `{key, label, foes: [{monster, count}]}`; `loot` is the key of a table in `loot/core.json` (those tables have no `core:` category, so they are not a ref); an exit `if` names a flag and an optional `equals`, and without one the flag must be true; a milestone is a `level` or `xp`; handouts and maps are paths under `assets/`.

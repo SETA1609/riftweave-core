@@ -1,5 +1,7 @@
 # Backgrounds
 
+Modified: 2026-12-28
+
 **Status:** Core (new collection — design + initial data implemented)
 
 Backgrounds represent a character's life *before* the story begins. In a classless point-buy system they provide an elegant way to give new characters immediate, flavorful competence, concrete starting gear, and a handful of signature spells without forcing them to spend their precious level-1 skill points or tag choices on "basics."

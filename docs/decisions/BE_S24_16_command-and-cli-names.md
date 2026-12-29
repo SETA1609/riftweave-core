@@ -1,6 +1,7 @@
 # BE_S24_16_command-and-cli-names Named constants for command names, operations, MCP methods, and CLI words
 
 Date: 2026-12-02
+Modified: 2026-12-07
 
 - **Decision (the spec step):** every string the code in `core`, `mcp`, `cmd/riftweave` (with `characters` and `files`), and `cmd/riftweave-server` compares, switches on, or looks up is a named constant (AGENTS.md#code-dispatch-and-string-literals), so `backend/tools/literals/allow.txt` loses every line of those packages. 111 uses on 2026-12-02 [V, `go run ./tools/literals -allow /dev/null`], three more than the issue counted: BE_S25_04's `profile select`, `current`, and `unselect`, merged after the gate, which is why `development` failed it.
 - **Where each vocabulary lives:**

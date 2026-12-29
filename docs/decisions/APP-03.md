@@ -1,6 +1,7 @@
 # APP-03 Agent CLI
 
 Date: 2026-11-08
+Modified: 2026-11-09
 
 - **Decision:** `riftweave`, built from `backend/cmd/riftweave`, is the agent CLI: `list`,
   `describe <command>`, and `<command> [file]` with JSON from the file or stdin, the result

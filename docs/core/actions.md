@@ -1,8 +1,8 @@
 # Actions
 
-Author: SETA1609
+Modified: 2026-12-23
 
-Modified: 2026-12-10
+Author: SETA1609
 
 One budget. Costs live in `ruleset/data/actions/core.json`. A turn spends AP. A real-time client spends stamina for the same actions, at a fixed rate. There is no bonus action and no reaction slot.
 

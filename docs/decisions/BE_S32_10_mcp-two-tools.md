@@ -1,6 +1,7 @@
 # BE_S32_10_mcp-two-tools `tools/list` shows `search` and `execute`, and nothing else (backend)
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** `tools/list` answers `search` and `execute`, with or without `--dev`, a profile store, or a monster list. Every other tool stays in the server's table as a function: `search` finds it, `execute` calls it as a plan step through the same `call` method the tools used. `execute` over MCP runs `plan.Run` on the server's table and a Caller to `call`, so the held session, arena, profile, and monster functions work in a plan; a plan cannot call `execute`. `tools/call` by any other name is JSON-RPC `-32602`, `unknown tool "x": use `search` to find it, then `execute``. [A]
 - **Breaking change:** a client that calls a tool by name stops working. The `mcp` docs say so. [A]

@@ -1,8 +1,8 @@
 #### FE_S16_11_bestiary-design The bestiary and its stat block in the design guide's layout
 - Priority: low
 - Needs: FE_S08_06_bestiary-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters, FE_S16_09_custom-monster-editor-page
+- Modified: 2026-12-28
 - Was: FE_S22_08_bestiary-design
-- Modified: 2026-12-16
 - Do: Restyle the bestiary of FE_S08_06 as in the bestiary mockups of 2026-12-10, with no change to what the GM reveals to players. The older side-by-side mockup is gone (PO_S22_14):
   - **The roster, a table** (`bestiary-directory-desktop.html` and `-mobile.html`): name, level, creature type, HP, the monster's role, and an action; a search, role and phase filters, and a **Create monster** button to the monster creator (FE_S20_04). At 375px the table becomes one row per monster, as the mobile mockup lays it out.
   - **A row opens the stat block in a modal** at every width (`monster-overview-desktop.html` and `-mobile.html`; owner, 2026-12-11): a native `<dialog>` opened with `showModal()`, so focus stays inside, Escape closes it, and focus returns to the row. It shows the name and tags, HP as `rw-resource-meter`, AP, the attributes with their d100 targets, the phase affinities as `rw-phase-badge`, then the attacks (each with its AP cost, damage, and target, and a roll through `rw-roll-target`), reactions, and traits; and the buttons **Export JSON**, **Add to encounter** (the encounter tracker), and **Open the monster page** (FE_S08_21; hidden until that page exists). The body can reuse `rw-entity-card`'s (FE_S08_20).

@@ -1,5 +1,7 @@
 # Licensing
 
+Modified: 2026-11-14
+
 Riftweave is **dual-licensed** so that both software developers and game/tabletop
 creators can use it freely:
 

@@ -1,8 +1,8 @@
 #### GD_S20_22_monster-skill-growth-across-skills Monster skills grow by one main skill, not by every skill at once (ruleset)
 - Priority: high
 - Needs: GD_S20_19_skill-damage-pacing
+- Modified: 2026-12-28
 - Was: GD_S01_18_monster-skill-growth-across-skills
-- Modified: 2026-12-16
 - Do: Found by the Fable code review (the `fable-code-review` skill, 2026-12-16), kept in `docs/reviews/design.md` (PR #677), finding R-001: a monster's every unwritten `combat` and `magic` skill reads `start + 17 × level` (`ruleset/data/progression/core.json` `monster_skill_growth.per_level`; `docs/core/actor-sheet.md`), justified as an average actor's pool spent on one tag skill. But a player has one pool of about 17.5 a level for all 44 skills and must raise a weapon skill and Evasion at least, while a monster has the player's best rating in attack, evasion, and all nine colors at once. The reviewer computed, with `start` 15: monster L1 32, L3 66, L5 100 in every skill; a player with the pool split over weapon and Evasion L1 23.75, L5 58.75, L10 100; at L5 the monster's evasion band is 25 against a player's about 14, and its attack reads 100 against the player's 59. `GD_S01_08` (done) fixed the level 1 pool only. [V 2026-12-16, the reviewer computed it; not re-run]
   - **An owner decision, not a fix I can pick:** options are (a) grow a monster's main attack skill by `per_level` and the rest by half, (b) compare against the pool split over two or three skills, (c) keep it and say in `docs/core/actor-sheet.md` that a monster's flat line is intentional. It belongs with `GD_S01_04`, which decides the player side of the same pacing; this issue follows its decision.
   - **Then:** the change as data and vectors (`monster_sheet`, the bestiary balance bands), with `balance_report.py` rerun.

@@ -1,6 +1,7 @@
 # BE_S24_04_attack-sequence-state-machine The attack sequence as a state machine with a per-action table
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** `attack.Run` (was 383 lines, complexity 133) is about 30 lines: it looks its action up in `actionTable` once, sets a `sequence` up (`begin`, `bashSetUp`, `decodeFoes`, `aimStrikes`, `reloadSetUp`), loops `step` while a strike is ready, and `finish`es. A strike goes through `retarget`, `load`, `roll`, `strike`, and `after` (a record, a free strike, Long Guard, a carry). `hand` (`isLoading`, `rangeOf`, `reloadCost`, `reaches`) holds the hand checks. The `Run` line of `tools/complexity/allow.txt` is gone, so no function of the package is over 40. [V 2026-12-16, `go test ./... -race`, the literal and complexity gates, `run_tests.py` 56 of 56]
 - **Behaviour is pinned by the `attack_sequence` vectors** run by `backend/core` and passing unchanged; `structure_test.go` pins the shape (a `Run` of at most 60 lines, the five `sequence` steps, four `hand` methods, an action table of five entries, at most 8 uses of an action constant outside `actions.go`).

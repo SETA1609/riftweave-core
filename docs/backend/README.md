@@ -1,6 +1,6 @@
 # Reference backend
 
-Modified: 2026-11-18
+Modified: 2026-12-28
 
 One backend serves the ruleset to every consumer: an agent CLI, a human CLI, an HTTP API, and an Angular frontend (story APP, [07-backend.md](../stories/07-backend.md)). This file is its spec. It adds no rules: the rules are in `docs/core/` and `docs/modules/`, the numbers in `ruleset/data/`, and the vectors are the authority.
 

@@ -1,5 +1,7 @@
 # Magic Crafting Module
 
+Modified: 2026-11-20
+
 **Status:** Planned / Design Phase
 
 **Alternative names:** Enchanting, Item Creation, Artifice, Rune Crafting

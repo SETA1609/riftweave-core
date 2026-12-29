@@ -1,6 +1,7 @@
 # FE_S28_03_conditions-panel Conditions on the character in play, and their printed cards
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **A panel of the play sheet** (`rw-conditions-panel`); the play sheet runs and saves its steps.
 - **Apply is an effect event**, offered from the `applied_by` lists of the catalog's condition rows, because a condition comes about by an effect; a condition no effect applies (`overdosed`) is not offered [V 2026-12-04, unit spec].

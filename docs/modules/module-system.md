@@ -1,5 +1,7 @@
 # Formal Module System
 
+Modified: 2026-12-16
+
 **Status:** Implemented — module directory structure, manifest schema, Python loader with discover/validate/merge, conflict detection, and **validator integration**. The core validator (`validate.py`) discovers and validates module data automatically.
 
 ---

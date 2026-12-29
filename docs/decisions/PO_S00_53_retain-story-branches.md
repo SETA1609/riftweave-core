@@ -1,6 +1,7 @@
 # PO_S00_53_retain-story-branches Keep merged story branches as the issue history
 
 Date: 2026-12-24
+Modified: 2026-12-24
 
 - **Decision:** Extend [OPS_S00_20](OPS_S00_20_story-branch-flow.md). Squash each issue PR into its story branch. After the final closure update, squash the completed story PR into `main` and keep the remote story branch at its merged tip.
 - **Why:** The retained tip preserves issue commits and checklist updates behind the single story commit. Issue status stays in the issue directories and story checklists.

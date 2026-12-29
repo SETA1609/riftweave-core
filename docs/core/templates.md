@@ -1,5 +1,7 @@
 # Character templates
 
+Modified: 2026-12-23
+
 A character can take on a **template** later in play, such
 as a lich, a vampire, or a werebeast. A template improves the base: it adds attributes, skills,
 pools, and perks on top of what the character already is, and it comes off again. It is a row of

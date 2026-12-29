@@ -1,6 +1,7 @@
 # PO_S06_05_file-summons-as-entities File the summons-as-entities issues
 
 Date: 2026-12-16
+Modified: 2026-12-16
 
 - **Found:** a summon is not an entity today: a spell's `summon` block adds a group ref to `caster.summons`, a minion spell adds refs to `caster.minions`, and the caller passes both lists in on every call. The stored actor, the session, and the arena hold nothing of a summon: no hit points, conditions, initiative, or owner. A summon matters to the rules only as numbers on its caster (`while_summoning`, bonded element damage, `command_summons` modifiers by name). The arena does not resolve a cast and has no summon as a fighter. [V 2026-12-16, `docs/core/casting.md#summons`, `docs/core/commanding.md`, `backend/contract/casting.json`, `docs/backend/sessions.md#the-arena`]
 - **Owner decisions, 2026-12-16:** a summon is its own entity tied to its owner; minions are the same records; the arena board shows three or four of them, each with its own initiative, for the person to use.

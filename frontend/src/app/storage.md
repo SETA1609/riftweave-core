@@ -1,6 +1,6 @@
 # storage.ts
 
-Modified: 2026-11-29
+Modified: 2026-12-07
 
 The browser's storage for both databases (FE_S27_02): opening at a version, upgrading, other tabs, failed writes, and persistent storage. Why each rule: [indexeddb.md](../../../docs/theory/indexeddb.md#the-rules-with-their-reasons).
 

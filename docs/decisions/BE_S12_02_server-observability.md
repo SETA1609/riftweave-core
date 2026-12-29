@@ -1,6 +1,7 @@
 # BE_S12_02_server-observability The server is observable: OpenTelemetry traces, metrics, and logs, and health endpoints
 
 Date: 2026-11-23
+Modified: 2026-11-27
 
 - **Decision:** `riftweave-server` emits traces, metrics, and logs with the OpenTelemetry Go SDK, in `backend/cmd/riftweave-server` only ([observability.md#the-server](../backend/observability.md#the-server)), and answers `/healthz`, `/readyz`, and `/version` ([api.md#health](../backend/api.md#health)).
 - **Versions pinned:** otel v1.47.0 (the log exporters v0.23.0), contrib v0.72.0, otelslog v0.21.0. `go get` also raised `golang.org/x/text` to v0.42.0 and added gRPC's protobuf modules the OTLP exporters need. [V 2026-11-23, `go test ./...`]

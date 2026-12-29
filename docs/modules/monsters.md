@@ -1,6 +1,6 @@
 # Monsters — Base + Override System
 
-Modified: 2026-12-12
+Modified: 2026-12-23
 
 ## Purpose
 

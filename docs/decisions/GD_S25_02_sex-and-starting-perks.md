@@ -1,6 +1,7 @@
 # GD_S25_02_sex-and-starting-perks Sex and the starting perk as creation rules
 
 Date: 2026-11-29
+Modified: 2026-12-07
 
 - **Decision (the spec step):** the `creation` block of `progression/core.json` gains `sexes` (`male`, `female`, each a key and a label), `sexless_creature_types` (creature type refs: construct, undead, elemental, ooze, plant), and `starting_perks` (0); a new modifier target `starting_perks` raises it. Written in docs/modules/character-creation.md (step 1, a "Sex" section, and step 7) and docs/core/progression.md#character-creation (rules 9 and 10).
 - **Ambition moves:** `human_ambition`'s modifier now adds 1 to `starting_perks`, not `creation_perks`, so a human takes up to 2 trade-off traits like anyone else and one starting perk, as its description and step 7 always said [A, the owner confirms]. No core row names `creation_perks` after it, so the modifier-target gate (each row named by a modifier) removed that row; the creation check still reads a `creation_perks` modifier if a module adds the row back [V 2026-11-29, `validate.py`].

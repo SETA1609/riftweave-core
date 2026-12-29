@@ -1,5 +1,7 @@
 # Saves
 
+Modified: 2026-12-23
+
 A save is IndexedDB database `riftweave` (version 2), two stores:
 
 - `saves`, keyed by `id`: the header of each save (name, rules version, last played, last backup, the session with `log: []`, the step count `steps`, and `changed_at`, which equals `last_played`). Index `changed_at` orders the list.

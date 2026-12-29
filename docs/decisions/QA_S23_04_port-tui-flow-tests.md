@@ -1,6 +1,7 @@
 # QA_S23_04_port-tui-flow-tests Keep the terminal app's flow tests as core vectors and web end-to-end tests
 
 Date: 2026-12-02
+Modified: 2026-12-07
 
 - **Decision:** each of the 25 tests that drive the terminal app (`play_test.go`, `compendium_test.go`, `print_test.go`, `bestiary_test.go` in `backend/cmd/riftweave/`) has a replacement that does not import `play/`: a core vector or core test when it checks a rule, an agent-CLI test when it checks the CLI, a web end-to-end test when it checks a person's flow. A test of the terminal itself (its key handling, its text fields, its need for a TTY) goes with the app in BE_S23_05.
 - **Where each went** [V 2026-12-02: every Go replacement passes under `go test ./...`; every web one passes in `playwright test`, project `chromium`, against `riftweave-server`, 41 passed and the new one 3 times]:

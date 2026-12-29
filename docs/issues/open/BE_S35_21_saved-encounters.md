@@ -1,8 +1,8 @@
 #### BE_S35_21_saved-encounters Saved encounters with a difficulty from the encounter budgets (backend)
 - Priority: medium
 - Needs: GD_S35_23_gm-encounter-travel-tools
+- Modified: 2026-12-28
 - Was: BE_S34_18_saved-encounters, BE_S29_05_saved-encounters
-- Modified: 2026-12-06
 - Delivery: Pass both party levels and the stored encounter to FE_S29_06. Keep the S21 fixed fight independent of budget generation. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: D&D Beyond's encounter builder saves encounters and shows their difficulty for the party; the encounter tracker here starts a fight but nothing builds or keeps one.
   - **`encounter build`:** monsters with counts and the party's levels give the encounter's budget and difficulty, from the budgets GD_S29_11 adds.

@@ -1,6 +1,7 @@
 #### FE_S29_14_mounted-movement Show mounted movement on the arena board
 - Priority: medium
 - Needs: BE_S29_13_mounted-movement
+- Modified: 2026-12-28
 - Was: FE_S36_03_mounted-movement
 - Do: Show legal destinations and AP before moving. Dismount and preview the same path again. Hide module choices when disabled.
 - Keys: actions and arena results

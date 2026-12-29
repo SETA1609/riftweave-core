@@ -1,6 +1,7 @@
 # PO_S32_06_file-search-and-execute-issues Two MCP tools: search the functions, execute a plan
 
 Date: 2026-12-14
+Modified: 2026-12-16
 
 - **Decision (owner, 2026-12-14):** the MCP server exposes two tools. `search` matches a regular expression against the functions and returns the ones that fit with their schemas. `execute` runs a plan of calls, some at once, as a DAG with nested steps. The page offers the same two through WebMCP. The model is Cloudflare's MCP server, which exposes `search` and `execute` over its whole API; the difference is below. [A: the reading of the owner's message]
 - **Why:** `tools/list` today holds about 60 tools (one per contract command, plus session, arena, profile, monster, and dev), and an agent pays for all of them in context before its first call. Two small tools cost almost nothing, and the agent pulls only the schemas it needs. [V 2026-12-14, `docs/backend/mcp.md`, `backend/mcp/mcp.go`]

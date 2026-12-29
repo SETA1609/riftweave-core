@@ -1,6 +1,7 @@
 # GD_S06_03_commander-summoner-perks Commander summoner perks: the caster spends turns to drive their summons
 
 Date: 2026-11-19
+Modified: 2026-11-19
 
 - **Decision:** a new kernel function, `command_summons` (docs/core/commanding.md), works out what each summon gets from its commander, as `share` does for allies (M3-14): an **order** (the new `command` action, 2 AP) gives the summons it reaches AP for their next turn, and a **held command** (Steady the Host, a concentration spell with the new `command_summons` effect) gives every summon +5 to attack while held. A perk's `command` object (`ap`, `reach`, `turns`) defines its orders. [A]
 - **AP to another actor** is a modifier on the summon's `ap` with `duration: turns`, `turns: 1`, so the pool's cap and the real-time rate (`stamina_per_ap`) apply unchanged (M3-11). [A]

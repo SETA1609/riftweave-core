@@ -1,6 +1,7 @@
 # GD_S01_16_weapon-backgrounds A background for every weapon skill
 
 Date: 2026-12-12
+Modified: 2026-12-13
 
 - **Decision:** six backgrounds at the sizes the issue proposed (12, 10, 8): `pit_fighter`, `town_watch`, `gunner`, `caravan_guard`, `knife_thrower`, `duellist`. Every combat weapon skill is now raised by a background, and every background has at least three bonuses. [V 2026-12-12, `test_weapon_backgrounds.py`, `run_tests.py` 52 of 52, `validate.py`, `go test ./...`]
 - **Categories:** the issue said `martial` and `roguish`; `backgrounds/core.json` uses `military` and `criminal`, so the five fighters are `military` and the knife thrower `criminal`.

@@ -1,6 +1,6 @@
 # attack-panels
 
-Modified: 2026-12-04
+Modified: 2026-12-13
 
 Three panels under the attack resolver (FE_S28_05), laid out after the actions panel, the AP boxes, and the resolver of the older bestiary mockup (since replaced, PO_S22_14). Each calls one command and shows its answer; none saves anything or holds a rule.
 

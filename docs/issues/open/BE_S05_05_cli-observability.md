@@ -1,8 +1,8 @@
 #### BE_S05_05_cli-observability The agent CLI and the human CLI are observable
 - Priority: low
 - Needs: APP-43, BE_S03_03_remove-tui
+- Modified: 2026-12-28
 - Was: BE_S12_03_cli-observability, APP-45
-- Modified: 2026-12-16
 - Do: Owner request, 2026-11-18: the same OpenTelemetry records from `riftweave` and `riftweave play`, without breaking either.
   - **Agent CLI:** stdout stays the command's JSON and nothing else. With `--telemetry <file>` or `OTEL_EXPORTER_OTLP_ENDPOINT`, one span per command and its log records go to the file (OTLP/JSON lines) or the endpoint; otherwise nothing is emitted [A].
   - **MCP server:** stdout carries the protocol, so records go to a file under the config directory (`riftweave/telemetry/`, rotated) when the `telemetry` setting is `local`, or to the endpoint for `export`; a tool call is a span, and the command it runs a child span. The terminal app is retired (PO_S23_02), so it has no records of its own.

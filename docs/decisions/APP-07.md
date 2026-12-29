@@ -1,6 +1,7 @@
 # APP-07 Angular frontend
 
 Date: 2026-11-14
+Modified: 2026-11-14
 
 - **Decision:** the client is typed from the server's own `/openapi.json` with `openapi-typescript`, and calls go through `openapi-fetch`; `src/app/api.ts` is the one place the app reaches the API. The generated types (`src/api/openapi.d.ts`) are checked in, so the app builds without a server, and `npm run generate` refreshes them. [V 2026-11-14]
 - **Decision:** the app is zoneless and standalone, three screens and no router: the character sheet (`derived`, then `POST /v1/sessions`), the attack resolver (`combat`, every roll an input field, the result in pipeline order), and the playthrough runner (`playthrough.json` as session steps, then `replay`). It holds no rule: a new character's pools are the maxima `derived` returns, as the playtest driver does. [A]

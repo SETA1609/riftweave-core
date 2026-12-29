@@ -1,6 +1,7 @@
 # APP-48 The frontend's objects and functions in the browser console, in a dev build
 
 Date: 2026-11-18
+Modified: 2026-11-19
 
 - **Decision:** a dev build sets `globalThis.rw` to `{ context, api, saves, router, screen(), help() }` (`frontend/src/app/dev-console.ts`), installed from `main.ts` after bootstrap when `RIFTWEAVE_DEV` is true. [V 2026-11-18, the unit spec; the end-to-end specs run in CI]
 - **Which builds are dev:** a new `development` build configuration (the core in the page) and the existing `api` one set `RIFTWEAVE_DEV` to true, and `ng serve` now builds `development` by default (it built the default options before, which are the same but for that define). `ng build` and `pages` leave it false. [A]

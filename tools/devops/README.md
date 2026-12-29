@@ -1,5 +1,7 @@
 # devops
 
+Modified: 2026-11-09
+
 The toolchain container, the agent container, and the repository workflow tools all come from [devops-tools](https://github.com/SETA1609/devops_tools), pinned to a full commit in [`pyproject.toml`](pyproject.toml) and `uv.lock`. This directory is only that pin and its settings: no local runner code. The host needs only [uv](https://docs.astral.sh/uv/). [V 2026-11-08]
 
 The settings are `[tool.devops-tools]` (roadmap order, changelog fragments, the rebase workflow) and `[tool.devops-tools.container]` (the images and the named commands) in `pyproject.toml`; every command passes `--settings-file tools/devops/pyproject.toml`.

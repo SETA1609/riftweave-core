@@ -1,6 +1,6 @@
 # character-page.ts
 
-Modified: 2026-12-11
+Modified: 2026-12-13
 
 `rw-character-page` (FE_S08_21), the page for one saved character at `/characters/:id`. It adds no rule: the character is the saved one the character list holds, and its numbers are `derived`'s.
 

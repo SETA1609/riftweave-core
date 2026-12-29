@@ -1,6 +1,6 @@
 # data-table.ts
 
-Modified: 2026-11-29
+Modified: 2026-12-07
 
 `rw-data-table` (FE_S08_11): a table of rows by columns, which sorts, filters, and opens a row. The compendium uses it; the item lookup and the bestiary are meant to.
 

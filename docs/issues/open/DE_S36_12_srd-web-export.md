@@ -1,8 +1,8 @@
 #### DE_S36_12_srd-web-export The SRD as web chapters and a search index for the app
 - Priority: medium
 - Needs: DE_S36_08_srd-generator
+- Modified: 2026-12-28
 - Was: DE_S35_11_srd-web-export, DE_S21_08_srd-web-export
-- Modified: 2026-11-27
 - Do: Owner request, 2026-11-27: players read the SRD inside the app like a wiki, and export it. The app shows the same book the PDF is, from the same generated source, never a second copy kept by hand.
   - **A second output of `srd_build.py`:** beside the typesetting source, `build/srd/web/`: one HTML fragment per chapter (no `<html>`, no script, no inline style: the app's own CSS styles it), a `toc.json` (chapters and their sections, each with a stable anchor id), and a `search.json` (each section's title, anchor, and plain text, for a search in the page). Built at build time, so the app ships no Markdown parser [A].
   - **Links:** a cross-reference inside the book is a link to its chapter and anchor (`#/rules/<chapter>#<anchor>`); a generated entry (a monster, a spell, a perk, an item) carries its namespaced ref in a `data-ref` attribute, so the reader can link it to its row (the compendium, FE_S08_11).

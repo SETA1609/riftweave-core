@@ -2,7 +2,7 @@
 - Priority: medium
 - Was: QA_S33_04_verify-basic-craft, QA_S08_46_verify-basic-craft
 - Needs: FE_S22_17_craft-preview-page, FE_S01_24_register-page-tools
-- Modified: 2026-12-24
+- Modified: 2026-12-28
 - Delivery: Record the final HTTP and MCP comparison in the story’s playtest report.
 - Do: Preview the S22 recipe, craft from the same starting inventory and replay the log. Repeat with a missing ingredient and a failed roll. Use core alone. Use the [delivery checks](../../../ROADMAP.md#feature-delivery). Record the input, seed, active modules, search pattern, execute plan, HTTP request, page result and replay in the QA report.
 - Keys: `search`, `execute`, `session`, `POST /v1/commands/{command}`

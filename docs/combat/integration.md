@@ -1,5 +1,7 @@
 # Combat Integration — Effects, Perks, Weapons, and Armor
 
+Modified: 2026-11-20
+
 **Status:** Data + schema support added in `feat/combat-resolution`. Runtime resolution lives in the engine or GM adjudication.
 
 This document explains how the various Riftweave systems **compose** during combat. It is the bridge between `docs/modules/combat.md` (the rules) and the actual data files.

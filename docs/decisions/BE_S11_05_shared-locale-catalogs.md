@@ -1,6 +1,7 @@
 # BE_S11_05_shared-locale-catalogs One set of locale catalogs for the Go core and the frontend
 
 Date: 2026-12-19
+Modified: 2026-12-23
 
 - **Decision:** the eleven shared areas moved (`git mv`, content unchanged) to `backend/contract/locales/<area>/<language>.json`, embedded as `contract.Locales`; `internal/i18n` reads them with `encoding/json`, `x/text/language`, and `x/text/feature/plural` (both already in `go.mod`, which is unchanged). [V 2026-12-19, `go test ./...`, `i18n.spec.ts` 117/117, `validate.py` 65/65, `run_tests.py` 64/64]
 - **The vectors are not in `ruleset/tests/vectors/`**, as the issue says, but in `ruleset/tests/i18n/vectors.json`: every file in `vectors/` is a kernel command and `test_vectors.py` and the vectors checklist demand a Python runner and a contract file for it, which a text lookup does not have. The Go test reads the file and Vitest will (FE_S11_06). [V: a placeholder file there failed `test_vectors.py` and `test_contract.py`]

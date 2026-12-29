@@ -1,6 +1,7 @@
 # QA_S01_05_level-one-opening-fight A level 1 recommended character fights a level 1 mob
 
 Date: 2026-12-09
+Modified: 2026-12-13
 
 - **Decision:** `--level-one` in `playtest_driver.py`, backed by `ruleset/scripts/level_one.py`: nine recommended builds at level 1 (melee: fencer, shield-bearer, two-handed; ranged: archer, arbalist, gunslinger; magic: blaster, support, summoner) against `bandit` and `skeleton`, 100 fights per pair through the agent CLI, seed `qa-s01-05`. Results: [docs/playtests/README.md](../playtests/README.md#level-1-opening-fight-qa_s01_05-2026-12-09). [V 2026-12-09, 1,800 fights run, 16 saved sessions replay, a rerun is byte-identical, `run_tests.py` green]
 - **Findings:** no recommended character lost a fight (the mob hits 3 to 6 percent, a character has 55 to 81 HP); the weapon builds hit 17 to 35 percent so 17 to 66 percent of their fights do not end in 12 rounds; the blaster wins 97 percent; the fencer wins about 35 percent and the support build 16 to 20 percent. Proposed pass band [A]: win 60 to 90 percent, lose at most 10 percent, finish in 8 rounds or fewer. The band is the owner's call; GD_S01_04 or a new issue takes the numbers outside it.

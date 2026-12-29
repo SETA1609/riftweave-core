@@ -1,6 +1,7 @@
 # OPS_S00_06_faster-python-checks Faster Python checks
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Measured first** [V 2026-11-20, development dae4244, Python 3.13, 2 CPUs]:
   - `validate.py` takes about 0.5 s; the full unit test suite about 9.5 to 11 s.

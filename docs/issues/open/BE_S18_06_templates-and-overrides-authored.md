@@ -2,7 +2,7 @@
 - Priority: medium
 - Was: BE_S40_03_templates-and-overrides-authored, BE_S29_09_templates-and-overrides-authored
 - Needs: BE_S18_04_homebrew-author-and-module-files, GD_S20_05_character-template-model, BE_S20_14_template-slot-naming-backend
-- Modified: 2026-12-10
+- Modified: 2026-12-28
 - Delivery: Pass a replacement and an undeclared duplicate to FE_S40_04. Compare the effective keys across loaders. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-12-10: a user makes their own **character templates** and **overrides** of core rows, in the web app and through the commands, saves and exports them, and later bundles them into a module (BE_S40_01).
   - **Templates:** `author` takes the kind `template`, a row of `character_templates` (docs/core/templates.md: a slot, a family, and what it adds to attributes, skills, pools, and perks), checked as validate.py checks a core row, with the message naming the field. A checked template can be taken on by a character (BE_S20_08) before it is in a module [A].

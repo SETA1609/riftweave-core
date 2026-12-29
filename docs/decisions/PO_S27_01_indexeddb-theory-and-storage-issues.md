@@ -1,6 +1,7 @@
 # PO_S27_01_indexeddb-theory-and-storage-issues A theory page on IndexedDB, and the storage issues
 
 Date: 2026-11-25
+Modified: 2026-11-27
 
 - **Decision** (owner, 2026-11-25): a theory page, `docs/theory/indexeddb.md`, on how the web app should keep data in IndexedDB and what data-oriented design means for it, and story S27 for the changes it calls for.
 - **Sources:**

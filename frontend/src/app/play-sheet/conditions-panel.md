@@ -1,6 +1,6 @@
 # conditions-panel.ts
 
-Modified: 2026-12-04
+Modified: 2026-12-07
 
 `rw-conditions-panel` (FE_S28_03), on the play sheet: apply and remove conditions, and print a condition's card. Laid out after the active status panel of the character sheet mockup.
 

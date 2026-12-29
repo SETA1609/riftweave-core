@@ -1,6 +1,6 @@
 # App layout
 
-Modified: 2026-11-29
+Modified: 2026-12-28
 
 The human CLI (`riftweave play`) and the Angular app (APP-27) show the same menus, so a player
 who learns one finds their way in the other. The menu tree is one file,

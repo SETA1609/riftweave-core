@@ -1,6 +1,6 @@
 # templates-panel.ts
 
-Modified: 2026-12-13
+Modified: 2026-12-16
 
 `rw-templates-panel` (FE_S20_09), on the play sheet beside the conditions panel: the character's held templates, what each adds, and the take and remove steps. Templates are `nature` templates held at run time ([templates.md](../../../../docs/core/templates.md)).
 

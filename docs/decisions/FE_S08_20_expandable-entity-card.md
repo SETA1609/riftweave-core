@@ -1,6 +1,7 @@
 # FE_S08_20 A list card that expands to show a character or a monster
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** one component, `rw-entity-card` in `frontend/src/app/ui/`. It takes every number as an input and calls no API; the page owns which card is open, and both pages keep one open at a time [A]. [V 2026-12-11, `e2e/entity-card.spec.ts`, `ui/entity-card.spec.ts`]
 - **Decision:** the character list is now a list of cards, not a table. Its closed numbers (HP, AP, initiative) and its pools come from `derived`, worked out once per character per revision. The open card shows the attributes and up to six skills, tag skills first and then the highest. [V 2026-12-11]

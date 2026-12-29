@@ -1,5 +1,7 @@
 # Races & Ancestry
 
+Modified: 2026-11-20
+
 **Status:** Core (implemented as data + schema)
 
 This document defines how races work in Riftweave: what a race contributes to a

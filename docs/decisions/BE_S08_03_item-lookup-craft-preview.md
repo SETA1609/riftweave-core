@@ -1,6 +1,7 @@
 # BE_S08_03_item-lookup-craft-preview Item lookup and craft preview, split
 
 Date: 2026-12-04
+Modified: 2026-12-13
 
 - **This issue's done line is the split**, so the pull request is documents only and has no red test.
 - **The lookup is `catalog`:** the new issue adds only crafted items and a price in copper [V 2026-12-04, `backend/contract/catalog.json`].

@@ -1,5 +1,7 @@
 # Materials
 
+Modified: 2026-11-20
+
 Author: SETA1609
 
 A material is an identity. A form is how it is shaped. How you find it in nature is the predetermined part. A recipe does not refuse a material.

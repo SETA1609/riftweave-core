@@ -1,6 +1,7 @@
 # BE_S20_03 Build and save a custom monster
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision:** the GM's monster list is a directory of written rows, `monsters/<key>.json` beside the settings file, kept by `backend/cmd/riftweave/monsters` (as `characters` keeps the character list). A row is checked before it is saved; the store holds no rule. [V 2026-12-11, `go test ./cmd/riftweave/monsters`]
 - **Decision:** the check is the core's, `core.CustomMonster`: the same composition and refusals `print` and `bestiary` use (BE_S09_07), plus the stat block, `monster_sheet` with evasion and each attack's skill read, as the printed block reads them. A row with problems returns them all and is not saved. [V 2026-12-11, the store and MCP tests compare the block with the `monster_sheet` tool's]

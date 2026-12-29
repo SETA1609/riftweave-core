@@ -1,6 +1,6 @@
 # encounter.ts
 
-Modified: 2026-12-11
+Modified: 2026-12-13
 
 `rw-encounter` (FE_S08_08), the encounter tracker at `/play/encounter_tracker` (GM tools): the browser half of BE_S08_07, over the `encounter` command ([sessions.md#encounters](../../../../docs/backend/sessions.md#encounters)). It adds no rule; the order, whose turn it is, and the round are the command's.
 

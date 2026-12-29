@@ -1,6 +1,6 @@
 # JSON Schema, and why the ruleset is checked by it
 
-Modified: 2026-12-11
+Modified: 2026-12-13
 
 Background for the rule that every data file names a schema and passes it. It covers what JSON
 Schema is, why a ruleset that ships as data needs it, how a validator applies a schema and follows

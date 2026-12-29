@@ -1,5 +1,7 @@
 # Dev mode
 
+Modified: 2026-12-13
+
 Dev mode changes a session's actor directly, so a tester can reach a state without playing to
 it (APP-08). It is off unless the binary runs with `--dev`. It holds no rule: each operation
 checks its refs as any command does and writes the stored actor

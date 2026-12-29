@@ -1,6 +1,7 @@
 # BE_S24_05_combat-strike-pipeline One combat strike as a pipeline of stages
 
 Date: 2026-12-15
+Modified: 2026-12-16
 
 - **Decision:** `combat.strike` builds a `strikeState` and walks `strikeStages`, 27 plain named functions in `combat/stages.go` (`summoningModifiers`, `damageTypeOf`, `deliveryOf`, `situations`, `maneuvers`, `sequenceOf`, `maneuverAttack`, `stances`, `defenseBands`, `toHit`, `resultOf`, ... `damageRoll`); `strike` is a 13-line walk and left the complexity allow list. A miss or a block sets `state.stop` and the walk ends with the result, as the inline code returned early; an error returns an empty result at the same stage as before. Every combat and attack_sequence vector passes. [V 2026-12-15: `go vet`, `go test ./...`, the literals and complexity checks, `stages_test.go`]
 - **The benchmark is slower, which the issue's "Done when" does not allow.** Three paired runs of four: `Command/combat` 1.53 M ns/op on the base, 1.71 M on the branch (about +12%); `attack_sequence` 1.13 M against 1.30 M. `-benchmem`: combat 811 KB and 7,200 allocations per op on the base, 1,096 KB and 7,610 on the branch. The cause is the state: stages are called through a slice of functions, so the state, which holds the whole `Input` by value, escapes to the heap, where the inline body kept it on the stack (about 2.8 KB more per strike). It is the same shape as `BE_S24_08` (casting about 5% slower), larger because `Input` is larger. [V]

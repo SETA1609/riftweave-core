@@ -1,5 +1,7 @@
 # Project Review — riftweave-core
 
+Modified: 2026-11-09
+
 *Review date: 2026-07-02, at commit `62ec92f` (Base + Override monster system).*
 
 This is a full-project review covering the data & schemas, the Python tooling and CI,

@@ -1,6 +1,6 @@
 # storage-alerts.ts
 
-Modified: 2026-11-29
+Modified: 2026-12-07
 
 `rw-storage-alerts` (FE_S27_02): what the app shell says about the browser's storage, above every screen, from `StorageStatus` ([storage.md](../storage.md)).
 

@@ -1,6 +1,7 @@
 # GD_S20_11_monster-balance-guideline A guideline that says whether a custom monster is balanced, never a limit
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** a Python reference function `monster_balance.verdict(row)`; it reads the two bands the data has (strongest hit, hits to kill) and says `balanced`, `under`, or `over` with findings and plain words. `over` wins when stats disagree. It never raises and never limits; it reads a level past the top tier at the top tier. [A]
 - **Left out:** to-hit, evasion, DR, and AP, which have no bands; the command and a shared vector (a vector file maps to a contract command, so a vector now would fail the Go runner); they come with BE_S20_03 and FE_S20_04. The issue's "a vector gives the verdict" is therefore met by `test_monster_balance.py` only, not by a vector. [A]

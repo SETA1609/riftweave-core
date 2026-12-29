@@ -1,6 +1,7 @@
 #### FE_S30_07_survival-needs Show survival needs on the play sheet
 - Priority: medium
 - Needs: BE_S30_06_survival-needs
+- Modified: 2026-12-28
 - Was: FE_S37_03_survival-needs
 - Do: Show the next threshold and changes after eating, drinking or resting. Keep the existing meal replacement display. Hide module choices when disabled.
 - Keys: consume and rest results

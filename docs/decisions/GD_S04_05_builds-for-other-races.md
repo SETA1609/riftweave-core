@@ -1,6 +1,7 @@
 # GD_S04_05_builds-for-other-races Suggested builds for races other than human, so a build shows how each race plays
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** an optional `race` on a build (`core:race/<key>`, the schema's `raceRef`); `play` spends the race's attribute modifiers on top of the creation attributes (a subrace includes its parent's), and refuses a race that is not standalone, subrace, or kin with a problem naming it. A stored actor stays race-free: its attributes are the build's own, and the race is a separate field. Four builds name a race: shield_bearer (mountain_dwarf), two_handed (wolfman), arbalist (green_elf), gunslinger (catman). [A: the pairing]
 - **Why:** only a human reached level 30 in all twelve builds, so the builds, their checks, and `build` exercised only humans. [V 2026-12-16, `run_tests.py` 60/60, `validate.py` 65/65 (a build with an unknown race fails it: "reference core:race/nope_dwarf does not resolve"), `balance_report.py --gate` 0 failing, `go test ./...`]

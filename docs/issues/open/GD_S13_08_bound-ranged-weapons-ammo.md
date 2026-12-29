@@ -1,8 +1,8 @@
 #### GD_S13_08_bound-ranged-weapons-ammo Bound crossbow, pistol, and rifle, and the Bound Ammunition spell
 - Priority: medium
 - Needs: GD_S06_01_bound-weapon-materials, GD_S17_04_elemental-bolts-and-bullets, GD_S13_07_ammo-scavenging-perks, DE_S11_09_base-perk-schema
+- Modified: 2026-12-28
 - Was: GD_S17_11_bound-ranged-weapons-ammo
-- Modified: 2026-12-16
 - Delivery: Fire a bound weapon from the attack page and verify its damage type and ammunition use against the attack sequence. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: Owner request, 2026-11-18: a bound bow, crossbow, pistol, and rifle, one-handed bound weapons that can be held two at once, and a Bound Ammunition spell, so a caster pays mana **once** for a number of shots, and can cast more ammunition in the middle of a fight when it runs out. GD_S06_01's rules hold for every bound weapon here: iron's stats at the start, no phase, `magic` damage, perks that change the material and add enchants.
   - **One-handed bound weapons are not concentration** (owner 2026-11-18): a caster may hold two at once, one in each hand: two bound swords, a sword and a mace, or a sword and a pistol. `bound_blade` drops `concentration: true`; each lasts its duration. The limit is the hands: a bound weapon needs a free hand, so with both hands full a new one replaces the weapon in the hand the caster names [A]. Two bound weapons are a two-weapon loadout (`GD_S05_01`), and a bound blade with a bound pistol the mixed hand (`GD_S17_05`, `GD_S17_13`). A two-handed bound weapon (`bound_bow`, `bound_crossbow`, `bound_rifle`) fills both hands and stays concentration [A]. Add `bound_mace` (orange, copies `core:weapon/mace`, at `bound_blade`'s level and cost [A]), so the sword-and-mace pair exists. docs/core/casting.md says a bound weapon in a hand is held by the hand, not by concentration.

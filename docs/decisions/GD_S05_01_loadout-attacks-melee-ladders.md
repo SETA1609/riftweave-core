@@ -1,6 +1,7 @@
 # GD_S05_01_loadout-attacks-melee-ladders Attacks by loadout, the jab, the full attack, and the melee perk ladders
 
 Date: 2026-11-19
+Modified: 2026-11-20
 
 - **Decision:** an attack action is a new kernel function and command, `attack_sequence`, that runs one `combat` per strike, instead of new fields on `combat`. `combat` stays one roll and one result; a sequence's result is a list of strikes, which the `combat` result schema (one outcome, required fields) cannot hold. The loadout's row of `attack_sequences/core.json` gives the AP and the strikes; the table in the issue is the data, plus a row for empty hands (2 AP, like a light weapon) so every loadout an actor can hold has an attack. [A]
 - **Loadout vocabulary:** `mainHand` (`empty`, `light`, `one_handed`, `two_handed`) and `offHand` (`empty`, `shield`, `buckler`, `light_weapon`, `weapon`, `two_handed`) in `schema.json`, written once for GD_S05_02's stances. A light main hand with a one-handed off-hand weapon uses the two one-handed weapons row; a loadout no row covers (an empty main hand with an off-hand weapon) is an error. [A]

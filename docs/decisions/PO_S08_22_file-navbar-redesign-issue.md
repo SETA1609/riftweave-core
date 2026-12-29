@@ -1,6 +1,7 @@
 # PO_S08_22_file-navbar-redesign-issue File the navbar redesign issue
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **Decision:** file the owner's new navbar design as `FE_S08_23_navbar-clean-menu-panel` and drop `FE_S08_18_navbar-primary-links`: the mockups hide every option in the menu, where that issue kept primary links inline beside a "More" button [V 2026-12-04, the four mockups].
 - **A panel with no rule behind it is left out** (docs/design/README.md): the UI codex, the engine version "v2.4", the room and its sync status, and French and Japanese.

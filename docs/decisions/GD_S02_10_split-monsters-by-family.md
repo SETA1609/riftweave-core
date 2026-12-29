@@ -1,6 +1,7 @@
 # GD_S02_10_split-monsters-by-family Split monsters/core.json by family
 
 Date: 2026-12-16
+Modified: 2026-12-23
 
 - **Decision:** the 59 monster rows are in eight files, one per creature type at the end of a row's `base` chain: `beast` (17), `elemental` (12), `humanoid` (8), `undead` (8), `ooze` (4), `construct` (4), `plant` (3), `familiar` (3); `core.json` is gone. Rows, keys, and the order inside a family did not change. [V 2026-12-16, `test_monster_families.py`: the rows' SHA-256 and each family's key order equal a fixture taken from `core.json` before the move]
 - **Order across families changes, and four tests read it.** The loaders read the files in file-name order (`beast`, `construct`, `elemental`, and so on), where `core.json` held them as the first author wrote them. A first plan said no test depended on the order; the worker's run showed otherwise, and the tests changed in their own commit (all mine, none loosened to hide a rule): `test_bestiary` now checks bases, then variants, then one-offs inside each family file (the old check could not hold across files); `test_collection` no longer lists `monsters` among the directories whose `core.json` is read (it has none); `datatest.SplitMonsters` builds its two-file split from every family file; and the two bestiary screen tests (`TestTheBestiaryListsFiltersAndMarks`, `TestThePlayersViewFollowsTheBox`) look for the first rows of the list (Wolf, Dog) instead of the skeleton and the bandit, which were its first two rows. The filtered view in the first still checks the skeleton. [V]

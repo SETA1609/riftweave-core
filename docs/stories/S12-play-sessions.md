@@ -1,5 +1,7 @@
 # S12 Fight a round with a saved character
 
+Modified: 2026-12-28
+
 ## S12 Fight a round with a saved character
 
 **Goal:** Start an arena fight from a saved character and a monster key. Spend the turn, inspect the ledger and return to the character.

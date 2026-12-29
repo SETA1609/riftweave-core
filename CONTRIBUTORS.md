@@ -1,5 +1,7 @@
 # Contributors
 
+Modified: 2026-06-07
+
 Riftweave is built by **The Riftweave Authors and contributors**. Thank you to
 everyone who has contributed rules, data, tooling, documentation, or design.
 

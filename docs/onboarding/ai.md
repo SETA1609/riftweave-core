@@ -1,5 +1,7 @@
 # AI rules
 
+Modified: 2026-11-09
+
 1. **AI is welcome as a tool.** You may use AI assistants and coding agents to write, edit,
    and check anything in this repository.
 2. **A human always reviews before committing.** Nothing is committed until a person has

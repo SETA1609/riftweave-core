@@ -1,6 +1,7 @@
 # BE_S25_04_current-character-profile The profile: the current character of a single player (backend)
 
 Date: 2026-11-29
+Modified: 2026-12-07
 
 - **Decision (the spec step):** the profile is `common.json#/definitions/profile`, `{character_id, selected_at}`, kept in `profile.json` beside the character list's directory (`<config>/riftweave/`), not in the settings file, as the issue says [V 2026-11-29, `TestTheProfileIsTheCurrentCharacter` reads the file and finds only those two fields].
 - **Never a dangling profile:** `characters delete` clears the profile when it names the deleted character; `Current` also clears a profile whose character is gone by other means (a file removed by hand), so readers never see a missing id [V 2026-11-29].

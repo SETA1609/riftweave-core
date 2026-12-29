@@ -1,6 +1,7 @@
 # APP-42 File the observability and dev console issues, and raise the data-integrity priorities
 
 Date: 2026-11-18
+Modified: 2026-11-18
 
 - **Decision:** observability uses the OpenTelemetry format (owner, 2026-11-18): its data model for logs, traces, and metrics, OTLP/JSON on disk and OTLP/HTTP on the wire, and W3C Trace Context between the apps and the server. APP-43 defines the records and a `telemetry` setting (`off`, `local`, `export`); APP-44 (server), APP-45 (CLIs), and APP-46 (frontend) emit them; APP-47 is a local stack to look at them.
 - **Offline first and private** [A]: telemetry is off by default and, when on, kept on the device unless the setting says `export`; no record names an actor, a session, or a save. The core imports no telemetry package; only the adapters observe the calls they make, as the Charm rule keeps the TUI out of the core.

@@ -1,6 +1,7 @@
 # BE_S08_10_compendium-catalog-cli A compendium of every table to study a build: the catalog command and the CLI screen (backend)
 
 Date: 2026-11-21
+Modified: 2026-11-23
 
 - **Decision:** one `catalog` command with three operations (`collections`, `list`, `get`) over fifteen collections; the rules for it are in [api.md](../backend/api.md#catalog), the screen in [app-layout.md](../backend/app-layout.md#compendium).
 - **Columns live in the backend**, in the `collections` table of `backend/internal/catalog/catalog.go`, not in the schemas: they are display, the frontend reads them from `collections`, and a schema change would touch every data schema for no rule.

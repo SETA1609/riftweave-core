@@ -1,6 +1,7 @@
 # PO_S01_17 Replace the trained skill with flat background bonuses and weapon backgrounds
 
 Date: 2026-12-11
+Modified: 2026-12-13
 
 - **Decision (owner, 2026-12-11):** a background gives flat bonuses to at least three skills, so those start higher than the rest. There is no choice at creation. GD_S01_10's trained skill, one pick from a background's `trained_skills` for +20, is withdrawn: with `skill_bonuses`, `trained_skills` and `suggested_tag_skills`, one background carried three overlapping skill lists. The scout's bows was in all three.
 - **Decision (owner, 2026-12-11):** weapon variety comes from more backgrounds, one per weapon skill or a hybrid, rather than a choice inside one background. GD_S01_16 proposes six hybrids so that each weapon skill no background raised today has one.

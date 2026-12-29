@@ -1,5 +1,7 @@
 # S29 Ride one mount across the board
 
+Modified: 2026-12-28
+
 ## S29 Ride one mount across the board
 
 **Goal:** Move once on foot and once mounted. Decide whether the extra reach justifies the AP.

@@ -1,6 +1,6 @@
 # screen-header.ts
 
-Modified: 2026-11-27
+Modified: 2026-12-28
 
 `rw-screen-header` (FE_S08_12): the screen's title and **Back**, shown once by the app shell above the router outlet on every route but `/`, so every screen has a way back without its own markup ([app-layout.md](../../../../docs/backend/app-layout.md#the-menu-tree)).
 

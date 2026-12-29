@@ -1,6 +1,7 @@
 # FE_S08_11_compendium-tables-page A compendium of every table to study a build (frontend)
 
 Date: 2026-11-29
+Modified: 2026-12-07
 
 - **Decision (the spec step):** one page, `/play/compendium`, with the collection and the open row in the URL's query (`?collection=features&entry=low_sweep`), not the path `/play/compendium/<collection>/<key>` the issue names. The screen header takes its title and Back from the path's last segment, so path segments would title the page with a missing `menu.<key>`; the query keeps the compendium's title and Back and is as shareable [V 2026-11-29, `compendium.spec.ts`].
 - **Filters run in the page**, in `rw-data-table`, not as `catalog` filters: a collection is listed once (at most 181 rows today) and every filter answers at once offline. The catalog's server-side filters stay for the CLI and the item lookup [A].

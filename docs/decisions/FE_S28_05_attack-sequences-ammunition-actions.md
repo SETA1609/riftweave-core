@@ -1,6 +1,7 @@
 # FE_S28_05_attack-sequences-ammunition-actions Attack sequences, ammunition, and the AP budget
 
 Date: 2026-12-04
+Modified: 2026-12-07
 
 - **Three panels under the attack resolver** (`attack-panels/`), stateless: nothing is saved to a game.
 - **Choices are data:** hands and ammunition kinds are the enums of `schema.json`, actions the rows of `actions/core.json` [V 2026-12-04].

@@ -1,6 +1,7 @@
 # GD_S17_04_elemental-bolts-and-bullets Elemental bolts and bullets: a grenade's burst at the weapon's damage
 
 Date: 2026-11-24
+Modified: 2026-11-27
 
 - **Decision:** an elemental round is an ammunition row with a `burst_radius` ([combat.md#elemental-rounds](../core/combat.md#elemental-rounds)), read by `combat`, so a module's rounds and GD_S17_11's Bound Ammunition reuse it.
   - **Inputs:** `combat` takes `round` (`core:ammunition/<key>`) and `burst` (`distance`, `crit`). A round's `damage_type` replaces the weapon's and its `effects` land on a hit that is not evaded; this makes the two fields GD_S17_02 reserved on the row work for every round. [V 2026-11-24]

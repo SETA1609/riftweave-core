@@ -1,5 +1,7 @@
 # riftweave-core
 
+Modified: 2026-11-11
+
 Riftweave — A data-driven, open-source cRPG ruleset for games and TTRPGs.
 
 All game data is defined as JSON files, validated against JSON Schemas. The data

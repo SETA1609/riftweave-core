@@ -1,8 +1,8 @@
 #### BE_S06_14_localized-printouts Printouts in the reader's language: a locale for the print command
 - Priority: medium
 - Needs: BE_S11_05_shared-locale-catalogs
+- Modified: 2026-12-28
 - Was: BE_S11_07_localized-printouts
-- Modified: 2026-11-27
 - Do: Owner request, 2026-11-27: a PDF export is the browser's print of the `print` command's page (docs/backend/print.md), and the same Go code builds that page on the server, in the agent CLI, and as WebAssembly in the page [V 2026-11-27, print.md]. So a printout is localized once, in the Go core, for every app.
   - **The input:** `print` takes an optional `locale` (`en`, `de`, or `es`; English when absent or not offered), and the page sets `<html lang>`.
   - **The page's words** (headings, labels, column names, the `@page` running text) come from the shared catalogs through `internal/i18n` (BE_S11_05), under `print.*`. Numbers and the ruleset's own labels and descriptions stay as the core and the data give them; localizing content is its own issue.

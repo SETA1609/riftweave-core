@@ -2,6 +2,8 @@ Authority is the `modifiers` bundle in `ruleset/data/conditions/core.json`. A co
 
 # Conditions & Status Effects
 
+Modified: 2026-11-20
+
 **Status:** Core (implemented as data + schema) · runtime resolution lives in the engine or GM adjudication.
 
 Conditions are **binary state containers** that are applied and removed by effects from

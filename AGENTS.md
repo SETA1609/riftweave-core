@@ -1,5 +1,7 @@
 # AGENTS.md — Riftweave Ruleset
 
+Modified: 2026-12-29
+
 This file provides guidance to AI coding agents (Grok, Claude Code, Cursor, etc.) when working in this repository.
 
 ## Project Nature
@@ -46,6 +48,8 @@ python ruleset/scripts/run_tests.py   # the same, one process per test file in p
 - `./scripts/clean.sh` is end-of-work only. Run it when the user asks. It deletes the `clean-directories` (Python caches) and the `riftweave-uv-cache` volume. It does not touch `cache/logs/`.
 
 ## Workflow and pull requests
+
+Stamp changed Markdown with `./scripts/stamp-modified.sh` before staging. See [document dates](CONTRIBUTING.md#document-dates).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md#workflow) before starting an issue. In short:
 

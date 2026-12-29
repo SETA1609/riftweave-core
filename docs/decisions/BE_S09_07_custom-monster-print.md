@@ -1,6 +1,7 @@
 # BE_S09_07_custom-monster-print Custom NPCs and monsters, printed
 
 Date: 2026-12-04
+Modified: 2026-12-13
 
 - **A GM's row is `custom` on `print` kind `monster`,** beside the composed `monster` input it already took, so an existing caller does not change [A].
 - **Composition is a Go package, `backend/internal/monster`,** with `validate.py`'s steps and refusals; all 59 core monsters compose equal to Python's in a one-off comparison [V 2026-12-04]. No shared vector keeps the two together yet [U].

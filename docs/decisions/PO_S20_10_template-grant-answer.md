@@ -1,6 +1,7 @@
 # PO_S20_10_template-grant-answer Record who may take a character template
 
 Date: 2026-11-20
+Modified: 2026-11-20
 
 - **Decision** (owner answer, 2026-11-20): taking a character template is a GM or game-event matter.
   - **Rules as written:** a player cannot pick a template, and it is not a level-up choice. The GM grants it through a story or game event.

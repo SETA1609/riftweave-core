@@ -1,5 +1,7 @@
 # S18 Homebrew and overrides
 
+Modified: 2026-12-28
+
 ## S18 Homebrew and overrides
 
 **Goal:** A player or a GM makes homebrew of every kind (items, perks, races, backgrounds, character templates) and overrides of core rows, checked by the core as a core row is, kept in a collection, and shared as a module file another table imports and enables. This is how a person makes the module tier themselves.

@@ -1,6 +1,6 @@
 # spellbook.ts
 
-Modified: 2026-12-10
+Modified: 2026-12-13
 
 `rw-spellbook` (FE_S28_11), on the play sheet: the list of the spells the character knows, each with its mana cost and a Cast button. Learning, research, and crafting are on the spellbook page (`play/spellbook`), linked from this card when `linked` is set. It emits session steps; the play sheet runs, saves, and shows them.
 

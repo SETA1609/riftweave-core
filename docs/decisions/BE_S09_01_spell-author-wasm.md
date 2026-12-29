@@ -1,6 +1,7 @@
 # BE_S09_01_spell-author-wasm A spell editor page over the author command (backend)
 
 Date: 2026-11-21
+Modified: 2026-11-23
 
 - **Decision:** `author` gets an `effects` operation that lists a color's effect pool, and the browser core embeds `ruleset/schemas` and opens with them; both are in [authoring.md](../backend/authoring.md).
 - **The pool's rule** is the one magic.md already states for the core spell list: an effect on the spell's color or on none, and it must list the `spell` channel, as a check of a draft requires. [V 2026-11-21, `author_test.go`]

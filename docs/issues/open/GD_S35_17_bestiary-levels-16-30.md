@@ -1,6 +1,7 @@
 #### GD_S35_17_bestiary-levels-16-30 Bestiary levels 16 to 30: about 65 more
 - Priority: medium
 - Needs: GD_S35_16_bestiary-levels-1-15
+- Modified: 2026-12-28
 - Was: GD_S34_14_bestiary-levels-16-30, GD_S14_02_bestiary-levels-16-30, M6-08
 - Do: Levels 16 to 30 have 13 monsters today. Bring them to about 80 so every level from 16 to 30 has at least four choices across the five phases, using templates for variants where a new base is not needed.
 - Keys: new `core:monster/<key>` rows

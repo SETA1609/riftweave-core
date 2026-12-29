@@ -1,6 +1,7 @@
 # BE_S08_36_arena-fighters-from-actor-and-monster The arena builds its foes from a monster key
 
 Date: 2026-12-18
+Modified: 2026-12-23
 
 - **Decision:** `arena start` takes `foes: [{ monster, count?, control? }]` beside `combatants`, in Go (`backend/internal/arena/foes.go`) and in the Python reference (`arena_build_foes`). Each foe is built from the monster row, `monster_sheet`, and the weapon row of its first attack; the party half stays `BE_S08_42`, so `combatants` as given still carries the party. Every number is one the existing commands give; the bandit twins equal `ruleset/tests/fixtures/arena_fighters.json`. [V 2026-12-18, `go test ./...`, `run_tests.py` 65/65, `validate.py` 65/65]
 - **Ties:** twins made from one entry carry `rolls` (`[1]`, `[2]`, ...), which `encounter` already compares, so `bandit-1` sorts before `bandit-2` with no random roll. `rolls` is not part of the contract: a caller cannot send it (`json:"-"` in Go). [V 2026-12-18]

@@ -1,5 +1,7 @@
 # Changelog
 
+Modified: 2026-12-28
+
 One entry per **closed issue**, not per commit. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Work with no
 issue does not get an entry: open the issue first.

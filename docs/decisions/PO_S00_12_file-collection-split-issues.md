@@ -1,6 +1,7 @@
 # PO_S00_12_file-collection-split-issues File the split of a collection
 
 Date: 2026-12-13
+Modified: 2026-12-16
 
 - **Decision:** the source of a collection may be many files; at run time a collection is one array. [V 2026-12-13: `features/core.json` 6,769 lines, `monsters/core.json` 2,025; the Go loader names one file per collection]
   - Three issues, because a rule and its two readers are different roles: `DE_S02_08` (rule, `validate.py`, vectors), `BE_S02_09` (Go loader), `GD_S02_10` (the move of the monster rows).

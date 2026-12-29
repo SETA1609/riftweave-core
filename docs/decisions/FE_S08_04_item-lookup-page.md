@@ -1,6 +1,7 @@
 # FE_S08_04_item-lookup-page Look up items (frontend)
 
 Date: 2026-12-10
+Modified: 2026-12-13
 
 - **Decision:** one table of every item collection, not a tab per collection: the compendium already shows each collection with its own columns, so this page adds what it cannot, items of every kind side by side on the fields they share (kind, slot, material, phase, tier, price in copper). [V 2026-12-10, `items.spec.ts`, `e2e/items.spec.ts` over both transports]
 - **Decision:** the open item is its whole ref in the URL, since a weapon and a crafted item can share a key. [A]

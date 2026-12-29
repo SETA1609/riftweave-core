@@ -1,8 +1,8 @@
 #### QA_S36_11_srd-coverage-check Check the generated SRD holds every entry, once, and no builder's notes
 - Priority: medium
 - Needs: DE_S36_08_srd-generator
+- Modified: 2026-12-28
 - Was: QA_S35_10_srd-coverage-check, QA_S21_07_srd-coverage-check
-- Modified: 2026-11-21
 - Do: Owner request, 2026-11-21: a check that the book is whole, run in CI on the generated source, not the PDF.
   - **Coverage:** every core spell, perk, maneuver, condition, monster, race, background, weapon, armor piece, and item appears exactly once in its generated section; a row the outline leaves out on purpose is listed by name [A].
   - **Clean text:** no `[V]`, `[A]`, or `[U]` tag, no issue id (`M5-`, `APP-`, `<ROLE>_S`), no link to code or to a file outside the book.

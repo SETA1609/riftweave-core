@@ -1,8 +1,8 @@
 #### OPS_S36_14_srd-pdf-in-app Download the SRD PDF from the app
 - Priority: medium
 - Needs: OPS_S36_10_srd-release, FE_S36_13_rules-reader-page
+- Modified: 2026-12-28
 - Was: OPS_S35_13_srd-pdf-in-app, OPS_S21_10_srd-pdf-in-app
-- Modified: 2026-11-27
 - Do: Owner request, 2026-11-27: export the SRD from the app. The PDF is the one CI builds for the release (OPS_S21_06), not a second build in the browser.
   - **Published with the site:** the Pages workflow copies the release's `Riftweave_SRD_<version>.pdf` into the site as `srd/riftweave-srd.pdf`, the version the app's rules version names; a dev build without it hides the button.
   - **In the reader:** a "Download the SRD (PDF)" button on `/rules` (FE_S21_09) with the file's size; the service worker fetches the PDF only when asked (`installMode: lazy`), so the first visit stays small, and once downloaded it opens offline [A].

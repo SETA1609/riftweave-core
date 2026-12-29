@@ -1,6 +1,7 @@
 # PO_S08_13_file-action-menu-issues File the action menu issues
 
 Date: 2026-11-19
+Modified: 2026-11-20
 
 - **Decision:** file an action menu in three issues: `GD_S08_14` (the rules: a kernel function `action_menu` in the Python reference, with vectors), `BE_S08_15` (the contract command, the Go core, and the CLI and TUI screen), and `FE_S08_16` (the panel in the app). Owner request, 2026-11-19.
 - **Why a GD issue first:** no kernel function lists what an actor can do. Costs are spread over `actions/core.json`, the loadout rows of `attack_sequences/core.json`, perk modifiers on an action's key, maneuvers and stances that perks give, spells, and summon orders. `actions` only sums the cost of actions the caller already chose [V 2026-11-19, `backend/contract/actions.json`, `ruleset/data/actions/core.json`]. A rule issue with contract and Go work is two issues, GD and BE (`docs/issues/ROLES.md`), so the panel holds no rule.

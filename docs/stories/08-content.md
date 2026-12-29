@@ -1,5 +1,7 @@
 # M6 Content parity
 
+Modified: 2026-12-23
+
 Roadmap: [M6](../../ROADMAP.md#m6-content-parity). Format and rules: [README.md](README.md).
 
 ## M6 Content parity

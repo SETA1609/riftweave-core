@@ -1,8 +1,8 @@
 # Commanding summons
 
-The summons a commander reaches are the owner's live records ([casting.md](casting.md#the-summon-record)), by id, once the record exists (GD_S06_06). [A]
+Modified: 2026-12-23
 
-Modified: 2026-11-19
+The summons a commander reaches are the owner's live records ([casting.md](casting.md#the-summon-record)), by id, once the record exists (GD_S06_06). [A]
 
 The commander summoner's summons do the damage, and the caster spends their own turn to drive
 them (GD_S06_03). There are two ways, and the `command_summons` function works out what each

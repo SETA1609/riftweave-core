@@ -1,5 +1,7 @@
 # Game state
 
+Modified: 2026-12-28
+
 The ruleset and a running game are two different kinds of data, and they have two models.
 
 | | Ruleset | Game state |

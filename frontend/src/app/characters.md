@@ -1,5 +1,7 @@
 # characters.ts
 
+Modified: 2026-12-28
+
 The character list in the browser (FE_S07_04, [files.md](../../../docs/backend/files.md#the-character-list)):
 every saved character with its sync fields, in IndexedDB. Importing follows the sync rule, and its
 outcomes and notes are the Go CLI's (`backend/cmd/riftweave/characters`), so a file passes between

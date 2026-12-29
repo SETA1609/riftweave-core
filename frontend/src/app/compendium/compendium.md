@@ -1,6 +1,6 @@
 # compendium.ts
 
-Modified: 2026-11-29
+Modified: 2026-12-13
 
 `/play/compendium` (FE_S08_11): every table a player or a GM studies before building, over the `catalog` command ([app-layout.md](../../../../docs/backend/app-layout.md#compendium)).
 

@@ -1,6 +1,7 @@
 # GD_S01_15_flat-background-bonuses Backgrounds give flat bonuses, with no trained-skill choice
 
 Date: 2026-12-12
+Modified: 2026-12-28
 
 - **Decision:** a background gives flat bonuses to at least three skills, and the trained skill (GD_S01_10) is gone from the schemas, the data, both reference implementations, the Go build, and the docs. [V 2026-12-12, `run_tests.py` 49 of 49 test files; `validate.py` 58 of 58; `go vet`, `go test ./...`, the literals check]
   - **The schema refuses fewer than three** `skill_bonuses` (`minItems: 3`). Seven backgrounds had three or four already; the former soldier had two, and gains athletics at 8. Two build vectors read athletics 8 higher (a former soldier's builds).

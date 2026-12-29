@@ -1,5 +1,7 @@
 # Rest and recovery
 
+Modified: 2026-12-23
+
 Rest is a table of rows, one per occasion, in `ruleset/data/rest/core.json`. Each row lists what comes back for every resource in the actor snapshot (`hp`, `mp`, `stamina`, `ap`, `toxicity`), for conditions, and for food effects. A resource with no recovery says `none` instead of being left out, so a missing rule is a data error and not a silent zero. Fallout and Morrowind both leave recovery to scattered prose; this file is the one place for it. [A]
 
 ## Occasions

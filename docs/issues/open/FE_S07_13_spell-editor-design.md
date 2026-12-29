@@ -1,8 +1,8 @@
 #### FE_S07_13_spell-editor-design The spell editor in the design guide's layout
 - Priority: low
 - Needs: FE_S09_02_spell-editor-page, FE_S22_03_color-and-phase-badges, FE_S22_04_roll-target-and-meters
+- Modified: 2026-12-28
 - Was: FE_S22_07_spell-editor-design
-- Modified: 2026-11-23
 - Do: Restyle the spell editor of FE_S09_02 as in the spell editor mockup, with no change to what it sends:
   - **Color tabs** across the top, one `rw-color-badge` each, filtering the effect library.
   - **Left:** the effect library of the chosen color (search, filter, an add button per effect, the ones in the spell marked).

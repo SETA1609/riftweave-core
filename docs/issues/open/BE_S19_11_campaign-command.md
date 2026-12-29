@@ -1,8 +1,8 @@
 #### BE_S19_11_campaign-command The campaign command: where the table is, as session steps (backend)
 - Priority: high
 - Needs: GD_S29_02_campaign-module-format
+- Modified: 2026-12-28
 - Was: BE_S29_03_campaign-command
-- Modified: 2026-12-06
 - Delivery: Pass the same chapter, move and refused exit to FE_S29_04 and compare the session log. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
 - Do: The campaign is content; where the table is in it is state, kept in the session as the encounter and the bestiary are (docs/backend/sessions.md).
   - **`campaign` operations:**

@@ -1,5 +1,7 @@
 # Riftweave: one-page design
 
+Modified: 2026-11-11
+
 > **One roll. One rule set. Any table.**
 
 Riftweave is a classless, d100 roll-under cRPG ruleset, written as data. The same rows run a

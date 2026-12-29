@@ -1,6 +1,7 @@
 # BE_S32_07_function-registry-and-search One registry of functions, and `search` over it
 
 Date: 2026-12-14
+Modified: 2026-12-16
 
 - **Decision:** `backend/internal/registry` holds `Entry`, `Search`, `Build`, and `Mutating`; `search` is a contract command (`backend/contract/search.json`) and a core command; over MCP the tool `search` searches every tool the server serves. [V 2026-12-14: `go test ./...`, `go vet`, the literals and complexity checks, `test_contract.py`; registry 13 + 5 hidden cases, core 6, mcp 4]
 - **Match rule:** `(?i)` + the pattern over the name, the summary, and the top-level property names of the input; name matches first, then the rest, each by name; an empty pattern is refused (`registry.ErrNoPattern`), because the whole list would bloat an agent's context (owner request, 2026-12-15); a limit outside 1 to 50 is refused. [A]

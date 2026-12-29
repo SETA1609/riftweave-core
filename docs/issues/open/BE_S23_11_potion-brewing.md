@@ -1,6 +1,7 @@
 #### BE_S23_11_potion-brewing Resolve potion brewing through craft and consume
 - Priority: medium
 - Needs: GD_S23_10_alchemy-module
+- Modified: 2026-12-28
 - Was: BE_S34_06_potion-brewing
 - Do: Resolve known ingredients, discovery, potency and toxicity in one brew. Keep the two effects on the resulting item. Read the active policy from the module registry. Keep the core response unchanged when disabled.
 - Keys: craft and consume

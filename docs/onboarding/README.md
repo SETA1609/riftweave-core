@@ -1,5 +1,7 @@
 # Onboarding
 
+Modified: 2026-12-24
+
 How to get from a fresh clone to your first pull request. Riftweave is a data-driven cRPG
 ruleset: the product is the JSON under `ruleset/data/`, the schemas that govern it, and the
 docs. There is no game engine here.
