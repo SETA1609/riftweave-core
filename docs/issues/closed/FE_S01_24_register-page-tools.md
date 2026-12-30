@@ -1,4 +1,5 @@
 #### FE_S01_24_register-page-tools Register `search` and `execute` as WebMCP tools in the web app (frontend)
+- Merged: #740, 2026-12-30
 - Priority: low
 - Needs: BE_S32_03_contract-tools-for-the-page, BE_S32_09_plan-executor, QA_S01_23_webmcp-e2e-spec
 - Modified: 2026-12-28
