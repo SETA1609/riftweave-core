@@ -1,6 +1,6 @@
 # S00 Process and conventions
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
@@ -28,9 +28,9 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `OPS_S00_02_format-data-files` | OPS | Format the data files | M5-52 | M5-51 |
 | `PO_S00_56_plan-companion-mount-stories` | PO | Give companions and riding their own stories | — | PO_S00_51_incremental-feature-delivery |
 | `PO_S00_57_plan-survival-matchup-stories` | PO | Give survival and damage matchups their own stories | — | PO_S00_51_incremental-feature-delivery |
-| `PO_S00_58_plan-breakthrough-story` | PO | Plan the breakthrough path in S31 | — | PO_S00_51_incremental-feature-delivery |
+| `PO_S00_58_plan-breakthrough-story` | PO | Plan the breakthrough path in S38 | — | PO_S00_51_incremental-feature-delivery |
 | `OPS_S00_03_doc-last-changed-stamp` | OPS | Every doc shows when it last changed | M5-53 | — |
-| `OPS_S00_04_refresh-stale-story-docs` | OPS | Refresh the story and issue docs after S00 and S14 landed | — | — |
+| `OPS_S00_04_refresh-stale-story-docs` | OPS | Refresh the story and issue docs after S00 and S17 landed | — | — |
 | `OPS_S00_06_faster-python-checks` | OPS | Faster Python checks: reuse validators, cache loot values, run test files side by side | — | — |
 | `OPS_S00_07_dispatch-and-string-constants` | OPS | Dispatch by switch or table, and named constants for meaningful strings | — | — |
 | `FE_S00_09_frontend-unit-test-gaps` | FE | Unit specs for the frontend code that has none | — | — |
@@ -65,6 +65,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `PO_S00_65_number-stories-in-order` | PO | Number the stories in the order of work | — | — |
 | `PO_S00_66_release-v0-0-1` | PO | Release v0.0.1 | — | — |
 | `PO_S00_68_add-threat-rating-story` | PO | File the threat rating story | — | — |
+| `PO_S00_69_easy-core-stories` | PO | File the easy core stories and renumber | — | — |
 
 | `DE_S00_67_collections-read-subdirectories` | DE | Collections read their folders, one row per file | — | — |
 
@@ -83,7 +84,8 @@ open story first. Online play comes after 1.0 and stays last.
 - [x] Issues moved to the feature they serve (`PO_S00_61`)
 - [x] Roadmap and focus line in check order (`PO_S00_63`, `PO_S00_64`; replaced by the next item)
 - [x] Stories numbered in order of work: tooling, parity, 1.0, new rules, content, SRD book, redesign and front-end fixes, online (`PO_S00_65`)
-- [x] Threat rating added as `S33`; content, SRD book, redesign, and online moved up one (`PO_S00_68_add-threat-rating-story`)
+- [x] Threat rating added as `S40`; content, SRD book, redesign, and online moved up one (`PO_S00_68_add-threat-rating-story`)
+- [x] A full and a beginner game by modules: loader in `S09`, splits in `S10`, `S11` and `S23` to `S26`; `S09` to `S19` are now `S12` to `S22`, `S20` to `S40` are now `S27` to `S47` (`PO_S00_69_easy-core-stories`)
 - [x] Finished stories recorded here and their files removed (`PO_S00_65`)
 
 ### Finished stories
@@ -132,6 +134,9 @@ Their issues are merged. None has had its check run by a person.
 
 Closed issues keep their ids, so `FE_S25_07` or a `(S25)` in a code comment means the old
 number. Open issues were renamed and name their old id in `Was`.
+
+On 2026-12-29 `S09` to `S19` became `S12` to `S22`, and `S20` to `S40` became `S27` to
+`S47`; the table below is the renumbering before that.
 
 | Story | Was |
 | --- | --- |
@@ -287,3 +292,4 @@ number. Open issues were renamed and name their old id in `Was`.
 - [x] `OPS_S00_02_format-data-files` Format the data files (#732, 2026-12-29)
 - [x] `OPS_S00_03_doc-last-changed-stamp` Every doc shows when it last changed (#733, 2026-12-29)
 - [x] `FE_S00_08_sibling-docs-for-code` Move the frontend's code comments into sibling Markdown files (#734, 2026-12-29)
+- [x] `PO_S00_69_easy-core-stories` File the easy core stories and renumber (#737, 2026-12-30)

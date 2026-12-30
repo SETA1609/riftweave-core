@@ -1,6 +1,6 @@
 # S01 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
@@ -14,7 +14,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 1. `riftweave mcp`: `tools/list` shows `search` and `execute` only.
 2. In a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; without WebMCP nothing changes.
-3. `QA_S20_23_agent-with-two-tools`: an agent plays a fight with only the two tools, and its session replays.
+3. `QA_S27_16_agent-with-two-tools`: an agent plays a fight with only the two tools, and its session replays.
 
 **Checked:** not yet
 
