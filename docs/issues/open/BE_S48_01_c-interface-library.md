@@ -1,0 +1,16 @@
+#### BE_S48_01_c-interface-library Build the core as a library with a C interface
+- Priority: medium
+- Needs: none
+- Modified: 2026-12-30
+- Delivery: Call one command from a C program first, then run every vector through the library. [Check the same action across interfaces](../../../ROADMAP.md#feature-delivery).
+- Do: Games written in C++ or Zig need the rules without a server or a second implementation. Add `backend/cmd/riftweave-c`, built with `-buildmode=c-shared`, beside the WebAssembly build. It only forwards to `core` and adds no rules.
+  - **Open:** load a ruleset directory; return an error message on failure.
+  - **Run:** command name and JSON input; return JSON output, or the error, with a success flag.
+  - **Free:** release any string the library returned.
+  - **Version:** return the ruleset version, so a host can record it in a bug report and pin it.
+  - **Contract:** the spec step decides who owns each string, whether calls are thread-safe, and what a second open does.
+  - **Platforms:** Linux first. A trial on 2026-12-30 built an untested Windows DLL with `zig cc`; Windows, macOS, Android, and iOS are follow-up issues, and each needs its own run.
+- Keys: C interface; shared library; game engine host
+- Files: ~8 (backend/cmd/riftweave-c/ source, header contract and tests, docs/backend/c-interface.md, a build script, the decision, the changelog fragment)
+- See: backend/core/core.go, backend/cmd/riftweave-wasm
+- Done when: a C program opens the ruleset, runs a command, and frees the result; every vector gives the same output through the library as through `core`.
