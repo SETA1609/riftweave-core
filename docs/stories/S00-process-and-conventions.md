@@ -292,3 +292,4 @@ On 2026-12-29 `S09` to `S19` became `S12` to `S22`, and `S20` to `S40` became `S
 - [x] `OPS_S00_02_format-data-files` Format the data files (#732, 2026-12-29)
 - [x] `OPS_S00_03_doc-last-changed-stamp` Every doc shows when it last changed (#733, 2026-12-29)
 - [x] `FE_S00_08_sibling-docs-for-code` Move the frontend's code comments into sibling Markdown files (#734, 2026-12-29)
+- [x] `PO_S00_69_easy-core-stories` File the easy core stories and renumber (#737, 2026-12-30)

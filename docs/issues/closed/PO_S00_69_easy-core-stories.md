@@ -1,4 +1,5 @@
 #### PO_S00_69_easy-core-stories File the easy core stories and renumber
+- Merged: #737, 2026-12-30
 - Priority: high
 - Needs: —
 - Modified: 2026-12-29
