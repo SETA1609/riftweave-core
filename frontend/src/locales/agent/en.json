@@ -1,0 +1,7 @@
+{
+  "title": "Confirm agent action",
+  "intro": "An agent asks to run these steps that change something:",
+  "step": "{{id}} — {{call}}",
+  "run": "Run",
+  "cancel": "Cancel"
+}

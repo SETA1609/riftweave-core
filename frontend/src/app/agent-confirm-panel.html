@@ -1,0 +1,20 @@
+@if (confirm.pending(); as steps) {
+  <div class="agent-confirm-backdrop">
+    <section class="agent-confirm" role="alertdialog" aria-modal="true" [attr.aria-label]="'agent.title' | t">
+      <h2>{{ 'agent.title' | t }}</h2>
+      <p>{{ 'agent.intro' | t }}</p>
+      <ul class="agent-confirm-steps">
+        @for (step of steps; track $index) {
+          <li>
+            <span class="agent-confirm-step-id">{{ step.id }}</span>
+            <span class="agent-confirm-step-call">{{ step.call }}</span>
+          </li>
+        }
+      </ul>
+      <div class="agent-confirm-actions">
+        <button #cancel type="button" class="btn btn-outline" (click)="answer(false)">{{ 'agent.cancel' | t }}</button>
+        <button type="button" class="btn btn-primary" (click)="answer(true)">{{ 'agent.run' | t }}</button>
+      </div>
+    </section>
+  </div>
+}
