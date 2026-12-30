@@ -47,3 +47,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `BE_S32_09_plan-executor` `execute` runs a plan: waves in parallel, results in plan order (backend) (#671, 2026-12-16)
 - [x] `BE_S32_10_mcp-two-tools` `tools/list` shows `search` and `execute`, and nothing else (backend) (#679, 2026-12-16)
 - [x] `BE_S32_03_contract-tools-for-the-page` The registry and its two tools, for the page as well as the MCP server (#700, 2026-12-21)
+- [x] `QA_S01_23_webmcp-e2e-spec` The Playwright spec for page tools, written first (#739, 2026-12-30)
