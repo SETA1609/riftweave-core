@@ -1,6 +1,6 @@
 # Roadmap
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 The core SRD is **finished** when it is tagged `v1.0.0` and every item under
 [Definition of finished](#definition-of-finished) is true. This file is the source of truth for
@@ -72,16 +72,18 @@ you have run its **Check it** steps
 | Phase | Stories | What you get |
 | --- | --- | --- |
 | 1. Tooling | [S01](docs/stories/S01-webmcp-page-tools.md), [S02](docs/stories/S02-check-tools.md), [S03](docs/stories/S03-retire-the-terminal-app.md), [S04](docs/stories/S04-app-environments.md), [S05](docs/stories/S05-observability.md), [S06](docs/stories/S06-localization.md), [S07](docs/stories/S07-visual-design-system.md) | The tools to check every rule in the web app and through an agent. |
-| 2. Parity with the existing rules | [S08](docs/stories/S08-rule-parity-audit.md), [S09](docs/stories/S09-buy-carry-equip.md), [S10](docs/stories/S10-files-between-apps.md), [S11](docs/stories/S11-perk-model-and-builds.md), [S12](docs/stories/S12-play-sessions.md), [S13](docs/stories/S13-ranged-combat.md), [S14](docs/stories/S14-bound-weapons-summoners.md), [S15](docs/stories/S15-frontend-parity.md), [S16](docs/stories/S16-custom-monsters-and-templates.md), [S17](docs/stories/S17-custom-content-printing.md), [S18](docs/stories/S18-homebrew-and-overrides.md), [S19](docs/stories/S19-campaigns-as-modules.md) | Every rule that exists can be used in the backend, on a page, and by an agent. |
-| 3. SRD 1.0 | [S20](docs/stories/S20-play-level-1-to-30.md), [S21](docs/stories/S21-release-gates.md) | A character plays well from level 1 to 30, and `v1.0.0` is tagged. |
-| 4. New rules, after 1.0 | [S22](docs/stories/S22-basic-crafting.md), [S23](docs/stories/S23-crafting-workshops.md), [S24](docs/stories/S24-whole-set-armor.md), [S25](docs/stories/S25-split-armor-module.md), [S26](docs/stories/S26-physical-matchups.md), [S27](docs/stories/S27-weapon-advantage-module.md), [S28](docs/stories/S28-persistent-companion.md), [S29](docs/stories/S29-mounted-movement.md), [S30](docs/stories/S30-survival-needs.md), [S31](docs/stories/S31-optional-modules.md), [S32](docs/stories/S32-table-module.md), [S33](docs/stories/S33-threat-rating.md) | One story per rule. A module follows the core story it overrides. |
-| 5. Content | [S34](docs/stories/S34-content-perks-spells.md), [S35](docs/stories/S35-content-bestiary-table.md) | More perks, spells, monsters, and items. |
-| 6. The SRD book | [S36](docs/stories/S36-generated-srd.md) | The rules as a PDF and an in-app reader. |
-| 7. Redesign and fixes | [S37](docs/stories/S37-redesign-and-frontend-fixes.md) | The web app redesigned where it needs it, and its bugs fixed. |
-| 8. Online, always last | [S38](docs/stories/S38-online-rooms.md), [S39](docs/stories/S39-game-log-and-maps.md), [S40](docs/stories/S40-accounts-and-sync.md) | Rooms, the shared log and maps, accounts, and sync. |
+| 2. Audit and modules | [S08](docs/stories/S08-rule-parity-audit.md), [S09](docs/stories/S09-modules-and-presets.md), [S10](docs/stories/S10-melee-tactics-module.md), [S11](docs/stories/S11-tactical-ap-module.md) | Every rule is listed, a player picks the full or the beginner game, and the finished rules are split. |
+| 3. Parity with the existing rules | [S12](docs/stories/S12-buy-carry-equip.md), [S13](docs/stories/S13-files-between-apps.md), [S14](docs/stories/S14-perk-model-and-builds.md), [S15](docs/stories/S15-play-sessions.md), [S16](docs/stories/S16-ranged-combat.md), [S17](docs/stories/S17-bound-weapons-summoners.md), [S18](docs/stories/S18-frontend-parity.md), [S19](docs/stories/S19-custom-monsters-and-templates.md), [S20](docs/stories/S20-custom-content-printing.md), [S21](docs/stories/S21-homebrew-and-overrides.md), [S22](docs/stories/S22-campaigns-as-modules.md) | Every rule that exists can be used in the backend, on a page, and by an agent. |
+| 4. The rest of the beginner game | [S23](docs/stories/S23-materials-module.md), [S24](docs/stories/S24-spell-building-module.md), [S25](docs/stories/S25-wilderness-module.md), [S26](docs/stories/S26-full-skills-module.md) | Materials, spell building, hazards and the full skill list become modules. |
+| 5. SRD 1.0 | [S27](docs/stories/S27-play-level-1-to-30.md), [S28](docs/stories/S28-release-gates.md) | A character plays well from level 1 to 30, and `v1.0.0` is tagged. |
+| 6. New rules, after 1.0 | [S29](docs/stories/S29-basic-crafting.md), [S30](docs/stories/S30-crafting-workshops.md), [S31](docs/stories/S31-whole-set-armor.md), [S32](docs/stories/S32-split-armor-module.md), [S33](docs/stories/S33-physical-matchups.md), [S34](docs/stories/S34-weapon-advantage-module.md), [S35](docs/stories/S35-persistent-companion.md), [S36](docs/stories/S36-mounted-movement.md), [S37](docs/stories/S37-survival-needs.md), [S38](docs/stories/S38-optional-modules.md), [S39](docs/stories/S39-table-module.md), [S40](docs/stories/S40-threat-rating.md) | One story per rule. A module follows the core story it overrides. |
+| 7. Content | [S41](docs/stories/S41-content-perks-spells.md), [S42](docs/stories/S42-content-bestiary-table.md) | More perks, spells, monsters, and items. |
+| 8. The SRD book | [S43](docs/stories/S43-generated-srd.md) | The rules as a PDF and an in-app reader. |
+| 9. Redesign and fixes | [S44](docs/stories/S44-redesign-and-frontend-fixes.md) | The web app redesigned where it needs it, and its bugs fixed. |
+| 10. Online, always last | [S45](docs/stories/S45-online-rooms.md), [S46](docs/stories/S46-game-log-and-maps.md), [S47](docs/stories/S47-accounts-and-sync.md) | Rooms, the shared log and maps, accounts, and sync. |
 
 Story issues' `Needs` lines still decide what can start. The arena and combat rules currently
-sum worn armor pieces [V 2026-12-24]. S24 must carry saved characters and replays over before
+sum worn armor pieces [V 2026-12-24]. S31 must carry saved characters and replays over before
 it changes that default.
 
 ## Definition of finished
@@ -146,7 +148,7 @@ See the [world milestone](docs/stories/04-world.md).
 
 ## M5 Release 1.0
 
-**Exit:** The release criteria hold, the [S20](docs/stories/S20-play-level-1-to-30.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
+**Exit:** The release criteria hold, the [S27](docs/stories/S27-play-level-1-to-30.md) level-one fight passes in the app and through MCP, and `v1.0.0` is tagged.
 
 See the [release milestone](docs/stories/05-release.md).
 
@@ -188,9 +190,9 @@ work has come.
 | Tag | When | What it means |
 | --- | --- | --- |
 | `v0.0.1` | The first release | The baseline: what was built when the stories were numbered ([S00](docs/stories/S00-process-and-conventions.md)). Its checks have not all been run |
-| `v0.N.0` | Story `SN` is checked, `S01` to `S20` | A stable rules version for players: the Pages app (APP-15) publishes it, and saves record it (APP-16). Any minor may break before 1.0, marked **(breaking)** in the changelog |
+| `v0.N.0` | Story `SN` is checked, `S01` to `S27` | A stable rules version for players: the Pages app (APP-15) publishes it, and saves record it (APP-16). Any minor may break before 1.0, marked **(breaking)** in the changelog |
 | `v0.N.PATCH` | A fix between stories: a data correction, a doc, a bug | Nothing a save or a module depends on changes |
-| `v1.0.0` | `S21`: the definition of finished holds (M5 exit) | The SRD is stable; from here a breaking change is a MAJOR |
+| `v1.0.0` | `S28`: the definition of finished holds (M5 exit) | The SRD is stable; from here a breaking change is a MAJOR |
 
 A release is its own pull request: the changelog fragments move into `CHANGELOG.md`
 ([changes/README.md](changes/README.md#releasing)), `VERSION` moves, the key diff from the last
@@ -206,7 +208,7 @@ tag is checked, and the tag on the merge commit runs the release and Pages workf
 - Basic crafting is a standalone action outside the 1.0 gate [A]. Core level-up stays independent
   of crafting, alchemy and breakthroughs (SET-14, SET-17).
 - A second implementation is not a 1.0 gate; complete vectors are.
-- Issue ids are story-scoped (`GD_S24_18_whole-set-armor`), so they cannot collide with Linear's `SET-` numbers.
+- Issue ids are story-scoped (`GD_S31_07_whole-set-armor`), so they cannot collide with Linear's `SET-` numbers.
   Archived `SET-` and `RW-` ids are unchanged.
 
 ## Updating this file

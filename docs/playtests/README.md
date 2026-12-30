@@ -1,6 +1,6 @@
 # Playtests
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 ## M5-18 agent runs (2026-11-12)
 
@@ -139,8 +139,8 @@ check on each file].
 | Finding | Filed as |
 | --- | --- |
 | No fight of 240 was lost, though monsters now hit 73 to 81 percent of their attacks (M5-18: 24 to 32; the quarter evasion band, GD_S01_09, and the level 1 pool, GD_S01_08). The driver strikes once a round, gives no build armor, gear, or background, and rests to full before every fight; the same gaps the level 1 review found in its own driver. | [QA_S01_07](../issues/open/QA_S02_15_driver-plays-the-rules.md), [level 1 review](level-one-review.md) |
-| Weapon builds leave 17 to 22 of 30 fights unfinished after 12 rounds; casters 4 to 20. Main skills still reach 100 by level 5 to 9, and weapon damage does not grow. | [GD_S01_04](../issues/open/GD_S20_19_skill-damage-pacing.md) |
-| 25 of 232 level-ups had no eligible perk for the build (M5-18: 94). 118 of 185 perks were never taken, and 81 name only targets no rule reads yet (`pending`). | [GD_S01_03](../issues/open/GD_S20_18_perk-throughput-veto.md), through the perk table in the [decision record](../decisions/QA_S01_02_alpha-playtest-human-cli.md) |
+| Weapon builds leave 17 to 22 of 30 fights unfinished after 12 rounds; casters 4 to 20. Main skills still reach 100 by level 5 to 9, and weapon damage does not grow. | [GD_S01_04](../issues/open/GD_S27_12_skill-damage-pacing.md) |
+| 25 of 232 level-ups had no eligible perk for the build (M5-18: 94). 118 of 185 perks were never taken, and 81 name only targets no rule reads yet (`pending`). | [GD_S01_03](../issues/open/GD_S27_11_perk-throughput-veto.md), through the perk table in the [decision record](../decisions/QA_S01_02_alpha-playtest-human-cli.md) |
 | The driver had stopped running (a spell's `cost.mana` was removed in DE_S02_05) and nothing noticed: no test runs it. | decision, no change |
 
 No run produced a result that contradicts a vector, so no new vector came from these runs.

@@ -1,6 +1,6 @@
 # Sessions
 
-Modified: 2026-12-28
+Modified: 2026-12-29
 
 A session is one run of the game as [docs/core/state.md](../core/state.md) defines it: a starting actor and a log of commands, with the current snapshot beside them. The `session` command holds no rule. It fills a step's input from the actor, calls the same core command as any other caller, and writes the result back.
 
@@ -47,7 +47,7 @@ entry (`common.json#/definitions/log_entry`). It adds no state and changes nothi
 - **Filters** (`log_filter`): `actor` and `kind` keep the entries that match; `last` keeps the last
   n after them. A kind that is not one of the five is bad input.
 - **Every transport** answers the same, since each calls the core's `session` command; rooms
-  (S38) carry the same entries to the table. [V 2026-12-10, `go test ./...` with
+  (S45) carry the same entries to the table. [V 2026-12-10, `go test ./...` with
   `ruleset/tests/session_log.json`]
 
 ## The party

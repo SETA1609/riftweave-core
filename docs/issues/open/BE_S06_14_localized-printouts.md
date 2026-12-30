@@ -1,7 +1,7 @@
 #### BE_S06_14_localized-printouts Printouts in the reader's language: a locale for the print command
 - Priority: medium
 - Needs: BE_S11_05_shared-locale-catalogs
-- Modified: 2026-12-28
+- Modified: 2026-12-29
 - Was: BE_S11_07_localized-printouts
 - Do: Owner request, 2026-11-27: a PDF export is the browser's print of the `print` command's page (docs/backend/print.md), and the same Go code builds that page on the server, in the agent CLI, and as WebAssembly in the page [V 2026-11-27, print.md]. So a printout is localized once, in the Go core, for every app.
   - **The input:** `print` takes an optional `locale` (`en`, `de`, or `es`; English when absent or not offered), and the page sets `<html lang>`.
@@ -10,5 +10,5 @@
   - The `data-` attributes the tests read do not change, so a test of the numbers reads every language.
 - Keys: `print` input `locale`; `print.*` catalog keys
 - Files: ~10 (backend/contract/print.json, backend/core/print.go and its test, the print MCP tool's description, backend/contract/locales/en.json, de.json, es.json, frontend/src/app/files.ts, docs/backend/print.md, docs/decisions/BE_S06_14_localized-printouts.md, changes/BE_S06_14_localized-printouts.md)
-- See: docs/backend/print.md, docs/issues/open/BE_S11_05_shared-locale-catalogs.md, docs/stories/S36-generated-srd.md
+- See: docs/backend/print.md, docs/issues/open/BE_S11_05_shared-locale-catalogs.md, docs/stories/S43-generated-srd.md
 - Done when: a sheet, a spell, a monster, and a condition print in en, de, and es with every word of the page from the catalogs; an absent or unknown locale prints English; the numbers' `data-` attributes are the same in every language; the Go tests and the frontend's print e2e pass.
