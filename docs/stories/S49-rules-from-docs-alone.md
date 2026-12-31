@@ -19,7 +19,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 
 **Checked:** not yet
 
-**Why:** The [roadmap](../../ROADMAP.md#what-core-srd-means) promises this, and the vectors are there for all 30 functions. But five functions have their rules only in `docs/backend/`, the stored actor's schema is only in `backend/contract/`, and the two implementations disagree on a roll no vector covers [V 2026-12-31].
+**Why:** The [roadmap](../../ROADMAP.md#what-core-srd-means) promises this, and the vectors are there for all 30 functions. But five functions have their rules only in `docs/backend/`, the stored actor's schema is only in `backend/contract/`, and the two implementations disagree on an arena roll and on the attributes of 40 monsters, which no vector covers [V 2026-12-31].
 
 **Issues:**
 
@@ -31,6 +31,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `DE_S49_04_kernel-input-schemas-in-ruleset` | DE | The stored actor and the kernel inputs have a schema in the ruleset | — | — |
 | `QA_S49_05_every-function-names-its-rules` | QA | Every kernel function names the page with its rules | — | GD_S49_02_fight-order-and-arena-in-core, GD_S49_03_creation-build-bestiary-in-core |
 | `PO_S49_06_licence-of-the-vectors` | PO | Say which licence covers the golden vectors | — | — |
+| `GD_S49_07_monster-growth-the-same-everywhere` | GD | A monster has the same attributes in every implementation | — | — |
 
 **Done when:** every issue above is done, and a function written from the docs alone passes its vectors.
 
