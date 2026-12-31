@@ -1,6 +1,6 @@
 # Sessions
 
-Modified: 2026-12-29
+Modified: 2026-12-31
 
 A session is one run of the game as [docs/core/state.md](../core/state.md) defines it: a starting actor and a log of commands, with the current snapshot beside them. The `session` command holds no rule. It fills a step's input from the actor, calls the same core command as any other caller, and writes the result back.
 
@@ -151,7 +151,7 @@ number; every field below names where it comes from. `combatants` as given keeps
 
 | Side | Entry | Meaning |
 | --- | --- | --- |
-| `party` | `{ actor, weapon?, off?, control? }` | `actor` a stored actor; `weapon` a `core:weapon/<key>` ref for the main hand (none: unarmed, `empty`); `off` an `offHand` word, default `empty`; `control` as a fighter's |
+| `party` | `{ actor, weapon?, off?, control? }` | `actor` a stored actor; `weapon` a `core:weapon/<key>` ref for the main hand (none: unarmed, `empty`); `off` an `offHand` word, default `empty`, and always `two_handed` with a two-handed weapon; `control` as a fighter's |
 | `foes` | `{ monster, count?, control? }` | `monster` a `core:monster/<key>`; `count` how many, default 1 |
 
 **The numbers.** One row per field of the fighter:
@@ -162,7 +162,7 @@ number; every field below names where it comes from. `combatants` as given keeps
 | `initiative`, `hp`, `ap` | `derived` on the actor (a party fighter), `monster_sheet` on the monster row (a foe) |
 | `agi`, `lck` | the actor's or the monster's attribute; a missing one reads 0 (`docs/core/actor-sheet.md`) |
 | `menu.actor` | the attributes (and perks, spells, flags the actor holds) |
-| `menu.loadout` | `main`: `two_handed` when the weapon has that property, else `light` when it has `light`, else `one_handed`; `off`; `main_skill` the weapon row's `skill`; `weapon_properties` the weapon row's |
+| `menu.loadout` | `main`: `two_handed` when the weapon has that property, else `light` when it has `light`, else `one_handed`; `off`: `two_handed` beside a `two_handed` main hand, since the weapon fills both ([attacks by loadout](../core/combat.md#attacks-by-loadout)), else the entry's, and `empty` for a foe; `main_skill` the weapon row's `skill`; `weapon_properties` the weapon row's |
 | `attacker.skill` | the rating of the weapon's skill: `progression` read-skill on the sheet (a party fighter), `monster_sheet`'s `read_skills` (a foe) |
 | `attacker.attributes`, `.weapon_properties` | the same attributes and properties |
 | `damage.type`, `dice` | the weapon row's `weapon.damage.type` and `dice`, after its base and material overrides (a base that is an item is its own row) |

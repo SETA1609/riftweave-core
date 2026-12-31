@@ -169,7 +169,7 @@ func buildFoe(ruleset *data.Ruleset, foe Foe) ([]Combatant, error) {
 	}
 	var properties []string = append([]string{}, weapon.Weapon.Properties...)
 	menu, err := encode(foeMenu{Actor: foeActor{Attributes: monster.Attributes},
-		Loadout: foeLoadout{Main: grip(properties), Off: string(data.HandEmpty), MainSkill: weapon.Weapon.Skill, WeaponProperties: properties}})
+		Loadout: foeLoadout{Main: grip(properties), Off: offHand(properties), MainSkill: weapon.Weapon.Skill, WeaponProperties: properties}})
 	if err != nil {
 		return nil, err
 	}
@@ -222,6 +222,15 @@ func grip(properties []string) string {
 		return data.KindLight
 	}
 	return data.KindOneHanded
+}
+
+// offHand is a foe's off hand: a two-handed weapon fills it too, else it is empty
+// (docs/core/combat.md#attacks-by-loadout).
+func offHand(properties []string) string {
+	if slices.Contains(properties, propertyTwoHanded) {
+		return gripTwoHanded
+	}
+	return string(data.HandEmpty)
 }
 
 // strengthOrAgility is the ability a weapon's damage adds: AGI for a finesse weapon, else STR.

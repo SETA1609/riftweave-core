@@ -15,6 +15,8 @@ import kernel_reference
 FIXTURE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "arena_fighters.json"
 NUMBERS = ("id", "side", "control", "initiative", "agi", "lck", "ap", "hp", "menu", "attacker", "damage", "dice", "defender")
 
+CARRIED_WEAPON = "core:weapon/"
+
 
 class Monster(StrEnum):
     BANDIT = "core:monster/bandit"
@@ -40,6 +42,17 @@ class ArenaFoes(unittest.TestCase):
 
     def test_an_unknown_monster_is_refused_by_name(self):
         self.assertEqual(kernel_reference.arena_build_foes([{"monster": Monster.NOPE}]), {"error": f'unknown monster "{Monster.NOPE}"'})
+
+    def test_every_monster_with_a_carried_weapon_can_fight(self):
+        carriers = [ref for ref, row in kernel_reference.foe_monsters().items()
+                    if row.get("attacks") and row["attacks"][0]["weapon"].startswith(CARRIED_WEAPON)]
+        self.assertTrue(carriers)
+        for ref in carriers:
+            with self.subTest(monster=ref):
+                (foe,) = kernel_reference.arena_build_foes([{"monster": ref}])
+                menu = kernel_reference.run_action_menu({**foe["menu"], "ap": foe["ap"], "turn_start": True})
+                attacks = [entry for entry in menu.get("entries", []) if entry["kind"] == "attack" and entry["available"]]
+                self.assertTrue(attacks, menu.get("error"))
 
 
 if __name__ == "__main__":
