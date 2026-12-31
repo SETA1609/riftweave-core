@@ -1,6 +1,6 @@
 # Roadmap
 
-Modified: 2026-12-29
+Modified: 2026-12-31
 
 The core SRD is **finished** when it is tagged `v1.0.0` and every item under
 [Definition of finished](#definition-of-finished) is true. This file is the source of truth for
@@ -81,6 +81,7 @@ you have run its **Check it** steps
 | 8. The SRD book | [S43](docs/stories/S43-generated-srd.md) | The rules as a PDF and an in-app reader. |
 | 9. Redesign and fixes | [S44](docs/stories/S44-redesign-and-frontend-fixes.md) | The web app redesigned where it needs it, and its bugs fixed. |
 | 10. Online, always last | [S45](docs/stories/S45-online-rooms.md), [S46](docs/stories/S46-game-log-and-maps.md), [S47](docs/stories/S47-accounts-and-sync.md) | Rooms, the shared log and maps, accounts, and sync. |
+| 12. A second implementation | [S49](docs/stories/S49-rules-from-docs-alone.md) | Everything a second implementation needs, in the docs, schemas and vectors. |
 
 Story issues' `Needs` lines still decide what can start. The arena and combat rules currently
 sum worn armor pieces [V 2026-12-24]. S31 must carry saved characters and replays over before

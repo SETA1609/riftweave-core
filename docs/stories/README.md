@@ -1,6 +1,6 @@
 # Stories and issues
 
-Modified: 2026-12-29
+Modified: 2026-12-31
 
 The [roadmap](../../ROADMAP.md) broken into **stories** (a goal that delivers something
 you can check) and **issues** (one role and one pull request each). The repo is the source of truth for
@@ -65,6 +65,7 @@ Each story lists its goal, issues, dependencies and acceptance checks. The issue
 | [S45-online-rooms.md](S45-online-rooms.md) | S45 Online rooms |
 | [S46-game-log-and-maps.md](S46-game-log-and-maps.md) | S46 The game log and maps |
 | [S47-accounts-and-sync.md](S47-accounts-and-sync.md) | S47 Accounts, sync, and share links |
+| [S49-rules-from-docs-alone.md](S49-rules-from-docs-alone.md) | S49 Write the rules again from the docs alone |
 
 The milestone files below hold the goals of the milestones whose done issues kept their old ids
 (before 2026-11-18). They take no new issues; the [roadmap](../../ROADMAP.md) still names its
