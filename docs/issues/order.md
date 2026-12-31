@@ -22,7 +22,7 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 0 | S12 | ready | — | 4 |
 | 0 | S13 | ready | — | 2 |
 | 0 | S14 | ready | — | 3 |
-| 0 | S15 | ready | S01, S02 | 3 |
+| 0 | S15 | ready | S01, S02 | 6 |
 | 0 | S16 | ready | S14 | 5 |
 | 0 | S17 | ready | S15 | 5 |
 | 0 | S18 | ready | — | 1 |
