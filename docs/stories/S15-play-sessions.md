@@ -1,6 +1,6 @@
 # S15 Fight a round with a saved character
 
-Modified: 2026-12-29
+Modified: 2026-12-31
 
 ## S15 Fight a round with a saved character
 
@@ -33,6 +33,9 @@ Modified: 2026-12-29
 | `BE_S15_16_arena-party-fighters-from-actors` | BE | The arena builds the party's fighters from stored actors (backend) | BE_S12_09_arena-party-fighters-from-actors | BE_S08_36_arena-fighters-from-actor-and-monster, GD_S08_41_arena-fighter-build-rules |
 | `FE_S15_14_arena-page` | FE | Fight in the arena, turn by turn, in the app (frontend) | FE_S12_07_arena-page | BE_S08_32_arena-command, FE_S08_16_action-menu-page, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S15_16_arena-party-fighters-from-actors |
 | `QA_S15_15_arena-prose-playtests` | QA | Arena playtests written in prose, run by an agent that checks every round's AP | QA_S12_08_arena-prose-playtests | BE_S08_33_arena-mcp-tools, BE_S08_36_arena-fighters-from-actor-and-monster, BE_S15_16_arena-party-fighters-from-actors, QA_S02_15_driver-plays-the-rules, FE_S15_14_arena-page, FE_S01_24_register-page-tools |
+| `GD_S15_17_two-handed-foes-can-fight` | GD | A foe with a two-handed weapon can take its turn | — | — |
+| `GD_S15_18_natural-weapon-foes` | GD | A foe can fight with a natural weapon | — | GD_S15_17_two-handed-foes-can-fight |
+| `GD_S15_19_foes-that-attack-by-effect` | GD | A foe without a weapon attacks with its effect | — | GD_S15_18_natural-weapon-foes |
 
 ### Earlier work
 
