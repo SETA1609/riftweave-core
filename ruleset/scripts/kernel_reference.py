@@ -2459,7 +2459,8 @@ def arena_act(arena, entry_key):
         "rolls": arena_rolls(arena, actor["dice"])})
     if "error" in result:
         return result
-    arena["draws"] += 2 * len(result["strikes"])
+    damage_dice = int(actor["dice"].split("d")[0])
+    arena["draws"] += len(result["strikes"]) * (1 + damage_dice)
     for foe, hp in zip(foes, result["hp"]):
         foe["hp"] = hp
     turn["actions"].append({"entry": entry_key, "ap": result["ap"]})
