@@ -1150,6 +1150,331 @@
     }
   },
   {
+    "name": "start with foes, both auto: a goblin skirmisher holds its spear in both hands and takes its turns",
+    "operation": "start",
+    "seed": 7,
+    "combatants": [
+      {
+        "id": "Mara",
+        "side": "party",
+        "control": "auto",
+        "initiative": 5,
+        "agi": 5,
+        "lck": 5,
+        "ap": 3,
+        "hp": 59,
+        "menu": {
+          "actor": {
+            "attributes": {
+              "str": 6,
+              "per": 5,
+              "end": 5,
+              "int": 5,
+              "wil": 5,
+              "agi": 5,
+              "cha": 5,
+              "lck": 5
+            }
+          },
+          "loadout": {
+            "main": "one_handed",
+            "off": "empty",
+            "main_skill": "core:skill/blades",
+            "weapon_properties": ["versatile"]
+          }
+        },
+        "attacker": {
+          "skill": 40,
+          "attributes": {
+            "str": 6,
+            "per": 5,
+            "end": 5,
+            "int": 5,
+            "wil": 5,
+            "agi": 5,
+            "cha": 5,
+            "lck": 5
+          },
+          "weapon_properties": ["versatile"]
+        },
+        "damage": { "type": "slashing", "ability": "str" },
+        "dice": "1d8",
+        "defender": { "evasion_skill": 15, "armor_dr": 0 }
+      }
+    ],
+    "foes": [{ "monster": "core:monster/goblin_skirmisher", "control": "auto" }],
+    "expect": {
+      "arena": {
+        "seed": 7,
+        "draws": 46,
+        "encounter": {
+          "round": 12,
+          "order": ["Mara", "goblin_skirmisher"],
+          "turn": 0,
+          "acted": ["Mara", "goblin_skirmisher"],
+          "surprise": []
+        },
+        "ledger": [
+          {
+            "round": 1,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 1,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 2,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 2,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 3,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 3,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 4,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 4,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 5,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 5,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 6,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 6,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 7,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 7,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 8,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 8,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 9,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 9,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 10,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 10,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          },
+          {
+            "round": 11,
+            "id": "Mara",
+            "ap_start": 3,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 0,
+            "verdict": "spent"
+          },
+          {
+            "round": 11,
+            "id": "goblin_skirmisher",
+            "ap_start": 4,
+            "actions": [{ "entry": "attack", "ap": 3 }],
+            "ap_end": 1,
+            "verdict": "passed"
+          }
+        ],
+        "combatants": [
+          {
+            "id": "Mara",
+            "side": "party",
+            "control": "auto",
+            "hp": 41,
+            "hp_max": 59,
+            "ap": 3,
+            "menu": {
+              "actor": {
+                "attributes": {
+                  "str": 6,
+                  "per": 5,
+                  "end": 5,
+                  "int": 5,
+                  "wil": 5,
+                  "agi": 5,
+                  "cha": 5,
+                  "lck": 5
+                }
+              },
+              "loadout": {
+                "main": "one_handed",
+                "off": "empty",
+                "main_skill": "core:skill/blades",
+                "weapon_properties": ["versatile"]
+              }
+            },
+            "attacker": {
+              "skill": 40,
+              "attributes": {
+                "str": 6,
+                "per": 5,
+                "end": 5,
+                "int": 5,
+                "wil": 5,
+                "agi": 5,
+                "cha": 5,
+                "lck": 5
+              },
+              "weapon_properties": ["versatile"]
+            },
+            "damage": { "type": "slashing", "ability": "str" },
+            "dice": "1d8",
+            "defender": { "evasion_skill": 15, "armor_dr": 0 }
+          },
+          {
+            "id": "goblin_skirmisher",
+            "side": "foes",
+            "control": "auto",
+            "hp": 0,
+            "hp_max": 22,
+            "ap": 4,
+            "menu": {
+              "actor": { "attributes": { "str": 4, "end": 4, "agi": 6, "per": 4, "wil": 4 } },
+              "loadout": {
+                "main": "two_handed",
+                "off": "two_handed",
+                "main_skill": "core:skill/piercing",
+                "weapon_properties": ["thrown", "two_handed"]
+              }
+            },
+            "attacker": {
+              "skill": 51,
+              "attributes": { "str": 4, "end": 4, "agi": 6, "per": 4, "wil": 4 },
+              "weapon_properties": ["thrown", "two_handed"]
+            },
+            "damage": { "type": "piercing", "ability": "str" },
+            "dice": "1d6",
+            "defender": { "evasion_skill": 51, "armor_dr": 0 }
+          }
+        ],
+        "turn": {
+          "id": "Mara",
+          "ap_start": 3,
+          "ap": 0,
+          "actions": [{ "entry": "attack", "ap": 3 }]
+        },
+        "winner": "party"
+      }
+    }
+  },
+  {
     "name": "start with foes: an unknown monster is refused by name",
     "operation": "start",
     "seed": 7,
