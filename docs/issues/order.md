@@ -55,5 +55,6 @@ the tool needs a file to write it to. To see what can start now, run `roadmap-or
 | 0 | S45 | ready | — | 6 |
 | 2 | S46 | blocked | S45 | 3 |
 | 1 | S47 | blocked | S45 | 2 |
+| 0 | S49 | ready | — | 7 |
 
 <!-- roadmap-order end -->
