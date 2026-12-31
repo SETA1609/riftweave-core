@@ -2583,6 +2583,12 @@ def main_hand(properties):
     return Hand.ONE_HANDED
 
 
+def off_hand(properties):
+    """The off hand of a foe: a two-handed weapon fills it too, else it is empty
+    (docs/core/combat.md#attacks-by-loadout)."""
+    return Hand.TWO_HANDED if Property.TWO_HANDED in properties else Hand.EMPTY
+
+
 def arena_build_foes(foes):
     """One arena_combatant per foe, per count, built from the monster rows and the commands that
     already answer each field (docs/backend/sessions.md#building-the-fighters, BE_S08_36). Each is
@@ -2624,7 +2630,7 @@ def arena_build_foes(foes):
                 "ap": sheet["ap"],
                 "hp": sheet["hp"],
                 "menu": {"actor": {"attributes": attributes},
-                         "loadout": {"main": main_hand(properties), "off": Hand.EMPTY, "main_skill": weapon["skill"],
+                         "loadout": {"main": main_hand(properties), "off": off_hand(properties), "main_skill": weapon["skill"],
                                      "weapon_properties": properties}},
                 "attacker": {"skill": sheet["skills"][skill], "attributes": attributes, "weapon_properties": properties},
                 "damage": {"type": weapon["damage"]["type"], "ability": ability},
