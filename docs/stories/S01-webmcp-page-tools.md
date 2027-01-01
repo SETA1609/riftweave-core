@@ -1,6 +1,6 @@
 # S01 Agent tools: two tools, `search` and `execute`, for the MCP server and the web page
 
-Modified: 2026-12-29
+Modified: 2027-01-01
 
 Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.md).
 
@@ -34,6 +34,7 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 | `BE_S32_08_execute-plan-spec` | BE | The plan format: steps, nested steps, and a DAG (spec and schema) | — | BE_S32_07_function-registry-and-search |
 | `BE_S32_09_plan-executor` | BE | `execute` runs a plan: waves in parallel, results in plan order (backend) | — | BE_S32_08_execute-plan-spec |
 | `BE_S32_10_mcp-two-tools` | BE | `tools/list` shows `search` and `execute`, and nothing else (backend) | — | BE_S32_07_function-registry-and-search, BE_S32_09_plan-executor |
+| `FE_S01_25_confirm-webmcp-save-steps` | FE | Confirm WebMCP steps on the current save | — | FE_S01_24_register-page-tools |
 
 **Done when:** every issue above is done; an agent connected to the MCP server sees two tools and plays a fight with them; in a Chrome with WebMCP on, an agent finds a function with `search` and runs a plan that changes a saved game after the person confirms; a browser without WebMCP shows no difference; no rule lives in the adapter; the e2e spec passes over both transports.
 
