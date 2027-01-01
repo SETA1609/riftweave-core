@@ -1,6 +1,6 @@
 # Frontend
 
-Modified: 2026-12-29
+Modified: 2027-01-01
 
 `frontend/` is an Angular app over the core (APP-07): through the HTTP API ([api.md](api.md)), or
 through the Go core compiled to WebAssembly in the page, so it can be served as a static site with
@@ -151,6 +151,18 @@ One typed `Environment` per build (FE_S18_02), swapped in by `fileReplacements`;
 | `logLevel` | `debug` | `debug` | `info` | `warn` |
 
 `RIFTWEAVE_RULES_VERSION` is the one remaining `define`, set to the release tag on Pages. The `container` and `pages` configurations also swap `app/dev-console-loader.ts` for a no-op, so the dev console is not in their bundles.
+
+## Page tools for agents
+
+In a browser with WebMCP the app registers two tools, `search` and `execute`, that run the core commands of those names over the app's transport (`webmcp.ts`, [FE_S01_24](../decisions/FE_S01_24_register-page-tools.md); background: [webmcp.md](../theory/webmcp.md)). A plan with a step that changes something waits for the person in a confirmation panel. Without WebMCP the app is unchanged.
+
+A page agent can search for `^session$` and ask to advance the current save. For example, a short rest uses this plan.
+
+```json
+{"steps":[{"id":"recover","call":"session","input":{"operation":"step","step":{"command":"rest","input":{"occasion":"short_rest"}}}}]}
+```
+
+Omit `input.session` for a step on the current save. The dialog identifies the save and each command. A supplied session stays a calculation, including replay. A dry run checks the plan without writing. Cancellation or a change of save before recording discards the pending change. See [the adapter](../../frontend/src/app/webmcp.md).
 
 ## Tests
 

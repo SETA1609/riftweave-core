@@ -5,6 +5,9 @@ import i18next from 'i18next';
 import abbrDe from '../../../backend/contract/locales/abbr/de.json';
 import abbrEn from '../../../backend/contract/locales/abbr/en.json';
 import abbrEs from '../../../backend/contract/locales/abbr/es.json';
+import agentDe from '../locales/agent/de.json';
+import agentEn from '../locales/agent/en.json';
+import agentEs from '../locales/agent/es.json';
 import appDe from '../../../backend/contract/locales/app/de.json';
 import appEn from '../../../backend/contract/locales/app/en.json';
 import appEs from '../../../backend/contract/locales/app/es.json';
@@ -60,9 +63,15 @@ const SHARED: Readonly<Record<string, Bundles>> = {
 };
 export const SHARED_AREAS: readonly string[] = Object.keys(SHARED);
 
-/** i18next's resources for one language: every shared area under its name. */
+/** The confirmation panel's words, bundled at start so the shell can show them (FE_S01_24). */
+const BUNDLED: Readonly<Record<string, Bundles>> = {
+  agent: { en: agentEn, de: agentDe, es: agentEs },
+};
+const LOADED: Readonly<Record<string, Bundles>> = { ...SHARED, ...BUNDLED };
+
+/** i18next's resources for one language: every loaded area under its name. */
 function translation(language: keyof Bundles) {
-  return { translation: Object.fromEntries(SHARED_AREAS.map((area) => [area, SHARED[area][language]])) };
+  return { translation: Object.fromEntries(Object.keys(LOADED).map((area) => [area, LOADED[area][language]])) };
 }
 
 const RESOURCES = { en: translation('en'), de: translation('de'), es: translation('es') };

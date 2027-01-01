@@ -1,0 +1,82 @@
+{
+  "tools": [
+    {
+      "name": "search",
+      "description": "Find the functions this server runs. pattern is a regular expression matched against each function's name, summary, and input fields (e.g. \"arena|profile\"); detail is names or full (full adds each input schema). Match a function first, then read its schema (detail full), then call it through `execute`.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "description": "full (default) returns each match's input schema; names leaves it out.",
+            "enum": [
+              "names",
+              "full"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "description": "At most this many matches; default 10.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pattern": {
+            "description": "A Go RE2 regular expression, case-insensitive, matched against a function's name, summary, and the names of its input's properties. Required: an empty pattern is refused, never answered with the whole list.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "execute",
+      "description": "Run a plan: {\"steps\":[{\"id\",\"call\",\"input\",\"needs\"}],\"return\":[ids]}. A {\"$ref\":\"id.result.path\"} in an input passes one step's result to another. Three steps: a=f; b=g needs a, input {\"$ref\":\"a.result.x\"}; c=h needs b; return c.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "description": "Check the plan and answer waves without calling anything.",
+            "type": "boolean"
+          },
+          "on_error": {
+            "description": "continue (default): a failed step skips what needs it; stop: it skips every step not yet started.",
+            "enum": [
+              "continue",
+              "stop"
+            ],
+            "type": "string"
+          },
+          "return": {
+            "description": "Ids of steps whose result goes in returned.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "steps": {
+            "description": "Steps ({id, call, input?, needs?}) and groups ({id, mode, steps, needs?}).",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "consequentialHint": true
+      }
+    }
+  ]
+}

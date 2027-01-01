@@ -2,6 +2,7 @@
 // The shell: the routes of the app layout (docs/backend/app-layout.md) in the router outlet, shown
 // once the core can answer (at once over HTTP, after the WebAssembly core starts in a static build).
 import { Component, inject, signal } from '@angular/core';
+import { AgentConfirmPanel } from './agent-confirm-panel';
 import { API } from './api';
 import { RouterOutlet } from '@angular/router';
 import { Saves } from './saves';
@@ -16,7 +17,7 @@ declare const RIFTWEAVE_RULES_VERSION: string;
 
 @Component({
   selector: 'rw-root',
-  imports: [RouterOutlet, Alert, Navbar, ScreenHeader, StorageAlerts, TranslatePipe],
+  imports: [RouterOutlet, AgentConfirmPanel, Alert, Navbar, ScreenHeader, StorageAlerts, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

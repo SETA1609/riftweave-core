@@ -1,0 +1,13 @@
+#### FE_S01_25_confirm-webmcp-save-steps Confirm WebMCP steps on the current save
+- Merged: #773, 2027-01-01
+- Priority: high
+- Needs: FE_S01_24_register-page-tools
+- Modified: 2027-01-01
+- Delivery: Use the existing page tools over both transports. Verify the resulting saved game with the core's replay command.
+- Do: Let an agent discover and request a step against the current browser save. Show the save, step and command before execution. Persist successful confirmed steps through the same save service as the sheet. Keep the core responsible for rules and plan validation.
+  - Propagate cancellation to active and queued requests. Drop stale results when the save changes. Keep focus inside the modal and restore it on dismissal.
+  - Cover confirmation, refusal, cancellation, keyboard focus, persistence and replay. Preserve explicit session calculations, read-only plans and dry runs.
+- Keys: WebMCP, browser saves, confirmation
+- Files: frontend/src/app/webmcp.*, agent-confirm*, frontend/e2e/webmcp.spec.ts and documentation
+- See: docs/backend/frontend.md, docs/backend/plan.md
+- Done when: both builds persist and replay a confirmed step, cancellation prevents a write, and keyboard navigation stays in the dialog.
