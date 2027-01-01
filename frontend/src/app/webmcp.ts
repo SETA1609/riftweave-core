@@ -2,12 +2,15 @@
 import { inject, provideExperimentalWebMcpTools, type EnvironmentProviders } from '@angular/core';
 import pageTools from '../api/page-tools.json';
 import { AgentConfirm, type PlanStep } from './agent-confirm';
-import { API } from './api';
+import { API, type Session } from './api';
+import type { SaveRecord } from './saves';
 
 /** What running a tool needs: the app's transport, and the person. */
 export interface ToolHost {
   command(name: string, input: Record<string, unknown>): Promise<Record<string, unknown>>;
-  confirm(steps: readonly PlanStep[]): Promise<boolean>;
+  confirm(steps: readonly PlanStep[], signal?: AbortSignal): Promise<boolean>;
+  current?(): SaveRecord | null;
+  record?(id: string, session: Session): Promise<void>;
 }
 
 type ToolName = 'search' | 'execute';
@@ -83,7 +86,7 @@ async function changingSteps(steps: readonly PlanStep[], host: ToolHost): Promis
  * Runs `search` or `execute`. A plan with a step whose function changes something waits for the
  * person. A refusal or a failure is answered as `{ error }`, never thrown.
  */
-export async function runTool(name: 'search' | 'execute', input: Record<string, unknown>, host: ToolHost): Promise<Record<string, unknown>> {
+export async function runTool(name: 'search' | 'execute', input: Record<string, unknown>, host: ToolHost, signal?: AbortSignal): Promise<Record<string, unknown>> {
   try {
     if (!isRecord(input)) return { error: 'The input must be an object.' };
     const unexpected = Object.keys(input).filter((key) => !INPUT_KEYS[name].has(key));

@@ -5,6 +5,8 @@ import { Injectable, signal } from '@angular/core';
 export interface PlanStep {
   id: string;
   call: string;
+  saveName?: string;
+  command?: string;
 }
 
 interface Waiting {
@@ -20,7 +22,7 @@ export class AgentConfirm {
   private readonly waiting: Waiting[] = [];
 
   /** Shows the steps and resolves with the person's answer: true to run. */
-  ask(steps: readonly PlanStep[]): Promise<boolean> {
+  ask(steps: readonly PlanStep[], signal?: AbortSignal): Promise<boolean> {
     return new Promise((resolve) => {
       this.waiting.push({ steps, resolve });
       if (this.waiting.length === 1) this.pending.set(steps);
