@@ -1,10 +1,7 @@
 # agent-confirm-panel.ts
 
-Modified: 2026-12-29
+Modified: 2027-01-01
 
-The confirmation panel (`FE_S01_24_register-page-tools`) for an agent's plan that changes something. It sits in the shell (`app.html`), reads `AgentConfirm.pending`, and answers through `AgentConfirm.answer`.
+The shell renders the confirmation dialog while [AgentConfirm](agent-confirm.md) has a question. It lists each changing step, including the save and command for a step that affects the current game. The panel registers the `agent` translations for English, German and Spanish.
 
-- Nothing is rendered while `pending()` is `null`.
-- A pending plan shows an `alertdialog` named `agent.title`, each step's id and function name, and the `agent.cancel` and `agent.run` buttons. Cancel answers `false`; Run answers `true`.
-- When a plan appears (including the next queued plan), an effect reads `pending` and the `viewChild` query for the Cancel button and moves focus to that button, the safe answer. Pressing Escape anywhere on the document answers `false`, which cancels only when a plan waits.
-- The words are the `agent` area in `src/locales/agent/{en,de,es}.json`, registered in the constructor.
+Cancel receives focus for every question, including the next queued request. Tab and Shift+Tab cycle through the two buttons. Escape declines the current request and stops before the screen header can navigate away. When the queue empties the panel restores focus to the previous control if it is still available.
