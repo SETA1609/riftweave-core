@@ -1,6 +1,6 @@
 @if (confirm.pending(); as steps) {
   <div class="agent-confirm-backdrop">
-    <section class="agent-confirm" role="alertdialog" aria-modal="true" [attr.aria-label]="'agent.title' | t">
+    <section #dialog class="agent-confirm" role="alertdialog" aria-modal="true" [attr.aria-label]="'agent.title' | t">
       <h2>{{ 'agent.title' | t }}</h2>
       <p>{{ 'agent.intro' | t }}</p>
       <ul class="agent-confirm-steps">
@@ -8,6 +8,12 @@
           <li>
             <span class="agent-confirm-step-id">{{ step.id }}</span>
             <span class="agent-confirm-step-call">{{ step.call }}</span>
+            @if (step.command) {
+              <span class="agent-confirm-step-command">{{ step.command }}</span>
+            }
+            @if (step.saveName) {
+              <span class="agent-confirm-step-save">{{ step.saveName }}</span>
+            }
           </li>
         }
       </ul>

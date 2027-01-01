@@ -1,21 +1,19 @@
 # webmcp.ts
 
-Modified: 2026-12-29
+Modified: 2027-01-01
 
-The page's `search` and `execute` tools for a browser with WebMCP (`FE_S01_24_register-page-tools`, [docs/theory/webmcp.md](../../../docs/theory/webmcp.md)). The definitions are [page-tools.json](../api/page-tools.json), a copy of the server's `GET /v1/tools` that a Go test keeps equal.
+The page offers [two tools](../api/page-tools.json) through Angular's `provideExperimentalWebMcpTools`. A registry test compares these definitions to the server's. Angular scopes registration to the application and passes each call's cancellation signal to the adapter.
 
-## `callSteps`
+## Discover a command
 
-Walks a plan's `steps` in order and collects each call step as `{ id, call }`, descending into groups (`{ id, steps }`) where they appear. Anything that is not an object, does not have a `steps` array, or has a non-string or empty `id`/`call` is ignored.
+`search` uses the selected transport. On the page the `session` match describes the current save and advertises `mutates: true` because one form of the call can write to it. An explicit `input.session` always runs independently of the page's save. For example, an agent can replay a supplied session without confirming or replacing anything.
 
-## `runTool`
+## Run a plan
 
-- Before anything else, every own top-level key of `input` must exactly match one of the `properties` of that tool's `inputSchema` in `page-tools.json` (the allowed keys are read from the definitions). Any other key, including a differently cased spelling such as `Steps` or `Dry_run`, returns `{ error }` and runs nothing, so the Go core's case-insensitive key reading cannot act without the person being asked.
-- `search` goes straight to `host.command('search', input)`.
-- `execute`, unless `dry_run` is exactly `true`, collects the distinct called function names from the plan and asks `host.command('search', { pattern: '^<escaped name>$', detail: 'names' })` for each. A step whose function has `mutates: true` is a changing step.
-- When any step changes something, `host.confirm` receives those steps only. A `false` answer returns `{ error }` without running the plan.
-- The plan runs through `host.command('execute', input)`; any thrown failure becomes `{ error: message }` so the agent receives a structured answer.
+The adapter accepts only the top-level keys listed in the tool's input schema, with the exact spelling. The core decodes some field names without regard to case. Ambiguous keys could make the plan differ from what the person approved.
 
-## `provideWebMcpTools`
+For a real run, the adapter walks calls in plan order, including nested groups. It uses registry metadata to identify changing functions. It also recognizes a `session` call with `operation: "step"`, a concrete step command and no supplied session. This requests a change to the current save. The [example plan](../../../docs/backend/frontend.md#page-tools-for-agents) shows how to ask for a short rest.
 
-Maps the definitions of `page-tools.json` to Angular's `provideExperimentalWebMcpTools`; Angular detects `document.modelContext` and cleans up with its `AbortSignal`. Each tool's `execute` injects `API` and `AgentConfirm`, builds `ToolHost` (`api.command`, `confirm.ask`), runs `runTool`, and returns the plain object. It is provided in `main.ts`.
+The person sees each changing call before dispatch. For current-save steps, the dialog also names the save and the command. The first approved step receives the current session. Each subsequent saved step uses a reference to the previous step's `result.session`. The core checks the plan, schedules the waves and applies the rules. The page records the last successful saved result once through `Saves.record`. It waits for the write before reporting success.
+
+While a confirmed plan is running, a second change to the same save is refused. Replacing the current save record invalidates an outstanding request, even if the new record has the same id. A dry run checks the supplied plan without binding or recording a session. Cancellation, refusal and stale results leave the save alone. An error from the transport or save service becomes an `error` answer. An operation already handed to storage can finish after cancellation.
