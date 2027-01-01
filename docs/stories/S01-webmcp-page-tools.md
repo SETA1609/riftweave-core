@@ -50,3 +50,4 @@ Format, ids, and roles: [README.md](README.md#ids), [ROLES.md](../issues/ROLES.m
 - [x] `BE_S32_03_contract-tools-for-the-page` The registry and its two tools, for the page as well as the MCP server (#700, 2026-12-21)
 - [x] `QA_S01_23_webmcp-e2e-spec` The Playwright spec for page tools, written first (#739, 2026-12-30)
 - [x] `FE_S01_24_register-page-tools` Register `search` and `execute` as WebMCP tools in the web app (frontend) (#740, 2026-12-30)
+- [x] `FE_S01_25_confirm-webmcp-save-steps` Confirm WebMCP steps on the current save (#773, 2027-01-01)

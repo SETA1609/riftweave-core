@@ -1,4 +1,5 @@
 #### FE_S01_25_confirm-webmcp-save-steps Confirm WebMCP steps on the current save
+- Merged: #773, 2027-01-01
 - Priority: high
 - Needs: FE_S01_24_register-page-tools
 - Modified: 2027-01-01
